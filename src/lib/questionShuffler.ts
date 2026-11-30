@@ -16,6 +16,53 @@ export function shuffleArray<T>(array: T[]): T[] {
 }
 
 /**
+ * Đổi nhãn đáp án trong lời giải theo đúng phép đảo phương án.
+ *
+ * Lỗi gốc: `shuffleQuestionOptions` đảo phương án và cập nhật `correctAnswer`,
+ * nhưng để nguyên `explanation` — mà lời giải ghi cứng chữ cái đáp án
+ * ("Đáp án đúng là B", "Đáp án B. ...", "Phương án B ...", "Ý a) : Đúng").
+ * Khi bật "Đảo", học sinh chọn đúng vẫn được chấm đúng, nhưng lời giải hiển
+ * thị chữ cái cũ nên tưởng mình sai. Đã kiểm chứng trên toàn bộ sampleBank
+ * (1.115 câu): mọi tham chiếu chữ cái trong lời giải đều trỏ đúng đáp án
+ * đúng gốc, và mọi dòng "Ý a)" trong lời giải Đúng/Sai đều khớp `tfItems`.
+ *
+ * Chỉ đổi chữ cái khi nó là đáp án đúng gốc (tham số `oldCorrectLabel`);
+ * các chữ cái khác (nếu có) được giữ nguyên để không chạm vào nội dung khác.
+ * Dùng một lần `replace` với callback nên không bị đổi chồng chéo
+ * (ví dụ A→B rồi B→C). Gọi lại trên câu đã đảo vẫn đúng, vì bản đồ nhãn
+ * luôn dựng từ trạng thái hiện tại của câu hỏi.
+ */
+export function remapExplanationAnswerLabels(
+  explanation: string | undefined,
+  labelMap: Record<string, string>,
+  oldCorrectLabel?: string
+): string | undefined {
+  if (!explanation) return explanation;
+
+  // Trắc nghiệm: "Đáp án đúng là B", "Đáp án đúng: B", "Đáp án B. ...",
+  // "Phương án B ..." — tất cả đều chỉ đáp án đúng gốc.
+  let out = explanation.replace(
+    /(Đáp án đúng(?: là|:)\s*|Đáp án\s|Phương án\s)([A-D])\b/g,
+    (match, prefix: string, label: string) => {
+      if (oldCorrectLabel && label !== oldCorrectLabel) return match;
+      const next = labelMap[label];
+      return next ? prefix + next : match;
+    }
+  );
+
+  // Đúng/Sai: "Ý a) : Đúng" — mỗi ý đổi theo vị trí mới của chính ý đó.
+  out = out.replace(
+    /([Ýý]\s)([a-d])(\)\s*:)/g,
+    (match, prefix: string, label: string, suffix: string) => {
+      const next = labelMap[label];
+      return next ? prefix + next + suffix : match;
+    }
+  );
+
+  return out;
+}
+
+/**
  * Kiểm tra xem các phương án trắc nghiệm có chứa tham chiếu vị trí cố định hay không.
  * Ví dụ: "Cả A và B", "Tất cả các đáp án trên", "Cả 3 phương án trên".
  * Nếu có, ta không nên đảo thứ tự đáp án của câu hỏi đó để tránh làm hỏng nghĩa câu hỏi.
@@ -67,9 +114,17 @@ export function shuffleQuestionOptions(question: Question): Question {
       id: (TF_KEYS[idx] || item.id) as "a" | "b" | "c" | "d",
     }));
 
+    // Đổi nhãn "Ý a)" trong lời giải theo vị trí mới của từng ý,
+    // nếu không bảng đáp án chi tiết vẫn liệt kê theo thứ tự gốc.
+    const tfLabelMap: Record<string, string> = {};
+    shuffledItems.forEach((item, idx) => {
+      tfLabelMap[item.id] = TF_KEYS[idx] || item.id;
+    });
+
     return {
       ...question,
       tfItems: reindexedItems,
+      explanation: remapExplanationAnswerLabels(question.explanation, tfLabelMap),
     };
   }
 
@@ -94,9 +149,21 @@ export function shuffleQuestionOptions(question: Question): Question {
       content: opt.content,
     }));
 
-    // Cập nhật correctAnswer sang nhãn mới dựa trên nội dung ban đầu
+    // Đổi chữ cái đáp án trong lời giải theo nhãn mới (theo id, không theo
+    // nội dung, nên vẫn đúng cả khi hai phương án trùng nội dung).
+    const mcLabelMap: Record<string, string> = {};
+    shuffledOptions.forEach((opt, idx) => {
+      mcLabelMap[opt.id] = MC_KEYS[idx] || opt.id;
+    });
+
+    // Cập nhật correctAnswer sang nhãn mới theo id gốc của phương án đúng.
+    // Không so khớp theo nội dung: với câu có 2 phương án trùng nội dung
+    // (ví dụ Q-TIN-12F-MC-103), so theo nội dung sẽ khớp nhầm phương án
+    // đầu tiên, làm correctAnswer lệch với lời giải đã đổi nhãn theo id.
     let updatedCorrectAnswer: "A" | "B" | "C" | "D" | undefined = question.correctAnswer;
-    if (originalCorrectOption) {
+    if (question.correctAnswer && mcLabelMap[question.correctAnswer]) {
+      updatedCorrectAnswer = mcLabelMap[question.correctAnswer] as "A" | "B" | "C" | "D";
+    } else if (originalCorrectOption) {
       const matchingOption = reindexedOptions.find(
         (opt) => opt.content === originalCorrectOption.content
       );
@@ -109,6 +176,11 @@ export function shuffleQuestionOptions(question: Question): Question {
       ...question,
       options: reindexedOptions,
       correctAnswer: updatedCorrectAnswer,
+      explanation: remapExplanationAnswerLabels(
+        question.explanation,
+        mcLabelMap,
+        question.correctAnswer
+      ),
     };
   }
 

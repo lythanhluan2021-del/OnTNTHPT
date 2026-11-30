@@ -1,5 +1,6 @@
 import { MockExamQuestion, MockExamOption, MockExamStatement } from "../types";
 import { ExamVariant } from "../types/examManagement";
+import { remapExplanationAnswerLabels } from "./questionShuffler";
 
 /**
  * Thuật toán xáo trộn mảng chuẩn Fisher-Yates
@@ -47,22 +48,37 @@ export function generateExamVariants(
       const standardLabels: ("A" | "B" | "C" | "D")[] = ["A", "B", "C", "D"];
 
       let newCorrectOptionId: "A" | "B" | "C" | "D" = "A";
+      const labelMap: Record<string, string> = {};
       const relabeledOptions: MockExamOption[] = shuffledOptions.map((opt, optIdx) => {
         const newId: "A" | "B" | "C" | "D" = standardLabels[optIdx] || "A";
-        if (opt.content === originalCorrectText || opt.id === currentCorrect) {
-          newCorrectOptionId = newId;
-        }
+        labelMap[opt.id] = newId;
         return {
           id: newId,
           content: opt.content,
         };
       });
+      // Xác định đáp án đúng mới theo id gốc, không so theo nội dung:
+      // với câu có 2 phương án trùng nội dung, so theo nội dung sẽ khớp
+      // nhầm phương án trùng, làm đáp án đúng lệch với lời giải đã đổi nhãn.
+      if (currentCorrect && labelMap[currentCorrect]) {
+        newCorrectOptionId = labelMap[currentCorrect] as "A" | "B" | "C" | "D";
+      } else if (originalCorrectText) {
+        const byContent = relabeledOptions.find((opt) => opt.content === originalCorrectText);
+        if (byContent) newCorrectOptionId = byContent.id;
+      }
 
       return {
         ...q,
         options: relabeledOptions,
         correctOptionId: newCorrectOptionId,
         correctAnswer: newCorrectOptionId,
+        // Lời giải ghi cứng chữ cái đáp án đúng gốc; đổi theo nhãn mới để
+        // các mã đề 102–104 không hiển thị chữ cái của đề gốc.
+        explanation: remapExplanationAnswerLabels(
+          q.explanation,
+          labelMap,
+          currentCorrect as "A" | "B" | "C" | "D" | undefined
+        ),
       };
     });
 

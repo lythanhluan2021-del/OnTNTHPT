@@ -1,5 +1,12 @@
 # Tiến trình dự án OnTNTHPT
 
+Cập nhật: 2026-11-30 — Sửa lỗi hiển thị lời giải sau khi đảo đáp án (CHƯA commit/push):
+- **Nguyên nhân:** `shuffleQuestionOptions` đảo phương án và cập nhật `correctAnswer`, nhưng để nguyên `explanation` ghi cứng chữ cái gốc ("Đáp án đúng là B", "Ý a) : Đúng"). Chấm điểm đúng 32/32 câu thử trên web, nhưng học sinh đọc phân tích thấy chữ cái khác nên tưởng mình sai. Gặp ở 13/18 câu TN có phân tích và 9/10 câu Đ/S đã rà trên web.
+- **Cách sửa:** thêm `remapExplanationAnswerLabels` trong `src/lib/questionShuffler.ts`, đổi nhãn trong lời giải theo bản đồ nhãn mới (TN chỉ đổi chữ cái bằng đáp án đúng gốc; Đ/S đổi từng "Ý a)" theo vị trí mới của chính ý đó). Áp dụng cho cả `shuffleQuestionOptions` (luyện tập + đề mẫu) và `generateExamVariants` trong `src/lib/examVariantShuffler.ts` (mã đề 102–104).
+- **Vá thêm 30/11:** `correctAnswer` sau đảo trước đây so khớp theo nội dung phương án, nên câu có 2 phương án trùng nội dung (Q-TIN-12F-MC-103, cả 4 phương án giống nhau) bị khớp nhầm phương án đầu tiên, lệch với lời giải đã đổi theo id. Đã đổi sang xác định theo id gốc, chỉ dùng nội dung làm dự phòng khi không tìm thấy id.
+- **Kiểm chứng:** chạy thử shuffle 3 lần trên toàn bộ 1.313 câu trong `sampleBank.ts`: TN 2.580/2.580 lượt có mẫu "Đáp án đúng" đều khớp `correctAnswer` mới, Đ/S 363/363 lượt đều khớp `tfItems` mới, đảo 2 lần liên tiếp vẫn đúng. Mã đề thi: 3.440/3.440 lượt kiểm tra đều khớp. `tsc --noEmit` OK, `npm run build` OK (10/10 static routes). Chưa kiểm chứng bằng mắt trên Vercel — cần push rồi rà lại trên web thật.
+- **Còn lại, KHÔNG thuộc phạm vi sửa này:** Q-TIN-12F-MC-103 vẫn không làm được vì cả 4 phương án giống hệt nhau (cần viết lại phương án, đã ghi trong báo cáo rà soát 30/11). Các lỗi kiến thức theo chuyên đề (11D MC-50, 10F PY-03, 12F MC-83...) vẫn chưa sửa.
+
 Cập nhật: 2026-11-16 — Thiết kế Bộ Trang Bìa Chuẩn Quy định Cuộc thi KHKT Quốc tế (Intel ISEF / ViSEF):
 - **Phát hành Bộ Trang Bìa KHKT (`TRANG_BIA_KE_HOACH_NGHIEN_CUU_SINO` & `TRANG_BIA_BAO_CAO_NGHIEN_CUU_SINO`)**:
   - Trang bìa Kế hoạch nghiên cứu (`.docx` & `.html`): Thiết kế chuẩn Mẫu 1A của Bộ GD&ĐT với khung viền hoa văn đôi nghệ thuật màu xanh Navy `#1E3A8A`, căn lề đóng gáy (30-20-20-20 mm), tiêu đề dự án nổi bật, hộp thông tin tác giả và giáo viên hướng dẫn, trang bìa lót có phân công nhiệm vụ và chữ ký phê duyệt của Ban Giám hiệu THPT Nguyễn Sinh Sắc.
