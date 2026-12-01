@@ -1,22 +1,22 @@
 "use client";
 
 import React, { useState } from "react";
-import Image from "next/image";
 import { useAuth } from "@/contexts/AuthContext";
 import { soundManager } from "@/lib/audioEffects";
-import { Lock, User, School, KeyRound, AlertCircle, Sparkles, BookOpen, GraduationCap } from "lucide-react";
 import { GoogleSignInModal } from "./GoogleSignInModal";
+import { GlassyLoginCard } from "./GlassyLoginCard";
 
+/**
+ * Cổng đăng nhập SINO — phong cách "Glassy Login" (nền tối, kính mờ, neon cyan).
+ * Chỉ đổi giao diện: logic đăng nhập (tài khoản do thầy cấp + Google) giữ nguyên.
+ */
 export const StudentLoginGate: React.FC = () => {
   const { login, loginWithGoogle } = useAuth();
-  const [username, setUsername] = useState("");
-  const [password, setPassword] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
   const [isGoogleModalOpen, setIsGoogleModalOpen] = useState(false);
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
+  const handleLogin = async (username: string, password: string, rememberMe: boolean) => {
     if (!username.trim() || !password.trim()) {
       soundManager.playError();
       setErrorMessage("Vui lòng điền đầy đủ Tên đăng nhập và Mật khẩu.");
@@ -26,7 +26,7 @@ export const StudentLoginGate: React.FC = () => {
     setIsLoading(true);
     setErrorMessage("");
 
-    const res = await login(username.trim(), password.trim());
+    const res = await login(username.trim(), password.trim(), rememberMe);
     setIsLoading(false);
 
     if (res.success) {
@@ -38,160 +38,41 @@ export const StudentLoginGate: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#e6ecf5] dark:bg-[#0f1319] flex flex-col justify-center items-center p-4 antialiased transition-colors duration-200">
-      <div className="w-full max-w-md bg-[#e6ecf5] dark:bg-[#181f2a] rounded-neu shadow-neu-flat border border-white/80 dark:border-slate-700/60 p-6 sm:p-8 space-y-6">
-        {/* Header SINO Brand & Logo */}
-        <div className="text-center space-y-2.5">
-          <div
-            className="w-20 h-20 mx-auto rounded-neu logo-badge flex items-center justify-center shadow-neu-flat dark:shadow-[0_0_20px_rgba(59,130,246,0.3)] border border-white/80 dark:border-blue-400/50 p-1.5 transition-transform hover:scale-105"
-            style={{ backgroundColor: "#ffffff" }}
-          >
-            <Image
-              src="/sino_logo.png"
-              alt="SINO Logo"
-              width={76}
-              height={76}
-              className="w-full h-full object-contain rounded-neu-sm mix-blend-multiply"
-              priority
-            />
-          </div>
-          <div className="space-y-1">
-            <div className="flex items-center justify-center gap-2">
-              <h1 className="text-2xl font-black text-slate-800 dark:text-white tracking-tight">
-                SINO
-              </h1>
-            </div>
-            <p className="text-xs font-black text-blue-700 dark:text-blue-400 tracking-tight">
-              Ôn thi thông minh, bứt phá điểm số
-            </p>
-            <p className="text-[11px] text-slate-500 dark:text-slate-400 font-medium">
-              Bản quyền thuộc về Ban quản lý dự án Khoa học kỹ thuật
-            </p>
-          </div>
-        </div>
-
-        {/* Lời nhắn hướng dẫn học sinh */}
-        <div className="p-3.5 rounded-neu-sm bg-blue-50/70 dark:bg-blue-950/40 border border-blue-200/70 dark:border-blue-800/60 text-[11px] leading-relaxed space-y-1.5 shadow-neu-flat-xs">
-          <div className="flex items-center gap-1.5 font-bold text-blue-900 dark:text-blue-300">
-            <BookOpen className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400 flex-shrink-0" />
-            <span className="font-extrabold text-blue-900 dark:text-blue-200">Hướng dẫn tham gia ôn luyện:</span>
-          </div>
-          <p className="text-slate-600 dark:text-slate-200 text-[11px] leading-relaxed">
-            Học sinh đăng nhập bằng tài khoản và mật khẩu do Thầy/Cô cấp để bắt đầu ôn luyện theo kế hoạch 35 tuần và lưu tiến trình bài làm theo thời gian thực.
-          </p>
-          <p className="text-slate-500 dark:text-slate-400 text-[10.5px]">
-            Đây là ứng dụng giáo dục nội bộ. Không thu phí, không yêu cầu thông tin ngân hàng, thanh toán hay CCCD.
-          </p>
-        </div>
-
-        {/* Thông báo lỗi nếu có */}
-        {errorMessage && (
-          <div className="p-3 rounded-neu-sm bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold flex items-start gap-2 shadow-neu-flat-xs animate-in slide-in-from-top-1">
-            <AlertCircle className="w-4 h-4 flex-shrink-0 mt-0.5 text-rose-600" />
-            <span>{errorMessage}</span>
-          </div>
-        )}
-
-        {/* Form đăng nhập dành riêng cho học sinh */}
-        <form onSubmit={handleSubmit} className="space-y-4">
-          <div className="space-y-1.5">
-            <label className="text-xs font-bold text-slate-700 dark:text-slate-200 px-1 flex items-center gap-1.5">
-              <User className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400" />
-              <span>Tên đăng nhập (Mã học sinh):</span>
-            </label>
-            <input
-              type="text"
-              value={username}
-              onChange={(e) => setUsername(e.target.value)}
-              placeholder="Nhập tên đăng nhập do Thầy cấp..."
-              autoCapitalize="none"
-              autoCorrect="off"
-              className="w-full px-3.5 py-2.5 rounded-neu-sm bg-[#e6ecf5] dark:bg-[#12161f] shadow-neu-inset text-sm text-slate-800 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 border border-transparent dark:border-slate-700/60 focus:outline-none focus:ring-2 focus:ring-blue-500/40"
-              autoFocus
-            />
-          </div>
-
-          <div className="space-y-1.5">
-            <label className="text-xs font-bold text-slate-700 dark:text-slate-200 px-1 flex items-center gap-1.5">
-              <Lock className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400" />
-              <span>Mật khẩu:</span>
-            </label>
-            <input
-              type="password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              placeholder="••••••••"
-              className="w-full px-3.5 py-2.5 rounded-neu-sm bg-[#e6ecf5] dark:bg-[#12161f] shadow-neu-inset text-sm text-slate-800 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 border border-transparent dark:border-slate-700/60 focus:outline-none focus:ring-2 focus:ring-blue-500/40"
-            />
-          </div>
-
-          <button
-            type="submit"
-            disabled={isLoading}
-            className="w-full py-3 rounded-neu font-bold text-sm text-white bg-blue-600 hover:bg-blue-700 shadow-neu-blue active:shadow-neu-blue-pressed transition flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
-          >
-            {isLoading ? (
-              <span className="inline-block animate-spin w-4 h-4 border-2 border-white border-t-transparent rounded-full" />
-            ) : (
-              <KeyRound className="w-4 h-4" />
-            )}
-            <span>{isLoading ? "Đang xác thực tài khoản..." : "Đăng Nhập Bằng Mật Khẩu"}</span>
-          </button>
-        </form>
-
-        {/* Divider */}
-        <div className="relative flex items-center justify-center my-3">
-          <div className="border-t border-slate-300 dark:border-slate-700/80 w-full" />
-          <span className="bg-[#e6ecf5] dark:bg-[#181f2a] px-3 text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider relative">
-            Hoặc
-          </span>
-        </div>
-
-        {/* Nút Đăng nhập bằng Google */}
-        <button
-          type="button"
-          onClick={() => {
-            soundManager.playClick();
-            setIsGoogleModalOpen(true);
-          }}
-          disabled={isLoading}
-          className="w-full py-2.5 px-4 rounded-neu font-bold text-xs text-slate-700 dark:text-slate-100 bg-white/90 hover:bg-white dark:bg-[#202734] dark:hover:bg-[#283244] shadow-neu-flat-xs active:shadow-neu-inset border border-slate-300/60 dark:border-slate-700 transition flex items-center justify-center gap-2.5 cursor-pointer"
-        >
-          <svg className="w-4 h-4" viewBox="0 0 24 24">
-            <path
-              fill="#4285F4"
-              d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"
-            />
-            <path
-              fill="#34A853"
-              d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.25v3.15C3.26 21.36 7.33 24 12 24z"
-            />
-            <path
-              fill="#FBBC05"
-              d="M5.28 14.27c-.25-.72-.38-1.49-.38-2.27s.13-1.55.38-2.27V6.58H1.25C.45 8.18 0 9.98 0 12s.45 3.82 1.25 5.42l4.03-3.15z"
-            />
-            <path
-              fill="#EA4335"
-              d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.33 0 3.26 2.64 1.25 6.58l4.03 3.15c.95-2.83 3.6-4.98 6.72-4.98z"
-            />
-          </svg>
-          <span className="text-slate-700 dark:text-slate-100 font-bold">Đăng Nhập Nhanh Bằng Tài Khoản Google</span>
-        </button>
-
-        {/* Modal Đăng nhập Google hiện đại */}
-        <GoogleSignInModal
-          isOpen={isGoogleModalOpen}
-          onClose={() => setIsGoogleModalOpen(false)}
-          onSuccess={async (data) => {
-            return await loginWithGoogle(data);
-          }}
-        />
-
-
+    <div className="min-h-screen relative overflow-hidden bg-[#05070f] flex flex-col justify-center items-center p-4 antialiased">
+      {/* Nền trang trí: quầng sáng mờ + lưới mờ */}
+      <div aria-hidden className="pointer-events-none absolute inset-0">
+        <div className="absolute -top-32 -left-32 w-96 h-96 rounded-full bg-cyan-500/25 blur-[120px]" />
+        <div className="absolute top-1/3 -right-24 w-80 h-80 rounded-full bg-blue-600/25 blur-[110px]" />
+        <div className="absolute -bottom-40 left-1/4 w-96 h-96 rounded-full bg-violet-600/20 blur-[130px]" />
+        <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:44px_44px] [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_75%)]" />
       </div>
 
+      <div className="relative z-10 w-full flex flex-col items-center space-y-5">
+        <GlassyLoginCard
+          isLoading={isLoading}
+          errorMessage={errorMessage}
+          onLogin={handleLogin}
+          onGoogleClick={() => setIsGoogleModalOpen(true)}
+        />
+
+        {/* Ghi chú ngắn cho học sinh */}
+        <p className="text-center text-[11px] leading-relaxed text-slate-400 max-w-md px-2">
+          Ứng dụng giáo dục nội bộ — Trường THPT Nguyễn Sinh Sắc. Không thu phí,
+          không yêu cầu thông tin ngân hàng, thanh toán hay CCCD.
+        </p>
+      </div>
+
+      {/* Modal Đăng nhập Google */}
+      <GoogleSignInModal
+        isOpen={isGoogleModalOpen}
+        onClose={() => setIsGoogleModalOpen(false)}
+        onSuccess={async (data) => {
+          return await loginWithGoogle(data);
+        }}
+      />
+
       {/* Footer nhỏ nhẹ */}
-      <footer className="mt-6 text-center text-[11px] text-slate-400 font-medium">
+      <footer className="relative z-10 mt-6 text-center text-[11px] text-slate-500 font-medium">
         © 2026 SINO • Ôn thi thông minh, bứt phá điểm số
       </footer>
     </div>

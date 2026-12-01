@@ -11,7 +11,7 @@ interface AuthContextType {
   isLoginModalOpen: boolean;
   openLoginModal: () => void;
   closeLoginModal: () => void;
-  login: (username: string, password: string) => Promise<{ success: boolean; message: string }>;
+  login: (username: string, password: string, rememberMe?: boolean) => Promise<{ success: boolean; message: string }>;
   loginWithGoogle: (data: {
     email: string;
     fullName?: string;
@@ -28,10 +28,12 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [isAuthLoading, setIsAuthLoading] = useState(true);
   const [isLoginModalOpen, setIsLoginModalOpen] = useState(false);
 
-  // Khôi phục phiên đăng nhập từ localStorage khi khởi động
+  // Khôi phục phiên đăng nhập từ localStorage (ghi nhớ) hoặc sessionStorage (phiên tạm)
   useEffect(() => {
     try {
-      const savedUser = localStorage.getItem("thpt_current_user");
+      const savedUser =
+        localStorage.getItem("thpt_current_user") ||
+        sessionStorage.getItem("thpt_current_user");
       if (savedUser) {
         const parsed: User = JSON.parse(savedUser);
         setUser(parsed);
@@ -43,7 +45,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
   }, []);
 
-  const login = async (username: string, password: string): Promise<{ success: boolean; message: string }> => {
+  const login = async (username: string, password: string, rememberMe: boolean = true): Promise<{ success: boolean; message: string }> => {
     try {
       const res = await fetch("/api/auth/login", {
         method: "POST",
@@ -57,7 +59,19 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       }
 
       setUser(data.user);
-      localStorage.setItem("thpt_current_user", JSON.stringify(data.user));
+      // Ghi nhớ đăng nhập: lưu lâu dài (localStorage) hoặc chỉ trong phiên (sessionStorage)
+      try {
+        localStorage.removeItem("thpt_current_user");
+        sessionStorage.removeItem("thpt_current_user");
+        const store = rememberMe ? localStorage : sessionStorage;
+        store.setItem("thpt_current_user", JSON.stringify(data.user));
+      } catch {
+        try {
+          localStorage.setItem("thpt_current_user", JSON.stringify(data.user));
+        } catch {
+          // Ignored
+        }
+      }
       setIsLoginModalOpen(false);
       return { success: true, message: data.message || "Đăng nhập thành công!" };
     } catch (error: any) {
@@ -95,6 +109,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const logout = () => {
     setUser(null);
     localStorage.removeItem("thpt_current_user");
+    sessionStorage.removeItem("thpt_current_user");
   };
 
   const openLoginModal = () => setIsLoginModalOpen(true);

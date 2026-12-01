@@ -502,3 +502,26 @@ git pull origin main
 Không đọc được số quota nền tảng từ repo. Checkpoint này ghi **trước khi hết** để phiên sau không mất ngữ cảnh rebase/conflict.
 
 Nếu phiên sau thấy `main` lệch remote: `git fetch` + `git log HEAD..origin/main` trước khi sửa bank.
+
+---
+
+## Cập nhật: 2026-12-01 — Trang đăng nhập phong cách "Glassy Login" (theo mẫu Facebook Reel Code XR)
+- **Giao diện mới**: `src/components/Auth/GlassyLoginCard.tsx` (mới) + viết lại `src/components/Auth/StudentLoginGate.tsx`.
+  Nền tối + quầng sáng cyan/blue/violet, thẻ kính mờ (backdrop-blur), nút gradient cyan→blue.
+  Mặt trước "Chào mừng trở lại": Tên đăng nhập + Mật khẩu (có hiện/ẩn), Ghi nhớ đăng nhập, Quên mật khẩu
+  (hiện hướng dẫn liên hệ giáo viên, không có luồng tự reset), nút Google (mở GoogleSignInModal cũ),
+  nút Apple (báo chưa hỗ trợ, không giả lập), link lật sang mặt sau.
+  Mặt sau "Nhận tài khoản mới": form Họ tên + Lớp + Email, gửi yêu cầu → lưu localStorage
+  `thpt_account_requests` + hiện xác nhận liên hệ thầy/cô (tài khoản vẫn do giáo viên cấp, KHÔNG tự tạo tài khoản).
+  Hiệu ứng lật dùng framer-motion (AnimatePresence, rotateY) + lucide-react (đã có sẵn).
+- **Logic giữ nguyên**: vẫn gọi `login()` / `loginWithGoogle()` của AuthContext, vẫn POST `/api/auth/login`
+  và `/api/auth/google`. Chỉ thêm tham số tùy chọn `rememberMe` cho `login()`: true → localStorage
+  (như cũ), false → sessionStorage; khôi phục phiên đọc cả hai, logout xóa cả hai.
+- **Phụ thuộc mới**: `framer-motion` 14.14.0 (`package.json` + `package-lock.json`).
+- **Kiểm chứng**: `tsc --noEmit` OK; `npm run build` OK; chạy `next start` thử: trang chủ 200,
+  POST `/api/auth/login` sai mật khẩu trả 401 đúng; chuỗi giao diện mới có trong bundle production.
+- **Lưu ý**: chạy server local làm `src/data/db/users.json` tự đổi (StorageAdapter hợp nhất user từ
+  Google Drive `ontn_users.json` vào file local) — đã trả file này về HEAD, KHÔNG đưa vào commit
+  đăng nhập. File này chứa tài khoản HS (kể cả mật khẩu) nên cân nhắc khi commit/push.
+- **Trạng thái**: CHƯA commit/push — chờ thầy xem thử rồi quyết định. MC-50 (`sampleBank.ts`) vẫn
+  giữ nguyên chưa commit, chờ thầy gửi nguyên văn câu 50 trong file .docx gốc.
