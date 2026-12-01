@@ -543,3 +543,122 @@ Nếu phiên sau thấy `main` lệch remote: `git fetch` + `git log HEAD..origi
   — đã trả về HEAD sau mỗi lần chạy thử, KHÔNG đưa vào commit.
 - **Trạng thái**: CHƯA commit/push (cả bản bỏ nút Apple và nút thống kê) — chờ thầy quyết.
   MC-50 (`sampleBank.ts`) vẫn giữ nguyên chưa commit.
+
+## Cập nhật: 2026-12-01 — Push 446595f + kết quả kiểm tra Vercel
+- **Push 446595f** lên main lúc ~10:30 (bỏ nút Apple + nút thống kê, 5 file). Local đã reset
+  về origin/main; chỉ còn `sampleBank.ts` sửa MC-50 chưa commit.
+- **Vercel vẫn chưa deploy**: buildId vẫn `VlCVManVTIK5EtaP2caNu` sau khi push, GitHub không
+  có check nào từ Vercel cho commit mới.
+- **Kiểm tra bằng trình duyệt ngày 01/12/2026**: repo ĐÃ nối GitHub từ 21/09/2026
+  (Settings → Git hiện "Connected Sep 21", nhánh production là main) — KHÔNG phải do chưa
+  nối. Trang Deployments chỉ có 3 deployment, mới nhất là 6b24413 ngày 16/11/2026
+  (Production, Ready). Lần push d3eaf44 ngày 30/11 KHÔNG tạo deployment tự động.
+  Tạo deployment tay (Create Deployment) bị chặn bởi lỗi "GitHub API rate limit exceeded",
+  thử lại 3 lần trong 25 phút (10:08, 10:19, 10:30) vẫn kẹt. KHÔNG bấm Redeploy trên
+  6b24413 vì chỉ deploy lại đúng commit cũ, không đưa bản sửa lên.
+- **Hướng xử lý tiếp theo**: chờ giới hạn GitHub API hết rồi bấm Create Deployment lại
+  (nếu chỉ ra Preview thì Promote to Production); nếu vẫn kẹt, kiểm tra cài đặt Vercel
+  GitHub App cho repo trong GitHub Settings → Integrations — có thể đó là lý do push
+  không kích hoạt deploy tự động. Cách chắc chắn nhất: Cách B (`git pull` + `vercel --prod`
+  trên máy thầy) — không phụ thuộc webhook GitHub.
+
+## Cập nhật: 2026-12-01 — Thử lại Create Deployment, lỗi mới về GitHub
+- **Thử lại Create Deployment lúc 10:40–10:55**: lỗi "GitHub API rate limit exceeded" ĐÃ HẾT
+  (10:46 Vercel nhận diện được nhánh main + commit mới nhất 446595f, nút "Deploy to
+  Production" hiện ra). Nhưng bấm "Deploy to Production" 4 lần (nhánh main và mã commit
+  446595f) đều thất bại với lỗi mới: "There is no GitHub account connected to this Vercel
+  account." — dù repo vẫn hiện "Connected Sep 21" và Account → Authentication vẫn hiện
+  GitHub đã nối là lythanhluan2021-del (Last used Nov 19).
+- **Kết luận**: quyền nối GitHub dùng để tạo deployment đã hết hạn/mất hiệu lực. Cần kết nối
+  lại GitHub trong Vercel (Account → Authentication, cần đăng nhập GitHub để xác nhận),
+  rồi thử lại Create Deployment với nhánh main/commit 446595f. Hoặc nhờ người đã nối repo
+  lúc đầu (các deployment trước ghi tác giả github/nagasurya) tạo deployment.
+- Production vẫn là 6b24413 (16/11/2026). Thầy nói không rành Cách B (CLI) nên chưa làm.
+
+## Ghi chú thêm: 2026-12-01 — Nhiệm vụ trình duyệt cũ (Cách A) kết thúc
+- Nhiệm vụ trình duyệt Cách A ban đầu (mở 09:59) đã kết thúc lúc ~11:02: vẫn kẹt ở lỗi
+  "GitHub API rate limit exceeded" trong các lần thử của riêng nhiệm vụ đó (10:38 nhánh
+  main, 11:01 SHA d3eaf44) — mâu thuẫn một phần với nhiệm vụ thử lại (f6aebfa3) vốn đã
+  qua được giới hạn lúc 10:46 và gặp lỗi "There is no GitHub account connected".
+  Hướng dự phòng nếu kết nối lại GitHub không xong: kiểm tra Vercel GitHub App cho repo
+  trong GitHub Settings → Applications, hoặc ngắt rồi nối lại repo trong Settings → Git
+  của Vercel. Hiện tại đang làm theo hướng kết nối lại GitHub (nhiệm vụ trên Chrome
+  của thầy), thầy đã đăng nhập GitHub xong lúc ~10:59.
+
+## Cập nhật: 2026-12-01 — Kết nối lại GitHub XONG, vẫn kẹt giới hạn API
+- **Kết nối lại GitHub ĐÃ XONG lúc ~11:01**: trang Account → Authentication hiện
+  "lythanhluan2021-del — Last used 18m ago" lúc 11:19 (trước đó là "Nov 19"). Lưu ý:
+  đăng nhập GitHub bằng mật khẩu lưu sẵn bị GitHub từ chối ("This account does not
+  support password sign-in"); thầy đã tự tiếp quản trình duyệt và bấm Authorize xong.
+  Repo vẫn "Connected Sep 21", không ngắt repo, không xóa deployment nào.
+- **Vẫn chưa deploy được 446595f**: lỗi "GitHub API rate limit exceeded" VẪN CÒN sau
+  khi nối lại (thử lúc ~11:18 với cả nhánh main lẫn mã commit 446595f). Đã dừng bấm
+  thử để khỏi làm giới hạn kéo dài. Production vẫn là 6b24413 (16/11/2026).
+- **Hướng tiếp theo**: chờ giới hạn hết rồi bấm Create Deployment lại đúng một lần,
+  hoặc dùng Cách B (`git pull` + `vercel --prod` trên máy thầy — không qua GitHub API
+  nên không bị giới hạn này chặn).
+
+## Cập nhật: 2026-12-01 — DEPLOY THÀNH CÔNG bằng Cách B (11:38)
+- **Deploy Cách B thành công**: thầy chạy trên máy thầy (D:\WEB-APP\OnTNTHPT):
+  `git pull` (32 file, về tới 446595f) → `npx vercel --prod` (cài Vercel CLI 68.0.0,
+  `vercel login` bằng email, chọn project on-tnthpt, kéo biến môi trường development
+  về `.env.local`) → "Ready in 6m", Production https://on-tnthpt.vercel.app
+  (deployment on-tnthpt-2ufanw0oh-lythanhluan2021-2348s-projects.vercel.app).
+- **Kiểm chứng live**: buildId đổi VlCVManVTIK5EtaP2caNu → mKkaXx6r0u5F_7bmaVtOr;
+  GET /api/public/stats trả {totalUsers: 30, totalStudents: 29, activeUsers: 30,
+  googleUsers: 6, officialUsers: 24, activeLast7Days: 1, totalAttempts: 15677}
+  — khớp số liệu local. Bản mới (sửa lỗi đảo đáp án + trang đăng nhập Glassy +
+  nút thống kê) ĐÃ LÊN WEB.
+- **Còn lại**: kiểm chứng trực quan sau khi đăng nhập Admin (trang đăng nhập mới,
+  nút thống kê, sửa lỗi đảo đáp án trong bài làm). Lưu ý: lần deploy Cách B đã kéo
+  biến môi trường về `.env.local` trên máy thầy — hữu ích khi kiểm tra kho Redis/Drive
+  cho vụ tài khoản Google không quản lý được.
+
+## Cập nhật: 2026-12-01 — Kiểm chứng trực quan bản mới trên web (11:43)
+- **Trang đăng nhập Glassy**: ĐÚNG mô tả — thẻ kính mờ nền tối, "Chào mừng trở lại",
+  ô tên đăng nhập + mật khẩu, "Ghi nhớ đăng nhập", "Quên mật khẩu?", nút Đăng nhập và
+  nút Google toàn chiều rộng, KHÔNG còn nút Apple.
+- **Nút thống kê**: bấm mở bảng 6 ô — lúc 11:43 hiện {30 Người dùng, 30 Đang hoạt
+  động, 1 Hoạt động 7 ngày qua, 6 Đăng nhập Google, 24 Tài khoản do thầy cấp,
+  15.680 Lượt làm bài}. Lượt làm bài tăng +3 so với lúc deploy (15.677) đúng bằng
+  3 câu làm kiểm tra ở bước 3 — số liệu đang chạy trực tiếp. Lưu ý: bảng hiện 6 ô
+  theo thiết kế, không có ô riêng "29 học sinh" (số này có trong API nhưng panel
+  không hiển thị) — thầy có thể yêu cầu đổi một ô thành "Học sinh".
+- **Sửa lỗi đảo đáp án**: ĐÃ KHỚP ở cả 3 câu 12A kiểm tra (chế độ "Đảo" bật): Câu 1
+  chọn C đúng, lời giải "Đáp án đúng: C."; Câu 2 chọn A sai có chủ ý, hệ thống tô
+  xanh B Honda, lời giải "Đáp án đúng: B."; Câu 3 chọn B đúng, lời giải "Đáp án
+  đúng: B.". Tiến độ 3/97, độ chính xác 67%. Không còn hiện tượng chọn đúng mà hệ
+  thống báo sai do chữ cái lời giải theo thứ tự gốc.
+- Trình duyệt đã đăng xuất Admin cuối phiên để kiểm tra bảng thống kê; đang ở trang
+  đăng nhập với bảng thống kê mở.
+
+## Cập nhật: 2026-12-01 — Bỏ tên trường ở chân trang đăng nhập
+- Thầy yêu cầu bỏ tên trường ở trang đăng nhập (ảnh chụp lúc 11:43). Đã sửa
+  `StudentLoginGate.tsx`: dòng ghi chú dưới nút thống kê đổi từ "Ứng dụng giáo dục
+  nội bộ — Trường THPT Nguyễn Sinh Sắc. Không thu phí, ..." thành "Ứng dụng giáo
+  dục nội bộ. Không thu phí, không yêu cầu thông tin ngân hàng, thanh toán hay
+  CCCD." tsc + build OK, CHƯA push — chờ thầy quyết (đẩy lên GitHub rồi deploy
+  lại bằng Cách B như lần trước).
+- Lưu ý: tên trường vẫn còn ở một số chỗ khác trong code (trang chính sau đăng nhập,
+  tiêu đề in đề thi, Python IDE, trang quản trị, tên file nguồn tiếng Anh) — chỉ
+  bỏ ở chân trang đăng nhập theo yêu cầu; thầy muốn bỏ thêm chỗ nào thì nói.
+
+## Cập nhật: 2026-12-01 — Sidebar mới kiểu "Curved Sidebar" (nền tối kính mờ tím)
+- Nguồn mẫu: Reel Facebook Code XR "Curved Sidebar" (đăng 15/11/2026) — video chỉ
+  demo, không kèm code, nên xây lại theo hình.
+- Thầy chọn phương án nền tối kính mờ tím (11:59). Đã viết lại `Sidebar.tsx`:
+  nền #17112e/95 + backdrop-blur, bo cong cạnh phải rounded-r-[2rem], quầng sáng tím;
+  thu gọn thành thanh icon rộng 80px trên máy tính (bấm nút thu gọn/mở rộng, nhớ
+  theo máy qua localStorage `sino_sidebar_collapsed`; trên điện thoại vẫn là drawer
+  mở rộng như cũ); khối hồ sơ (avatar Google hoặc chữ cái đầu tên, tên, lớp • mã HS,
+  chip Quản trị viên); chọn môn + tìm kiếm + cây bài học giữ nguyên logic, đổi sang
+  màu tối (10 màu nhấn theo tuần dùng class cố định cho nền tối); thẻ NOTICE đếm
+  ngược kỳ thi TN THPT 2027 (mặc định ngày thi 25/06/2027 — CHƯA xác minh lịch
+  chính thức, thầy báo lại nếu khác) + nhắc tiến độ ôn tập lấy từ API
+  /api/student/attempts?studentId=... (số câu hôm nay, tỉ lệ đúng, tổng số câu;
+  tự làm mới mỗi 5 phút; lỗi mạng thì chỉ hiện đếm ngược); đáy sidebar: Cài đặt
+  (bảng nhỏ với công tắc âm thanh hiệu ứng thật, qua soundManager) + Đăng xuất thật.
+- `page.tsx`: thêm state isSidebarCollapsed (nhớ localStorage), truyền xuống Sidebar;
+  lề nội dung đổi theo trạng thái: mở rộng md:pl-80, thu gọn md:pl-20, đóng md:pl-0.
+- tsc + build OK. CHƯA push, CHƯA deploy — chờ thầy quyết đẩy chung với bản bỏ tên
+  trường (StudentLoginGate.tsx) hay riêng.

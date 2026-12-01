@@ -62,6 +62,24 @@ export default function AppHome() {
   );
   const [activeTab, setActiveTab] = useState<"practice" | "analytics" | "theory" | "ide" | "web-ide" | "sql-ide">("practice");
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+  // Sidebar thu gọn thành thanh icon (nhớ theo máy, chỉ áp dụng trên máy tính)
+  const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(() => {
+    try {
+      return localStorage.getItem("sino_sidebar_collapsed") === "1";
+    } catch {
+      return false;
+    }
+  });
+  const toggleSidebarCollapsed = () => {
+    setIsSidebarCollapsed((prev) => {
+      try {
+        localStorage.setItem("sino_sidebar_collapsed", prev ? "0" : "1");
+      } catch {
+        // Bỏ qua lỗi ghi localStorage
+      }
+      return !prev;
+    });
+  };
   const [ideCodeToRun, setIdeCodeToRun] = useState<string | undefined>(undefined);
   const [isIdeDrawerOpen, setIsIdeDrawerOpen] = useState(false);
   const [ideDrawerCode, setIdeDrawerCode] = useState<string | undefined>(undefined);
@@ -917,12 +935,18 @@ export default function AppHome() {
         onSelectSubject={handleSelectSubject}
         selectedTopicId={selectedTopicId}
         onSelectTopic={handleSelectTopic}
+        isCollapsed={isSidebarCollapsed}
+        onToggleCollapsed={toggleSidebarCollapsed}
       />
 
       {/* Main Content Area */}
       <div
         className={`flex-1 flex flex-col transition-all duration-300 ${
-          isSidebarOpen ? "md:pl-80" : "md:pl-0"
+          isSidebarOpen
+            ? isSidebarCollapsed
+              ? "md:pl-20"
+              : "md:pl-80"
+            : "md:pl-0"
         }`}
       >
         {/* Header cho mobile & desktop */}

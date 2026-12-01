@@ -61,8 +61,8 @@ export const StudentLoginGate: React.FC = () => {
 
         {/* Ghi chú ngắn cho học sinh */}
         <p className="text-center text-[11px] leading-relaxed text-slate-400 max-w-md px-2">
-          Ứng dụng giáo dục nội bộ — Trường THPT Nguyễn Sinh Sắc. Không thu phí,
-          không yêu cầu thông tin ngân hàng, thanh toán hay CCCD.
+          Ứng dụng giáo dục nội bộ. Không thu phí, không yêu cầu thông tin ngân
+          hàng, thanh toán hay CCCD.
         </p>
       </div>
 
