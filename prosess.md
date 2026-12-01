@@ -709,3 +709,42 @@ Nếu phiên sau thấy `main` lệch remote: `git fetch` + `git log HEAD..origi
   nội dung md:pl-[21rem]/md:pl-24, chuyển động 500ms ease mượt.
 - tsc + build OK. CHƯA push, CHƯA deploy — chờ thầy duyệt đẩy lên GitHub rồi deploy
   lại bằng Cách B, sau đó kiểm chứng trực quan cùng thầy.
+
+## Cập nhật: 2026-12-01 — PUSH sidebar v2 (12:26)
+- **Đã PUSH lên GitHub**: commit `14d28d7` trên main (3 file: Sidebar.tsx,
+  page.tsx, prosess.md) — "feat(ui): sidebar v2 kinh trong suot, canh phai lom
+  cong, mo rong muot kieu Curved". Đã xác minh trên GitHub: HEAD main = 14d28d7.
+  Local đã reset về origin/main, sạch ngoại trừ sampleBank.ts (MC-50 vẫn giữ).
+- **CHƯA deploy**: web vẫn đang chạy bản 2f6b1e4 (sidebar v1). Thầy deploy lại bằng
+  Cách B (`git pull` + `npx vercel --prod` trên máy thầy, thư mục D:\WEB-APP\OnTNTHPT).
+  Sau deploy kiểm chứng trực quan cùng thầy: nền trong suốt, cạnh phải lõm cong,
+  thu gọn kính sáng + ô trắng, animation lò xo mượt.
+
+## Cập nhật: 2026-12-01 — DEPLOY sidebar v2 (12:29)
+- Thầy deploy bằng Cách B. Kiểm chứng live: buildId đổi wMC-_vObVzkp-xR3ODOXd →
+  cvQdVRU5tiEPsWaCihlak; API /api/public/stats vẫn trả số liệu thật; các dấu hiệu
+  v2 có trong bundle trang chính đã deploy: "sinoEdgeGlow" (viền phát sáng),
+  "258,300" (đường cong lõm), "sino_sidebar_collapsed" — code sidebar v2 ĐÃ LÊN WEB.
+- Còn lại: kiểm chứng trực quan sau khi đăng nhập Admin (nền trong suốt, cạnh phải
+  lõm cong, thu gọn kính sáng + ô trắng, animation lò xo mượt, Cài đặt/Đăng xuất
+  2 hàng dọc).
+
+## Cập nhật: 2026-12-01 — Sidebar v3: đồng bộ sáng/tối + chỉ còn cây bài học (chưa push)
+- Thầy phản hồi trên ảnh chụp v2: (1) sidebar nền vẫn tối trong khi thầy đang dùng
+  giao diện sáng; (2) bỏ nhắc nhở, Cài đặt, Đăng xuất khỏi sidebar để thấy trọn vẹn
+  cây bài học; (3) bỏ luôn khối thông tin "Lý Thành Luân (Quản trị viên...)".
+- Đã sửa trong `src/components/Layout/Sidebar.tsx`:
+  - Đồng bộ sáng/tối: nền sidebar theo đúng chế độ của app (ThemeContext, class
+    `dark` trên <html>). Giao diện sáng: kính trắng trong suốt, chữ xám đậm, nhấn
+    tím; giao diện tối: giữ kính tím tối như v2. Thu gọn cũng đổi theo chế độ.
+    Màu nhấn theo tuần có thêm bản sáng (`badgeTextLight`, `activeTextLight`).
+  - Bỏ khỏi sidebar: khối hồ sơ, thẻ NOTICE (đếm ngược ngày thi + tiến độ ôn tập),
+    Cài đặt + Đăng xuất, dòng "Hệ thống tự động đồng bộ", chuông NOTICE ở thanh thu gọn.
+    Không mất chức năng: tên + Quản trị viên + Đăng xuất đã có trong menu hồ sơ ở
+    thanh tiêu đề (Header.tsx); nút bật/tắt âm thanh cũng đã có trên thanh tiêu đề.
+  - Cây bài học chiếm toàn bộ chiều cao sidebar (flex-1). Đường cong cạnh phải
+    nông hơn (điểm lõm 258 → ~285) + lề phải nội dung 40px để chữ không bị cắt
+    ở giữa như ảnh chụp v2.
+  - Lưu ý: đếm ngược ngày thi 25/06/2027 không còn hiển thị ở sidebar nữa (đã bỏ
+    cùng thẻ NOTICE); ngày thi vẫn là giả định chưa xác minh lịch chính thức.
+- tsc + build OK. Chờ push (Sidebar.tsx + prosess.md, KHÔNG sampleBank.ts MC-50).
