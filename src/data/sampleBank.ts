@@ -52,8 +52,8 @@ export const INITIAL_SUBJECTS: Subject[] = [
         "name": "Chuyên đề 11D, 12D: Đạo đức, pháp luật & văn hóa số",
         "subjectId": "tin-hoc-12",
         "chapter": "Chủ đề 3: Đạo đức, pháp luật & văn hoá số (Tuần 11)",
-        "totalQuestions": 73,
-        "mcCount": 58,
+        "totalQuestions": 72,
+        "mcCount": 57,
         "tfCount": 15,
         "hasTheory": true
       },
@@ -8226,7 +8226,7 @@ export const INITIAL_QUESTIONS: Question[] = [
     "chapterName": "Chủ đề 3: Đạo đức, pháp luật & văn hoá số (Tuần 11)",
     "difficulty": "NhanBiet",
     "type": "multiple_choice",
-    "content": "Phương thức nào dưới đây là giao tiếp đồng bộ?",
+    "content": "Trong các cách giao tiếp sau đây, đâu KHÔNG phải là giao tiếp qua không gian mạng.",
     "options": [
       {
         "id": "A",
@@ -8234,15 +8234,15 @@ export const INITIAL_QUESTIONS: Question[] = [
       },
       {
         "id": "B",
-        "content": "Gửi thư điện tử."
+        "content": "Gọi điện qua Zalo."
       },
       {
         "id": "C",
-        "content": "Đăng bài trên diễn đàn."
+        "content": "Gọi điện qua Skype."
       },
       {
         "id": "D",
-        "content": "Để lại lời nhắn."
+        "content": "Nhắn tin trên Messenger."
       }
     ],
     "correctAnswer": "A",
@@ -8251,7 +8251,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Xác định từ khóa chính trong câu hỏi (Ví dụ: 'Phishing', 'Văn hóa ứng xử', 'Ưu điểm', 'Quyết định 874/QĐ-BTTTT') để loại trừ các phương án sai.",
       "level3_steps": "Đối chiếu nội dung câu hỏi với chuẩn mực đạo đức, quy tắc pháp luật và bài học Chuyên đề 11D, 12D để chọn đáp án chính xác nhất."
     },
-    "explanation": "Đáp án A. Gọi điện thoại (hoặc gọi video) yêu cầu hai bên cùng tham gia tương tác trực tiếp tại một thời điểm nên là giao tiếp đồng bộ.",
+    "explanation": "Đáp án A. Gọi điện thoại qua mạng điện thoại truyền thống không phải là giao tiếp qua không gian mạng; Zalo, Skype và Messenger đều là các ứng dụng giao tiếp trên Internet.",
     "sourceDocTitle": "Chuyên đề 11D, 12D - DD, VH, PL TRONG MT SO.docx (Google Drive)"
   },
   {
@@ -9728,42 +9728,6 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level3_steps": "Đối chiếu nội dung câu hỏi với chuẩn mực đạo đức, quy tắc pháp luật và bài học Chuyên đề 11D, 12D để chọn đáp án chính xác nhất."
     },
     "explanation": "Đáp án B. Để tránh bị xâm phạm đời tư, người dùng chỉ nên cung cấp thông tin thực sự cần thiết và kích hoạt các chế độ bảo mật, xác thực 2 lớp.",
-    "sourceDocTitle": "Chuyên đề 11D, 12D - DD, VH, PL TRONG MT SO.docx (Google Drive)"
-  },
-  {
-    "id": "Q-TIN-11D12D-MC-49",
-    "subjectId": "tin-hoc-12",
-    "topicId": "tin-dao-duc-phap-luat-so",
-    "topicName": "Chuyên đề 11D, 12D: Đạo đức, pháp luật & văn hóa số",
-    "chapterName": "Chủ đề 3: Đạo đức, pháp luật & văn hoá số (Tuần 11)",
-    "difficulty": "ThongHieu",
-    "type": "multiple_choice",
-    "content": "Theo Quyết định số 874/QĐ-BTTTT ngày 17 tháng 6 năm 2021, văn bản nào dưới đây được Bộ Thông tin và Truyền thông ban hành có liên quan đến việc trao đổi thông tin trong không gian mạng?",
-    "options": [
-      {
-        "id": "A",
-        "content": "Bộ luật về An ninh mạng."
-      },
-      {
-        "id": "B",
-        "content": "Bộ quy tắc ứng xử trên mạng xã hội."
-      },
-      {
-        "id": "C",
-        "content": "Bộ quy tắc giao tiếp trên không gian mạng."
-      },
-      {
-        "id": "D",
-        "content": "Bộ quy tắc bảo đảm an ninh mạng."
-      }
-    ],
-    "correctAnswer": "B",
-    "hints": {
-      "level1_concept": "Nhớ lại kiến thức về văn hóa ứng xử, phòng chống lừa đảo mạng hoặc ưu/nhược điểm của giao tiếp trực tuyến.",
-      "level2_formula": "Xác định từ khóa chính trong câu hỏi (Ví dụ: 'Phishing', 'Văn hóa ứng xử', 'Ưu điểm', 'Quyết định 874/QĐ-BTTTT') để loại trừ các phương án sai.",
-      "level3_steps": "Đối chiếu nội dung câu hỏi với chuẩn mực đạo đức, quy tắc pháp luật và bài học Chuyên đề 11D, 12D để chọn đáp án chính xác nhất."
-    },
-    "explanation": "Đáp án B. Văn bản chính thức do Bộ Thông tin và Truyền thông ban hành ngày 17/6/2021 là \"Bộ quy tắc ứng xử trên mạng xã hội\".",
     "sourceDocTitle": "Chuyên đề 11D, 12D - DD, VH, PL TRONG MT SO.docx (Google Drive)"
   },
   {
