@@ -905,3 +905,10 @@ Nếu phiên sau thấy `main` lệch remote: `git fetch` + `git log HEAD..origi
   tab kết quả giữ mở để thầy đối chiếu ảnh i4/i9.
 - Còn lại: kiểm chứng trực quan header gọn + thanh nổi trên máy tính của thầy
   (tải lại trang rồi xem).
+
+## Cập nhật: 2026-12-01 — SỬA XONG chuyên đề 12A (chờ push + deploy)
+- Thầy chỉ đạo 14:50: sửa từng chuyên đề, xong phần nào phải hoàn hảo mới sang phần khác; sau đó tạo bộ skill cập nhật qua Drive.
+- Đã sửa 12A theo báo cáo `~/workspace/bao-cao-ra-soat-toan-bo.md` (mục 12A §7): MC-051 viết lại (stem "Xe tự lái nhận biết các vật xung quanh thông qua gì?", đáp án A "Các cảm biến gắn trên xe." — đúng lý thuyết mục 1.1 trong đề gốc; 3 phương án sai rõ ràng); MC-018 C + MC-026 B "NAS A." → "NASA."; MC-071 bỏ "Câu13." ở stem + B "Kiếm tra" → "Kiểm tra"; MC-078 D bỏ " 2."; TF-013 ý b "lớp họ" → "lớp học."; MC-010 B "đẩu vào" → "đầu vào"; MC-013/MC-021 stem bỏ "xử lí ngôn ngữ tự nhiên và" (chỉ còn thị giác máy tính, đáp án D giữ nguyên); XÓA 2 câu trùng MC-025 (= MC-008) và MC-074 (= MC-010). Đếm lại: 95 câu (77 MC + 18 TF); topic def 95/77/18; weeklyPlan Tuần 7 totalTargetQuestions 97 → 95.
+- KHÔNG đổi (ranh giới, cần đối chiếu SGK): MC-038 (C không nằm trong 5 đặc trưng của lý thuyết — giữ nguyên, phù hợp lý thuyết), MC-062 (Siri), Asimo MC-017/018/026 (lý thuyết không nhắc Asimo), TF-003 ý b, TF-017 ý a, MC-073.
+- Kiểm chứng: tải lại 12A.docx từ Drive (65.509 byte, khớp báo cáo), đối chiếu lại 6/6 mục sửa với đề gốc đều khớp; tsc + build OK. 12A KHÔNG có câu nào phụ thuộc hình ảnh.
+- questions12a.ts là file chết (không import ở đâu) — chỉ sửa sampleBank.ts; ghi chú cho bộ skill sau này.

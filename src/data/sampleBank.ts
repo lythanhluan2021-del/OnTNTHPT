@@ -22,8 +22,8 @@ export const INITIAL_SUBJECTS: Subject[] = [
         "name": "Chuyên đề 12A: Giới thiệu Trí tuệ Nhân tạo",
         "subjectId": "tin-hoc-12",
         "chapter": "Chủ đề 1: Giới thiệu Trí tuệ nhân tạo (Tuần 7)",
-        "totalQuestions": 97,
-        "mcCount": 79,
+        "totalQuestions": 95,
+        "mcCount": 77,
         "tfCount": 18,
         "hasTheory": true
       },
@@ -18692,7 +18692,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       },
       {
         "id": "B",
-        "content": "Cảm nhận và hiểu biết môi trường thông qua các cảm biến và thiết bị đẩu vào."
+        "content": "Cảm nhận và hiểu biết môi trường thông qua các cảm biến và thiết bị đầu vào."
       },
       {
         "id": "C",
@@ -18795,7 +18795,7 @@ export const INITIAL_QUESTIONS: Question[] = [
     "chapterName": "Chủ đề 1: Giới thiệu Trí tuệ nhân tạo (Tuần 7)",
     "difficulty": "NhanBiet",
     "type": "multiple_choice",
-    "content": "Hệ thống nào dưới đây là một thành tựu của xử lí ngôn ngữ tự nhiên và thị giác máy tính?",
+    "content": "Hệ thống nào dưới đây là một thành tựu của thị giác máy tính?",
     "options": [
       {
         "id": "A",
@@ -18992,7 +18992,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       },
       {
         "id": "C",
-        "content": "NAS A."
+        "content": "NASA."
       },
       {
         "id": "D",
@@ -19091,7 +19091,7 @@ export const INITIAL_QUESTIONS: Question[] = [
     "chapterName": "Chủ đề 1: Giới thiệu Trí tuệ nhân tạo (Tuần 7)",
     "difficulty": "NhanBiet",
     "type": "multiple_choice",
-    "content": "Một thành tựu của xử lí ngôn ngữ tự nhiên và thị giác máy tính là",
+    "content": "Một thành tựu của thị giác máy tính là",
     "options": [
       {
         "id": "A",
@@ -19232,43 +19232,6 @@ export const INITIAL_QUESTIONS: Question[] = [
     "sourceDocTitle": "Chuyên đề 12A. Giới thiệu trí tuệ nhân tạo (Google Drive)"
   },
   {
-    "id": "Q-TIN-12A-MC-025",
-    "subjectId": "tin-hoc-12",
-    "topicId": "tin-ai-tri-tue-nhan-tao",
-    "topicName": "Chuyên đề 12A: Giới thiệu Trí tuệ Nhân tạo",
-    "chapterName": "Chủ đề 1: Giới thiệu Trí tuệ nhân tạo (Tuần 7)",
-    "difficulty": "NhanBiet",
-    "type": "multiple_choice",
-    "content": "Hệ thống nào dưới đây KHÔNG được coi là hệ thống có ứng dụng AI?",
-    "options": [
-      {
-        "id": "A",
-        "content": "Google Translate."
-      },
-      {
-        "id": "B",
-        "content": "Dây chuyền lắp ráp tự động."
-      },
-      {
-        "id": "C",
-        "content": "Chat GPT."
-      },
-      {
-        "id": "D",
-        "content": "Dự báo thời tiết."
-      }
-    ],
-    "correctAnswer": "B",
-    "hints": {
-      "level1_concept": "Xác định các khái niệm, đặc trưng (học, suy luận, nhận thức, ngôn ngữ) và phân loại AI hẹp/AI tổng quát trong chương trình Tin học 12.",
-      "level2_formula": "Đối chiếu từng lựa chọn với mốc lịch sử (Dartmouth 1956), ứng dụng điển hình (MYCIN, ChatGPT, trợ lí ảo) và lĩnh vực nghiên cứu AI.",
-      "level3_steps": "Loại trừ phương án sai về khái niệm hoặc ví dụ, rồi chọn phương án khớp nhất với giả thiết đề bài."
-    },
-    "explanation": "Đáp án đúng: B. Câu hỏi bóc tách từ tài liệu \"Chuyên đề 12A. Giới thiệu trí tuệ nhân tạo (Google Drive)\", đáp án lấy theo phần gạch chân / đáp án trong đề.",
-    "sourceDocId": "1Gvs7Qdapo7gM6fx-8OSRjJ8fPbFUltZ7",
-    "sourceDocTitle": "Chuyên đề 12A. Giới thiệu trí tuệ nhân tạo (Google Drive)"
-  },
-  {
     "id": "Q-TIN-12A-MC-026",
     "subjectId": "tin-hoc-12",
     "topicId": "tin-ai-tri-tue-nhan-tao",
@@ -19284,7 +19247,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       },
       {
         "id": "B",
-        "content": "NAS A."
+        "content": "NASA."
       },
       {
         "id": "C",
@@ -20201,32 +20164,32 @@ export const INITIAL_QUESTIONS: Question[] = [
     "chapterName": "Chủ đề 1: Giới thiệu Trí tuệ nhân tạo (Tuần 7)",
     "difficulty": "ThongHieu",
     "type": "multiple_choice",
-    "content": "Máy tính điều khiển xe tự lái như thế nào?",
+    "content": "Xe tự lái nhận biết các vật xung quanh thông qua gì?",
     "options": [
       {
         "id": "A",
-        "content": "Sử dụng cảm biến lidar và camera để phát hiện và nhận biết xe xung quanh, các chướng ngại vật, biển báo giao thông và người đi bộ trên đường."
+        "content": "Các cảm biến gắn trên xe."
       },
       {
         "id": "B",
-        "content": "Sử dụng cảm biến radar và siêu âm để phát hiện và nhận biết xe xung quanh, các chướng ngại vật, biển báo giao thông và người đi bộ trên đường."
+        "content": "Người lái quan sát và điều khiển bằng tay."
       },
       {
         "id": "C",
-        "content": "Sử dụng cảm biến siêu âm và lidar để phát hiện và nhận biết xe xung quanh, các chướng ngại vật, biển báo giao thông và người đi bộ trên đường."
+        "content": "Bản đồ giấy và biển chỉ dẫn ven đường."
       },
       {
         "id": "D",
-        "content": "Sử dụng cảm biến radar và camera để phát hiện và nhận biết xe xung quanh, các chướng ngại vật, biển báo giao thông và người đi bộ trên đường."
+        "content": "Tín hiệu điều khiển từ xa của trung tâm giao thông."
       }
     ],
-    "correctAnswer": "D",
+    "correctAnswer": "A",
     "hints": {
       "level1_concept": "Xác định các khái niệm, đặc trưng (học, suy luận, nhận thức, ngôn ngữ) và phân loại AI hẹp/AI tổng quát trong chương trình Tin học 12.",
       "level2_formula": "Đối chiếu từng lựa chọn với mốc lịch sử (Dartmouth 1956), ứng dụng điển hình (MYCIN, ChatGPT, trợ lí ảo) và lĩnh vực nghiên cứu AI.",
       "level3_steps": "Loại trừ phương án sai về khái niệm hoặc ví dụ, rồi chọn phương án khớp nhất với giả thiết đề bài."
     },
-    "explanation": "Đáp án đúng: D. Câu hỏi bóc tách từ tài liệu \"Chuyên đề 12A. Giới thiệu trí tuệ nhân tạo (Google Drive)\", đáp án lấy theo phần gạch chân / đáp án trong đề.",
+    "explanation": "Đáp án đúng: A. Theo lý thuyết mục 1.1, xe tự lái nhận biết các vật xung quanh thông qua các cảm biến gắn trên xe (lidar, radar, camera và siêu âm phối hợp với nhau). Câu hỏi bóc tách từ tài liệu \"Chuyên đề 12A. Giới thiệu trí tuệ nhân tạo (Google Drive)\", đáp án lấy theo phần gạch chân / đáp án trong đề.",
     "sourceDocId": "1Gvs7Qdapo7gM6fx-8OSRjJ8fPbFUltZ7",
     "sourceDocTitle": "Chuyên đề 12A. Giới thiệu trí tuệ nhân tạo (Google Drive)"
   },
@@ -20941,7 +20904,7 @@ export const INITIAL_QUESTIONS: Question[] = [
     "chapterName": "Chủ đề 1: Giới thiệu Trí tuệ nhân tạo (Tuần 7)",
     "difficulty": "VanDung",
     "type": "multiple_choice",
-    "content": "Câu13. Phương án nào sau đây KHÔNG phải là ứng dụng của AI trong lĩnh vực sản xuất?",
+    "content": "Phương án nào sau đây KHÔNG phải là ứng dụng của AI trong lĩnh vực sản xuất?",
     "options": [
       {
         "id": "A",
@@ -20949,7 +20912,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       },
       {
         "id": "B",
-        "content": "Kiếm tra chất lượng sản phẩm."
+        "content": "Kiểm tra chất lượng sản phẩm."
       },
       {
         "id": "C",
@@ -21041,43 +21004,6 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level3_steps": "Loại trừ phương án sai về khái niệm hoặc ví dụ, rồi chọn phương án khớp nhất với giả thiết đề bài."
     },
     "explanation": "Đáp án đúng: A. Câu hỏi bóc tách từ tài liệu \"Chuyên đề 12A. Giới thiệu trí tuệ nhân tạo (Google Drive)\", đáp án lấy theo phần gạch chân / đáp án trong đề.",
-    "sourceDocId": "1Gvs7Qdapo7gM6fx-8OSRjJ8fPbFUltZ7",
-    "sourceDocTitle": "Chuyên đề 12A. Giới thiệu trí tuệ nhân tạo (Google Drive)"
-  },
-  {
-    "id": "Q-TIN-12A-MC-074",
-    "subjectId": "tin-hoc-12",
-    "topicId": "tin-ai-tri-tue-nhan-tao",
-    "topicName": "Chuyên đề 12A: Giới thiệu Trí tuệ Nhân tạo",
-    "chapterName": "Chủ đề 1: Giới thiệu Trí tuệ nhân tạo (Tuần 7)",
-    "difficulty": "VanDung",
-    "type": "multiple_choice",
-    "content": "Phương án nào dưới đây nêu đúng về khả năng suy luận của AI?",
-    "options": [
-      {
-        "id": "A",
-        "content": "Trích xuất thông tin từ dữ liệu để học và tích lũy kiến thức."
-      },
-      {
-        "id": "B",
-        "content": "Cảm nhận và hiểu biết về môi trường thông qua các cảm biến và thiết bị đầu vào."
-      },
-      {
-        "id": "C",
-        "content": "Vận dụng logic và tri thức để đưa ra quyết định hoặc kết luận."
-      },
-      {
-        "id": "D",
-        "content": "Tìm ra cách giải quyết các tình huống phức tạp dựa trên thông tin và tri thức."
-      }
-    ],
-    "correctAnswer": "C",
-    "hints": {
-      "level1_concept": "Xác định các khái niệm, đặc trưng (học, suy luận, nhận thức, ngôn ngữ) và phân loại AI hẹp/AI tổng quát trong chương trình Tin học 12.",
-      "level2_formula": "Đối chiếu từng lựa chọn với mốc lịch sử (Dartmouth 1956), ứng dụng điển hình (MYCIN, ChatGPT, trợ lí ảo) và lĩnh vực nghiên cứu AI.",
-      "level3_steps": "Loại trừ phương án sai về khái niệm hoặc ví dụ, rồi chọn phương án khớp nhất với giả thiết đề bài."
-    },
-    "explanation": "Đáp án đúng: C. Câu hỏi bóc tách từ tài liệu \"Chuyên đề 12A. Giới thiệu trí tuệ nhân tạo (Google Drive)\", đáp án lấy theo phần gạch chân / đáp án trong đề.",
     "sourceDocId": "1Gvs7Qdapo7gM6fx-8OSRjJ8fPbFUltZ7",
     "sourceDocTitle": "Chuyên đề 12A. Giới thiệu trí tuệ nhân tạo (Google Drive)"
   },
@@ -21216,7 +21142,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       },
       {
         "id": "D",
-        "content": "Khả năng giải quyết vấn đề. 2."
+        "content": "Khả năng giải quyết vấn đề."
       }
     ],
     "correctAnswer": "C",
@@ -21726,7 +21652,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       },
       {
         "id": "b",
-        "content": "AI thay thế hoàn toàn vai trò của giáo viên trong lớp họ",
+        "content": "AI thay thế hoàn toàn vai trò của giáo viên trong lớp học.",
         "correctAnswer": false
       },
       {
