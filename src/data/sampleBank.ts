@@ -32,8 +32,8 @@ export const INITIAL_SUBJECTS: Subject[] = [
         "name": "Bài 3: Một số thiết bị Mạng thông dụng",
         "subjectId": "tin-hoc-12",
         "chapter": "Chủ đề 2: Mạng máy tính và Internet (Tuần 8 – 10)",
-        "totalQuestions": 274,
-        "mcCount": 224,
+        "totalQuestions": 273,
+        "mcCount": 223,
         "tfCount": 50,
         "hasTheory": true
       },
@@ -22025,43 +22025,6 @@ export const INITIAL_QUESTIONS: Question[] = [
     "sourceDocTitle": "Chuyên đề 12B. Kết nối mạng (Google Drive)"
   },
   {
-    "id": "Q-TIN-12B-MC-006",
-    "subjectId": "tin-hoc-12",
-    "topicId": "tin-cd3-thiet-bi-mang",
-    "topicName": "Bài 3: Một số thiết bị Mạng thông dụng",
-    "chapterName": "Chủ đề 2: Mạng máy tính và Internet (Tuần 8 – 10)",
-    "difficulty": "ThongHieu",
-    "type": "multiple_choice",
-    "content": "Đâu không phải là ưu điểm của mạng không dây?",
-    "options": [
-      {
-        "id": "A",
-        "content": "Kết nối nhanh chóng, tiện lợi, dễ dàng thêm thiết bị mới."
-      },
-      {
-        "id": "B",
-        "content": "Tín hiệu mạng ổn định, không bị ảnh hưởng bởi yếu tố thời tiết."
-      },
-      {
-        "id": "C",
-        "content": "Không cần dây cáp"
-      },
-      {
-        "id": "D",
-        "content": "Không hạn chế số lượng thiết bị kết nối."
-      }
-    ],
-    "correctAnswer": "B",
-    "hints": {
-      "level1_concept": "Nhớ lại chức năng của các thiết bị mạng thông dụng: Hub, Switch, Router, Modem, Access Point và phạm vi mạng LAN/WAN/WLAN.",
-      "level2_formula": "Đối chiếu từng lựa chọn với vai trò thật của thiết bị: Switch chuyển theo MAC, Router định tuyến theo IP, Modem điều chế/giải điều chế tín hiệu.",
-      "level3_steps": "Loại trừ phương án sai về phạm vi mạng, tầng OSI hoặc chức năng thiết bị, rồi chọn phương án khớp nhất với giả thiết đề bài."
-    },
-    "explanation": "Đáp án đúng: B. Câu hỏi bóc tách từ tài liệu \"Chuyên đề 12B. Kết nối mạng (Google Drive)\", đáp án lấy theo phần gạch chân / đáp án trong đề.",
-    "sourceDocId": "1z1po2n3jrSVv-yrsBSr1fJIxubNiM_mr",
-    "sourceDocTitle": "Chuyên đề 12B. Kết nối mạng (Google Drive)"
-  },
-  {
     "id": "Q-TIN-12B-MC-007",
     "subjectId": "tin-hoc-12",
     "topicId": "tin-cd3-thiet-bi-mang",
@@ -22118,7 +22081,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       },
       {
         "id": "C",
-        "content": "iCoud."
+        "content": "iCloud."
       },
       {
         "id": "D",
@@ -24655,7 +24618,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       {
         "id": "c",
         "content": "Để máy tính trong LAN có thể kết nối với Internet ta cần kết nối cáp từ máy tính với mạng Internet.",
-        "correctAnswer": true
+        "correctAnswer": false
       },
       {
         "id": "d",
@@ -24668,7 +24631,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Xét từng mệnh đề a, b, c, d: phát biểu tuyệt đối hoặc nhầm chức năng thiết bị thường là Sai.",
       "level3_steps": "Đối chiếu từng ý với kiến thức Bài 3 / Chuyên đề 12B để đánh dấu Đúng hoặc Sai."
     },
-    "explanation": "Đáp án chi tiết từng mệnh đề:\n- Ý a) : Đúng\n- Ý b) : Sai\n- Ý c) : Đúng\n- Ý d) : Đúng",
+    "explanation": "Đáp án chi tiết từng mệnh đề:\n- Ý a) : Đúng\n- Ý b) : Sai\n- Ý c) : Sai\n- Ý d) : Đúng",
     "sourceDocId": "1z1po2n3jrSVv-yrsBSr1fJIxubNiM_mr",
     "sourceDocTitle": "Chuyên đề 12B. Kết nối mạng (Google Drive)"
   },
