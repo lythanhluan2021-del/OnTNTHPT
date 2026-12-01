@@ -854,3 +854,38 @@ Nếu phiên sau thấy `main` lệch remote: `git fetch` + `git log HEAD..origi
     dưới chân che. Trên máy tính không đổi gì.
 - tsc + build OK. Chờ push (Sidebar.tsx, Header.tsx, BottomNav.tsx, page.tsx,
   prosess.md — KHÔNG sampleBank.ts MC-50), sau đó kích hoạt Deploy Hook.
+
+## Cập nhật: 2026-12-01 — PUSH + DEPLOY hover theo chương + tối ưu điện thoại (13:1x)
+- **Đã PUSH lên GitHub**: commit `1a0bde0` trên main (5 file: Sidebar.tsx,
+  Header.tsx, BottomNav.tsx mới, page.tsx, prosess.md) — "feat(ui): hover doi
+  mau theo tung chuong + toi uu giao dien dien thoai (BottomNav)". Local đã
+  reset về origin/main, sạch ngoại trừ sampleBank.ts (MC-50 vẫn giữ).
+- **Đã DEPLOY tự động bằng Deploy Hook**: POST hook, job PENDING; buildId đổi
+  zV3jXzwvNlF6vEvNIlWGu → lNYp3VKkssRg6uOFANdI6. Kiểm chứng trong bundle live:
+  có "hover:bg-sky-400/10" và "hover:bg-emerald-400/10" (hover theo màu chương)
+  và "Thi Thử" (thanh điều hướng dưới chân) — cả hai ĐÃ LÊN WEB. Thầy không cần
+  gõ lệnh gì.
+- Còn lại: kiểm chứng trực quan cùng thầy — hover màu theo chương trên máy tính,
+  và giao diện điện thoại (nút Đóng sidebar, thanh tiêu đề gọn, thanh dưới chân)
+  trên điện thoại thật của thầy.
+
+## Cập nhật: 2026-12-01 — Gọn header máy tính giống điện thoại (13:38)
+- Thầy phản hồi lúc 13:37: "trên header vẫn còn rất nhiều nút đó, chưa thay
+  đổi" — đúng là header máy tính vẫn giữ nguyên theo kế hoạch cũ (chỉ gọn trên
+  điện thoại). Thầy duyệt làm gọn header máy tính giống điện thoại.
+- Đã sửa:
+  - `Header.tsx`: nhóm nút chuyển tab (âm thanh, sáng/tối, lý thuyết, luyện
+    tập, IDE, thống kê) ẩn hẳn trên mọi màn hình (BottomNav đã đảm nhận chuyển
+    tab); hai hàng Âm thanh + Giao diện trong menu avatar hiện trên mọi màn
+    hình (trước đây chỉ hiện trên điện thoại). Header giờ chỉ còn nút menu +
+    logo SINO + tên môn/chuyên đề + nút Thi Thử + avatar.
+  - `BottomNav.tsx`: hiện cả trên máy tính, dạng thanh nổi ngắn ở giữa đáy màn
+    hình (rộng 28rem, bo tròn, có bóng; trên điện thoại vẫn là thanh tràn đáy
+    như cũ). 5 mục không đổi.
+  - `page.tsx`: khoảng trống cuối trang áp dụng cả trên máy tính (h-20,
+    md:h-24) để nội dung không bị thanh nổi che; BottomNav vẫn ẩn khi đang làm
+    bài (thanh Kiểm Tra Đáp Án hiện thay).
+  - `Sidebar.tsx`: cây bài học thêm khoảng trống dưới md:pb-24 để bài cuối
+    cuộn lên khỏi vùng thanh nổi trên màn hình hẹp.
+- tsc + build OK. Chờ push (Header.tsx, BottomNav.tsx, Sidebar.tsx, page.tsx,
+  prosess.md — KHÔNG sampleBank.ts MC-50), sau đó kích hoạt Deploy Hook.

@@ -129,8 +129,8 @@ export const Header: React.FC<HeaderProps> = ({
 
         {/* Right: Sound toggle, Tabs & User Auth Profile */}
         <div className="flex items-center gap-1.5 flex-shrink-0">
-          {/* Nhóm chuyển Tab — chỉ hiện trên máy tính; trên điện thoại đã có thanh điều hướng dưới chân */}
-          <div className="hidden md:flex items-center gap-0.5 sm:gap-1 p-0.5 sm:p-1 rounded-neu-sm bg-[#e6ecf5] dark:bg-[#151922] shadow-neu-inset-sm">
+          {/* Nhóm chuyển Tab — đã dời xuống thanh điều hướng dưới chân (BottomNav, hiện cả trên máy tính), nên ẩn hẳn ở đây */}
+          <div className="hidden items-center gap-0.5 sm:gap-1 p-0.5 sm:p-1 rounded-neu-sm bg-[#e6ecf5] dark:bg-[#151922] shadow-neu-inset-sm">
             {/* Nút bật/tắt âm thanh */}
             <button
               onClick={handleToggleSound}
@@ -339,8 +339,8 @@ export const Header: React.FC<HeaderProps> = ({
                   </div>
                 </div>
 
-                {/* Âm thanh & Giao diện — chỉ hiện trên điện thoại (trên máy tính đã có nút trên thanh tiêu đề) */}
-                <div className="space-y-1 md:hidden border-b border-slate-300/60 pb-2">
+                {/* Âm thanh & Giao diện — trong menu avatar (trên máy tính cũng vậy, vì nút trên thanh tiêu đề đã dời đi) */}
+                <div className="space-y-1 border-b border-slate-300/60 pb-2">
                   <button
                     onClick={() => {
                       handleToggleSound();

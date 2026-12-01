@@ -14,7 +14,8 @@ interface BottomNavProps {
 }
 
 /**
- * Thanh điều hướng dưới chân — chỉ hiện trên điện thoại (md:hidden).
+ * Thanh điều hướng dưới chân — hiện cả trên điện thoại (dạng thanh tràn đáy)
+ * và máy tính (dạng thanh nổi ngắn ở giữa đáy màn hình).
  * 5 mục có nhãn chữ rõ ràng, nút Thi Thử nổi bật ở giữa.
  * Ẩn khi đang làm bài (thanh "Kiểm Tra Đáp Án" hiện thay) — xem page.tsx.
  */
@@ -39,7 +40,7 @@ export const BottomNav: React.FC<BottomNavProps> = ({
 
   return (
     <nav
-      className="fixed bottom-0 left-0 right-0 z-40 border-t border-slate-300/70 bg-[#e6ecf5]/95 shadow-[0_-4px_16px_rgba(15,23,42,0.08)] backdrop-blur-md dark:border-slate-800 dark:bg-[#1a1f26]/95 md:hidden"
+      className="fixed bottom-0 left-0 right-0 z-40 border-t border-slate-300/70 bg-[#e6ecf5]/95 shadow-[0_-4px_16px_rgba(15,23,42,0.08)] backdrop-blur-md dark:border-slate-800 dark:bg-[#1a1f26]/95 md:bottom-4 md:left-1/2 md:right-auto md:w-[28rem] md:max-w-[calc(100vw-2rem)] md:-translate-x-1/2 md:rounded-2xl md:border md:border-slate-300/70 md:shadow-[0_8px_30px_rgba(15,23,42,0.15)]"
       aria-label="Điều hướng chính"
     >
       <div className="mx-auto grid max-w-md grid-cols-5 px-2 pb-[calc(0.375rem+env(safe-area-inset-bottom))] pt-1">

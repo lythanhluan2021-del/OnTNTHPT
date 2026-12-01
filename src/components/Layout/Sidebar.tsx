@@ -537,7 +537,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
             </div>
 
             {/* Cây bài học */}
-            <div className="relative flex-1 space-y-2.5 overflow-y-auto py-1.5 pl-3 pr-10">
+            <div className="relative flex-1 space-y-2.5 overflow-y-auto py-1.5 pl-3 pr-10 md:pb-24">
               {Object.keys(filteredGroupedChapters).length === 0 ? (
                 <div className="my-2 space-y-1 rounded-xl border border-slate-200 bg-white/60 p-4 text-center dark:border-white/10 dark:bg-white/5">
                   <p className="text-xs text-slate-600 dark:text-slate-300">

@@ -1395,9 +1395,9 @@ export default function AppHome() {
           )}
         </main>
 
-        {/* Khoảng trống cuối trang trên điện thoại để nội dung không bị thanh điều hướng dưới chân che */}
+        {/* Khoảng trống cuối trang để nội dung không bị thanh điều hướng dưới chân che (cả điện thoại và máy tính) */}
         {!(activeTab === "practice" && currentQuestion) && (
-          <div className="h-16 md:hidden" aria-hidden="true" />
+          <div className="h-20 md:h-24" aria-hidden="true" />
         )}
       </div>
 
