@@ -748,3 +748,67 @@ Nếu phiên sau thấy `main` lệch remote: `git fetch` + `git log HEAD..origi
   - Lưu ý: đếm ngược ngày thi 25/06/2027 không còn hiển thị ở sidebar nữa (đã bỏ
     cùng thẻ NOTICE); ngày thi vẫn là giả định chưa xác minh lịch chính thức.
 - tsc + build OK. Chờ push (Sidebar.tsx + prosess.md, KHÔNG sampleBank.ts MC-50).
+
+## Cập nhật: 2026-12-01 — PUSH sidebar v3 (12:4x)
+- **Đã PUSH lên GitHub**: commit `18c9f99` trên main (2 file: Sidebar.tsx,
+  prosess.md) — "feat(ui): sidebar v3 dong bo sang/toi, chi con cay bai hoc".
+  Đã xác minh trên GitHub: HEAD main = 18c9f99. Local đã reset về origin/main,
+  sạch ngoại trừ sampleBank.ts (MC-50 vẫn giữ).
+- **CHƯA deploy**: web vẫn đang chạy bản 14d28d7 (sidebar v2). Thầy deploy lại bằng
+  Cách B (`git pull` + `npx vercel --prod` trên máy thầy, thư mục D:\WEB-APP\OnTNTHPT).
+  Sau deploy kiểm chứng trực quan cùng thầy: giao diện sáng thì sidebar kính trắng,
+  giao diện tối thì sidebar kính tím tối; cây bài học hiện trọn vẹn, không bị cắt.
+
+## Cập nhật: 2026-12-01 — Deploy Hook CHƯA tạo được (12:47)
+- Thầy duyệt làm tự động bằng Deploy Hook. Đã thử tạo hook "auto-deploy-main"
+  (nhánh main) trên trang Settings → Git của project on-tnthpt qua trình duyệt
+  của thầy: Vercel báo lỗi "Branch "main" not found in the connected Git
+  repository" cả 4 lần thử (kể cả tải lại trang + chờ 60 giây).
+- Đã kiểm chứng: repo GitHub đã nối là lythanhluan2021-del/OnTNTHPT (nối từ 21/9),
+  chỉ có 1 nhánh "main", cập nhật lần cuối 12:39 ngày 01/12/2026; các deployment
+  gần nhất trên Vercel đều từ nhánh main, trạng thái Ready. Lỗi nằm ở phía Vercel:
+  tích hợp GitHub của Vercel mất đồng bộ, không nhận diện được nhánh main —
+  cùng gốc với lỗi "GitHub API rate limit" và không tự deploy trước đó.
+- Hướng xử lý: ngắt rồi nối lại tích hợp GitHub cho repo trong Settings → Git,
+  sau đó tạo lại hook "auto-deploy-main" (nhánh main). Cần thầy duyệt vì đây là
+  thao tác ngắt/nối lại kết nối Git của project. Trong lúc chờ, deploy vẫn dùng
+  Cách B như cũ.
+
+## Cập nhật: 2026-12-01 — Deploy Hook ĐÃ tạo + v3 ĐÃ deploy tự động (12:56)
+- Thầy duyệt ngắt/nối lại GitHub. Đã ngắt repo lythanhluan2021-del/OnTNTHPT rồi nối
+  lại đúng repo đó (nhánh production main, không hỏi thêm xác thực). Sau đó tạo
+  hook "auto-deploy-main" (nhánh main) THÀNH CÔNG ngay, hết lỗi "Branch main not
+  found" — việc nối lại đã sửa đồng bộ GitHub ↔ Vercel.
+- URL hook đã lưu RIÊNG tư ở ~/workspace/.vercel-deploy-hook-on-tnthpt (chmod 600),
+  KHÔNG ghi vào repo, KHÔNG đưa vào file này. Ai có URL này cũng kích hoạt được
+  deploy nên giữ kín.
+- ĐÃ THỬ hook: POST 1 lần lúc ~12:56 → job deploy chạy; sau ~2 phút buildId đổi
+  cvQdVRU5tiEPsWaCihlak → LHz9DFnWR9dMmFmrxGIGp, các dấu hiệu v3 ("badgeTextLight",
+  "282,300") có trong bundle live — sidebar v3 ĐÃ LÊN WEB bằng Deploy Hook.
+- Quy trình deploy mới (thay Cách B): sau mỗi lần push lên main, POST vào URL hook
+  rồi kiểm chứng buildId + dấu hiệu bản mới. Thầy KHÔNG cần gõ lệnh nữa.
+- Còn lại: kiểm chứng trực quan v3 sau khi đăng nhập Admin (giao diện sáng →
+  sidebar kính trắng; cây bài học trọn vẹn, không bị cắt).
+
+## Cập nhật: 2026-12-01 — Kiểm chứng trực quan v3 (13:01) + nâng cấp hover (chưa push)
+- Kiểm chứng trực quan v3 trên Chrome của thầy (Admin, chuyên đề 10F): ĐẠT cả 5 mục.
+  Giao diện sáng: sidebar kính trắng trong suốt, chữ xám đậm đọc rõ; chỉ còn logo,
+  Chọn môn học, Tìm bài học, cây Bài học — KHÔNG còn khối hồ sơ, thẻ Nhắc ôn tập,
+  Cài đặt, Đăng xuất (hồ sơ nằm trên thanh tiêu đề). Cây bài học hiện trọn vẹn,
+  chữ không bị cắt ở cạnh cong, cuộn mượt tới cuối danh sách. Thu gọn thành thanh
+  icon kính sáng, mục chọn có ô vuông trắng; mở rộng lại mượt. Giao diện tối:
+  sidebar đổi sang kính tím tối, chữ đọc rõ; về lại sáng bình thường.
+- Lưu ý nhỏ: lúc mới tải trang sidebar đang thu gọn (do localStorage
+  `sino_sidebar_collapsed` lưu từ lần thầy bấm thu gọn trước đó) — không phải lỗi,
+  trạng thái thu gọn/mở rộng được nhớ theo từng trình duyệt.
+- Thầy yêu cầu lúc 13:01: "nâng cấp hiệu ứng hover khi người dùng chọn qua nội
+  dung cây bài học". Đã sửa trong `src/components/Layout/Sidebar.tsx`:
+  - Bài học: rê qua thì mục nhấc lên nhẹ (-translate-y-0.5) + viền tím + bóng
+    đổ tím; mũi tên trượt sang phải + chuyển tím; đường nối cây sáng tím.
+  - Chương: rê qua thì thẻ đổ bóng tím, icon thư mục phóng to + phát sáng,
+    nút mũi tên phóng to nhẹ.
+  - Nút môn học: rê qua thì nhấc lên + bóng tím, icon phóng to; icon ở thanh thu
+    gọn phóng to + đổ bóng khi rê qua; ô tìm kiếm đổi viền tím khi rê qua.
+  - Áp dụng cả hai chế độ sáng/tối (bản tối dùng viền/bóng tím đậm hơn).
+- tsc + build OK. Chờ push (Sidebar.tsx + prosess.md, KHÔNG sampleBank.ts MC-50),
+  sau đó kích hoạt Deploy Hook để deploy tự động.

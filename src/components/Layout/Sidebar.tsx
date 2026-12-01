@@ -30,6 +30,7 @@ import {
  * nền kính mờ đồng bộ sáng/tối với giao diện, cạnh phải lõm cong,
  * thu gọn thành thanh icon. Chỉ chứa cây bài học cho trọn vẹn —
  * hồ sơ, nhắc ôn tập, Cài đặt, Đăng xuất đã có trên thanh tiêu đề.
+ * Hiệu ứng hover: rê qua cây bài học thì mục nâng lên + phát sáng viền tím.
  */
 
 // Đường cong lõm của cạnh phải (kiểu "Curved Sidebar" trong video mẫu):
@@ -290,7 +291,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 soundManager.playClick();
                 if (onToggleCollapsed) onToggleCollapsed();
               }}
-              className="rounded-xl border border-white/60 bg-white/70 p-2.5 text-violet-600 shadow-lg transition hover:bg-white"
+              className="rounded-xl border border-white/60 bg-white/70 p-2.5 text-violet-600 shadow-lg transition hover:scale-105 hover:bg-white"
               title="Mở rộng sidebar"
               aria-label="Mở rộng sidebar"
             >
@@ -353,7 +354,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                     soundManager.playClick();
                     onSelectSubject(subj.id);
                   }}
-                  className={`rounded-xl p-2.5 transition ${
+                  className={`rounded-xl p-2.5 transition-all duration-200 hover:scale-110 hover:shadow-lg ${
                     isSelected
                       ? "bg-white text-violet-600 shadow-lg"
                       : "bg-white/30 text-slate-600 hover:bg-white/60 hover:text-slate-800 dark:bg-white/10 dark:text-slate-300 dark:hover:bg-white/20 dark:hover:text-white"
@@ -380,7 +381,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 if (onToggleCollapsed) onToggleCollapsed();
                 setTimeout(() => searchInputRef.current?.focus(), 450);
               }}
-              className="rounded-xl bg-white/30 p-2.5 text-slate-600 transition hover:bg-white/60 hover:text-slate-800 dark:bg-white/10 dark:text-slate-300 dark:hover:bg-white/20 dark:hover:text-white"
+              className="rounded-xl bg-white/30 p-2.5 text-slate-600 transition-all duration-200 hover:scale-110 hover:bg-white/60 hover:text-slate-800 dark:bg-white/10 dark:text-slate-300 dark:hover:bg-white/20 dark:hover:text-white"
               title="Tìm bài học"
             >
               <Search className="h-4 w-4" />
@@ -401,7 +402,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                     setExpandedChapters((prev) => ({ ...prev, [chapterTitle]: true }));
                     if (onToggleCollapsed) onToggleCollapsed();
                   }}
-                  className={`rounded-xl p-2.5 transition ${
+                  className={`rounded-xl p-2.5 transition-all duration-200 hover:scale-110 hover:shadow-lg ${
                     hasActiveTopic
                       ? "bg-white shadow-lg"
                       : "bg-white/30 hover:bg-white/60 dark:bg-white/10 dark:hover:bg-white/20"
@@ -453,20 +454,20 @@ export const Sidebar: React.FC<SidebarProps> = ({
                         soundManager.playClick();
                         onSelectSubject(subj.id);
                       }}
-                      className={`flex flex-col items-center justify-center gap-1 rounded-xl border px-1 py-2 text-[11px] font-semibold transition-all ${
+                      className={`group flex flex-col items-center justify-center gap-1 rounded-xl border px-1 py-2 text-[11px] font-semibold transition-all duration-200 ${
                         isSelected
                           ? "border-violet-400/50 bg-violet-100 text-violet-800 shadow-[0_0_12px_rgba(167,139,250,0.3)] dark:border-violet-300/40 dark:bg-violet-500/25 dark:text-violet-100"
-                          : "border-slate-200 bg-white/60 text-slate-600 hover:bg-white hover:text-slate-900 dark:border-white/10 dark:bg-white/5 dark:text-slate-300 dark:hover:bg-white/10 dark:hover:text-white"
+                          : "border-slate-200 bg-white/60 text-slate-600 hover:-translate-y-0.5 hover:bg-white hover:text-slate-900 hover:shadow-[0_6px_16px_rgba(139,92,246,0.25)] dark:border-white/10 dark:bg-white/5 dark:text-slate-300 dark:hover:bg-white/10 dark:hover:text-white"
                       }`}
                     >
                       {subj.id.includes("tin") ? (
-                        <Laptop className="h-4 w-4 text-indigo-600 dark:text-indigo-300" />
+                        <Laptop className="h-4 w-4 text-indigo-600 transition-transform group-hover:scale-110 dark:text-indigo-300" />
                       ) : subj.id.includes("toan") ? (
-                        <Calculator className="h-4 w-4 text-blue-600 dark:text-blue-300" />
+                        <Calculator className="h-4 w-4 text-blue-600 transition-transform group-hover:scale-110 dark:text-blue-300" />
                       ) : subj.id.includes("anh") ? (
-                        <Languages className="h-4 w-4 text-amber-600 dark:text-amber-300" />
+                        <Languages className="h-4 w-4 text-amber-600 transition-transform group-hover:scale-110 dark:text-amber-300" />
                       ) : (
-                        <Atom className="h-4 w-4 text-cyan-600 dark:text-cyan-300" />
+                        <Atom className="h-4 w-4 text-cyan-600 transition-transform group-hover:scale-110 dark:text-cyan-300" />
                       )}
                       <span className="w-full truncate text-center leading-tight">
                         {subj.name.replace(" học", "").replace("Tiếng ", "")}
@@ -487,7 +488,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Tìm bài học, chủ đề..."
-                  className="w-full rounded-xl border border-slate-200 bg-white/70 py-1.5 pl-8 pr-7 text-xs text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-1 focus:ring-violet-400 dark:border-white/10 dark:bg-black/30 dark:text-slate-100 dark:placeholder:text-slate-500"
+                  className="w-full rounded-xl border border-slate-200 bg-white/70 py-1.5 pl-8 pr-7 text-xs text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-1 focus:ring-violet-400 hover:border-violet-300/60 dark:border-white/10 dark:bg-black/30 dark:text-slate-100 dark:placeholder:text-slate-500 dark:hover:border-violet-400/50"
                 />
                 {searchQuery && (
                   <button
@@ -556,17 +557,17 @@ export const Sidebar: React.FC<SidebarProps> = ({
                       className={`overflow-hidden rounded-2xl border transition-all duration-300 ${
                         hasActiveTopic
                           ? "border-violet-400/70 bg-violet-50/80 shadow-[0_0_20px_rgba(167,139,250,0.25)] dark:border-violet-400/60 dark:bg-white/[0.07]"
-                          : "border-slate-200 bg-white/50 hover:bg-white/80 dark:border-white/10 dark:bg-white/[0.04] dark:hover:bg-white/[0.07]"
+                          : "border-slate-200 bg-white/50 hover:bg-white/80 hover:border-violet-300/50 hover:shadow-[0_8px_24px_rgba(139,92,246,0.18)] dark:border-white/10 dark:bg-white/[0.04] dark:hover:bg-white/[0.07] dark:hover:border-violet-400/40"
                       }`}
                     >
                       <button
                         onClick={() => toggleChapter(chapterTitle)}
-                        className="flex w-full items-center justify-between gap-2.5 p-3 text-left transition-colors hover:bg-slate-100/70 dark:hover:bg-white/5"
+                        className="group flex w-full items-center justify-between gap-2.5 p-3 text-left transition-all duration-200 hover:bg-slate-100/70 dark:hover:bg-white/5"
                         aria-expanded={isExpanded}
                       >
                         <div className="flex min-w-0 flex-1 items-start gap-2.5">
                           <div
-                            className={`mt-0.5 flex-shrink-0 rounded-lg border border-slate-200 bg-white/70 p-1.5 transition-all dark:border-white/10 dark:bg-white/5 ${
+                            className={`mt-0.5 flex-shrink-0 rounded-lg border border-slate-200 bg-white/70 p-1.5 transition-all duration-200 group-hover:scale-110 group-hover:shadow-[0_0_12px_rgba(167,139,250,0.45)] dark:border-white/10 dark:bg-white/5 ${
                               hasActiveTopic ? "bg-violet-100 dark:bg-violet-500/25" : ""
                             }`}
                           >
@@ -595,7 +596,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                             </div>
                           </div>
                         </div>
-                        <div className="flex-shrink-0 self-center rounded-lg border border-slate-200 bg-white/70 p-1 text-slate-500 dark:border-white/10 dark:bg-white/5 dark:text-slate-400">
+                        <div className="flex-shrink-0 self-center rounded-lg border border-slate-200 bg-white/70 p-1 text-slate-500 transition-transform duration-200 group-hover:scale-110 dark:border-white/10 dark:bg-white/5 dark:text-slate-400">
                           {isExpanded ? (
                             <ChevronDown className={`h-3.5 w-3.5 ${hasActiveTopic ? (isDark ? accent.text : accent.textDark) : "text-slate-500 dark:text-slate-300"}`} />
                           ) : (
@@ -612,10 +613,10 @@ export const Sidebar: React.FC<SidebarProps> = ({
                               const { week: topicWeek, cleanName } = parseTopicInfo(topic.name);
 
                               return (
-                                <div key={topic.id} className="relative">
+                                <div key={topic.id} className="group relative">
                                   <span
                                     className={`absolute -left-[14px] top-4 h-0.5 w-2.5 transition-colors ${
-                                      isCurrent ? accent.treeLine : "bg-slate-300 dark:bg-white/20"
+                                      isCurrent ? accent.treeLine : "bg-slate-300 group-hover:bg-violet-400 dark:bg-white/20 dark:group-hover:bg-violet-400"
                                     }`}
                                   />
                                   <button
@@ -626,10 +627,10 @@ export const Sidebar: React.FC<SidebarProps> = ({
                                         onClose();
                                       }
                                     }}
-                                    className={`flex w-full items-start justify-between gap-2 rounded-xl p-2.5 text-left transition-all ${
+                                    className={`flex w-full items-start justify-between gap-2 rounded-xl p-2.5 text-left transition-all duration-200 ${
                                       isCurrent
                                         ? `${accent.activeBg} ${isDark ? accent.activeText : accent.activeTextLight} font-bold shadow-inner ${accent.activeBorder}`
-                                        : "bg-white/50 text-slate-600 hover:bg-white hover:text-slate-900 dark:bg-white/[0.04] dark:text-slate-300 dark:hover:bg-white/[0.08] dark:hover:text-white"
+                                        : "border border-transparent bg-white/50 text-slate-600 hover:-translate-y-0.5 hover:border-violet-300/50 hover:bg-white hover:text-slate-900 hover:shadow-[0_8px_20px_rgba(139,92,246,0.20)] dark:bg-white/[0.04] dark:text-slate-300 dark:hover:border-violet-400/40 dark:hover:bg-white/[0.08] dark:hover:text-white"
                                     }`}
                                   >
                                     <div className="min-w-0 flex-1 space-y-1.5">
@@ -666,7 +667,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                                     <div className="flex-shrink-0 pt-1">
                                       <ChevronRight
                                         className={`h-4 w-4 transition-transform ${
-                                          isCurrent ? `${isDark ? accent.text : accent.textDark} translate-x-0.5` : "text-slate-500"
+                                          isCurrent ? `${isDark ? accent.text : accent.textDark} translate-x-0.5` : "text-slate-500 group-hover:translate-x-1 group-hover:text-violet-600 dark:group-hover:text-violet-300"
                                         }`}
                                       />
                                     </div>
