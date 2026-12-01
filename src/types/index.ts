@@ -29,10 +29,12 @@ export interface Question {
   difficulty: DifficultyLevel;
   type?: QuestionType; // 'multiple_choice' (mặc định) hoặc 'true_false'
   content: string; // Đề bài hoặc ngữ cảnh tình huống
+  images?: { src: string; alt?: string }[]; // Ảnh minh họa gắn với đề bài (stem); src là đường dẫn trong public/, ví dụ "/images/cd3/mc-143-router.png"
   // Dành cho dạng trắc nghiệm 4 lựa chọn
   options?: {
     id: "A" | "B" | "C" | "D";
     content: string;
+    imageUrl?: string; // Phương án là ảnh (trường hợp đề gốc dùng ảnh thay chữ)
   }[];
   correctAnswer?: "A" | "B" | "C" | "D";
   correctOptionId?: string; // alias for correctAnswer

@@ -128,27 +128,33 @@ export const LatexRenderer: React.FC<LatexRendererProps> = ({
     });
 
     // 6.5. Nhận diện ảnh markdown: ![alt](src) hoặc ảnh minh họa inline/block
-    text = text.replace(/!\[([^\]]*)\]\(([^)]+)\)/g, (_, alt, src) => {
-      const lowerAlt = (alt || "").toLowerCase();
-      const isDiagram =
-        lowerAlt.includes("sơ đồ") ||
-        lowerAlt.includes("biểu mẫu") ||
-        lowerAlt.includes("bảng") ||
-        lowerAlt.includes("diagram") ||
-        lowerAlt.includes("hình") ||
-        lowerAlt.includes("minh họa") ||
-        src.includes("/chuyende") ||
-        src.includes("image");
-
-      if (isDiagram) {
+    // - Ảnh đứng một mình trên dòng riêng (có \n hoặc đầu/cuối nội dung bao quanh)
+    //   -> khối lớn căn giữa, xem rõ sơ đồ/biểu mẫu/giao diện.
+    // - Ảnh nằm giữa câu (icon, nút lệnh...) -> ảnh nhỏ inline để không phá vỡ
+    //   dòng chữ (trước đây mọi ảnh có src chứa "image"/"/chuyende" đều bị ép
+    //   thành khối lớn, nên icon 51x48 ở 12E MC-24 và nút lệnh 86x32 ở 12F
+    //   MC-131 hiển thị sai dạng khối giữa câu).
+    // - Cả hai dạng đều có data-zoomable="true": QuestionCard bắt click vào ảnh
+    //   để mở ImageZoomModal (dùng chung với ảnh lý thuyết).
+    text = text.replace(
+      /!\[([^\]]*)\]\(([^)]+)\)/g,
+      (match, alt, src, offset, fullText) => {
+        const safeAlt = String(alt || "Hình minh họa").replace(/"/g, "&quot;");
+        const safeSrc = String(src || "").trim().replace(/"/g, "&quot;");
+        const before = fullText.slice(0, offset);
+        const after = fullText.slice(offset + match.length);
+        const standalone =
+          /(^|\n)\s*$/.test(before) && /^\s*(\n|$)/.test(after);
+        if (standalone) {
+          return stash(
+            `<span class="block my-3 text-center"><img src="${safeSrc}" alt="${safeAlt}" loading="lazy" decoding="async" data-zoomable="true" class="inline-block max-h-72 w-auto max-w-full h-auto object-contain rounded-xl border border-slate-300/80 dark:border-slate-600 shadow-md bg-white p-1 hover:shadow-lg transition-all cursor-zoom-in" /></span>`
+          );
+        }
         return stash(
-          `<span class="block my-3 text-center"><img src="${src}" alt="${alt || 'Hình minh họa'}" class="inline-block max-h-72 w-auto max-w-full rounded-xl border border-slate-300/80 shadow-md bg-white p-1 hover:shadow-lg transition-all" /></span>`
+          `<img src="${safeSrc}" alt="${safeAlt}" loading="lazy" decoding="async" data-zoomable="true" class="inline-block max-h-12 sm:max-h-14 w-auto max-w-full h-auto align-middle mx-1 rounded-md border border-slate-300/70 dark:border-slate-600 shadow-sm bg-white p-0.5 cursor-zoom-in" />`
         );
       }
-      return stash(
-        `<img src="${src}" alt="${alt || 'hình minh họa'}" class="inline-block max-h-7 align-middle mx-1 rounded border border-gray-300 shadow-sm" />`
-      );
-    });
+    );
 
     // 7. Nhận diện các thẻ HTML trong Tin học 12 (ví dụ: <p>, <h1>, <a>, <img>, <table>, <html>, <head>, <title>, <form>, <input>, v.v.)
     // và các placeholder lập trình (ví dụ: <giá trị>, <điều kiện>, <tên biến>)

@@ -1,9 +1,10 @@
 "use client";
 
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import { Question } from "@/types";
 import { LatexRenderer } from "../UI/LatexRenderer";
-import { Check, X, Bookmark, FileText, CheckCircle2, XCircle, Terminal, Globe, Database, Bot, Sparkles } from "lucide-react";
+import { ImageZoomModal } from "../UI/ImageZoomModal";
+import { Check, X, Bookmark, FileText, CheckCircle2, XCircle, Terminal, Globe, Database, Bot, Sparkles, Maximize2 } from "lucide-react";
 import { soundManager } from "@/lib/audioEffects";
 import { ttsManager } from "@/lib/ttsManager";
 import { VoiceToggleSwitch } from "./VoiceToggleSwitch";
@@ -122,6 +123,35 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
 
   const badge = getDifficultyBadge(question.difficulty);
 
+  // --- Hiển thị ảnh trong câu hỏi ---
+  // Ảnh đang mở ở cửa sổ phóng to (dùng chung ImageZoomModal với ảnh lý thuyết).
+  const [zoomImage, setZoomImage] = useState<{ src: string; alt?: string } | null>(null);
+
+  // Bấm vào bất kỳ ảnh markdown nào trong câu hỏi (đề bài, phương án, ý
+  // Đúng/Sai, giải thích — LatexRenderer đánh dấu data-zoomable="true") thì
+  // mở cửa sổ phóng to. Ảnh do React render (question.images, imageUrl của
+  // phương án) cũng đi qua đây, trừ khi nút bọc ngoài đã tự mở.
+  const handleQuestionImageClick = (e: React.MouseEvent<HTMLDivElement>) => {
+    const target = e.target as HTMLElement;
+    if (target instanceof HTMLImageElement && target.dataset.zoomable === "true") {
+      setZoomImage({ src: target.currentSrc || target.src, alt: target.alt || "Hình minh họa" });
+    }
+  };
+
+  // Ảnh lỗi (file chưa có trên máy chủ / sai đường dẫn) thì ẩn đi thay vì
+  // hiện biểu tượng ảnh vỡ làm rối giao diện. onErrorCapture bắt lỗi ở pha
+  // capture vì sự kiện error của <img> không nổi bọt (bubble).
+  const handleQuestionImageError = (e: React.SyntheticEvent<HTMLDivElement>) => {
+    const target = e.target as HTMLElement;
+    if (target instanceof HTMLImageElement) {
+      target.style.display = "none";
+      const wrapper = target.parentElement;
+      if (wrapper && wrapper.childElementCount <= 1 && wrapper.classList.contains("block")) {
+        wrapper.style.display = "none";
+      }
+    }
+  };
+
   // Tính điểm chuẩn THPT cho câu Đúng/Sai (1 ý: 0.1đ, 2 ý: 0.25đ, 3 ý: 0.5đ, 4 ý: 1.0đ)
   const getTFScore = () => {
     if (!isTrueFalse || !hasAnswered || !question.tfItems) return null;
@@ -187,7 +217,11 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
   }, []);
 
   return (
-    <div className="space-y-4">
+    <div
+      className="space-y-4"
+      onClick={handleQuestionImageClick}
+      onErrorCapture={handleQuestionImageError}
+    >
       {/* Khung thẻ câu hỏi với Viền chuyển sắc mỏng xoay quanh (Chỉ viền có hiệu ứng chuyển sắc, không áp dụng lên nền) */}
       <div className="relative p-[1.5px] rounded-neu overflow-hidden shadow-neu-flat bg-slate-300/60">
         {/* Vệt chuyển sắc mỏng xoay chuyển liên tục 360 độ xung quanh viền khung */}
@@ -264,6 +298,33 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
           <div className="text-slate-800 dark:text-slate-100 text-sm sm:text-base font-medium leading-relaxed pt-1">
             <LatexRenderer content={question.content} />
           </div>
+
+          {/* Ảnh minh họa gắn với đề bài (question.images): bấm để phóng to */}
+          {question.images && question.images.length > 0 && (
+            <div className="flex flex-wrap gap-3 pt-1">
+              {question.images.map((img, idx) => (
+                <button
+                  key={`${img.src}-${idx}`}
+                  type="button"
+                  onClick={() => setZoomImage({ src: img.src, alt: img.alt || "Hình minh họa" })}
+                  className="group relative max-w-full rounded-xl border border-slate-300/70 dark:border-slate-600 bg-white p-1 shadow-sm hover:shadow-md transition cursor-zoom-in"
+                  title="Bấm để phóng to ảnh"
+                >
+                  <img
+                    src={img.src}
+                    alt={img.alt || "Hình minh họa"}
+                    loading="lazy"
+                    data-zoomable="true"
+                    className="block max-h-64 sm:max-h-72 w-auto max-w-full h-auto object-contain rounded-lg"
+                  />
+                  <span className="absolute bottom-2 right-2 inline-flex items-center gap-1 rounded-full bg-slate-900/75 px-2 py-0.5 text-[10px] font-bold text-white">
+                    <Maximize2 className="w-3 h-3" />
+                    Phóng to
+                  </span>
+                </button>
+              ))}
+            </div>
+          )}
 
           {/* Nút chạy thử nghiệm bài tập này trong Python IDE */}
           {isPythonQuestion && onOpenIde && (() => {
@@ -436,6 +497,12 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
           {question.options.map((opt) => {
             const isSelected = selectedOption === opt.id;
             const isCorrect = question.correctAnswer === opt.id;
+            const optionImageUrl = opt.imageUrl;
+            // Chữ "<image>"/"<picture>"/"<jpg>" chỉ là chỗ giữ ảnh của đề gốc:
+            // khi đã có ảnh thật (imageUrl) thì ẩn chữ giữ chỗ, chỉ hiện ảnh.
+            const isImagePlaceholder = ["<image>", "<picture>", "<jpg>"].includes(
+              opt.content.trim().toLowerCase()
+            );
 
             let optionStyle =
               "bg-[#e6ecf5] dark:bg-[#1a1f26] text-slate-700 dark:text-slate-200 shadow-neu-flat-sm active:shadow-neu-inset hover:text-blue-700 dark:hover:text-blue-400";
@@ -456,7 +523,13 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
             return (
               <button
                 key={opt.id}
-                onClick={() => {
+                onClick={(e) => {
+                  // Bấm vào ảnh trong phương án thì phóng to (QuestionCard bắt
+                  // click qua data-zoomable), không tính là chọn đáp án.
+                  const target = e.target as HTMLElement;
+                  if (target instanceof HTMLImageElement && target.dataset.zoomable === "true") {
+                    return;
+                  }
                   if (!hasAnswered) {
                     ttsManager.stop();
                     soundManager.playClick();
@@ -482,8 +555,30 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
                 </div>
 
                 {/* Option Math/Text Content */}
-                <div className="flex-1 text-sm pt-0.5 leading-snug">
-                  <LatexRenderer content={opt.content} />
+                <div className="flex-1 text-sm pt-0.5 leading-snug min-w-0">
+                  {(!optionImageUrl || !isImagePlaceholder) && (
+                    <LatexRenderer content={opt.content} />
+                  )}
+                  {/* Phương án là ảnh (option.imageUrl): hiện ảnh thay cho/kèm chữ */}
+                  {optionImageUrl && (
+                    <img
+                      src={optionImageUrl}
+                      alt={`Ảnh phương án ${opt.id}`}
+                      loading="lazy"
+                      data-zoomable="true"
+                      role="button"
+                      tabIndex={0}
+                      title="Bấm để phóng to ảnh phương án"
+                      onKeyDown={(e) => {
+                        if (e.key === "Enter" || e.key === " ") {
+                          e.preventDefault();
+                          e.stopPropagation();
+                          setZoomImage({ src: optionImageUrl, alt: `Ảnh phương án ${opt.id}` });
+                        }
+                      }}
+                      className="mt-2 block max-h-48 sm:max-h-56 w-auto max-w-full h-auto object-contain rounded-lg border border-slate-300/70 dark:border-slate-600 bg-white p-1 cursor-zoom-in"
+                    />
+                  )}
                 </div>
 
                 {/* Validation Icon */}
@@ -655,6 +750,15 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
           )}
         </div>
       )}
+
+      {/* Cửa sổ phóng to ảnh trong câu hỏi (dùng chung ImageZoomModal với ảnh lý thuyết) */}
+      <ImageZoomModal
+        isOpen={!!zoomImage}
+        src={zoomImage?.src || ""}
+        alt={zoomImage?.alt}
+        caption={zoomImage?.alt}
+        onClose={() => setZoomImage(null)}
+      />
     </div>
   );
 };

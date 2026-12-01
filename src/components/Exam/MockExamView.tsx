@@ -18,8 +18,10 @@ import {
   HelpCircle,
   RotateCcw,
   BookOpen,
+  Maximize2,
 } from "lucide-react";
 import { LatexRenderer } from "@/components/UI/LatexRenderer";
+import { ImageZoomModal } from "@/components/UI/ImageZoomModal";
 
 interface MockExamViewProps {
   exam: MockExam;
@@ -50,6 +52,30 @@ export const MockExamView: React.FC<MockExamViewProps> = ({
   const [startTime] = useState(Date.now());
   const [tabSwitchCount, setTabSwitchCount] = useState(0);
   const [showTabWarning, setShowTabWarning] = useState(false);
+
+  // --- Hiển thị ảnh trong câu hỏi (giống QuestionCard) ---
+  const [zoomImage, setZoomImage] = useState<{ src: string; alt?: string } | null>(null);
+
+  // Bấm vào ảnh markdown (LatexRenderer đánh dấu data-zoomable="true") thì mở cửa sổ phóng to.
+  const handleQuestionImageClick = (e: React.MouseEvent<HTMLDivElement>) => {
+    const target = e.target as HTMLElement;
+    if (target instanceof HTMLImageElement && target.dataset.zoomable === "true") {
+      setZoomImage({ src: target.currentSrc || target.src, alt: target.alt || "Hình minh họa" });
+    }
+  };
+
+  // Ảnh lỗi thì ẩn đi thay vì hiện biểu tượng ảnh vỡ.
+  const handleQuestionImageError = (e: React.SyntheticEvent<HTMLDivElement>) => {
+    const target = e.target as HTMLElement;
+    if (target instanceof HTMLImageElement) {
+      target.style.display = "none";
+      const wrapper = target.parentElement;
+      if (wrapper && wrapper.childElementCount <= 1 && wrapper.classList.contains("block")) {
+        wrapper.style.display = "none";
+      }
+    }
+  };
+
   const [showConfirmSubmit, setShowConfirmSubmit] = useState(false);
   const [showExitConfirm, setShowExitConfirm] = useState(false);
 
@@ -427,7 +453,11 @@ export const MockExamView: React.FC<MockExamViewProps> = ({
 
         {/* Nội dung câu hỏi đang chọn */}
         {currentQ ? (
-          <div className="bg-[#e6ecf5] dark:bg-[#1a1f26] rounded-2xl p-4 sm:p-6 shadow-neu-flat dark:shadow-[6px_6px_16px_#101317,-6px_-6px_16px_#242b35] border border-white/60 dark:border-white/5 space-y-4 animate-fade-in">
+          <div
+            className="bg-[#e6ecf5] dark:bg-[#1a1f26] rounded-2xl p-4 sm:p-6 shadow-neu-flat dark:shadow-[6px_6px_16px_#101317,-6px_-6px_16px_#242b35] border border-white/60 dark:border-white/5 space-y-4 animate-fade-in"
+            onClick={handleQuestionImageClick}
+            onErrorCapture={handleQuestionImageError}
+          >
             {/* Thanh tiêu đề câu hỏi */}
             <div className="flex items-center justify-between gap-2 border-b border-slate-200/80 dark:border-slate-800 pb-3">
               <div className="flex items-center gap-2">
@@ -483,6 +513,32 @@ export const MockExamView: React.FC<MockExamViewProps> = ({
             <div className="text-sm sm:text-base font-semibold text-slate-800 dark:text-slate-100 leading-relaxed">
               <LatexRenderer content={currentQ.content} />
             </div>
+            {/* Ảnh minh họa gắn với đề bài (question.images): bấm để phóng to */}
+            {currentQ.images && currentQ.images.length > 0 && (
+              <div className="flex flex-wrap gap-3 pt-1">
+                {currentQ.images.map((img, idx) => (
+                  <button
+                    key={`${img.src}-${idx}`}
+                    type="button"
+                    onClick={() => setZoomImage({ src: img.src, alt: img.alt || "Hình minh họa" })}
+                    className="group relative max-w-full rounded-xl border border-slate-300/70 dark:border-slate-600 bg-white p-1 shadow-sm hover:shadow-md transition cursor-zoom-in"
+                    title="Bấm để phóng to ảnh"
+                  >
+                    <img
+                      src={img.src}
+                      alt={img.alt || "Hình minh họa"}
+                      loading="lazy"
+                      data-zoomable="true"
+                      className="block max-h-64 sm:max-h-72 w-auto max-w-full h-auto object-contain rounded-lg"
+                    />
+                    <span className="absolute bottom-2 right-2 inline-flex items-center gap-1 rounded-full bg-slate-900/75 px-2 py-0.5 text-[10px] font-bold text-white">
+                      <Maximize2 className="w-3 h-3" />
+                      Phóng to
+                    </span>
+                  </button>
+                ))}
+              </div>
+            )}
 
             {/* Phần 1: 4 Lựa chọn A, B, C, D */}
             {currentQ.part === "mc" && currentQ.options && (
@@ -490,6 +546,10 @@ export const MockExamView: React.FC<MockExamViewProps> = ({
                 {currentQ.options.map((opt) => {
                   const isSelected = answers.mcAnswers[currentQ.id] === opt.id;
                   const isCorrect = currentQ.correctAnswer === opt.id;
+                  const optionImageUrl = opt.imageUrl;
+                  const isImagePlaceholder = ["<image>", "<picture>", "<jpg>"].includes(
+                    opt.content.trim().toLowerCase()
+                  );
 
                   let cardStyle = "bg-[#e6ecf5] dark:bg-[#212730] shadow-neu-flat-sm active:shadow-neu-inset text-slate-700 dark:text-slate-200 hover:border-blue-400";
                   let keyBadge = "bg-[#e6ecf5] dark:bg-[#1a1f26] text-slate-600 dark:text-slate-300 shadow-neu-flat-xs";
@@ -514,14 +574,31 @@ export const MockExamView: React.FC<MockExamViewProps> = ({
                       key={opt.id}
                       type="button"
                       disabled={isReviewMode}
-                      onClick={() => handleSelectMC(opt.id)}
+                      onClick={(e) => {
+                        // Bấm vào ảnh trong phương án thì phóng to, không tính là chọn đáp án.
+                        const target = e.target as HTMLElement;
+                        if (target instanceof HTMLImageElement && target.dataset.zoomable === "true") return;
+                        handleSelectMC(opt.id);
+                      }}
                       className={`w-full text-left p-3 rounded-neu-sm transition-all flex items-start gap-3 border border-transparent ${cardStyle}`}
                     >
                       <span className={`w-7 h-7 rounded-lg flex items-center justify-center font-bold text-xs flex-shrink-0 mt-0.5 ${keyBadge}`}>
                         {opt.id}
                       </span>
                       <div className="flex-1 text-xs sm:text-sm leading-snug">
-                        <LatexRenderer content={opt.content} />
+                        {(!optionImageUrl || !isImagePlaceholder) && (
+                          <LatexRenderer content={opt.content} />
+                        )}
+                      {optionImageUrl && (
+                        <img
+                          src={optionImageUrl}
+                          alt={`Ảnh phương án ${opt.id}`}
+                          loading="lazy"
+                          data-zoomable="true"
+                          title="Bấm để phóng to ảnh phương án"
+                          className="mt-2 block max-h-48 sm:max-h-56 w-auto max-w-full h-auto object-contain rounded-lg border border-slate-300/70 dark:border-slate-600 bg-white p-1 cursor-zoom-in"
+                        />
+                      )}
                       </div>
                       {isReviewMode && isCorrect && (
                         <CheckCircle2 className="w-5 h-5 text-emerald-600 flex-shrink-0 mt-0.5" />
@@ -673,6 +750,14 @@ export const MockExamView: React.FC<MockExamViewProps> = ({
           </button>
         </div>
       </footer>
+      {/* Cửa sổ phóng to ảnh trong câu hỏi */}
+      <ImageZoomModal
+        isOpen={!!zoomImage}
+        src={zoomImage?.src || ""}
+        alt={zoomImage?.alt}
+        caption={zoomImage?.alt}
+        onClose={() => setZoomImage(null)}
+      />
     </div>
   );
 };

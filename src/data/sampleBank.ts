@@ -39833,6 +39833,12 @@ export const INITIAL_QUESTIONS: Question[] = [
     "difficulty": "VanDung",
     "type": "multiple_choice",
     "content": "Hình dưới đây nói về thiết bị mạng nào?",
+    "images": [
+      {
+        "src": "/images/cd3/mc-143-router.jpeg",
+        "alt": "Ảnh router Wi-Fi TP-Link Archer AC1200"
+      }
+    ],
     "options": [
       {
         "id": "A",
@@ -40092,6 +40098,12 @@ export const INITIAL_QUESTIONS: Question[] = [
     "difficulty": "VanDung",
     "type": "multiple_choice",
     "content": "Em hãy cho biết tên của thiết bị A và thiết bị B trong hình dưới đây.",
+    "images": [
+      {
+        "src": "/images/cd3/mc-150-hai-mang-lan.png",
+        "alt": "Sơ đồ hai mạng LAN nối qua đường truyền xa, thiết bị A nối đường truyền xa, thiết bị B nối các máy tính"
+      }
+    ],
     "options": [
       {
         "id": "A",
@@ -41042,6 +41054,12 @@ export const INITIAL_QUESTIONS: Question[] = [
     "difficulty": "ThongHieu",
     "type": "true_false",
     "content": "Trong một trường học có 03 phòng máy, mỗi phòng máy sẽ có 30 máy tính được thiết kế mạng theo mô hình như sau: Sau đây là một số nhận xét về phương án thiết kế mạng trên.",
+    "images": [
+      {
+        "src": "/images/cd3/tf-174-so-do-3-phong-may.png",
+        "alt": "Sơ đồ mạng trường học: Internet, Router, Switch và ba phòng máy PM1, PM2, PM3, mỗi phòng một Switch và 30 máy tính"
+      }
+    ],
     "tfItems": [
       {
         "id": "a",
@@ -41602,6 +41620,12 @@ export const INITIAL_QUESTIONS: Question[] = [
     "difficulty": "ThongHieu",
     "type": "true_false",
     "content": "Trong một trường học có 01 phòng máy, mỗi phòng máy sẽ có 30 máy tính được thiết kế mạng theo mô hình như sau Ghi chú: PM: Phòng máy MT: Máy tính Sau đây là một số nhận xét về phương án thiết kế mạng trên.",
+    "images": [
+      {
+        "src": "/images/cd3/tf-188-so-do-3-phong-may.png",
+        "alt": "Sơ đồ mạng trường học: Internet, Router, Switch và ba phòng máy PM1, PM2, PM3, mỗi phòng một Switch và 30 máy tính"
+      }
+    ],
     "tfItems": [
       {
         "id": "a",
@@ -41682,6 +41706,12 @@ export const INITIAL_QUESTIONS: Question[] = [
     "difficulty": "ThongHieu",
     "type": "true_false",
     "content": "Hệ thống mạng trong thư viện của một trường học được lắp đặt 02 Access Point để hỗ trợ truy cập Internet không dây và 20 chiếc máy tính được kết nối với 01 Server của thư viện để hỗ trợ tra cứu thông tin tài liệu (Server và các máy tính không kết nối Internet). Hệ thống được lắp đặt như sơ đồ sau đây. Ghi chú: MT: Máy tính Sau đây là một số nhận xét về phương án thiết kế mạng trên.",
+    "images": [
+      {
+        "src": "/images/cd3/tf-190-so-do-thu-vien.png",
+        "alt": "Sơ đồ mạng thư viện: Internet, Router, hai Access Point và Server nối Switch với 20 máy tính MT1 đến MT20"
+      }
+    ],
     "tfItems": [
       {
         "id": "a",
@@ -41722,6 +41752,12 @@ export const INITIAL_QUESTIONS: Question[] = [
     "difficulty": "ThongHieu",
     "type": "true_false",
     "content": "Hệ thống mạng tại một căn hộ được thiết lập như sơ đồ sau đây. Các kết nối sử dụng dây cáp Ethernet. Sau đây là một số nhận xét về phương án thiết kế mạng trên.",
+    "images": [
+      {
+        "src": "/images/cd3/tf-191-so-do-can-ho.png",
+        "alt": "Sơ đồ mạng căn hộ: Internet, Router, Switch nối máy in, máy tính 1, Access Point và máy tính 2"
+      }
+    ],
     "tfItems": [
       {
         "id": "a",

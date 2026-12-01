@@ -11,6 +11,7 @@ import {
 import { ExamAnswerState, MockExamQuestion } from "@/types";
 import { soundManager } from "@/lib/audioEffects";
 import { LatexRenderer } from "@/components/UI/LatexRenderer";
+import { ImageZoomModal } from "@/components/UI/ImageZoomModal";
 import { QuestionPalette } from "@/components/Practice/QuestionPalette";
 import {
   Clock,
@@ -72,6 +73,30 @@ export const StrictExamRunner: React.FC<StrictExamRunnerProps> = ({
   const [startTime] = useState(Date.now());
   const [violations, setViolations] = useState<ViolationEvent[]>([]);
   const [tabSwitchCount, setTabSwitchCount] = useState(0);
+
+  // --- Hiển thị ảnh trong câu hỏi (giống QuestionCard) ---
+  const [zoomImage, setZoomImage] = useState<{ src: string; alt?: string } | null>(null);
+
+  // Bấm vào ảnh markdown (LatexRenderer đánh dấu data-zoomable="true") thì mở cửa sổ phóng to.
+  const handleQuestionImageClick = (e: React.MouseEvent<HTMLDivElement>) => {
+    const target = e.target as HTMLElement;
+    if (target instanceof HTMLImageElement && target.dataset.zoomable === "true") {
+      setZoomImage({ src: target.currentSrc || target.src, alt: target.alt || "Hình minh họa" });
+    }
+  };
+
+  // Ảnh lỗi thì ẩn đi thay vì hiện biểu tượng ảnh vỡ.
+  const handleQuestionImageError = (e: React.SyntheticEvent<HTMLDivElement>) => {
+    const target = e.target as HTMLElement;
+    if (target instanceof HTMLImageElement) {
+      target.style.display = "none";
+      const wrapper = target.parentElement;
+      if (wrapper && wrapper.childElementCount <= 1 && wrapper.classList.contains("block")) {
+        wrapper.style.display = "none";
+      }
+    }
+  };
+
   const [showViolationModal, setShowViolationModal] = useState(false);
   const [violationMessage, setViolationMessage] = useState("");
   const [isFullscreen, setIsFullscreen] = useState(true);
@@ -204,6 +229,8 @@ export const StrictExamRunner: React.FC<StrictExamRunnerProps> = ({
       options: q.options?.map((opt) => ({
         id: opt.id,
         content: opt.content,
+        // imageUrl chỉ là ảnh hiển thị, không lộ đáp án — giữ lại để phương án là ảnh vẫn xem được.
+        imageUrl: opt.imageUrl,
       })),
       statements: q.statements?.map((st) => ({
         id: st.id,
@@ -876,7 +903,11 @@ export const StrictExamRunner: React.FC<StrictExamRunnerProps> = ({
 
         {/* Thẻ câu hỏi hiện tại */}
         {currentQ && (
-          <div className="p-4 sm:p-6 rounded-2xl bg-[#e6ecf5] dark:bg-[#1a1f26] shadow-neu-flat border border-white/60 dark:border-white/5 space-y-4">
+          <div
+            className="p-4 sm:p-6 rounded-2xl bg-[#e6ecf5] dark:bg-[#1a1f26] shadow-neu-flat border border-white/60 dark:border-white/5 space-y-4"
+            onClick={handleQuestionImageClick}
+            onErrorCapture={handleQuestionImageError}
+          >
             <div className="flex items-center justify-between gap-2 border-b border-slate-200/80 dark:border-slate-800 pb-3">
               <div className="flex items-center gap-2">
                 <span className="px-2.5 py-0.5 rounded-full bg-blue-600 text-white text-xs font-black">
@@ -906,17 +937,52 @@ export const StrictExamRunner: React.FC<StrictExamRunnerProps> = ({
             <div className="text-sm sm:text-base font-semibold text-slate-800 dark:text-slate-100 leading-relaxed">
               <LatexRenderer content={currentQ.content} />
             </div>
+            {/* Ảnh minh họa gắn với đề bài (question.images): bấm để phóng to */}
+            {currentQ.images && currentQ.images.length > 0 && (
+              <div className="flex flex-wrap gap-3 pt-1">
+                {currentQ.images.map((img, idx) => (
+                  <button
+                    key={`${img.src}-${idx}`}
+                    type="button"
+                    onClick={() => setZoomImage({ src: img.src, alt: img.alt || "Hình minh họa" })}
+                    className="group relative max-w-full rounded-xl border border-slate-300/70 dark:border-slate-600 bg-white p-1 shadow-sm hover:shadow-md transition cursor-zoom-in"
+                    title="Bấm để phóng to ảnh"
+                  >
+                    <img
+                      src={img.src}
+                      alt={img.alt || "Hình minh họa"}
+                      loading="lazy"
+                      data-zoomable="true"
+                      className="block max-h-64 sm:max-h-72 w-auto max-w-full h-auto object-contain rounded-lg"
+                    />
+                    <span className="absolute bottom-2 right-2 inline-flex items-center gap-1 rounded-full bg-slate-900/75 px-2 py-0.5 text-[10px] font-bold text-white">
+                      <Maximize2 className="w-3 h-3" />
+                      Phóng to
+                    </span>
+                  </button>
+                ))}
+              </div>
+            )}
 
             {/* DẠNG 1: TRẮC NGHIỆM 4 LỰA CHỌN (PHẦN 1) */}
             {!isTrueFalse && currentQ.options && (
               <div className="space-y-2.5 pt-2">
                 {currentQ.options.map((opt) => {
                   const isSelected = answers.mcAnswers[currentQ.id] === opt.id;
+                  const optionImageUrl = opt.imageUrl;
+                  const isImagePlaceholder = ["<image>", "<picture>", "<jpg>"].includes(
+                    opt.content.trim().toLowerCase()
+                  );
                   return (
                     <button
                       key={opt.id}
                       type="button"
-                      onClick={() => handleSelectMc(currentQ.id, opt.id as "A" | "B" | "C" | "D")}
+                      onClick={(e) => {
+                        // Bấm vào ảnh trong phương án thì phóng to, không tính là chọn đáp án.
+                        const target = e.target as HTMLElement;
+                        if (target instanceof HTMLImageElement && target.dataset.zoomable === "true") return;
+                        handleSelectMc(currentQ.id, opt.id as "A" | "B" | "C" | "D");
+                      }}
                       className={`w-full text-left p-3.5 rounded-neu-sm transition flex items-start gap-3 cursor-pointer ${
                         isSelected
                           ? "bg-blue-600 text-white shadow-neu-blue font-bold"
@@ -931,7 +997,19 @@ export const StrictExamRunner: React.FC<StrictExamRunnerProps> = ({
                         {opt.id}
                       </div>
                       <div className="flex-1 text-sm pt-0.5 leading-snug">
-                        <LatexRenderer content={opt.content} />
+                        {(!optionImageUrl || !isImagePlaceholder) && (
+                          <LatexRenderer content={opt.content} />
+                        )}
+                      {optionImageUrl && (
+                        <img
+                          src={optionImageUrl}
+                          alt={`Ảnh phương án ${opt.id}`}
+                          loading="lazy"
+                          data-zoomable="true"
+                          title="Bấm để phóng to ảnh phương án"
+                          className="mt-2 block max-h-48 sm:max-h-56 w-auto max-w-full h-auto object-contain rounded-lg border border-slate-300/70 dark:border-slate-600 bg-white p-1 cursor-zoom-in"
+                        />
+                      )}
                       </div>
                     </button>
                   );
@@ -1318,6 +1396,14 @@ export const StrictExamRunner: React.FC<StrictExamRunnerProps> = ({
           </div>
         </div>
       )}
+      {/* Cửa sổ phóng to ảnh trong câu hỏi */}
+      <ImageZoomModal
+        isOpen={!!zoomImage}
+        src={zoomImage?.src || ""}
+        alt={zoomImage?.alt}
+        caption={zoomImage?.alt}
+        onClose={() => setZoomImage(null)}
+      />
     </div>
   );
 };
