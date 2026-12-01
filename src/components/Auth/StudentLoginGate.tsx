@@ -5,6 +5,7 @@ import { useAuth } from "@/contexts/AuthContext";
 import { soundManager } from "@/lib/audioEffects";
 import { GoogleSignInModal } from "./GoogleSignInModal";
 import { GlassyLoginCard } from "./GlassyLoginCard";
+import { PublicStatsPanel } from "./PublicStatsPanel";
 
 /**
  * Cổng đăng nhập SINO — phong cách "Glassy Login" (nền tối, kính mờ, neon cyan).
@@ -54,6 +55,9 @@ export const StudentLoginGate: React.FC = () => {
           onLogin={handleLogin}
           onGoogleClick={() => setIsGoogleModalOpen(true)}
         />
+
+        {/* Nút thống kê sử dụng — chỉ hiện số liệu tổng hợp, không lộ thông tin cá nhân */}
+        <PublicStatsPanel />
 
         {/* Ghi chú ngắn cho học sinh */}
         <p className="text-center text-[11px] leading-relaxed text-slate-400 max-w-md px-2">

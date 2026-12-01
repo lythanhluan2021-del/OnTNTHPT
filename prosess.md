@@ -525,3 +525,21 @@ Nếu phiên sau thấy `main` lệch remote: `git fetch` + `git log HEAD..origi
   đăng nhập. File này chứa tài khoản HS (kể cả mật khẩu) nên cân nhắc khi commit/push.
 - **Trạng thái**: CHƯA commit/push — chờ thầy xem thử rồi quyết định. MC-50 (`sampleBank.ts`) vẫn
   giữ nguyên chưa commit, chờ thầy gửi nguyên văn câu 50 trong file .docx gốc.
+
+## Cập nhật: 2026-12-01 — Nút thống kê ở trang đăng nhập + bỏ nút Apple
+- **Bỏ nút Apple**: `GlassyLoginCard.tsx` chỉ còn nút Google toàn chiều rộng (SINO không có
+  đăng nhập Apple; thầy yêu cầu bỏ ngày 01/12/2026). tsc + build OK, CHƯA push.
+- **Nút "Thống kê sử dụng hệ thống" ở trang đăng nhập** (`PublicStatsPanel.tsx` mới, gắn dưới
+  thẻ đăng nhập trong `StudentLoginGate.tsx`): bấm để mở/đóng bảng 6 ô số liệu, hiệu ứng mở
+  bằng framer-motion. Số liệu lấy từ API công khai mới `GET /api/public/stats` — CHỈ trả số
+  tổng hợp, không trả bất kỳ thông tin cá nhân nào (không tên, email, lớp, tên đăng nhập).
+- **Kiểm chứng local** (dữ liệu hợp nhất từ Drive lúc chạy server): API trả
+  `{totalUsers: 30, totalStudents: 29, activeUsers: 30, googleUsers: 6, officialUsers: 24,
+  activeLast7Days: 1, totalAttempts: 15677}` — toàn số, không có dữ liệu cá nhân.
+  Build OK, trang chủ 200. Lưu ý: 6 tài khoản Google ĐÃ có trong kho local (hợp nhất từ Drive),
+  tức là tài khoản Google có lưu lại — vấn đề "không quản lý được" cần kiểm chứng thêm trên
+  Vercel (kho Redis/Drive đã nối chưa) sau khi Vercel deploy bản mới.
+- **Lưu ý lặp lại**: chạy server local làm `src/data/db/users.json` tự đổi (hợp nhất từ Drive)
+  — đã trả về HEAD sau mỗi lần chạy thử, KHÔNG đưa vào commit.
+- **Trạng thái**: CHƯA commit/push (cả bản bỏ nút Apple và nút thống kê) — chờ thầy quyết.
+  MC-50 (`sampleBank.ts`) vẫn giữ nguyên chưa commit.
