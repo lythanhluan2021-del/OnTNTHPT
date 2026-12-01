@@ -129,8 +129,8 @@ export const Header: React.FC<HeaderProps> = ({
 
         {/* Right: Sound toggle, Tabs & User Auth Profile */}
         <div className="flex items-center gap-1.5 flex-shrink-0">
-          {/* Nhóm chuyển Tab */}
-          <div className="flex items-center gap-0.5 sm:gap-1 p-0.5 sm:p-1 rounded-neu-sm bg-[#e6ecf5] dark:bg-[#151922] shadow-neu-inset-sm">
+          {/* Nhóm chuyển Tab — chỉ hiện trên máy tính; trên điện thoại đã có thanh điều hướng dưới chân */}
+          <div className="hidden md:flex items-center gap-0.5 sm:gap-1 p-0.5 sm:p-1 rounded-neu-sm bg-[#e6ecf5] dark:bg-[#151922] shadow-neu-inset-sm">
             {/* Nút bật/tắt âm thanh */}
             <button
               onClick={handleToggleSound}
@@ -261,7 +261,7 @@ export const Header: React.FC<HeaderProps> = ({
                 soundManager.playClick();
                 onStartMockExam();
               }}
-              className="flex items-center gap-1 py-1 px-2 sm:px-2.5 rounded-neu-sm bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-bold text-xs shadow-neu-blue active:shadow-neu-blue-pressed hover:brightness-110 transition flex-shrink-0"
+              className="hidden md:flex items-center gap-1 py-1 px-2 sm:px-2.5 rounded-neu-sm bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-bold text-xs shadow-neu-blue active:shadow-neu-blue-pressed hover:brightness-110 transition flex-shrink-0"
               title="Bắt đầu thi thử Tốt nghiệp THPT 50 phút chuẩn Bộ GD&ĐT"
             >
               <Timer className="w-3.5 h-3.5" />
@@ -337,6 +337,40 @@ export const Header: React.FC<HeaderProps> = ({
                       </p>
                     </div>
                   </div>
+                </div>
+
+                {/* Âm thanh & Giao diện — chỉ hiện trên điện thoại (trên máy tính đã có nút trên thanh tiêu đề) */}
+                <div className="space-y-1 md:hidden border-b border-slate-300/60 pb-2">
+                  <button
+                    onClick={() => {
+                      handleToggleSound();
+                      setIsUserMenuOpen(false);
+                    }}
+                    className="w-full flex items-center gap-2 px-2.5 py-2 rounded-neu-sm bg-[#e6ecf5] hover:bg-blue-50 text-slate-700 font-bold text-xs shadow-neu-flat-xs active:shadow-neu-inset transition"
+                  >
+                    {isSoundOn ? (
+                      <Volume2 className="w-4 h-4 text-blue-600" />
+                    ) : (
+                      <VolumeX className="w-4 h-4 text-slate-400" />
+                    )}
+                    <span className="flex-1 text-left">Âm thanh</span>
+                    <span className="text-blue-600">{isSoundOn ? "Bật" : "Tắt"}</span>
+                  </button>
+                  <button
+                    onClick={() => {
+                      toggleTheme();
+                      setIsUserMenuOpen(false);
+                    }}
+                    className="w-full flex items-center gap-2 px-2.5 py-2 rounded-neu-sm bg-[#e6ecf5] hover:bg-amber-50 text-slate-700 font-bold text-xs shadow-neu-flat-xs active:shadow-neu-inset transition"
+                  >
+                    {theme === "dark" ? (
+                      <Sun className="w-4 h-4 text-amber-400" />
+                    ) : (
+                      <Moon className="w-4 h-4 text-slate-600" />
+                    )}
+                    <span className="flex-1 text-left">Giao diện</span>
+                    <span className="text-blue-600">{theme === "dark" ? "Tối" : "Sáng"}</span>
+                  </button>
                 </div>
 
                 {/* Admin Quick Link */}

@@ -812,3 +812,45 @@ Nếu phiên sau thấy `main` lệch remote: `git fetch` + `git log HEAD..origi
   - Áp dụng cả hai chế độ sáng/tối (bản tối dùng viền/bóng tím đậm hơn).
 - tsc + build OK. Chờ push (Sidebar.tsx + prosess.md, KHÔNG sampleBank.ts MC-50),
   sau đó kích hoạt Deploy Hook để deploy tự động.
+
+## Cập nhật: 2026-12-01 — PUSH + DEPLOY hiệu ứng hover (13:0x)
+- **Đã PUSH lên GitHub**: commit `a039db6` trên main (2 file: Sidebar.tsx,
+  prosess.md) — "feat(ui): sidebar nang cap hieu ung hover cay bai hoc".
+  Local đã reset về origin/main, sạch ngoại trừ sampleBank.ts (MC-50 vẫn giữ).
+- **Đã DEPLOY tự động bằng Deploy Hook**: POST hook lúc ~13:0x; sau ~1 phút
+  buildId đổi LHz9DFnWR9dMmFmrxGIGp → It32ikbj9LnRM5Fyj6aAg, các dấu hiệu hover
+  ("translate-y-0.5", "group-hover:scale-110") có trong bundle live — bản nâng
+  cấp hover ĐÃ LÊN WEB. Thầy không cần gõ lệnh gì.
+- Còn lại: kiểm chứng trực quan hiệu ứng hover cùng thầy (rê qua bài học/chương/
+  môn học, cả hai chế độ sáng/tối).
+
+## Cập nhật: 2026-12-01 — Hover đổi màu theo từng chương + tối ưu giao diện điện thoại (13:1x)
+- Thầy yêu cầu lúc 13:11: hover "thay đổi màu theo chủ đề với hiệu màu nhẹ
+  nhàng trong suốt + hiệu ứng kính". Đã sửa `src/components/Layout/Sidebar.tsx`:
+  `WEEK_ACCENTS` thêm 6 trường/lớp theo màu từng chương (hoverBg, hoverBorder,
+  hoverShadow, hoverChevron, hoverLine, hoverGlow — đều là chuỗi literal để
+  Tailwind sinh đủ class). Giờ rê qua bài học/chương thì nền tô màu của chương
+  đó ở độ trong suốt 10% + kính mờ (backdrop-blur), viền + bóng đổ cùng màu,
+  mũi tên + đường nối cây chuyển cùng màu chương (ví dụ chương xanh dương thì
+  hover xanh dương nhạt, chương xanh lá thì hover xanh lá nhạt). Nút môn học
+  giữ nguyên hover tím (không thuộc chương nào).
+- Cùng lúc thầy duyệt kế hoạch tối ưu điện thoại (ảnh chụp màn hình điện thoại:
+  nút thu gọn sidebar bấm không được, thanh tiêu đề quá chật). Đã làm:
+  - `Sidebar.tsx`: trên điện thoại nút ở đầu sidebar thành nút Đóng (X), bấm là
+    đóng ngăn kéo ngay (trước đây nút này bật/tắt chế độ thu gọn — chế độ chỉ có
+    trên máy tính nên bấm không có tác dụng). Trên máy tính giữ nguyên nút thu gọn.
+  - `Header.tsx`: trên điện thoại (<md) ẩn nhóm nút chuyển tab (âm thanh,
+    sáng/tối, lý thuyết, luyện tập, IDE, thống kê) và nút Thi Thử; thanh tiêu đề
+    chỉ còn nút menu + tên môn/chuyên đề + avatar. Âm thanh + sáng/tối dời vào
+    menu avatar (2 hàng có nhãn chữ, chỉ hiện trên điện thoại).
+  - Mới `src/components/Layout/BottomNav.tsx`: thanh điều hướng dưới chân, chỉ
+    hiện trên điện thoại, 5 mục có nhãn chữ: Bài học (mở cây bài học), Lý thuyết,
+    Luyện tập, Thi Thử (nút tròn nổi bật ở giữa), Thống kê. Có padding an toàn
+    cho tai thỏ/viền dưới (safe-area-inset-bottom).
+  - `page.tsx`: BottomNav chỉ hiện khi thanh "Kiểm Tra Đáp Án" KHÔNG hiện (đang
+    làm bài thì chỉ hiện thanh Kiểm Tra Đáp Án; lúc làm bài vẫn mở được cây bài
+    học bằng nút menu và xem lý thuyết bằng tab Lý thuyết trong bài). Thêm
+    khoảng trống h-16 cuối trang trên điện thoại để nội dung không bị thanh
+    dưới chân che. Trên máy tính không đổi gì.
+- tsc + build OK. Chờ push (Sidebar.tsx, Header.tsx, BottomNav.tsx, page.tsx,
+  prosess.md — KHÔNG sampleBank.ts MC-50), sau đó kích hoạt Deploy Hook.

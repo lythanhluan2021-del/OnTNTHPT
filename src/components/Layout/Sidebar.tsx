@@ -56,19 +56,27 @@ interface WeekAccent {
   activeTextLight: string;
   activeBorder: string;
   treeLine: string;
+  // Hiệu ứng hover theo màu từng chương: nền nhạt trong suốt + kính mờ,
+  // viền + bóng đổ cùng màu, mũi tên + đường nối cây chuyển cùng màu
+  hoverBg: string;
+  hoverBorder: string;
+  hoverShadow: string;
+  hoverChevron: string;
+  hoverLine: string;
+  hoverGlow: string;
 }
 
 const WEEK_ACCENTS: WeekAccent[] = [
-  { dot: "bg-sky-400", text: "text-sky-300", textDark: "text-sky-600", badgeBg: "bg-sky-400/15", badgeText: "text-sky-200", badgeTextLight: "text-sky-700", badgeBorder: "border-sky-400/30", activeBg: "bg-sky-400/15", activeText: "text-sky-100", activeTextLight: "text-sky-800", activeBorder: "border-l-4 border-sky-400", treeLine: "bg-sky-400" },
-  { dot: "bg-violet-400", text: "text-violet-300", textDark: "text-violet-600", badgeBg: "bg-violet-400/15", badgeText: "text-violet-200", badgeTextLight: "text-violet-700", badgeBorder: "border-violet-400/30", activeBg: "bg-violet-400/15", activeText: "text-violet-100", activeTextLight: "text-violet-800", activeBorder: "border-l-4 border-violet-400", treeLine: "bg-violet-400" },
-  { dot: "bg-emerald-400", text: "text-emerald-300", textDark: "text-emerald-600", badgeBg: "bg-emerald-400/15", badgeText: "text-emerald-200", badgeTextLight: "text-emerald-700", badgeBorder: "border-emerald-400/30", activeBg: "bg-emerald-400/15", activeText: "text-emerald-100", activeTextLight: "text-emerald-800", activeBorder: "border-l-4 border-emerald-400", treeLine: "bg-emerald-400" },
-  { dot: "bg-amber-400", text: "text-amber-300", textDark: "text-amber-600", badgeBg: "bg-amber-400/15", badgeText: "text-amber-200", badgeTextLight: "text-amber-700", badgeBorder: "border-amber-400/30", activeBg: "bg-amber-400/15", activeText: "text-amber-100", activeTextLight: "text-amber-800", activeBorder: "border-l-4 border-amber-400", treeLine: "bg-amber-400" },
-  { dot: "bg-indigo-400", text: "text-indigo-300", textDark: "text-indigo-600", badgeBg: "bg-indigo-400/15", badgeText: "text-indigo-200", badgeTextLight: "text-indigo-700", badgeBorder: "border-indigo-400/30", activeBg: "bg-indigo-400/15", activeText: "text-indigo-100", activeTextLight: "text-indigo-800", activeBorder: "border-l-4 border-indigo-400", treeLine: "bg-indigo-400" },
-  { dot: "bg-rose-400", text: "text-rose-300", textDark: "text-rose-600", badgeBg: "bg-rose-400/15", badgeText: "text-rose-200", badgeTextLight: "text-rose-700", badgeBorder: "border-rose-400/30", activeBg: "bg-rose-400/15", activeText: "text-rose-100", activeTextLight: "text-rose-800", activeBorder: "border-l-4 border-rose-400", treeLine: "bg-rose-400" },
-  { dot: "bg-teal-400", text: "text-teal-300", textDark: "text-teal-600", badgeBg: "bg-teal-400/15", badgeText: "text-teal-200", badgeTextLight: "text-teal-700", badgeBorder: "border-teal-400/30", activeBg: "bg-teal-400/15", activeText: "text-teal-100", activeTextLight: "text-teal-800", activeBorder: "border-l-4 border-teal-400", treeLine: "bg-teal-400" },
-  { dot: "bg-orange-400", text: "text-orange-300", textDark: "text-orange-600", badgeBg: "bg-orange-400/15", badgeText: "text-orange-200", badgeTextLight: "text-orange-700", badgeBorder: "border-orange-400/30", activeBg: "bg-orange-400/15", activeText: "text-orange-100", activeTextLight: "text-orange-800", activeBorder: "border-l-4 border-orange-400", treeLine: "bg-orange-400" },
-  { dot: "bg-fuchsia-400", text: "text-fuchsia-300", textDark: "text-fuchsia-600", badgeBg: "bg-fuchsia-400/15", badgeText: "text-fuchsia-200", badgeTextLight: "text-fuchsia-700", badgeBorder: "border-fuchsia-400/30", activeBg: "bg-fuchsia-400/15", activeText: "text-fuchsia-100", activeTextLight: "text-fuchsia-800", activeBorder: "border-l-4 border-fuchsia-400", treeLine: "bg-fuchsia-400" },
-  { dot: "bg-lime-400", text: "text-lime-300", textDark: "text-lime-600", badgeBg: "bg-lime-400/15", badgeText: "text-lime-200", badgeTextLight: "text-lime-700", badgeBorder: "border-lime-400/30", activeBg: "bg-lime-400/15", activeText: "text-lime-100", activeTextLight: "text-lime-800", activeBorder: "border-l-4 border-lime-400", treeLine: "bg-lime-400" },
+  { dot: "bg-sky-400", text: "text-sky-300", textDark: "text-sky-600", badgeBg: "bg-sky-400/15", badgeText: "text-sky-200", badgeTextLight: "text-sky-700", badgeBorder: "border-sky-400/30", activeBg: "bg-sky-400/15", activeText: "text-sky-100", activeTextLight: "text-sky-800", activeBorder: "border-l-4 border-sky-400", treeLine: "bg-sky-400", hoverBg: "hover:bg-sky-400/10 hover:backdrop-blur-md", hoverBorder: "hover:border-sky-400/50", hoverShadow: "hover:shadow-[0_8px_20px_rgba(56,189,248,0.20)]", hoverChevron: "group-hover:text-sky-600 dark:group-hover:text-sky-300", hoverLine: "group-hover:bg-sky-400", hoverGlow: "group-hover:shadow-[0_0_12px_rgba(56,189,248,0.45)]" },
+  { dot: "bg-violet-400", text: "text-violet-300", textDark: "text-violet-600", badgeBg: "bg-violet-400/15", badgeText: "text-violet-200", badgeTextLight: "text-violet-700", badgeBorder: "border-violet-400/30", activeBg: "bg-violet-400/15", activeText: "text-violet-100", activeTextLight: "text-violet-800", activeBorder: "border-l-4 border-violet-400", treeLine: "bg-violet-400", hoverBg: "hover:bg-violet-400/10 hover:backdrop-blur-md", hoverBorder: "hover:border-violet-400/50", hoverShadow: "hover:shadow-[0_8px_20px_rgba(167,139,250,0.20)]", hoverChevron: "group-hover:text-violet-600 dark:group-hover:text-violet-300", hoverLine: "group-hover:bg-violet-400", hoverGlow: "group-hover:shadow-[0_0_12px_rgba(167,139,250,0.45)]" },
+  { dot: "bg-emerald-400", text: "text-emerald-300", textDark: "text-emerald-600", badgeBg: "bg-emerald-400/15", badgeText: "text-emerald-200", badgeTextLight: "text-emerald-700", badgeBorder: "border-emerald-400/30", activeBg: "bg-emerald-400/15", activeText: "text-emerald-100", activeTextLight: "text-emerald-800", activeBorder: "border-l-4 border-emerald-400", treeLine: "bg-emerald-400", hoverBg: "hover:bg-emerald-400/10 hover:backdrop-blur-md", hoverBorder: "hover:border-emerald-400/50", hoverShadow: "hover:shadow-[0_8px_20px_rgba(52,211,153,0.20)]", hoverChevron: "group-hover:text-emerald-600 dark:group-hover:text-emerald-300", hoverLine: "group-hover:bg-emerald-400", hoverGlow: "group-hover:shadow-[0_0_12px_rgba(52,211,153,0.45)]" },
+  { dot: "bg-amber-400", text: "text-amber-300", textDark: "text-amber-600", badgeBg: "bg-amber-400/15", badgeText: "text-amber-200", badgeTextLight: "text-amber-700", badgeBorder: "border-amber-400/30", activeBg: "bg-amber-400/15", activeText: "text-amber-100", activeTextLight: "text-amber-800", activeBorder: "border-l-4 border-amber-400", treeLine: "bg-amber-400", hoverBg: "hover:bg-amber-400/10 hover:backdrop-blur-md", hoverBorder: "hover:border-amber-400/50", hoverShadow: "hover:shadow-[0_8px_20px_rgba(251,191,36,0.20)]", hoverChevron: "group-hover:text-amber-600 dark:group-hover:text-amber-300", hoverLine: "group-hover:bg-amber-400", hoverGlow: "group-hover:shadow-[0_0_12px_rgba(251,191,36,0.45)]" },
+  { dot: "bg-indigo-400", text: "text-indigo-300", textDark: "text-indigo-600", badgeBg: "bg-indigo-400/15", badgeText: "text-indigo-200", badgeTextLight: "text-indigo-700", badgeBorder: "border-indigo-400/30", activeBg: "bg-indigo-400/15", activeText: "text-indigo-100", activeTextLight: "text-indigo-800", activeBorder: "border-l-4 border-indigo-400", treeLine: "bg-indigo-400", hoverBg: "hover:bg-indigo-400/10 hover:backdrop-blur-md", hoverBorder: "hover:border-indigo-400/50", hoverShadow: "hover:shadow-[0_8px_20px_rgba(129,140,248,0.20)]", hoverChevron: "group-hover:text-indigo-600 dark:group-hover:text-indigo-300", hoverLine: "group-hover:bg-indigo-400", hoverGlow: "group-hover:shadow-[0_0_12px_rgba(129,140,248,0.45)]" },
+  { dot: "bg-rose-400", text: "text-rose-300", textDark: "text-rose-600", badgeBg: "bg-rose-400/15", badgeText: "text-rose-200", badgeTextLight: "text-rose-700", badgeBorder: "border-rose-400/30", activeBg: "bg-rose-400/15", activeText: "text-rose-100", activeTextLight: "text-rose-800", activeBorder: "border-l-4 border-rose-400", treeLine: "bg-rose-400", hoverBg: "hover:bg-rose-400/10 hover:backdrop-blur-md", hoverBorder: "hover:border-rose-400/50", hoverShadow: "hover:shadow-[0_8px_20px_rgba(251,113,133,0.20)]", hoverChevron: "group-hover:text-rose-600 dark:group-hover:text-rose-300", hoverLine: "group-hover:bg-rose-400", hoverGlow: "group-hover:shadow-[0_0_12px_rgba(251,113,133,0.45)]" },
+  { dot: "bg-teal-400", text: "text-teal-300", textDark: "text-teal-600", badgeBg: "bg-teal-400/15", badgeText: "text-teal-200", badgeTextLight: "text-teal-700", badgeBorder: "border-teal-400/30", activeBg: "bg-teal-400/15", activeText: "text-teal-100", activeTextLight: "text-teal-800", activeBorder: "border-l-4 border-teal-400", treeLine: "bg-teal-400", hoverBg: "hover:bg-teal-400/10 hover:backdrop-blur-md", hoverBorder: "hover:border-teal-400/50", hoverShadow: "hover:shadow-[0_8px_20px_rgba(45,212,191,0.20)]", hoverChevron: "group-hover:text-teal-600 dark:group-hover:text-teal-300", hoverLine: "group-hover:bg-teal-400", hoverGlow: "group-hover:shadow-[0_0_12px_rgba(45,212,191,0.45)]" },
+  { dot: "bg-orange-400", text: "text-orange-300", textDark: "text-orange-600", badgeBg: "bg-orange-400/15", badgeText: "text-orange-200", badgeTextLight: "text-orange-700", badgeBorder: "border-orange-400/30", activeBg: "bg-orange-400/15", activeText: "text-orange-100", activeTextLight: "text-orange-800", activeBorder: "border-l-4 border-orange-400", treeLine: "bg-orange-400", hoverBg: "hover:bg-orange-400/10 hover:backdrop-blur-md", hoverBorder: "hover:border-orange-400/50", hoverShadow: "hover:shadow-[0_8px_20px_rgba(251,146,60,0.20)]", hoverChevron: "group-hover:text-orange-600 dark:group-hover:text-orange-300", hoverLine: "group-hover:bg-orange-400", hoverGlow: "group-hover:shadow-[0_0_12px_rgba(251,146,60,0.45)]" },
+  { dot: "bg-fuchsia-400", text: "text-fuchsia-300", textDark: "text-fuchsia-600", badgeBg: "bg-fuchsia-400/15", badgeText: "text-fuchsia-200", badgeTextLight: "text-fuchsia-700", badgeBorder: "border-fuchsia-400/30", activeBg: "bg-fuchsia-400/15", activeText: "text-fuchsia-100", activeTextLight: "text-fuchsia-800", activeBorder: "border-l-4 border-fuchsia-400", treeLine: "bg-fuchsia-400", hoverBg: "hover:bg-fuchsia-400/10 hover:backdrop-blur-md", hoverBorder: "hover:border-fuchsia-400/50", hoverShadow: "hover:shadow-[0_8px_20px_rgba(232,121,249,0.20)]", hoverChevron: "group-hover:text-fuchsia-600 dark:group-hover:text-fuchsia-300", hoverLine: "group-hover:bg-fuchsia-400", hoverGlow: "group-hover:shadow-[0_0_12px_rgba(232,121,249,0.45)]" },
+  { dot: "bg-lime-400", text: "text-lime-300", textDark: "text-lime-600", badgeBg: "bg-lime-400/15", badgeText: "text-lime-200", badgeTextLight: "text-lime-700", badgeBorder: "border-lime-400/30", activeBg: "bg-lime-400/15", activeText: "text-lime-100", activeTextLight: "text-lime-800", activeBorder: "border-l-4 border-lime-400", treeLine: "bg-lime-400", hoverBg: "hover:bg-lime-400/10 hover:backdrop-blur-md", hoverBorder: "hover:border-lime-400/50", hoverShadow: "hover:shadow-[0_8px_20px_rgba(163,230,53,0.20)]", hoverChevron: "group-hover:text-lime-600 dark:group-hover:text-lime-300", hoverLine: "group-hover:bg-lime-400", hoverGlow: "group-hover:shadow-[0_0_12px_rgba(163,230,53,0.45)]" },
 ];
 
 interface SidebarProps {
@@ -323,14 +331,16 @@ export const Sidebar: React.FC<SidebarProps> = ({
             <button
               onClick={() => {
                 soundManager.playClick();
-                if (onToggleCollapsed) onToggleCollapsed();
+                // Trên điện thoại nút này ĐÓNG ngăn kéo (chế độ thu gọn chỉ có trên máy tính)
+                if (isMobile) onClose();
+                else if (onToggleCollapsed) onToggleCollapsed();
                 else onClose();
               }}
               className="rounded-xl border border-slate-200 bg-white/60 p-2 text-slate-500 transition hover:bg-white hover:text-slate-800 dark:border-white/10 dark:bg-white/5 dark:text-slate-300 dark:hover:bg-white/10 dark:hover:text-white"
-              aria-label="Thu gọn sidebar"
-              title="Thu gọn sidebar"
+              aria-label={isMobile ? "Đóng menu bài học" : "Thu gọn sidebar"}
+              title={isMobile ? "Đóng menu bài học" : "Thu gọn sidebar"}
             >
-              <PanelLeftClose className="h-4 w-4" />
+              {isMobile ? <X className="h-4 w-4" /> : <PanelLeftClose className="h-4 w-4" />}
             </button>
           </div>
         )}
@@ -557,7 +567,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                       className={`overflow-hidden rounded-2xl border transition-all duration-300 ${
                         hasActiveTopic
                           ? "border-violet-400/70 bg-violet-50/80 shadow-[0_0_20px_rgba(167,139,250,0.25)] dark:border-violet-400/60 dark:bg-white/[0.07]"
-                          : "border-slate-200 bg-white/50 hover:bg-white/80 hover:border-violet-300/50 hover:shadow-[0_8px_24px_rgba(139,92,246,0.18)] dark:border-white/10 dark:bg-white/[0.04] dark:hover:bg-white/[0.07] dark:hover:border-violet-400/40"
+                          : `border-slate-200 bg-white/50 hover:bg-white/80 ${accent.hoverBorder} ${accent.hoverShadow} dark:border-white/10 dark:bg-white/[0.04] dark:hover:bg-white/[0.07]`
                       }`}
                     >
                       <button
@@ -567,7 +577,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                       >
                         <div className="flex min-w-0 flex-1 items-start gap-2.5">
                           <div
-                            className={`mt-0.5 flex-shrink-0 rounded-lg border border-slate-200 bg-white/70 p-1.5 transition-all duration-200 group-hover:scale-110 group-hover:shadow-[0_0_12px_rgba(167,139,250,0.45)] dark:border-white/10 dark:bg-white/5 ${
+                            className={`mt-0.5 flex-shrink-0 rounded-lg border border-slate-200 bg-white/70 p-1.5 transition-all duration-200 group-hover:scale-110 ${accent.hoverGlow} dark:border-white/10 dark:bg-white/5 ${
                               hasActiveTopic ? "bg-violet-100 dark:bg-violet-500/25" : ""
                             }`}
                           >
@@ -616,7 +626,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                                 <div key={topic.id} className="group relative">
                                   <span
                                     className={`absolute -left-[14px] top-4 h-0.5 w-2.5 transition-colors ${
-                                      isCurrent ? accent.treeLine : "bg-slate-300 group-hover:bg-violet-400 dark:bg-white/20 dark:group-hover:bg-violet-400"
+                                      isCurrent ? accent.treeLine : `bg-slate-300 dark:bg-white/20 ${accent.hoverLine}`
                                     }`}
                                   />
                                   <button
@@ -630,7 +640,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                                     className={`flex w-full items-start justify-between gap-2 rounded-xl p-2.5 text-left transition-all duration-200 ${
                                       isCurrent
                                         ? `${accent.activeBg} ${isDark ? accent.activeText : accent.activeTextLight} font-bold shadow-inner ${accent.activeBorder}`
-                                        : "border border-transparent bg-white/50 text-slate-600 hover:-translate-y-0.5 hover:border-violet-300/50 hover:bg-white hover:text-slate-900 hover:shadow-[0_8px_20px_rgba(139,92,246,0.20)] dark:bg-white/[0.04] dark:text-slate-300 dark:hover:border-violet-400/40 dark:hover:bg-white/[0.08] dark:hover:text-white"
+                                        : `border border-transparent bg-white/50 text-slate-600 hover:-translate-y-0.5 hover:text-slate-900 ${accent.hoverBg} ${accent.hoverBorder} ${accent.hoverShadow} dark:bg-white/[0.04] dark:text-slate-300 dark:hover:bg-white/[0.08] dark:hover:text-white`
                                     }`}
                                   >
                                     <div className="min-w-0 flex-1 space-y-1.5">
@@ -667,7 +677,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                                     <div className="flex-shrink-0 pt-1">
                                       <ChevronRight
                                         className={`h-4 w-4 transition-transform ${
-                                          isCurrent ? `${isDark ? accent.text : accent.textDark} translate-x-0.5` : "text-slate-500 group-hover:translate-x-1 group-hover:text-violet-600 dark:group-hover:text-violet-300"
+                                          isCurrent ? `${isDark ? accent.text : accent.textDark} translate-x-0.5` : `text-slate-500 group-hover:translate-x-1 ${accent.hoverChevron}`
                                         }`}
                                       />
                                     </div>

@@ -4,6 +4,7 @@ import React, { useState, useEffect, useMemo } from "react";
 import { Question, StudentAttempt, Subject, Topic, MockExam, ExamResult } from "@/types";
 import { INITIAL_QUESTIONS, INITIAL_SUBJECTS } from "@/data/sampleBank";
 import { Sidebar } from "@/components/Layout/Sidebar";
+import { BottomNav } from "@/components/Layout/BottomNav";
 import { Header } from "@/components/Layout/Header";
 import { FixedBottomBar } from "@/components/Layout/FixedBottomBar";
 import { QuestionCard } from "@/components/Practice/QuestionCard";
@@ -1393,6 +1394,11 @@ export default function AppHome() {
             />
           )}
         </main>
+
+        {/* Khoảng trống cuối trang trên điện thoại để nội dung không bị thanh điều hướng dưới chân che */}
+        {!(activeTab === "practice" && currentQuestion) && (
+          <div className="h-16 md:hidden" aria-hidden="true" />
+        )}
       </div>
 
       {/* Thanh nút bấm luôn cố định ở mép dưới, màu xanh dương (khi ở tab Luyện tập) */}
@@ -1412,6 +1418,17 @@ export default function AppHome() {
           onToggleHint={handleToggleHint}
           onOpenSocraticTutor={() => setIsSocraticOpen(true)}
           hintLevel={hintLevel}
+        />
+      )}
+
+      {/* Thanh điều hướng dưới chân — chỉ trên điện thoại, ẩn khi đang làm bài (thanh Kiểm Tra Đáp Án hiện thay) */}
+      {!(activeTab === "practice" && currentQuestion) && (
+        <BottomNav
+          activeTab={activeTab}
+          onChangeTab={setActiveTab}
+          isSidebarOpen={isSidebarOpen}
+          onOpenSidebar={() => setIsSidebarOpen(true)}
+          onStartMockExam={handleStartMockExam}
         />
       )}
 
