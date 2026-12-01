@@ -889,3 +889,19 @@ Nếu phiên sau thấy `main` lệch remote: `git fetch` + `git log HEAD..origi
     cuộn lên khỏi vùng thanh nổi trên màn hình hẹp.
 - tsc + build OK. Chờ push (Header.tsx, BottomNav.tsx, Sidebar.tsx, page.tsx,
   prosess.md — KHÔNG sampleBank.ts MC-50), sau đó kích hoạt Deploy Hook.
+
+## Cập nhật: 2026-12-01 — PUSH + DEPLOY gọn header máy tính (13:3x-13:4x)
+- **Đã PUSH lên GitHub**: commit `394faa4` trên main (5 file: Header.tsx,
+  BottomNav.tsx, Sidebar.tsx, page.tsx, prosess.md) — "feat(ui): gon header may
+  tinh giong dien thoai, BottomNav hien ca desktop". Local đã reset về
+  origin/main, sạch ngoại trừ sampleBank.ts (MC-50 vẫn giữ).
+- **Đã DEPLOY tự động bằng Deploy Hook**: POST hook, job PENDING; buildId đổi
+  fRxmqULzFmYcRCA4txG2m → Cvuvr8j-gOMa6XQCBTqy-. Kiểm chứng trong bundle live:
+  có "md:w-[28rem]" (thanh nổi trên máy tính), "hover:bg-sky-400/10" và
+  "Thi Thử" — bản gọn header máy tính ĐÃ LÊN WEB. Thầy không cần gõ lệnh gì.
+- Cùng lúc, kiểm tra bản mới nhất trên trình duyệt của thầy lúc 13:36–13:38
+  (nhiệm vụ 94df696e): KẾT LUẬN trình duyệt đang chạy BẢN MỚI NHẤT — rê 10F
+  xanh dương nhạt, rê Bài 3 chương Tuần 8-10 xanh lá nhạt, hai màu khác nhau;
+  tab kết quả giữ mở để thầy đối chiếu ảnh i4/i9.
+- Còn lại: kiểm chứng trực quan header gọn + thanh nổi trên máy tính của thầy
+  (tải lại trang rồi xem).

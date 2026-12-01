@@ -9774,7 +9774,7 @@ export const INITIAL_QUESTIONS: Question[] = [
     "chapterName": "Chủ đề 3: Đạo đức, pháp luật & văn hoá số (Tuần 11)",
     "difficulty": "ThongHieu",
     "type": "multiple_choice",
-    "content": "Cơ quan nào dưới đây có trách nhiệm thực hiện quản lý nhà nước về thông tin trên mạng xã hội và truyền thông tại Việt Nam?",
+    "content": "Cơ quan nào dưới đây có trách nhiệm thực hiện quản lý nhà nước về an ninh mạng tại Việt Nam?",
     "options": [
       {
         "id": "A",
@@ -9793,13 +9793,13 @@ export const INITIAL_QUESTIONS: Question[] = [
         "content": "Bộ Tư pháp."
       }
     ],
-    "correctAnswer": "C",
+    "correctAnswer": "A",
     "hints": {
       "level1_concept": "Nhớ lại kiến thức về văn hóa ứng xử, phòng chống lừa đảo mạng hoặc ưu/nhược điểm của giao tiếp trực tuyến.",
       "level2_formula": "Xác định từ khóa chính trong câu hỏi (Ví dụ: 'Phishing', 'Văn hóa ứng xử', 'Ưu điểm', 'Quyết định 874/QĐ-BTTTT') để loại trừ các phương án sai.",
       "level3_steps": "Đối chiếu nội dung câu hỏi với chuẩn mực đạo đức, quy tắc pháp luật và bài học Chuyên đề 11D, 12D để chọn đáp án chính xác nhất."
     },
-    "explanation": "Đáp án C. Bộ Thông tin và Truyền thông là cơ quan quản lý nhà nước về bưu chính, viễn thông, công nghệ thông tin và thông tin điện tử trên mạng.",
+    "explanation": "Đáp án A. Theo Luật An ninh mạng 2025 (116/2025/QH15, hiệu lực 01/07/2026), Bộ Công an là cơ quan chủ trì, đầu mối thống nhất quản lý nhà nước về an ninh mạng.",
     "sourceDocTitle": "Chuyên đề 11D, 12D - DD, VH, PL TRONG MT SO.docx (Google Drive)"
   },
   {
