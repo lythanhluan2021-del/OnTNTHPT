@@ -5,6 +5,7 @@ import Image from "next/image";
 import { Subject, Topic } from "@/types";
 import { soundManager } from "@/lib/audioEffects";
 import { useAuth } from "@/contexts/AuthContext";
+import { motion } from "framer-motion";
 import {
   BookOpen,
   Calculator,
@@ -46,10 +47,19 @@ function daysUntilExam(): number {
   return Math.max(0, Math.ceil(diff / (1000 * 60 * 60 * 24)));
 }
 
+// Đường cong lõm của cạnh phải (kiểu "Curved Sidebar" trong video mẫu):
+// cạnh phải đi từ x=296 ở đỉnh, lõm vào x=258 ở giữa, trở lại 296 ở đáy.
+// Dùng làm mặt nạ (mask) cho sidebar + đường viền phát sáng theo đúng đường cong đó.
+const CURVE_PATH =
+  "M24,0 L296,0 C 258,300 258,700 296,1000 L24,1000 Q0,1000 0,976 L0,24 Q0,0 24,0 Z";
+const CURVE_SVG = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 1000' preserveAspectRatio='none'><path d='${CURVE_PATH}' fill='white'/></svg>`;
+const CURVE_MASK_URL = `url("data:image/svg+xml,${encodeURIComponent(CURVE_SVG)}")`;
+
 // Màu nhấn theo tuần — class Tailwind viết đầy đủ để build quét được, dùng trên nền tối
 interface WeekAccent {
   dot: string;
   text: string;
+  textDark: string;
   badgeBg: string;
   badgeText: string;
   badgeBorder: string;
@@ -60,16 +70,16 @@ interface WeekAccent {
 }
 
 const WEEK_ACCENTS: WeekAccent[] = [
-  { dot: "bg-sky-400", text: "text-sky-300", badgeBg: "bg-sky-400/15", badgeText: "text-sky-200", badgeBorder: "border-sky-400/30", activeBg: "bg-sky-400/15", activeText: "text-sky-100", activeBorder: "border-l-4 border-sky-400", treeLine: "bg-sky-400" },
-  { dot: "bg-violet-400", text: "text-violet-300", badgeBg: "bg-violet-400/15", badgeText: "text-violet-200", badgeBorder: "border-violet-400/30", activeBg: "bg-violet-400/15", activeText: "text-violet-100", activeBorder: "border-l-4 border-violet-400", treeLine: "bg-violet-400" },
-  { dot: "bg-emerald-400", text: "text-emerald-300", badgeBg: "bg-emerald-400/15", badgeText: "text-emerald-200", badgeBorder: "border-emerald-400/30", activeBg: "bg-emerald-400/15", activeText: "text-emerald-100", activeBorder: "border-l-4 border-emerald-400", treeLine: "bg-emerald-400" },
-  { dot: "bg-amber-400", text: "text-amber-300", badgeBg: "bg-amber-400/15", badgeText: "text-amber-200", badgeBorder: "border-amber-400/30", activeBg: "bg-amber-400/15", activeText: "text-amber-100", activeBorder: "border-l-4 border-amber-400", treeLine: "bg-amber-400" },
-  { dot: "bg-indigo-400", text: "text-indigo-300", badgeBg: "bg-indigo-400/15", badgeText: "text-indigo-200", badgeBorder: "border-indigo-400/30", activeBg: "bg-indigo-400/15", activeText: "text-indigo-100", activeBorder: "border-l-4 border-indigo-400", treeLine: "bg-indigo-400" },
-  { dot: "bg-rose-400", text: "text-rose-300", badgeBg: "bg-rose-400/15", badgeText: "text-rose-200", badgeBorder: "border-rose-400/30", activeBg: "bg-rose-400/15", activeText: "text-rose-100", activeBorder: "border-l-4 border-rose-400", treeLine: "bg-rose-400" },
-  { dot: "bg-teal-400", text: "text-teal-300", badgeBg: "bg-teal-400/15", badgeText: "text-teal-200", badgeBorder: "border-teal-400/30", activeBg: "bg-teal-400/15", activeText: "text-teal-100", activeBorder: "border-l-4 border-teal-400", treeLine: "bg-teal-400" },
-  { dot: "bg-orange-400", text: "text-orange-300", badgeBg: "bg-orange-400/15", badgeText: "text-orange-200", badgeBorder: "border-orange-400/30", activeBg: "bg-orange-400/15", activeText: "text-orange-100", activeBorder: "border-l-4 border-orange-400", treeLine: "bg-orange-400" },
-  { dot: "bg-fuchsia-400", text: "text-fuchsia-300", badgeBg: "bg-fuchsia-400/15", badgeText: "text-fuchsia-200", badgeBorder: "border-fuchsia-400/30", activeBg: "bg-fuchsia-400/15", activeText: "text-fuchsia-100", activeBorder: "border-l-4 border-fuchsia-400", treeLine: "bg-fuchsia-400" },
-  { dot: "bg-lime-400", text: "text-lime-300", badgeBg: "bg-lime-400/15", badgeText: "text-lime-200", badgeBorder: "border-lime-400/30", activeBg: "bg-lime-400/15", activeText: "text-lime-100", activeBorder: "border-l-4 border-lime-400", treeLine: "bg-lime-400" },
+  { dot: "bg-sky-400", text: "text-sky-300", textDark: "text-sky-600", badgeBg: "bg-sky-400/15", badgeText: "text-sky-200", badgeBorder: "border-sky-400/30", activeBg: "bg-sky-400/15", activeText: "text-sky-100", activeBorder: "border-l-4 border-sky-400", treeLine: "bg-sky-400" },
+  { dot: "bg-violet-400", text: "text-violet-300", textDark: "text-violet-600", badgeBg: "bg-violet-400/15", badgeText: "text-violet-200", badgeBorder: "border-violet-400/30", activeBg: "bg-violet-400/15", activeText: "text-violet-100", activeBorder: "border-l-4 border-violet-400", treeLine: "bg-violet-400" },
+  { dot: "bg-emerald-400", text: "text-emerald-300", textDark: "text-emerald-600", badgeBg: "bg-emerald-400/15", badgeText: "text-emerald-200", badgeBorder: "border-emerald-400/30", activeBg: "bg-emerald-400/15", activeText: "text-emerald-100", activeBorder: "border-l-4 border-emerald-400", treeLine: "bg-emerald-400" },
+  { dot: "bg-amber-400", text: "text-amber-300", textDark: "text-amber-600", badgeBg: "bg-amber-400/15", badgeText: "text-amber-200", badgeBorder: "border-amber-400/30", activeBg: "bg-amber-400/15", activeText: "text-amber-100", activeBorder: "border-l-4 border-amber-400", treeLine: "bg-amber-400" },
+  { dot: "bg-indigo-400", text: "text-indigo-300", textDark: "text-indigo-600", badgeBg: "bg-indigo-400/15", badgeText: "text-indigo-200", badgeBorder: "border-indigo-400/30", activeBg: "bg-indigo-400/15", activeText: "text-indigo-100", activeBorder: "border-l-4 border-indigo-400", treeLine: "bg-indigo-400" },
+  { dot: "bg-rose-400", text: "text-rose-300", textDark: "text-rose-600", badgeBg: "bg-rose-400/15", badgeText: "text-rose-200", badgeBorder: "border-rose-400/30", activeBg: "bg-rose-400/15", activeText: "text-rose-100", activeBorder: "border-l-4 border-rose-400", treeLine: "bg-rose-400" },
+  { dot: "bg-teal-400", text: "text-teal-300", textDark: "text-teal-600", badgeBg: "bg-teal-400/15", badgeText: "text-teal-200", badgeBorder: "border-teal-400/30", activeBg: "bg-teal-400/15", activeText: "text-teal-100", activeBorder: "border-l-4 border-teal-400", treeLine: "bg-teal-400" },
+  { dot: "bg-orange-400", text: "text-orange-300", textDark: "text-orange-600", badgeBg: "bg-orange-400/15", badgeText: "text-orange-200", badgeBorder: "border-orange-400/30", activeBg: "bg-orange-400/15", activeText: "text-orange-100", activeBorder: "border-l-4 border-orange-400", treeLine: "bg-orange-400" },
+  { dot: "bg-fuchsia-400", text: "text-fuchsia-300", textDark: "text-fuchsia-600", badgeBg: "bg-fuchsia-400/15", badgeText: "text-fuchsia-200", badgeBorder: "border-fuchsia-400/30", activeBg: "bg-fuchsia-400/15", activeText: "text-fuchsia-100", activeBorder: "border-l-4 border-fuchsia-400", treeLine: "bg-fuchsia-400" },
+  { dot: "bg-lime-400", text: "text-lime-300", textDark: "text-lime-600", badgeBg: "bg-lime-400/15", badgeText: "text-lime-200", badgeBorder: "border-lime-400/30", activeBg: "bg-lime-400/15", activeText: "text-lime-100", activeBorder: "border-l-4 border-lime-400", treeLine: "bg-lime-400" },
 ];
 
 interface SidebarProps {
@@ -287,30 +297,85 @@ export const Sidebar: React.FC<SidebarProps> = ({
         />
       )}
 
-      {/* Sidebar — kính mờ nền tối tím, bo cong cạnh phải */}
-      <aside
-        className={`fixed top-0 left-0 bottom-0 z-50 flex flex-col transition-all duration-300 ease-in-out overflow-hidden rounded-r-[2rem] border-r border-violet-400/25 bg-[#17112e]/95 backdrop-blur-xl shadow-[0_0_50px_rgba(139,92,246,0.35)] ${
-          isOpen ? "translate-x-0" : "-translate-x-full"
-        } ${showCollapsed ? "w-20" : "w-80 max-w-[85vw]"}`}
+      {/* Sidebar — kính mờ trong suốt, cạnh phải lõm cong, nổi khỏi mép màn hình */}
+      <motion.aside
+        animate={{
+          width: showCollapsed ? 80 : 320,
+          x: isOpen ? 0 : -380,
+        }}
+        transition={{ type: "spring", stiffness: 210, damping: 28 }}
+        initial={false}
+        style={{
+          maskImage: CURVE_MASK_URL,
+          WebkitMaskImage: CURVE_MASK_URL,
+          maskSize: "100% 100%",
+          WebkitMaskSize: "100% 100%",
+          maskRepeat: "no-repeat",
+          WebkitMaskRepeat: "no-repeat",
+        }}
+        className={`fixed left-3 top-3 bottom-3 z-50 flex max-w-[85vw] flex-col overflow-hidden border backdrop-blur-2xl ${
+          showCollapsed
+            ? "border-white/50 bg-white/25 shadow-[0_0_40px_rgba(255,255,255,0.35)]"
+            : "border-violet-300/30 bg-gradient-to-b from-[#2a1b5e]/55 via-[#1a1033]/50 to-[#0f0a24]/55 shadow-[0_0_50px_rgba(139,92,246,0.35)]"
+        }`}
       >
+        {/* Đường viền phát sáng men theo cạnh cong */}
+        <svg
+          className="pointer-events-none absolute inset-0 z-10 h-full w-full"
+          viewBox="0 0 320 1000"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          <defs>
+            <linearGradient id="sinoEdgeGlow" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stopColor="#c4b5fd" stopOpacity="0.9" />
+              <stop offset="50%" stopColor="#a78bfa" stopOpacity="0.45" />
+              <stop offset="100%" stopColor="#e879f9" stopOpacity="0.8" />
+            </linearGradient>
+          </defs>
+          <path
+            d={CURVE_PATH}
+            fill="none"
+            stroke="url(#sinoEdgeGlow)"
+            strokeWidth="2"
+            vectorEffect="non-scaling-stroke"
+          />
+        </svg>
+
         {/* Quầng sáng tím trang trí */}
         <div className="pointer-events-none absolute -top-16 -right-16 h-48 w-48 rounded-full bg-violet-600/30 blur-3xl" />
         <div className="pointer-events-none absolute bottom-24 -left-16 h-40 w-40 rounded-full bg-fuchsia-600/20 blur-3xl" />
+        {/* Ánh bóng kính trên bề mặt */}
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-white/[0.09] via-transparent to-transparent" />
 
-        {/* Header: logo SINO + nút thu gọn / mở rộng */}
-        <div className={`relative flex items-center border-b border-white/10 p-3.5 sm:p-4 ${showCollapsed ? "justify-center" : "justify-between"}`}>
-          <div className="flex items-center gap-2.5">
-            <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-violet-300/30 bg-gradient-to-br from-violet-500/40 to-fuchsia-500/30 p-1 shadow-[0_0_15px_rgba(167,139,250,0.35)]">
-              <Image
-                src="/sino_logo.png"
-                alt="SINO"
-                width={36}
-                height={36}
-                className="h-full w-full object-contain"
-                priority
-              />
-            </div>
-            {!showCollapsed && (
+        {/* Header: lúc thu gọn chỉ có nút Mở rộng (như video mẫu), lúc mở có logo + nút thu gọn */}
+        {showCollapsed ? (
+          <div className="relative flex justify-center border-b border-slate-900/10 p-3">
+            <button
+              onClick={() => {
+                soundManager.playClick();
+                if (onToggleCollapsed) onToggleCollapsed();
+              }}
+              className="rounded-xl border border-white/60 bg-white/70 p-2.5 text-violet-600 shadow-lg transition hover:bg-white"
+              title="Mở rộng sidebar"
+              aria-label="Mở rộng sidebar"
+            >
+              <PanelLeftOpen className="h-4 w-4" />
+            </button>
+          </div>
+        ) : (
+          <div className="relative flex items-center justify-between border-b border-white/10 p-3.5 sm:p-4">
+            <div className="flex items-center gap-2.5">
+              <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-violet-300/30 bg-gradient-to-br from-violet-500/40 to-fuchsia-500/30 p-1 shadow-[0_0_15px_rgba(167,139,250,0.35)]">
+                <Image
+                  src="/sino_logo.png"
+                  alt="SINO"
+                  width={36}
+                  height={36}
+                  className="h-full w-full object-contain"
+                  priority
+                />
+              </div>
               <div>
                 <span className="text-base font-black leading-tight tracking-tight text-white">
                   SINO
@@ -319,9 +384,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                   Ôn thi thông minh
                 </p>
               </div>
-            )}
-          </div>
-          {!showCollapsed && (
+            </div>
             <button
               onClick={() => {
                 soundManager.playClick();
@@ -334,29 +397,33 @@ export const Sidebar: React.FC<SidebarProps> = ({
             >
               <PanelLeftClose className="h-4 w-4" />
             </button>
-          )}
-        </div>
+          </div>
+        )}
 
         {/* Khối hồ sơ người dùng */}
-        <div className={`relative border-b border-white/10 ${showCollapsed ? "flex justify-center px-2 py-3" : "px-4 py-3"}`}>
+        <div className={`relative ${showCollapsed ? "flex justify-center border-b border-slate-900/10 px-2 py-3" : "border-b border-white/10 px-4 py-3"}`}>
           <div className={`flex items-center ${showCollapsed ? "" : "gap-3"}`}>
-            {user?.avatarUrl ? (
-              <Image
-                src={user.avatarUrl}
-                alt={user.fullName || "Học sinh"}
-                width={40}
-                height={40}
-                className="h-10 w-10 flex-shrink-0 rounded-full border-2 border-violet-300/50 object-cover"
-                title={user.fullName}
-              />
-            ) : (
-              <div
-                className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-violet-500 to-fuchsia-500 text-sm font-black text-white shadow-[0_0_15px_rgba(167,139,250,0.5)]"
-                title={user?.fullName || "Học sinh"}
-              >
-                {userInitials || <UserIcon className="h-5 w-5" />}
-              </div>
-            )}
+            <div className="relative flex-shrink-0">
+              {user?.avatarUrl ? (
+                <Image
+                  src={user.avatarUrl}
+                  alt={user.fullName || "Học sinh"}
+                  width={40}
+                  height={40}
+                  className="h-10 w-10 rounded-full border-2 border-violet-300/50 object-cover"
+                  title={user.fullName}
+                />
+              ) : (
+                <div
+                  className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-violet-500 to-fuchsia-500 text-sm font-black text-white shadow-[0_0_15px_rgba(167,139,250,0.5)]"
+                  title={user?.fullName || "Học sinh"}
+                >
+                  {userInitials || <UserIcon className="h-5 w-5" />}
+                </div>
+              )}
+              {/* Chấm xanh đang online */}
+              <span className="absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-full border-2 border-white bg-emerald-400" />
+            </div>
             {!showCollapsed && (
               <div className="min-w-0 flex-1">
                 <p className="truncate text-sm font-bold leading-tight text-white">
@@ -367,7 +434,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                   {user?.username || ""}
                 </p>
                 {user?.role === "admin" || user?.role === "teacher" ? (
-                  <span className="mt-1 inline-flex items-center rounded-full border border-amber-300/40 bg-amber-400/15 px-2 py-px text-[10px] font-bold text-amber-200">
+                  <span className="mt-1 inline-flex items-center rounded-full bg-white px-2 py-px text-[10px] font-black text-slate-900 shadow">
                     Quản trị viên
                   </span>
                 ) : null}
@@ -377,18 +444,14 @@ export const Sidebar: React.FC<SidebarProps> = ({
         </div>
 
         {showCollapsed ? (
-          /* ===== THANH ICON KHI THU GỌN ===== */
-          <div className="relative flex flex-1 flex-col items-center gap-1.5 overflow-y-auto px-2 py-3">
-            {/* Mở rộng lại */}
-            <button
-              onClick={() => onToggleCollapsed && onToggleCollapsed()}
-              className="mb-1 rounded-xl border border-violet-300/30 bg-violet-500/20 p-2.5 text-violet-200 transition hover:bg-violet-500/30"
-              title="Mở rộng sidebar"
-              aria-label="Mở rộng sidebar"
-            >
-              <PanelLeftOpen className="h-4 w-4" />
-            </button>
-
+          /* ===== THANH ICON KHI THU GỌN — kính sáng trong suốt, mục chọn là ô trắng ===== */
+          <motion.div
+            key="rail"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.25, delay: 0.1 }}
+            className="relative flex flex-1 flex-col items-center gap-1.5 overflow-y-auto px-2 py-3"
+          >
             {/* Chọn môn học: icon */}
             {subjects.map((subj) => {
               const isSelected = subj.id === selectedSubjectId;
@@ -401,19 +464,19 @@ export const Sidebar: React.FC<SidebarProps> = ({
                   }}
                   className={`rounded-xl p-2.5 transition ${
                     isSelected
-                      ? "border border-violet-300/40 bg-violet-500/25 text-violet-200 shadow-[0_0_12px_rgba(167,139,250,0.4)]"
-                      : "border border-transparent bg-white/5 text-slate-300 hover:bg-white/10 hover:text-white"
+                      ? "bg-white text-violet-600 shadow-lg"
+                      : "bg-white/30 text-slate-600 hover:bg-white/60 hover:text-slate-800"
                   }`}
                   title={subj.name}
                 >
                   {subj.id.includes("tin") ? (
-                    <Laptop className="h-4 w-4 text-indigo-300" />
+                    <Laptop className="h-4 w-4 text-indigo-600" />
                   ) : subj.id.includes("toan") ? (
-                    <Calculator className="h-4 w-4 text-blue-300" />
+                    <Calculator className="h-4 w-4 text-blue-600" />
                   ) : subj.id.includes("anh") ? (
-                    <Languages className="h-4 w-4 text-amber-300" />
+                    <Languages className="h-4 w-4 text-amber-600" />
                   ) : (
-                    <Atom className="h-4 w-4 text-cyan-300" />
+                    <Atom className="h-4 w-4 text-cyan-600" />
                   )}
                 </button>
               );
@@ -424,15 +487,15 @@ export const Sidebar: React.FC<SidebarProps> = ({
               onClick={() => {
                 soundManager.playClick();
                 if (onToggleCollapsed) onToggleCollapsed();
-                setTimeout(() => searchInputRef.current?.focus(), 350);
+                setTimeout(() => searchInputRef.current?.focus(), 450);
               }}
-              className="rounded-xl border border-transparent bg-white/5 p-2.5 text-slate-300 transition hover:bg-white/10 hover:text-white"
+              className="rounded-xl bg-white/30 p-2.5 text-slate-600 transition hover:bg-white/60 hover:text-slate-800"
               title="Tìm bài học"
             >
               <Search className="h-4 w-4" />
             </button>
 
-            <div className="my-1 h-px w-10 bg-white/10" />
+            <div className="my-1 h-px w-10 bg-slate-900/10" />
 
             {/* Các chương: icon thư mục */}
             {Object.entries(filteredGroupedChapters).map(([chapterTitle, topicList], chapterIndex) => {
@@ -447,23 +510,35 @@ export const Sidebar: React.FC<SidebarProps> = ({
                     setExpandedChapters((prev) => ({ ...prev, [chapterTitle]: true }));
                     if (onToggleCollapsed) onToggleCollapsed();
                   }}
-                  className={`rounded-xl border p-2.5 transition ${
+                  className={`rounded-xl p-2.5 transition ${
                     hasActiveTopic
-                      ? "border-violet-300/40 bg-violet-500/25 shadow-[0_0_12px_rgba(167,139,250,0.4)]"
-                      : "border-transparent bg-white/5 hover:bg-white/10"
+                      ? "bg-white shadow-lg"
+                      : "bg-white/30 hover:bg-white/60"
                   }`}
                   title={`${cleanChapter} (${topicList.length} bài)`}
                 >
-                  <Folder className={`h-4 w-4 ${accent.text}`} />
+                  <Folder className={`h-4 w-4 ${accent.textDark}`} />
                 </button>
               );
             })}
 
-            {/* NOTICE thu gọn: chuông + số ngày */}
+            {/* Logo SINO gần đáy (như video mẫu) + chuông NOTICE */}
             <div className="mt-auto flex flex-col items-center gap-1.5">
+              <div
+                className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-2xl border border-white/60 bg-white/70 p-1 shadow-lg"
+                title="SINO"
+              >
+                <Image
+                  src="/sino_logo.png"
+                  alt="SINO"
+                  width={36}
+                  height={36}
+                  className="h-full w-full object-contain"
+                />
+              </div>
               <button
                 onClick={() => onToggleCollapsed && onToggleCollapsed()}
-                className="relative rounded-xl border border-violet-300/30 bg-gradient-to-br from-violet-600/60 to-fuchsia-600/50 p-2.5 text-white transition hover:from-violet-600/80 hover:to-fuchsia-600/70"
+                className="relative rounded-xl border border-violet-300/30 bg-gradient-to-br from-violet-600/70 to-fuchsia-600/60 p-2.5 text-white shadow-lg transition hover:from-violet-600/90 hover:to-fuchsia-600/80"
                 title={`Kỳ thi TN THPT 2027 — còn ${examDaysLeft} ngày`}
               >
                 <Bell className="h-4 w-4" />
@@ -472,10 +547,16 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 </span>
               </button>
             </div>
-          </div>
+          </motion.div>
         ) : (
           /* ===== DẠNG MỞ RỘNG ĐẦY ĐỦ ===== */
-          <>
+          <motion.div
+            key="full"
+            initial={{ opacity: 0, x: -14 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.35, delay: 0.12 }}
+            className="relative flex min-h-0 flex-1 flex-col"
+          >
             {/* Chọn môn học */}
             <div className="relative p-3 pb-2">
               <div className="mb-1.5 px-1 text-[11px] font-bold uppercase tracking-wider text-violet-300/80">
@@ -762,11 +843,11 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 </div>
               </div>
             </div>
-          </>
+          </motion.div>
         )}
 
-        {/* Đáy sidebar: Cài đặt + Đăng xuất */}
-        <div className="relative mt-auto border-t border-white/10 p-2.5">
+        {/* Đáy sidebar: Cài đặt + Đăng xuất — 2 hàng dọc như video mẫu */}
+        <div className={`relative mt-auto p-2.5 ${showCollapsed ? "border-t border-slate-900/10" : "border-t border-white/10"}`}>
           {isSettingsOpen && !showCollapsed && (
             <div className="absolute bottom-full left-3 right-3 z-50 mb-2 rounded-2xl border border-violet-400/30 bg-[#241a45] p-3 shadow-2xl">
               <p className="mb-2 text-[11px] font-extrabold uppercase tracking-wider text-violet-300">
@@ -802,34 +883,60 @@ export const Sidebar: React.FC<SidebarProps> = ({
               </button>
             </div>
           )}
-          <div className={`flex items-center gap-1.5 ${showCollapsed ? "flex-col" : ""}`}>
-            <button
-              onClick={() => {
-                soundManager.playClick();
-                setIsSettingsOpen((prev) => !prev);
-              }}
-              className={`flex items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-2.5 py-2 text-xs font-semibold text-slate-300 transition hover:bg-white/10 hover:text-white ${
-                showCollapsed ? "justify-center" : "flex-1"
-              }`}
-              title="Cài đặt"
-            >
-              <Settings className="h-4 w-4 flex-shrink-0" />
-              {!showCollapsed && <span>Cài đặt</span>}
-            </button>
-            <button
-              onClick={() => {
-                soundManager.playClick();
-                logout();
-              }}
-              className={`flex items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-2.5 py-2 text-xs font-semibold text-slate-300 transition hover:bg-rose-500/20 hover:text-rose-200 ${
-                showCollapsed ? "justify-center" : "flex-1"
-              }`}
-              title="Đăng xuất"
-            >
-              <LogOut className="h-4 w-4 flex-shrink-0" />
-              {!showCollapsed && <span>Đăng xuất</span>}
-            </button>
-          </div>
+          {showCollapsed ? (
+            <div className="flex flex-col items-center gap-1.5">
+              <button
+                onClick={() => {
+                  soundManager.playClick();
+                  setIsSettingsOpen(true);
+                  if (onToggleCollapsed) onToggleCollapsed();
+                }}
+                className="rounded-xl bg-white/30 p-2.5 text-slate-600 transition hover:bg-white/60 hover:text-slate-800"
+                title="Cài đặt"
+              >
+                <Settings className="h-4 w-4" />
+              </button>
+              <button
+                onClick={() => {
+                  soundManager.playClick();
+                  logout();
+                }}
+                className="rounded-xl bg-white/30 p-2.5 text-slate-600 transition hover:bg-white/60 hover:text-rose-600"
+                title="Đăng xuất"
+              >
+                <LogOut className="h-4 w-4" />
+              </button>
+            </div>
+          ) : (
+            <div className="flex flex-col gap-1">
+              <button
+                onClick={() => {
+                  soundManager.playClick();
+                  setIsSettingsOpen((prev) => !prev);
+                }}
+                className="flex w-full items-center gap-3 rounded-2xl px-2 py-2 text-left text-xs font-semibold text-slate-200 transition hover:bg-white/10 hover:text-white"
+                title="Cài đặt"
+              >
+                <span className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/10">
+                  <Settings className="h-4 w-4" />
+                </span>
+                <span>Cài đặt</span>
+              </button>
+              <button
+                onClick={() => {
+                  soundManager.playClick();
+                  logout();
+                }}
+                className="flex w-full items-center gap-3 rounded-2xl px-2 py-2 text-left text-xs font-semibold text-slate-200 transition hover:bg-rose-500/20 hover:text-rose-200"
+                title="Đăng xuất"
+              >
+                <span className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/10">
+                  <LogOut className="h-4 w-4" />
+                </span>
+                <span>Đăng xuất</span>
+              </button>
+            </div>
+          )}
           {!showCollapsed && (
             <div className="flex items-center justify-center gap-1.5 pt-2 text-center text-[11px] font-medium text-slate-500">
               <Sparkles className="h-3 w-3 text-violet-400" />
@@ -837,7 +944,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
             </div>
           )}
         </div>
-      </aside>
+      </motion.aside>
     </>
   );
 };

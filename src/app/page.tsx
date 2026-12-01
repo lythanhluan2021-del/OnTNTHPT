@@ -941,11 +941,11 @@ export default function AppHome() {
 
       {/* Main Content Area */}
       <div
-        className={`flex-1 flex flex-col transition-all duration-300 ${
+        className={`flex-1 flex flex-col transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
           isSidebarOpen
             ? isSidebarCollapsed
-              ? "md:pl-20"
-              : "md:pl-80"
+              ? "md:pl-24"
+              : "md:pl-[21rem]"
             : "md:pl-0"
         }`}
       >

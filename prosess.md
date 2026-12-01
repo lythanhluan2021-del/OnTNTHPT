@@ -662,3 +662,50 @@ Nếu phiên sau thấy `main` lệch remote: `git fetch` + `git log HEAD..origi
   lề nội dung đổi theo trạng thái: mở rộng md:pl-80, thu gọn md:pl-20, đóng md:pl-0.
 - tsc + build OK. CHƯA push, CHƯA deploy — chờ thầy quyết đẩy chung với bản bỏ tên
   trường (StudentLoginGate.tsx) hay riêng.
+
+## Cập nhật: 2026-12-01 — PUSH sidebar mới + bỏ tên trường (12:06)
+- **Đã PUSH lên GitHub**: commit `2f6b1e4` trên main (4 file: Sidebar.tsx,
+  page.tsx, StudentLoginGate.tsx, prosess.md) — "feat(ui): sidebar Curved nen toi
+  kinh mo tim + bo ten truong o chan trang dang nhap". Đã xác minh trên GitHub:
+  HEAD main = 2f6b1e4. Local đã reset về origin/main, sạch ngoại trừ sampleBank.ts
+  (thay đổi MC-50 vẫn giữ chưa commit theo quyết định chờ đọc đề gốc câu 50).
+- **CHƯA deploy**: web vẫn đang chạy bản 446595f. Thầy deploy lại bằng Cách B
+  (`git pull` + `npx vercel --prod` trên máy thầy, thư mục D:\WEB-APP\OnTNTHPT)
+  như lần trước. Sau deploy cần kiểm chứng trực quan: sidebar tối thu gọn/mở rộng,
+  khối hồ sơ, thẻ NOTICE (đếm ngược + tiến độ), chân trang đăng nhập không còn tên
+  trường.
+
+## Cập nhật: 2026-12-01 — DEPLOY sidebar mới + bỏ tên trường (12:09)
+- Thầy deploy bằng Cách B (`git pull` + `npx vercel --prod`). Kiểm chứng live:
+  buildId đổi mKkaXx6r0u5F_7bmaVtOr → wMC-_vObVzkp-xR3ODOXd; API /api/public/stats
+  vẫn trả số liệu thật (15680 lượt làm bài, tăng 3 do 3 câu làm kiểm tra lúc 11:43);
+  chuỗi "THPT 2027" và "sino_sidebar_collapsed" có trong bundle trang chính đã
+  deploy — code sidebar mới ĐÃ LÊN WEB. Các chỗ còn tên trường trong bundle là
+  những chỗ đã thống nhất giữ lại (tiêu đề trang chính sau đăng nhập, Python IDE,
+  dữ liệu mẫu Python) — chân trang đăng nhập đã bỏ theo commit 2f6b1e4.
+- Còn lại: kiểm chứng trực quan sau khi đăng nhập Admin (sidebar tối thu gọn/mở
+  rộng, khối hồ sơ, thẻ NOTICE đếm ngược + tiến độ, chân trang không còn tên trường).
+
+## Cập nhật: 2026-12-01 — Sidebar v2 sửa theo ý thầy (chưa push)
+- Thầy phản hồi 12:17: sidebar v1 "không như link, không như kỳ vọng" — thầy thích
+  ở video: nền trong suốt, hiệu ứng kính, hiệu ứng mở rộng rất mượt và mát.
+- Đã xem kỹ lại video bằng trình duyệt (12:20, chụp cả 2 trạng thái + đối chiếu với
+  web hiện tại). Phát hiện quan trọng: video mở rộng bằng CÁCH BẤM NÚT (không phải
+  rê chuột); điểm khác lớn nhất là cạnh phải LÕM CONG vào trong lúc mở rộng, thu
+  gọn thì thành viên nang (pill) bo tròn hoàn toàn; thu gọn nền kính SÁNG trong suốt,
+  mở rộng nền tối xám-đen + tím; mục chọn lúc thu gọn là ô vuông TRẮNG; logo nằm gần
+  đáy lúc thu gọn; Cài đặt/Đăng xuất là 2 hàng dọc; hồ sơ có chấm xanh online và
+  huy hiệu viên thuốc trắng; caption video ghi "glassmorphism cong đẹp, chuyển tiếp
+  mượt mà, gradient tím sang trọng, biên giới sáng lấp lánh".
+- Đã sửa `Sidebar.tsx` (v2): sidebar nổi khỏi mép màn hình (cách 12px, bo tròn),
+  nền trong suốt (mở rộng: gradient tím đậm ~50% + blur mạnh; thu gọn: kính trắng
+  ~25% + blur mạnh) + ánh bóng kính trên bề mặt; cạnh phải lõm cong bằng mặt nạ SVG
+  (mask-image, đường cong từ x=296 lõm vào 258 ở giữa) + đường viền phát sáng men
+  theo đúng đường cong (SVG gradient tím-hồng); mở rộng/thu gọn bằng lò xo
+  framer-motion (stiffness 210, damping 28) + nhãn hiện dần; BẤM nút để thu/mở
+  (không rê chuột); thu gọn: kính sáng, mục chọn ô trắng, logo SINO xuống gần đáy;
+  hồ sơ thêm chấm xanh online, huy hiệu Quản trị viên đổi thành viên thuốc trắng;
+  Cài đặt/Đăng xuất thành 2 hàng dọc (icon trong ô vuông + chữ); `page.tsx`: lề
+  nội dung md:pl-[21rem]/md:pl-24, chuyển động 500ms ease mượt.
+- tsc + build OK. CHƯA push, CHƯA deploy — chờ thầy duyệt đẩy lên GitHub rồi deploy
+  lại bằng Cách B, sau đó kiểm chứng trực quan cùng thầy.
