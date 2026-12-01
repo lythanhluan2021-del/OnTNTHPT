@@ -22,8 +22,8 @@ export const INITIAL_SUBJECTS: Subject[] = [
         "name": "Chuyên đề 12A: Giới thiệu Trí tuệ Nhân tạo",
         "subjectId": "tin-hoc-12",
         "chapter": "Chủ đề 1: Giới thiệu Trí tuệ nhân tạo (Tuần 7)",
-        "totalQuestions": 95,
-        "mcCount": 77,
+        "totalQuestions": 94,
+        "mcCount": 76,
         "tfCount": 18,
         "hasTheory": true
       },
@@ -20153,43 +20153,6 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level3_steps": "Loại trừ phương án sai về khái niệm hoặc ví dụ, rồi chọn phương án khớp nhất với giả thiết đề bài."
     },
     "explanation": "Đáp án đúng: A. Câu hỏi bóc tách từ tài liệu \"Chuyên đề 12A. Giới thiệu trí tuệ nhân tạo (Google Drive)\", đáp án lấy theo phần gạch chân / đáp án trong đề.",
-    "sourceDocId": "1Gvs7Qdapo7gM6fx-8OSRjJ8fPbFUltZ7",
-    "sourceDocTitle": "Chuyên đề 12A. Giới thiệu trí tuệ nhân tạo (Google Drive)"
-  },
-  {
-    "id": "Q-TIN-12A-MC-051",
-    "subjectId": "tin-hoc-12",
-    "topicId": "tin-ai-tri-tue-nhan-tao",
-    "topicName": "Chuyên đề 12A: Giới thiệu Trí tuệ Nhân tạo",
-    "chapterName": "Chủ đề 1: Giới thiệu Trí tuệ nhân tạo (Tuần 7)",
-    "difficulty": "ThongHieu",
-    "type": "multiple_choice",
-    "content": "Xe tự lái nhận biết các vật xung quanh thông qua gì?",
-    "options": [
-      {
-        "id": "A",
-        "content": "Các cảm biến gắn trên xe."
-      },
-      {
-        "id": "B",
-        "content": "Người lái quan sát và điều khiển bằng tay."
-      },
-      {
-        "id": "C",
-        "content": "Bản đồ giấy và biển chỉ dẫn ven đường."
-      },
-      {
-        "id": "D",
-        "content": "Tín hiệu điều khiển từ xa của trung tâm giao thông."
-      }
-    ],
-    "correctAnswer": "A",
-    "hints": {
-      "level1_concept": "Xác định các khái niệm, đặc trưng (học, suy luận, nhận thức, ngôn ngữ) và phân loại AI hẹp/AI tổng quát trong chương trình Tin học 12.",
-      "level2_formula": "Đối chiếu từng lựa chọn với mốc lịch sử (Dartmouth 1956), ứng dụng điển hình (MYCIN, ChatGPT, trợ lí ảo) và lĩnh vực nghiên cứu AI.",
-      "level3_steps": "Loại trừ phương án sai về khái niệm hoặc ví dụ, rồi chọn phương án khớp nhất với giả thiết đề bài."
-    },
-    "explanation": "Đáp án đúng: A. Theo lý thuyết mục 1.1, xe tự lái nhận biết các vật xung quanh thông qua các cảm biến gắn trên xe (lidar, radar, camera và siêu âm phối hợp với nhau). Câu hỏi bóc tách từ tài liệu \"Chuyên đề 12A. Giới thiệu trí tuệ nhân tạo (Google Drive)\", đáp án lấy theo phần gạch chân / đáp án trong đề.",
     "sourceDocId": "1Gvs7Qdapo7gM6fx-8OSRjJ8fPbFUltZ7",
     "sourceDocTitle": "Chuyên đề 12A. Giới thiệu trí tuệ nhân tạo (Google Drive)"
   },
