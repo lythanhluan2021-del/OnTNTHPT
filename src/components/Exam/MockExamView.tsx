@@ -521,7 +521,7 @@ export const MockExamView: React.FC<MockExamViewProps> = ({
                     key={`${img.src}-${idx}`}
                     type="button"
                     onClick={() => setZoomImage({ src: img.src, alt: img.alt || "Hình minh họa" })}
-                    className="group relative max-w-full rounded-xl border border-slate-300/70 dark:border-slate-600 bg-white p-1 shadow-sm hover:shadow-md transition cursor-zoom-in"
+                    className="group flex max-w-full flex-col items-center rounded-xl border border-slate-300/70 dark:border-slate-600 bg-white p-1 pb-2 shadow-sm hover:shadow-md transition cursor-zoom-in"
                     title="Bấm để phóng to ảnh"
                   >
                     <img
@@ -531,9 +531,9 @@ export const MockExamView: React.FC<MockExamViewProps> = ({
                       data-zoomable="true"
                       className="block max-h-64 sm:max-h-72 w-auto max-w-full h-auto object-contain rounded-lg"
                     />
-                    <span className="absolute bottom-2 right-2 inline-flex items-center gap-1 rounded-full bg-slate-900/75 px-2 py-0.5 text-[10px] font-bold text-white">
-                      <Maximize2 className="w-3 h-3" />
-                      Phóng to
+                    <span className="mt-1.5 inline-flex items-center gap-1 text-[11px] font-bold text-slate-500 dark:text-slate-400">
+                      <Maximize2 className="w-3.5 h-3.5" />
+                      Bấm để phóng to
                     </span>
                   </button>
                 ))}
