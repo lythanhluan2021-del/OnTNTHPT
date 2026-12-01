@@ -72,8 +72,8 @@ export const INITIAL_SUBJECTS: Subject[] = [
         "name": "Chuyên đề 12E: Thực hành phần mềm tạo trang web",
         "subjectId": "tin-hoc-12",
         "chapter": "Chủ đề 4: Thực hành phần mềm tạo trang web (Tuần 12 – 20)",
-        "totalQuestions": 113,
-        "mcCount": 89,
+        "totalQuestions": 111,
+        "mcCount": 87,
         "tfCount": 24,
         "hasTheory": true
       },
@@ -30762,43 +30762,6 @@ export const INITIAL_QUESTIONS: Question[] = [
     "sourceDocTitle": "Chuyên đề 12E. Thực hành phần mềm tạo trang web.docx (Google Drive)"
   },
   {
-    "id": "Q-TIN-12E-MC-14",
-    "subjectId": "tin-hoc-12",
-    "topicId": "tin-chuyen-de-12e-web",
-    "topicName": "Chuyên đề 12E: Thực hành phần mềm tạo trang web",
-    "chapterName": "Chủ đề 4: Tạo trang web với phần mềm và HTML/CSS (Tuần 12 – 20)",
-    "type": "multiple_choice",
-    "content": "Hãy chọn phương án đúng cho biết muốn chọn một ảnh có sẵn trong máy tính thay thế cho một hình ảnh trên website ở hộp thoại sau ta nhấn vào nút lệnh nào?",
-    "options": [
-      {
-        "id": "A",
-        "content": "OR"
-      },
-      {
-        "id": "B",
-        "content": "BROWSE COMPUTER"
-      },
-      {
-        "id": "C",
-        "content": "CANCEL"
-      },
-      {
-        "id": "D",
-        "content": "EDIT LINK"
-      }
-    ],
-    "correctAnswer": "B",
-    "difficulty": "ThongHieu",
-    "hints": {
-      "level1_concept": "Đọc kỹ yêu cầu câu hỏi và xác định chức năng/đặc điểm của phần mềm tạo trang web (Mobirise, Google Sites...) hoặc thành phần trang web (Header, Menu, Body, Footer, Form).",
-      "level2_formula": "Nhớ lại kiến thức về cấu trúc trang web và phần mềm tạo website trực quan. Loại trừ các phương án sai về kỹ thuật hoặc không phù hợp với ngữ cảnh.",
-      "level3_steps": "Đối chiếu từng lựa chọn: xem xét định nghĩa và thao tác chuẩn xác trong Chuyên đề 12E để chọn đáp án đúng."
-    },
-    "explanation": "**Đáp án đúng: B**\n\nBROWSE COMPUTER\n\n*Giải thích chi tiết*: Theo nội dung Chuyên đề 12E (Thực hành phần mềm tạo trang web), kiến thức này nằm trong phần hướng dẫn tạo trang web trực quan bằng phần mềm (Mobirise / Google Sites). Phương án B mô tả chính xác nhất nguyên lí và thao tác chuẩn xác.",
-    "sourceDocId": "1xB2B3HCvk32TGfYitSygKHHjhLF_S2OA",
-    "sourceDocTitle": "Chuyên đề 12E. Thực hành phần mềm tạo trang web.docx (Google Drive)"
-  },
-  {
     "id": "Q-TIN-12E-MC-15",
     "subjectId": "tin-hoc-12",
     "topicId": "tin-chuyen-de-12e-web",
@@ -31120,14 +31083,14 @@ export const INITIAL_QUESTIONS: Question[] = [
         "content": "Tablet, Mobile, Desktop"
       }
     ],
-    "correctAnswer": "C",
+    "correctAnswer": "D",
     "difficulty": "ThongHieu",
     "hints": {
       "level1_concept": "Đọc kỹ yêu cầu câu hỏi và xác định chức năng/đặc điểm của phần mềm tạo trang web (Mobirise, Google Sites...) hoặc thành phần trang web (Header, Menu, Body, Footer, Form).",
       "level2_formula": "Nhớ lại kiến thức về cấu trúc trang web và phần mềm tạo website trực quan. Loại trừ các phương án sai về kỹ thuật hoặc không phù hợp với ngữ cảnh.",
       "level3_steps": "Đối chiếu từng lựa chọn: xem xét định nghĩa và thao tác chuẩn xác trong Chuyên đề 12E để chọn đáp án đúng."
     },
-    "explanation": "**Đáp án đúng: C**\n\nMobile, Desktop\n\n*Giải thích chi tiết*: Theo nội dung Chuyên đề 12E (Thực hành phần mềm tạo trang web), kiến thức này nằm trong phần hướng dẫn tạo trang web trực quan bằng phần mềm (Mobirise / Google Sites). Phương án C mô tả chính xác nhất nguyên lí và thao tác chuẩn xác.",
+    "explanation": "**Đáp án đúng: D**\n\nTablet, Mobile, Desktop\n\n*Giải thích chi tiết*: Theo nội dung Chuyên đề 12E (Thực hành phần mềm tạo trang web), kiến thức này nằm trong phần hướng dẫn tạo trang web trực quan bằng phần mềm (Mobirise / Google Sites). Phương án D mô tả chính xác nhất nguyên lí và thao tác chuẩn xác. Theo lý thuyết trong đề (mục 4.1), phần mềm cho phép xem trước trên máy tính, máy tính bảng và điện thoại — tức 3 chế độ Tablet, Mobile, Desktop; đáp án gốc trong đề gạch chân C là sai khóa.",
     "sourceDocId": "1xB2B3HCvk32TGfYitSygKHHjhLF_S2OA",
     "sourceDocTitle": "Chuyên đề 12E. Thực hành phần mềm tạo trang web.docx (Google Drive)"
   },
@@ -32193,14 +32156,14 @@ export const INITIAL_QUESTIONS: Question[] = [
         "content": "Phần thân, phần chân trang, phần đầu trang"
       }
     ],
-    "correctAnswer": "D",
+    "correctAnswer": "C",
     "difficulty": "ThongHieu",
     "hints": {
       "level1_concept": "Đọc kỹ yêu cầu câu hỏi và xác định chức năng/đặc điểm của phần mềm tạo trang web (Mobirise, Google Sites...) hoặc thành phần trang web (Header, Menu, Body, Footer, Form).",
       "level2_formula": "Nhớ lại kiến thức về cấu trúc trang web và phần mềm tạo website trực quan. Loại trừ các phương án sai về kỹ thuật hoặc không phù hợp với ngữ cảnh.",
       "level3_steps": "Đối chiếu từng lựa chọn: xem xét định nghĩa và thao tác chuẩn xác trong Chuyên đề 12E để chọn đáp án đúng."
     },
-    "explanation": "**Đáp án đúng: D**\n\nPhần thân, phần chân trang, phần đầu trang\n\n*Giải thích chi tiết*: Theo nội dung Chuyên đề 12E (Thực hành phần mềm tạo trang web), kiến thức này nằm trong phần hướng dẫn tạo trang web trực quan bằng phần mềm (Mobirise / Google Sites). Phương án D mô tả chính xác nhất nguyên lí và thao tác chuẩn xác.",
+    "explanation": "**Đáp án đúng: C**\n\nPhần đầu trang.\n\n*Giải thích chi tiết*: Theo nội dung Chuyên đề 12E (Thực hành phần mềm tạo trang web), kiến thức này nằm trong phần hướng dẫn tạo trang web trực quan bằng phần mềm (Mobirise / Google Sites). Phương án C mô tả chính xác nhất nguyên lí và thao tác chuẩn xác. Theo lý thuyết trong đề (mục 2.2), phần đầu trang thường chứa tiêu đề, logo và thanh điều hướng; đáp án D khẳng định cả 3 phần đều chứa là sai — đáp án gốc trong đề gạch chân D là sai khóa.",
     "sourceDocId": "1xB2B3HCvk32TGfYitSygKHHjhLF_S2OA",
     "sourceDocTitle": "Chuyên đề 12E. Thực hành phần mềm tạo trang web.docx (Google Drive)"
   },
@@ -33278,43 +33241,6 @@ export const INITIAL_QUESTIONS: Question[] = [
     "sourceDocTitle": "Chuyên đề 12E. Thực hành phần mềm tạo trang web.docx (Google Drive)"
   },
   {
-    "id": "Q-TIN-12E-MC-82",
-    "subjectId": "tin-hoc-12",
-    "topicId": "tin-chuyen-de-12e-web",
-    "topicName": "Chuyên đề 12E: Thực hành phần mềm tạo trang web",
-    "chapterName": "Chủ đề 4: Tạo trang web với phần mềm và HTML/CSS (Tuần 12 – 20)",
-    "type": "multiple_choice",
-    "content": "Thẻ HTML nào được sử dụng để tạo mã định danh cho phần tử, giúp liên kết đến vị trí cụ thể trong trang web?",
-    "options": [
-      {
-        "id": "A",
-        "content": "<class>."
-      },
-      {
-        "id": "B",
-        "content": "<div>"
-      },
-      {
-        "id": "C",
-        "content": "<section>."
-      },
-      {
-        "id": "D",
-        "content": "<id>."
-      }
-    ],
-    "correctAnswer": "D",
-    "difficulty": "VanDung",
-    "hints": {
-      "level1_concept": "Đọc kỹ yêu cầu câu hỏi và xác định chức năng/đặc điểm của phần mềm tạo trang web (Mobirise, Google Sites...) hoặc thành phần trang web (Header, Menu, Body, Footer, Form).",
-      "level2_formula": "Nhớ lại kiến thức về cấu trúc trang web và phần mềm tạo website trực quan. Loại trừ các phương án sai về kỹ thuật hoặc không phù hợp với ngữ cảnh.",
-      "level3_steps": "Đối chiếu từng lựa chọn: xem xét định nghĩa và thao tác chuẩn xác trong Chuyên đề 12E để chọn đáp án đúng."
-    },
-    "explanation": "**Đáp án đúng: D**\n\n<id>.\n\n*Giải thích chi tiết*: Theo nội dung Chuyên đề 12E (Thực hành phần mềm tạo trang web), kiến thức này nằm trong phần hướng dẫn tạo trang web trực quan bằng phần mềm (Mobirise / Google Sites). Phương án D mô tả chính xác nhất nguyên lí và thao tác chuẩn xác.",
-    "sourceDocId": "1xB2B3HCvk32TGfYitSygKHHjhLF_S2OA",
-    "sourceDocTitle": "Chuyên đề 12E. Thực hành phần mềm tạo trang web.docx (Google Drive)"
-  },
-  {
     "id": "Q-TIN-12E-MC-83",
     "subjectId": "tin-hoc-12",
     "topicId": "tin-chuyen-de-12e-web",
@@ -33800,7 +33726,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       {
         "id": "d",
         "content": "Phần mềm Mobirise cung cấp ba chế độ xem trước gồm chế độ mobile, chế độ tablet và chế độ desktop.",
-        "correctAnswer": false
+        "correctAnswer": true
       }
     ],
     "difficulty": "ThongHieu",
@@ -33809,7 +33735,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Đối chiếu từng mệnh đề a, b, c, d với các nguyên tắc kỹ thuật và tính tương thích trên đa thiết bị (responsive).",
       "level3_steps": "Xác định tính Đúng / Sai của từng mệnh đề dựa trên các phát biểu chuẩn xác trong sách giáo khoa và tài liệu chuyên đề."
     },
-    "explanation": "**Phân tích chi tiết từng mệnh đề cho Câu 6:**\n- **Ý a) [Đúng]**: Biểu mẫu là thành phần cho phép thu nhận thông tin người dùng thông qua các ô lựa chọn và nhập văn bản.\n- **Ý b) [Đúng]**: Biểu mẫu có thể bao gồm các ô nhập văn bản, vùng nhập văn bản, nút lệnh và các ô lựa chọn.\n- **Ý c) [Sai]**: Nhiều người dùng khác nhau có thể cùng xuất bản website với cùng một tên miền con của mobirisesite.com mà không cần đăng kí tên miên riêng.\n- **Ý d) [Sai]**: Phần mềm Mobirise cung cấp ba chế độ xem trước gồm chế độ mobile, chế độ tablet và chế độ desktop.",
+    "explanation": "**Phân tích chi tiết từng mệnh đề cho Câu 6:**\n- **Ý a) [Đúng]**: Biểu mẫu là thành phần cho phép thu nhận thông tin người dùng thông qua các ô lựa chọn và nhập văn bản.\n- **Ý b) [Đúng]**: Biểu mẫu có thể bao gồm các ô nhập văn bản, vùng nhập văn bản, nút lệnh và các ô lựa chọn.\n- **Ý c) [Sai]**: Nhiều người dùng khác nhau có thể cùng xuất bản website với cùng một tên miền con của mobirisesite.com mà không cần đăng kí tên miên riêng.\n- **Ý d) [Đúng]**: Phần mềm Mobirise cung cấp ba chế độ xem trước gồm chế độ mobile, chế độ tablet và chế độ desktop.",
     "sourceDocId": "1xB2B3HCvk32TGfYitSygKHHjhLF_S2OA",
     "sourceDocTitle": "Chuyên đề 12E. Thực hành phần mềm tạo trang web.docx (Google Drive)"
   },
@@ -33909,7 +33835,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       },
       {
         "id": "b",
-        "content": "Phần mêm tạo website cho phép chèn hình ảnh là ánh bìa của sách, ảnh này có thể tải từ Internet hoặc tự chụp lại từ sách.",
+        "content": "Phần mềm tạo website cho phép chèn hình ảnh là ảnh bìa của sách, ảnh này có thể tải từ Internet hoặc tự chụp lại từ sách.",
         "correctAnswer": true
       },
       {
@@ -33919,7 +33845,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       },
       {
         "id": "d",
-        "content": "Khi chèn liên kết đến các webite có bán sách đang được giới thiệu,các phần mềm xây dựng website miễn phí có giới hạn về số lượng liên kết đến các website thương mại. Đồng thời, từ các liên kết này sẽ mở ra trang web bán hàng trong một thě mới của trình duyệt.",
+        "content": "Khi chèn liên kết đến các website có bán sách đang được giới thiệu,các phần mềm xây dựng website miễn phí có giới hạn về số lượng liên kết đến các website thương mại. Đồng thời, từ các liên kết này sẽ mở ra trang web bán hàng trong một thẻ mới của trình duyệt.",
         "correctAnswer": false
       }
     ],
@@ -33929,7 +33855,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Đối chiếu từng mệnh đề a, b, c, d với các nguyên tắc kỹ thuật và tính tương thích trên đa thiết bị (responsive).",
       "level3_steps": "Xác định tính Đúng / Sai của từng mệnh đề dựa trên các phát biểu chuẩn xác trong sách giáo khoa và tài liệu chuyên đề."
     },
-    "explanation": "**Phân tích chi tiết từng mệnh đề cho Câu 9:**\n- **Ý a) [Đúng]**: Ban điều hành để có thể sử dụng phần mềm miễn phí tự xây dựng website theo yêu cầu trên.\n- **Ý b) [Đúng]**: Phần mêm tạo website cho phép chèn hình ảnh là ánh bìa của sách, ảnh này có thể tải từ Internet hoặc tự chụp lại từ sách.\n- **Ý c) [Sai]**: Từ hình ảnh chèn vào các trang web, chỉ có thể tạo liên kết đến một trang trong cùng website đó, không thể chèn liên kết đến các trang bên ngoài.\n- **Ý d) [Sai]**: Khi chèn liên kết đến các webite có bán sách đang được giới thiệu,các phần mềm xây dựng website miễn phí có giới hạn về số lượng liên kết đến các website thương mại. Đồng thời, từ các liên kết này sẽ mở ra trang web bán hàng trong một thě mới của trình duyệt.",
+    "explanation": "**Phân tích chi tiết từng mệnh đề cho Câu 9:**\n- **Ý a) [Đúng]**: Ban điều hành để có thể sử dụng phần mềm miễn phí tự xây dựng website theo yêu cầu trên.\n- **Ý b) [Đúng]**: Phần mềm tạo website cho phép chèn hình ảnh là ảnh bìa của sách, ảnh này có thể tải từ Internet hoặc tự chụp lại từ sách.\n- **Ý c) [Sai]**: Từ hình ảnh chèn vào các trang web, chỉ có thể tạo liên kết đến một trang trong cùng website đó, không thể chèn liên kết đến các trang bên ngoài.\n- **Ý d) [Sai]**: Khi chèn liên kết đến các website có bán sách đang được giới thiệu,các phần mềm xây dựng website miễn phí có giới hạn về số lượng liên kết đến các website thương mại. Đồng thời, từ các liên kết này sẽ mở ra trang web bán hàng trong một thẻ mới của trình duyệt.",
     "sourceDocId": "1xB2B3HCvk32TGfYitSygKHHjhLF_S2OA",
     "sourceDocTitle": "Chuyên đề 12E. Thực hành phần mềm tạo trang web.docx (Google Drive)"
   },
@@ -33999,7 +33925,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       },
       {
         "id": "d",
-        "content": "Porter là một tệp hình ảnh thường có kích thước lớn hơn ảnh thông thường. Tệp văn bản thể lệ cuộc thi thường gồm nhiều trang. Do đó, phần mềm thiết kế website miễn phí sẽ không cho phép đặt cả porter và tệp văn bản tại cùng một trang web.",
+        "content": "Poster là một tệp hình ảnh thường có kích thước lớn hơn ảnh thông thường. Tệp văn bản thể lệ cuộc thi thường gồm nhiều trang. Do đó, phần mềm thiết kế website miễn phí sẽ không cho phép đặt cả porter và tệp văn bản tại cùng một trang web.",
         "correctAnswer": false
       }
     ],
@@ -34009,7 +33935,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Đối chiếu từng mệnh đề a, b, c, d với các nguyên tắc kỹ thuật và tính tương thích trên đa thiết bị (responsive).",
       "level3_steps": "Xác định tính Đúng / Sai của từng mệnh đề dựa trên các phát biểu chuẩn xác trong sách giáo khoa và tài liệu chuyên đề."
     },
-    "explanation": "**Phân tích chi tiết từng mệnh đề cho Câu 11:**\n- **Ý a) [Đúng]**: Tại phần đầu của website có thể sử dụng hình ảnh đồ họa tải từ internet để làm hình nền.\n- **Ý b) [Đúng]**: Tại thanh điều hướng có các mục tương ứng với các thành phần tại thanh điều hướng có các mục tương ứng với các thành phần sẽ thuận tiện để người xem truy cập vào nội dung tương ứng.\n- **Ý c) [Sai]**: Mỗi sản phẩm cần có một trang web riêng biệt giới thiệu chi tiết. Bố cục hình ảnh văn bản của các trang web trong cùng một khối lớp buộc phải để giống nhau vì chúng cùng được liên kết đến một mục khối lớp trên thanh điều hướng.\n- **Ý d) [Sai]**: Porter là một tệp hình ảnh thường có kích thước lớn hơn ảnh thông thường. Tệp văn bản thể lệ cuộc thi thường gồm nhiều trang. Do đó, phần mềm thiết kế website miễn phí sẽ không cho phép đặt cả porter và tệp văn bản tại cùng một trang web.",
+    "explanation": "**Phân tích chi tiết từng mệnh đề cho Câu 11:**\n- **Ý a) [Đúng]**: Tại phần đầu của website có thể sử dụng hình ảnh đồ họa tải từ internet để làm hình nền.\n- **Ý b) [Đúng]**: Tại thanh điều hướng có các mục tương ứng với các thành phần tại thanh điều hướng có các mục tương ứng với các thành phần sẽ thuận tiện để người xem truy cập vào nội dung tương ứng.\n- **Ý c) [Sai]**: Mỗi sản phẩm cần có một trang web riêng biệt giới thiệu chi tiết. Bố cục hình ảnh văn bản của các trang web trong cùng một khối lớp buộc phải để giống nhau vì chúng cùng được liên kết đến một mục khối lớp trên thanh điều hướng.\n- **Ý d) [Sai]**: Poster là một tệp hình ảnh thường có kích thước lớn hơn ảnh thông thường. Tệp văn bản thể lệ cuộc thi thường gồm nhiều trang. Do đó, phần mềm thiết kế website miễn phí sẽ không cho phép đặt cả porter và tệp văn bản tại cùng một trang web.",
     "sourceDocId": "1xB2B3HCvk32TGfYitSygKHHjhLF_S2OA",
     "sourceDocTitle": "Chuyên đề 12E. Thực hành phần mềm tạo trang web.docx (Google Drive)"
   },
@@ -34430,7 +34356,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       {
         "id": "b",
         "content": "Thanh điều hướng có 3 mục có tên Giới thiệu, Sản phẩm và Liên hệ.",
-        "correctAnswer": false
+        "correctAnswer": true
       },
       {
         "id": "c",
@@ -34440,7 +34366,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       {
         "id": "d",
         "content": "Khi thay đổi tên trang Liên hệ thành Thông tin, mục Liên hệ trên thanh điều hướng cũng đổi tên thành Thông tin.",
-        "correctAnswer": false
+        "correctAnswer": true
       }
     ],
     "difficulty": "VanDung",
@@ -34449,7 +34375,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Đối chiếu từng mệnh đề a, b, c, d với các nguyên tắc kỹ thuật và tính tương thích trên đa thiết bị (responsive).",
       "level3_steps": "Xác định tính Đúng / Sai của từng mệnh đề dựa trên các phát biểu chuẩn xác trong sách giáo khoa và tài liệu chuyên đề."
     },
-    "explanation": "**Phân tích chi tiết từng mệnh đề cho Câu 22:**\n- **Ý a) [Đúng]**: Website sẽ bao gồm 3 tệp tin có phần mở rộng là .html.\n- **Ý b) [Sai]**: Thanh điều hướng có 3 mục có tên Giới thiệu, Sản phẩm và Liên hệ.\n- **Ý c) [Đúng]**: Khi tạo trang web, các tệp HTML cần phải được lưu trữ trên một máy chủ web để người dùng có thể truy cập chúng từ Internet.\n- **Ý d) [Sai]**: Khi thay đổi tên trang Liên hệ thành Thông tin, mục Liên hệ trên thanh điều hướng cũng đổi tên thành Thông tin.",
+    "explanation": "**Phân tích chi tiết từng mệnh đề cho Câu 22:**\n- **Ý a) [Đúng]**: Website sẽ bao gồm 3 tệp tin có phần mở rộng là .html.\n- **Ý b) [Đúng]**: Thanh điều hướng có 3 mục có tên Giới thiệu, Sản phẩm và Liên hệ.\n- **Ý c) [Đúng]**: Khi tạo trang web, các tệp HTML cần phải được lưu trữ trên một máy chủ web để người dùng có thể truy cập chúng từ Internet.\n- **Ý d) [Đúng]**: Khi thay đổi tên trang Liên hệ thành Thông tin, mục Liên hệ trên thanh điều hướng cũng đổi tên thành Thông tin.",
     "sourceDocId": "1xB2B3HCvk32TGfYitSygKHHjhLF_S2OA",
     "sourceDocTitle": "Chuyên đề 12E. Thực hành phần mềm tạo trang web.docx (Google Drive)"
   },
