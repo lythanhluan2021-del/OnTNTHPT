@@ -1282,7 +1282,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       },
       {
         "id": "D",
-        "content": "3 ^ 2 + 1"
+        "content": "3 + * 2"
       }
     ],
     "correctAnswer": "A",
