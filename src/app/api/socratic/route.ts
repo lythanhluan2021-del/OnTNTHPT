@@ -4,6 +4,9 @@ import { resolveSocraticKeys, noteSocraticServerKeyQuotaExhausted, isQuotaOrAuth
 import { Question } from "@/types";
 import { checkRateLimit } from "@/lib/rateLimit";
 
+// Trả lời stream (SSE) có thể chạy tới ~1 phút (tạo câu trả lời dài).
+export const maxDuration = 60;
+
 // Model text của Google — ĐÃ KIỂM CHỨNG 2026-12-03 (Google Cloud lifecycle +
 // Gemini API release notes + kiểm thử thực tế với key miễn phí mới):
 // - gemini-2.5-flash / gemini-2.5-pro: NGỪNG PHỤC VỤ 2026-12-01 (key mới gọi
@@ -171,6 +174,230 @@ async function callGeminiWithFallback(
   throw lastError || new Error("Không thể kết nối với mô hình Gemini khả dụng.");
 }
 
+// ---- TRẢ LỜI THEO LUỒNG (SSE) ----
+// Chữ hiện dần từng đoạn để học sinh đọc được ngay vài giây đầu thay vì đợi
+// cả câu trả lời (nhất là khi mạng chậm hoặc hàm máy chủ vừa ngủ dậy).
+// - Mỗi đoạn đã qua lọc an toàn (sanitizeTutorResponse) với 300 ký tự giữ lại
+//   cuối để mẫu lọc không bị cắt đôi; khi xong, sự kiện done mang toàn bộ bản
+//   đã lọc đầy đủ để client thay thế — bản hiển thị cuối luôn đúng.
+// - Hết key/model mà chưa có chữ nào thì gửi phân tích ngoại tuyến qua SSE;
+//   lỗi giữa chừng thì kết thúc với phần chữ đã có (partial: true).
+const STREAM_HOLDBACK = 300;
+
+function sseEncode(obj: unknown): string {
+  return `data: ${JSON.stringify(obj)}\n\n`;
+}
+
+/**
+ * Gọi Gemini ở chế độ stream (streamGenerateContent?alt=sse), đẩy từng đoạn
+ * text qua onDelta. Ném lỗi nếu stream lỗi trước khi có đoạn text đầu tiên
+ * (để vòng cascade thử model/key tiếp theo); lỗi sau khi đã có text thì
+ * dừng êm — caller kết thúc với phần đã nhận được.
+ */
+async function streamGeminiOnce(
+  model: string,
+  apiKey: string,
+  systemInstruction: string,
+  userMessage: string,
+  question: Question,
+  onDelta: (text: string) => void
+): Promise<{ modelUsed: string; raw: string }> {
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:streamGenerateContent?alt=sse&key=${apiKey}`;
+  const promptText = `HƯỚNG DẪN HỆ THỐNG:\n${systemInstruction}\n\n---\n\n${userMessage}`;
+  const res = await fetch(url, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      contents: [{ role: "user", parts: [{ text: promptText }] }],
+      generationConfig: { temperature: 0.4, maxOutputTokens: 1500 },
+    }),
+    signal: AbortSignal.timeout(60_000),
+  });
+  if (!res.ok) {
+    const errorData = await res.json().catch(() => null);
+    const err = new Error(
+      errorData?.error?.message || `Lỗi từ Gemini API (Mã: ${res.status})`
+    ) as Error & { status?: number };
+    err.status = res.status;
+    throw err;
+  }
+  if (!res.body) throw new Error("Gemini không trả về luồng dữ liệu.");
+  const reader = res.body.getReader();
+  const decoder = new TextDecoder();
+  let buf = "";
+  let raw = "";
+  let emitted = "";
+  try {
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      buf += decoder.decode(value, { stream: true });
+      const lines = buf.split("\n");
+      buf = lines.pop() || "";
+      for (const line of lines) {
+        const t = line.trim();
+        if (!t.startsWith("data:")) continue;
+        const payload = t.slice(5).trim();
+        if (!payload) continue;
+        let data: any;
+        try {
+          data = JSON.parse(payload);
+        } catch {
+          continue;
+        }
+        const parts = data?.candidates?.[0]?.content?.parts || [];
+        const delta = parts
+          .map((p: any) => p.text || "")
+          .filter(Boolean)
+          .join("");
+        if (!delta) continue;
+        raw += delta;
+        const safe = sanitizeTutorResponse(raw, question);
+        const emitUpTo = Math.max(emitted.length, safe.length - STREAM_HOLDBACK);
+        if (emitUpTo > emitted.length) {
+          onDelta(safe.slice(emitted.length, emitUpTo));
+          emitted = safe.slice(0, emitUpTo);
+        }
+      }
+    }
+  } finally {
+    reader.releaseLock();
+  }
+  // Đẩy nốt phần còn lại sau khi lọc toàn bộ.
+  const finalSafe = sanitizeTutorResponse(raw, question);
+  if (finalSafe.length > emitted.length) {
+    onDelta(finalSafe.slice(emitted.length));
+  }
+  if (!raw.trim()) throw new Error("Gemini trả về phản hồi trống.");
+  return { modelUsed: model, raw };
+}
+
+function streamSocraticResponse(args: {
+  question: Question;
+  prompt: string;
+  selectedOption?: "A" | "B" | "C" | "D" | null;
+  isCorrect?: boolean;
+  effectiveHistoryCount: number;
+  apiKeys: string[];
+  model: string;
+  systemInstruction: string;
+  userMessage: string;
+}): Response {
+  const {
+    question,
+    prompt,
+    selectedOption,
+    isCorrect,
+    effectiveHistoryCount,
+    apiKeys,
+    model,
+    systemInstruction,
+    userMessage,
+  } = args;
+  const stream = new ReadableStream({
+    async start(controller) {
+      const send = (obj: unknown) =>
+        controller.enqueue(new TextEncoder().encode(sseEncode(obj)));
+      try {
+        if (apiKeys.length === 0) throw new Error("NO_KEYS");
+        const normalizedPreferred =
+          LEGACY_MODEL_ALIASES[model?.trim()] || model?.trim() || DEFAULT_TEXT_MODEL;
+        const candidateModels = Array.from(
+          new Set([normalizedPreferred, ...CURRENT_TEXT_MODELS])
+        ).filter(Boolean);
+        let lastError: any = null;
+        let done = false;
+        for (let keyIdx = 0; keyIdx < apiKeys.length && !done; keyIdx++) {
+          for (const m of candidateModels) {
+            let emittedAny = false;
+            try {
+              const result = await streamGeminiOnce(
+                m,
+                apiKeys[keyIdx],
+                systemInstruction,
+                userMessage,
+                question,
+                (d) => {
+                  emittedAny = true;
+                  send({ delta: d });
+                }
+              );
+              send({
+                done: true,
+                modelUsed: result.modelUsed,
+                engine: "gemini",
+                fullText: sanitizeTutorResponse(result.raw, question),
+              });
+              done = true;
+              break;
+            } catch (err: any) {
+              lastError = err;
+              if (emittedAny) {
+                // Đã gửi chữ rồi thì không đổi model/key nữa: kết thúc với phần đã có.
+                send({ done: true, engine: "gemini", partial: true });
+                done = true;
+                break;
+              }
+              if (
+                err.message?.includes("API_KEY_INVALID") ||
+                err.message?.includes("API key not valid") ||
+                err.message?.includes("PERMISSION_DENIED")
+              ) {
+                break; // Key lỗi: thử key tiếp theo.
+              }
+              if (err.status === 429 || (typeof err.status === "number" && err.status >= 500)) {
+                await new Promise((r) => setTimeout(r, 1200));
+              }
+            }
+          }
+          if (!done && lastError && isQuotaOrAuthError(lastError)) {
+            const serverKey = (process.env.GEMINI_API_KEY || "").trim();
+            if (
+              serverKey !== "" &&
+              apiKeys[keyIdx] === serverKey &&
+              (lastError.status === 429 || (lastError.message || "").includes("429"))
+            ) {
+              noteSocraticServerKeyQuotaExhausted();
+            }
+          }
+        }
+        if (!done) {
+          // Hết key/model mà chưa có chữ nào: phân tích ngoại tuyến qua SSE.
+          const fallbackText = generateSocraticGuidance(
+            question,
+            prompt,
+            effectiveHistoryCount,
+            selectedOption,
+            isCorrect
+          );
+          const safeFallback = sanitizeTutorResponse(fallbackText, question);
+          send({ delta: safeFallback });
+          send({
+            done: true,
+            engine: "offline_fallback",
+            offline: true,
+            offlineNote: OFFLINE_NOTE,
+            fullText: safeFallback,
+          });
+        }
+      } catch (err: any) {
+        try {
+          send({ error: err?.message || "Lỗi luồng phản hồi." });
+        } catch {}
+      } finally {
+        controller.close();
+      }
+    },
+  });
+  return new Response(stream, {
+    headers: {
+      "Content-Type": "text/event-stream",
+      "Cache-Control": "no-cache, no-transform",
+      Connection: "keep-alive",
+    },
+  });
+}
+
 // Thứ tự thử key cho mỗi yêu cầu phân tích: key máy chủ -> key học sinh.
 // Giới hạn miễn phí tính theo DỰ ÁN Google (model chữ 3.8-flash: 5 lượt/phút,
 // 20 lượt/ngày; model nhẹ 3.5-flash-lite: 15 lượt/phút, 500 lượt/ngày theo số
@@ -182,7 +409,7 @@ async function callGeminiWithFallback(
 
 
 const OFFLINE_NOTE =
-  "Đang dùng phân tích ngoại tuyến (bộ máy nội bộ theo gợi ý Socratic 3 tầng của câu hỏi) vì Gemini hết lượt miễn phí hoặc chưa có key — nạp key miễn phí để dùng phân tích AI.";
+  "Đang dùng phân tích ngoại tuyến (bộ máy nội bộ theo gợi ý 3 tầng của câu hỏi) vì Gemini hết lượt miễn phí hoặc chưa có key — nạp key miễn phí để dùng phân tích AI.";
 
 export async function POST(req: NextRequest) {
   // Chống dùng chùa quota: 30 yêu cầu/phút/IP
@@ -279,8 +506,9 @@ export async function POST(req: NextRequest) {
         : "";
     const effectiveHistoryCount = recentHistory.length > 0 ? recentHistory.length : historyCount || 0;
 
-    // Nếu không có API Key (cả máy chủ lẫn học sinh), chạy bộ máy Offline nội bộ
-    if (apiKeys.length === 0) {
+    // Nếu không có API Key (cả máy chủ lẫn học sinh), chạy bộ máy Offline nội bộ.
+    // Chế độ stream tự gửi phân tích ngoại tuyến qua SSE nên bỏ qua nhánh JSON này.
+    if (apiKeys.length === 0 && body.stream !== true) {
       const rawFallback = generateSocraticGuidance(
         question,
         prompt,
@@ -317,7 +545,7 @@ export async function POST(req: NextRequest) {
           .join("; ")
       : question.correctAnswer || "Chưa cung cấp";
 
-    const systemInstruction = `Bạn là Trợ lý Gia sư Socratic đồng hành ôn thi Tốt nghiệp THPT môn Tin học (Chương trình GDPT 2018).
+    const systemInstruction = `Bạn là Trợ lý Sino AI đồng hành ôn thi Tốt nghiệp THPT môn Tin học (Chương trình GDPT 2018).
 
 NGUYÊN TẮC SƯ PHẠM CỐT LÕI (BẮT BUỘC TUÂN THỦ):
 1. TUYỆT ĐỐI KHÔNG TIẾT LỘ ĐÁP ÁN ĐÚNG TRỰC TIẾP (không nói "hãy chọn C", "đáp án là C").
@@ -346,6 +574,22 @@ YÊU CẦU CỦA HỌC SINH:
 "${prompt}"
 
 Hãy hoàn thiện câu trả lời đầy đủ 3 ý trên theo phương pháp Socratic ngắn gọn và chuẩn xác!`;
+
+    // 2b. CHẾ ĐỘ STREAM (SSE): chữ hiện dần từng đoạn — học sinh đọc được ngay
+    // vài giây đầu thay vì đợi cả câu trả lời.
+    if (body.stream === true) {
+      return streamSocraticResponse({
+        question,
+        prompt,
+        selectedOption,
+        isCorrect,
+        effectiveHistoryCount,
+        apiKeys,
+        model,
+        systemInstruction,
+        userMessage,
+      });
+    }
 
     // Thử từng key theo thứ tự máy chủ -> học sinh; key hết lượt (429) hoặc
     // key lỗi thì thử key tiếp theo (có log để thầy kiểm tra).

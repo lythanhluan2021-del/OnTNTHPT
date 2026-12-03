@@ -412,7 +412,7 @@ export const VoiceSettingsModal: React.FC<VoiceSettingsModalProps> = ({
                     <span>Gemini 3.8 Flash TTS (model TTS mới nhất của Google):</span>
                   </div>
                   <p className="text-[10px] text-slate-600 dark:text-slate-300">
-                    Sử dụng công nghệ TTS thế hệ mới từ Google AI (Minh Anh, Thảo Nguyên, Quốc Bảo, Hoàng Nam, Đức Minh…). Model 3.8 điều khiển được <strong>vùng miền (Bắc/Trung/Nam) và nhịp độ</strong> bằng chỉ thị cho AI — chọn ở mục dưới đây. Lưu ý: đây là điều khiển bằng chỉ thị, <strong>không đảm bảo tuyệt đối</strong> như giọng thu sẵn; giọng Miền Tây &amp; MC Bắc chuẩn chỉ có ở FPT.AI. Hệ thống <strong>tự động liên kết mã key</strong> từ <strong>Trợ lý Socratic AI</strong> mà bạn đã nhập trước đó. Nếu chưa có, bạn có thể lấy key hoàn toàn miễn phí tại{" "}
+                    Sử dụng công nghệ TTS thế hệ mới từ Google AI (Minh Anh, Thảo Nguyên, Quốc Bảo, Hoàng Nam, Đức Minh…). Model 3.8 điều khiển được <strong>vùng miền (Bắc/Trung/Nam) và nhịp độ</strong> bằng chỉ thị cho AI — chọn ở mục dưới đây. Lưu ý: đây là điều khiển bằng chỉ thị, <strong>không đảm bảo tuyệt đối</strong> như giọng thu sẵn; giọng Miền Tây &amp; MC Bắc chuẩn chỉ có ở FPT.AI. Hệ thống <strong>tự động liên kết mã key</strong> từ <strong>Trợ lý Sino AI</strong> mà bạn đã nhập trước đó. Nếu chưa có, bạn có thể lấy key hoàn toàn miễn phí tại{" "}
                     <a
                       href="https://aistudio.google.com/app/apikey"
                       target="_blank"
@@ -568,7 +568,7 @@ export const VoiceSettingsModal: React.FC<VoiceSettingsModalProps> = ({
                     <strong>Khi nào cần key, khi nào không?</strong> Giọng mặc định
                     (Edge: Hoài My nữ, Nam Minh nam) <strong>KHÔNG cần key</strong> — vẫn
                     đọc đề bình thường. Key chỉ cần cho: giọng Gemini (5 giọng tên Việt +
-                    vùng miền) và Trợ lý Socratic phân tích đáp án. App thử{" "}
+                    vùng miền) và Trợ lý Sino AI phân tích đáp án. App thử{" "}
                     <strong>key máy chủ trước</strong>, không có mới dùng key của em.
                   </p>
                   <p className="text-[10px] text-slate-600 dark:text-slate-300">

@@ -271,7 +271,7 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
                     onAskAiTutor();
                   }}
                   className="w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center bg-[#e6ecf5] dark:bg-[#202734] shadow-neu-flat-xs dark:shadow-none hover:shadow-neu-flat active:shadow-neu-inset text-blue-600 dark:text-blue-400 border border-blue-200/80 dark:border-blue-800/80 transition cursor-pointer relative group flex-shrink-0"
-                  title="Hỏi Trợ lý Socratic AI tư duy"
+                  title="Hỏi Trợ lý Sino AI"
                 >
                   <span className="text-sm sm:text-base">🤖</span>
                   <span className="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-blue-500 animate-pulse" />
@@ -679,7 +679,7 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
         </div>
       )}
 
-      {/* Phân tích lời giải và Trợ lý Socratic AI sau khi hoàn thành */}
+      {/* Phân tích lời giải và Trợ lý Sino AI sau khi hoàn thành */}
       {hasAnswered && (
         <div className="space-y-3">
           {/* Thông báo nếu làm SAI: Dải thông báo 1 dòng tinh gọn */}

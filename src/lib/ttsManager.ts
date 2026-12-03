@@ -502,7 +502,24 @@ class TTSManager {
       this.initBrowserVoices();
       this.serverKeysPromise = this.checkServerKeys();
       this.warmupTts();
+      this.warmupSocratic();
     }
+  }
+
+  /**
+   * Đánh thức hàm /api/socratic ngay khi mở app bằng 1 POST rỗng: route trả
+   * 400 ngay ở bước kiểm tra dữ liệu (chưa chạm tới Gemini nên KHÔNG tốn
+   * lượt key) nhưng hàm máy chủ đã ấm sẵn — lần hỏi Trợ lý Sino AI đầu tiên
+   * không phải chờ khởi động lại sau một lúc không dùng.
+   */
+  private warmupSocratic() {
+    try {
+      fetch("/api/socratic", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({}),
+      }).catch(() => {});
+    } catch {}
   }
 
   /**

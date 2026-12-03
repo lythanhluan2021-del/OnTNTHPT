@@ -71,7 +71,7 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({
         {/* Card 3: Gợi ý Socratic đã dùng */}
         <div className="p-3.5 rounded-neu bg-[#e6ecf5] dark:bg-[#1a1f26] shadow-neu-flat dark:shadow-[5px_5px_12px_#12151a,-5px_-5px_12px_#222932] space-y-1 border border-transparent dark:border-slate-800">
           <div className="flex items-center justify-between text-slate-500 dark:text-slate-400 text-xs font-semibold">
-            <span>Gợi ý Socratic</span>
+            <span>Gợi ý từng bước</span>
             <Lightbulb className="w-4 h-4 text-amber-500" />
           </div>
           <div className="text-2xl font-black text-slate-800 dark:text-slate-100">

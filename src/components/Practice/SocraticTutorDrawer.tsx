@@ -22,6 +22,78 @@ import {
   Zap,
 } from "lucide-react";
 
+// Đọc luồng SSE từ /api/socratic: chữ hiện dần từng đoạn vào tin nhắn có id
+// cho trước (đoạn đầu thay thế nội dung tạm, các đoạn sau nối tiếp); khi xong,
+// sự kiện done mang toàn bộ bản đã lọc đầy đủ để thay thế — bản hiển thị cuối
+// luôn đúng. Trả về dữ liệu done để caller cập nhật model/ghi chú.
+async function consumeSocraticStream(
+  res: Response,
+  messageId: string,
+  setMessages: React.Dispatch<React.SetStateAction<SocraticMessage[]>>
+): Promise<{
+  modelUsed?: string;
+  offline?: boolean;
+  offlineNote?: string;
+  engine?: string;
+  partial?: boolean;
+}> {
+  const reader = res.body?.getReader();
+  if (!reader) throw new Error("Không đọc được luồng phản hồi.");
+  const decoder = new TextDecoder();
+  let buf = "";
+  let firstDelta = true;
+  let doneData: {
+    modelUsed?: string;
+    offline?: boolean;
+    offlineNote?: string;
+    engine?: string;
+    partial?: boolean;
+  } = {};
+  try {
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      buf += decoder.decode(value, { stream: true });
+      const chunks = buf.split("\n\n");
+      buf = chunks.pop() || "";
+      for (const chunk of chunks) {
+        for (const line of chunk.split("\n")) {
+          const t = line.trim();
+          if (!t.startsWith("data:")) continue;
+          let evt: any;
+          try {
+            evt = JSON.parse(t.slice(5));
+          } catch {
+            continue;
+          }
+          if (typeof evt.delta === "string" && evt.delta) {
+            const d = evt.delta as string;
+            setMessages((prev) =>
+              prev.map((m) =>
+                m.id === messageId ? { ...m, text: firstDelta ? d : m.text + d } : m
+              )
+            );
+            firstDelta = false;
+          } else if (evt.done) {
+            if (typeof evt.fullText === "string") {
+              const full = evt.fullText as string;
+              setMessages((prev) =>
+                prev.map((m) => (m.id === messageId ? { ...m, text: full } : m))
+              );
+            }
+            doneData = evt;
+          } else if (evt.error) {
+            throw new Error(evt.error);
+          }
+        }
+      }
+    }
+  } finally {
+    reader.releaseLock();
+  }
+  return doneData;
+}
+
 interface SocraticTutorDrawerProps {
   isOpen: boolean;
   onClose: () => void;
@@ -105,17 +177,20 @@ export const SocraticTutorDrawer: React.FC<SocraticTutorDrawerProps> = ({
       initialPrompt = `Em chưa rõ câu hỏi này. Hãy gợi mở tư duy và các từ khóa cần chú ý để em tự làm bài mà không lộ đáp án.`;
     }
 
-    // Đặt thông báo tạm thời trong lúc Gemini đang đọc đề và suy luận
+    // Đặt thông báo tạm thời trong lúc Trợ lý Sino AI đang đọc đề và suy luận
     setMessages([
       {
         id: "welcome-" + question.id,
         sender: "tutor",
-        text: `🤖 *Trợ lý Gemini AI đang đọc đề bài và phân tích tư duy cho câu hỏi này...*`,
+        text: `🤖 *Trợ lý Sino AI đang đọc đề bài và phân tích tư duy cho câu hỏi này...*`,
         timestamp: Date.now(),
       },
     ]);
     setIsTyping(true);
 
+    // Stream (SSE): chữ hiện dần từng đoạn để học sinh đọc được ngay vài giây
+    // đầu thay vì đợi cả câu trả lời. Nếu máy chủ trả JSON thường (dự phòng)
+    // thì hiển thị như trước.
     fetch("/api/socratic", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -128,10 +203,25 @@ export const SocraticTutorDrawer: React.FC<SocraticTutorDrawerProps> = ({
         isCorrect,
         customApiKey: savedKey,
         model: savedModel,
+        stream: true,
       }),
     })
-      .then((res) => res.json())
-      .then((data) => {
+      .then(async (res) => {
+        const contentType = res.headers.get("content-type") || "";
+        if (res.ok && contentType.includes("text/event-stream")) {
+          const doneData = await consumeSocraticStream(
+            res,
+            "welcome-" + question.id,
+            setMessages
+          );
+          if (doneData.offline && doneData.offlineNote) setEngineNote(doneData.offlineNote);
+          else setEngineNote(null);
+          if (doneData.modelUsed) {
+            setCurrentModel(doneData.modelUsed);
+          }
+          return;
+        }
+        const data = await res.json();
         const aiResponse = data.response || getInitialMessage();
         setMessages([
           {
@@ -180,6 +270,13 @@ export const SocraticTutorDrawer: React.FC<SocraticTutorDrawerProps> = ({
     setInputText("");
     setIsTyping(true);
 
+    // Bong bóng trống cho câu trả lời: chữ từ luồng SSE sẽ hiện dần vào đây.
+    const streamId = "t-" + Date.now();
+    setMessages((prev) => [
+      ...prev,
+      { id: streamId, sender: "tutor", text: "", timestamp: Date.now() },
+    ]);
+
     const studentQuestionsCount = messages.filter((m) => m.sender === "student").length;
     const customApiKey =
       typeof window !== "undefined"
@@ -199,7 +296,8 @@ export const SocraticTutorDrawer: React.FC<SocraticTutorDrawerProps> = ({
         text: m.text,
       }));
 
-    // Gửi yêu cầu tới Backend API tích hợp Gemini 3 thực thụ
+    // Gửi yêu cầu tới Backend API tích hợp Gemini 3 thực thụ (stream SSE:
+    // chữ hiện dần, học sinh đọc được ngay vài giây đầu).
     fetch("/api/socratic", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -212,25 +310,32 @@ export const SocraticTutorDrawer: React.FC<SocraticTutorDrawerProps> = ({
         isCorrect,
         customApiKey,
         model,
+        stream: true,
       }),
     })
-      .then((res) => res.json())
-      .then((data) => {
+      .then(async (res) => {
+        const contentType = res.headers.get("content-type") || "";
+        if (res.ok && contentType.includes("text/event-stream")) {
+          const doneData = await consumeSocraticStream(res, streamId, setMessages);
+          if (doneData.offline && doneData.offlineNote) setEngineNote(doneData.offlineNote);
+          else setEngineNote(null);
+          if (doneData.modelUsed) {
+            setCurrentModel(doneData.modelUsed);
+          }
+          return;
+        }
+        const data = await res.json();
         const answerText =
           data.response || "Thầy chưa nhận được phản hồi. Em hãy thử gửi lại nhé!";
-        const tutorMsg: SocraticMessage = {
-          id: "t-" + Date.now(),
-          sender: "tutor",
-          text: answerText,
-          timestamp: Date.now(),
-        };
-        setMessages((prev) => [...prev, tutorMsg]);
+        setMessages((prev) =>
+          prev.map((m) => (m.id === streamId ? { ...m, text: answerText } : m))
+        );
         if (data.offline && data.offlineNote) setEngineNote(data.offlineNote);
         else setEngineNote(null);
       })
       .catch((err) => {
         console.warn("Lỗi kết nối /api/socratic, kích hoạt Offline Engine:", err);
-        // Fallback tức thì sang bộ máy nội bộ nếu mất mạng
+        // Fallback tức thì sang bộ máy nội bộ nếu mất mạng (điền vào bong bóng đã tạo)
         const rawAnswer = generateSocraticGuidance(
           question,
           text,
@@ -239,13 +344,9 @@ export const SocraticTutorDrawer: React.FC<SocraticTutorDrawerProps> = ({
           isCorrect
         );
         const safeAnswer = sanitizeTutorResponse(rawAnswer, question);
-        const tutorMsg: SocraticMessage = {
-          id: "t-" + Date.now(),
-          sender: "tutor",
-          text: safeAnswer,
-          timestamp: Date.now(),
-        };
-        setMessages((prev) => [...prev, tutorMsg]);
+        setMessages((prev) =>
+          prev.map((m) => (m.id === streamId ? { ...m, text: safeAnswer } : m))
+        );
       })
       .finally(() => {
         setIsTyping(false);
@@ -308,7 +409,7 @@ export const SocraticTutorDrawer: React.FC<SocraticTutorDrawerProps> = ({
               <div>
                 <div className="flex items-center gap-1.5">
                   <h3 className="font-bold text-slate-800 dark:text-slate-100 text-xs sm:text-sm">
-                    Trợ Lý Socratic AI
+                    Trợ Lý Sino AI
                   </h3>
                   <span className="flex items-center gap-1 text-[10px] bg-emerald-100 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300 px-1.5 py-0.2 rounded-full font-medium border border-emerald-300/50 dark:border-emerald-800/60">
                     <ShieldCheck className="w-3 h-3 text-emerald-600 dark:text-emerald-400" />
@@ -392,8 +493,8 @@ export const SocraticTutorDrawer: React.FC<SocraticTutorDrawerProps> = ({
                 <span className="w-2 h-2 rounded-full bg-blue-500 animate-ping" />
                 <span className="animate-pulse">
                   {hasCustomKey
-                    ? `Trợ lý Gemini 3 đang suy luận phản hồi Socratic...`
-                    : "Trợ lý Socratic đang phân tích dữ liệu..."}
+                    ? `Trợ lý Sino AI đang suy luận...`
+                    : "Trợ lý Sino AI đang phân tích dữ liệu..."}
                 </span>
               </div>
             )}

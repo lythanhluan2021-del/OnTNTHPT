@@ -70,7 +70,7 @@ export const WeeklyGoalCard: React.FC<WeeklyGoalCardProps> = ({
         badgeBorder: "border-rose-400/50",
         barColor: "bg-gradient-to-r from-rose-500 to-amber-500",
         status: "warning",
-        message: `Bạn đã làm ${uniqueQuestionsAttempted}/${totalQuestionsInTopic} câu nhưng độ chính xác chỉ đạt ${accuracyRate}%. Cần xem lại phần Lý thuyết và dùng Trợ lý Socratic để nắm chắc phương pháp giải trước khi luyện tiếp!`,
+        message: `Bạn đã làm ${uniqueQuestionsAttempted}/${totalQuestionsInTopic} câu nhưng độ chính xác chỉ đạt ${accuracyRate}%. Cần xem lại phần Lý thuyết và dùng Trợ lý Sino AI để nắm chắc phương pháp giải trước khi luyện tiếp!`,
         advice: "Hãy ôn lại lý thuyết trọng tâm hoặc hỏi Thầy/Cô AI để hiểu rõ bản chất câu hỏi.",
       };
     }

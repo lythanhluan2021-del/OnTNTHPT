@@ -213,7 +213,7 @@ export const GoogleSignInModal: React.FC<GoogleSignInModalProps> = ({
           <div className="p-2.5 rounded-neu-sm bg-blue-50/70 border border-blue-200/50 text-[10px] text-blue-900 leading-normal flex items-start gap-1.5">
             <CheckCircle2 className="w-3.5 h-3.5 text-blue-600 flex-shrink-0 mt-0.5" />
             <span>
-              Tài khoản được cấp quyền ôn luyện toàn bộ 35 tuần, có gia sư AI gợi ý Socratic và tự động đồng bộ kết quả lên Google Drive.
+              Tài khoản được cấp quyền ôn luyện toàn bộ 35 tuần, có Trợ lý Sino AI gợi ý và tự động đồng bộ kết quả lên Google Drive.
             </span>
           </div>
 

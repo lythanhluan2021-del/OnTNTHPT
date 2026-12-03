@@ -28,7 +28,7 @@ export const StepHintPanel: React.FC<StepHintPanelProps> = ({
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2 text-blue-800 dark:text-blue-300 font-bold text-xs uppercase tracking-wide">
           <Lightbulb className="w-4 h-4 text-amber-500 fill-amber-400" />
-          <span>Hệ Thống Gợi Ý Từng Bước (Socratic)</span>
+          <span>Hệ Thống Gợi Ý Từng Bước</span>
         </div>
         <span className="text-[11px] bg-blue-100 dark:bg-blue-950/70 text-blue-800 dark:text-blue-300 font-semibold px-2 py-0.5 rounded-full border border-blue-200 dark:border-blue-800/60">
           Nấc {hintLevel} / 3
