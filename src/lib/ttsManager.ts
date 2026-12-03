@@ -491,13 +491,53 @@ class TTSManager {
   // Tải trước bị hoãn lại khi câu hiện tại đang tải (xem prefetchQuestion):
   // tự chạy ngay khi hàng đợi rỗng, thay vì tranh suất với câu đang đọc.
   private pendingPrefetch: { rawContent: string; questionPrefix?: string } | null = null;
+  // Promise của lần kiểm tra key máy chủ (xem checkServerKeys): câu hỏi đầu
+  // tiên sau khi chọn chủ đề phải đợi nó xong mới biết có key Gemini hay không,
+  // nếu không sẽ đọc nhầm bằng giọng Edge dự phòng.
+  private serverKeysPromise: Promise<void> | null = null;
 
   constructor() {
     if (typeof window !== "undefined") {
       this.loadConfigFromStorage();
       this.initBrowserVoices();
-      this.checkServerKeys();
+      this.serverKeysPromise = this.checkServerKeys();
+      this.warmupTts();
     }
+  }
+
+  /**
+   * Đánh thức hàm /api/tts ngay khi mở app bằng 1 lượt đọc Edge miễn phí
+   * (không tốn lượt key Gemini): máy chủ Vercel ngủ sau một lúc không dùng,
+   * nên lần đọc đầu tiên sau khi chọn chủ đề phải chờ khởi động lại (có khi
+   * cả chục giây). Đánh thức từ lúc mở app thì khi học sinh chọn chủ đề,
+   * hàm đã ấm sẵn, lần đọc đầu chỉ còn thời gian tạo âm thanh (~2–4 giây).
+   */
+  private warmupTts() {
+    try {
+      fetch("/api/tts", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          text: "Xin chào",
+          provider: "edge",
+          voice: "vi-VN-HoaiMyNeural",
+        }),
+      }).catch(() => {});
+    } catch {}
+  }
+
+  /**
+   * Đợi kết quả kiểm tra key máy chủ (tối đa 3 giây) trước khi quyết định
+   * dùng giọng Gemini hay rơi về Edge: nếu chưa đợi mà key máy chủ đã có,
+   * câu đầu tiên sẽ đọc nhầm bằng giọng Edge. Quá 3 giây thì cứ đọc tiếp
+   * với thông tin hiện có để không bắt học sinh đợi lâu.
+   */
+  private async waitForServerKeys(): Promise<void> {
+    if (!this.serverKeysPromise) return;
+    await Promise.race([
+      this.serverKeysPromise,
+      new Promise((resolve) => setTimeout(resolve, 3000)),
+    ]);
   }
 
   private async checkServerKeys() {
@@ -1175,6 +1215,9 @@ class TTSManager {
     }
 
     // 3. GIỌNG GEMINI AI, FPT.AI HOẶC OPENAI STUDIO: Có thể dùng Key người dùng hoặc Key máy chủ
+    // Đợi kiểm tra key máy chủ xong (tối đa 3 giây) để câu đầu tiên không đọc
+    // nhầm bằng giọng Edge khi key Gemini thật ra đã có trên máy chủ.
+    await this.waitForServerKeys();
     const apiKey = this.getActiveApiKey();
     const canUseKey = Boolean(apiKey || this.hasServerKeyFor(activeVoice.provider));
 
@@ -1294,6 +1337,9 @@ class TTSManager {
     // Giọng máy không cần tải mạng
     if (activeVoice.id === "free_male" || activeVoice.id.startsWith("browser_")) return;
 
+    // Đợi kiểm tra key máy chủ xong (tối đa 3 giây) để không bỏ qua lượt tải
+    // trước chỉ vì trạng thái key chưa kịp trả về.
+    await this.waitForServerKeys();
     const apiKey = this.getActiveApiKey();
     const canUseKey = Boolean(apiKey || this.hasServerKeyFor(activeVoice.provider));
     if (
