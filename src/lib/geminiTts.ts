@@ -364,7 +364,12 @@ async function synthesizeGeminiChunk(
   apiKeys: string | string[],
   style?: string
 ): Promise<Buffer> {
-  const promptInstruction = `Bạn là một người đọc đề thi tốt nghiệp THPT chuyên nghiệp. Hãy đọc to, rõ ràng, dứt khoát và tự nhiên từng từ trong văn bản sau bằng tiếng Việt, tuyệt đối không thêm bất kỳ lời dẫn hay bình luận nào:\n\n${text}`;
+  // CHỈ gửi đúng nội dung câu hỏi vào phần text — KHÔNG kèm bất kỳ lời dặn nào.
+  // (Lỗi cũ 22:01 ngày 03/12: promptInstruction "Bạn là một người đọc đề thi
+  // tốt nghiệp THPT chuyên nghiệp..." được nhét chung vào text nên model ĐỌC TO
+  // luôn cả câu dặn đó trước câu hỏi. Model TTS đọc mọi chữ trong part text;
+  // chỉ thị vùng miền/nhịp độ đã có sẵn ở speechMetadata.style bên dưới.)
+  const textToSpeak = text;
 
   const keys = (Array.isArray(apiKeys) ? apiKeys : [apiKeys])
     .map((k) => (k || "").trim())
@@ -383,7 +388,7 @@ async function synthesizeGeminiChunk(
       for (let attempt = 0; attempt < 2; attempt++) {
         try {
           const geminiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
-          const part: Record<string, unknown> = { text: promptInstruction };
+          const part: Record<string, unknown> = { text: textToSpeak };
           if (style?.trim()) {
             // speechMetadata.style (API 3.8): chỉ thị vùng miền/cảm xúc/nhịp độ.
             part.speechMetadata = { style: style.trim() };
