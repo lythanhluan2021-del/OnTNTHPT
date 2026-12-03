@@ -644,7 +644,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       },
       {
         "id": "B",
-        "content": "if (điều kiện) : lệnh"
+        "content": "if (điều kiện) lệnh"
       },
       {
         "id": "C",
@@ -19632,7 +19632,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       {
         "id": "b",
         "content": "Tính năng mở khoá điện thoại thông minh bằng vân tay là một ứng dụng của AI trong lĩnh vực học máy.",
-        "correctAnswer": false
+        "correctAnswer": true
       },
       {
         "id": "c",
@@ -19650,7 +19650,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Đọc kỹ từng mệnh đề a), b), c), d), phân tích tính chính xác về mốc lịch sử, phân loại (AI hẹp/AI tổng quát) và các ứng dụng thực tế.",
       "level3_steps": "Đối chiếu nội dung phát biểu với chuẩn kiến thức Chuyên đề 12A để xác định Đúng hoặc Sai cho từng ý."
     },
-    "explanation": "Đáp án chi tiết từng mệnh đề:\n- Ý a) : Đúng\n- Ý b) : Sai\n- Ý c) : Sai\n- Ý d) : Đúng",
+    "explanation": "Đáp án chi tiết từng mệnh đề:\n- Ý a) : Đúng\n- Ý b) : Đúng\n- Ý c) : Sai\n- Ý d) : Đúng",
     "sourceDocId": "1Gvs7Qdapo7gM6fx-8OSRjJ8fPbFUltZ7",
     "sourceDocTitle": "Chuyên đề 12A. Giới thiệu trí tuệ nhân tạo (Google Drive)"
   },
@@ -20186,31 +20186,36 @@ export const INITIAL_QUESTIONS: Question[] = [
     "tfItems": [
       {
         "id": "a",
-        "content": "Hệ thống AI của công ty A có khả năng tự học và tự điều chỉnh các tiêu chí đánh giá ứng viên mà không cần sự can thiệp từ con người.",
-        "correctAnswer": false
+        "content": "Hệ thống AI của công ty A có khả năng tự học và tự điều chỉnh các tiêu chí đánh giá ứng viên từ dữ liệu.",
+        "correctAnswer": true
       },
       {
         "id": "b",
+        "content": "Hệ thống AI của công ty A có thể tự điều chỉnh các tiêu chí đánh giá ứng viên mà không cần sự can thiệp từ con người.",
+        "correctAnswer": false
+      },
+      {
+        "id": "c",
         "content": "AI của công ty A có thể tạo ra kết quả không công bằng, thiên vị nếu dữ liệu huấn luyện ban đầu có sự thiên lệch.",
         "correctAnswer": true
       },
       {
-        "id": "c",
+        "id": "d",
         "content": "AI của công ty A chỉ đơn giản là làm theo các quy tắc cố định và không thể thích ứng với dữ liệu mới.",
         "correctAnswer": false
       },
       {
-        "id": "d",
+        "id": "e",
         "content": "Một cách để khắc phục vấn đề thiên lệch trong AI là cung cấp cho hệ thống dữ liệu huấn luyện đa dạng và được cân bằng tốt.",
         "correctAnswer": true
       }
     ],
     "hints": {
       "level1_concept": "Xác định các khái niệm, định lý và phạm vi nghiên cứu của Trí tuệ nhân tạo (AI) trong chương trình Tin học 12.",
-      "level2_formula": "Đọc kỹ từng mệnh đề a), b), c), d), phân tích tính chính xác về mốc lịch sử, phân loại (AI hẹp/AI tổng quát) và các ứng dụng thực tế.",
+      "level2_formula": "Đọc kỹ từng mệnh đề a), b), c), d), e), phân tích tính chính xác về mốc lịch sử, phân loại (AI hẹp/AI tổng quát) và các ứng dụng thực tế.",
       "level3_steps": "Đối chiếu nội dung phát biểu với chuẩn kiến thức Chuyên đề 12A để xác định Đúng hoặc Sai cho từng ý."
     },
-    "explanation": "Đáp án chi tiết từng mệnh đề:\n- Ý a) : Sai\n- Ý b) : Đúng\n- Ý c) : Sai\n- Ý d) : Đúng",
+    "explanation": "Đáp án chi tiết từng mệnh đề:\n- Ý a) : Đúng\n- Ý b) : Sai\n- Ý c) : Đúng\n- Ý d) : Sai\n- Ý e) : Đúng",
     "sourceDocId": "1Gvs7Qdapo7gM6fx-8OSRjJ8fPbFUltZ7",
     "sourceDocTitle": "Chuyên đề 12A. Giới thiệu trí tuệ nhân tạo (Google Drive)"
   },
