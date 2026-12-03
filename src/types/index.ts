@@ -4,7 +4,7 @@ export type CognitiveLevel = DifficultyLevel | "NB" | "TH" | "VD" | "VDC";
 export type QuestionType = "multiple_choice" | "true_false";
 
 export interface TrueFalseItem {
-  id: "a" | "b" | "c" | "d";
+  id: "a" | "b" | "c" | "d" | "e" | "f"; // đề gốc có câu Đúng/Sai tới 6 ý (a–f), VD CD3 TF-154
   content: string;
   correctAnswer: boolean; // true: Đúng, false: Sai
 }

@@ -12,8 +12,8 @@ export const INITIAL_SUBJECTS: Subject[] = [
         "name": "Chuyên đề 10F: Luyện tập NNLT Python",
         "subjectId": "tin-hoc-12",
         "chapter": "Phần 1: Luyện tập NNLT Python (Tuần 2 – 6)",
-        "totalQuestions": 59,
-        "mcCount": 54,
+        "totalQuestions": 53,
+        "mcCount": 48,
         "tfCount": 5,
         "hasTheory": true
       },
@@ -32,9 +32,9 @@ export const INITIAL_SUBJECTS: Subject[] = [
         "name": "Bài 3: Một số thiết bị Mạng thông dụng",
         "subjectId": "tin-hoc-12",
         "chapter": "Chủ đề 2: Mạng máy tính và Internet (Tuần 8 – 10)",
-        "totalQuestions": 273,
-        "mcCount": 223,
-        "tfCount": 50,
+        "totalQuestions": 270,
+        "mcCount": 222,
+        "tfCount": 48,
         "hasTheory": true
       },
       {
@@ -42,9 +42,9 @@ export const INITIAL_SUBJECTS: Subject[] = [
         "name": "Bài 4: Giao thức mạng",
         "subjectId": "tin-hoc-12",
         "chapter": "Chủ đề 2: Mạng máy tính và Internet (Tuần 8 – 10)",
-        "totalQuestions": 142,
-        "mcCount": 102,
-        "tfCount": 40,
+        "totalQuestions": 137,
+        "mcCount": 98,
+        "tfCount": 39,
         "hasTheory": true
       },
       {
@@ -62,9 +62,9 @@ export const INITIAL_SUBJECTS: Subject[] = [
         "name": "Chuyên đề 12F: Tạo trang web với HTML & CSS",
         "subjectId": "tin-hoc-12",
         "chapter": "Chủ đề 4: Tạo trang web với HTML & CSS (Tuần 12 – 20)",
-        "totalQuestions": 146,
-        "mcCount": 132,
-        "tfCount": 14,
+        "totalQuestions": 129,
+        "mcCount": 117,
+        "tfCount": 12,
         "hasTheory": true
       },
       {
@@ -82,8 +82,8 @@ export const INITIAL_SUBJECTS: Subject[] = [
         "name": "Chuyên đề 12G: Giới thiệu nhóm nghề dịch vụ và quản trị",
         "subjectId": "tin-hoc-12",
         "chapter": "Chủ đề 5: Hướng nghiệp với tin học (Tuần 21 – 23)",
-        "totalQuestions": 73,
-        "mcCount": 62,
+        "totalQuestions": 71,
+        "mcCount": 60,
         "tfCount": 11,
         "hasTheory": true
       },
@@ -108,8 +108,8 @@ export const INITIAL_SUBJECTS: Subject[] = [
         "name": "Chuyên đề 11F: Giới thiệu các hệ CSDL (Tuần 26 – 29)",
         "subjectId": "tin-hoc-12",
         "chapter": "Chủ đề 6: Cơ sở dữ liệu quan hệ (Tuần 26 – 29)",
-        "totalQuestions": 138,
-        "mcCount": 125,
+        "totalQuestions": 120,
+        "mcCount": 107,
         "tfCount": 13,
         "hasTheory": true
       },
@@ -583,41 +583,6 @@ export const INITIAL_QUESTIONS: Question[] = [
       {
         "id": "D",
         "content": "Tên biến chỉ chứa các chữ cái, chữ số và dấu “_”."
-      }
-    ],
-    "correctAnswer": "C",
-    "hints": {
-      "level1_concept": "Nhớ lại cú pháp, quy tắc đặt tên biến, kiểu dữ liệu hoặc cấu trúc điều khiển trong ngôn ngữ Python.",
-      "level2_formula": "Mô phỏng từng bước thực hiện của câu lệnh hoặc phân tích điều kiện logic để loại trừ các phương án sai.",
-      "level3_steps": "Đối chiếu với quy tắc chuẩn của Python (thụt lề, chỉ số từ 0, hàm chuẩn) để chọn phương án đúng nhất."
-    },
-    "explanation": "Câu hỏi trích xuất từ tài liệu ôn thi THPT Chuyên đề 10F - Lập trình cơ bản.",
-    "sourceDocTitle": "Chuyên đề 10F. Lập trình cơ bản (Google Drive)"
-  },
-  {
-    "id": "Q-TIN-PY-03",
-    "subjectId": "tin-hoc-12",
-    "topicId": "tin-lap-trinh-python",
-    "topicName": "Phần 1: Trắc nghiệm 4 lựa chọn Python (Tuần 2 – 6)",
-    "chapterName": "Phần 1: Lập trình cơ bản Python (Tin học 10)",
-    "difficulty": "ThongHieu",
-    "content": "Khi khai báo biến kiểu số nguyên, cú pháp nào là đúng?",
-    "options": [
-      {
-        "id": "A",
-        "content": "int a = \"10\";"
-      },
-      {
-        "id": "B",
-        "content": "float a = 10;"
-      },
-      {
-        "id": "C",
-        "content": "int a = 10;"
-      },
-      {
-        "id": "D",
-        "content": "string a = 10;"
       }
     ],
     "correctAnswer": "C",
@@ -1225,41 +1190,6 @@ export const INITIAL_QUESTIONS: Question[] = [
     "sourceDocTitle": "Chuyên đề 10F. Lập trình cơ bản (Google Drive)"
   },
   {
-    "id": "Q-TIN-PY-21",
-    "subjectId": "tin-hoc-12",
-    "topicId": "tin-lap-trinh-python",
-    "topicName": "Phần 1: Trắc nghiệm 4 lựa chọn Python (Tuần 2 – 6)",
-    "chapterName": "Phần 1: Lập trình cơ bản Python (Tin học 10)",
-    "difficulty": "ThongHieu",
-    "content": "Để kết thúc một phiên làm việc trong python, ta có thể?",
-    "options": [
-      {
-        "id": "A",
-        "content": "Nháy dấu X góc bên phải màn hình."
-      },
-      {
-        "id": "B",
-        "content": "Gõ câu lệnh quit() rồi ấn Enter"
-      },
-      {
-        "id": "C",
-        "content": "Sử dụng câu lệnh Exit."
-      },
-      {
-        "id": "D",
-        "content": "Cả ba cách làm trên đều đúng."
-      }
-    ],
-    "correctAnswer": "D",
-    "hints": {
-      "level1_concept": "Nhớ lại cú pháp, quy tắc đặt tên biến, kiểu dữ liệu hoặc cấu trúc điều khiển trong ngôn ngữ Python.",
-      "level2_formula": "Mô phỏng từng bước thực hiện của câu lệnh hoặc phân tích điều kiện logic để loại trừ các phương án sai.",
-      "level3_steps": "Đối chiếu với quy tắc chuẩn của Python (thụt lề, chỉ số từ 0, hàm chuẩn) để chọn phương án đúng nhất."
-    },
-    "explanation": "Câu hỏi trích xuất từ tài liệu ôn thi THPT Chuyên đề 10F - Lập trình cơ bản.",
-    "sourceDocTitle": "Chuyên đề 10F. Lập trình cơ bản (Google Drive)"
-  },
-  {
     "id": "Q-TIN-PY-22",
     "subjectId": "tin-hoc-12",
     "topicId": "tin-lap-trinh-python",
@@ -1282,7 +1212,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       },
       {
         "id": "D",
-        "content": "Bỉ.\nTHÔNG HIỂU"
+        "content": "Bỉ."
       }
     ],
     "correctAnswer": "A",
@@ -1449,7 +1379,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       },
       {
         "id": "B",
-        "content": "x = float(input(\"Nhập số thực: \")"
+        "content": "x = float(input(\"Nhập số thực: \"))"
       },
       {
         "id": "C",
@@ -1890,41 +1820,6 @@ export const INITIAL_QUESTIONS: Question[] = [
     "sourceDocTitle": "Chuyên đề 10F. Lập trình cơ bản (Google Drive)"
   },
   {
-    "id": "Q-TIN-PY-40",
-    "subjectId": "tin-hoc-12",
-    "topicId": "tin-lap-trinh-python",
-    "topicName": "Phần 1: Trắc nghiệm 4 lựa chọn Python (Tuần 2 – 6)",
-    "chapterName": "Phần 1: Lập trình cơ bản Python (Tin học 10)",
-    "difficulty": "ThongHieu",
-    "content": "Chọn phát biểu đúng khi nói về môi trường lập trình Python?",
-    "options": [
-      {
-        "id": "A",
-        "content": "Chế độ soạn thảo có dấu nhắc."
-      },
-      {
-        "id": "B",
-        "content": "Ngoài chế độ gõ lệnh trực tiếp và soạn thảo còn có các chế độ khác"
-      },
-      {
-        "id": "C",
-        "content": "Chế độ gõ lệnh trực tiếp thích hợp cho việc tính toán và kiểm tra nhanh các lệnh"
-      },
-      {
-        "id": "D",
-        "content": "Chế độ gõ lệnh trực tiếp có con trỏ soạn thảo."
-      }
-    ],
-    "correctAnswer": "C",
-    "hints": {
-      "level1_concept": "Nhớ lại cú pháp, quy tắc đặt tên biến, kiểu dữ liệu hoặc cấu trúc điều khiển trong ngôn ngữ Python.",
-      "level2_formula": "Mô phỏng từng bước thực hiện của câu lệnh hoặc phân tích điều kiện logic để loại trừ các phương án sai.",
-      "level3_steps": "Đối chiếu với quy tắc chuẩn của Python (thụt lề, chỉ số từ 0, hàm chuẩn) để chọn phương án đúng nhất."
-    },
-    "explanation": "Câu hỏi trích xuất từ tài liệu ôn thi THPT Chuyên đề 10F - Lập trình cơ bản.",
-    "sourceDocTitle": "Chuyên đề 10F. Lập trình cơ bản (Google Drive)"
-  },
-  {
     "id": "Q-TIN-PY-41",
     "subjectId": "tin-hoc-12",
     "topicId": "tin-lap-trinh-python",
@@ -1951,41 +1846,6 @@ export const INITIAL_QUESTIONS: Question[] = [
       }
     ],
     "correctAnswer": "D",
-    "hints": {
-      "level1_concept": "Nhớ lại cú pháp, quy tắc đặt tên biến, kiểu dữ liệu hoặc cấu trúc điều khiển trong ngôn ngữ Python.",
-      "level2_formula": "Mô phỏng từng bước thực hiện của câu lệnh hoặc phân tích điều kiện logic để loại trừ các phương án sai.",
-      "level3_steps": "Đối chiếu với quy tắc chuẩn của Python (thụt lề, chỉ số từ 0, hàm chuẩn) để chọn phương án đúng nhất."
-    },
-    "explanation": "Câu hỏi trích xuất từ tài liệu ôn thi THPT Chuyên đề 10F - Lập trình cơ bản.",
-    "sourceDocTitle": "Chuyên đề 10F. Lập trình cơ bản (Google Drive)"
-  },
-  {
-    "id": "Q-TIN-PY-42",
-    "subjectId": "tin-hoc-12",
-    "topicId": "tin-lap-trinh-python",
-    "topicName": "Phần 1: Trắc nghiệm 4 lựa chọn Python (Tuần 2 – 6)",
-    "chapterName": "Phần 1: Lập trình cơ bản Python (Tin học 10)",
-    "difficulty": "ThongHieu",
-    "content": "Từ khoá của một ngôn ngữ lâp trình là:",
-    "options": [
-      {
-        "id": "A",
-        "content": "là những từ dành riêng."
-      },
-      {
-        "id": "B",
-        "content": "cho một mục đích sử dụng nhất định."
-      },
-      {
-        "id": "C",
-        "content": "có thể đặt tên cho biến."
-      },
-      {
-        "id": "D",
-        "content": "Cả A và B"
-      }
-    ],
-    "correctAnswer": "A",
     "hints": {
       "level1_concept": "Nhớ lại cú pháp, quy tắc đặt tên biến, kiểu dữ liệu hoặc cấu trúc điều khiển trong ngôn ngữ Python.",
       "level2_formula": "Mô phỏng từng bước thực hiện của câu lệnh hoặc phân tích điều kiện logic để loại trừ các phương án sai.",
@@ -2310,76 +2170,6 @@ export const INITIAL_QUESTIONS: Question[] = [
     "sourceDocTitle": "Chuyên đề 10F. Lập trình cơ bản (Google Drive)"
   },
   {
-    "id": "Q-TIN-PY-52",
-    "subjectId": "tin-hoc-12",
-    "topicId": "tin-lap-trinh-python",
-    "topicName": "Phần 1: Trắc nghiệm 4 lựa chọn Python (Tuần 2 – 6)",
-    "chapterName": "Phần 1: Lập trình cơ bản Python (Tin học 10)",
-    "difficulty": "ThongHieu",
-    "content": "Biểu thức a/(a+1)*(x-1) khi chuyển sang dạng toán học có dạng:",
-    "options": [
-      {
-        "id": "A",
-        "content": "aa+1*(x-1)."
-      },
-      {
-        "id": "B",
-        "content": "aa+1(x-1)."
-      },
-      {
-        "id": "C",
-        "content": "aa+1 x (x-1)."
-      },
-      {
-        "id": "D",
-        "content": "ax-1(a+1).\nVẬN DỤNG"
-      }
-    ],
-    "correctAnswer": "B",
-    "hints": {
-      "level1_concept": "Nhớ lại cú pháp, quy tắc đặt tên biến, kiểu dữ liệu hoặc cấu trúc điều khiển trong ngôn ngữ Python.",
-      "level2_formula": "Mô phỏng từng bước thực hiện của câu lệnh hoặc phân tích điều kiện logic để loại trừ các phương án sai.",
-      "level3_steps": "Đối chiếu với quy tắc chuẩn của Python (thụt lề, chỉ số từ 0, hàm chuẩn) để chọn phương án đúng nhất."
-    },
-    "explanation": "Câu hỏi trích xuất từ tài liệu ôn thi THPT Chuyên đề 10F - Lập trình cơ bản.",
-    "sourceDocTitle": "Chuyên đề 10F. Lập trình cơ bản (Google Drive)"
-  },
-  {
-    "id": "Q-TIN-PY-53",
-    "subjectId": "tin-hoc-12",
-    "topicId": "tin-lap-trinh-python",
-    "topicName": "Phần 1: Trắc nghiệm 4 lựa chọn Python (Tuần 2 – 6)",
-    "chapterName": "Phần 1: Lập trình cơ bản Python (Tin học 10)",
-    "difficulty": "ThongHieu",
-    "content": "Trong một chương trình, nếu bạn có biến x = 7.5 và y = 2.5, câu lệnh nào sau đây sẽ xuất ra kết quả là \"Tổng x và y là: 10.0\"?",
-    "options": [
-      {
-        "id": "A",
-        "content": "print(\"Tổng x và y là: \" + x + y)"
-      },
-      {
-        "id": "B",
-        "content": "print(\"Tổng x và y là: \", x + y)"
-      },
-      {
-        "id": "C",
-        "content": "print(\"Tổng x và y là: \" + str(x + y))"
-      },
-      {
-        "id": "D",
-        "content": "print(\"Tổng x và y là:\", x + y)"
-      }
-    ],
-    "correctAnswer": "D",
-    "hints": {
-      "level1_concept": "Nhớ lại cú pháp, quy tắc đặt tên biến, kiểu dữ liệu hoặc cấu trúc điều khiển trong ngôn ngữ Python.",
-      "level2_formula": "Mô phỏng từng bước thực hiện của câu lệnh hoặc phân tích điều kiện logic để loại trừ các phương án sai.",
-      "level3_steps": "Đối chiếu với quy tắc chuẩn của Python (thụt lề, chỉ số từ 0, hàm chuẩn) để chọn phương án đúng nhất."
-    },
-    "explanation": "Câu hỏi trích xuất từ tài liệu ôn thi THPT Chuyên đề 10F - Lập trình cơ bản.",
-    "sourceDocTitle": "Chuyên đề 10F. Lập trình cơ bản (Google Drive)"
-  },
-  {
     "id": "Q-TIN-PY-54",
     "subjectId": "tin-hoc-12",
     "topicId": "tin-lap-trinh-python",
@@ -2402,7 +2192,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       },
       {
         "id": "D",
-        "content": "Lỗi cú pháp\n2. CÂU HỎI TRẮC NGHIỆM ĐÚNG / SAI"
+        "content": "Lỗi cú pháp"
       }
     ],
     "correctAnswer": "A",
@@ -2567,7 +2357,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       {
         "id": "b",
         "content": "Nếu một đầu bếp phục vụ 6 món ăn và doanh thu từ các món ăn đó lần lượt là 10.000, 15.000, 20.000, 25.000, 30.000 và 5.000, thì tổng doanh thu sẽ là 105.000.",
-        "correctAnswer": false
+        "correctAnswer": true
       },
       {
         "id": "c",
@@ -2688,7 +2478,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       {
         "id": "c",
         "content": "Nếu xâu ký tự là \"HS002;Trần Thị B;7.5\", có thể sử dụng phương thức .find('Trần') để kiểm tra xem tên học sinh có chứa từ \"Trần\" hay không.",
-        "correctAnswer": false
+        "correctAnswer": true
       },
       {
         "id": "d",
@@ -3076,7 +2866,7 @@ export const INITIAL_QUESTIONS: Question[] = [
     "options": [
       {
         "id": "A",
-        "content": "A. HyperText Markup Language"
+        "content": "HyperText Markup Language"
       },
       {
         "id": "B",
@@ -4207,13 +3997,13 @@ export const INITIAL_QUESTIONS: Question[] = [
         "content": "<url>"
       }
     ],
-    "correctAnswer": "B",
+    "correctAnswer": "A",
     "hints": {
       "level1_concept": "Nhớ lại cú pháp thẻ, thuộc tính HTML hoặc quy tắc định kiểu CSS trong Chuyên đề 12F.",
       "level2_formula": "Xác định mục đích câu hỏi (cấu trúc HTML, thẻ định dạng văn bản, bảng, liên kết, đa phương tiện, biểu mẫu hoặc bộ chọn CSS) để loại trừ phương án sai.",
       "level3_steps": "Đối chiếu cú pháp chuẩn của HTML5 và CSS3 với 4 phương án A, B, C, D để chọn đáp án chính xác nhất."
     },
-    "explanation": "Đáp án đúng là B. Nội dung được biên soạn chuẩn theo chương trình Chuyên đề 12F: Tạo trang web với HTML & CSS.",
+    "explanation": "Đáp án đúng là A. Thẻ <a> tạo siêu liên kết; thẻ <link> chỉ liên kết tài nguyên ngoài (ví dụ tệp CSS), không tạo siêu liên kết. Đáp án gốc trong đề gạch B là sai khóa.",
     "sourceDocTitle": "Chuyên đề 12F. Tạo trang Web (Google Drive)"
   },
   {
@@ -4289,78 +4079,6 @@ export const INITIAL_QUESTIONS: Question[] = [
     "sourceDocTitle": "Chuyên đề 12F. Tạo trang Web (Google Drive)"
   },
   {
-    "id": "Q-TIN-12F-MC-45",
-    "subjectId": "tin-hoc-12",
-    "topicId": "tin-chuyen-de-12f-web",
-    "topicName": "Chuyên đề 12F: Tạo trang web với HTML & CSS",
-    "chapterName": "Chủ đề 4: Tạo trang web với HTML & CSS (Tuần 12 – 20)",
-    "difficulty": "NhanBiet",
-    "type": "multiple_choice",
-    "content": "CSS là viết tắt của cụm từ nào sau đây?",
-    "options": [
-      {
-        "id": "A",
-        "content": "Creative Style Sheets."
-      },
-      {
-        "id": "B",
-        "content": "Cascading Style Scripts."
-      },
-      {
-        "id": "C",
-        "content": "Cascading Style Sheets."
-      },
-      {
-        "id": "D",
-        "content": "Computer Style Syntax."
-      }
-    ],
-    "correctAnswer": "C",
-    "hints": {
-      "level1_concept": "Nhớ lại cú pháp thẻ, thuộc tính HTML hoặc quy tắc định kiểu CSS trong Chuyên đề 12F.",
-      "level2_formula": "Xác định mục đích câu hỏi (cấu trúc HTML, thẻ định dạng văn bản, bảng, liên kết, đa phương tiện, biểu mẫu hoặc bộ chọn CSS) để loại trừ phương án sai.",
-      "level3_steps": "Đối chiếu cú pháp chuẩn của HTML5 và CSS3 với 4 phương án A, B, C, D để chọn đáp án chính xác nhất."
-    },
-    "explanation": "Đáp án đúng là C. Nội dung được biên soạn chuẩn theo chương trình Chuyên đề 12F: Tạo trang web với HTML & CSS.",
-    "sourceDocTitle": "Chuyên đề 12F. Tạo trang Web (Google Drive)"
-  },
-  {
-    "id": "Q-TIN-12F-MC-46",
-    "subjectId": "tin-hoc-12",
-    "topicId": "tin-chuyen-de-12f-web",
-    "topicName": "Chuyên đề 12F: Tạo trang web với HTML & CSS",
-    "chapterName": "Chủ đề 4: Tạo trang web với HTML & CSS (Tuần 12 – 20)",
-    "difficulty": "NhanBiet",
-    "type": "multiple_choice",
-    "content": "Thuộc tính nào sau đây được sử dụng để xác định kích thước của font chữ trong css?",
-    "options": [
-      {
-        "id": "A",
-        "content": "font-size."
-      },
-      {
-        "id": "B",
-        "content": "text-size."
-      },
-      {
-        "id": "C",
-        "content": "size."
-      },
-      {
-        "id": "D",
-        "content": "font-style."
-      }
-    ],
-    "correctAnswer": "A",
-    "hints": {
-      "level1_concept": "Nhớ lại cú pháp thẻ, thuộc tính HTML hoặc quy tắc định kiểu CSS trong Chuyên đề 12F.",
-      "level2_formula": "Xác định mục đích câu hỏi (cấu trúc HTML, thẻ định dạng văn bản, bảng, liên kết, đa phương tiện, biểu mẫu hoặc bộ chọn CSS) để loại trừ phương án sai.",
-      "level3_steps": "Đối chiếu cú pháp chuẩn của HTML5 và CSS3 với 4 phương án A, B, C, D để chọn đáp án chính xác nhất."
-    },
-    "explanation": "Đáp án đúng là A. Nội dung được biên soạn chuẩn theo chương trình Chuyên đề 12F: Tạo trang web với HTML & CSS.",
-    "sourceDocTitle": "Chuyên đề 12F. Tạo trang Web (Google Drive)"
-  },
-  {
     "id": "Q-TIN-12F-MC-47",
     "subjectId": "tin-hoc-12",
     "topicId": "tin-chuyen-de-12f-web",
@@ -4408,7 +4126,7 @@ export const INITIAL_QUESTIONS: Question[] = [
     "options": [
       {
         "id": "A",
-        "content": "A. tiêu đề trang web"
+        "content": "tiêu đề trang web"
       },
       {
         "id": "B",
@@ -4459,13 +4177,13 @@ export const INITIAL_QUESTIONS: Question[] = [
         "content": "Mỗi phần tử trong một văn bản HTML có thể có nhiều định danh."
       }
     ],
-    "correctAnswer": "A",
+    "correctAnswer": "C",
     "hints": {
       "level1_concept": "Nhớ lại cú pháp thẻ, thuộc tính HTML hoặc quy tắc định kiểu CSS trong Chuyên đề 12F.",
       "level2_formula": "Xác định mục đích câu hỏi (cấu trúc HTML, thẻ định dạng văn bản, bảng, liên kết, đa phương tiện, biểu mẫu hoặc bộ chọn CSS) để loại trừ phương án sai.",
       "level3_steps": "Đối chiếu cú pháp chuẩn của HTML5 và CSS3 với 4 phương án A, B, C, D để chọn đáp án chính xác nhất."
     },
-    "explanation": "Đáp án đúng là A. Nội dung được biên soạn chuẩn theo chương trình Chuyên đề 12F: Tạo trang web với HTML & CSS.",
+    "explanation": "Đáp án đúng là C. Thẻ <font> đã bị loại bỏ trong HTML5; liên kết giữa các trang web trong cùng thư mục chỉ cần tên tệp. Đáp án gốc trong đề gạch A là sai khóa.",
     "sourceDocTitle": "Chuyên đề 12F. Tạo trang Web (Google Drive)"
   },
   {
@@ -4721,78 +4439,6 @@ export const INITIAL_QUESTIONS: Question[] = [
     "sourceDocTitle": "Chuyên đề 12F. Tạo trang Web (Google Drive)"
   },
   {
-    "id": "Q-TIN-12F-MC-57",
-    "subjectId": "tin-hoc-12",
-    "topicId": "tin-chuyen-de-12f-web",
-    "topicName": "Chuyên đề 12F: Tạo trang web với HTML & CSS",
-    "chapterName": "Chủ đề 4: Tạo trang web với HTML & CSS (Tuần 12 – 20)",
-    "difficulty": "NhanBiet",
-    "type": "multiple_choice",
-    "content": "Thẻ HTML nào sau đây được sử dụng để tạo bảng?",
-    "options": [
-      {
-        "id": "A",
-        "content": "<table>"
-      },
-      {
-        "id": "B",
-        "content": "<tr>"
-      },
-      {
-        "id": "C",
-        "content": "<tbl>"
-      },
-      {
-        "id": "D",
-        "content": "<td>"
-      }
-    ],
-    "correctAnswer": "A",
-    "hints": {
-      "level1_concept": "Nhớ lại cú pháp thẻ, thuộc tính HTML hoặc quy tắc định kiểu CSS trong Chuyên đề 12F.",
-      "level2_formula": "Xác định mục đích câu hỏi (cấu trúc HTML, thẻ định dạng văn bản, bảng, liên kết, đa phương tiện, biểu mẫu hoặc bộ chọn CSS) để loại trừ phương án sai.",
-      "level3_steps": "Đối chiếu cú pháp chuẩn của HTML5 và CSS3 với 4 phương án A, B, C, D để chọn đáp án chính xác nhất."
-    },
-    "explanation": "Đáp án đúng là A. Nội dung được biên soạn chuẩn theo chương trình Chuyên đề 12F: Tạo trang web với HTML & CSS.",
-    "sourceDocTitle": "Chuyên đề 12F. Tạo trang Web (Google Drive)"
-  },
-  {
-    "id": "Q-TIN-12F-MC-58",
-    "subjectId": "tin-hoc-12",
-    "topicId": "tin-chuyen-de-12f-web",
-    "topicName": "Chuyên đề 12F: Tạo trang web với HTML & CSS",
-    "chapterName": "Chủ đề 4: Tạo trang web với HTML & CSS (Tuần 12 – 20)",
-    "difficulty": "NhanBiet",
-    "type": "multiple_choice",
-    "content": "CSS là viết tắt của cụm từ nào sau đây?",
-    "options": [
-      {
-        "id": "A",
-        "content": "Creative Style Sheets."
-      },
-      {
-        "id": "B",
-        "content": "Cascading Style Scripts."
-      },
-      {
-        "id": "C",
-        "content": "Cascading Style Sheets."
-      },
-      {
-        "id": "D",
-        "content": "Computer Style Syntax."
-      }
-    ],
-    "correctAnswer": "C",
-    "hints": {
-      "level1_concept": "Nhớ lại cú pháp thẻ, thuộc tính HTML hoặc quy tắc định kiểu CSS trong Chuyên đề 12F.",
-      "level2_formula": "Xác định mục đích câu hỏi (cấu trúc HTML, thẻ định dạng văn bản, bảng, liên kết, đa phương tiện, biểu mẫu hoặc bộ chọn CSS) để loại trừ phương án sai.",
-      "level3_steps": "Đối chiếu cú pháp chuẩn của HTML5 và CSS3 với 4 phương án A, B, C, D để chọn đáp án chính xác nhất."
-    },
-    "explanation": "Đáp án đúng là C. Nội dung được biên soạn chuẩn theo chương trình Chuyên đề 12F: Tạo trang web với HTML & CSS.",
-    "sourceDocTitle": "Chuyên đề 12F. Tạo trang Web (Google Drive)"
-  },
-  {
     "id": "Q-TIN-12F-MC-59",
     "subjectId": "tin-hoc-12",
     "topicId": "tin-chuyen-de-12f-web",
@@ -4880,11 +4526,11 @@ export const INITIAL_QUESTIONS: Question[] = [
       },
       {
         "id": "B",
-        "content": "<a link=“tintu"
+        "content": "<a link=“tintuc.html”>Trang chủ</a>"
       },
       {
         "id": "C",
-        "content": "html”>Trang chủ</a>\nC. <a href=“tintuc.html”>Trang chủ</a>"
+        "content": "<a href=“tintuc.html”>Trang chủ</a>"
       },
       {
         "id": "D",
@@ -4916,11 +4562,11 @@ export const INITIAL_QUESTIONS: Question[] = [
       },
       {
         "id": "B",
-        "content": "itali"
+        "content": "italic."
       },
       {
         "id": "C",
-        "content": "C. mark."
+        "content": "mark."
       },
       {
         "id": "D",
@@ -4952,11 +4598,11 @@ export const INITIAL_QUESTIONS: Question[] = [
       },
       {
         "id": "B",
-        "content": "Đúng cú pháp, tuy nhiên khi nhấp chuột không chuyển đến vị trí khá"
+        "content": "Đúng cú pháp, tuy nhiên khi nhấp chuột không chuyển đến vị trí khác."
       },
       {
         "id": "C",
-        "content": "C. Thiểu giá trị cho thuộc tính href trong thẻ <a>."
+        "content": "Thiểu giá trị cho thuộc tính href trong thẻ <a>."
       },
       {
         "id": "D",
@@ -5020,15 +4666,15 @@ export const INITIAL_QUESTIONS: Question[] = [
     "options": [
       {
         "id": "A",
-        "content": "Hiển thị các văn bán HTML khác trong cùng một trang we"
+        "content": "Hiển thị các văn bán HTML khác trong cùng một trang web."
       },
       {
         "id": "B",
-        "content": "B. Tạo ra một không gian để chứa các phần tử HTML khá"
+        "content": "Tạo ra một không gian để chứa các phần tử HTML khác."
       },
       {
         "id": "C",
-        "content": "C. Nhúng một trang web hoặc tài nguyên từ một nguồn bên ngoài vào trang web hiện tại."
+        "content": "Nhúng một trang web hoặc tài nguyên từ một nguồn bên ngoài vào trang web hiện tại."
       },
       {
         "id": "D",
@@ -5092,11 +4738,11 @@ export const INITIAL_QUESTIONS: Question[] = [
     "options": [
       {
         "id": "A",
-        "content": "Xác định cấu trúc và nội dung cùa trang we"
+        "content": "Xác định cấu trúc và nội dung cùa trang web."
       },
       {
         "id": "B",
-        "content": "B. Thêm hiệu ứng động và tương tác vào trang web."
+        "content": "Thêm hiệu ứng động và tương tác vào trang web."
       },
       {
         "id": "C",
@@ -5657,42 +5303,6 @@ export const INITIAL_QUESTIONS: Question[] = [
     "sourceDocTitle": "Chuyên đề 12F. Tạo trang Web (Google Drive)"
   },
   {
-    "id": "Q-TIN-12F-MC-83",
-    "subjectId": "tin-hoc-12",
-    "topicId": "tin-chuyen-de-12f-web",
-    "topicName": "Chuyên đề 12F: Tạo trang web với HTML & CSS",
-    "chapterName": "Chủ đề 4: Tạo trang web với HTML & CSS (Tuần 12 – 20)",
-    "difficulty": "ThongHieu",
-    "type": "multiple_choice",
-    "content": "Địa chỉ URL nào sau đây là đúng?",
-    "options": [
-      {
-        "id": "A",
-        "content": "fit.hnue.edu.vn"
-      },
-      {
-        "id": "B",
-        "content": "https://fit.hnue.edu.vn"
-      },
-      {
-        "id": "C",
-        "content": "https://hnue.edu.vn/index.html"
-      },
-      {
-        "id": "D",
-        "content": "C://fit.hnue.edu.vn"
-      }
-    ],
-    "correctAnswer": "D",
-    "hints": {
-      "level1_concept": "Nhớ lại cú pháp thẻ, thuộc tính HTML hoặc quy tắc định kiểu CSS trong Chuyên đề 12F.",
-      "level2_formula": "Xác định mục đích câu hỏi (cấu trúc HTML, thẻ định dạng văn bản, bảng, liên kết, đa phương tiện, biểu mẫu hoặc bộ chọn CSS) để loại trừ phương án sai.",
-      "level3_steps": "Đối chiếu cú pháp chuẩn của HTML5 và CSS3 với 4 phương án A, B, C, D để chọn đáp án chính xác nhất."
-    },
-    "explanation": "Đáp án đúng là D. Nội dung được biên soạn chuẩn theo chương trình Chuyên đề 12F: Tạo trang web với HTML & CSS.",
-    "sourceDocTitle": "Chuyên đề 12F. Tạo trang Web (Google Drive)"
-  },
-  {
     "id": "Q-TIN-12F-MC-84",
     "subjectId": "tin-hoc-12",
     "topicId": "tin-chuyen-de-12f-web",
@@ -5906,42 +5516,6 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level3_steps": "Đối chiếu cú pháp chuẩn của HTML5 và CSS3 với 4 phương án A, B, C, D để chọn đáp án chính xác nhất."
     },
     "explanation": "Đáp án đúng là D. Nội dung được biên soạn chuẩn theo chương trình Chuyên đề 12F: Tạo trang web với HTML & CSS.",
-    "sourceDocTitle": "Chuyên đề 12F. Tạo trang Web (Google Drive)"
-  },
-  {
-    "id": "Q-TIN-12F-MC-90",
-    "subjectId": "tin-hoc-12",
-    "topicId": "tin-chuyen-de-12f-web",
-    "topicName": "Chuyên đề 12F: Tạo trang web với HTML & CSS",
-    "chapterName": "Chủ đề 4: Tạo trang web với HTML & CSS (Tuần 12 – 20)",
-    "difficulty": "ThongHieu",
-    "type": "multiple_choice",
-    "content": "Giải thích nào sau đây là đúng về mã lệnh CSS sau?\nh1 h2 h3 {border: dashed 3px red;}",
-    "options": [
-      {
-        "id": "A",
-        "content": "Đây là cú pháp CSS sai vì các thẻ phải cách nhau bởi dấu phẩy."
-      },
-      {
-        "id": "B",
-        "content": "Đây là cú pháp CSS sai vì các thuộc tính không được đặt đúng thứ tự."
-      },
-      {
-        "id": "C",
-        "content": "Đây là cú pháp CSS sai vì giá trị thuộc tính bị sai."
-      },
-      {
-        "id": "D",
-        "content": "Tất cả các nội dung trong thẻ h1,h2,h3 sẽ hiển thị với biên màu đỏ, dày 3px, và nét đứt."
-      }
-    ],
-    "correctAnswer": "A",
-    "hints": {
-      "level1_concept": "Nhớ lại cú pháp thẻ, thuộc tính HTML hoặc quy tắc định kiểu CSS trong Chuyên đề 12F.",
-      "level2_formula": "Xác định mục đích câu hỏi (cấu trúc HTML, thẻ định dạng văn bản, bảng, liên kết, đa phương tiện, biểu mẫu hoặc bộ chọn CSS) để loại trừ phương án sai.",
-      "level3_steps": "Đối chiếu cú pháp chuẩn của HTML5 và CSS3 với 4 phương án A, B, C, D để chọn đáp án chính xác nhất."
-    },
-    "explanation": "Đáp án đúng là A. Nội dung được biên soạn chuẩn theo chương trình Chuyên đề 12F: Tạo trang web với HTML & CSS.",
     "sourceDocTitle": "Chuyên đề 12F. Tạo trang Web (Google Drive)"
   },
   {
@@ -6172,11 +5746,11 @@ export const INITIAL_QUESTIONS: Question[] = [
     "options": [
       {
         "id": "A",
-        "content": "Giảm kích thước của trang we"
+        "content": "Giảm kích thước của trang web."
       },
       {
         "id": "B",
-        "content": "B. Tăng tính bảo mật của trang web."
+        "content": "Tăng tính bảo mật của trang web."
       },
       {
         "id": "C",
@@ -6377,78 +5951,6 @@ export const INITIAL_QUESTIONS: Question[] = [
     "sourceDocTitle": "Chuyên đề 12F. Tạo trang Web (Google Drive)"
   },
   {
-    "id": "Q-TIN-12F-MC-103",
-    "subjectId": "tin-hoc-12",
-    "topicId": "tin-chuyen-de-12f-web",
-    "topicName": "Chuyên đề 12F: Tạo trang web với HTML & CSS",
-    "chapterName": "Chủ đề 4: Tạo trang web với HTML & CSS (Tuần 12 – 20)",
-    "difficulty": "ThongHieu",
-    "type": "multiple_choice",
-    "content": "Cho đoạn mã sau:\n<p>This is <u> a paragraph</u>. </p>\nĐoạn mã trên sẽ cho kết quả là gì?",
-    "options": [
-      {
-        "id": "A",
-        "content": "This is a paragraph."
-      },
-      {
-        "id": "B",
-        "content": "This is a paragraph."
-      },
-      {
-        "id": "C",
-        "content": "This is a paragraph."
-      },
-      {
-        "id": "D",
-        "content": "This is a paragraph."
-      }
-    ],
-    "correctAnswer": "A",
-    "hints": {
-      "level1_concept": "Nhớ lại cú pháp thẻ, thuộc tính HTML hoặc quy tắc định kiểu CSS trong Chuyên đề 12F.",
-      "level2_formula": "Xác định mục đích câu hỏi (cấu trúc HTML, thẻ định dạng văn bản, bảng, liên kết, đa phương tiện, biểu mẫu hoặc bộ chọn CSS) để loại trừ phương án sai.",
-      "level3_steps": "Đối chiếu cú pháp chuẩn của HTML5 và CSS3 với 4 phương án A, B, C, D để chọn đáp án chính xác nhất."
-    },
-    "explanation": "Đáp án đúng là A. Nội dung được biên soạn chuẩn theo chương trình Chuyên đề 12F: Tạo trang web với HTML & CSS.",
-    "sourceDocTitle": "Chuyên đề 12F. Tạo trang Web (Google Drive)"
-  },
-  {
-    "id": "Q-TIN-12F-MC-104",
-    "subjectId": "tin-hoc-12",
-    "topicId": "tin-chuyen-de-12f-web",
-    "topicName": "Chuyên đề 12F: Tạo trang web với HTML & CSS",
-    "chapterName": "Chủ đề 4: Tạo trang web với HTML & CSS (Tuần 12 – 20)",
-    "difficulty": "ThongHieu",
-    "type": "multiple_choice",
-    "content": "Để tạo siêu liên kết đến trang web “tintuc.html” thì khai báo nào sau đây là đúng?",
-    "options": [
-      {
-        "id": "A",
-        "content": "<a href=“tin tuc.html”>Trang chủ</a>"
-      },
-      {
-        "id": "B",
-        "content": "<a link=“tintu"
-      },
-      {
-        "id": "C",
-        "content": "html”>Trang chủ</a>\nC. <a href=“tintuc.html”>Trang chủ</a>"
-      },
-      {
-        "id": "D",
-        "content": "<a hepl=“tintuc.html”>Trang chủ</a>"
-      }
-    ],
-    "correctAnswer": "C",
-    "hints": {
-      "level1_concept": "Nhớ lại cú pháp thẻ, thuộc tính HTML hoặc quy tắc định kiểu CSS trong Chuyên đề 12F.",
-      "level2_formula": "Xác định mục đích câu hỏi (cấu trúc HTML, thẻ định dạng văn bản, bảng, liên kết, đa phương tiện, biểu mẫu hoặc bộ chọn CSS) để loại trừ phương án sai.",
-      "level3_steps": "Đối chiếu cú pháp chuẩn của HTML5 và CSS3 với 4 phương án A, B, C, D để chọn đáp án chính xác nhất."
-    },
-    "explanation": "Đáp án đúng là C. Nội dung được biên soạn chuẩn theo chương trình Chuyên đề 12F: Tạo trang web với HTML & CSS.",
-    "sourceDocTitle": "Chuyên đề 12F. Tạo trang Web (Google Drive)"
-  },
-  {
     "id": "Q-TIN-12F-MC-105",
     "subjectId": "tin-hoc-12",
     "topicId": "tin-chuyen-de-12f-web",
@@ -6482,150 +5984,6 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level3_steps": "Đối chiếu cú pháp chuẩn của HTML5 và CSS3 với 4 phương án A, B, C, D để chọn đáp án chính xác nhất."
     },
     "explanation": "Đáp án đúng là B. Nội dung được biên soạn chuẩn theo chương trình Chuyên đề 12F: Tạo trang web với HTML & CSS.",
-    "sourceDocTitle": "Chuyên đề 12F. Tạo trang Web (Google Drive)"
-  },
-  {
-    "id": "Q-TIN-12F-MC-106",
-    "subjectId": "tin-hoc-12",
-    "topicId": "tin-chuyen-de-12f-web",
-    "topicName": "Chuyên đề 12F: Tạo trang web với HTML & CSS",
-    "chapterName": "Chủ đề 4: Tạo trang web với HTML & CSS (Tuần 12 – 20)",
-    "difficulty": "ThongHieu",
-    "type": "multiple_choice",
-    "content": "Phần tử nào sau đây được sử dụng để in nghiêng nội dung văn bản trong HTML?",
-    "options": [
-      {
-        "id": "A",
-        "content": "strong."
-      },
-      {
-        "id": "B",
-        "content": "itali"
-      },
-      {
-        "id": "C",
-        "content": "C. mark."
-      },
-      {
-        "id": "D",
-        "content": "em."
-      }
-    ],
-    "correctAnswer": "D",
-    "hints": {
-      "level1_concept": "Nhớ lại cú pháp thẻ, thuộc tính HTML hoặc quy tắc định kiểu CSS trong Chuyên đề 12F.",
-      "level2_formula": "Xác định mục đích câu hỏi (cấu trúc HTML, thẻ định dạng văn bản, bảng, liên kết, đa phương tiện, biểu mẫu hoặc bộ chọn CSS) để loại trừ phương án sai.",
-      "level3_steps": "Đối chiếu cú pháp chuẩn của HTML5 và CSS3 với 4 phương án A, B, C, D để chọn đáp án chính xác nhất."
-    },
-    "explanation": "Đáp án đúng là D. Nội dung được biên soạn chuẩn theo chương trình Chuyên đề 12F: Tạo trang web với HTML & CSS.",
-    "sourceDocTitle": "Chuyên đề 12F. Tạo trang Web (Google Drive)"
-  },
-  {
-    "id": "Q-TIN-12F-MC-107",
-    "subjectId": "tin-hoc-12",
-    "topicId": "tin-chuyen-de-12f-web",
-    "topicName": "Chuyên đề 12F: Tạo trang web với HTML & CSS",
-    "chapterName": "Chủ đề 4: Tạo trang web với HTML & CSS (Tuần 12 – 20)",
-    "difficulty": "ThongHieu",
-    "type": "multiple_choice",
-    "content": "Cho đoạn mã HTML sau: <a href=\"\">Trang liên hệ</a>\nPhát biểu nào sau đây là đúng về đoạn mã (văn bản) HTML trên?",
-    "options": [
-      {
-        "id": "A",
-        "content": "URL không đúng."
-      },
-      {
-        "id": "B",
-        "content": "Đúng cú pháp, tuy nhiên khi nhấp chuột không chuyển đến vị trí khá"
-      },
-      {
-        "id": "C",
-        "content": "C. Thiểu giá trị cho thuộc tính href trong thẻ <a>."
-      },
-      {
-        "id": "D",
-        "content": "Thừa thẻ đóng </a>"
-      }
-    ],
-    "correctAnswer": "B",
-    "hints": {
-      "level1_concept": "Nhớ lại cú pháp thẻ, thuộc tính HTML hoặc quy tắc định kiểu CSS trong Chuyên đề 12F.",
-      "level2_formula": "Xác định mục đích câu hỏi (cấu trúc HTML, thẻ định dạng văn bản, bảng, liên kết, đa phương tiện, biểu mẫu hoặc bộ chọn CSS) để loại trừ phương án sai.",
-      "level3_steps": "Đối chiếu cú pháp chuẩn của HTML5 và CSS3 với 4 phương án A, B, C, D để chọn đáp án chính xác nhất."
-    },
-    "explanation": "Đáp án đúng là B. Nội dung được biên soạn chuẩn theo chương trình Chuyên đề 12F: Tạo trang web với HTML & CSS.",
-    "sourceDocTitle": "Chuyên đề 12F. Tạo trang Web (Google Drive)"
-  },
-  {
-    "id": "Q-TIN-12F-MC-108",
-    "subjectId": "tin-hoc-12",
-    "topicId": "tin-chuyen-de-12f-web",
-    "topicName": "Chuyên đề 12F: Tạo trang web với HTML & CSS",
-    "chapterName": "Chủ đề 4: Tạo trang web với HTML & CSS (Tuần 12 – 20)",
-    "difficulty": "ThongHieu",
-    "type": "multiple_choice",
-    "content": "Phương án nào sau đây nếu đúng mục đích của việc sử dụng khung nội tuyến (ifranme) trong HTML",
-    "options": [
-      {
-        "id": "A",
-        "content": "Hiển thị các văn bán HTML khác trong cùng một trang we"
-      },
-      {
-        "id": "B",
-        "content": "B. Tạo ra một không gian để chứa các phần tử HTML khá"
-      },
-      {
-        "id": "C",
-        "content": "C. Nhúng một trang web hoặc tài nguyên từ một nguồn bên ngoài vào trang web hiện tại."
-      },
-      {
-        "id": "D",
-        "content": "Chỉ được sử dụng để hiển thị hình ảnh hoặc video."
-      }
-    ],
-    "correctAnswer": "C",
-    "hints": {
-      "level1_concept": "Nhớ lại cú pháp thẻ, thuộc tính HTML hoặc quy tắc định kiểu CSS trong Chuyên đề 12F.",
-      "level2_formula": "Xác định mục đích câu hỏi (cấu trúc HTML, thẻ định dạng văn bản, bảng, liên kết, đa phương tiện, biểu mẫu hoặc bộ chọn CSS) để loại trừ phương án sai.",
-      "level3_steps": "Đối chiếu cú pháp chuẩn của HTML5 và CSS3 với 4 phương án A, B, C, D để chọn đáp án chính xác nhất."
-    },
-    "explanation": "Đáp án đúng là C. Nội dung được biên soạn chuẩn theo chương trình Chuyên đề 12F: Tạo trang web với HTML & CSS.",
-    "sourceDocTitle": "Chuyên đề 12F. Tạo trang Web (Google Drive)"
-  },
-  {
-    "id": "Q-TIN-12F-MC-109",
-    "subjectId": "tin-hoc-12",
-    "topicId": "tin-chuyen-de-12f-web",
-    "topicName": "Chuyên đề 12F: Tạo trang web với HTML & CSS",
-    "chapterName": "Chủ đề 4: Tạo trang web với HTML & CSS (Tuần 12 – 20)",
-    "difficulty": "ThongHieu",
-    "type": "multiple_choice",
-    "content": "Phưong án sử dụng CSS nào sau đây tốt nhất để định dạng (định kiểu) cho tất cả các phần tử <p> trong văn bân HTML?",
-    "options": [
-      {
-        "id": "A",
-        "content": "Sử dụng bộ chọn lớp."
-      },
-      {
-        "id": "B",
-        "content": "Sử dụng bộ chọn thuộc tính."
-      },
-      {
-        "id": "C",
-        "content": "Sử dụng bộ chọn phần tử."
-      },
-      {
-        "id": "D",
-        "content": "Sử dụng bộ chọn định danh."
-      }
-    ],
-    "correctAnswer": "C",
-    "hints": {
-      "level1_concept": "Nhớ lại cú pháp thẻ, thuộc tính HTML hoặc quy tắc định kiểu CSS trong Chuyên đề 12F.",
-      "level2_formula": "Xác định mục đích câu hỏi (cấu trúc HTML, thẻ định dạng văn bản, bảng, liên kết, đa phương tiện, biểu mẫu hoặc bộ chọn CSS) để loại trừ phương án sai.",
-      "level3_steps": "Đối chiếu cú pháp chuẩn của HTML5 và CSS3 với 4 phương án A, B, C, D để chọn đáp án chính xác nhất."
-    },
-    "explanation": "Đáp án đúng là C. Nội dung được biên soạn chuẩn theo chương trình Chuyên đề 12F: Tạo trang web với HTML & CSS.",
     "sourceDocTitle": "Chuyên đề 12F. Tạo trang Web (Google Drive)"
   },
   {
@@ -6773,42 +6131,6 @@ export const INITIAL_QUESTIONS: Question[] = [
     "sourceDocTitle": "Chuyên đề 12F. Tạo trang Web (Google Drive)"
   },
   {
-    "id": "Q-TIN-12F-MC-114",
-    "subjectId": "tin-hoc-12",
-    "topicId": "tin-chuyen-de-12f-web",
-    "topicName": "Chuyên đề 12F: Tạo trang web với HTML & CSS",
-    "chapterName": "Chủ đề 4: Tạo trang web với HTML & CSS (Tuần 12 – 20)",
-    "difficulty": "VanDung",
-    "type": "multiple_choice",
-    "content": "Hiệu trưởng trường A muốn tạo biểu mẫu HTML cho phép giáo viên đăng ký đi du lịch. Mỗi giáo viên chỉ được chọn duy nhất một trong hai trạng thái là “Tham gia” hoặc “Không tham gia”. Phương án nào sau đây phù hợp nhất để thực hiện việc này?",
-    "options": [
-      {
-        "id": "A",
-        "content": "<input type = “checkbox” name = “chk_thamgia”> Tham gia\n<input type = “checkbox” name = “chk_thamgia”> Không tham gia"
-      },
-      {
-        "id": "B",
-        "content": "<input type = “radio” name = “chk_Yes” value = “C”> Tham gia\n<input type = “radio” name = “chk_No” value = “K”> Tham gia"
-      },
-      {
-        "id": "C",
-        "content": "<input type = “radio” name = “rd_thamgia” value = “Tham gia”>\n<input type = “radio” name = “rd_thamgia” value = “Không tham gia”>"
-      },
-      {
-        "id": "D",
-        "content": "<input type = “radio” name = “chk_binhchon” value = “C”> Tham gia\n<input type = “radio” name = “chk_binhchon” value = “K”> Không tham gia"
-      }
-    ],
-    "correctAnswer": "D",
-    "hints": {
-      "level1_concept": "Nhớ lại cú pháp thẻ, thuộc tính HTML hoặc quy tắc định kiểu CSS trong Chuyên đề 12F.",
-      "level2_formula": "Xác định mục đích câu hỏi (cấu trúc HTML, thẻ định dạng văn bản, bảng, liên kết, đa phương tiện, biểu mẫu hoặc bộ chọn CSS) để loại trừ phương án sai.",
-      "level3_steps": "Đối chiếu cú pháp chuẩn của HTML5 và CSS3 với 4 phương án A, B, C, D để chọn đáp án chính xác nhất."
-    },
-    "explanation": "Đáp án đúng là D. Nội dung được biên soạn chuẩn theo chương trình Chuyên đề 12F: Tạo trang web với HTML & CSS.",
-    "sourceDocTitle": "Chuyên đề 12F. Tạo trang Web (Google Drive)"
-  },
-  {
     "id": "Q-TIN-12F-MC-115",
     "subjectId": "tin-hoc-12",
     "topicId": "tin-chuyen-de-12f-web",
@@ -6852,32 +6174,32 @@ export const INITIAL_QUESTIONS: Question[] = [
     "chapterName": "Chủ đề 4: Tạo trang web với HTML & CSS (Tuần 12 – 20)",
     "difficulty": "VanDung",
     "type": "multiple_choice",
-    "content": "Cho các phát biểu sau:",
+    "content": "Cho các phát biểu sau:\na) Thẻ HTML thường không có thẻ kết thúc.\nb) Tên thẻ HTML không phân biệt chữ hoa và chữ thường.\nc) Phần đầu của một tệp HTML được xác định bởi thẻ <head> và </head>.\nd) Thẻ <body> chứa nội dung chính hiển thị trên màn hình của trình duyệt\nSố phát biểu đúng là",
     "options": [
       {
         "id": "A",
-        "content": "Thẻ HTML thường không có thẻ kết thúc."
+        "content": "1"
       },
       {
         "id": "B",
-        "content": "Tên thẻ HTML không phân biệt chữ hoa và chữ thường."
+        "content": "2"
       },
       {
         "id": "C",
-        "content": "Phần đầu của một tệp HTML được xác định bởi thẻ <head> và </head>."
+        "content": "3"
       },
       {
         "id": "D",
-        "content": "Thẻ <body> chứa nội dung chính hiển thị trên màn hình của trình duyệt\nSố phát biểu đúng là\nA. 1B. 2C. 3D. 4"
+        "content": "4"
       }
     ],
-    "correctAnswer": "D",
+    "correctAnswer": "C",
     "hints": {
       "level1_concept": "Nhớ lại cú pháp thẻ, thuộc tính HTML hoặc quy tắc định kiểu CSS trong Chuyên đề 12F.",
       "level2_formula": "Xác định mục đích câu hỏi (cấu trúc HTML, thẻ định dạng văn bản, bảng, liên kết, đa phương tiện, biểu mẫu hoặc bộ chọn CSS) để loại trừ phương án sai.",
       "level3_steps": "Đối chiếu cú pháp chuẩn của HTML5 và CSS3 với 4 phương án A, B, C, D để chọn đáp án chính xác nhất."
     },
-    "explanation": "Đáp án đúng là D. Nội dung được biên soạn chuẩn theo chương trình Chuyên đề 12F: Tạo trang web với HTML & CSS.",
+    "explanation": "Đáp án đúng là C. a) Sai — thẻ HTML thường có thẻ kết thúc; b) Đúng — tên thẻ không phân biệt chữ hoa/thường; c) Đúng — phần đầu tệp HTML là thẻ <head>; d) Đúng — thẻ <body> chứa nội dung chính hiển thị trên trình duyệt. Có 3 phát biểu đúng.",
     "sourceDocTitle": "Chuyên đề 12F. Tạo trang Web (Google Drive)"
   },
   {
@@ -6888,32 +6210,32 @@ export const INITIAL_QUESTIONS: Question[] = [
     "chapterName": "Chủ đề 4: Tạo trang web với HTML & CSS (Tuần 12 – 20)",
     "difficulty": "VanDung",
     "type": "multiple_choice",
-    "content": "Cho các phát biểu sau về cấu trúc cơ bản của một tệp HTML?",
+    "content": "Cho các phát biểu sau về cấu trúc cơ bản của một tệp HTML?\na) Phần đầu của tài liệu HTML thường bao gồm các thẻ <header> và </header>.\nb) Tệp HTML cần phải bắt đầu với chỉ dẫn doctype để chỉ định phiên bản HTML.\nc) Nội dung của trang web được hiển thị trong phần <head> của tệp HTML.\nd) Để tạo một tệp HTML, có thể sử dụng bất kỳ trình soạn thảo văn bản nào, không nhất thiết phải là Sublime Text.\nSố phát biểu đúng là",
     "options": [
       {
         "id": "A",
-        "content": "Phần đầu của tài liệu HTML thường bao gồm các thẻ <header> và </header>."
+        "content": "1"
       },
       {
         "id": "B",
-        "content": "Tệp HTML cần phải bắt đầu với chỉ dẫn doctype để chỉ định phiên bản HTML."
+        "content": "2"
       },
       {
         "id": "C",
-        "content": "Nội dung của trang web được hiển thị trong phần <head> của tệp HTML."
+        "content": "3"
       },
       {
         "id": "D",
-        "content": "Để tạo một tệp HTML, có thể sử dụng bất kỳ trình soạn thảo văn bản nào, không nhất thiết phải là Sublime Text.\nSố phát biểu đúng là\nA. 1B. 2C. 3D. 4"
+        "content": "4"
       }
     ],
-    "correctAnswer": "D",
+    "correctAnswer": "B",
     "hints": {
       "level1_concept": "Nhớ lại cú pháp thẻ, thuộc tính HTML hoặc quy tắc định kiểu CSS trong Chuyên đề 12F.",
       "level2_formula": "Xác định mục đích câu hỏi (cấu trúc HTML, thẻ định dạng văn bản, bảng, liên kết, đa phương tiện, biểu mẫu hoặc bộ chọn CSS) để loại trừ phương án sai.",
       "level3_steps": "Đối chiếu cú pháp chuẩn của HTML5 và CSS3 với 4 phương án A, B, C, D để chọn đáp án chính xác nhất."
     },
-    "explanation": "Đáp án đúng là D. Nội dung được biên soạn chuẩn theo chương trình Chuyên đề 12F: Tạo trang web với HTML & CSS.",
+    "explanation": "Đáp án đúng là B. a) Sai — phần đầu tài liệu HTML là thẻ <head>, không phải <header>; b) Đúng — tệp HTML bắt đầu với chỉ dẫn doctype; c) Sai — nội dung trang web hiển thị trong phần <body>, không phải <head>; d) Đúng — có thể dùng bất kỳ trình soạn thảo văn bản nào. Có 2 phát biểu đúng.",
     "sourceDocTitle": "Chuyên đề 12F. Tạo trang Web (Google Drive)"
   },
   {
@@ -7022,42 +6344,6 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level3_steps": "Đối chiếu cú pháp chuẩn của HTML5 và CSS3 với 4 phương án A, B, C, D để chọn đáp án chính xác nhất."
     },
     "explanation": "Đáp án đúng là A. Nội dung được biên soạn chuẩn theo chương trình Chuyên đề 12F: Tạo trang web với HTML & CSS.",
-    "sourceDocTitle": "Chuyên đề 12F. Tạo trang Web (Google Drive)"
-  },
-  {
-    "id": "Q-TIN-12F-MC-121",
-    "subjectId": "tin-hoc-12",
-    "topicId": "tin-chuyen-de-12f-web",
-    "topicName": "Chuyên đề 12F: Tạo trang web với HTML & CSS",
-    "chapterName": "Chủ đề 4: Tạo trang web với HTML & CSS (Tuần 12 – 20)",
-    "difficulty": "VanDung",
-    "type": "multiple_choice",
-    "content": "Cú pháp để tạo một liên kết mở trong một cửa sổ mới là:",
-    "options": [
-      {
-        "id": "A",
-        "content": "<a href=\"url\" window=\"_new\">Link</a>"
-      },
-      {
-        "id": "B",
-        "content": "<a href=\"url\" target=\"_self\">Link</a>"
-      },
-      {
-        "id": "C",
-        "content": "<a href=\"url\" new=\"true\">Link</a>"
-      },
-      {
-        "id": "D",
-        "content": "<a href=\"url\" target=\"_blank\">Link</a>"
-      }
-    ],
-    "correctAnswer": "D",
-    "hints": {
-      "level1_concept": "Nhớ lại cú pháp thẻ, thuộc tính HTML hoặc quy tắc định kiểu CSS trong Chuyên đề 12F.",
-      "level2_formula": "Xác định mục đích câu hỏi (cấu trúc HTML, thẻ định dạng văn bản, bảng, liên kết, đa phương tiện, biểu mẫu hoặc bộ chọn CSS) để loại trừ phương án sai.",
-      "level3_steps": "Đối chiếu cú pháp chuẩn của HTML5 và CSS3 với 4 phương án A, B, C, D để chọn đáp án chính xác nhất."
-    },
-    "explanation": "Đáp án đúng là D. Nội dung được biên soạn chuẩn theo chương trình Chuyên đề 12F: Tạo trang web với HTML & CSS.",
     "sourceDocTitle": "Chuyên đề 12F. Tạo trang Web (Google Drive)"
   },
   {
@@ -7421,42 +6707,6 @@ export const INITIAL_QUESTIONS: Question[] = [
     "sourceDocTitle": "Chuyên đề 12F. Tạo trang Web (Google Drive)"
   },
   {
-    "id": "Q-TIN-12F-MC-132",
-    "subjectId": "tin-hoc-12",
-    "topicId": "tin-chuyen-de-12f-web",
-    "topicName": "Chuyên đề 12F: Tạo trang web với HTML & CSS",
-    "chapterName": "Chủ đề 4: Tạo trang web với HTML & CSS (Tuần 12 – 20)",
-    "difficulty": "VanDung",
-    "type": "multiple_choice",
-    "content": "Hiệu trưởng trường A muốn tạo biểu mẫu HTML cho phép giáo viên đăng ký đi du lịch. Mỗi giáo viên chỉ được chọn duy nhất một trong hai trạng thái là “Tham gia” hoặc “Không tham gia”. Phương án nào sau đây phù hợp nhất để thực hiện việc này?",
-    "options": [
-      {
-        "id": "A",
-        "content": "<input type = “checkbox” name = “chk_thamgia”> Tham gia\n<input type = “checkbox” name = “chk_thamgia”> Không tham gia"
-      },
-      {
-        "id": "B",
-        "content": "<input type = “radio” name = “chk_Yes” value = “C”> Tham gia\n<input type = “radio” name = “chk_No” value = “K”> Tham gia"
-      },
-      {
-        "id": "C",
-        "content": "<input type = “radio” name = “rd_thamgia” value = “Tham gia”>\n<input type = “radio” name = “rd_thamgia” value = “Không tham gia”>"
-      },
-      {
-        "id": "D",
-        "content": "<input type = “radio” name = “chk_binhchon” value = “C”> Tham gia\n<input type = “radio” name = “chk_binhchon” value = “K”> Không tham gia"
-      }
-    ],
-    "correctAnswer": "D",
-    "hints": {
-      "level1_concept": "Nhớ lại cú pháp thẻ, thuộc tính HTML hoặc quy tắc định kiểu CSS trong Chuyên đề 12F.",
-      "level2_formula": "Xác định mục đích câu hỏi (cấu trúc HTML, thẻ định dạng văn bản, bảng, liên kết, đa phương tiện, biểu mẫu hoặc bộ chọn CSS) để loại trừ phương án sai.",
-      "level3_steps": "Đối chiếu cú pháp chuẩn của HTML5 và CSS3 với 4 phương án A, B, C, D để chọn đáp án chính xác nhất."
-    },
-    "explanation": "Đáp án đúng là D. Nội dung được biên soạn chuẩn theo chương trình Chuyên đề 12F: Tạo trang web với HTML & CSS.",
-    "sourceDocTitle": "Chuyên đề 12F. Tạo trang Web (Google Drive)"
-  },
-  {
     "id": "Q-TIN-12F-TF-01",
     "subjectId": "tin-hoc-12",
     "topicId": "tin-chuyen-de-12f-web",
@@ -7513,7 +6763,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       {
         "id": "b",
         "content": "Bộ chọn định danh chỉ được sử dụng một lần",
-        "correctAnswer": false
+        "correctAnswer": true
       },
       {
         "id": "c",
@@ -7531,7 +6781,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Kiểm tra từng phát biểu a, b, c, d xem cú pháp thẻ, thuộc tính hoặc quy tắc định kiểu có thỏa mãn yêu cầu hay không.",
       "level3_steps": "Đánh giá tính đúng/sai của từng phương án: đối chiếu các thẻ <p>, <i>, <em>, <span>, <strong>, <a>, <img>, <ol>, <ul>, CSS ID/Class selector."
     },
-    "explanation": "Đáp án chi tiết từng mệnh đề:\n- Ý a) : Đúng (Sử dụng bộ chọn định danh để định dạng cho một phần tử cụ th...)\n- Ý b) : Sai (Bộ chọn định danh chỉ được sử dụng một lần...)\n- Ý c) : Đúng (Bộ chọn lớp được sử dụng nhiều lần trên cùng một trang HTML...)\n- Ý d) : Đúng (Bộ chọn lớp có thể được sử dụng trên nhiều trang HTML khác n...)",
+    "explanation": "Đáp án chi tiết từng mệnh đề:\n- Ý a) : Đúng (Sử dụng bộ chọn định danh để định dạng cho một phần tử cụ th...)\n- Ý b) : Đúng (Bộ chọn định danh chỉ được sử dụng một lần...)\n- Ý c) : Đúng (Bộ chọn lớp được sử dụng nhiều lần trên cùng một trang HTML...)\n- Ý d) : Đúng (Bộ chọn lớp có thể được sử dụng trên nhiều trang HTML khác n...)",
     "sourceDocTitle": "Chuyên đề 12F. Tạo trang Web (Google Drive)"
   },
   {
@@ -7922,84 +7172,6 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level3_steps": "Đánh giá tính đúng/sai của từng phương án: đối chiếu các thẻ <p>, <i>, <em>, <span>, <strong>, <a>, <img>, <ol>, <ul>, CSS ID/Class selector."
     },
     "explanation": "Đáp án chi tiết từng mệnh đề:\n- Ý a) : Đúng (Trong điều khiển nhập xâu kí tự có sử dụng thuộc tính name v...)\n- Ý b) : Đúng (Thuộc tính value nếu có thì Giá trị được gán là giá trị mặc ...)\n- Ý c) : Sai (Phần tử label giúp tạo ô nhập đoạn văn bản...)\n- Ý d) : Đúng (HTML cho phép tạo nút lệnh để gửi dữ liệu, thường được gọi l...)",
-    "sourceDocTitle": "Chuyên đề 12F. Tạo trang Web (Google Drive)"
-  },
-  {
-    "id": "Q-TIN-12F-TF-13",
-    "subjectId": "tin-hoc-12",
-    "topicId": "tin-chuyen-de-12f-web",
-    "topicName": "Chuyên đề 12F: Tạo trang web với HTML & CSS",
-    "chapterName": "Chủ đề 4: Tạo trang web với HTML & CSS (Tuần 12 – 20)",
-    "difficulty": "VanDung",
-    "type": "true_false",
-    "content": "Lớp 12A, lên kế hoạch họp nhóm để triển khai dự án học tập “Thiết kế trang thông tin giúp Đoàn trường”. Một số thành viên phát biểu về phương án sử dụng CSS cho dự án:",
-    "tfItems": [
-      {
-        "id": "a",
-        "content": "Sử dụng bộ chọn định danh để định dạng cho một phần tử cụ thể bằng cách sử dụng một định danh cụ thể của phần tử đó trên trang.",
-        "correctAnswer": false
-      },
-      {
-        "id": "b",
-        "content": "Bộ chọn định danh chỉ được sử dụng một lần",
-        "correctAnswer": true
-      },
-      {
-        "id": "c",
-        "content": "Bộ chọn lớp được sử dụng nhiều lần trên cùng một trang HTML",
-        "correctAnswer": false
-      },
-      {
-        "id": "d",
-        "content": "Bộ chọn lớp có thể được sử dụng trên nhiều trang HTML khác nhau.",
-        "correctAnswer": true
-      }
-    ],
-    "hints": {
-      "level1_concept": "Phân tích tình huống thực tế và các yêu cầu kỹ thuật về HTML/CSS trong bài toán.",
-      "level2_formula": "Kiểm tra từng phát biểu a, b, c, d xem cú pháp thẻ, thuộc tính hoặc quy tắc định kiểu có thỏa mãn yêu cầu hay không.",
-      "level3_steps": "Đánh giá tính đúng/sai của từng phương án: đối chiếu các thẻ <p>, <i>, <em>, <span>, <strong>, <a>, <img>, <ol>, <ul>, CSS ID/Class selector."
-    },
-    "explanation": "Đáp án chi tiết từng mệnh đề:\n- Ý a) : Sai (Sử dụng bộ chọn định danh để định dạng cho một phần tử cụ th...)\n- Ý b) : Đúng (Bộ chọn định danh chỉ được sử dụng một lần...)\n- Ý c) : Sai (Bộ chọn lớp được sử dụng nhiều lần trên cùng một trang HTML...)\n- Ý d) : Đúng (Bộ chọn lớp có thể được sử dụng trên nhiều trang HTML khác n...)",
-    "sourceDocTitle": "Chuyên đề 12F. Tạo trang Web (Google Drive)"
-  },
-  {
-    "id": "Q-TIN-12F-TF-14",
-    "subjectId": "tin-hoc-12",
-    "topicId": "tin-chuyen-de-12f-web",
-    "topicName": "Chuyên đề 12F: Tạo trang web với HTML & CSS",
-    "chapterName": "Chủ đề 4: Tạo trang web với HTML & CSS (Tuần 12 – 20)",
-    "difficulty": "VanDung",
-    "type": "true_false",
-    "content": "Minh muốn tạo một website cá nhân để chia sẻ những bức ảnh du lịch của mình. Tuy nhiên, Minh không biết làm thế nào để chèn hình ảnh vào trang web. Bạn có thể lựa chọn giúp Minh với những phương án sau đây:",
-    "tfItems": [
-      {
-        "id": "a",
-        "content": "Tải hình ảnh lên một trang web chia sẻ ảnh và lấy link để chèn vào trang web cá nhân.",
-        "correctAnswer": false
-      },
-      {
-        "id": "b",
-        "content": "Sử dụng thẻ <img> trong HTML để chèn hình ảnh trực tiếp từ máy tính vào trang web.",
-        "correctAnswer": true
-      },
-      {
-        "id": "c",
-        "content": "Chèn hình ảnh bằng cách sử dụng phần mềm xử lý văn bản và sao chép vào trang web.",
-        "correctAnswer": false
-      },
-      {
-        "id": "d",
-        "content": "Gửi email cho bạn bè và nhờ họ chèn hình ảnh vào trang web giúp Minh.",
-        "correctAnswer": false
-      }
-    ],
-    "hints": {
-      "level1_concept": "Phân tích tình huống thực tế và các yêu cầu kỹ thuật về HTML/CSS trong bài toán.",
-      "level2_formula": "Kiểm tra từng phát biểu a, b, c, d xem cú pháp thẻ, thuộc tính hoặc quy tắc định kiểu có thỏa mãn yêu cầu hay không.",
-      "level3_steps": "Đánh giá tính đúng/sai của từng phương án: đối chiếu các thẻ <p>, <i>, <em>, <span>, <strong>, <a>, <img>, <ol>, <ul>, CSS ID/Class selector."
-    },
-    "explanation": "Đáp án chi tiết từng mệnh đề:\n- Ý a) : Sai (Tải hình ảnh lên một trang web chia sẻ ảnh và lấy link để ch...)\n- Ý b) : Đúng (Sử dụng thẻ <img> trong HTML để chèn hình ảnh trực tiếp từ m...)\n- Ý c) : Sai (Chèn hình ảnh bằng cách sử dụng phần mềm xử lý văn bản và sa...)\n- Ý d) : Sai (Gửi email cho bạn bè và nhờ họ chèn hình ảnh vào trang web g...)",
     "sourceDocTitle": "Chuyên đề 12F. Tạo trang Web (Google Drive)"
   },
   {
@@ -10651,7 +9823,7 @@ export const INITIAL_QUESTIONS: Question[] = [
     "options": [
       {
         "id": "A",
-        "content": "Yêu cầu phải biết lập trinh."
+        "content": "Yêu cầu phải biết lập trình."
       },
       {
         "id": "B",
@@ -10663,7 +9835,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       },
       {
         "id": "D",
-        "content": "Yêu cầu phải biểt sử dụng thành thạo tất cả những phần mềm ứng dụng thường gặp trong máy tính của người dùng."
+        "content": "Yêu cầu phải biết sử dụng thành thạo tất cả những phần mềm ứng dụng thường gặp trong máy tính của người dùng."
       }
     ],
     "correctAnswer": "C",
@@ -10699,7 +9871,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       },
       {
         "id": "D",
-        "content": "Trong các văn bản pháp luật, không có nội dung nào liên quan đến công việc của người quán trị mạng và hệ thống."
+        "content": "Trong các văn bản pháp luật, không có nội dung nào liên quan đến công việc của người quản trị mạng và hệ thống."
       }
     ],
     "correctAnswer": "C",
@@ -10719,7 +9891,7 @@ export const INITIAL_QUESTIONS: Question[] = [
     "chapterName": "Chủ đề 5: Hướng nghiệp với tin học (Tuần 21 – 23)",
     "difficulty": "ThongHieu",
     "type": "multiple_choice",
-    "content": "Phát biểu nào sau đây mô tà sai về nghề Bảo mật hệ thống thông tin?",
+    "content": "Phát biểu nào sau đây mô tả sai về nghề Bảo mật hệ thống thông tin?",
     "options": [
       {
         "id": "A",
@@ -11062,13 +10234,13 @@ export const INITIAL_QUESTIONS: Question[] = [
         "content": "Sự thay đổi xu hướng sử dụng máy tính và mạng lưới trong doanh nghiệp."
       }
     ],
-    "correctAnswer": "C",
+    "correctAnswer": "B",
     "hints": {
       "level1_concept": "Nắm vững đặc điểm, nhiệm vụ và yêu cầu chuyên môn của các nhóm nghề CNTT: Sửa chữa & bảo trì máy tính, Quản trị mạng và hệ thống, Bảo mật hệ thống thông tin.",
       "level2_formula": "Xác định rõ vị trí công việc (Kĩ thuật viên CNTT, Quản trị mạng/hệ thống, Kĩ sư an toàn thông tin) hoặc yêu cầu về kỹ năng/pháp luật trong câu hỏi.",
-      "level3_steps": "Đối chiếu các phương án A, B, C, D với nội dung bài học Chuyên đề 12G để chọn đáp án đúng: C."
+      "level3_steps": "Đối chiếu các phương án A, B, C, D với nội dung bài học Chuyên đề 12G để chọn đáp án đúng: B."
     },
-    "explanation": "Đáp án đúng là C. Theo Chuyên đề 12G: Sự tự động hoá trong quản trị hệ thống, giảm thiểu nguy cơ lỗi do con người.",
+    "explanation": "Đáp án đúng là B. Theo Chuyên đề 12G: Sự phát triển mạnh mẽ của ngành công nghiệp số. Tự động hoá làm giảm nhu cầu nhân lực chứ không làm tăng tuyển dụng — đáp án gốc trong đề gạch chân C là sai khóa.",
     "sourceDocTitle": "Chuyên đề 12G. Giới thiệu nhóm nghề dịch vụ và quản trị.docx (Google Drive)"
   },
   {
@@ -11900,42 +11072,6 @@ export const INITIAL_QUESTIONS: Question[] = [
     "sourceDocTitle": "Chuyên đề 12G. Giới thiệu nhóm nghề dịch vụ và quản trị.docx (Google Drive)"
   },
   {
-    "id": "Q-TIN-12G-MC-36",
-    "subjectId": "tin-hoc-12",
-    "topicId": "tin-huong-nghiep-dich-vu",
-    "topicName": "Chuyên đề 12G: Giới thiệu nhóm nghề dịch vụ và quản trị",
-    "chapterName": "Chủ đề 5: Hướng nghiệp với tin học (Tuần 21 – 23)",
-    "difficulty": "ThongHieu",
-    "type": "multiple_choice",
-    "content": "Quản trị và bảo trì hệ thống bao gồm những công việc gì?",
-    "options": [
-      {
-        "id": "A",
-        "content": "Quản lí và duy trì hệ thống mạng máy tính của tổ chức."
-      },
-      {
-        "id": "B",
-        "content": "Phát triển và triển khai biện pháp bảo mật, giám sát mạng để phát hiện sự xâm nhập trái phép và xử lí các vụ việc liên quan đến bảo mật."
-      },
-      {
-        "id": "C",
-        "content": "Cài đặt, cấu hình và bảo mật mạng, theo dõi hiệu suất, xử lí sự cố mạng và đảm bảo mạng luôn hoạt động ổn định."
-      },
-      {
-        "id": "D",
-        "content": "Cài đặt, cập nhật và xử lí sự cố để đảm bảo sự ổn định và hiệu suất làm việc của hệ thống."
-      }
-    ],
-    "correctAnswer": "B",
-    "hints": {
-      "level1_concept": "Nắm vững đặc điểm, nhiệm vụ và yêu cầu chuyên môn của các nhóm nghề CNTT: Sửa chữa & bảo trì máy tính, Quản trị mạng và hệ thống, Bảo mật hệ thống thông tin.",
-      "level2_formula": "Xác định rõ vị trí công việc (Kĩ thuật viên CNTT, Quản trị mạng/hệ thống, Kĩ sư an toàn thông tin) hoặc yêu cầu về kỹ năng/pháp luật trong câu hỏi.",
-      "level3_steps": "Đối chiếu các phương án A, B, C, D với nội dung bài học Chuyên đề 12G để chọn đáp án đúng: B."
-    },
-    "explanation": "Đáp án đúng là B. Theo Chuyên đề 12G: Phát triển và triển khai biện pháp bảo mật, giám sát mạng để phát hiện sự xâm nhập trái phép và xử lí các vụ việc liên quan đến bảo mật.",
-    "sourceDocTitle": "Chuyên đề 12G. Giới thiệu nhóm nghề dịch vụ và quản trị.docx (Google Drive)"
-  },
-  {
     "id": "Q-TIN-12G-MC-37",
     "subjectId": "tin-hoc-12",
     "topicId": "tin-huong-nghiep-dich-vu",
@@ -11969,42 +11105,6 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level3_steps": "Đối chiếu các phương án A, B, C, D với nội dung bài học Chuyên đề 12G để chọn đáp án đúng: C."
     },
     "explanation": "Đáp án đúng là C. Theo Chuyên đề 12G: Để có hiểu biết và tuân thủ luật pháp, các quy định, cũng như các tiêu chuẩn quốc tế hiện hành về bảo mật thông tin và an ninh mạng.",
-    "sourceDocTitle": "Chuyên đề 12G. Giới thiệu nhóm nghề dịch vụ và quản trị.docx (Google Drive)"
-  },
-  {
-    "id": "Q-TIN-12G-MC-38",
-    "subjectId": "tin-hoc-12",
-    "topicId": "tin-huong-nghiep-dich-vu",
-    "topicName": "Chuyên đề 12G: Giới thiệu nhóm nghề dịch vụ và quản trị",
-    "chapterName": "Chủ đề 5: Hướng nghiệp với tin học (Tuần 21 – 23)",
-    "difficulty": "ThongHieu",
-    "type": "multiple_choice",
-    "content": "Yếu tố nào sau đây không liên quan đến an ninh mạng?",
-    "options": [
-      {
-        "id": "A",
-        "content": "Sự gia tăng nhanh chóng của dữ liệu, dẫn đến nhu cầu chuyển đổi sang sử dụng dịch vụ đám mây an toàn của các đơn vị, tổ chức."
-      },
-      {
-        "id": "B",
-        "content": "Sự gia tăng số lượng và chủng loại các thiết bị công nghệ thông tin, từ máy tính cá nhân đến thiết bị IoT."
-      },
-      {
-        "id": "C",
-        "content": "Các đơn vị, tổ chức, các cơ quan chính phủ cũng ngày càng chú trọng đến việc tuân thủ các quy định an ninh thông tin và bảo vệ dữ liệu cá nhân."
-      },
-      {
-        "id": "D",
-        "content": "Nguy cơ tấn công hệ thống thông tin ngày càng phức tạp với những phương thức tấn công đa dạng."
-      }
-    ],
-    "correctAnswer": "C",
-    "hints": {
-      "level1_concept": "Nắm vững đặc điểm, nhiệm vụ và yêu cầu chuyên môn của các nhóm nghề CNTT: Sửa chữa & bảo trì máy tính, Quản trị mạng và hệ thống, Bảo mật hệ thống thông tin.",
-      "level2_formula": "Xác định rõ vị trí công việc (Kĩ thuật viên CNTT, Quản trị mạng/hệ thống, Kĩ sư an toàn thông tin) hoặc yêu cầu về kỹ năng/pháp luật trong câu hỏi.",
-      "level3_steps": "Đối chiếu các phương án A, B, C, D với nội dung bài học Chuyên đề 12G để chọn đáp án đúng: C."
-    },
-    "explanation": "Đáp án đúng là C. Theo Chuyên đề 12G: Các đơn vị, tổ chức, các cơ quan chính phủ cũng ngày càng chú trọng đến việc tuân thủ các quy định an ninh thông tin và bảo vệ dữ liệu cá nhân.",
     "sourceDocTitle": "Chuyên đề 12G. Giới thiệu nhóm nghề dịch vụ và quản trị.docx (Google Drive)"
   },
   {
@@ -12411,7 +11511,7 @@ export const INITIAL_QUESTIONS: Question[] = [
     "chapterName": "Chủ đề 5: Hướng nghiệp với tin học (Tuần 21 – 23)",
     "difficulty": "ThongHieu",
     "type": "multiple_choice",
-    "content": "Khi tìm kiếm thông tin về các khoa học trực tuyến thông tin nào sau đây là quan trọng nhất?",
+    "content": "Khi tìm kiếm thông tin về các khóa học trực tuyến thông tin nào sau đây là quan trọng nhất?",
     "options": [
       {
         "id": "A",
@@ -12996,33 +12096,33 @@ export const INITIAL_QUESTIONS: Question[] = [
     "chapterName": "Chủ đề 5: Hướng nghiệp với tin học (Tuần 21 – 23)",
     "difficulty": "VanDung",
     "type": "true_false",
-    "content": "Trong một bệnh viện lớn, nhóm IT đang chịu trách nhiệm nâng cấp hệ thống phần mềm quản lý bệnh nhân để cải thiện quy trình tiếp nhận và điều trị. Sau khi cài đặt phiên bản mới, các bác sĩ nhận thấy rằng dữ liệu bệnh nhân không được đồng bộ hóa chính xác giữa các khoa phòng, dẫn đến sự chậm trễ trong việc cập nhật hồ sơ y tế. Giám đốc bệnh viện yêu cầu nhóm IT phải giải quyết vấn đề này ngay lập tức để không làm ảnh hưởng đến quá trình khám chữa bệnh.",
+    "content": "Tại một trường đại học, khoa công nghệ thông tin tổ chức một buổi hội thảo về an ninh thông tin. Trong buổi hội thảo, các chuyên gia chia sẻ rằng việc bảo vệ dữ liệu cá nhân và thông tin nhạy cảm là rất quan trọng. Họ cũng đề cập đến vai trò của các quản trị viên an ninh thông tin trong việc phát hiện và ngăn chặn các mối đe dọa từ không gian mạng.",
     "hints": {
       "level1_concept": "Đọc kĩ bối cảnh tình huống thực tế và đối chiếu vai trò, nhiệm vụ chuyên môn của nhân viên CNTT trong cơ quan, trường học, bệnh viện hoặc doanh nghiệp.",
       "level2_formula": "Phân tích từng mệnh đề (a, b, c, d) dựa trên quy trình vận hành hệ thống, an toàn an ninh mạng và các kĩ năng nghề nghiệp.",
       "level3_steps": "Xác định tính Đúng / Sai của từng mệnh đề và đưa ra căn cứ chuyên môn xác đáng theo bài học Chuyên đề 12G."
     },
-    "explanation": "Đáp án chi tiết từng mệnh đề:\n- Ý a): Đúng (Đúng. Đồng bộ dữ liệu phụ thuộc trực tiếp vào đường truyền mạng và toàn vẹn cơ sở dữ liệu.)\n- Ý b): Sai (Sai. Bắt buộc phải thử nghiệm (pilot testing) trên nhóm nhỏ trước khi phát hành diện rộng.)\n- Ý c): Sai (Sai. Bác sĩ không có chuyên môn IT, cần thông báo ngay cho đội kỹ thuật để xử lý khẩn cấp.)\n- Ý d): Đúng (Đúng. Hướng dẫn người dùng là một trong 3 nhiệm vụ trụ cột của Kĩ thuật viên CNTT.)",
+    "explanation": "Đáp án chi tiết từng mệnh đề:\n- Ý a): Đúng (Đúng. Quản trị viên an ninh thông tin phải biết phân tích các cuộc tấn công mạng để bảo vệ hệ thống.)\n- Ý b): Sai (Sai. Mọi tổ chức, không chỉ công ty lớn, đều cần quản trị viên an ninh thông tin.)\n- Ý c): Sai (Sai. Làm việc với các phần mềm bảo mật là công việc bắt buộc của quản trị viên an ninh thông tin — đáp án gốc trong đề chấm Đúng là sai khóa.)\n- Ý d): Đúng (Đúng. Bảo mật thông tin cá nhân là một phần quan trọng trong công việc của quản trị viên an ninh thông tin — đáp án gốc trong đề chấm Sai là sai khóa.)",
     "sourceDocTitle": "Chuyên đề 12G. Giới thiệu nhóm nghề dịch vụ và quản trị.docx (Google Drive)",
     "tfItems": [
       {
         "id": "a",
-        "content": "Nhóm IT cần phải kiểm tra kết nối mạng và cơ sở dữ liệu để tìm ra nguyên nhân gây ra sự cố không đồng bộ hóa.",
+        "content": "Quản trị viên an ninh thông tin cần phải biết cách phân tích các cuộc tấn công mạng để bảo vệ hệ thống.",
         "correctAnswer": true
       },
       {
         "id": "b",
-        "content": "Việc cập nhật phần mềm không cần phải kiểm tra trước trên một nhóm nhỏ người dùng trước khi triển khai toàn diện.",
+        "content": "Chỉ có các công ty lớn mới cần quản trị viên an ninh thông tin.",
         "correctAnswer": false
       },
       {
         "id": "c",
-        "content": "Các bác sĩ không cần phải báo cáo sự cố phần mềm cho nhóm IT vì họ có thể tự xử lý được.",
+        "content": "Các quản trị viên an ninh thông tin không cần phải làm việc với các phần mềm bảo mật.",
         "correctAnswer": false
       },
       {
         "id": "d",
-        "content": "Nhóm IT phải đảm bảo rằng các bác sĩ được hướng dẫn sử dụng phiên bản phần mềm mới sau khi nâng cấp.",
+        "content": "Bảo mật thông tin cá nhân là một phần quan trọng trong công việc của quản trị viên an ninh thông tin.",
         "correctAnswer": true
       }
     ]
@@ -13035,34 +12135,34 @@ export const INITIAL_QUESTIONS: Question[] = [
     "chapterName": "Chủ đề 5: Hướng nghiệp với tin học (Tuần 21 – 23)",
     "difficulty": "VanDung",
     "type": "true_false",
-    "content": "Một trường tiểu học đã quyết định lắp đặt một phòng máy tính mới để phục vụ việc học tin học cho học sinh. Nhóm kỹ thuật viên IT được giao nhiệm vụ lắp ráp máy tính, cài đặt hệ điều hành và các phần mềm học tập. Trong quá trình cài đặt, kỹ thuật viên phát hiện một số máy tính không nhận diện được chuột và bàn phím, điều này gây trở ngại cho kế hoạch khai giảng lớp học tin học sắp tới.",
+    "content": "Người làm nghề sửa chữa và bảo trì máy tính cần thực hiện các công việc sau đúng hay sai?",
     "hints": {
       "level1_concept": "Đọc kĩ bối cảnh tình huống thực tế và đối chiếu vai trò, nhiệm vụ chuyên môn của nhân viên CNTT trong cơ quan, trường học, bệnh viện hoặc doanh nghiệp.",
       "level2_formula": "Phân tích từng mệnh đề (a, b, c, d) dựa trên quy trình vận hành hệ thống, an toàn an ninh mạng và các kĩ năng nghề nghiệp.",
       "level3_steps": "Xác định tính Đúng / Sai của từng mệnh đề và đưa ra căn cứ chuyên môn xác đáng theo bài học Chuyên đề 12G."
     },
-    "explanation": "Đáp án chi tiết từng mệnh đề:\n- Ý a): Đúng (Đúng. Lỗi không nhận thiết bị ngoại vi thường do cổng kết nối lỏng hoặc thiếu/lỗi driver.)\n- Ý b): Sai (Sai. Hiểu biết phần cứng là yêu cầu bắt buộc hàng đầu của kĩ thuật viên sửa chữa, lắp ráp.)\n- Ý c): Đúng (Đúng. Bảo vệ thiết bị trường học khỏi mã độc và virus là trách nhiệm của IT.)\n- Ý d): Sai (Sai. Giáo viên cần được hướng dẫn cấu hình và tính năng phòng máy mới để vận hành tiết dạy thuận lợi.)",
+    "explanation": "Đáp án chi tiết từng mệnh đề:\n- Ý a): Đúng (Đúng. Xác định và khắc phục lỗi phần cứng là công việc của nghề sửa chữa và bảo trì máy tính.)\n- Ý b): Sai (Sai. Nghề này còn làm việc với phần mềm, ví dụ cập nhật và cài đặt phần mềm.)\n- Ý c): Đúng (Đúng. Lắp đặt, sửa chữa hoặc thay thế linh kiện bị hỏng là công việc của nghề.)\n- Ý d): Đúng (Đúng. Cập nhật phiên bản mới của phần mềm để đảm bảo an toàn và hiệu quả.)",
     "sourceDocTitle": "Chuyên đề 12G. Giới thiệu nhóm nghề dịch vụ và quản trị.docx (Google Drive)",
     "tfItems": [
       {
         "id": "a",
-        "content": "Kỹ thuật viên IT cần kiểm tra kết nối phần cứng và cài đặt lại driver nếu cần thiết.",
+        "content": "Xác định và khắc phục lỗi phần cứng khi có sự cố xảy ra.",
         "correctAnswer": true
       },
       {
         "id": "b",
-        "content": "Việc lắp ráp máy tính không đòi hỏi kỹ thuật viên phải có kiến thức về phần cứng máy tính.",
+        "content": "Chỉ làm việc với phần cứng và không liên quan đến phần mềm.",
         "correctAnswer": false
       },
       {
         "id": "c",
-        "content": "Kỹ thuật viên IT phải đảm bảo tất cả các máy tính đều được cài đặt phần mềm bảo vệ khỏi mã độc.",
+        "content": "Lắp đặt, sửa chữa hoặc thay thế các linh kiện máy tính bị hỏng.",
         "correctAnswer": true
       },
       {
         "id": "d",
-        "content": "Kỹ thuật viên có thể bỏ qua việc hướng dẫn giáo viên cách sử dụng máy tính mới vì họ đã có kinh nghiệm.",
-        "correctAnswer": false
+        "content": "Cập nhật các phiên bản mới của phần mềm để đảm bảo an toàn và hiệu quả.",
+        "correctAnswer": true
       }
     ]
   },
@@ -13074,33 +12174,33 @@ export const INITIAL_QUESTIONS: Question[] = [
     "chapterName": "Chủ đề 5: Hướng nghiệp với tin học (Tuần 21 – 23)",
     "difficulty": "VanDung",
     "type": "true_false",
-    "content": "Một tổ chức tài chính đang chuẩn bị triển khai các biện pháp bảo mật mới nhằm bảo vệ dữ liệu khách hàng khỏi các cuộc tấn công mạng ngày càng gia tăng. Trong quá trình đánh giá an ninh mạng, chuyên viên bảo mật phát hiện rằng hệ thống mạng nội bộ có nhiều lỗ hổng chưa được vá, và nhiều nhân viên vẫn sử dụng mật khẩu yếu. Giám đốc điều hành đã yêu cầu bộ phận IT lập kế hoạch nâng cao nhận thức bảo mật cho toàn bộ nhân viên và triển khai các giải pháp an ninh mạng mạnh mẽ hơn.",
+    "content": "Những kiến thức và kỹ năng cần thiết sau đây cho người làm nghề sửa chữa và bảo trì máy tính đúng hay sai?",
     "hints": {
       "level1_concept": "Đọc kĩ bối cảnh tình huống thực tế và đối chiếu vai trò, nhiệm vụ chuyên môn của nhân viên CNTT trong cơ quan, trường học, bệnh viện hoặc doanh nghiệp.",
       "level2_formula": "Phân tích từng mệnh đề (a, b, c, d) dựa trên quy trình vận hành hệ thống, an toàn an ninh mạng và các kĩ năng nghề nghiệp.",
       "level3_steps": "Xác định tính Đúng / Sai của từng mệnh đề và đưa ra căn cứ chuyên môn xác đáng theo bài học Chuyên đề 12G."
     },
-    "explanation": "Đáp án chi tiết từng mệnh đề:\n- Ý a): Đúng (Đúng. Quét và vá lỗ hổng định kỳ là nhiệm vụ trọng yếu của chuyên viên an toàn thông tin.)\n- Ý b): Sai (Sai. Mật khẩu cần được thay đổi định kỳ và đáp ứng tiêu chuẩn phức tạp để tránh bị rò rỉ.)\n- Ý c): Sai (Sai. Con người là mắt xích yếu nhất trong bảo mật; nâng cao nhận thức bảo mật là tối quan trọng.)\n- Ý d): Đúng (Đúng. Tường lửa (Firewall) và IDS/IPS là lớp phòng thủ cốt lõi của mạng tài chính.)",
+    "explanation": "Đáp án chi tiết từng mệnh đề:\n- Ý a): Đúng (Đúng. Hiểu biết các thành phần cơ bản của máy tính và cách kiểm tra, tháo lắp, sửa chữa hoặc thay thế phần cứng là kiến thức cần thiết.)\n- Ý b): Sai (Sai. Nghề này cần cả kiến thức về phần mềm, không chỉ công cụ phần cứng.)\n- Ý c): Sai (Sai. Kỹ năng giải quyết vấn đề và quản lý thời gian là cần thiết trong nghề này.)\n- Ý d): Đúng (Đúng. Kiến thức cơ bản về mạng máy tính, kết nối và cấu hình mạng cục bộ và mạng Internet là cần thiết.)",
     "sourceDocTitle": "Chuyên đề 12G. Giới thiệu nhóm nghề dịch vụ và quản trị.docx (Google Drive)",
     "tfItems": [
       {
         "id": "a",
-        "content": "Chuyên viên bảo mật cần phải thường xuyên kiểm tra và vá các lỗ hổng bảo mật trong hệ thống mạng.",
+        "content": "Hiểu biết về các thành phần cơ bản của máy tính và cách kiểm tra, tháo lắp, sửa chữa hoặc thay thế phần cứng khi cần thiết.",
         "correctAnswer": true
       },
       {
         "id": "b",
-        "content": "Nhân viên không cần phải thay đổi mật khẩu thường xuyên nếu mật khẩu của họ đủ dài.",
+        "content": "Chỉ cần biết cách sử dụng các công cụ phần cứng cơ bản mà không cần kiến thức về phần mềm.",
         "correctAnswer": false
       },
       {
         "id": "c",
-        "content": "Tổ chức không cần phải đào tạo nhân viên về an ninh mạng vì đã có phần mềm bảo vệ.",
+        "content": "Kỹ năng giải quyết vấn đề và quản lý thời gian là không cần thiết trong nghề này.",
         "correctAnswer": false
       },
       {
         "id": "d",
-        "content": "Việc cài đặt tường lửa và hệ thống phát hiện xâm nhập là cần thiết để bảo vệ hệ thống khỏi các cuộc tấn công từ bên ngoài.",
+        "content": "Có kiến thức cơ bản về mạng máy tính, bao gồm các phương pháp kết nối và cấu hình mạng cục bộ và mạng Internet.",
         "correctAnswer": true
       }
     ]
@@ -13113,33 +12213,33 @@ export const INITIAL_QUESTIONS: Question[] = [
     "chapterName": "Chủ đề 5: Hướng nghiệp với tin học (Tuần 21 – 23)",
     "difficulty": "VanDung",
     "type": "true_false",
-    "content": "Trong một công ty truyền thông, nhóm IT phát hiện rằng hệ thống lưu trữ dữ liệu của họ sắp hết dung lượng do số lượng video và hình ảnh chất lượng cao ngày càng tăng. Để giải quyết vấn đề này, giám đốc công nghệ (CTO) đã đề xuất chuyển đổi một phần dữ liệu sang hệ thống lưu trữ đám mây. Tuy nhiên, một số thành viên trong nhóm IT lo ngại về vấn đề bảo mật và chi phí duy trì dịch vụ đám mây hàng tháng.",
+    "content": "Chuyên gia quản trị trong ngành Công nghệ thông tin thực hiện những công việc sau đây đúng hay sai?",
     "hints": {
       "level1_concept": "Đọc kĩ bối cảnh tình huống thực tế và đối chiếu vai trò, nhiệm vụ chuyên môn của nhân viên CNTT trong cơ quan, trường học, bệnh viện hoặc doanh nghiệp.",
       "level2_formula": "Phân tích từng mệnh đề (a, b, c, d) dựa trên quy trình vận hành hệ thống, an toàn an ninh mạng và các kĩ năng nghề nghiệp.",
       "level3_steps": "Xác định tính Đúng / Sai của từng mệnh đề và đưa ra căn cứ chuyên môn xác đáng theo bài học Chuyên đề 12G."
     },
-    "explanation": "Đáp án chi tiết từng mệnh đề:\n- Ý a): Đúng (Đúng. Điện toán đám mây cho phép mở rộng (scalability) dung lượng nhanh chóng theo nhu cầu.)\n- Ý b): Sai (Sai. Bảo mật đám mây tuân theo mô hình trách nhiệm chia sẻ (shared responsibility model); công ty vẫn quản lý phân quyền và dữ liệu.)\n- Ý c): Đúng (Đúng. Đánh giá TCO (tổng chi phí sở hữu) là bước bắt buộc trước khi chuyển đổi hạ tầng.)\n- Ý d): Đúng (Đúng. Cần có kế hoạch di chuyển dữ liệu (data migration) từng giai đoạn để đảm bảo tính liên tục.)",
+    "explanation": "Đáp án chi tiết từng mệnh đề:\n- Ý a): Đúng (Đúng. Quản lý và duy trì hệ thống mạng là công việc của chuyên gia quản trị.)\n- Ý b): Sai (Sai. Lập trình ứng dụng di động không phải công việc của chuyên gia quản trị.)\n- Ý c): Đúng (Đúng. Bảo vệ dữ liệu và hệ thống khỏi các mối đe dọa mạng.)\n- Ý d): Đúng (Đúng. Cài đặt và cấu hình phần cứng máy tính.)",
     "sourceDocTitle": "Chuyên đề 12G. Giới thiệu nhóm nghề dịch vụ và quản trị.docx (Google Drive)",
     "tfItems": [
       {
         "id": "a",
-        "content": "Lưu trữ đám mây giúp công ty mở rộng dung lượng lưu trữ một cách linh hoạt mà không cần mua thêm phần cứng.",
+        "content": "Quản lý và duy trì hệ thống mạng.",
         "correctAnswer": true
       },
       {
         "id": "b",
-        "content": "Bảo mật dữ liệu trên đám mây hoàn toàn do nhà cung cấp dịch vụ chịu trách nhiệm, công ty không cần quan tâm.",
+        "content": "Lập trình ứng dụng di động.",
         "correctAnswer": false
       },
       {
         "id": "c",
-        "content": "Công ty cần phải đánh giá chi phí dài hạn trước khi quyết định chuyển sang sử dụng dịch vụ đám mây.",
+        "content": "Bảo vệ dữ liệu và hệ thống khỏi các mối đe dọa mạng.",
         "correctAnswer": true
       },
       {
         "id": "d",
-        "content": "Việc di chuyển dữ liệu lớn lên đám mây có thể gây ra gián đoạn tạm thời đối với công việc của công ty nếu không được lập kế hoạch cẩn thận.",
+        "content": "Cài đặt và cấu hình phần cứng máy tính.",
         "correctAnswer": true
       }
     ]
@@ -13152,33 +12252,33 @@ export const INITIAL_QUESTIONS: Question[] = [
     "chapterName": "Chủ đề 5: Hướng nghiệp với tin học (Tuần 21 – 23)",
     "difficulty": "VanDung",
     "type": "true_false",
-    "content": "Một trường trung học phổ thông đang tổ chức kỳ thi học kỳ trực tuyến cho học sinh. Bộ phận kỹ thuật IT của trường có nhiệm vụ đảm bảo rằng hệ thống máy chủ và đường truyền Internet hoạt động ổn định trong suốt thời gian diễn ra kỳ thi. Trong khi kỳ thi đang diễn ra, một lượng lớn học sinh truy cập đồng thời làm cho hệ thống máy chủ bị quá tải, khiến nhiều học sinh không thể nộp bài đúng hạn.",
+    "content": "Những yêu cầu kiến thức sau đây là cần thiết cho chuyên gia quản trị hệ thống? Đúng hay sai?",
     "hints": {
       "level1_concept": "Đọc kĩ bối cảnh tình huống thực tế và đối chiếu vai trò, nhiệm vụ chuyên môn của nhân viên CNTT trong cơ quan, trường học, bệnh viện hoặc doanh nghiệp.",
       "level2_formula": "Phân tích từng mệnh đề (a, b, c, d) dựa trên quy trình vận hành hệ thống, an toàn an ninh mạng và các kĩ năng nghề nghiệp.",
       "level3_steps": "Xác định tính Đúng / Sai của từng mệnh đề và đưa ra căn cứ chuyên môn xác đáng theo bài học Chuyên đề 12G."
     },
-    "explanation": "Đáp án chi tiết từng mệnh đề:\n- Ý a): Đúng (Đúng. Kiểm thử tải (stress/load testing) là khâu bắt buộc trước các sự kiện trực tuyến lớn.)\n- Ý b): Sai (Sai. Quá tải máy chủ do hàng nghìn kết nối đồng thời làm treo cổng dịch vụ của nhà trường.)\n- Ý c): Đúng (Đúng. Mở rộng tài nguyên máy chủ và băng thông giúp đáp ứng lượng truy cập đỉnh điểm.)\n- Ý d): Đúng (Đúng. Cân bằng tải (load balancing) và máy chủ dự phòng giúp phân tán áp lực truy cập hiệu quả.)",
+    "explanation": "Đáp án chi tiết từng mệnh đề:\n- Ý a): Đúng (Đúng. Kiến thức về cấu trúc và hoạt động của mạng máy tính là cần thiết.)\n- Ý b): Sai (Sai. Kiến thức về lập trình web không phải yêu cầu của chuyên gia quản trị hệ thống.)\n- Ý c): Đúng (Đúng. Hiểu biết về luật pháp và tuân thủ quy định bảo mật thông tin.)\n- Ý d): Đúng (Đúng. Kỹ năng giao tiếp và quản lý thời gian.)",
     "sourceDocTitle": "Chuyên đề 12G. Giới thiệu nhóm nghề dịch vụ và quản trị.docx (Google Drive)",
     "tfItems": [
       {
         "id": "a",
-        "content": "Bộ phận IT cần phải dự đoán và kiểm tra khả năng chịu tải của hệ thống máy chủ trước khi kỳ thi diễn ra.",
+        "content": "Kiến thức về cấu trúc và hoạt động của mạng máy tính.",
         "correctAnswer": true
       },
       {
         "id": "b",
-        "content": "Học sinh không thể nộp bài là do mạng Internet cá nhân của họ chứ không liên quan đến máy chủ của trường.",
+        "content": "Kiến thức về lập trình web.",
         "correctAnswer": false
       },
       {
         "id": "c",
-        "content": "Việc nâng cấp băng thông Internet và dung lượng máy chủ là giải pháp cần thiết để tránh tình trạng quá tải trong tương lai.",
+        "content": "Hiểu biết về luật pháp và tuân thủ quy định bảo mật thông tin.",
         "correctAnswer": true
       },
       {
         "id": "d",
-        "content": "Bộ phận IT có thể sử dụng hệ thống máy chủ dự phòng để chia tải trong các kỳ thi có lượng truy cập lớn.",
+        "content": "Kỹ năng giao tiếp và quản lý thời gian.",
         "correctAnswer": true
       }
     ]
@@ -13191,33 +12291,33 @@ export const INITIAL_QUESTIONS: Question[] = [
     "chapterName": "Chủ đề 5: Hướng nghiệp với tin học (Tuần 21 – 23)",
     "difficulty": "VanDung",
     "type": "true_false",
-    "content": "Hãy nhận định tính đúng hoặc sai của các phát biểu sau về công việc của người làm nghề sửa chữa và bảo trì máy tính:",
+    "content": "Hãy nhận định tính đúng hoặc sai của các phát biểu sau về những lưu ý khi trao đổi các thông tin hướng nghiệp trong lĩnh vực CNTT",
     "hints": {
       "level1_concept": "Đọc kĩ bối cảnh tình huống thực tế và đối chiếu vai trò, nhiệm vụ chuyên môn của nhân viên CNTT trong cơ quan, trường học, bệnh viện hoặc doanh nghiệp.",
       "level2_formula": "Phân tích từng mệnh đề (a, b, c, d) dựa trên quy trình vận hành hệ thống, an toàn an ninh mạng và các kĩ năng nghề nghiệp.",
       "level3_steps": "Xác định tính Đúng / Sai của từng mệnh đề và đưa ra căn cứ chuyên môn xác đáng theo bài học Chuyên đề 12G."
     },
-    "explanation": "Đáp án chi tiết từng mệnh đề:\n- Ý a): Sai (Sai. Kĩ thuật viên còn làm việc với phần mềm và hướng dẫn người dùng.)\n- Ý b): Đúng (Đúng. Theo bài học Chuyên đề 12G, người sửa chữa bảo trì thường được gọi là Kĩ thuật viên CNTT.)\n- Ý c): Sai (Sai. Hướng dẫn người dùng là một trong 3 mảng công việc chính được quy định.)\n- Ý d): Đúng (Đúng. Đây là năng lực giải quyết vấn đề cốt lõi của người làm nghề.)",
+    "explanation": "Đáp án chi tiết từng mệnh đề:\n- Ý a): Sai (Sai. Không phải mọi thông tin hướng nghiệp trên truyền thông số đều đáng tin cậy.)\n- Ý b): Sai (Sai. Không nên thoải mái chia sẻ thông tin nghề nghiệp của người thân cho tất cả bạn bè.)\n- Ý c): Đúng (Đúng. Thường xuyên trao đổi với bạn bè để cùng đi đến nhận định khách quan và chính xác nhất.)\n- Ý d): Đúng (Đúng. Giao lưu giúp mở rộng mạng lưới quan hệ và tìm kiếm cơ hội hợp tác.)",
     "sourceDocTitle": "Chuyên đề 12G. Giới thiệu nhóm nghề dịch vụ và quản trị.docx (Google Drive)",
     "tfItems": [
       {
         "id": "a",
-        "content": "Người làm nghề sửa chữa và bảo trì máy tính chỉ làm việc với phần cứng máy tính và thiết bị số.",
+        "content": "Tất cả các thông tin hướng nghiệp trong lĩnh vực Công nghệ thông tin được đăng tải trên kênh truyền thông số đều đáng tin cậy.",
         "correctAnswer": false
       },
       {
         "id": "b",
-        "content": "Kĩ thuật viên công nghệ thông tin là một tên gọi khác của người làm nghề sửa chữa và bảo trì máy tính.",
-        "correctAnswer": true
-      },
-      {
-        "id": "c",
-        "content": "Người làm nghề sửa chữa và bảo trì máy tính không cần phải hướng dẫn người sử dụng.",
+        "content": "Chúng ta có thể thoải mái chia sẻ các thông tin về nghề nghiệp của những người thân cho tất cả các bạn bè để cùng nhau tham khảo và có định hướng nghề nghiệp phù hợp.",
         "correctAnswer": false
       },
       {
+        "id": "c",
+        "content": "Em cần thường xuyên trao đổi với các bạn về những thông tin hướng nghiệp tìm kiếm được trên mạng xã hội để cùng nhau đi đến được những nhận định khách quan và chính xác nhất.",
+        "correctAnswer": true
+      },
+      {
         "id": "d",
-        "content": "Người làm nghề sửa chữa và bảo trì máy tính cần phải có khả năng đưa ra giải pháp xử lí các sự cố, tình huống xảy ra trong máy tính.",
+        "content": "Việc giao lưu với bạn bè qua các kênh truyền thông số về thông tin hướng nghiệp trong lĩnh vực Công nghệ thông tin có thể giúp em mở rộng mạng lưới quan hệ và tìm kiếm cơ hội hợp tác.",
         "correctAnswer": true
       }
     ]
@@ -13435,13 +12535,13 @@ export const INITIAL_QUESTIONS: Question[] = [
         "content": "Khóa trong, khóa phụ"
       }
     ],
-    "correctAnswer": "C",
+    "correctAnswer": "B",
     "hints": {
       "level1_concept": "Nắm vững các khái niệm cơ bản về Hệ CSDL quan hệ: Bảng, Khóa chính, Khóa ngoài, Ràng buộc toàn vẹn và Ngôn ngữ truy vấn SQL.",
       "level2_formula": "Xác định mục đích bài toán (định nghĩa, cấu trúc bảng, khóa liên kết, hoặc cú pháp câu lệnh SELECT/JOIN/WHERE) để loại trừ phương án sai.",
-      "level3_steps": "Đối chiếu các phương án A, B, C, D với quy tắc chuẩn trong CSDL quan hệ để chọn đáp án đúng: C."
+      "level3_steps": "Đối chiếu các phương án A, B, C, D với quy tắc chuẩn trong CSDL quan hệ để chọn đáp án đúng: B."
     },
-    "explanation": "Đáp án đúng là C. Theo bài học Chuyên đề 11F: Khóa trong, khóa ngoài",
+    "explanation": "Đáp án đúng là B. Theo bài học Chuyên đề 11F: Khóa chính, khóa ngoài. Đáp án gốc trong đề gạch chân C là sai khóa: không có khái niệm \"khóa trong\" trong CSDL quan hệ; hai loại khóa là khóa chính và khóa ngoài.",
     "sourceDocTitle": "Chuyên đề 11F - GIỚI THIỆU CÁC HỆ CSDL.docx (Google Drive)"
   },
   {
@@ -14064,7 +13164,7 @@ export const INITIAL_QUESTIONS: Question[] = [
     "chapterName": "Chủ đề 6: Cơ sở dữ liệu quan hệ (Tuần 26 – 29)",
     "difficulty": "ThongHieu",
     "type": "multiple_choice",
-    "content": "Trong bài toán “Quản lí học sinh\" ở trường THPT, công việc nào sau đây\nđược gọi là thao tác “cập nhật hồ sơ.",
+    "content": "Trong bài toán “Quản lí học sinh\" ở trường THPT, công việc nào sau đây được gọi là thao tác “cập nhật hồ sơ.",
     "options": [
       {
         "id": "A",
@@ -14140,7 +13240,7 @@ export const INITIAL_QUESTIONS: Question[] = [
     "options": [
       {
         "id": "A",
-        "content": "CSDL là phần mềm cung cấp một môi trường thuận lợi và hiệu quả để tạo"
+        "content": "CSDL là phần mềm cung cấp một môi trường thuận lợi và hiệu quả để tạo lập, lưu trữ và khai thác thông tin."
       },
       {
         "id": "B",
@@ -14597,42 +13697,6 @@ export const INITIAL_QUESTIONS: Question[] = [
     "sourceDocTitle": "Chuyên đề 11F - GIỚI THIỆU CÁC HỆ CSDL.docx (Google Drive)"
   },
   {
-    "id": "Q-TIN-11F-MC-37",
-    "subjectId": "tin-hoc-12",
-    "topicId": "tin-co-so-du-lieu-sql",
-    "topicName": "Chuyên đề 11F: Giới thiệu các hệ CSDL",
-    "chapterName": "Chủ đề 6: Cơ sở dữ liệu quan hệ (Tuần 26 – 29)",
-    "difficulty": "ThongHieu",
-    "type": "multiple_choice",
-    "content": "Trong mô hình quan hệ, về mặt cấu trúc thì dữ liệu được thể hiện trong đổi\ntượng nào sau đây",
-    "options": [
-      {
-        "id": "A",
-        "content": "Cột (Field)."
-      },
-      {
-        "id": "B",
-        "content": "Hang (Record)."
-      },
-      {
-        "id": "C",
-        "content": "Bang (Table)."
-      },
-      {
-        "id": "D",
-        "content": "Bảo cáo (Report)."
-      }
-    ],
-    "correctAnswer": "C",
-    "hints": {
-      "level1_concept": "Nắm vững các khái niệm cơ bản về Hệ CSDL quan hệ: Bảng, Khóa chính, Khóa ngoài, Ràng buộc toàn vẹn và Ngôn ngữ truy vấn SQL.",
-      "level2_formula": "Xác định mục đích bài toán (định nghĩa, cấu trúc bảng, khóa liên kết, hoặc cú pháp câu lệnh SELECT/JOIN/WHERE) để loại trừ phương án sai.",
-      "level3_steps": "Đối chiếu các phương án A, B, C, D với quy tắc chuẩn trong CSDL quan hệ để chọn đáp án đúng: C."
-    },
-    "explanation": "Đáp án đúng là C. Theo bài học Chuyên đề 11F: Bang (Table).",
-    "sourceDocTitle": "Chuyên đề 11F - GIỚI THIỆU CÁC HỆ CSDL.docx (Google Drive)"
-  },
-  {
     "id": "Q-TIN-11F-MC-38",
     "subjectId": "tin-hoc-12",
     "topicId": "tin-co-so-du-lieu-sql",
@@ -14676,7 +13740,7 @@ export const INITIAL_QUESTIONS: Question[] = [
     "chapterName": "Chủ đề 6: Cơ sở dữ liệu quan hệ (Tuần 26 – 29)",
     "difficulty": "ThongHieu",
     "type": "multiple_choice",
-    "content": "và NGAYSINH (Ngày sinh). Nên chọn trường CCCD làm khoá chính vì lí do nào sau đây?",
+    "content": "Giả sử một bảng có 2 trường CCCD (Căn cước công dân) và NGAYSINH (Ngày sinh). Nên chọn trường CCCD làm khoá chính vì lí do nào sau đây?",
     "options": [
       {
         "id": "A",
@@ -14684,7 +13748,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       },
       {
         "id": "B",
-        "content": "Trường CCCD là kiểu số, trong khi đó trường NGAYSINH không phải là"
+        "content": "Trường CCCD là kiểu số, trong khi đó trường NGAYSINH không phải là kiểu số."
       },
       {
         "id": "C",
@@ -14756,15 +13820,15 @@ export const INITIAL_QUESTIONS: Question[] = [
       },
       {
         "id": "B",
-        "content": "SELECT * FROM Tablel WHERE Column] == 10"
+        "content": "SELECT * FROM Tablel WHERE Column1 == 10"
       },
       {
         "id": "C",
-        "content": "SELECT * FROM Table] WHERE Column] &gt;= 10"
+        "content": "SELECT * FROM Table1 WHERE Column1 &gt;= 10"
       },
       {
         "id": "D",
-        "content": "SELECT * FROM Tablel WHERE Column] =&lt; 10"
+        "content": "SELECT * FROM Tablel WHERE Column1 =&lt; 10"
       }
     ],
     "correctAnswer": "C",
@@ -14773,7 +13837,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Xác định mục đích bài toán (định nghĩa, cấu trúc bảng, khóa liên kết, hoặc cú pháp câu lệnh SELECT/JOIN/WHERE) để loại trừ phương án sai.",
       "level3_steps": "Đối chiếu các phương án A, B, C, D với quy tắc chuẩn trong CSDL quan hệ để chọn đáp án đúng: C."
     },
-    "explanation": "Đáp án đúng là C. Theo bài học Chuyên đề 11F: SELECT * FROM Table] WHERE Column] &gt;= 10",
+    "explanation": "Đáp án đúng là C. Theo bài học Chuyên đề 11F: SELECT * FROM Table1 WHERE Column1 &gt;= 10",
     "sourceDocTitle": "Chuyên đề 11F - GIỚI THIỆU CÁC HỆ CSDL.docx (Google Drive)"
   },
   {
@@ -14792,7 +13856,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       },
       {
         "id": "B",
-        "content": "[MOT_TIET] &gt;3 AND [HOC_KJ]&gt;5"
+        "content": "[MOT_TIET] &gt;3 AND [HOC_KI]&gt;5"
       },
       {
         "id": "C",
@@ -14800,7 +13864,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       },
       {
         "id": "D",
-        "content": "[MOT_TIET]&gt; \"3\" AND [HOC_KI]&gt;\"5\""
+        "content": "[GIUA_KI]&gt; \"3\" AND [HOC_KI]&gt;\"5\""
       }
     ],
     "correctAnswer": "D",
@@ -14809,7 +13873,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Xác định mục đích bài toán (định nghĩa, cấu trúc bảng, khóa liên kết, hoặc cú pháp câu lệnh SELECT/JOIN/WHERE) để loại trừ phương án sai.",
       "level3_steps": "Đối chiếu các phương án A, B, C, D với quy tắc chuẩn trong CSDL quan hệ để chọn đáp án đúng: D."
     },
-    "explanation": "Đáp án đúng là D. Theo bài học Chuyên đề 11F: [MOT_TIET]&gt; \"3\" AND [HOC_KI]&gt;\"5\"",
+    "explanation": "Đáp án đúng là D. Theo bài học Chuyên đề 11F: [GIUA_KI]&gt; \"3\" AND [HOC_KI]&gt;\"5\". (Sửa tên trường trong phương án đúng cho khớp stem: đề gốc ghi MOT_TIET trong khi stem ghi GIUA_KI; HOC_KJ trong phương án B sửa thành HOC_KI.)",
     "sourceDocTitle": "Chuyên đề 11F - GIỚI THIỆU CÁC HỆ CSDL.docx (Google Drive)"
   },
   {
@@ -14993,186 +14057,6 @@ export const INITIAL_QUESTIONS: Question[] = [
     "sourceDocTitle": "Chuyên đề 11F - GIỚI THIỆU CÁC HỆ CSDL.docx (Google Drive)"
   },
   {
-    "id": "Q-TIN-11F-MC-48",
-    "subjectId": "tin-hoc-12",
-    "topicId": "tin-co-so-du-lieu-sql",
-    "topicName": "Chuyên đề 11F: Giới thiệu các hệ CSDL",
-    "chapterName": "Chủ đề 6: Cơ sở dữ liệu quan hệ (Tuần 26 – 29)",
-    "difficulty": "ThongHieu",
-    "type": "multiple_choice",
-    "content": "Trong bài toán “Quản lí học sinh” ở trường THPT, công việc nào sau đây được gọi là thao tác “cập nhật hồ sơ”?",
-    "options": [
-      {
-        "id": "A",
-        "content": "Nhập điểm kiểm tra học kì 1 cho học sinh."
-      },
-      {
-        "id": "B",
-        "content": "Tạo lập hồ sơ lớp học."
-      },
-      {
-        "id": "C",
-        "content": "Lọc danh sách các học sinh có điểm xếp loại học lực Tốt và điểm hạnh kiểm Tốt."
-      },
-      {
-        "id": "D",
-        "content": "Sắp xếp danh sách học sinh theo thứ tự họ tên tăng dần."
-      }
-    ],
-    "correctAnswer": "A",
-    "hints": {
-      "level1_concept": "Nắm vững các khái niệm cơ bản về Hệ CSDL quan hệ: Bảng, Khóa chính, Khóa ngoài, Ràng buộc toàn vẹn và Ngôn ngữ truy vấn SQL.",
-      "level2_formula": "Xác định mục đích bài toán (định nghĩa, cấu trúc bảng, khóa liên kết, hoặc cú pháp câu lệnh SELECT/JOIN/WHERE) để loại trừ phương án sai.",
-      "level3_steps": "Đối chiếu các phương án A, B, C, D với quy tắc chuẩn trong CSDL quan hệ để chọn đáp án đúng: A."
-    },
-    "explanation": "Đáp án đúng là A. Theo bài học Chuyên đề 11F: Nhập điểm kiểm tra học kì 1 cho học sinh.",
-    "sourceDocTitle": "Chuyên đề 11F - GIỚI THIỆU CÁC HỆ CSDL.docx (Google Drive)"
-  },
-  {
-    "id": "Q-TIN-11F-MC-49",
-    "subjectId": "tin-hoc-12",
-    "topicId": "tin-co-so-du-lieu-sql",
-    "topicName": "Chuyên đề 11F: Giới thiệu các hệ CSDL",
-    "chapterName": "Chủ đề 6: Cơ sở dữ liệu quan hệ (Tuần 26 – 29)",
-    "difficulty": "ThongHieu",
-    "type": "multiple_choice",
-    "content": "Khai thác hồ sơ trong một bài toán quản lí bao gồm những công việc nào sau đây?",
-    "options": [
-      {
-        "id": "A",
-        "content": "Sắp xếp, tìm kiếm, tạo lập hồ sơ, lập báo cáo."
-      },
-      {
-        "id": "B",
-        "content": "Cập nhật, tạo lập hồ sơ, thống kê, lập báo cáo."
-      },
-      {
-        "id": "C",
-        "content": "sẳp xếp, tìm kiếm, thống kê, lập báo cảo."
-      },
-      {
-        "id": "D",
-        "content": "Lập bảo cáo, cập nhật, tìm kiếm, tạo lập hồ sơ."
-      }
-    ],
-    "correctAnswer": "C",
-    "hints": {
-      "level1_concept": "Nắm vững các khái niệm cơ bản về Hệ CSDL quan hệ: Bảng, Khóa chính, Khóa ngoài, Ràng buộc toàn vẹn và Ngôn ngữ truy vấn SQL.",
-      "level2_formula": "Xác định mục đích bài toán (định nghĩa, cấu trúc bảng, khóa liên kết, hoặc cú pháp câu lệnh SELECT/JOIN/WHERE) để loại trừ phương án sai.",
-      "level3_steps": "Đối chiếu các phương án A, B, C, D với quy tắc chuẩn trong CSDL quan hệ để chọn đáp án đúng: C."
-    },
-    "explanation": "Đáp án đúng là C. Theo bài học Chuyên đề 11F: sẳp xếp, tìm kiếm, thống kê, lập báo cảo.",
-    "sourceDocTitle": "Chuyên đề 11F - GIỚI THIỆU CÁC HỆ CSDL.docx (Google Drive)"
-  },
-  {
-    "id": "Q-TIN-11F-MC-50",
-    "subjectId": "tin-hoc-12",
-    "topicId": "tin-co-so-du-lieu-sql",
-    "topicName": "Chuyên đề 11F: Giới thiệu các hệ CSDL",
-    "chapterName": "Chủ đề 6: Cơ sở dữ liệu quan hệ (Tuần 26 – 29)",
-    "difficulty": "ThongHieu",
-    "type": "multiple_choice",
-    "content": "Trong mô hình quan hệ, về mặt cấu trúc thì dữ liệu được thể hiện trong đối tượng nào sau đây?",
-    "options": [
-      {
-        "id": "A",
-        "content": "Cột (Field)."
-      },
-      {
-        "id": "B",
-        "content": "Hàng (Record)."
-      },
-      {
-        "id": "C",
-        "content": "Bảng (Table)."
-      },
-      {
-        "id": "D",
-        "content": "Báo cáo (Report)."
-      }
-    ],
-    "correctAnswer": "C",
-    "hints": {
-      "level1_concept": "Nắm vững các khái niệm cơ bản về Hệ CSDL quan hệ: Bảng, Khóa chính, Khóa ngoài, Ràng buộc toàn vẹn và Ngôn ngữ truy vấn SQL.",
-      "level2_formula": "Xác định mục đích bài toán (định nghĩa, cấu trúc bảng, khóa liên kết, hoặc cú pháp câu lệnh SELECT/JOIN/WHERE) để loại trừ phương án sai.",
-      "level3_steps": "Đối chiếu các phương án A, B, C, D với quy tắc chuẩn trong CSDL quan hệ để chọn đáp án đúng: C."
-    },
-    "explanation": "Đáp án đúng là C. Theo bài học Chuyên đề 11F: Bảng (Table).",
-    "sourceDocTitle": "Chuyên đề 11F - GIỚI THIỆU CÁC HỆ CSDL.docx (Google Drive)"
-  },
-  {
-    "id": "Q-TIN-11F-MC-51",
-    "subjectId": "tin-hoc-12",
-    "topicId": "tin-co-so-du-lieu-sql",
-    "topicName": "Chuyên đề 11F: Giới thiệu các hệ CSDL",
-    "chapterName": "Chủ đề 6: Cơ sở dữ liệu quan hệ (Tuần 26 – 29)",
-    "difficulty": "ThongHieu",
-    "type": "multiple_choice",
-    "content": "Phát biểu nào sai trong các phát biểu sau khi nói về khoá chính?",
-    "options": [
-      {
-        "id": "A",
-        "content": "Một bảng có thể có nhiều khoá chính."
-      },
-      {
-        "id": "B",
-        "content": "Mỗi bảng có ít nhất một khoá."
-      },
-      {
-        "id": "C",
-        "content": "Xác định khoá phụ thuộc vào quan hệ logic của các dữ liệu chứ không phụ thuộc vào giá trị các dữ liệu."
-      },
-      {
-        "id": "D",
-        "content": "Nên chọn khoá chính là khoá có ít thuộc tính nhất."
-      }
-    ],
-    "correctAnswer": "A",
-    "hints": {
-      "level1_concept": "Nắm vững các khái niệm cơ bản về Hệ CSDL quan hệ: Bảng, Khóa chính, Khóa ngoài, Ràng buộc toàn vẹn và Ngôn ngữ truy vấn SQL.",
-      "level2_formula": "Xác định mục đích bài toán (định nghĩa, cấu trúc bảng, khóa liên kết, hoặc cú pháp câu lệnh SELECT/JOIN/WHERE) để loại trừ phương án sai.",
-      "level3_steps": "Đối chiếu các phương án A, B, C, D với quy tắc chuẩn trong CSDL quan hệ để chọn đáp án đúng: A."
-    },
-    "explanation": "Đáp án đúng là A. Theo bài học Chuyên đề 11F: Một bảng có thể có nhiều khoá chính.",
-    "sourceDocTitle": "Chuyên đề 11F - GIỚI THIỆU CÁC HỆ CSDL.docx (Google Drive)"
-  },
-  {
-    "id": "Q-TIN-11F-MC-52",
-    "subjectId": "tin-hoc-12",
-    "topicId": "tin-co-so-du-lieu-sql",
-    "topicName": "Chuyên đề 11F: Giới thiệu các hệ CSDL",
-    "chapterName": "Chủ đề 6: Cơ sở dữ liệu quan hệ (Tuần 26 – 29)",
-    "difficulty": "ThongHieu",
-    "type": "multiple_choice",
-    "content": "Thuật ngữ “bản ghi” dùng trong hệ CSDL quan hệ là để chì đổi tượng nào sau đây?",
-    "options": [
-      {
-        "id": "A",
-        "content": "Kiểu dữ liệu của một thuộc tính."
-      },
-      {
-        "id": "B",
-        "content": "Bảng."
-      },
-      {
-        "id": "C",
-        "content": "Hàng."
-      },
-      {
-        "id": "D",
-        "content": "Cột."
-      }
-    ],
-    "correctAnswer": "C",
-    "hints": {
-      "level1_concept": "Nắm vững các khái niệm cơ bản về Hệ CSDL quan hệ: Bảng, Khóa chính, Khóa ngoài, Ràng buộc toàn vẹn và Ngôn ngữ truy vấn SQL.",
-      "level2_formula": "Xác định mục đích bài toán (định nghĩa, cấu trúc bảng, khóa liên kết, hoặc cú pháp câu lệnh SELECT/JOIN/WHERE) để loại trừ phương án sai.",
-      "level3_steps": "Đối chiếu các phương án A, B, C, D với quy tắc chuẩn trong CSDL quan hệ để chọn đáp án đúng: C."
-    },
-    "explanation": "Đáp án đúng là C. Theo bài học Chuyên đề 11F: Hàng.",
-    "sourceDocTitle": "Chuyên đề 11F - GIỚI THIỆU CÁC HỆ CSDL.docx (Google Drive)"
-  },
-  {
     "id": "Q-TIN-11F-MC-53",
     "subjectId": "tin-hoc-12",
     "topicId": "tin-co-so-du-lieu-sql",
@@ -15307,49 +14191,13 @@ export const INITIAL_QUESTIONS: Question[] = [
         "content": "sử dụng khóa chính của bảng để thực hiện ghép nối dữ liệu hai bảng với nhau"
       }
     ],
-    "correctAnswer": "D",
+    "correctAnswer": "A",
     "hints": {
       "level1_concept": "Nắm vững các khái niệm cơ bản về Hệ CSDL quan hệ: Bảng, Khóa chính, Khóa ngoài, Ràng buộc toàn vẹn và Ngôn ngữ truy vấn SQL.",
       "level2_formula": "Xác định mục đích bài toán (định nghĩa, cấu trúc bảng, khóa liên kết, hoặc cú pháp câu lệnh SELECT/JOIN/WHERE) để loại trừ phương án sai.",
-      "level3_steps": "Đối chiếu các phương án A, B, C, D với quy tắc chuẩn trong CSDL quan hệ để chọn đáp án đúng: D."
+      "level3_steps": "Đối chiếu các phương án A, B, C, D với quy tắc chuẩn trong CSDL quan hệ để chọn đáp án đúng: A."
     },
-    "explanation": "Đáp án đúng là D. Theo bài học Chuyên đề 11F: sử dụng khóa chính của bảng để thực hiện ghép nối dữ liệu hai bảng với nhau",
-    "sourceDocTitle": "Chuyên đề 11F - GIỚI THIỆU CÁC HỆ CSDL.docx (Google Drive)"
-  },
-  {
-    "id": "Q-TIN-11F-MC-57",
-    "subjectId": "tin-hoc-12",
-    "topicId": "tin-co-so-du-lieu-sql",
-    "topicName": "Chuyên đề 11F: Giới thiệu các hệ CSDL",
-    "chapterName": "Chủ đề 6: Cơ sở dữ liệu quan hệ (Tuần 26 – 29)",
-    "difficulty": "ThongHieu",
-    "type": "multiple_choice",
-    "content": "Phát biểu nào sau đây là đúng về thuật ngữ “miền” dùng trong hệ CSDL quan hệ?",
-    "options": [
-      {
-        "id": "A",
-        "content": "Thuật ngữ “miền” dùng trong hệ CSDL quan hệ là để chỉ đối tượng Hàng"
-      },
-      {
-        "id": "B",
-        "content": "Thuật ngữ “miền” dùng trong hệ CSDL quan hệ là để chỉ đối tượng Bảng"
-      },
-      {
-        "id": "C",
-        "content": "Thuật ngữ “miền” dùng trong hệ CSDL quan hệ là để chỉ kiểu dữ liệu của một thuộc tính"
-      },
-      {
-        "id": "D",
-        "content": "Thuật ngữ “miền” dùng trong hệ CSDL quan hệ là để chỉ đối tượng Cột"
-      }
-    ],
-    "correctAnswer": "C",
-    "hints": {
-      "level1_concept": "Nắm vững các khái niệm cơ bản về Hệ CSDL quan hệ: Bảng, Khóa chính, Khóa ngoài, Ràng buộc toàn vẹn và Ngôn ngữ truy vấn SQL.",
-      "level2_formula": "Xác định mục đích bài toán (định nghĩa, cấu trúc bảng, khóa liên kết, hoặc cú pháp câu lệnh SELECT/JOIN/WHERE) để loại trừ phương án sai.",
-      "level3_steps": "Đối chiếu các phương án A, B, C, D với quy tắc chuẩn trong CSDL quan hệ để chọn đáp án đúng: C."
-    },
-    "explanation": "Đáp án đúng là C. Theo bài học Chuyên đề 11F: Thuật ngữ “miền” dùng trong hệ CSDL quan hệ là để chỉ kiểu dữ liệu của một thuộc tính",
+    "explanation": "Đáp án đúng là A. Theo bài học Chuyên đề 11F: sử dụng khóa ngoài của bảng để thực hiện ghép nối dữ liệu hai bảng với nhau. Đáp án gốc trong đề gạch chân D là sai khóa: hai bảng được liên kết với nhau qua khóa ngoài (tham chiếu đến khóa chính của bảng kia), khóa chính một mình không tạo liên kết.",
     "sourceDocTitle": "Chuyên đề 11F - GIỚI THIỆU CÁC HỆ CSDL.docx (Google Drive)"
   },
   {
@@ -15400,15 +14248,15 @@ export const INITIAL_QUESTIONS: Question[] = [
     "options": [
       {
         "id": "A",
-        "content": "UPDATE &lt;tên trường&gt;"
+        "content": "UPDATE &lt;tên trường&gt; OUT &lt;tên trường&gt; = &lt;giá trị&gt;"
       },
       {
         "id": "B",
-        "content": "UPDATE &lt;tên trường&gt;"
+        "content": "UPDATE &lt;tên trường&gt; SET &lt;tên trường&gt; = &lt;giá trị&gt;"
       },
       {
         "id": "C",
-        "content": "UPDATE &lt;tên bảng&gt;"
+        "content": "UPDATE &lt;tên bảng&gt; OUT &lt;tên trường&gt; = &lt;giá trị&gt;"
       },
       {
         "id": "D",
@@ -15461,186 +14309,6 @@ export const INITIAL_QUESTIONS: Question[] = [
     "sourceDocTitle": "Chuyên đề 11F - GIỚI THIỆU CÁC HỆ CSDL.docx (Google Drive)"
   },
   {
-    "id": "Q-TIN-11F-MC-61",
-    "subjectId": "tin-hoc-12",
-    "topicId": "tin-co-so-du-lieu-sql",
-    "topicName": "Chuyên đề 11F: Giới thiệu các hệ CSDL",
-    "chapterName": "Chủ đề 6: Cơ sở dữ liệu quan hệ (Tuần 26 – 29)",
-    "difficulty": "ThongHieu",
-    "type": "multiple_choice",
-    "content": "Phát biểu nào sau đây là đúng về cơ sở dữ liệu (CSDL)?",
-    "options": [
-      {
-        "id": "A",
-        "content": "CSDL là phần mềm cung cấp một môi trường thuận lợi và hiệu quâ để tạo lập, lưu trữ và khai thác thông tin."
-      },
-      {
-        "id": "B",
-        "content": "CSDL là các phần mềm ứng dụng được xây dựng dựa trên các hệ quản trị CSDL để việc khai thác thông tin thuận tiện hơn."
-      },
-      {
-        "id": "C",
-        "content": "CSDL là tập hợp tất cả các văn bàn, giấy tờ và cơ sở vật chất của một cơ quan tổ chức, được quản lí bởi các phòng ban của tổ chức đó."
-      },
-      {
-        "id": "D",
-        "content": "CSDL là một tập hợp các dữ liệu có liên quan với nhau, chứa thông tin của một tổ chức nào đó, được lưu trữ trên các thiết bị nhớ để đáp ứng nhu cầu khai thác thông tin của nhiều người dùng với nhiều mục đích khác nhau."
-      }
-    ],
-    "correctAnswer": "D",
-    "hints": {
-      "level1_concept": "Nắm vững các khái niệm cơ bản về Hệ CSDL quan hệ: Bảng, Khóa chính, Khóa ngoài, Ràng buộc toàn vẹn và Ngôn ngữ truy vấn SQL.",
-      "level2_formula": "Xác định mục đích bài toán (định nghĩa, cấu trúc bảng, khóa liên kết, hoặc cú pháp câu lệnh SELECT/JOIN/WHERE) để loại trừ phương án sai.",
-      "level3_steps": "Đối chiếu các phương án A, B, C, D với quy tắc chuẩn trong CSDL quan hệ để chọn đáp án đúng: D."
-    },
-    "explanation": "Đáp án đúng là D. Theo bài học Chuyên đề 11F: CSDL là một tập hợp các dữ liệu có liên quan với nhau, chứa thông tin của một tổ chức nào đó, được lưu trữ trên các thiết bị nhớ để đáp ứng nhu cầu khai thác thông tin của nhiều người dùng với nhiều mục đích khác nhau.",
-    "sourceDocTitle": "Chuyên đề 11F - GIỚI THIỆU CÁC HỆ CSDL.docx (Google Drive)"
-  },
-  {
-    "id": "Q-TIN-11F-MC-62",
-    "subjectId": "tin-hoc-12",
-    "topicId": "tin-co-so-du-lieu-sql",
-    "topicName": "Chuyên đề 11F: Giới thiệu các hệ CSDL",
-    "chapterName": "Chủ đề 6: Cơ sở dữ liệu quan hệ (Tuần 26 – 29)",
-    "difficulty": "ThongHieu",
-    "type": "multiple_choice",
-    "content": "Phương án nào sau đây nêu định nghĩa đúng về Hệ quản trị CSDL?",
-    "options": [
-      {
-        "id": "A",
-        "content": "Hệ quản trị CSDL là phẩn mềm cung cấp một môi trường thuận lợi và hiệu quả đế tạo lập, lưu trữ và khai thác thông tin của cơ sở dữ liệu."
-      },
-      {
-        "id": "B",
-        "content": "Hệ quàn trị CSDL là các phần mềm ứng dụng được xây dựng dựa trên các CSDL để việc khai thác thông tin thuận tiện hơn."
-      },
-      {
-        "id": "C",
-        "content": "Hệ quản trị CSDL là một tập họp các dữ liệu có liên quan với nhau, chứa thông tin của một tổ chức nào đó, được lưu trữ trên các thiết bị nhớ để đáp ứng nhu cầu khai thác thông tin của nhiều người dùng với nhiều mục đích khác nhau."
-      },
-      {
-        "id": "D",
-        "content": "Hệ quản trị CSDL là một thiết bị vật lí để lưu trữ cơ sở dữ liệu."
-      }
-    ],
-    "correctAnswer": "A",
-    "hints": {
-      "level1_concept": "Nắm vững các khái niệm cơ bản về Hệ CSDL quan hệ: Bảng, Khóa chính, Khóa ngoài, Ràng buộc toàn vẹn và Ngôn ngữ truy vấn SQL.",
-      "level2_formula": "Xác định mục đích bài toán (định nghĩa, cấu trúc bảng, khóa liên kết, hoặc cú pháp câu lệnh SELECT/JOIN/WHERE) để loại trừ phương án sai.",
-      "level3_steps": "Đối chiếu các phương án A, B, C, D với quy tắc chuẩn trong CSDL quan hệ để chọn đáp án đúng: A."
-    },
-    "explanation": "Đáp án đúng là A. Theo bài học Chuyên đề 11F: Hệ quản trị CSDL là phẩn mềm cung cấp một môi trường thuận lợi và hiệu quả đế tạo lập, lưu trữ và khai thác thông tin của cơ sở dữ liệu.",
-    "sourceDocTitle": "Chuyên đề 11F - GIỚI THIỆU CÁC HỆ CSDL.docx (Google Drive)"
-  },
-  {
-    "id": "Q-TIN-11F-MC-63",
-    "subjectId": "tin-hoc-12",
-    "topicId": "tin-co-so-du-lieu-sql",
-    "topicName": "Chuyên đề 11F: Giới thiệu các hệ CSDL",
-    "chapterName": "Chủ đề 6: Cơ sở dữ liệu quan hệ (Tuần 26 – 29)",
-    "difficulty": "ThongHieu",
-    "type": "multiple_choice",
-    "content": "Cần tiến hành cập nhật hồ sơ học sinh của nhà trường trong trường hợp nào sau đây?",
-    "options": [
-      {
-        "id": "A",
-        "content": "Sắp xép danh sách học sinh theo thứ tự tăng dần cùa tên."
-      },
-      {
-        "id": "B",
-        "content": "Một học sinh mới chuyến từ trường khác đến; thông tin về ngày sinh cùa một học sinh bị sai."
-      },
-      {
-        "id": "C",
-        "content": "Tìm học sinh có điểm môn toán cao nhất khối."
-      },
-      {
-        "id": "D",
-        "content": "Tính tỉ lệ học sinh có điểm môn Tin trên 6,5 của từng lớp."
-      }
-    ],
-    "correctAnswer": "B",
-    "hints": {
-      "level1_concept": "Nắm vững các khái niệm cơ bản về Hệ CSDL quan hệ: Bảng, Khóa chính, Khóa ngoài, Ràng buộc toàn vẹn và Ngôn ngữ truy vấn SQL.",
-      "level2_formula": "Xác định mục đích bài toán (định nghĩa, cấu trúc bảng, khóa liên kết, hoặc cú pháp câu lệnh SELECT/JOIN/WHERE) để loại trừ phương án sai.",
-      "level3_steps": "Đối chiếu các phương án A, B, C, D với quy tắc chuẩn trong CSDL quan hệ để chọn đáp án đúng: B."
-    },
-    "explanation": "Đáp án đúng là B. Theo bài học Chuyên đề 11F: Một học sinh mới chuyến từ trường khác đến; thông tin về ngày sinh cùa một học sinh bị sai.",
-    "sourceDocTitle": "Chuyên đề 11F - GIỚI THIỆU CÁC HỆ CSDL.docx (Google Drive)"
-  },
-  {
-    "id": "Q-TIN-11F-MC-64",
-    "subjectId": "tin-hoc-12",
-    "topicId": "tin-co-so-du-lieu-sql",
-    "topicName": "Chuyên đề 11F: Giới thiệu các hệ CSDL",
-    "chapterName": "Chủ đề 6: Cơ sở dữ liệu quan hệ (Tuần 26 – 29)",
-    "difficulty": "ThongHieu",
-    "type": "multiple_choice",
-    "content": "vả NGAYSINH (Ngày sinh). Nên chọn trường CCCD làm khoá chính vì lí do nào sau đây?",
-    "options": [
-      {
-        "id": "A",
-        "content": "Trường CCCD là duy nhất, trong khi đó trường NGAYSINH không phải là duy nhất."
-      },
-      {
-        "id": "B",
-        "content": "Trường CCCD là kiểu số, trong khi đó trường NGAYSINH không phải là kiểu số."
-      },
-      {
-        "id": "C",
-        "content": "Trường CCCD đứng trước trường NGAYSINH."
-      },
-      {
-        "id": "D",
-        "content": "Trường CCCD là trường ngắn hơn."
-      }
-    ],
-    "correctAnswer": "A",
-    "hints": {
-      "level1_concept": "Nắm vững các khái niệm cơ bản về Hệ CSDL quan hệ: Bảng, Khóa chính, Khóa ngoài, Ràng buộc toàn vẹn và Ngôn ngữ truy vấn SQL.",
-      "level2_formula": "Xác định mục đích bài toán (định nghĩa, cấu trúc bảng, khóa liên kết, hoặc cú pháp câu lệnh SELECT/JOIN/WHERE) để loại trừ phương án sai.",
-      "level3_steps": "Đối chiếu các phương án A, B, C, D với quy tắc chuẩn trong CSDL quan hệ để chọn đáp án đúng: A."
-    },
-    "explanation": "Đáp án đúng là A. Theo bài học Chuyên đề 11F: Trường CCCD là duy nhất, trong khi đó trường NGAYSINH không phải là duy nhất.",
-    "sourceDocTitle": "Chuyên đề 11F - GIỚI THIỆU CÁC HỆ CSDL.docx (Google Drive)"
-  },
-  {
-    "id": "Q-TIN-11F-MC-65",
-    "subjectId": "tin-hoc-12",
-    "topicId": "tin-co-so-du-lieu-sql",
-    "topicName": "Chuyên đề 11F: Giới thiệu các hệ CSDL",
-    "chapterName": "Chủ đề 6: Cơ sở dữ liệu quan hệ (Tuần 26 – 29)",
-    "difficulty": "ThongHieu",
-    "type": "multiple_choice",
-    "content": "Cho các bảng sau:\nDanhMucSach(MaSach, TenSach, MaLoai)\nLoaiSach(MaLoai, LoaiSach)\nHoaDon(MaSach, SoLuong, DonGia)\nPhương án nào sau đây chỉ ra các bảng cần dùng để biết giá của một quyển sách?",
-    "options": [
-      {
-        "id": "A",
-        "content": "HoaDon."
-      },
-      {
-        "id": "B",
-        "content": "DanhMucSach, HoaDon."
-      },
-      {
-        "id": "C",
-        "content": "DanhMucSach, LoaiSach."
-      },
-      {
-        "id": "D",
-        "content": "HoaDon, LoaiSach."
-      }
-    ],
-    "correctAnswer": "B",
-    "hints": {
-      "level1_concept": "Nắm vững các khái niệm cơ bản về Hệ CSDL quan hệ: Bảng, Khóa chính, Khóa ngoài, Ràng buộc toàn vẹn và Ngôn ngữ truy vấn SQL.",
-      "level2_formula": "Xác định mục đích bài toán (định nghĩa, cấu trúc bảng, khóa liên kết, hoặc cú pháp câu lệnh SELECT/JOIN/WHERE) để loại trừ phương án sai.",
-      "level3_steps": "Đối chiếu các phương án A, B, C, D với quy tắc chuẩn trong CSDL quan hệ để chọn đáp án đúng: B."
-    },
-    "explanation": "Đáp án đúng là B. Theo bài học Chuyên đề 11F: DanhMucSach, HoaDon.",
-    "sourceDocTitle": "Chuyên đề 11F - GIỚI THIỆU CÁC HỆ CSDL.docx (Google Drive)"
-  },
-  {
     "id": "Q-TIN-11F-MC-66",
     "subjectId": "tin-hoc-12",
     "topicId": "tin-co-so-du-lieu-sql",
@@ -15648,7 +14316,7 @@ export const INITIAL_QUESTIONS: Question[] = [
     "chapterName": "Chủ đề 6: Cơ sở dữ liệu quan hệ (Tuần 26 – 29)",
     "difficulty": "ThongHieu",
     "type": "multiple_choice",
-    "content": "Trong cơ sở dữ liệu quản lí tuyển sinh của một trường THPT có bảng DiemTHPT gồm 6 trường:\nTên trường\nSoBaoDanh\nDiemToan\nDiemLi\nDiemHoa\nTongDicm\nKctQua\nKiểu dữ liệu\nNvarchar(20)\nFloat\nFloat\nFloat\nFloat\nNvarchar(lO)\nHãy chọn phương án ứng với Câu lệnh đếm tổng số thí sinh có kết quả “Đỗ” trong các phương án dưới đây:\nSelect count(KetQua) From DiemTHPT Where KetQua = ‘Đỗ’\nSelect count(KetQua) From DiemTHPT Order KetQua = ‘Đỗ’",
+    "content": "Trong cơ sở dữ liệu quản lí tuyển sinh của một trường THPT có bảng DiemTHPT gồm 6 trường:\nTên trường\nSoBaoDanh\nDiemToan\nDiemLi\nDiemHoa\nTongDicm\nKctQua\nKiểu dữ liệu\nNvarchar(20)\nFloat\nFloat\nFloat\nFloat\nNvarchar(lO)\nHãy chọn phương án ứng với Câu lệnh đếm tổng số thí sinh có kết quả “Đỗ” trong các phương án dưới đây:",
     "options": [
       {
         "id": "A",
@@ -15703,85 +14371,13 @@ export const INITIAL_QUESTIONS: Question[] = [
         "content": "SELECT FROM Sales WHERE Date BETWEEN (“10/12/2005”, “01/01/2006”)"
       }
     ],
-    "correctAnswer": "C",
+    "correctAnswer": "A",
     "hints": {
       "level1_concept": "Nắm vững các khái niệm cơ bản về Hệ CSDL quan hệ: Bảng, Khóa chính, Khóa ngoài, Ràng buộc toàn vẹn và Ngôn ngữ truy vấn SQL.",
       "level2_formula": "Xác định mục đích bài toán (định nghĩa, cấu trúc bảng, khóa liên kết, hoặc cú pháp câu lệnh SELECT/JOIN/WHERE) để loại trừ phương án sai.",
-      "level3_steps": "Đối chiếu các phương án A, B, C, D với quy tắc chuẩn trong CSDL quan hệ để chọn đáp án đúng: C."
+      "level3_steps": "Đối chiếu các phương án A, B, C, D với quy tắc chuẩn trong CSDL quan hệ để chọn đáp án đúng: A."
     },
-    "explanation": "Đáp án đúng là C. Theo bài học Chuyên đề 11F: SELECT FROM Sales WHERE Dale BETWEEN (‘10/12/2005’, ‘01/01/2006’)",
-    "sourceDocTitle": "Chuyên đề 11F - GIỚI THIỆU CÁC HỆ CSDL.docx (Google Drive)"
-  },
-  {
-    "id": "Q-TIN-11F-MC-68",
-    "subjectId": "tin-hoc-12",
-    "topicId": "tin-co-so-du-lieu-sql",
-    "topicName": "Chuyên đề 11F: Giới thiệu các hệ CSDL",
-    "chapterName": "Chủ đề 6: Cơ sở dữ liệu quan hệ (Tuần 26 – 29)",
-    "difficulty": "ThongHieu",
-    "type": "multiple_choice",
-    "content": "Câu lệnh SQL nào sau đây viết đúng cú pháp?",
-    "options": [
-      {
-        "id": "A",
-        "content": "SELECT * FROM Tablet WHERE Column 1 =&gt; 10"
-      },
-      {
-        "id": "B",
-        "content": "SELECT * FROM Tablel WHERE Columnl ==10"
-      },
-      {
-        "id": "C",
-        "content": "SELECT * FROM Table! WHERE Column] &gt;= 10"
-      },
-      {
-        "id": "D",
-        "content": "SELECT * FROM Tablel WHERE Column! =&lt; 10"
-      }
-    ],
-    "correctAnswer": "C",
-    "hints": {
-      "level1_concept": "Nắm vững các khái niệm cơ bản về Hệ CSDL quan hệ: Bảng, Khóa chính, Khóa ngoài, Ràng buộc toàn vẹn và Ngôn ngữ truy vấn SQL.",
-      "level2_formula": "Xác định mục đích bài toán (định nghĩa, cấu trúc bảng, khóa liên kết, hoặc cú pháp câu lệnh SELECT/JOIN/WHERE) để loại trừ phương án sai.",
-      "level3_steps": "Đối chiếu các phương án A, B, C, D với quy tắc chuẩn trong CSDL quan hệ để chọn đáp án đúng: C."
-    },
-    "explanation": "Đáp án đúng là C. Theo bài học Chuyên đề 11F: SELECT * FROM Table! WHERE Column] &gt;= 10",
-    "sourceDocTitle": "Chuyên đề 11F - GIỚI THIỆU CÁC HỆ CSDL.docx (Google Drive)"
-  },
-  {
-    "id": "Q-TIN-11F-MC-69",
-    "subjectId": "tin-hoc-12",
-    "topicId": "tin-co-so-du-lieu-sql",
-    "topicName": "Chuyên đề 11F: Giới thiệu các hệ CSDL",
-    "chapterName": "Chủ đề 6: Cơ sở dữ liệu quan hệ (Tuần 26 – 29)",
-    "difficulty": "ThongHieu",
-    "type": "multiple_choice",
-    "content": "Bàng DIEM có các trường GIUA KJ, HOC KJ. Đe tìm những học sinh có điếm giữa kì lớn hơn 3 và điểm thi học kì lớn hơn 5, biểu thức điều kiện nào sau đây là đúng?",
-    "options": [
-      {
-        "id": "A",
-        "content": "MOT TIET =&gt; 3 AND HOC K1 &gt;5"
-      },
-      {
-        "id": "B",
-        "content": "[MOT TIET &gt; 3 AND [HOC_KJ]&gt;5"
-      },
-      {
-        "id": "C",
-        "content": "[MOT TIET] &gt; 3 OR [HOC_KI]&gt;5"
-      },
-      {
-        "id": "D",
-        "content": "[MOT TIETJ &gt; “3” AND [HOC KI]&gt;”5”"
-      }
-    ],
-    "correctAnswer": "B",
-    "hints": {
-      "level1_concept": "Nắm vững các khái niệm cơ bản về Hệ CSDL quan hệ: Bảng, Khóa chính, Khóa ngoài, Ràng buộc toàn vẹn và Ngôn ngữ truy vấn SQL.",
-      "level2_formula": "Xác định mục đích bài toán (định nghĩa, cấu trúc bảng, khóa liên kết, hoặc cú pháp câu lệnh SELECT/JOIN/WHERE) để loại trừ phương án sai.",
-      "level3_steps": "Đối chiếu các phương án A, B, C, D với quy tắc chuẩn trong CSDL quan hệ để chọn đáp án đúng: B."
-    },
-    "explanation": "Đáp án đúng là B. Theo bài học Chuyên đề 11F: [MOT TIET &gt; 3 AND [HOC_KJ]&gt;5",
+    "explanation": "Đáp án đúng là A. Theo bài học Chuyên đề 11F: SELECT * FROM Sales WHERE Date BETWEEN ‘10/12/2005’AND ‘01/01/2006’. Đáp án gốc trong đề gạch chân C là sai khóa: phương án C thiếu danh sách cột sau SELECT, sai tên cột (Dale) và dùng BETWEEN với cặp giá trị trong ngoặc thay vì BETWEEN ... AND ...; chỉ có A là câu lệnh đúng cú pháp.",
     "sourceDocTitle": "Chuyên đề 11F - GIỚI THIỆU CÁC HỆ CSDL.docx (Google Drive)"
   },
   {
@@ -16027,13 +14623,13 @@ export const INITIAL_QUESTIONS: Question[] = [
         "content": "CSDL phân tán có hiệu năng cao hơn CSDL tập trung."
       }
     ],
-    "correctAnswer": "B",
+    "correctAnswer": "C",
     "hints": {
       "level1_concept": "Nắm vững các khái niệm cơ bản về Hệ CSDL quan hệ: Bảng, Khóa chính, Khóa ngoài, Ràng buộc toàn vẹn và Ngôn ngữ truy vấn SQL.",
       "level2_formula": "Xác định mục đích bài toán (định nghĩa, cấu trúc bảng, khóa liên kết, hoặc cú pháp câu lệnh SELECT/JOIN/WHERE) để loại trừ phương án sai.",
-      "level3_steps": "Đối chiếu các phương án A, B, C, D với quy tắc chuẩn trong CSDL quan hệ để chọn đáp án đúng: B."
+      "level3_steps": "Đối chiếu các phương án A, B, C, D với quy tắc chuẩn trong CSDL quan hệ để chọn đáp án đúng: C."
     },
-    "explanation": "Đáp án đúng là B. Theo bài học Chuyên đề 11F: CSDL phân tán dữ liệu trên một máy chủ.",
+    "explanation": "Đáp án đúng là C. Theo bài học Chuyên đề 11F: CSDL tập trung dễ quản lý hơn CSDL phân tán. Đáp án gốc trong đề gạch chân B là sai khóa: dữ liệu trên một máy chủ là CSDL tập trung, còn phân tán là dữ liệu trên nhiều máy — phương án B nói ngược định nghĩa.",
     "sourceDocTitle": "Chuyên đề 11F - GIỚI THIỆU CÁC HỆ CSDL.docx (Google Drive)"
   },
   {
@@ -16577,42 +15173,6 @@ export const INITIAL_QUESTIONS: Question[] = [
     "sourceDocTitle": "Chuyên đề 11F - GIỚI THIỆU CÁC HỆ CSDL.docx (Google Drive)"
   },
   {
-    "id": "Q-TIN-11F-MC-92",
-    "subjectId": "tin-hoc-12",
-    "topicId": "tin-co-so-du-lieu-sql",
-    "topicName": "Chuyên đề 11F: Giới thiệu các hệ CSDL",
-    "chapterName": "Chủ đề 6: Cơ sở dữ liệu quan hệ (Tuần 26 – 29)",
-    "difficulty": "ThongHieu",
-    "type": "multiple_choice",
-    "content": "Khóa chính trong một bảng có vai trò gì?",
-    "options": [
-      {
-        "id": "A",
-        "content": "Xác định một bản ghi duy nhất trong bảng."
-      },
-      {
-        "id": "B",
-        "content": "Liên kết các bảng với nhau."
-      },
-      {
-        "id": "C",
-        "content": "Lưu trữ các giá trị lớn nhất trong bảng."
-      },
-      {
-        "id": "D",
-        "content": "Là một thuộc tính bắt buộc phải có trong mọi bảng."
-      }
-    ],
-    "correctAnswer": "A",
-    "hints": {
-      "level1_concept": "Nắm vững các khái niệm cơ bản về Hệ CSDL quan hệ: Bảng, Khóa chính, Khóa ngoài, Ràng buộc toàn vẹn và Ngôn ngữ truy vấn SQL.",
-      "level2_formula": "Xác định mục đích bài toán (định nghĩa, cấu trúc bảng, khóa liên kết, hoặc cú pháp câu lệnh SELECT/JOIN/WHERE) để loại trừ phương án sai.",
-      "level3_steps": "Đối chiếu các phương án A, B, C, D với quy tắc chuẩn trong CSDL quan hệ để chọn đáp án đúng: A."
-    },
-    "explanation": "Đáp án đúng là A. Theo bài học Chuyên đề 11F: Xác định một bản ghi duy nhất trong bảng.",
-    "sourceDocTitle": "Chuyên đề 11F - GIỚI THIỆU CÁC HỆ CSDL.docx (Google Drive)"
-  },
-  {
     "id": "Q-TIN-11F-MC-93",
     "subjectId": "tin-hoc-12",
     "topicId": "tin-co-so-du-lieu-sql",
@@ -17052,7 +15612,7 @@ export const INITIAL_QUESTIONS: Question[] = [
     "chapterName": "Chủ đề 6: Cơ sở dữ liệu quan hệ (Tuần 26 – 29)",
     "difficulty": "ThongHieu",
     "type": "multiple_choice",
-    "content": "trong SQL, lệnh nào được sử dụng?",
+    "content": "Để xem cấu trúc của một bảng (các cột và kiểu dữ liệu) trong SQL, lệnh nào được sử dụng?",
     "options": [
       {
         "id": "A",
@@ -17258,78 +15818,6 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level3_steps": "Đối chiếu các phương án A, B, C, D với quy tắc chuẩn trong CSDL quan hệ để chọn đáp án đúng: A."
     },
     "explanation": "Đáp án đúng là A. Theo bài học Chuyên đề 11F: Union",
-    "sourceDocTitle": "Chuyên đề 11F - GIỚI THIỆU CÁC HỆ CSDL.docx (Google Drive)"
-  },
-  {
-    "id": "Q-TIN-11F-MC-111",
-    "subjectId": "tin-hoc-12",
-    "topicId": "tin-co-so-du-lieu-sql",
-    "topicName": "Chuyên đề 11F: Giới thiệu các hệ CSDL",
-    "chapterName": "Chủ đề 6: Cơ sở dữ liệu quan hệ (Tuần 26 – 29)",
-    "difficulty": "ThongHieu",
-    "type": "multiple_choice",
-    "content": "Để tạo một bảng có cột \"id\" là khóa chính tự động tăng, bạn dùng câu lệnh nào?",
-    "options": [
-      {
-        "id": "A",
-        "content": "‘CREATE TABLE table_name (id INT PRIMARY KEY, name VARCHAR(50));’"
-      },
-      {
-        "id": "B",
-        "content": "‘CREATE TABLE table_name (id INT AUTO_INCREMENT PRIMARY KEY, name VARCHAR(50));’"
-      },
-      {
-        "id": "C",
-        "content": "‘CREATE TABLE table_name (id INT PRIMARY KEY AUTO_INCREMENT, name VARCHAR(50));’"
-      },
-      {
-        "id": "D",
-        "content": "‘CREATE TABLE table_name (id INT AUTO PRIMARY KEY, name VARCHAR(50));’"
-      }
-    ],
-    "correctAnswer": "B",
-    "hints": {
-      "level1_concept": "Nắm vững các khái niệm cơ bản về Hệ CSDL quan hệ: Bảng, Khóa chính, Khóa ngoài, Ràng buộc toàn vẹn và Ngôn ngữ truy vấn SQL.",
-      "level2_formula": "Xác định mục đích bài toán (định nghĩa, cấu trúc bảng, khóa liên kết, hoặc cú pháp câu lệnh SELECT/JOIN/WHERE) để loại trừ phương án sai.",
-      "level3_steps": "Đối chiếu các phương án A, B, C, D với quy tắc chuẩn trong CSDL quan hệ để chọn đáp án đúng: B."
-    },
-    "explanation": "Đáp án đúng là B. Theo bài học Chuyên đề 11F: ‘CREATE TABLE table_name (id INT AUTO_INCREMENT PRIMARY KEY, name VARCHAR(50));’",
-    "sourceDocTitle": "Chuyên đề 11F - GIỚI THIỆU CÁC HỆ CSDL.docx (Google Drive)"
-  },
-  {
-    "id": "Q-TIN-11F-MC-112",
-    "subjectId": "tin-hoc-12",
-    "topicId": "tin-co-so-du-lieu-sql",
-    "topicName": "Chuyên đề 11F: Giới thiệu các hệ CSDL",
-    "chapterName": "Chủ đề 6: Cơ sở dữ liệu quan hệ (Tuần 26 – 29)",
-    "difficulty": "ThongHieu",
-    "type": "multiple_choice",
-    "content": "Lệnh nào sau đây được dùng để thay đổi tên bảng trong SQL?",
-    "options": [
-      {
-        "id": "A",
-        "content": "‘ALTER TABLE table_name TO new_table_name;’"
-      },
-      {
-        "id": "B",
-        "content": "‘ALTER TABLE table_name RENAME TO new_table_name;’"
-      },
-      {
-        "id": "C",
-        "content": "‘RENAME TABLE table_name TO new_table_name;’"
-      },
-      {
-        "id": "D",
-        "content": "‘UPDATE TABLE table_name TO new_table_name;’"
-      }
-    ],
-    "correctAnswer": "B",
-    "hints": {
-      "level1_concept": "Nắm vững các khái niệm cơ bản về Hệ CSDL quan hệ: Bảng, Khóa chính, Khóa ngoài, Ràng buộc toàn vẹn và Ngôn ngữ truy vấn SQL.",
-      "level2_formula": "Xác định mục đích bài toán (định nghĩa, cấu trúc bảng, khóa liên kết, hoặc cú pháp câu lệnh SELECT/JOIN/WHERE) để loại trừ phương án sai.",
-      "level3_steps": "Đối chiếu các phương án A, B, C, D với quy tắc chuẩn trong CSDL quan hệ để chọn đáp án đúng: B."
-    },
-    "explanation": "Đáp án đúng là B. Theo bài học Chuyên đề 11F: ‘ALTER TABLE table_name RENAME TO new_table_name;’",
     "sourceDocTitle": "Chuyên đề 11F - GIỚI THIỆU CÁC HỆ CSDL.docx (Google Drive)"
   },
   {
@@ -17621,42 +16109,6 @@ export const INITIAL_QUESTIONS: Question[] = [
     "sourceDocTitle": "Chuyên đề 11F - GIỚI THIỆU CÁC HỆ CSDL.docx (Google Drive)"
   },
   {
-    "id": "Q-TIN-11F-MC-121",
-    "subjectId": "tin-hoc-12",
-    "topicId": "tin-co-so-du-lieu-sql",
-    "topicName": "Chuyên đề 11F: Giới thiệu các hệ CSDL",
-    "chapterName": "Chủ đề 6: Cơ sở dữ liệu quan hệ (Tuần 26 – 29)",
-    "difficulty": "ThongHieu",
-    "type": "multiple_choice",
-    "content": "Lệnh nào sau đây để lấy ra các giá trị duy nhất của cột \"city\" trong bảng \"customers\"?",
-    "options": [
-      {
-        "id": "A",
-        "content": "‘SELECT UNIQUE(city) FROM customers;’"
-      },
-      {
-        "id": "B",
-        "content": "‘SELECT ALL city FROM customers;’"
-      },
-      {
-        "id": "C",
-        "content": "‘SELECT DISTINCT city FROM customers;’"
-      },
-      {
-        "id": "D",
-        "content": "‘SELECT city FROM customers GROUP BY city;’"
-      }
-    ],
-    "correctAnswer": "C",
-    "hints": {
-      "level1_concept": "Nắm vững các khái niệm cơ bản về Hệ CSDL quan hệ: Bảng, Khóa chính, Khóa ngoài, Ràng buộc toàn vẹn và Ngôn ngữ truy vấn SQL.",
-      "level2_formula": "Xác định mục đích bài toán (định nghĩa, cấu trúc bảng, khóa liên kết, hoặc cú pháp câu lệnh SELECT/JOIN/WHERE) để loại trừ phương án sai.",
-      "level3_steps": "Đối chiếu các phương án A, B, C, D với quy tắc chuẩn trong CSDL quan hệ để chọn đáp án đúng: C."
-    },
-    "explanation": "Đáp án đúng là C. Theo bài học Chuyên đề 11F: ‘SELECT DISTINCT city FROM customers;’",
-    "sourceDocTitle": "Chuyên đề 11F - GIỚI THIỆU CÁC HỆ CSDL.docx (Google Drive)"
-  },
-  {
     "id": "Q-TIN-11F-MC-122",
     "subjectId": "tin-hoc-12",
     "topicId": "tin-co-so-du-lieu-sql",
@@ -17808,7 +16260,7 @@ export const INITIAL_QUESTIONS: Question[] = [
     "chapterName": "Chủ đề 6: Cơ sở dữ liệu quan hệ (Tuần 26 – 29)",
     "difficulty": "VanDung",
     "type": "true_false",
-    "content": "Trong cơ sở dữ liệu phục vụ việc quản lý thư viện có bảng Sách với các cột: Mã sách, Tên sách, Tác giả, Năm xuất bản, Số lượng và bảng Mượn sách với các cột: Mã mượn, Số thẻ, Mã sách, Ngày mượn, Ngày trả. Sau đây là một số ý kiến về việc thiết kế và liên kết giữa hai bảng này:",
+    "content": "Trong cơ sở dữ liệu phục vụ việc quản lý thư viện có bảng Sách với các cột: Mã sách (khóa chính), Tên sách, Tác giả và bảng Mượn sách với các cột: Mã mượn (khóa chính), Mã sách, Ngày mượn, Ngày trả. Sau đây là một số ý kiến về việc thiết kế và liên kết giữa hai bảng này:",
     "hints": {
       "level1_concept": "Nắm vững lý thuyết thiết kế mô hình CSDL quan hệ: khóa chính, khóa ngoài, liên kết bảng 1-n, biểu mẫu Form, truy vấn SQL và phân biệt hệ CSDL tập trung vs phân tán.",
       "level2_formula": "Phân tích cấu trúc các bảng dữ liệu, trường khóa liên kết và logic câu lệnh/phát biểu trong bài toán.",
@@ -17847,7 +16299,7 @@ export const INITIAL_QUESTIONS: Question[] = [
     "chapterName": "Chủ đề 6: Cơ sở dữ liệu quan hệ (Tuần 26 – 29)",
     "difficulty": "VanDung",
     "type": "true_false",
-    "content": "Trong cơ sở dữ liệu phục vụ việc quản lý học sinh có bảng Học sinh với các cột: Mã học sinh, Họ tên, Ngày sinh, Lớp và bảng Điểm với các cột: Mã điểm, Mã học sinh, Môn học, Điểm số. Sau đây là một số ý kiến về việc thiết kế và liên kết giữa hai bảng này:",
+    "content": "Trong cơ sở dữ liệu phục vụ việc quản lý học sinh có bảng Học sinh với các cột: Mã học sinh (khóa chính), Tên học sinh, Ngày sinh và bảng Điểm với các cột: Mã điểm (khóa chính), Mã học sinh, Môn học, Điểm. Sau đây là một số ý kiến về việc thiết kế và liên kết giữa hai bảng này:",
     "hints": {
       "level1_concept": "Nắm vững lý thuyết thiết kế mô hình CSDL quan hệ: khóa chính, khóa ngoài, liên kết bảng 1-n, biểu mẫu Form, truy vấn SQL và phân biệt hệ CSDL tập trung vs phân tán.",
       "level2_formula": "Phân tích cấu trúc các bảng dữ liệu, trường khóa liên kết và logic câu lệnh/phát biểu trong bài toán.",
@@ -17886,7 +16338,7 @@ export const INITIAL_QUESTIONS: Question[] = [
     "chapterName": "Chủ đề 6: Cơ sở dữ liệu quan hệ (Tuần 26 – 29)",
     "difficulty": "VanDung",
     "type": "true_false",
-    "content": "Trong cơ sở dữ liệu phục vụ việc quản lý dự án có bảng Dự án với các cột: Mã dự án, Tên dự án, Ngân sách, Ngày bắt đầu và bảng Nhân viên với các cột: Mã nhân viên, Họ tên, Chức vụ, Mã dự án. Sau đây là một số ý kiến về việc thiết kế và liên kết giữa hai bảng này:",
+    "content": "Trong cơ sở dữ liệu phục vụ việc quản lý dự án có bảng Dự án với các cột: Mã dự án (khóa chính), Tên dự án và bảng Nhân viên với các cột: Mã nhân viên (khóa chính), Tên nhân viên, Mã dự án. Sau đây là một số ý kiến về việc thiết kế và liên kết giữa hai bảng này:",
     "hints": {
       "level1_concept": "Nắm vững lý thuyết thiết kế mô hình CSDL quan hệ: khóa chính, khóa ngoài, liên kết bảng 1-n, biểu mẫu Form, truy vấn SQL và phân biệt hệ CSDL tập trung vs phân tán.",
       "level2_formula": "Phân tích cấu trúc các bảng dữ liệu, trường khóa liên kết và logic câu lệnh/phát biểu trong bài toán.",
@@ -17925,7 +16377,7 @@ export const INITIAL_QUESTIONS: Question[] = [
     "chapterName": "Chủ đề 6: Cơ sở dữ liệu quan hệ (Tuần 26 – 29)",
     "difficulty": "VanDung",
     "type": "true_false",
-    "content": "Trong cơ sở dữ liệu phục vụ việc quản lý khách sạn có bảng Phòng với các cột: Mã phòng, Loại phòng, Giá phòng và bảng Đặt phòng với các cột: Mã đặt phòng, Mã phòng, Tên khách hàng, Ngày nhận, Ngày trả. Sau đây là một số ý kiến về việc thiết kế và liên kết giữa hai bảng này:",
+    "content": "Trong cơ sở dữ liệu phục vụ việc quản lý khách sạn có bảng Phòng với các cột: Mã phòng (khóa chính), Loại phòng, Giá phòng và bảng Đặt phòng với các cột: Mã đặt phòng (khóa chính), Mã phòng, Ngày nhận phòng, Ngày trả phòng. Sau đây là một số ý kiến về việc thiết kế và liên kết giữa hai bảng này:",
     "hints": {
       "level1_concept": "Nắm vững lý thuyết thiết kế mô hình CSDL quan hệ: khóa chính, khóa ngoài, liên kết bảng 1-n, biểu mẫu Form, truy vấn SQL và phân biệt hệ CSDL tập trung vs phân tán.",
       "level2_formula": "Phân tích cấu trúc các bảng dữ liệu, trường khóa liên kết và logic câu lệnh/phát biểu trong bài toán.",
@@ -17964,7 +16416,7 @@ export const INITIAL_QUESTIONS: Question[] = [
     "chapterName": "Chủ đề 6: Cơ sở dữ liệu quan hệ (Tuần 26 – 29)",
     "difficulty": "VanDung",
     "type": "true_false",
-    "content": "Trong cơ sở dữ liệu phục vụ việc quản lý thư viện có bảng Độc giả với các cột: Mã độc giả, Họ tên, Ngày sinh, Địa chỉ và bảng Mượn sách với các cột: Mã mượn, Mã độc giả, Mã sách, Ngày mượn, Ngày trả. Sau đây là một số ý kiến về việc thiết kế và liên kết giữa hai bảng này:",
+    "content": "Trong cơ sở dữ liệu phục vụ việc quản lý thư viện có bảng Độc giả với các cột: Mã độc giả (khóa chính), Tên độc giả, Địa chỉ và bảng Mượn sách với các cột: Mã mượn (khóa chính), Mã độc giả, Mã sách, Ngày mượn. Sau đây là một số ý kiến về việc thiết kế và liên kết giữa hai bảng này:",
     "hints": {
       "level1_concept": "Nắm vững lý thuyết thiết kế mô hình CSDL quan hệ: khóa chính, khóa ngoài, liên kết bảng 1-n, biểu mẫu Form, truy vấn SQL và phân biệt hệ CSDL tập trung vs phân tán.",
       "level2_formula": "Phân tích cấu trúc các bảng dữ liệu, trường khóa liên kết và logic câu lệnh/phát biểu trong bài toán.",
@@ -18131,7 +16583,7 @@ export const INITIAL_QUESTIONS: Question[] = [
     "tfItems": [
       {
         "id": "a",
-        "content": "Kết quả tra cứu điểm thi của bạn A là một bảng trong hệ CSDL của Kỳ thi tốt nghiệp THPT Quốc gia.",
+        "content": "Kết quả tra cứu điểm thi của bạn A là một bản ghi trong hệ CSDL của Kỳ thi tốt nghiệp THPT Quốc gia.",
         "correctAnswer": true
       },
       {
@@ -18165,7 +16617,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Phân tích cấu trúc các bảng dữ liệu, trường khóa liên kết và logic câu lệnh/phát biểu trong bài toán.",
       "level3_steps": "Xác định tính Đúng / Sai của từng mệnh đề a, b, c, d dựa trên các nguyên tắc cơ sở dữ liệu quan hệ."
     },
-    "explanation": "Đáp án chi tiết từng mệnh đề:\n- Ý a): Đúng (Đúng. Quy tắc chọn khóa chính tối ưu là chọn khóa có số lượng thuộc tính ít nhất.)\n- Ý b): Sai (Sai. Chọn MaPhiCo làm khóa chính vì tính duy nhất và ổn định, không phải vì độ dài tên.)\n- Ý c): Đúng (Đúng. Cần cập nhật trạng thái hoặc xóa thông tin phi công và chứng nhận lái máy bay tương ứng.)\n- Ý d): Sai (Sai. (Theo đáp án gốc giáo viên ghi S).)",
+    "explanation": "Đáp án chi tiết từng mệnh đề:\n- Ý a): Đúng (Đúng. Quy tắc chọn khóa chính tối ưu là chọn khóa có số lượng thuộc tính ít nhất.)\n- Ý b): Sai (Sai. Chọn MaPhiCo làm khóa chính vì tính duy nhất và ổn định, không phải vì độ dài tên.)\n- Ý c): Sai (Sai. Phi công đã nghỉ hưu thì phải XÓA bản ghi của phi công đó khỏi bảng PHICONG và CHUNGNHAN, không phải sửa. Đáp án gốc trong đề ghi Đúng là sai khóa.)\n- Ý d): Đúng (Đúng. Tìm phi công lái được TẤT CẢ các loại phi cơ cần cả 3 bảng: PHICONG (tên phi công), CHUNGNHAN (chứng nhận), PHICO (tổng số loại phi cơ để đối chiếu). Đáp án gốc trong đề ghi Sai là sai khóa.)",
     "sourceDocTitle": "Chuyên đề 11F - GIỚI THIỆU CÁC HỆ CSDL.docx (Google Drive)",
     "tfItems": [
       {
@@ -18181,12 +16633,12 @@ export const INITIAL_QUESTIONS: Question[] = [
       {
         "id": "c",
         "content": "Vì đã đến tuổi nghỉ hưu nên một phi công đã không còn phục vụ tại sân bay, do vậy người ta cần thực hiện thao tác sửa trên bảng dữ liệu PHICONG và CHUNGNHAN.",
-        "correctAnswer": true
+        "correctAnswer": false
       },
       {
         "id": "d",
         "content": "Để tìm tên phi công có khả năng lái tất cả các loại phi cơ, người ta cần sử dụng 3 bảng PHICO, PHICONG và CHUNGNHAN.",
-        "correctAnswer": false
+        "correctAnswer": true
       }
     ]
   },
@@ -18204,13 +16656,13 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Phân tích cấu trúc các bảng dữ liệu, trường khóa liên kết và logic câu lệnh/phát biểu trong bài toán.",
       "level3_steps": "Xác định tính Đúng / Sai của từng mệnh đề a, b, c, d dựa trên các nguyên tắc cơ sở dữ liệu quan hệ."
     },
-    "explanation": "Đáp án chi tiết từng mệnh đề:\n- Ý a): Đúng (Đúng. (Theo đáp án nguyên bản của giáo viên ghi Đ).)\n- Ý b): Đúng (Đúng. MaGV trong GIANGDAY tham chiếu tới khóa chính MaGV trong bảng GIAOVIEN.)\n- Ý c): Sai (Sai. Quản lý trên một máy tính duy nhất chỉ cần hệ CSDL tập trung.)\n- Ý d): Sai (Sai. Cần đối chiếu giữa bảng GIAOVIEN và bảng GIANGDAY (phép nối ngoài LEFT JOIN).)",
+    "explanation": "Đáp án chi tiết từng mệnh đề:\n- Ý a): Sai (Sai. Thuộc tính là cột (trường), không phải hàng — chính đề này ở MC-12 cũng chấm D (\"thuộc tính là đối tượng cột\") là đúng. Đáp án gốc trong đề ghi Đúng là sai khóa.)\n- Ý b): Đúng (Đúng. MaGV trong GIANGDAY tham chiếu tới khóa chính MaGV trong bảng GIAOVIEN.)\n- Ý c): Sai (Sai. Quản lý trên một máy tính duy nhất chỉ cần hệ CSDL tập trung.)\n- Ý d): Sai (Sai. Cần đối chiếu giữa bảng GIAOVIEN và bảng GIANGDAY (phép nối ngoài LEFT JOIN).)",
     "sourceDocTitle": "Chuyên đề 11F - GIỚI THIỆU CÁC HỆ CSDL.docx (Google Drive)",
     "tfItems": [
       {
         "id": "a",
         "content": "Thuật ngữ 'thuộc tính' dùng trong hệ CSDL quan hệ là để chỉ đối tượng hàng.",
-        "correctAnswer": true
+        "correctAnswer": false
       },
       {
         "id": "b",
@@ -24742,7 +23194,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       },
       {
         "id": "d",
-        "content": "Kết nối mạng LAN giúp truy cấp Internet nhanh hơn.",
+        "content": "Kết nối mạng LAN giúp truy cập Internet nhanh hơn.",
         "correctAnswer": false
       }
     ],
@@ -24981,43 +23433,6 @@ export const INITIAL_QUESTIONS: Question[] = [
     "sourceDocTitle": "Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive)"
   },
   {
-    "id": "Q-TIN-12B-B4-MC-003",
-    "subjectId": "tin-hoc-12",
-    "topicId": "tin-12b-bai-4-giao-thuc-mang",
-    "topicName": "Bài 4: Giao thức mạng",
-    "chapterName": "Chủ đề 2: Mạng máy tính và Internet (Tuần 8 – 10)",
-    "difficulty": "NhanBiet",
-    "type": "multiple_choice",
-    "content": "Nhóm địa chỉ IP 172.18.*.* có cổng",
-    "options": [
-      {
-        "id": "A",
-        "content": "1."
-      },
-      {
-        "id": "B",
-        "content": "2."
-      },
-      {
-        "id": "C",
-        "content": "3."
-      },
-      {
-        "id": "D",
-        "content": "4."
-      }
-    ],
-    "correctAnswer": "B",
-    "hints": {
-      "level1_concept": "Nắm vững đặc điểm, vai trò của các giao thức mạng (IP, TCP, UDP, DNS, DHCP, HTTP, SMTP...) và phân loại mạng.",
-      "level2_formula": "Đối chiếu tầng mạng và nhiệm vụ: IP định vị địa chỉ và định tuyến, TCP kiểm soát truyền tin cậy, UDP tối ưu tốc độ thời gian thực, DNS phân giải tên miền.",
-      "level3_steps": "Đọc kĩ câu hỏi, loại trừ các phương án không đúng chức năng hoặc nhầm lẫn giữa các giao thức/thiết bị để chọn đáp án chính xác."
-    },
-    "explanation": "Đáp án đúng: B. Bóc tách chuẩn xác từ Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive) dựa trên phần gạch chân.",
-    "sourceDocId": "1Yo6Xv10GDg34dMR4tNP13L_nTCn0Je9Q",
-    "sourceDocTitle": "Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive)"
-  },
-  {
     "id": "Q-TIN-12B-B4-MC-004",
     "subjectId": "tin-hoc-12",
     "topicId": "tin-12b-bai-4-giao-thuc-mang",
@@ -25144,11 +23559,11 @@ export const INITIAL_QUESTIONS: Question[] = [
       },
       {
         "id": "B",
-        "content": "Địa chỉ MA"
+        "content": "Địa chỉ MAC."
       },
       {
         "id": "C",
-        "content": "C. Địa chỉ LAN."
+        "content": "Địa chỉ LAN."
       },
       {
         "id": "D",
@@ -25377,13 +23792,13 @@ export const INITIAL_QUESTIONS: Question[] = [
         "content": "BGP."
       }
     ],
-    "correctAnswer": "B",
+    "correctAnswer": "C",
     "hints": {
       "level1_concept": "Nắm vững đặc điểm, vai trò của các giao thức mạng (IP, TCP, UDP, DNS, DHCP, HTTP, SMTP...) và phân loại mạng.",
       "level2_formula": "Đối chiếu tầng mạng và nhiệm vụ: IP định vị địa chỉ và định tuyến, TCP kiểm soát truyền tin cậy, UDP tối ưu tốc độ thời gian thực, DNS phân giải tên miền.",
       "level3_steps": "Đọc kĩ câu hỏi, loại trừ các phương án không đúng chức năng hoặc nhầm lẫn giữa các giao thức/thiết bị để chọn đáp án chính xác."
     },
-    "explanation": "Đáp án đúng: B. Bóc tách chuẩn xác từ Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive) dựa trên phần gạch chân.",
+    "explanation": "**Đáp án đúng: C**\n\nARP.\n\n*Giải thích chi tiết*: ARP (Address Resolution Protocol) là giao thức phân giải địa chỉ IP thành địa chỉ MAC; ICMP chỉ dùng để báo lỗi và chẩn đoán (lệnh ping), không phân giải địa chỉ. Chính đề gốc cũng tự mâu thuẫn: MC-077 cùng file hỏi chức năng chính của ARP và chấm đúng \"Chuyển đổi địa chỉ IP thành địa chỉ MAC\" — đáp án gốc trong đề gạch chân B là sai khóa.",
     "sourceDocId": "1Yo6Xv10GDg34dMR4tNP13L_nTCn0Je9Q",
     "sourceDocTitle": "Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive)"
   },
@@ -25518,7 +23933,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       },
       {
         "id": "C",
-        "content": "Người dung"
+        "content": "Người dùng"
       },
       {
         "id": "D",
@@ -25769,19 +24184,19 @@ export const INITIAL_QUESTIONS: Question[] = [
     "options": [
       {
         "id": "A",
-        "content": "vn"
+        "content": ".vn"
       },
       {
         "id": "B",
-        "content": "com"
+        "content": ".com"
       },
       {
         "id": "C",
-        "content": "org"
+        "content": ".org"
       },
       {
         "id": "D",
-        "content": "edu"
+        "content": ".edu"
       }
     ],
     "correctAnswer": "A",
@@ -26535,43 +24950,6 @@ export const INITIAL_QUESTIONS: Question[] = [
     "sourceDocTitle": "Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive)"
   },
   {
-    "id": "Q-TIN-12B-B4-MC-045",
-    "subjectId": "tin-hoc-12",
-    "topicId": "tin-12b-bai-4-giao-thuc-mang",
-    "topicName": "Bài 4: Giao thức mạng",
-    "chapterName": "Chủ đề 2: Mạng máy tính và Internet (Tuần 8 – 10)",
-    "difficulty": "ThongHieu",
-    "type": "multiple_choice",
-    "content": "Một LAN có 24 máy tính có thể đủ dùng với dải IP:",
-    "options": [
-      {
-        "id": "A",
-        "content": "/25"
-      },
-      {
-        "id": "B",
-        "content": "/30"
-      },
-      {
-        "id": "C",
-        "content": "/29"
-      },
-      {
-        "id": "D",
-        "content": "/27"
-      }
-    ],
-    "correctAnswer": "D",
-    "hints": {
-      "level1_concept": "Nắm vững đặc điểm, vai trò của các giao thức mạng (IP, TCP, UDP, DNS, DHCP, HTTP, SMTP...) và phân loại mạng.",
-      "level2_formula": "Đối chiếu tầng mạng và nhiệm vụ: IP định vị địa chỉ và định tuyến, TCP kiểm soát truyền tin cậy, UDP tối ưu tốc độ thời gian thực, DNS phân giải tên miền.",
-      "level3_steps": "Đọc kĩ câu hỏi, loại trừ các phương án không đúng chức năng hoặc nhầm lẫn giữa các giao thức/thiết bị để chọn đáp án chính xác."
-    },
-    "explanation": "Đáp án đúng: D. Bóc tách chuẩn xác từ Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive) dựa trên phần gạch chân.",
-    "sourceDocId": "1Yo6Xv10GDg34dMR4tNP13L_nTCn0Je9Q",
-    "sourceDocTitle": "Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive)"
-  },
-  {
     "id": "Q-TIN-12B-B4-MC-046",
     "subjectId": "tin-hoc-12",
     "topicId": "tin-12b-bai-4-giao-thuc-mang",
@@ -27064,7 +25442,7 @@ export const INITIAL_QUESTIONS: Question[] = [
     "options": [
       {
         "id": "A",
-        "content": "Microsoft Ege"
+        "content": "Microsoft Edge"
       },
       {
         "id": "B",
@@ -27072,7 +25450,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       },
       {
         "id": "C",
-        "content": "Netcape"
+        "content": "Netscape"
       },
       {
         "id": "D",
@@ -27386,43 +25764,6 @@ export const INITIAL_QUESTIONS: Question[] = [
     "sourceDocTitle": "Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive)"
   },
   {
-    "id": "Q-TIN-12B-B4-MC-068",
-    "subjectId": "tin-hoc-12",
-    "topicId": "tin-12b-bai-4-giao-thuc-mang",
-    "topicName": "Bài 4: Giao thức mạng",
-    "chapterName": "Chủ đề 2: Mạng máy tính và Internet (Tuần 8 – 10)",
-    "difficulty": "ThongHieu",
-    "type": "multiple_choice",
-    "content": "Lệnh nào của giao thức ICMP (Internet Control Message Protocol) giúp kiểm tra máy tính có kết nối được với một máy tính hay một thiết bị mạng hay không?",
-    "options": [
-      {
-        "id": "A",
-        "content": "touch"
-      },
-      {
-        "id": "B",
-        "content": "Mkdir"
-      },
-      {
-        "id": "C",
-        "content": "ping"
-      },
-      {
-        "id": "D",
-        "content": "tracert"
-      }
-    ],
-    "correctAnswer": "C",
-    "hints": {
-      "level1_concept": "Nắm vững đặc điểm, vai trò của các giao thức mạng (IP, TCP, UDP, DNS, DHCP, HTTP, SMTP...) và phân loại mạng.",
-      "level2_formula": "Đối chiếu tầng mạng và nhiệm vụ: IP định vị địa chỉ và định tuyến, TCP kiểm soát truyền tin cậy, UDP tối ưu tốc độ thời gian thực, DNS phân giải tên miền.",
-      "level3_steps": "Đọc kĩ câu hỏi, loại trừ các phương án không đúng chức năng hoặc nhầm lẫn giữa các giao thức/thiết bị để chọn đáp án chính xác."
-    },
-    "explanation": "Đáp án đúng: C. Bóc tách chuẩn xác từ Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive) dựa trên phần gạch chân.",
-    "sourceDocId": "1Yo6Xv10GDg34dMR4tNP13L_nTCn0Je9Q",
-    "sourceDocTitle": "Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive)"
-  },
-  {
     "id": "Q-TIN-12B-B4-MC-069",
     "subjectId": "tin-hoc-12",
     "topicId": "tin-12b-bai-4-giao-thuc-mang",
@@ -27442,7 +25783,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       },
       {
         "id": "C",
-        "content": "com, .vn"
+        "content": ".com, .vn"
       },
       {
         "id": "D",
@@ -28200,43 +26541,6 @@ export const INITIAL_QUESTIONS: Question[] = [
     "sourceDocTitle": "Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive)"
   },
   {
-    "id": "Q-TIN-12B-B4-MC-090",
-    "subjectId": "tin-hoc-12",
-    "topicId": "tin-12b-bai-4-giao-thuc-mang",
-    "topicName": "Bài 4: Giao thức mạng",
-    "chapterName": "Chủ đề 2: Mạng máy tính và Internet (Tuần 8 – 10)",
-    "difficulty": "VanDung",
-    "type": "multiple_choice",
-    "content": "Việc truyền dữ liệu trong mạng cục bộ sẽ căn cứ vào địa chỉ gì?",
-    "options": [
-      {
-        "id": "A",
-        "content": "Địa chỉ IP."
-      },
-      {
-        "id": "B",
-        "content": "Địa chỉ MA"
-      },
-      {
-        "id": "C",
-        "content": "C. Địa chỉ LAN."
-      },
-      {
-        "id": "D",
-        "content": "Địa chỉ Server."
-      }
-    ],
-    "correctAnswer": "B",
-    "hints": {
-      "level1_concept": "Nắm vững đặc điểm, vai trò của các giao thức mạng (IP, TCP, UDP, DNS, DHCP, HTTP, SMTP...) và phân loại mạng.",
-      "level2_formula": "Đối chiếu tầng mạng và nhiệm vụ: IP định vị địa chỉ và định tuyến, TCP kiểm soát truyền tin cậy, UDP tối ưu tốc độ thời gian thực, DNS phân giải tên miền.",
-      "level3_steps": "Đọc kĩ câu hỏi, loại trừ các phương án không đúng chức năng hoặc nhầm lẫn giữa các giao thức/thiết bị để chọn đáp án chính xác."
-    },
-    "explanation": "Đáp án đúng: B. Bóc tách chuẩn xác từ Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive) dựa trên phần gạch chân.",
-    "sourceDocId": "1Yo6Xv10GDg34dMR4tNP13L_nTCn0Je9Q",
-    "sourceDocTitle": "Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive)"
-  },
-  {
     "id": "Q-TIN-12B-B4-MC-091",
     "subjectId": "tin-hoc-12",
     "topicId": "tin-12b-bai-4-giao-thuc-mang",
@@ -28626,11 +26930,11 @@ export const INITIAL_QUESTIONS: Question[] = [
       },
       {
         "id": "C",
-        "content": "Có thể tạo được 28 địa chỉ IPv4."
+        "content": "Có thể tạo được 2^8 địa chỉ IPv4."
       },
       {
         "id": "D",
-        "content": "Có thể tạo được 2128 địa chỉ IPV6."
+        "content": "Có thể tạo được 2^128 địa chỉ IPV6."
       }
     ],
     "correctAnswer": "C",
@@ -28667,7 +26971,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       },
       {
         "id": "D",
-        "content": "TCP. 2. Câu trắc nghi"
+        "content": "TCP."
       }
     ],
     "correctAnswer": "B",
@@ -28902,7 +27206,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       },
       {
         "id": "c",
-        "content": "Tích vào ô Share this folĐểr và chọn Permissions.",
+        "content": "Tích vào ô Share this folder và chọn Permissions.",
         "correctAnswer": true
       },
       {
@@ -28972,12 +27276,12 @@ export const INITIAL_QUESTIONS: Question[] = [
     "tfItems": [
       {
         "id": "a",
-        "content": "Có thể dùng cáp mạng để kết nối giữa máy tính và Hu",
+        "content": "Có thể dùng cáp mạng để kết nối giữa máy tính và Hub.",
         "correctAnswer": true
       },
       {
         "id": "b",
-        "content": "b) Nên sử dụng Switch thay thế cho Hub để tiết kiệm chi phí hơn.",
+        "content": "Nên sử dụng Switch thay thế cho Hub để tiết kiệm chi phí hơn.",
         "correctAnswer": false
       },
       {
@@ -29008,16 +27312,16 @@ export const INITIAL_QUESTIONS: Question[] = [
     "chapterName": "Chủ đề 2: Mạng máy tính và Internet (Tuần 8 – 10)",
     "difficulty": "ThongHieu",
     "type": "true_false",
-    "content": "Câu 9. Hùng muốn chia sẻ một tài liệu cho các bạn trong nhóm học tập qua mạng LAN. Sau khi thực hiện các bước chia sẻ, Hùng thấy rằng các bạn chỉ có thể xem tài liệu mà không thể chính sử",
+    "content": "Câu 9. Hùng muốn chia sẻ một tài liệu cho các bạn trong nhóm học tập qua mạng LAN. Sau khi thực hiện các bước chia sẻ, Hùng thấy rằng các bạn chỉ có thể xem tài liệu mà không thể chỉnh sửa.",
     "tfItems": [
       {
         "id": "a",
-        "content": "a) Hùng đã thiết lập quyền truy cập “Read” cho tài liệu.",
+        "content": "Hùng đã thiết lập quyền truy cập “Read” cho tài liệu.",
         "correctAnswer": true
       },
       {
         "id": "b",
-        "content": "Hùng cần thiết lập quyền truy cập “Read/Write” để các bạn trong nhóm có thể chính sửa tài liệu",
+        "content": "Hùng cần thiết lập quyền truy cập “Read/Write” để các bạn trong nhóm có thể chỉnh sửa tài liệu",
         "correctAnswer": true
       },
       {
@@ -29067,7 +27371,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       },
       {
         "id": "d",
-        "content": "Kết nối mạng LAN giúp truy cấp Internet nhanh hơn.",
+        "content": "Kết nối mạng LAN giúp truy cập Internet nhanh hơn.",
         "correctAnswer": false
       }
     ],
@@ -29228,7 +27532,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       {
         "id": "d",
         "content": "Ethernet không bao giờ bị nhiễu điện từ.",
-        "correctAnswer": true
+        "correctAnswer": false
       }
     ],
     "hints": {
@@ -29236,7 +27540,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Đánh giá từng mệnh đề độc lập: xét tính chính xác về mặt kĩ thuật và chuẩn SGK Tin học 12.",
       "level3_steps": "Kiểm tra từng ý a, b, c, d: đối chiếu vai trò của switch/router/access point, cơ chế truyền tin TCP/IP và hệ thống DNS."
     },
-    "explanation": "Kết luận: a) Đúng; b) Đúng; c) Sai; d) Đúng. Bóc tách từ Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive) theo phần gạch chân.",
+    "explanation": "Kết luận: a) Đúng; b) Đúng; c) Sai; d) Sai. Lưu ý: ý d đã sửa khóa Đúng→Sai — cáp xoắn UTP không có vỏ bọc nên vẫn bị nhiễu điện từ, đáp án gốc trong đề là sai khóa. Bóc tách từ Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive) theo phần gạch chân.",
     "sourceDocId": "1Yo6Xv10GDg34dMR4tNP13L_nTCn0Je9Q",
     "sourceDocTitle": "Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive)"
   },
@@ -29413,7 +27717,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       {
         "id": "a",
         "content": "IPv4 có độ dài 32 bit.",
-        "correctAnswer": false
+        "correctAnswer": true
       },
       {
         "id": "b",
@@ -29436,7 +27740,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Đánh giá từng mệnh đề độc lập: xét tính chính xác về mặt kĩ thuật và chuẩn SGK Tin học 12.",
       "level3_steps": "Kiểm tra từng ý a, b, c, d: đối chiếu vai trò của switch/router/access point, cơ chế truyền tin TCP/IP và hệ thống DNS."
     },
-    "explanation": "Kết luận: a) Sai; b) Đúng; c) Sai; d) Sai. Bóc tách từ Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive) theo phần gạch chân.",
+    "explanation": "Kết luận: a) Đúng; b) Đúng; c) Sai; d) Sai. Lưu ý: ý a đã sửa khóa Sai→Đúng — IPv4 có độ dài 32 bit, đáp án gốc trong đề là sai khóa. Bóc tách từ Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive) theo phần gạch chân.",
     "sourceDocId": "1Yo6Xv10GDg34dMR4tNP13L_nTCn0Je9Q",
     "sourceDocTitle": "Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive)"
   },
@@ -29573,7 +27877,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       {
         "id": "a",
         "content": "Địa chỉ MAC được gán cho thiết bị mạng bởi nhà sản xuất.",
-        "correctAnswer": false
+        "correctAnswer": true
       },
       {
         "id": "b",
@@ -29596,7 +27900,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Đánh giá từng mệnh đề độc lập: xét tính chính xác về mặt kĩ thuật và chuẩn SGK Tin học 12.",
       "level3_steps": "Kiểm tra từng ý a, b, c, d: đối chiếu vai trò của switch/router/access point, cơ chế truyền tin TCP/IP và hệ thống DNS."
     },
-    "explanation": "Kết luận: a) Sai; b) Sai; c) Đúng; d) Sai. Bóc tách từ Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive) theo phần gạch chân.",
+    "explanation": "Kết luận: a) Đúng; b) Sai; c) Đúng; d) Sai. Lưu ý: ý a đã sửa khóa Sai→Đúng — địa chỉ MAC do nhà sản xuất gán cho thiết bị mạng (xem thêm MC-056 cùng file: MAC dài 48 bit và thường được gán bởi nhà sản xuất), đáp án gốc trong đề là sai khóa. Bóc tách từ Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive) theo phần gạch chân.",
     "sourceDocId": "1Yo6Xv10GDg34dMR4tNP13L_nTCn0Je9Q",
     "sourceDocTitle": "Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive)"
   },
@@ -29653,7 +27957,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       {
         "id": "a",
         "content": "Các thiết bị trong phòng được kết nối với nhau bằng dây cáp mạng.",
-        "correctAnswer": false
+        "correctAnswer": true
       },
       {
         "id": "b",
@@ -29676,7 +27980,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Đánh giá từng mệnh đề độc lập: xét tính chính xác về mặt kĩ thuật và chuẩn SGK Tin học 12.",
       "level3_steps": "Kiểm tra từng ý a, b, c, d: đối chiếu vai trò của switch/router/access point, cơ chế truyền tin TCP/IP và hệ thống DNS."
     },
-    "explanation": "Kết luận: a) Sai; b) Đúng; c) Sai; d) Sai. Bóc tách từ Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive) theo phần gạch chân.",
+    "explanation": "Kết luận: a) Đúng; b) Đúng; c) Sai; d) Sai. Lưu ý: ý a đã sửa khóa Sai→Đúng — theo tình huống đề cho, 40 máy tính để bàn (không hỗ trợ kết nối không dây) và bộ thu phát Wi-Fi đều nối cáp vào Switch, đáp án gốc trong đề là sai khóa. Bóc tách từ Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive) theo phần gạch chân.",
     "sourceDocId": "1Yo6Xv10GDg34dMR4tNP13L_nTCn0Je9Q",
     "sourceDocTitle": "Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive)"
   },
@@ -29692,12 +27996,12 @@ export const INITIAL_QUESTIONS: Question[] = [
     "tfItems": [
       {
         "id": "a",
-        "content": "Có thể dùng cáp quang để kết nối giữa máy tính và Hu",
+        "content": "Có thể dùng cáp quang để kết nối giữa máy tính và Hub.",
         "correctAnswer": false
       },
       {
         "id": "b",
-        "content": "b. Nên sử dụng Switch thay thế cho Hub để tiết kiệm chi phí hơn.",
+        "content": "Nên sử dụng Switch thay thế cho Hub để tiết kiệm chi phí hơn.",
         "correctAnswer": false
       },
       {
@@ -30217,7 +28521,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       },
       {
         "id": "b",
-        "content": "Kho địa chỉ IPv4 chỉ có 232 (khoảng 4,3 tỉ) và đã cạn kiệt.",
+        "content": "Kho địa chỉ IPv4 chỉ có 2^32 (khoảng 4,3 tỉ) và đã cạn kiệt.",
         "correctAnswer": true
       },
       {
@@ -30237,46 +28541,6 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level3_steps": "Kiểm tra từng ý a, b, c, d: đối chiếu vai trò của switch/router/access point, cơ chế truyền tin TCP/IP và hệ thống DNS."
     },
     "explanation": "Kết luận: a) Sai; b) Đúng; c) Sai; d) Đúng. Bóc tách từ Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive) theo phần gạch chân.",
-    "sourceDocId": "1Yo6Xv10GDg34dMR4tNP13L_nTCn0Je9Q",
-    "sourceDocTitle": "Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive)"
-  },
-  {
-    "id": "Q-TIN-12B-B4-TF-040",
-    "subjectId": "tin-hoc-12",
-    "topicId": "tin-12b-bai-4-giao-thuc-mang",
-    "topicName": "Bài 4: Giao thức mạng",
-    "chapterName": "Chủ đề 2: Mạng máy tính và Internet (Tuần 8 – 10)",
-    "difficulty": "VanDung",
-    "type": "true_false",
-    "content": "Câu 40. Trong một trường học có 06 phòng cho các tổ chuyên môn, mỗi phòng được lắp đặt 02 máy tính để bàn và 01 máy in được kết nối với 01 cổng Hub. Các Hub này được kết nối với nhau thông qua một Switch trung tâm.",
-    "tfItems": [
-      {
-        "id": "a",
-        "content": "Có thể dùng cáp quang để kết nối giữa máy tính và Hu",
-        "correctAnswer": false
-      },
-      {
-        "id": "b",
-        "content": "b) Nên sử dụng Switch thay thế cho Hub để tiết kiệm chi phí hơn.",
-        "correctAnswer": false
-      },
-      {
-        "id": "c",
-        "content": "Cấu trúc mạng trong mỗi phòng là cấu trúc hình sao.",
-        "correctAnswer": true
-      },
-      {
-        "id": "d",
-        "content": "Máy tính ở trong phòng này không thể chia sẻ thư mục với máy tính ở phòng khác.",
-        "correctAnswer": false
-      }
-    ],
-    "hints": {
-      "level1_concept": "Nắm vững lý thuyết thiết kế mạng, mô hình mạng (hình sao, vòng, bus), cấu hình chia sẻ tài nguyên và các giao thức mạng cốt lõi.",
-      "level2_formula": "Đánh giá từng mệnh đề độc lập: xét tính chính xác về mặt kĩ thuật và chuẩn SGK Tin học 12.",
-      "level3_steps": "Kiểm tra từng ý a, b, c, d: đối chiếu vai trò của switch/router/access point, cơ chế truyền tin TCP/IP và hệ thống DNS."
-    },
-    "explanation": "Kết luận: a) Sai; b) Sai; c) Đúng; d) Sai. Bóc tách từ Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive) theo phần gạch chân.",
     "sourceDocId": "1Yo6Xv10GDg34dMR4tNP13L_nTCn0Je9Q",
     "sourceDocTitle": "Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive)"
   },
@@ -34671,13 +32935,13 @@ export const INITIAL_QUESTIONS: Question[] = [
         "content": "Modem quang."
       }
     ],
-    "correctAnswer": "C",
+    "correctAnswer": "A",
     "hints": {
       "level1_concept": "Nhớ lại chức năng của các thiết bị mạng thông dụng: Hub, Switch, Router, Modem, Access Point và phạm vi mạng LAN/WAN/WLAN.",
       "level2_formula": "Đối chiếu từng lựa chọn với vai trò thật của thiết bị: Switch chuyển theo MAC, Router định tuyến theo IP, Modem điều chế/giải điều chế tín hiệu.",
       "level3_steps": "Loại trừ phương án sai về phạm vi mạng, tầng OSI hoặc chức năng thiết bị, rồi chọn phương án khớp nhất với giả thiết đề bài."
     },
-    "explanation": "Đáp án đúng: C. Câu hỏi bóc tách từ tài liệu \"CD3-Một số thiết bị Mạng thông dụng.docx (Google Drive)\", đáp án lấy theo phần gạch chân trong đề.",
+    "explanation": "Đáp án đúng là A. \"Hệ thống chuyển mạch của mạng điện thoại công cộng\" là mạng chuyển mạch công cộng PSTN — modem quay số (dial-up) quay số qua tổng đài để nối hai máy tính. Modem ADSL nối qua DSLAM, không qua chuyển mạch điện thoại. Đáp án gốc trong đề gạch chân C là sai khóa.",
     "sourceDocId": "194sTkPkdn29NAle3x3ScPFIcT4JZf2mk",
     "sourceDocTitle": "CD3-Một số thiết bị Mạng thông dụng.docx (Google Drive)"
   },
@@ -35281,7 +33545,7 @@ export const INITIAL_QUESTIONS: Question[] = [
     "chapterName": "Chủ đề 2: Mạng máy tính và Internet (Tuần 8 – 10)",
     "difficulty": "NhanBiet",
     "type": "multiple_choice",
-    "content": "Thiết bị mạng có khả năng tạo WLAN (Wireless Local Area Netwwork - mạng không dây nội bộ), được sử dụng để kết nối các thiết bị không dây vào mạng LAN hoặc mạng không dây được gọi là",
+    "content": "Thiết bị mạng có khả năng tạo WLAN (Wireless Local Area Network - mạng không dây nội bộ), được sử dụng để kết nối các thiết bị không dây vào mạng LAN hoặc mạng không dây được gọi là",
     "options": [
       {
         "id": "A",
@@ -35626,7 +33890,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       },
       {
         "id": "C",
-        "content": "iCoud."
+        "content": "iCloud."
       },
       {
         "id": "D",
@@ -35926,7 +34190,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       },
       {
         "id": "D",
-        "content": "Thẻ nhớ, US B."
+        "content": "Thẻ nhớ, USB."
       }
     ],
     "correctAnswer": "C",
@@ -37394,7 +35658,7 @@ export const INITIAL_QUESTIONS: Question[] = [
     "options": [
       {
         "id": "A",
-        "content": "Microsoft Ege"
+        "content": "Microsoft Edge"
       },
       {
         "id": "B",
@@ -37402,7 +35666,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       },
       {
         "id": "C",
-        "content": "Netcape"
+        "content": "Netscape"
       },
       {
         "id": "D",
@@ -38419,43 +36683,6 @@ export const INITIAL_QUESTIONS: Question[] = [
     "sourceDocTitle": "CD3-Một số thiết bị Mạng thông dụng.docx (Google Drive)"
   },
   {
-    "id": "Q-TIN-CD3-MC-108",
-    "subjectId": "tin-hoc-12",
-    "topicId": "tin-cd3-thiet-bi-mang",
-    "topicName": "Bài 3: Một số thiết bị Mạng thông dụng",
-    "chapterName": "Chủ đề 2: Mạng máy tính và Internet (Tuần 8 – 10)",
-    "difficulty": "ThongHieu",
-    "type": "multiple_choice",
-    "content": "Điều nào sau đây là SAI?",
-    "options": [
-      {
-        "id": "A",
-        "content": "Switch có thể thay được hub trong mọi trường hợp."
-      },
-      {
-        "id": "B",
-        "content": "Switch chỉ có thể thay thế cho hub khi số thiết bị mạng lớn hay tần suất sử dụng mạng cao."
-      },
-      {
-        "id": "C",
-        "content": "Trong mạng gia đình có ít thiết bị, không cần dùng switch."
-      },
-      {
-        "id": "D",
-        "content": "Hub không thể thay thế cho switch trong mọi trường hợp."
-      }
-    ],
-    "correctAnswer": "A",
-    "hints": {
-      "level1_concept": "Nhớ lại chức năng của các thiết bị mạng thông dụng: Hub, Switch, Router, Modem, Access Point và phạm vi mạng LAN/WAN/WLAN.",
-      "level2_formula": "Đối chiếu từng lựa chọn với vai trò thật của thiết bị: Switch chuyển theo MAC, Router định tuyến theo IP, Modem điều chế/giải điều chế tín hiệu.",
-      "level3_steps": "Loại trừ phương án sai về phạm vi mạng, tầng OSI hoặc chức năng thiết bị, rồi chọn phương án khớp nhất với giả thiết đề bài."
-    },
-    "explanation": "Đáp án đúng: A. Câu hỏi bóc tách từ tài liệu \"CD3-Một số thiết bị Mạng thông dụng.docx (Google Drive)\", đáp án lấy theo phần gạch chân trong đề.",
-    "sourceDocId": "194sTkPkdn29NAle3x3ScPFIcT4JZf2mk",
-    "sourceDocTitle": "CD3-Một số thiết bị Mạng thông dụng.docx (Google Drive)"
-  },
-  {
     "id": "Q-TIN-CD3-MC-109",
     "subjectId": "tin-hoc-12",
     "topicId": "tin-cd3-thiet-bi-mang",
@@ -39182,7 +37409,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       },
       {
         "id": "D",
-        "content": "NF C."
+        "content": "NFC."
       }
     ],
     "correctAnswer": "A",
@@ -39330,7 +37557,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       },
       {
         "id": "D",
-        "content": "Kết nối thiết bị di động qua cáp US B."
+        "content": "Kết nối thiết bị di động qua cáp USB."
       }
     ],
     "correctAnswer": "B",
@@ -39735,7 +37962,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       },
       {
         "id": "B",
-        "content": "Sever"
+        "content": "Server"
       },
       {
         "id": "C",
@@ -39746,13 +37973,13 @@ export const INITIAL_QUESTIONS: Question[] = [
         "content": "Switch"
       }
     ],
-    "correctAnswer": "C",
+    "correctAnswer": "A",
     "hints": {
       "level1_concept": "Nhớ lại chức năng của các thiết bị mạng thông dụng: Hub, Switch, Router, Modem, Access Point và phạm vi mạng LAN/WAN/WLAN.",
       "level2_formula": "Đối chiếu từng lựa chọn với vai trò thật của thiết bị: Switch chuyển theo MAC, Router định tuyến theo IP, Modem điều chế/giải điều chế tín hiệu.",
       "level3_steps": "Loại trừ phương án sai về phạm vi mạng, tầng OSI hoặc chức năng thiết bị, rồi chọn phương án khớp nhất với giả thiết đề bài."
     },
-    "explanation": "Đáp án đúng: C. Câu hỏi bóc tách từ tài liệu \"CD3-Một số thiết bị Mạng thông dụng.docx (Google Drive)\", đáp án lấy theo phần gạch chân trong đề.",
+    "explanation": "Đáp án đúng là A. Ảnh trong đề là router Wi-Fi TP-Link Archer AC1200 (3 ăng-ten, nhãn \"AC1200\" ở mặt trước), không phải modem. Đáp án gốc trong đề gạch chân C là sai khóa.",
     "sourceDocId": "194sTkPkdn29NAle3x3ScPFIcT4JZf2mk",
     "sourceDocTitle": "CD3-Một số thiết bị Mạng thông dụng.docx (Google Drive)"
   },
@@ -39891,16 +38118,16 @@ export const INITIAL_QUESTIONS: Question[] = [
       },
       {
         "id": "D",
-        "content": "Sever và Switch"
+        "content": "Server và Switch"
       }
     ],
-    "correctAnswer": "C",
+    "correctAnswer": "B",
     "hints": {
       "level1_concept": "Nhớ lại chức năng của các thiết bị mạng thông dụng: Hub, Switch, Router, Modem, Access Point và phạm vi mạng LAN/WAN/WLAN.",
       "level2_formula": "Đối chiếu từng lựa chọn với vai trò thật của thiết bị: Switch chuyển theo MAC, Router định tuyến theo IP, Modem điều chế/giải điều chế tín hiệu.",
       "level3_steps": "Loại trừ phương án sai về phạm vi mạng, tầng OSI hoặc chức năng thiết bị, rồi chọn phương án khớp nhất với giả thiết đề bài."
     },
-    "explanation": "Đáp án đúng: C. Câu hỏi bóc tách từ tài liệu \"CD3-Một số thiết bị Mạng thông dụng.docx (Google Drive)\", đáp án lấy theo phần gạch chân trong đề.",
+    "explanation": "Đáp án đúng là B. Cáp mạng là môi trường truyền dẫn thụ động, không có \"hoạt động\" nào tương tự switch. Access Point và switch đều là thiết bị chủ động kết nối/chuyển tiếp thiết bị vào mạng (một qua sóng Wi-Fi, một qua cáp). Đáp án gốc trong đề gạch chân C là sai khóa.",
     "sourceDocId": "194sTkPkdn29NAle3x3ScPFIcT4JZf2mk",
     "sourceDocTitle": "CD3-Một số thiết bị Mạng thông dụng.docx (Google Drive)"
   },
@@ -40163,6 +38390,16 @@ export const INITIAL_QUESTIONS: Question[] = [
         "id": "d",
         "content": "Lập sơ đồ kết nối mạng là không cần thiết trong quá trình thiết kế mạng.",
         "correctAnswer": false
+      },
+      {
+        "id": "e",
+        "content": "Mạng có dây có thể đặt cáp đến bất kì vị trí và không gian nào.",
+        "correctAnswer": false
+      },
+      {
+        "id": "f",
+        "content": "Trong quá trình truyền dữ liệu Router dùng địa chỉ IP còn Switch dùng địa chỉ MAC.",
+        "correctAnswer": true
       }
     ],
     "hints": {
@@ -40170,7 +38407,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Xét từng mệnh đề a, b, c, d: phát biểu tuyệt đối hoặc nhầm chức năng thiết bị thường là Sai.",
       "level3_steps": "Đối chiếu từng ý với kiến thức Bài 3 (thiết bị mạng thông dụng) để đánh dấu Đúng hoặc Sai."
     },
-    "explanation": "Đáp án chi tiết từng mệnh đề:\n- Ý a) : Đúng\n- Ý b) : Sai\n- Ý c) : Đúng\n- Ý d) : Sai",
+    "explanation": "Đáp án chi tiết từng mệnh đề:\n- Ý a) : Đúng\n- Ý b) : Sai\n- Ý c) : Đúng\n- Ý d) : Sai\n- Ý e) : Sai\n- Ý f) : Đúng",
     "sourceDocId": "194sTkPkdn29NAle3x3ScPFIcT4JZf2mk",
     "sourceDocTitle": "CD3-Một số thiết bị Mạng thông dụng.docx (Google Drive)",
     "id": "Q-TIN-CD3-TF-154"
@@ -40476,7 +38713,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       },
       {
         "id": "c",
-        "content": "Tích vào ô Share this folĐểr và chọn Permissions.",
+        "content": "Tích vào ô Share this folder và chọn Permissions.",
         "correctAnswer": true
       },
       {
@@ -40641,7 +38878,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       },
       {
         "id": "d",
-        "content": "Kết nối mạng LAN giúp truy cấp Internet nhanh hơn.",
+        "content": "Kết nối mạng LAN giúp truy cập Internet nhanh hơn.",
         "correctAnswer": false
       }
     ],
@@ -40722,7 +38959,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       {
         "id": "d",
         "content": "Muốn kết nối thiết bị di động vào LAN bằng một trạm thu phát Wi-Fi được bảo mật, ta cần gõ đúng mật khẩu của trạm thu phát Wi-Fi đó.",
-        "correctAnswer": false
+        "correctAnswer": true
       }
     ],
     "hints": {
@@ -40730,7 +38967,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Xét từng mệnh đề a, b, c, d: phát biểu tuyệt đối hoặc nhầm chức năng thiết bị thường là Sai.",
       "level3_steps": "Đối chiếu từng ý với kiến thức Bài 3 (thiết bị mạng thông dụng) để đánh dấu Đúng hoặc Sai."
     },
-    "explanation": "Đáp án chi tiết từng mệnh đề:\n- Ý a) : Đúng\n- Ý b) : Sai\n- Ý c) : Sai\n- Ý d) : Sai",
+    "explanation": "Đáp án chi tiết từng mệnh đề:\n- Ý a) : Đúng\n- Ý b) : Sai\n- Ý c) : Sai\n- Ý d) : Đúng (Trạm Wi-Fi có bảo mật thì bắt buộc phải gõ đúng mật khẩu mới kết nối được — cùng ý này ở TF-163 và TF-175 đều chấm Đúng. Đáp án gốc trong đề ghi Sai là sai khóa.)",
     "sourceDocId": "194sTkPkdn29NAle3x3ScPFIcT4JZf2mk",
     "sourceDocTitle": "CD3-Một số thiết bị Mạng thông dụng.docx (Google Drive)",
     "id": "Q-TIN-CD3-TF-168"
@@ -40787,7 +39024,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       {
         "id": "a",
         "content": "Mạng máy tính chỉ bao gồm các thiết bị có dây được kết nối với nhau để truyền dữ liệu và trao đổi thông tin.",
-        "correctAnswer": true
+        "correctAnswer": false
       },
       {
         "id": "b",
@@ -40810,7 +39047,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Xét từng mệnh đề a, b, c, d: phát biểu tuyệt đối hoặc nhầm chức năng thiết bị thường là Sai.",
       "level3_steps": "Đối chiếu từng ý với kiến thức Bài 3 (thiết bị mạng thông dụng) để đánh dấu Đúng hoặc Sai."
     },
-    "explanation": "Đáp án chi tiết từng mệnh đề:\n- Ý a) : Đúng\n- Ý b) : Đúng\n- Ý c) : Sai\n- Ý d) : Đúng",
+    "explanation": "Đáp án chi tiết từng mệnh đề:\n- Ý a) : Sai (Chữ \"chỉ\" làm phát biểu sai: mạng máy tính gồm cả thiết bị có dây và không dây (Wi-Fi, Bluetooth…). Đáp án gốc trong đề ghi Đúng là sai khóa.)\n- Ý b) : Đúng\n- Ý c) : Sai\n- Ý d) : Đúng",
     "sourceDocId": "194sTkPkdn29NAle3x3ScPFIcT4JZf2mk",
     "sourceDocTitle": "CD3-Một số thiết bị Mạng thông dụng.docx (Google Drive)",
     "id": "Q-TIN-CD3-TF-170"
@@ -40962,7 +39199,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       },
       {
         "id": "c",
-        "content": "Các máy tính ở các phòng khác nhau có thể chia sẽ tệp với nhau qua mạng LAN.",
+        "content": "Các máy tính ở các phòng khác nhau có thể chia sẻ tệp với nhau qua mạng LAN.",
         "correctAnswer": true
       },
       {
@@ -40980,46 +39217,6 @@ export const INITIAL_QUESTIONS: Question[] = [
     "sourceDocId": "194sTkPkdn29NAle3x3ScPFIcT4JZf2mk",
     "sourceDocTitle": "CD3-Một số thiết bị Mạng thông dụng.docx (Google Drive)",
     "id": "Q-TIN-CD3-TF-174"
-  },
-  {
-    "subjectId": "tin-hoc-12",
-    "topicId": "tin-cd3-thiet-bi-mang",
-    "topicName": "Bài 3: Một số thiết bị Mạng thông dụng",
-    "chapterName": "Chủ đề 2: Mạng máy tính và Internet (Tuần 8 – 10)",
-    "difficulty": "ThongHieu",
-    "type": "true_false",
-    "content": "Các phát biểu sau về mạng không dây có tính đúng đắn như thế nào?",
-    "tfItems": [
-      {
-        "id": "a",
-        "content": "Wi-Fi là chữ viết tắt của cụm từ Wireless Fidelity.",
-        "correctAnswer": true
-      },
-      {
-        "id": "b",
-        "content": "Hầu hết các máy tính để bàn đều có sẵn khả năng kết nối Wi-Fi như máy tính xách tay hay điện thoại thông minh.",
-        "correctAnswer": false
-      },
-      {
-        "id": "c",
-        "content": "Để máy tính trong LAN có thể giao tiếp với Internet thì chỉ cần cắm cáp mạng UTP vào cổng RJ45 của máy tính.",
-        "correctAnswer": false
-      },
-      {
-        "id": "d",
-        "content": "Muốn kết nối thiết bị di động vào LAN bằng một trạm thu phát Wi-Fi được bảo mật, ta cần gõ đúng mật khẩu của trạm thu phát Wi-Fi đó",
-        "correctAnswer": true
-      }
-    ],
-    "hints": {
-      "level1_concept": "Xác định đúng chức năng Hub, Switch, Router, Modem, Access Point và đặc điểm đường truyền hữu tuyến/vô tuyến.",
-      "level2_formula": "Xét từng mệnh đề a, b, c, d: phát biểu tuyệt đối hoặc nhầm chức năng thiết bị thường là Sai.",
-      "level3_steps": "Đối chiếu từng ý với kiến thức Bài 3 (thiết bị mạng thông dụng) để đánh dấu Đúng hoặc Sai."
-    },
-    "explanation": "Đáp án chi tiết từng mệnh đề:\n- Ý a) : Đúng\n- Ý b) : Sai\n- Ý c) : Sai\n- Ý d) : Đúng",
-    "sourceDocId": "194sTkPkdn29NAle3x3ScPFIcT4JZf2mk",
-    "sourceDocTitle": "CD3-Một số thiết bị Mạng thông dụng.docx (Google Drive)",
-    "id": "Q-TIN-CD3-TF-175"
   },
   {
     "subjectId": "tin-hoc-12",
@@ -41078,7 +39275,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       {
         "id": "b",
         "content": "Sử dụng Switch để điều chế và giải điều chế các tín hiệu số và các tín hiệu tương tự.",
-        "correctAnswer": true
+        "correctAnswer": false
       },
       {
         "id": "c",
@@ -41096,7 +39293,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Xét từng mệnh đề a, b, c, d: phát biểu tuyệt đối hoặc nhầm chức năng thiết bị thường là Sai.",
       "level3_steps": "Đối chiếu từng ý với kiến thức Bài 3 (thiết bị mạng thông dụng) để đánh dấu Đúng hoặc Sai."
     },
-    "explanation": "Đáp án chi tiết từng mệnh đề:\n- Ý a) : Sai\n- Ý b) : Đúng\n- Ý c) : Sai\n- Ý d) : Đúng",
+    "explanation": "Đáp án chi tiết từng mệnh đề:\n- Ý a) : Sai\n- Ý b) : Sai (Điều chế/giải điều chế tín hiệu số ↔ tương tự là nhiệm vụ của Modem, không phải Switch. Đáp án gốc trong đề ghi Đúng là sai khóa.)\n- Ý c) : Sai\n- Ý d) : Đúng",
     "sourceDocId": "194sTkPkdn29NAle3x3ScPFIcT4JZf2mk",
     "sourceDocTitle": "CD3-Một số thiết bị Mạng thông dụng.docx (Google Drive)",
     "id": "Q-TIN-CD3-TF-177"
@@ -41167,7 +39364,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       },
       {
         "id": "d",
-        "content": "Có thể sử dụng Blutooth hoặc kết nối gần NFC để kết nối 2 laptop truyền dữ liệu cho nhau.",
+        "content": "Có thể sử dụng Bluetooth hoặc kết nối gần NFC để kết nối 2 laptop truyền dữ liệu cho nhau.",
         "correctAnswer": true
       }
     ],
@@ -41248,7 +39445,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       {
         "id": "d",
         "content": "Hệ thống máy tính trong phòng thực hành có thể khai thác để tổ chức thi IOE qua Internet",
-        "correctAnswer": true
+        "correctAnswer": false
       }
     ],
     "hints": {
@@ -41256,7 +39453,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Xét từng mệnh đề a, b, c, d: phát biểu tuyệt đối hoặc nhầm chức năng thiết bị thường là Sai.",
       "level3_steps": "Đối chiếu từng ý với kiến thức Bài 3 (thiết bị mạng thông dụng) để đánh dấu Đúng hoặc Sai."
     },
-    "explanation": "Đáp án chi tiết từng mệnh đề:\n- Ý a) : Sai\n- Ý b) : Đúng\n- Ý c) : Đúng\n- Ý d) : Đúng",
+    "explanation": "Đáp án chi tiết từng mệnh đề:\n- Ý a) : Sai\n- Ý b) : Đúng\n- Ý c) : Đúng\n- Ý d) : Sai (Mâu thuẫn ngay với giả thiết của chính đề: máy phòng thực hành không gửi được dữ liệu ra ngoài thì không thể thi IOE trực tuyến qua Internet. Đáp án gốc trong đề ghi Đúng là sai khóa.)",
     "sourceDocId": "194sTkPkdn29NAle3x3ScPFIcT4JZf2mk",
     "sourceDocTitle": "CD3-Một số thiết bị Mạng thông dụng.docx (Google Drive)",
     "id": "Q-TIN-CD3-TF-181"
@@ -41402,7 +39599,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       },
       {
         "id": "c",
-        "content": "Sử dụng mạng Wi-fĩ để truyền dữ liệu sẽ nhanh hơn sử dụng cáp xoắn đôi.",
+        "content": "Sử dụng mạng Wi-Fi để truyền dữ liệu sẽ nhanh hơn sử dụng cáp xoắn đôi.",
         "correctAnswer": false
       },
       {
@@ -41447,7 +39644,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       },
       {
         "id": "d",
-        "content": "Vùng phủ sóng của Wi-fĩ phụ thuộc vào kích thước phòng lắp đặt thiết bị phát sóng.",
+        "content": "Vùng phủ sóng của Wi-Fi phụ thuộc vào kích thước phòng lắp đặt thiết bị phát sóng.",
         "correctAnswer": false
       }
     ],
@@ -41500,52 +39697,6 @@ export const INITIAL_QUESTIONS: Question[] = [
     "sourceDocId": "194sTkPkdn29NAle3x3ScPFIcT4JZf2mk",
     "sourceDocTitle": "CD3-Một số thiết bị Mạng thông dụng.docx (Google Drive)",
     "id": "Q-TIN-CD3-TF-187"
-  },
-  {
-    "subjectId": "tin-hoc-12",
-    "topicId": "tin-cd3-thiet-bi-mang",
-    "topicName": "Bài 3: Một số thiết bị Mạng thông dụng",
-    "chapterName": "Chủ đề 2: Mạng máy tính và Internet (Tuần 8 – 10)",
-    "difficulty": "ThongHieu",
-    "type": "true_false",
-    "content": "Trong một trường học có 01 phòng máy, mỗi phòng máy sẽ có 30 máy tính được thiết kế mạng theo mô hình như sau Ghi chú: PM: Phòng máy MT: Máy tính Sau đây là một số nhận xét về phương án thiết kế mạng trên.",
-    "images": [
-      {
-        "src": "/images/cd3/tf-188-so-do-3-phong-may.png",
-        "alt": "Sơ đồ mạng trường học: Internet, Router, Switch và ba phòng máy PM1, PM2, PM3, mỗi phòng một Switch và 30 máy tính"
-      }
-    ],
-    "tfItems": [
-      {
-        "id": "a",
-        "content": "Máy tính ở các phòng máy có thể truy cập Internet.",
-        "correctAnswer": true
-      },
-      {
-        "id": "b",
-        "content": "Các máy tính trong mỗi phòng máy được kết nối thành một mạng LAN.",
-        "correctAnswer": true
-      },
-      {
-        "id": "c",
-        "content": "Các máy tính ở các phòng khác nhau có thể chia sẻ tệp với nhau qua mạng LAN.",
-        "correctAnswer": true
-      },
-      {
-        "id": "d",
-        "content": "Có thể thay thế các Switch bằng Hub ở các phòng máy mà vẫn đạt được hiệu quả kết nối tương đương",
-        "correctAnswer": false
-      }
-    ],
-    "hints": {
-      "level1_concept": "Xác định đúng chức năng Hub, Switch, Router, Modem, Access Point và đặc điểm đường truyền hữu tuyến/vô tuyến.",
-      "level2_formula": "Xét từng mệnh đề a, b, c, d: phát biểu tuyệt đối hoặc nhầm chức năng thiết bị thường là Sai.",
-      "level3_steps": "Đối chiếu từng ý với kiến thức Bài 3 (thiết bị mạng thông dụng) để đánh dấu Đúng hoặc Sai."
-    },
-    "explanation": "Đáp án chi tiết từng mệnh đề:\n- Ý a) : Đúng\n- Ý b) : Đúng\n- Ý c) : Đúng\n- Ý d) : Sai",
-    "sourceDocId": "194sTkPkdn29NAle3x3ScPFIcT4JZf2mk",
-    "sourceDocTitle": "CD3-Một số thiết bị Mạng thông dụng.docx (Google Drive)",
-    "id": "Q-TIN-CD3-TF-188"
   },
   {
     "subjectId": "tin-hoc-12",

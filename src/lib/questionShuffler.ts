@@ -1,7 +1,7 @@
 import { Question, TrueFalseItem } from "@/types";
 
 const MC_KEYS: ("A" | "B" | "C" | "D")[] = ["A", "B", "C", "D"];
-const TF_KEYS: ("a" | "b" | "c" | "d")[] = ["a", "b", "c", "d"];
+const TF_KEYS: ("a" | "b" | "c" | "d" | "e" | "f")[] = ["a", "b", "c", "d", "e", "f"];
 
 /**
  * Thuật toán xáo trộn ngẫu nhiên Fisher-Yates chuẩn xác
@@ -111,7 +111,7 @@ export function shuffleQuestionOptions(question: Question): Question {
     const shuffledItems = shuffleArray(question.tfItems);
     const reindexedItems: TrueFalseItem[] = shuffledItems.map((item, idx) => ({
       ...item,
-      id: (TF_KEYS[idx] || item.id) as "a" | "b" | "c" | "d",
+      id: (TF_KEYS[idx] || item.id) as "a" | "b" | "c" | "d" | "e" | "f",
     }));
 
     // Đổi nhãn "Ý a)" trong lời giải theo vị trí mới của từng ý,
