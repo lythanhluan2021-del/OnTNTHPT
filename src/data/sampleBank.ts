@@ -9935,7 +9935,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       },
       {
         "id": "B",
-        "content": "Cài đặt phần cứng và phần mềm cho hệ thống mạng."
+        "content": "Phát triển phần mềm ứng dụng cho người dùng cuối."
       },
       {
         "id": "C",
@@ -9943,7 +9943,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       },
       {
         "id": "D",
-        "content": "Phân tích và xác định nhu cầu về hệ thống thông tin của tổ chức."
+        "content": "Thiết kế đồ họa quảng cáo cho tổ chức."
       }
     ],
     "correctAnswer": "A",
@@ -14227,13 +14227,13 @@ export const INITIAL_QUESTIONS: Question[] = [
         "content": "Tạo, sửa và xóa các bộ quan hệ. Bảo mật và quyền truy nhập."
       }
     ],
-    "correctAnswer": "A",
+    "correctAnswer": "C",
     "hints": {
       "level1_concept": "Nắm vững các khái niệm cơ bản về Hệ CSDL quan hệ: Bảng, Khóa chính, Khóa ngoài, Ràng buộc toàn vẹn và Ngôn ngữ truy vấn SQL.",
       "level2_formula": "Xác định mục đích bài toán (định nghĩa, cấu trúc bảng, khóa liên kết, hoặc cú pháp câu lệnh SELECT/JOIN/WHERE) để loại trừ phương án sai.",
-      "level3_steps": "Đối chiếu các phương án A, B, C, D với quy tắc chuẩn trong CSDL quan hệ để chọn đáp án đúng: A."
+      "level3_steps": "Đối chiếu các phương án A, B, C, D với quy tắc chuẩn trong CSDL quan hệ để chọn đáp án đúng: C."
     },
-    "explanation": "Đáp án đúng là A. Theo bài học Chuyên đề 11F: Tạo, sửa và xóa cấu trúc quan hệ. Bảo mật và quyền truy nhập.",
+    "explanation": "Đáp án đúng là C. Theo bài học Chuyên đề 11F: Tạo, sửa và xóa cấu trúc quan hệ. Thêm cột, sửa cột và xoá cột",
     "sourceDocTitle": "Chuyên đề 11F - GIỚI THIỆU CÁC HỆ CSDL.docx (Google Drive)"
   },
   {
@@ -14392,19 +14392,19 @@ export const INITIAL_QUESTIONS: Question[] = [
     "options": [
       {
         "id": "A",
-        "content": "Phép toán tập hợp trong mệnh đề WHERE bao gồm các phép đại số quan hệ"
+        "content": "Biểu thức điều kiện trong mệnh đề WHERE bao gồm các phép đại số quan hệ"
       },
       {
         "id": "B",
-        "content": "Phép toán tập hợp trong mệnh đề WHERE bao gồm các phép số học và các phép so sánh"
+        "content": "Biểu thức điều kiện trong mệnh đề WHERE bao gồm các phép số học và các phép so sánh"
       },
       {
         "id": "C",
-        "content": "Phép toán tập hợp trong mệnh đề WHERE bao gồm các phép so sánh."
+        "content": "Biểu thức điều kiện trong mệnh đề WHERE bao gồm các phép so sánh."
       },
       {
         "id": "D",
-        "content": "Phép toán tập hợp trong mệnh đề WHERE bao gồm biểu thức đại số"
+        "content": "Biểu thức điều kiện trong mệnh đề WHERE bao gồm biểu thức đại số"
       }
     ],
     "correctAnswer": "B",
@@ -14413,7 +14413,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Xác định mục đích bài toán (định nghĩa, cấu trúc bảng, khóa liên kết, hoặc cú pháp câu lệnh SELECT/JOIN/WHERE) để loại trừ phương án sai.",
       "level3_steps": "Đối chiếu các phương án A, B, C, D với quy tắc chuẩn trong CSDL quan hệ để chọn đáp án đúng: B."
     },
-    "explanation": "Đáp án đúng là B. Theo bài học Chuyên đề 11F: Phép toán tập hợp trong mệnh đề WHERE bao gồm các phép số học và các phép so sánh",
+    "explanation": "Đáp án đúng là B. Theo bài học Chuyên đề 11F: Biểu thức điều kiện trong mệnh đề WHERE bao gồm các phép số học và các phép so sánh",
     "sourceDocTitle": "Chuyên đề 11F - GIỚI THIỆU CÁC HỆ CSDL.docx (Google Drive)"
   },
   {
@@ -16728,7 +16728,7 @@ export const INITIAL_QUESTIONS: Question[] = [
     "chapterName": "Chủ đề 6: Cơ sở dữ liệu quan hệ (Tuần 26 – 29)",
     "difficulty": "VanDung",
     "type": "true_false",
-    "content": "Cho CSDL của một hiệu thuốc với 3 bảng có cấu trúc sau đây:\n- `BENHNHAN (MaHD, TenBN, DiaChi)`: lưu thông tin mã hóa đơn, tên bệnh nhân và địa chỉ của bệnh nhân\n- `HOADON (MaHD, MaBN, NgayBan)`: lưu thông tin mã hóa đơn, mã bệnh nhân và ngày bán\n- `THUOCBAN (MaHD, TenThuoc, SoLuong, DonGia, ThanhTien)`: lưu thông tin mã hóa đơn, tên thuốc, số lượng, đơn giá và thành tiền\nMột bạn học sinh có ý kiến về việc sử dụng phần mềm khai thác cơ sở dữ liệu trên như sau:",
+    "content": "Cho CSDL của một hiệu thuốc với 3 bảng có cấu trúc sau đây:\n- `BENHNHAN (MaBN, TenBN, DiaChi)`: lưu thông tin mã bệnh nhân, tên bệnh nhân và địa chỉ của bệnh nhân\n- `HOADON (MaHD, MaBN, NgayBan)`: lưu thông tin mã hóa đơn, mã bệnh nhân và ngày bán\n- `THUOCBAN (MaHD, TenThuoc, SoLuong, DonGia, ThanhTien)`: lưu thông tin mã hóa đơn, tên thuốc, số lượng, đơn giá và thành tiền\nMột bạn học sinh có ý kiến về việc sử dụng phần mềm khai thác cơ sở dữ liệu trên như sau:",
     "hints": {
       "level1_concept": "Nắm vững lý thuyết thiết kế mô hình CSDL quan hệ: khóa chính, khóa ngoài, liên kết bảng 1-n, biểu mẫu Form, truy vấn SQL và phân biệt hệ CSDL tập trung vs phân tán.",
       "level2_formula": "Phân tích cấu trúc các bảng dữ liệu, trường khóa liên kết và logic câu lệnh/phát biểu trong bài toán.",
@@ -17359,7 +17359,7 @@ export const INITIAL_QUESTIONS: Question[] = [
     "chapterName": "Chủ đề 1: Giới thiệu Trí tuệ nhân tạo (Tuần 7)",
     "difficulty": "NhanBiet",
     "type": "multiple_choice",
-    "content": "Robot hình người đầu tiên trên thế giới được tích hợp một loạt ứng dụng AI là",
+    "content": "Robot hình người được tích hợp một loạt ứng dụng AI là",
     "options": [
       {
         "id": "A",
@@ -17396,7 +17396,7 @@ export const INITIAL_QUESTIONS: Question[] = [
     "chapterName": "Chủ đề 1: Giới thiệu Trí tuệ nhân tạo (Tuần 7)",
     "difficulty": "NhanBiet",
     "type": "multiple_choice",
-    "content": "Robot hình người đầu tiên trên thế giới được tích hợp một loạt ứng dụng AI do hãng nào sản xuất?",
+    "content": "Robot hình người Asimo được tích hợp một loạt ứng dụng AI do hãng nào sản xuất?",
     "options": [
       {
         "id": "A",
@@ -17655,7 +17655,7 @@ export const INITIAL_QUESTIONS: Question[] = [
     "chapterName": "Chủ đề 1: Giới thiệu Trí tuệ nhân tạo (Tuần 7)",
     "difficulty": "NhanBiet",
     "type": "multiple_choice",
-    "content": "Robot đầu tiên trên thế giới được tích hợp ứng dụng AI do hãng nào sản xuất?",
+    "content": "Robot hình người Asimo được tích hợp ứng dụng AI do hãng nào sản xuất?",
     "options": [
       {
         "id": "A",
@@ -20291,43 +20291,7 @@ export const INITIAL_QUESTIONS: Question[] = [
     "sourceDocId": "1Gvs7Qdapo7gM6fx-8OSRjJ8fPbFUltZ7",
     "sourceDocTitle": "Chuyên đề 12A. Giới thiệu trí tuệ nhân tạo (Google Drive)"
   },
-  {
-    "id": "Q-TIN-12B-MC-001",
-    "subjectId": "tin-hoc-12",
-    "topicId": "tin-cd3-thiet-bi-mang",
-    "topicName": "Bài 3: Một số thiết bị Mạng thông dụng",
-    "chapterName": "Chủ đề 2: Mạng máy tính và Internet (Tuần 8 – 10)",
-    "difficulty": "ThongHieu",
-    "type": "multiple_choice",
-    "content": "Lợi ích nào sau đây là quan trọng nhất của mạng xã hội là gì?",
-    "options": [
-      {
-        "id": "A",
-        "content": "Cập nhật tin tức và xu hướng nhanh nhất; kết nối với nhiều người."
-      },
-      {
-        "id": "B",
-        "content": "Học hỏi những kỹ năng khác nhau; chia sẻ các bức ảnh và kỷ niệm."
-      },
-      {
-        "id": "C",
-        "content": "Tìm hiểu về các chủ đề mới; chơi các trò chơi."
-      },
-      {
-        "id": "D",
-        "content": "Tham gia các cộng đồng và mở rộng cơ hội nghề nghiệp."
-      }
-    ],
-    "correctAnswer": "A",
-    "hints": {
-      "level1_concept": "Nhớ lại chức năng của các thiết bị mạng thông dụng: Hub, Switch, Router, Modem, Access Point và phạm vi mạng LAN/WAN/WLAN.",
-      "level2_formula": "Đối chiếu từng lựa chọn với vai trò thật của thiết bị: Switch chuyển theo MAC, Router định tuyến theo IP, Modem điều chế/giải điều chế tín hiệu.",
-      "level3_steps": "Loại trừ phương án sai về phạm vi mạng, tầng OSI hoặc chức năng thiết bị, rồi chọn phương án khớp nhất với giả thiết đề bài."
-    },
-    "explanation": "Đáp án đúng: A. Câu hỏi bóc tách từ tài liệu \"Chuyên đề 12B. Kết nối mạng (Google Drive)\", đáp án lấy theo phần gạch chân / đáp án trong đề.",
-    "sourceDocId": "1z1po2n3jrSVv-yrsBSr1fJIxubNiM_mr",
-    "sourceDocTitle": "Chuyên đề 12B. Kết nối mạng (Google Drive)"
-  },
+
   {
     "id": "Q-TIN-12B-MC-002",
     "subjectId": "tin-hoc-12",
@@ -25290,7 +25254,7 @@ export const INITIAL_QUESTIONS: Question[] = [
     "chapterName": "Chủ đề 2: Mạng máy tính và Internet (Tuần 8 – 10)",
     "difficulty": "ThongHieu",
     "type": "multiple_choice",
-    "content": "Trong mô hình OSI, tầng nào chịu trách nhiệm phân chia và đóng gói dữ liệu thành các gói tin?",
+    "content": "Trong mô hình OSI, tầng nào chịu trách nhiệm phân chia dữ liệu thành các đoạn (segment) và lắp ráp lại theo đúng thứ tự tại đích đến?",
     "options": [
       {
         "id": "A",
@@ -27841,7 +27805,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       },
       {
         "id": "b",
-        "content": "Mạng WLAN bắt buộc phải có Router để các thiết bị kết nối với nhau. WLAN có thể hoạt động với Access Point, không nhất thiết phải có Router nếu chỉ dùng nội bộ.",
+        "content": "Mạng WLAN bắt buộc phải có Router để các thiết bị kết nối với nhau.",
         "correctAnswer": false
       },
       {
@@ -28193,6 +28157,12 @@ export const INITIAL_QUESTIONS: Question[] = [
     "difficulty": "VanDung",
     "type": "true_false",
     "content": "Câu 32. Trong một trường học có 03 phòng máy, mỗi phòng máy sẽ có 30 máy tính được thiết kế mạng theo mô hình như sau: Ghi chú: PM: Phòng máy MT: Máy tính Sau đây là một số nhận xét về phương án thiết kế mạng trên.",
+    "images": [
+      {
+        "src": "/images/bai4/tf-031.png",
+        "alt": "Sơ đồ mạng trường học: Internet → Router → Switch → 3 phòng máy"
+      }
+    ],
     "tfItems": [
       {
         "id": "a",
@@ -28273,6 +28243,12 @@ export const INITIAL_QUESTIONS: Question[] = [
     "difficulty": "VanDung",
     "type": "true_false",
     "content": "Câu 34. Hệ thống mạng trong thư viện của một trường học được lắp đặt 02 Access Point để hỗ trợ truy cập Internet không dây và 20 chiếc máy tính được kết nối với 01 Server của thư viện để hỗ trợ tra cứu thông tin tài liệu (Server và các máy tính không kết nối Internet). Hệ thống được lắp đặt như sơ đồ sau đây. Ghi chú: MT: Máy tính Sau đây là một số nhận xét về phương án thiết kế mạng trên.",
+    "images": [
+      {
+        "src": "/images/bai4/tf-033.png",
+        "alt": "Sơ đồ mạng thư viện: Internet → Router → AP1/AP2; Server → Switch → máy tính"
+      }
+    ],
     "tfItems": [
       {
         "id": "a",
@@ -28313,6 +28289,12 @@ export const INITIAL_QUESTIONS: Question[] = [
     "difficulty": "VanDung",
     "type": "true_false",
     "content": "Câu 35. Hệ thống mạng tại một căn hộ được thiết lập như sơ đồ sau đây. Các kết nối sử dụng dây cáp Ethernet. Sau đây là một số nhận xét về phương án thiết kế mạng trên.",
+    "images": [
+      {
+        "src": "/images/bai4/tf-034.png",
+        "alt": "Sơ đồ mạng căn hộ: Internet → Router → Switch → Máy in, Máy tính 1, Access Point, Máy tính 2"
+      }
+    ],
     "tfItems": [
       {
         "id": "a",
@@ -28356,7 +28338,7 @@ export const INITIAL_QUESTIONS: Question[] = [
     "tfItems": [
       {
         "id": "a",
-        "content": "Wi-Fi là thiết bị kết nối không dây trong mạng cục bộ.",
+        "content": "Access Point là thiết bị kết nối không dây trong mạng cục bộ.",
         "correctAnswer": true
       },
       {
@@ -28411,7 +28393,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       },
       {
         "id": "d",
-        "content": "Giao thức TCP sử dụng số thứ tự và cơ chế sử dụng tạm thời để sắp xếp lại các gói tin.",
+        "content": "Giao thức TCP sử dụng số thứ tự và bộ đệm tạm thời để sắp xếp lại các gói tin.",
         "correctAnswer": true
       }
     ],
@@ -29743,7 +29725,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       },
       {
         "id": "B",
-        "content": "Chỉnh sửa mã HTML trong các tệp .html"
+        "content": "Chỉnh sửa trực tiếp trong trình chỉnh sửa của Mobirise (nhấn vào nội dung rồi gõ)"
       },
       {
         "id": "C",
@@ -29761,7 +29743,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Nhớ lại kiến thức về cấu trúc trang web và phần mềm tạo website trực quan. Loại trừ các phương án sai về kỹ thuật hoặc không phù hợp với ngữ cảnh.",
       "level3_steps": "Đối chiếu từng lựa chọn: xem xét định nghĩa và thao tác chuẩn xác trong Chuyên đề 12E để chọn đáp án đúng."
     },
-    "explanation": "**Đáp án đúng: B**\n\nChỉnh sửa mã HTML trong các tệp .html\n\n*Giải thích chi tiết*: Theo nội dung Chuyên đề 12E (Thực hành phần mềm tạo trang web), kiến thức này nằm trong phần hướng dẫn tạo trang web trực quan bằng phần mềm (Mobirise / Google Sites). Phương án B mô tả chính xác nhất nguyên lí và thao tác chuẩn xác.",
+    "explanation": "**Đáp án đúng: B**\n\nChỉnh sửa trực tiếp trong trình chỉnh sửa của Mobirise (nhấn vào nội dung rồi gõ)\n\n*Giải thích chi tiết*: Theo nội dung Chuyên đề 12E (Thực hành phần mềm tạo trang web), kiến thức này nằm trong phần hướng dẫn tạo trang web trực quan bằng phần mềm (Mobirise / Google Sites). Phương án B mô tả chính xác nhất nguyên lí và thao tác chuẩn xác.",
     "sourceDocId": "1xB2B3HCvk32TGfYitSygKHHjhLF_S2OA",
     "sourceDocTitle": "Chuyên đề 12E. Thực hành phần mềm tạo trang web.docx (Google Drive)"
   },
@@ -30179,7 +30161,7 @@ export const INITIAL_QUESTIONS: Question[] = [
     "topicName": "Chuyên đề 12E: Thực hành phần mềm tạo trang web",
     "chapterName": "Chủ đề 4: Tạo trang web với phần mềm và HTML/CSS (Tuần 12 – 20)",
     "type": "multiple_choice",
-    "content": "Phát biểu nào sau đây nêu đúng công việc đầu tiên khi tạo một trang web?",
+    "content": "Khi tạo thêm một trang mới trong dự án website đã có, công việc đầu tiên là gì?",
     "options": [
       {
         "id": "A",
@@ -31400,7 +31382,7 @@ export const INITIAL_QUESTIONS: Question[] = [
     "topicName": "Chuyên đề 12E: Thực hành phần mềm tạo trang web",
     "chapterName": "Chủ đề 4: Tạo trang web với phần mềm và HTML/CSS (Tuần 12 – 20)",
     "type": "multiple_choice",
-    "content": "Thuộc tính nào được sử dụng để thêm tiêu đề cho bảng trong HTML?",
+    "content": "Thẻ nào được sử dụng để thêm tiêu đề cho bảng trong HTML?",
     "options": [
       {
         "id": "A",
@@ -38719,7 +38701,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       {
         "id": "d",
         "content": "Đặt tên chia sẻ cho ổ cứng.",
-        "correctAnswer": false
+        "correctAnswer": true
       }
     ],
     "hints": {
@@ -38727,7 +38709,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Xét từng mệnh đề a, b, c, d: phát biểu tuyệt đối hoặc nhầm chức năng thiết bị thường là Sai.",
       "level3_steps": "Đối chiếu từng ý với kiến thức Bài 3 (thiết bị mạng thông dụng) để đánh dấu Đúng hoặc Sai."
     },
-    "explanation": "Đáp án chi tiết từng mệnh đề:\n- Ý a) : Đúng\n- Ý b) : Đúng\n- Ý c) : Đúng\n- Ý d) : Sai",
+    "explanation": "Đáp án chi tiết từng mệnh đề:\n- Ý a) : Đúng\n- Ý b) : Đúng\n- Ý c) : Đúng\n- Ý d) : Đúng",
     "sourceDocId": "194sTkPkdn29NAle3x3ScPFIcT4JZf2mk",
     "sourceDocTitle": "CD3-Một số thiết bị Mạng thông dụng.docx (Google Drive)",
     "id": "Q-TIN-CD3-TF-162"
@@ -39811,7 +39793,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       },
       {
         "id": "c",
-        "content": "Hub sẽ phù hợp hơn so với Switch trong trường hợp mạng có ít thiết bị.",
+        "content": "Có thể dùng Hub thay cho Switch trong trường hợp mạng có ít thiết bị",
         "correctAnswer": true
       },
       {
