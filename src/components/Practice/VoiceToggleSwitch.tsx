@@ -42,8 +42,7 @@ export const VoiceToggleSwitch: React.FC<VoiceToggleSwitchProps> = ({
     soundManager.playClick();
     const nextState = ttsManager.toggleEnabled();
     if (nextState && currentQuestionText) {
-      const prefix = questionNumber ? `Câu số ${questionNumber}` : undefined;
-      ttsManager.speakQuestion(currentQuestionText, prefix);
+      ttsManager.speakQuestion(currentQuestionText);
     }
   };
 
@@ -51,8 +50,7 @@ export const VoiceToggleSwitch: React.FC<VoiceToggleSwitchProps> = ({
     soundManager.playClick();
     ttsManager.setGender(gender);
     if (ttsState.isSpeaking && currentQuestionText) {
-      const prefix = questionNumber ? `Câu số ${questionNumber}` : undefined;
-      ttsManager.speakQuestion(currentQuestionText, prefix);
+      ttsManager.speakQuestion(currentQuestionText);
     }
   };
 
@@ -61,8 +59,7 @@ export const VoiceToggleSwitch: React.FC<VoiceToggleSwitchProps> = ({
     if (ttsState.isSpeaking) {
       ttsManager.stop();
     } else if (currentQuestionText) {
-      const prefix = questionNumber ? `Câu số ${questionNumber}` : undefined;
-      ttsManager.speakQuestion(currentQuestionText, prefix);
+      ttsManager.speakQuestion(currentQuestionText);
     }
   };
 
@@ -94,8 +91,7 @@ export const VoiceToggleSwitch: React.FC<VoiceToggleSwitchProps> = ({
     if (keySavedTimer.current) clearTimeout(keySavedTimer.current);
     keySavedTimer.current = setTimeout(() => setKeySavedFlash(false), 5000);
     if (currentQuestionText) {
-      const prefix = questionNumber ? `Câu số ${questionNumber}` : undefined;
-      ttsManager.speakQuestion(currentQuestionText, prefix);
+      ttsManager.speakQuestion(currentQuestionText);
     }
   };
 

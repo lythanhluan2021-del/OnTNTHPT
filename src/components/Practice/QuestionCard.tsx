@@ -179,7 +179,7 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
     if (ttsManager.getState().isEnabled && !hasAnswered && question?.content) {
       // Bắt đầu đọc câu hỏi sau 25ms
       const timer = setTimeout(() => {
-        ttsManager.speakQuestion(buildQuestionSpeechText(question), `Câu ${currentIndex + 1}`);
+        ttsManager.speakQuestion(buildQuestionSpeechText(question));
       }, 25);
 
       // TẢI TRƯỚC: sau 60ms, tải ngầm câu tiếp theo (N + 1) để khi học sinh
@@ -189,7 +189,7 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
       let prefetchTimer: NodeJS.Timeout | null = null;
       if (nextQuestionContent) {
         prefetchTimer = setTimeout(() => {
-          ttsManager.prefetchQuestion(nextQuestionContent, `Câu ${currentIndex + 2}`);
+          ttsManager.prefetchQuestion(nextQuestionContent);
         }, 60);
       }
 

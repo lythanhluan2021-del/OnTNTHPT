@@ -46,7 +46,10 @@ async function callGeminiApi(
   model: string,
   apiKey: string,
   systemInstruction: string,
-  userMessage: string
+  userMessage: string,
+  // Độ dài tối thiểu của phản hồi (mặc định 25 ký tự để bắt câu trả lời cụt).
+  // Chế độ kiểm tra kết nối truyền 0 để miễn kiểm tra (model có thể chỉ trả "OK").
+  minLength: number = 25
 ): Promise<string> {
   const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
 
@@ -99,7 +102,8 @@ async function callGeminiApi(
         .trim();
 
       // Đảm bảo không trả về mẩu câu cụt ngắn bất thường
-      if (!text || text.length < 25) {
+      // (minLength = 0 nghĩa là miễn kiểm tra — dùng cho chế độ kiểm tra kết nối).
+      if (!text || text.length < minLength) {
         throw new Error("Gemini trả về phản hồi chưa hoàn chỉnh hoặc bị ngắt quãng.");
       }
 
@@ -130,7 +134,8 @@ async function callGeminiWithFallback(
   preferredModel: string,
   apiKey: string,
   systemInstruction: string,
-  userMessage: string
+  userMessage: string,
+  minLength: number = 25
 ): Promise<{ text: string; modelUsed: string }> {
   const normalizedPreferred =
     LEGACY_MODEL_ALIASES[preferredModel?.trim()] || preferredModel?.trim() || DEFAULT_TEXT_MODEL;
@@ -143,7 +148,7 @@ async function callGeminiWithFallback(
 
   for (const model of candidateModels) {
     try {
-      const text = await callGeminiApi(model, apiKey, systemInstruction, userMessage);
+      const text = await callGeminiApi(model, apiKey, systemInstruction, userMessage, minLength);
       return { text, modelUsed: model };
     } catch (err: any) {
       lastError = err;
@@ -212,10 +217,10 @@ export async function POST(req: NextRequest) {
           model,
           apiKey,
           "Bạn là trợ lý kiểm tra kết nối API.",
-          // Yêu cầu câu trả lời đủ dài: callGeminiApi từ chối phản hồi dưới 25 ký tự
-          // (model thường chỉ trả "Kết nối thành công!" ~19 ký tự cho câu lệnh xác nhận ngắn),
-          // nên phải yêu cầu câu đầy đủ, có nội dung rõ ràng.
-          "Hãy phản hồi bằng tiếng Việt một câu đầy đủ xác nhận kết nối thành công, nêu rõ bạn là trợ lý AI và đã sẵn sàng hỗ trợ học sinh ôn thi."
+          // Yêu cầu câu trả lời đủ dài để xác nhận rõ ràng; đồng thời miễn kiểm tra
+          // độ dài tối thiểu (minLength = 0) vì model có thể chỉ trả "OK" hoặc câu rất ngắn.
+          "Hãy phản hồi bằng tiếng Việt một câu đầy đủ xác nhận kết nối thành công, nêu rõ bạn là trợ lý AI và đã sẵn sàng hỗ trợ học sinh ôn thi.",
+          0
         );
         return NextResponse.json({
           success: true,
@@ -330,7 +335,11 @@ NGUYÊN TẮC SƯ PHẠM CỐT LÕI (BẮT BUỘC TUÂN THỦ):
 ${optionsText}
 - Đáp án tham khảo: ${referenceAnswer} (ĐÂY LÀ CHÂN LÝ THAM KHẢO, BẠN TUYỆT ĐỐI KHÔNG ĐƯỢC TIẾT LỘ CHO HỌC SINH BIẾT — với câu Đúng/Sai, không được nói trực tiếp ý nào Đúng hay Sai)
 - Phương án học sinh đã chọn: ${selectedOption || "Chưa chọn"} (Kết quả: ${isCorrect ? "Đúng" : isCorrect === false ? "Sai" : "Chưa chấm"})
-- Lý thuyết sách giáo khoa tham khảo: ${question.hints?.level1_concept || ""}
+- Lý thuyết sách giáo khoa tham khảo (gợi ý 3 tầng trong ngân hàng — NGUỒN CHÍNH, Gemini chỉ diễn giải thêm, không bịa kiến thức ngoài 3 tầng này):
+  • Tầng 1 (khái niệm cốt lõi): ${question.hints?.level1_concept || ""}
+  • Tầng 2 (công thức/cách tiếp cận): ${question.hints?.level2_formula || ""}
+  • Tầng 3 (dẫn dắt từng bước, không nêu kết quả): ${question.hints?.level3_steps || ""}
+- Lời giải chi tiết trong ngân hàng (chỉ để tutor tham khảo cách lập luận, TUYỆT ĐỐI không đọc nguyên văn hay tiết lộ đáp án cho học sinh): ${question.explanation || ""}
 ${historyText ? `\nLỊCH SỬ TRAO ĐỔI GẦN ĐÂY (để nhớ ngữ cảnh, đừng lặp lại câu đã nói):\n${historyText}` : ""}
 
 YÊU CẦU CỦA HỌC SINH:

@@ -488,6 +488,9 @@ class TTSManager {
   // Hàng đợi TTS phía client: tối đa 2 request /api/tts đồng thời.
   private prefetchAbortController: AbortController | null = null;
   private activeTtsRequests = 0;
+  // Tải trước bị hoãn lại khi câu hiện tại đang tải (xem prefetchQuestion):
+  // tự chạy ngay khi hàng đợi rỗng, thay vì tranh suất với câu đang đọc.
+  private pendingPrefetch: { rawContent: string; questionPrefix?: string } | null = null;
 
   constructor() {
     if (typeof window !== "undefined") {
@@ -985,8 +988,10 @@ class TTSManager {
   /**
    * Gọi /api/tts qua "hàng đợi" tối đa 2 request đồng thời.
    * - Đọc câu hiện tại (isPrefetch=false): luôn được gửi (ưu tiên cao nhất).
-   * - Tải trước (isPrefetch=true): bỏ qua nếu đã có 2 request đang chạy
-   *   (prefetch chỉ là tối ưu, bỏ qua không ảnh hưởng trải nghiệm).
+   * - Tải trước (isPrefetch=true): bỏ qua nếu đang có BẤT KỲ request nào chạy
+   *   (câu hiện tại đang tải) — key chung chỉ 3 lượt/phút, 2 request song song
+   *   dễ bị 429 rồi thử lại, làm chậm chính câu học sinh đang nghe. Lần tải
+   *   trước bị hoãn sẽ tự chạy khi hàng đợi rỗng (xem pendingPrefetch).
    * Trả null khi prefetch bị bỏ qua vì quá tải.
    */
   private async postTts(
@@ -994,7 +999,7 @@ class TTSManager {
     signal: AbortSignal | undefined,
     isPrefetch: boolean
   ): Promise<Response | null> {
-    if (isPrefetch && this.activeTtsRequests >= 2) return null;
+    if (isPrefetch && this.activeTtsRequests >= 1) return null;
     this.activeTtsRequests++;
     try {
       return await fetch("/api/tts", {
@@ -1005,6 +1010,13 @@ class TTSManager {
       });
     } finally {
       this.activeTtsRequests--;
+      // Hàng đợi vừa rỗng mà có lần tải trước đang chờ -> chạy nó ngay để
+      // câu tiếp theo vẫn được chuẩn bị sẵn, nhưng không tranh với câu hiện tại.
+      if (this.activeTtsRequests === 0 && this.pendingPrefetch) {
+        const pending = this.pendingPrefetch;
+        this.pendingPrefetch = null;
+        void this.prefetchQuestion(pending.rawContent, pending.questionPrefix);
+      }
     }
   }
 
@@ -1020,6 +1032,8 @@ class TTSManager {
     }
     // Hủy tải trước câu cũ để nhường suất cho câu đang đọc
     this.abortPrefetch();
+    // Bắt đầu đọc câu mới thì lần tải trước đang chờ của câu cũ không còn ý nghĩa.
+    this.pendingPrefetch = null;
 
     this.stop();
     this.errorMessageState = null;
@@ -1301,8 +1315,18 @@ class TTSManager {
     const cacheKey = `${activeVoice.id}_${this.speed}_${this.getGeminiStyle()}_${fullText}`;
     if (this.audioCache.has(cacheKey)) return;
 
+    // Lần tải trước mới nhất thắng lần cũ đang chờ (học sinh đã chuyển câu khác).
+    this.pendingPrefetch = null;
+
+    // Nếu câu hiện tại đang tải, HOÃN tải trước lại thay vì gửi song song:
+    // 2 request cùng lúc vào key chung (3 lượt/phút) dễ bị 429 + thử lại, làm
+    // chậm chính câu đang nghe. Lần hoãn này tự chạy khi hàng đợi rỗng.
+    if (this.activeTtsRequests > 0) {
+      this.pendingPrefetch = { rawContent, questionPrefix };
+      return;
+    }
+
     // Chỉ 1 prefetch chạy tại 1 thời điểm: hủy request tải trước cũ khi chuyển câu nhanh.
-    // Nếu đã có 2 request TTS đang chạy (câu hiện tại + 1 tải trước), bỏ qua lần này.
     this.abortPrefetch();
     const prefetchController = new AbortController();
     this.prefetchAbortController = prefetchController;
