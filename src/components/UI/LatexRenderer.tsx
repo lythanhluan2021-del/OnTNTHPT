@@ -117,9 +117,13 @@ export const LatexRenderer: React.FC<LatexRendererProps> = ({
       return stash(`<strong class="font-bold text-slate-900 dark:text-white">${inner}</strong>`);
     });
 
-    // 5.3 Italic markdown: *...*
-    text = text.replace(/(^|[^*])\*([^*\n]+)\*/g, (_, prefix, inner) => {
-      return `${prefix}${stash(`<em class="italic text-slate-800 dark:text-slate-200">${inner}</em>`)}`;
+    // 5.3 Italic markdown: *...* — chỉ khi dấu * đứng tách riêng: mở sau đầu
+    // chuỗi/khoảng trắng/dấu mở và đóng trước khoảng trắng/dấu đóng/cuối chuỗi.
+    // Dấu * dính giữa chữ/số (phép nhân trong code, vd R*R, 3*3) KHÔNG phải
+    // in nghiêng — giữ nguyên để công thức Python hiển thị đúng (PY-48, PY-49).
+    // Tiêu đề tiếng Anh dạng *...* đứng riêng dòng vẫn in nghiêng như cũ.
+    text = text.replace(/(?<![\p{L}\p{N}_*])\*([^*\n]+?)\*(?![\p{L}\p{N}_*])/gu, (_, inner) => {
+      return stash(`<em class="italic text-slate-800 dark:text-slate-200">${inner}</em>`);
     });
 
     // 6. Tự động nhận diện ký hiệu số mũ dạng X^2, R^2, x^n khi không ở trong KaTeX
