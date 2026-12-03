@@ -19786,8 +19786,8 @@ export const INITIAL_QUESTIONS: Question[] = [
     "tfItems": [
       {
         "id": "a",
-        "content": "Robot Asimo của hãng Tesla là robot hình người đầu tiên trên thế giới được tích hợp một loạt ứng dụng AI như tự động điều khiển, nhận dạng hình ảnh, nhận dạng tiếng nói.",
-        "correctAnswer": false
+        "content": "Robot Asimo của hãng Honda là robot hình người được tích hợp một loạt ứng dụng AI như tự động điều khiển, nhận dạng hình ảnh, nhận dạng tiếng nói.",
+        "correctAnswer": true
       },
       {
         "id": "b",
@@ -19810,7 +19810,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Đọc kỹ từng mệnh đề a), b), c), d), phân tích tính chính xác về mốc lịch sử, phân loại (AI hẹp/AI tổng quát) và các ứng dụng thực tế.",
       "level3_steps": "Đối chiếu nội dung phát biểu với chuẩn kiến thức Chuyên đề 12A để xác định Đúng hoặc Sai cho từng ý."
     },
-    "explanation": "Đáp án chi tiết từng mệnh đề:\n- Ý a) : Sai\n- Ý b) : Đúng\n- Ý c) : Sai\n- Ý d) : Đúng",
+    "explanation": "Đáp án chi tiết từng mệnh đề:\n- Ý a) : Đúng\n- Ý b) : Đúng\n- Ý c) : Sai\n- Ý d) : Đúng",
     "sourceDocId": "1Gvs7Qdapo7gM6fx-8OSRjJ8fPbFUltZ7",
     "sourceDocTitle": "Chuyên đề 12A. Giới thiệu trí tuệ nhân tạo (Google Drive)"
   },
@@ -19906,8 +19906,8 @@ export const INITIAL_QUESTIONS: Question[] = [
     "tfItems": [
       {
         "id": "a",
-        "content": "Robot Asimo của hãng Tesla là robot hình người đầu tiên trên thế giới được tích hợp một loạt ứng dụng AI như tự động điều khiển, nhận dạng hình ảnh, nhận dạng tiếng nói.",
-        "correctAnswer": false
+        "content": "Robot Asimo của hãng Honda là robot hình người được tích hợp một loạt ứng dụng AI như tự động điều khiển, nhận dạng hình ảnh, nhận dạng tiếng nói.",
+        "correctAnswer": true
       },
       {
         "id": "b",
@@ -19930,7 +19930,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Đọc kỹ từng mệnh đề a), b), c), d), phân tích tính chính xác về mốc lịch sử, phân loại (AI hẹp/AI tổng quát) và các ứng dụng thực tế.",
       "level3_steps": "Đối chiếu nội dung phát biểu với chuẩn kiến thức Chuyên đề 12A để xác định Đúng hoặc Sai cho từng ý."
     },
-    "explanation": "Đáp án chi tiết từng mệnh đề:\n- Ý a) : Sai\n- Ý b) : Sai\n- Ý c) : Đúng\n- Ý d) : Đúng",
+    "explanation": "Đáp án chi tiết từng mệnh đề:\n- Ý a) : Đúng\n- Ý b) : Sai\n- Ý c) : Đúng\n- Ý d) : Đúng",
     "sourceDocId": "1Gvs7Qdapo7gM6fx-8OSRjJ8fPbFUltZ7",
     "sourceDocTitle": "Chuyên đề 12A. Giới thiệu trí tuệ nhân tạo (Google Drive)"
   },
