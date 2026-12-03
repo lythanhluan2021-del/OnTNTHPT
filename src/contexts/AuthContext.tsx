@@ -37,6 +37,22 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       if (savedUser) {
         const parsed: User = JSON.parse(savedUser);
         setUser(parsed);
+        // Ghi nhận lần mở app này như một lần đăng nhập (chỉ khi lần ghi trước
+        // đã quá 5 phút): phiên khôi phục không gọi /api/auth/login nên nếu
+        // không ping, trang Quản trị mãi chỉ thấy mốc đăng nhập đầu tiên của
+        // học sinh dù em vẫn vào học mỗi ngày.
+        try {
+          const lastSeen = parsed.lastLoginAt || 0;
+          if (parsed.id && Date.now() - lastSeen > 5 * 60 * 1000) {
+            fetch("/api/auth/ping", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ userId: parsed.id }),
+            }).catch(() => {});
+          }
+        } catch {
+          // Bỏ qua lặng lẽ: ping chỉ để cập nhật mốc thời gian, không chặn học sinh
+        }
       }
     } catch (e) {
       console.error("Lỗi khôi phục phiên đăng nhập:", e);

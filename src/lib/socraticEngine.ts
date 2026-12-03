@@ -6,12 +6,17 @@ import { Question } from "../types";
  */
 export function sanitizeTutorResponse(
   rawText: string,
-  question: Question
+  question: Question,
+  // Chế độ giải thích trực tiếp (học sinh vừa trả lời sai, màn hình đã hiện
+  // đáp án đúng): được phép nêu thẳng phương án đúng nên BỎ QUA quy tắc chặn
+  // tiết lộ đáp án (mục 1–2); vẫn giữ quy tắc chặn phán quyết từng ý TF (mục 3).
+  opts?: { allowRevealAnswer?: boolean }
 ): string {
   let text = rawText;
+  const allowRevealAnswer = opts?.allowRevealAnswer === true;
 
   // 1. Chặn các cụm từ chỉ định trực tiếp phương án đúng (nếu có correctAnswer)
-  if (question.correctAnswer) {
+  if (question.correctAnswer && !allowRevealAnswer) {
     const forbiddenPatterns = [
       new RegExp(`(chọn|đáp án là|kết quả là|chính là|đáp án đúng là)\\s*(${question.correctAnswer})`, "gi"),
       new RegExp(`phương án\\s*${question.correctAnswer}\\s*là đúng`, "gi"),
@@ -29,7 +34,7 @@ export function sanitizeTutorResponse(
   }
 
   // 2. Chặn nội dung chính xác của đáp án đúng nếu xuất hiện trần trụi
-  if (question.options && question.correctAnswer) {
+  if (question.options && question.correctAnswer && !allowRevealAnswer) {
     const correctOption = question.options.find(
       (opt) => opt.id === question.correctAnswer
     );

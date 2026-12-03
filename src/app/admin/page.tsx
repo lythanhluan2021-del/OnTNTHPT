@@ -2093,6 +2093,47 @@ export default function AdminDashboardPage() {
             </div>
           )}
 
+          {/* Đăng nhập gần đây: 10 lần đăng nhập mới nhất + số em đang online (cập nhật mỗi 25 giây) */}
+          {overview?.recentLogins && (
+            <div className="bg-[#e6ecf5] p-4 rounded-neu shadow-neu-flat border border-white/60">
+              <h3 className="text-sm font-black text-slate-800 flex items-center gap-2">
+                <Clock className="w-4 h-4 text-emerald-600" />
+                Đăng nhập gần đây
+                <span className="ml-1 px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-extrabold text-[10px]">
+                  {students.filter((s) => s.activityStatus === "online").length} em đang online
+                </span>
+              </h3>
+              <p className="text-[11px] text-slate-500 font-medium mt-0.5">
+                10 lần đăng nhập mới nhất — gồm cả tài khoản Google. Mở app cũng được tính là một lần đăng nhập.
+              </p>
+              {overview.recentLogins.length > 0 ? (
+                <ul className="mt-3 space-y-1.5">
+                  {overview.recentLogins.map((l) => (
+                    <li
+                      key={l.username}
+                      className="flex items-center justify-between gap-2 text-xs bg-white/60 rounded-neu-xs px-3 py-1.5 border border-white/60"
+                    >
+                      <span className="font-bold text-slate-800">
+                        {l.fullName}{" "}
+                        <span className="font-medium text-slate-500">
+                          ({l.username} • {l.className})
+                        </span>
+                      </span>
+                      <span className="font-bold text-slate-600 whitespace-nowrap">
+                        {new Date(l.lastLoginAt).toLocaleString("vi-VN")}
+                        {l.authProvider === "google" ? " 🌐" : ""}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p className="mt-3 text-xs text-slate-400 font-medium">
+                  Chưa ghi nhận lượt đăng nhập nào.
+                </p>
+              )}
+            </div>
+          )}
+
 <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
               <thead className="bg-slate-200/60 text-slate-600 uppercase font-bold text-[10px] tracking-wider border-b border-slate-300">
@@ -2105,6 +2146,7 @@ export default function AdminDashboardPage() {
                   <th className="py-3 px-3 text-center">Tỷ Lệ Đúng</th>
                   <th className="py-3 px-3 text-center">Điểm Dự Kiến</th>
                   <th className="py-3 px-3 text-center">Hoạt Động</th>
+                  <th className="py-3 px-3 text-center">Đăng Nhập Gần Nhất</th>
                   <th className="py-3 px-3">Chủ Đề Còn Yếu</th>
                   <th className="py-3 px-3 text-center">Trạng Thái</th>
                   <th className="py-3 px-3 text-right">Thao Tác</th>
@@ -2272,7 +2314,7 @@ export default function AdminDashboardPage() {
                           {st.activityStatus === "online" ? (
                             <span
                               className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-extrabold text-[10px]"
-                              title={st.lastActiveAt ? `Làm bài gần nhất: ${new Date(st.lastActiveAt).toLocaleString("vi-VN")}` : "Chưa từng làm bài"}
+                              title={`${st.lastLoginAt ? `Đăng nhập: ${new Date(st.lastLoginAt).toLocaleString("vi-VN")}` : "Chưa đăng nhập"}${st.lastActiveAt ? ` • Làm bài gần nhất: ${new Date(st.lastActiveAt).toLocaleString("vi-VN")}` : ""}`}
                             >
                               <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
                               Đang học
@@ -2280,7 +2322,7 @@ export default function AdminDashboardPage() {
                           ) : st.activityStatus === "recent" ? (
                             <span
                               className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 font-extrabold text-[10px]"
-                              title={st.lastActiveAt ? `Làm bài gần nhất: ${new Date(st.lastActiveAt).toLocaleString("vi-VN")}` : "Chưa từng làm bài"}
+                              title={`${st.lastLoginAt ? `Đăng nhập: ${new Date(st.lastLoginAt).toLocaleString("vi-VN")}` : "Chưa đăng nhập"}${st.lastActiveAt ? ` • Làm bài gần nhất: ${new Date(st.lastActiveAt).toLocaleString("vi-VN")}` : ""}`}
                             >
                               <span className="w-1.5 h-1.5 rounded-full bg-amber-500" />
                               Vừa học
@@ -2288,11 +2330,31 @@ export default function AdminDashboardPage() {
                           ) : (
                             <span
                               className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-slate-200 text-slate-600 font-bold text-[10px]"
-                              title={st.lastActiveAt ? `Làm bài gần nhất: ${new Date(st.lastActiveAt).toLocaleString("vi-VN")}` : "Chưa từng làm bài"}
+                              title={`${st.lastLoginAt ? `Đăng nhập: ${new Date(st.lastLoginAt).toLocaleString("vi-VN")}` : "Chưa đăng nhập"}${st.lastActiveAt ? ` • Làm bài gần nhất: ${new Date(st.lastActiveAt).toLocaleString("vi-VN")}` : ""}`}
                             >
                               <span className="w-1.5 h-1.5 rounded-full bg-slate-400" />
                               Không hoạt động
                             </span>
+                          )}
+                        </td>
+
+                        {/* Đăng nhập gần nhất: giờ lastLoginAt để thầy thấy ai vừa vào lớp */}
+                        <td className="py-3 px-3 text-center whitespace-nowrap">
+                          {st.lastLoginAt ? (
+                            <span
+                              className="font-bold text-slate-700"
+                              title={`Đăng nhập: ${new Date(st.lastLoginAt).toLocaleString("vi-VN")}${st.authProvider === "google" ? " (Google)" : ""}`}
+                            >
+                              {new Date(st.lastLoginAt).toLocaleString("vi-VN", {
+                                day: "2-digit",
+                                month: "2-digit",
+                                hour: "2-digit",
+                                minute: "2-digit",
+                              })}
+                              {st.authProvider === "google" ? " 🌐" : ""}
+                            </span>
+                          ) : (
+                            <span className="text-slate-400">—</span>
                           )}
                         </td>
 

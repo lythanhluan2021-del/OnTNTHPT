@@ -200,7 +200,10 @@ async function streamGeminiOnce(
   systemInstruction: string,
   userMessage: string,
   question: Question,
-  onDelta: (text: string) => void
+  onDelta: (text: string) => void,
+  // Chế độ giải thích trực tiếp: được nêu thẳng đáp án nên lọc an toàn bỏ qua
+  // quy tắc chặn tiết lộ đáp án (xem sanitizeTutorResponse).
+  allowRevealAnswer: boolean = false
 ): Promise<{ modelUsed: string; raw: string }> {
   const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:streamGenerateContent?alt=sse&key=${apiKey}`;
   const promptText = `HƯỚNG DẪN HỆ THỐNG:\n${systemInstruction}\n\n---\n\n${userMessage}`;
@@ -252,7 +255,7 @@ async function streamGeminiOnce(
           .join("");
         if (!delta) continue;
         raw += delta;
-        const safe = sanitizeTutorResponse(raw, question);
+        const safe = sanitizeTutorResponse(raw, question, { allowRevealAnswer });
         const emitUpTo = Math.max(emitted.length, safe.length - STREAM_HOLDBACK);
         if (emitUpTo > emitted.length) {
           onDelta(safe.slice(emitted.length, emitUpTo));
@@ -264,7 +267,7 @@ async function streamGeminiOnce(
     reader.releaseLock();
   }
   // Đẩy nốt phần còn lại sau khi lọc toàn bộ.
-  const finalSafe = sanitizeTutorResponse(raw, question);
+  const finalSafe = sanitizeTutorResponse(raw, question, { allowRevealAnswer });
   if (finalSafe.length > emitted.length) {
     onDelta(finalSafe.slice(emitted.length));
   }
@@ -282,6 +285,7 @@ function streamSocraticResponse(args: {
   model: string;
   systemInstruction: string;
   userMessage: string;
+  allowRevealAnswer: boolean;
 }): Response {
   const {
     question,
@@ -293,6 +297,7 @@ function streamSocraticResponse(args: {
     model,
     systemInstruction,
     userMessage,
+    allowRevealAnswer,
   } = args;
   const stream = new ReadableStream({
     async start(controller) {
@@ -320,13 +325,14 @@ function streamSocraticResponse(args: {
                 (d) => {
                   emittedAny = true;
                   send({ delta: d });
-                }
+                },
+                allowRevealAnswer
               );
               send({
                 done: true,
                 modelUsed: result.modelUsed,
                 engine: "gemini",
-                fullText: sanitizeTutorResponse(result.raw, question),
+                fullText: sanitizeTutorResponse(result.raw, question, { allowRevealAnswer }),
               });
               done = true;
               break;
@@ -370,7 +376,7 @@ function streamSocraticResponse(args: {
             selectedOption,
             isCorrect
           );
-          const safeFallback = sanitizeTutorResponse(fallbackText, question);
+          const safeFallback = sanitizeTutorResponse(fallbackText, question, { allowRevealAnswer });
           send({ delta: safeFallback });
           send({
             done: true,
@@ -516,7 +522,10 @@ export async function POST(req: NextRequest) {
         selectedOption,
         isCorrect
       );
-      const safeFallback = sanitizeTutorResponse(rawFallback, question);
+      // Chế độ giải thích trực tiếp (trắc nghiệm trả lời sai): được nêu thẳng đáp án.
+      const allowRevealAnswer =
+        question.type !== "true_false" && isCorrect === false && !!selectedOption;
+      const safeFallback = sanitizeTutorResponse(rawFallback, question, { allowRevealAnswer });
       return NextResponse.json({
         success: true,
         response: safeFallback,
@@ -545,7 +554,22 @@ export async function POST(req: NextRequest) {
           .join("; ")
       : question.correctAnswer || "Chưa cung cấp";
 
-    const systemInstruction = `Bạn là Trợ lý Sino AI đồng hành ôn thi Tốt nghiệp THPT môn Tin học (Chương trình GDPT 2018).
+    // CHẾ ĐỘ GIẢI THÍCH TRỰC TIẾP (thầy chốt 22:24 ngày 03/12/2026): học sinh
+    // vừa trả lời SAI một câu trắc nghiệm — màn hình đã hiện rõ phương án đúng
+    // (xanh) và phương án em chọn (đỏ) nên được phép nêu thẳng đáp án; trả lời
+    // tối đa 2–3 dòng để em biết ngay chỗ sai khi bấm "Vì sao sai?". Không áp
+    // dụng cho câu Đúng/Sai (phân tích từng ý vẫn theo lối gợi mở cũ).
+    const isDirectExplanation = !isTF && isCorrect === false && !!selectedOption;
+
+    const systemInstruction = isDirectExplanation
+      ? `Bạn là Trợ lý Sino AI đồng hành ôn thi Tốt nghiệp THPT môn Tin học (Chương trình GDPT 2018).
+
+CHẾ ĐỘ GIẢI THÍCH TRỰC TIẾP (học sinh VỪA TRẢ LỜI SAI — màn hình đã hiện rõ phương án đúng màu xanh và phương án em chọn màu đỏ, nên được phép nêu thẳng đáp án):
+1. Trả lời CỰC KỲ NGẮN GỌN: tối đa 2–3 dòng, mỗi dòng 1 câu ngắn.
+2. Dòng 1: nêu thẳng vì sao phương án em chọn SAI (chỉ ra đúng điểm sai trong phát biểu đó).
+3. Dòng 2: nêu phương án đúng là gì và vì sao đúng (1 câu ngắn).
+4. Không hỏi ngược, không gợi mở 3 ý, không chào hỏi rườm rà. Định dạng Markdown in đậm (**từ khóa**).`
+      : `Bạn là Trợ lý Sino AI đồng hành ôn thi Tốt nghiệp THPT môn Tin học (Chương trình GDPT 2018).
 
 NGUYÊN TẮC SƯ PHẠM CỐT LÕI (BẮT BUỘC TUÂN THỦ):
 1. TUYỆT ĐỐI KHÔNG TIẾT LỘ ĐÁP ÁN ĐÚNG TRỰC TIẾP (không nói "hãy chọn C", "đáp án là C").
@@ -561,19 +585,19 @@ NGUYÊN TẮC SƯ PHẠM CỐT LÕI (BẮT BUỘC TUÂN THỦ):
 - Chuyên đề: ${question.chapterName || question.topicName}
 - ${isTF ? "Các ý Đúng/Sai:" : "Các phương án:"}
 ${optionsText}
-- Đáp án tham khảo: ${referenceAnswer} (ĐÂY LÀ CHÂN LÝ THAM KHẢO, BẠN TUYỆT ĐỐI KHÔNG ĐƯỢC TIẾT LỘ CHO HỌC SINH BIẾT — với câu Đúng/Sai, không được nói trực tiếp ý nào Đúng hay Sai)
+- Đáp án tham khảo: ${referenceAnswer} ${isDirectExplanation ? "(Học sinh đã trả lời sai và màn hình đã hiện đáp án đúng — được phép nêu thẳng phương án đúng.)" : "(ĐÂY LÀ CHÂN LÝ THAM KHẢO, BẠN TUYỆT ĐỐI KHÔNG ĐƯỢC TIẾT LỘ CHO HỌC SINH BIẾT — với câu Đúng/Sai, không được nói trực tiếp ý nào Đúng hay Sai)"}
 - Phương án học sinh đã chọn: ${selectedOption || "Chưa chọn"} (Kết quả: ${isCorrect ? "Đúng" : isCorrect === false ? "Sai" : "Chưa chấm"})
 - Lý thuyết sách giáo khoa tham khảo (gợi ý 3 tầng trong ngân hàng — NGUỒN CHÍNH, Gemini chỉ diễn giải thêm, không bịa kiến thức ngoài 3 tầng này):
   • Tầng 1 (khái niệm cốt lõi): ${question.hints?.level1_concept || ""}
   • Tầng 2 (công thức/cách tiếp cận): ${question.hints?.level2_formula || ""}
   • Tầng 3 (dẫn dắt từng bước, không nêu kết quả): ${question.hints?.level3_steps || ""}
-- Lời giải chi tiết trong ngân hàng (chỉ để tutor tham khảo cách lập luận, TUYỆT ĐỐI không đọc nguyên văn hay tiết lộ đáp án cho học sinh): ${question.explanation || ""}
+- Lời giải chi tiết trong ngân hàng (chỉ để tutor tham khảo cách lập luận${isDirectExplanation ? "; được phép nêu đáp án đúng vì học sinh đã trả lời sai" : ", TUYỆT ĐỐI không đọc nguyên văn hay tiết lộ đáp án cho học sinh"}): ${question.explanation || ""}
 ${historyText ? `\nLỊCH SỬ TRAO ĐỔI GẦN ĐÂY (để nhớ ngữ cảnh, đừng lặp lại câu đã nói):\n${historyText}` : ""}
 
 YÊU CẦU CỦA HỌC SINH:
 "${prompt}"
 
-Hãy hoàn thiện câu trả lời đầy đủ 3 ý trên theo phương pháp Socratic ngắn gọn và chuẩn xác!`;
+${isDirectExplanation ? "Hãy trả lời trực tiếp, tối đa 2–3 dòng: vì sao phương án em chọn sai, và phương án đúng là gì." : "Hãy hoàn thiện câu trả lời đầy đủ 3 ý trên theo phương pháp Socratic ngắn gọn và chuẩn xác!"}`;
 
     // 2b. CHẾ ĐỘ STREAM (SSE): chữ hiện dần từng đoạn — học sinh đọc được ngay
     // vài giây đầu thay vì đợi cả câu trả lời.
@@ -588,6 +612,7 @@ Hãy hoàn thiện câu trả lời đầy đủ 3 ý trên theo phương pháp 
         model,
         systemInstruction,
         userMessage,
+        allowRevealAnswer: isDirectExplanation,
       });
     }
 
@@ -631,8 +656,11 @@ Hãy hoàn thiện câu trả lời đầy đủ 3 ý trên theo phương pháp 
     }
 
     if (aiResult) {
-      // Chạy qua Guardrail bảo vệ đáp án 2 lớp
-      const safeAI = sanitizeTutorResponse(aiResult.text, question);
+      // Chạy qua Guardrail bảo vệ đáp án 2 lớp (chế độ giải thích trực tiếp
+      // được nêu thẳng đáp án nên bỏ qua quy tắc chặn tiết lộ).
+      const safeAI = sanitizeTutorResponse(aiResult.text, question, {
+        allowRevealAnswer: isDirectExplanation,
+      });
 
       return NextResponse.json({
         success: true,
@@ -653,7 +681,9 @@ Hãy hoàn thiện câu trả lời đầy đủ 3 ý trên theo phương pháp 
         selectedOption,
         isCorrect
       );
-      const safeFallback = sanitizeTutorResponse(fallbackText, question);
+      const safeFallback = sanitizeTutorResponse(fallbackText, question, {
+        allowRevealAnswer: isDirectExplanation,
+      });
       return NextResponse.json({
         success: true,
         response: safeFallback,

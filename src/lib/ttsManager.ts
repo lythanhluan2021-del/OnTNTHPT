@@ -456,6 +456,13 @@ export function normalizeTextForSpeech(text: string): string {
   return cleaned;
 }
 
+// Cầu chì giọng đọc tức thì (xem speakQuestion): tối đa 2 giây chờ âm thanh
+// máy chủ, quá thì đọc ngay bằng giọng trình duyệt (không cần tải gì).
+const INSTANT_VOICE_FUSE_MS = 2000;
+// Nhịp giữ ấm hàm /api/tts trong lúc đang luyện tập (xem startKeepWarm):
+// đo thực tế hàm nguội lại sau ~4 phút không dùng.
+const KEEP_WARM_INTERVAL_MS = 4 * 60 * 1000;
+
 class TTSManager {
   private isEnabled: boolean = false;
   private provider: TTSProvider = "free";
@@ -491,18 +498,30 @@ class TTSManager {
   // Tải trước bị hoãn lại khi câu hiện tại đang tải (xem prefetchQuestion):
   // tự chạy ngay khi hàng đợi rỗng, thay vì tranh suất với câu đang đọc.
   private pendingPrefetch: { rawContent: string; questionPrefix?: string } | null = null;
-  // Promise của lần kiểm tra key máy chủ (xem checkServerKeys): câu hỏi đầu
-  // tiên sau khi chọn chủ đề phải đợi nó xong mới biết có key Gemini hay không,
-  // nếu không sẽ đọc nhầm bằng giọng Edge dự phòng.
-  private serverKeysPromise: Promise<void> | null = null;
+  // Đã kiểm tra xong key máy chủ hay chưa (xem checkServerKeys): chỉ khi đã
+  // chắc không có key mới bỏ qua lượt tải trước / nhắc nạp key.
+  private serverKeysChecked = false;
+  // Cầu chì giọng đọc tức thì của câu đang đọc (xem speakQuestion).
+  private instantVoiceFuseTimer: ReturnType<typeof setTimeout> | null = null;
+  // Số thế hệ lần đọc: tăng mỗi lần stop() để hủy các lần đọc trình duyệt
+  // đang chờ phát của câu cũ.
+  private speechGeneration = 0;
+  // Cache key của câu đang được đọc chính (để prefetch không tải trùng).
+  private currentSpeechCacheKey: string | null = null;
+  // Các cache key đang có request /api/tts chạy (đọc chính hoặc tải trước):
+  // tránh 2 request cùng 1 câu khi chuyển câu nhanh.
+  private inFlightCacheKeys = new Set<string>();
+  // Nhịp giữ ấm hàm /api/tts trong lúc đang luyện tập (xem startKeepWarm).
+  private keepWarmTimer: ReturnType<typeof setInterval> | null = null;
 
   constructor() {
     if (typeof window !== "undefined") {
       this.loadConfigFromStorage();
       this.initBrowserVoices();
-      this.serverKeysPromise = this.checkServerKeys();
+      void this.checkServerKeys();
       this.warmupTts();
       this.warmupSocratic();
+      this.startKeepWarm();
     }
   }
 
@@ -528,6 +547,8 @@ class TTSManager {
    * nên lần đọc đầu tiên sau khi chọn chủ đề phải chờ khởi động lại (có khi
    * cả chục giây). Đánh thức từ lúc mở app thì khi học sinh chọn chủ đề,
    * hàm đã ấm sẵn, lần đọc đầu chỉ còn thời gian tạo âm thanh (~2–4 giây).
+   * Chỉ cần hàm ấm lên (đã nhận request): hủy tải thân file âm thanh để
+   * khỏi tốn băng thông trên mạng chậm của học sinh.
    */
   private warmupTts() {
     try {
@@ -539,22 +560,42 @@ class TTSManager {
           provider: "edge",
           voice: "vi-VN-HoaiMyNeural",
         }),
-      }).catch(() => {});
+      })
+        .then((res) => {
+          try {
+            void res.body?.cancel();
+          } catch {}
+        })
+        .catch(() => {});
     } catch {}
   }
 
   /**
-   * Đợi kết quả kiểm tra key máy chủ (tối đa 3 giây) trước khi quyết định
-   * dùng giọng Gemini hay rơi về Edge: nếu chưa đợi mà key máy chủ đã có,
-   * câu đầu tiên sẽ đọc nhầm bằng giọng Edge. Quá 3 giây thì cứ đọc tiếp
-   * với thông tin hiện có để không bắt học sinh đợi lâu.
+   * Giữ ấm hàm /api/tts trong lúc đang luyện tập (thầy chốt 03/12/2026):
+   * đo thực tế hàm nguội lại sau ~4 phút không dùng (lần gọi sau 4 phút chờ
+   * mất 7,8 giây khởi động lại, so với 0,65 giây lúc ấm). Đánh thức 1 lần
+   * mỗi 4 phút khi tab đang mở và giọng đọc đang bật; mở lại tab sau khi ẩn
+   * cũng đánh thức ngay 1 lần. Không tốn lượt key Gemini (chỉ dùng Edge
+   * miễn phí) và không tải thân file âm thanh (xem warmupTts).
    */
-  private async waitForServerKeys(): Promise<void> {
-    if (!this.serverKeysPromise) return;
-    await Promise.race([
-      this.serverKeysPromise,
-      new Promise((resolve) => setTimeout(resolve, 3000)),
-    ]);
+  private startKeepWarm() {
+    if (this.keepWarmTimer) return;
+    if (typeof document !== "undefined" && document.addEventListener) {
+      document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "visible" && this.isEnabled) {
+          this.warmupTts();
+        }
+      });
+    }
+    this.keepWarmTimer = setInterval(() => {
+      if (
+        typeof document !== "undefined" &&
+        document.visibilityState === "visible" &&
+        this.isEnabled
+      ) {
+        this.warmupTts();
+      }
+    }, KEEP_WARM_INTERVAL_MS);
   }
 
   private async checkServerKeys() {
@@ -569,6 +610,10 @@ class TTSManager {
       }
     } catch {
       // Ignored
+    } finally {
+      // Đánh dấu đã kiểm tra xong để speakQuestion/prefetchQuestion biết khi
+      // nào mới chắc chắn là không có key (xem serverKeysChecked).
+      this.serverKeysChecked = true;
     }
   }
 
@@ -1078,7 +1123,60 @@ class TTSManager {
   }
 
   /**
-   * Đọc câu hỏi thông minh
+   * Lấy 1 file âm thanh từ /api/tts (qua hàng đợi postTts): trả URL phát được
+   * hoặc null khi lỗi / hết key / máy chủ bảo dùng giọng trình duyệt. Dùng
+   * chung cho cả đọc chính (speakQuestion) và tải trước (prefetchQuestion)
+   * để hai đường không tải trùng 1 câu (xem inFlightCacheKeys).
+   */
+  private async fetchServerAudio(
+    body: Record<string, unknown>,
+    controller: AbortController,
+    isPrefetch: boolean
+  ): Promise<{ url: string; quotaNotice: string | null } | null> {
+    try {
+      const res = await this.postTts(body, controller.signal, isPrefetch);
+      if (!res) return null;
+      if (!res.ok) {
+        const errData = await res.json().catch(() => ({}));
+        // Server báo hết chuỗi fallback -> dùng giọng trình duyệt.
+        if (errData.fallback === "browser") return null;
+        return null;
+      }
+      // Server tự chuyển giọng mặc định Edge vì key hết lượt (429): vẫn phát
+      // bình thường, chỉ nhắc nhẹ để học sinh biết (kèm nút mở hướng dẫn nạp key).
+      const quotaNotice = res.headers.get("X-TTS-Notice");
+      const contentType = res.headers.get("content-type") || "";
+      if (contentType.includes("application/json")) {
+        const data = await res.json();
+        if (data.audioUrl) return { url: data.audioUrl, quotaNotice };
+        return null;
+      }
+      const blob = await res.blob();
+      return { url: URL.createObjectURL(blob), quotaNotice };
+    } catch (err: any) {
+      if (err.name === "AbortError" || controller.signal.aborted) return null;
+      return null;
+    }
+  }
+
+  /**
+   * Đọc câu hỏi thông minh — GIỌNG ĐỌC TỨC THÌ (thầy chốt 03/12/2026):
+   * học sinh chọn chủ đề / chuyển câu là phải nghe đọc NGAY, không đợi gần
+   * 1 phút như trước. Nguyên nhân cũ: phải đợi tải HẾT file âm thanh
+   * (WAV Gemini ~75KB, MP3 Edge ~16KB) mới bắt đầu phát, mà mạng chậm
+   * (0,39 KB/s trên điện thoại thầy) tải hết file mất hàng chục giây tới
+   * hàng phút — cộng thêm cold start hàm serverless (~8 giây sau vài phút
+   * không dùng) và đợi kiểm tra key máy chủ (tối đa 3 giây).
+   *
+   * Cách sửa: đua âm thanh máy chủ với "cầu chì" 2 giây —
+   * - Âm thanh máy chủ về kịp trong 2 giây (mạng nhanh, hàm ấm): phát giọng
+   *   Gemini/Edge đã chọn như cũ.
+   * - Quá 2 giây: đọc NGAY bằng giọng trình duyệt (speechSynthesis, không
+   *   cần tải gì nên bắt đầu trong tích tắc); request máy chủ vẫn chạy nền
+   *   để lưu cache — bấm nghe lại thì phát giọng Gemini/Edge ngay.
+   * - Âm thanh đã có trong cache phiên: phát ngay lập tức (0ms).
+   * Không đợi kiểm tra key máy chủ nữa: máy chủ tự dùng key của nó khi tạo
+   * âm thanh, nên request cứ gửi ngay.
    */
   public async speakQuestion(rawContent: string, questionPrefix?: string) {
     if (typeof window === "undefined") return;
@@ -1104,66 +1202,8 @@ class TTSManager {
 
     const activeVoice = this.getActiveVoice();
 
-    // 0. GIỌNG MICROSOFT EDGE NEURAL AI (100% MIỄN PHÍ - PHÒNG THU ĐỈNH CAO - KHÔNG CẦN KEY)
-    if (activeVoice.provider === "edge") {
-      const cacheKey = `${activeVoice.id}_${this.speed}_${this.getGeminiStyle()}_${fullText}`;
-      if (this.audioCache.has(cacheKey)) {
-        this.playAudioUrl(this.audioCache.get(cacheKey)!, activeVoice.gender, activeVoice.apiVoiceKey);
-        return;
-      }
-
-      this.isLoadingState = true;
-      this.notify();
-
-      const controller = new AbortController();
-      this.currentAbortController = controller;
-
-      try {
-        const res = await this.postTts(
-          {
-            text: fullText,
-            provider: "edge",
-            voice: activeVoice.apiVoiceKey,
-            speed: this.speed,
-            style: this.getGeminiStyle() || undefined,
-          },
-          controller.signal,
-          false
-        );
-
-        if (controller.signal.aborted) return;
-        if (!res) throw new Error("Hệ thống giọng đọc đang bận, vui lòng thử lại.");
-        if (!res.ok) {
-          const errData = await res.json().catch(() => ({}));
-          // Server báo hết chuỗi fallback -> tự đọc bằng giọng trình duyệt
-          if (errData.fallback === "browser") {
-            this.isLoadingState = false;
-            this.currentAbortController = null;
-            this.speakBrowserUtterance(fullText, activeVoice.gender);
-            return;
-          }
-          throw new Error(errData.message || `Lỗi API (${res.status})`);
-        }
-
-        const blob = await res.blob();
-        const finalAudioUrl = URL.createObjectURL(blob);
-        if (controller.signal.aborted) return;
-
-        this.audioCache.set(cacheKey, finalAudioUrl);
-        this.isLoadingState = false;
-        this.currentAbortController = null;
-        this.playAudioUrl(finalAudioUrl, activeVoice.gender, activeVoice.apiVoiceKey);
-      } catch (err: any) {
-        if (err.name === "AbortError" || controller.signal.aborted) return;
-        this.isLoadingState = false;
-        this.currentAbortController = null;
-        this.errorMessageState = `Lỗi giọng đọc Edge: ${err.message}`;
-        this.notify();
-      }
-      return;
-    }
-
-    // 1. CÁC GIỌNG PHÁT NATIVE TRÊN THIẾT BỊ (Quốc Tuấn, Nam Minh, Hoài My...)
+    // 0. CÁC GIỌNG PHÁT NATIVE TRÊN THIẾT BỊ (Quốc Tuấn, Nam Minh, Hoài My...):
+    // không cần mạng nên đọc ngay như cũ.
     if (
       activeVoice.id === "free_male" ||
       activeVoice.id.startsWith("browser_")
@@ -1172,175 +1212,133 @@ class TTSManager {
       return;
     }
 
-    // 2. GIỌNG NỮ MIỄN PHÍ: Phát qua Google Stream MP3 (có RAM Cache 0ms)
-    if (activeVoice.id === "free_female") {
-      const cacheKey = `free_female_${this.speed}_${this.getGeminiStyle()}_${fullText}`;
-      if (this.audioCache.has(cacheKey)) {
-        this.playAudioUrl(this.audioCache.get(cacheKey)!, "female", "google_stream_female");
-        return;
-      }
-
-      this.isLoadingState = true;
-      this.notify();
-
-      const controller = new AbortController();
-      this.currentAbortController = controller;
-
-      try {
-        const res = await this.postTts(
-          {
-            text: fullText,
-            provider: "free",
-            voice: "google_stream_female",
-            speed: this.speed,
-          },
-          controller.signal,
-          false
-        );
-
-        if (controller.signal.aborted) return;
-        if (!res) throw new Error("Hệ thống giọng đọc đang bận, vui lòng thử lại.");
-        if (!res.ok) {
-          const errData = await res.json().catch(() => ({}));
-          // Server báo hết chuỗi fallback -> tự đọc bằng giọng trình duyệt
-          if (errData.fallback === "browser") {
-            this.isLoadingState = false;
-            this.currentAbortController = null;
-            this.speakBrowserUtterance(fullText, "female");
-            return;
-          }
-          throw new Error(errData.message || `Lỗi API (${res.status})`);
-        }
-
-        const blob = await res.blob();
-        const finalAudioUrl = URL.createObjectURL(blob);
-        if (controller.signal.aborted) return;
-
-        this.audioCache.set(cacheKey, finalAudioUrl);
-        this.isLoadingState = false;
-        this.currentAbortController = null;
-        this.playAudioUrl(finalAudioUrl, "female", "google_stream_female");
-      } catch (err: any) {
-        if (err.name === "AbortError" || controller.signal.aborted) return;
-        this.isLoadingState = false;
-        this.currentAbortController = null;
-        this.errorMessageState = `Lỗi phát âm: ${err.message}`;
-        this.notify();
-        this.speakBrowserUtterance(fullText, "female");
-      }
-      return;
-    }
-
-    // 3. GIỌNG GEMINI AI, FPT.AI HOẶC OPENAI STUDIO: Có thể dùng Key người dùng hoặc Key máy chủ
-    // Đợi kiểm tra key máy chủ xong (tối đa 3 giây) để câu đầu tiên không đọc
-    // nhầm bằng giọng Edge khi key Gemini thật ra đã có trên máy chủ.
-    await this.waitForServerKeys();
+    // 1. Tính body yêu cầu âm thanh máy chủ theo giọng đã chọn.
     const apiKey = this.getActiveApiKey();
     const canUseKey = Boolean(apiKey || this.hasServerKeyFor(activeVoice.provider));
+    const needsKey =
+      activeVoice.provider === "gemini" ||
+      activeVoice.provider === "fpt" ||
+      activeVoice.provider === "openai";
 
-    if (!canUseKey) {
-      // Không có key (cả máy chủ lẫn cá nhân): VẪN đọc bằng giọng mặc định Edge
-      // để học sinh làm bài bình thường; chỉ nhắc nhẹ nạp key (kèm nút mở hướng dẫn).
+    let serverBody: Record<string, unknown>;
+    if (activeVoice.provider === "edge") {
+      serverBody = {
+        text: fullText,
+        provider: "edge",
+        voice: activeVoice.apiVoiceKey,
+        speed: this.speed,
+        style: this.getGeminiStyle() || undefined,
+      };
+    } else if (activeVoice.id === "free_female") {
+      serverBody = {
+        text: fullText,
+        provider: "free",
+        voice: "google_stream_female",
+        speed: this.speed,
+      };
+    } else if (needsKey && canUseKey) {
+      serverBody = {
+        text: fullText,
+        provider: activeVoice.provider,
+        voice: activeVoice.apiVoiceKey,
+        speed: this.speed,
+        style: this.getGeminiStyle() || undefined,
+        apiKey: apiKey,
+      };
+    } else {
+      // Không có key (cả máy chủ lẫn cá nhân): giọng dự phòng Edge để học
+      // sinh vẫn nghe được giọng máy chủ khi mạng nhanh; chỉ nhắc nạp key
+      // khi đã chắc chắn không có key (kiểm tra key xong rồi).
       const edgeVoice =
         activeVoice.gender === "male" ? "vi-VN-NamMinhNeural" : "vi-VN-HoaiMyNeural";
-      const edgeVoiceName = activeVoice.gender === "male" ? "Nam Minh" : "Hoài My";
-      this.keyNoticeState = `Chưa có key cho giọng Gemini. Em bấm vào đây để lấy key miễn phí của riêng em (mất khoảng 2 phút), rồi dán vào ô dưới là nghe được giọng Gemini.`;
-      this.notify();
-      try {
-        const res = await this.postTts(
-          { text: fullText, provider: "edge", voice: edgeVoice, speed: this.speed },
-          undefined,
-          false
-        );
-        if (res && res.ok) {
-          const blob = await res.blob();
-          this.playAudioUrl(URL.createObjectURL(blob), activeVoice.gender, edgeVoice);
-        } else {
-          this.speakBrowserUtterance(fullText, activeVoice.gender);
-        }
-      } catch {
-        this.speakBrowserUtterance(fullText, activeVoice.gender);
+      serverBody = { text: fullText, provider: "edge", voice: edgeVoice, speed: this.speed };
+      if (this.serverKeysChecked && !canUseKey) {
+        this.keyNoticeState = `Chưa có key cho giọng Gemini. Em bấm vào đây để lấy key miễn phí của riêng em (mất khoảng 2 phút), rồi dán vào ô dưới là nghe được giọng Gemini.`;
+        this.notify();
       }
-      return;
     }
 
+    // 2. Âm thanh đã có trong cache phiên: phát ngay lập tức.
     const cacheKey = `${activeVoice.id}_${this.speed}_${this.getGeminiStyle()}_${fullText}`;
     if (this.audioCache.has(cacheKey)) {
       this.playAudioUrl(this.audioCache.get(cacheKey)!, activeVoice.gender, activeVoice.apiVoiceKey);
       return;
     }
 
+    // 3. Đua âm thanh máy chủ với cầu chì 2 giây (xem chú thích ở đầu hàm).
+    this.currentSpeechCacheKey = cacheKey;
+    this.inFlightCacheKeys.add(cacheKey);
     this.isLoadingState = true;
     this.notify();
 
     const controller = new AbortController();
     this.currentAbortController = controller;
 
-    try {
-      const res = await this.postTts(
-        {
-          text: fullText,
-          provider: activeVoice.provider,
-          voice: activeVoice.apiVoiceKey,
-          speed: this.speed,
-          style: this.getGeminiStyle() || undefined,
-          apiKey: apiKey,
-        },
-        controller.signal,
-        false
-      );
+    let instantStarted = false;
+    // Giữ handle cục bộ: lần đọc cũ (đã bị hủy) không được xóa cầu chì của
+    // lần đọc mới khi continuation của nó chạy sau (xem D1 trong harness).
+    const fuseTimer = setTimeout(() => {
+      if (this.instantVoiceFuseTimer === fuseTimer) this.instantVoiceFuseTimer = null;
+      if (controller.signal.aborted) return;
+      instantStarted = true;
+      this.isLoadingState = false;
+      this.notify();
+      // Giọng trình duyệt đọc ngay; request máy chủ vẫn chạy nền để lưu cache.
+      this.speakBrowserUtterance(fullText, activeVoice.gender);
+    }, INSTANT_VOICE_FUSE_MS);
+    this.instantVoiceFuseTimer = fuseTimer;
 
+    try {
+      const result = await this.fetchServerAudio(serverBody, controller, false);
+      // Chỉ xóa cầu chì khi nó vẫn là của lần đọc này (lần đọc mới hơn đã
+      // thay timer khác thì không được động vào).
+      if (this.instantVoiceFuseTimer === fuseTimer) {
+        clearTimeout(fuseTimer);
+        this.instantVoiceFuseTimer = null;
+      }
+      this.inFlightCacheKeys.delete(cacheKey);
       if (controller.signal.aborted) return;
 
-      if (!res) throw new Error("Hệ thống giọng đọc đang bận, vui lòng thử lại.");
-      if (!res.ok) {
-        const errData = await res.json().catch(() => ({}));
-        // Server báo hết chuỗi fallback -> tự đọc bằng giọng trình duyệt
-        if (errData.fallback === "browser") {
+      if (result) {
+        this.audioCache.set(cacheKey, result.url);
+        if (!instantStarted) {
+          // Âm thanh máy chủ về kịp: phát giọng đã chọn.
           this.isLoadingState = false;
           this.currentAbortController = null;
-          this.speakBrowserUtterance(fullText, activeVoice.gender);
-          return;
-        }
-        throw new Error(errData.message || `Lỗi API (${res.status})`);
-      }
-
-      // Server tự chuyển giọng mặc định Edge vì key hết lượt (429): vẫn phát
-      // bình thường, chỉ nhắc nhẹ để học sinh biết (kèm nút mở hướng dẫn nạp key).
-      const quotaNotice = res.headers.get("X-TTS-Notice");
-
-      const contentType = res.headers.get("content-type") || "";
-      let finalAudioUrl = "";
-
-      if (contentType.includes("application/json")) {
-        const data = await res.json();
-        if (data.audioUrl) {
-          finalAudioUrl = data.audioUrl;
+          if (result.quotaNotice) {
+            this.keyNoticeState = result.quotaNotice;
+          } else {
+            this.keyNoticeState = null;
+          }
+          this.playAudioUrl(result.url, activeVoice.gender, activeVoice.apiVoiceKey);
+        } else if (result.quotaNotice) {
+          // Giọng trình duyệt đã đọc: chỉ lưu cache + nhắc nhẹ hết lượt key.
+          this.keyNoticeState = result.quotaNotice;
+          this.currentAbortController = null;
+          this.notify();
         } else {
-          throw new Error(data.message || "Không nhận được audio URL.");
+          this.currentAbortController = null;
         }
+      } else if (!instantStarted) {
+        // Máy chủ lỗi mà cầu chì chưa nổ (hiếm): đọc ngay bằng giọng trình duyệt.
+        this.isLoadingState = false;
+        this.currentAbortController = null;
+        this.speakBrowserUtterance(fullText, activeVoice.gender);
       } else {
-        const blob = await res.blob();
-        finalAudioUrl = URL.createObjectURL(blob);
+        this.currentAbortController = null;
       }
-
-      if (controller.signal.aborted) return;
-
-      this.audioCache.set(cacheKey, finalAudioUrl);
-      this.isLoadingState = false;
-      this.currentAbortController = null;
-      if (quotaNotice) {
-        this.keyNoticeState = quotaNotice;
-      } else {
-        this.keyNoticeState = null;
-      }
-      this.playAudioUrl(finalAudioUrl, activeVoice.gender, activeVoice.apiVoiceKey);
     } catch (err: any) {
+      if (this.instantVoiceFuseTimer === fuseTimer) {
+        clearTimeout(fuseTimer);
+        this.instantVoiceFuseTimer = null;
+      }
+      this.inFlightCacheKeys.delete(cacheKey);
       if (err.name === "AbortError" || controller.signal.aborted) return;
       this.isLoadingState = false;
       this.currentAbortController = null;
       this.errorMessageState = `Lỗi giọng đọc: ${err.message}`;
       this.notify();
+      if (!instantStarted) this.speakBrowserUtterance(fullText, activeVoice.gender);
     }
   }
 
@@ -1354,15 +1352,17 @@ class TTSManager {
     // Giọng máy không cần tải mạng
     if (activeVoice.id === "free_male" || activeVoice.id.startsWith("browser_")) return;
 
-    // Đợi kiểm tra key máy chủ xong (tối đa 3 giây) để không bỏ qua lượt tải
-    // trước chỉ vì trạng thái key chưa kịp trả về.
-    await this.waitForServerKeys();
+    // Không đợi kiểm tra key máy chủ nữa (máy chủ tự dùng key của nó khi tạo
+    // âm thanh): chỉ bỏ qua lượt tải trước khi ĐÃ CHẮC không có key (kiểm tra
+    // xong rồi mà vẫn không có key nào). Nếu chưa kiểm tra xong thì cứ tải —
+    // máy chủ có key thì dùng, không có thì trả 400, không mất lượt nào.
     const apiKey = this.getActiveApiKey();
     const canUseKey = Boolean(apiKey || this.hasServerKeyFor(activeVoice.provider));
     if (
       (activeVoice.provider === "gemini" ||
         activeVoice.provider === "fpt" ||
         activeVoice.provider === "openai") &&
+      this.serverKeysChecked &&
       !canUseKey
     ) {
       return;
@@ -1377,6 +1377,10 @@ class TTSManager {
 
     const cacheKey = `${activeVoice.id}_${this.speed}_${this.getGeminiStyle()}_${fullText}`;
     if (this.audioCache.has(cacheKey)) return;
+    // Câu đang được đọc chính / đang có request chạy: không tải trùng (tránh
+    // 2 lần gọi Gemini cho cùng 1 câu khi học sinh chuyển câu nhanh — lần tải
+    // trước cũ hoãn lại có thể chạm đúng câu học sinh vừa chuyển tới).
+    if (this.inFlightCacheKeys.has(cacheKey) || cacheKey === this.currentSpeechCacheKey) return;
 
     // Lần tải trước mới nhất thắng lần cũ đang chờ (học sinh đã chuyển câu khác).
     this.pendingPrefetch = null;
@@ -1394,8 +1398,9 @@ class TTSManager {
     const prefetchController = new AbortController();
     this.prefetchAbortController = prefetchController;
 
+    this.inFlightCacheKeys.add(cacheKey);
     try {
-      const res = await this.postTts(
+      const result = await this.fetchServerAudio(
         {
           text: fullText,
           provider: activeVoice.provider,
@@ -1404,32 +1409,23 @@ class TTSManager {
           style: this.getGeminiStyle() || undefined,
           apiKey: apiKey,
         },
-        prefetchController.signal,
+        prefetchController,
         true
       );
 
-      if (!res || !res.ok) return;
-
-      const contentType = res.headers.get("content-type") || "";
-      let finalAudioUrl = "";
-
-      if (contentType.includes("application/json")) {
-        const data = await res.json();
-        if (data.audioUrl) finalAudioUrl = data.audioUrl;
-      } else {
-        const blob = await res.blob();
-        finalAudioUrl = URL.createObjectURL(blob);
-      }
-
-      if (finalAudioUrl) {
-        this.audioCache.set(cacheKey, finalAudioUrl);
+      if (result) {
+        this.audioCache.set(cacheKey, result.url);
         try {
-          const preAudio = new Audio(finalAudioUrl);
+          const preAudio = new Audio(result.url);
           preAudio.preload = "auto";
           preAudio.load();
         } catch {}
       }
-    } catch {}
+    } catch {
+      // Tải trước lỗi thì thôi — câu đó sẽ dùng cầu chì giọng trình duyệt khi tới lượt.
+    } finally {
+      this.inFlightCacheKeys.delete(cacheKey);
+    }
   }
 
   /**
@@ -1480,7 +1476,11 @@ class TTSManager {
 
     window.speechSynthesis.cancel();
 
+    // Chống đọc câu cũ đè câu mới: nếu stop()/chuyển câu xảy ra trong 100ms
+    // chờ này thì bỏ qua lần đọc đã lên lịch.
+    const generation = this.speechGeneration;
     setTimeout(() => {
+      if (generation !== this.speechGeneration) return;
       try {
         if (window.speechSynthesis.paused) {
           window.speechSynthesis.resume();
@@ -1588,6 +1588,16 @@ class TTSManager {
    * Dừng phát âm thanh ngay lập tức
    */
   public stop() {
+    // Hủy cầu chì giọng tức thì của câu cũ (tránh đọc câu cũ đè lên câu mới
+    // khi học sinh chuyển câu nhanh) và đánh dấu hết hiệu lực mọi lần đọc
+    // trình duyệt đang chờ phát (xem speechGeneration).
+    if (this.instantVoiceFuseTimer) {
+      clearTimeout(this.instantVoiceFuseTimer);
+      this.instantVoiceFuseTimer = null;
+    }
+    this.speechGeneration++;
+    this.currentSpeechCacheKey = null;
+
     if (this.currentAbortController) {
       this.currentAbortController.abort();
       this.currentAbortController = null;

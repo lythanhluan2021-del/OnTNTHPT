@@ -156,6 +156,7 @@ export interface StudentProgressSummary {
   isActive: boolean; // Tài khoản còn được mở hay đã bị khóa
   completedWeeks: number[]; // Các tuần học đã làm bài
   lastActiveAt?: number;
+  lastLoginAt?: number; // Lần đăng nhập gần nhất (để cột "Đăng nhập gần nhất" + trạng thái online)
   status: "XuatSac" | "Dat" | "CanCoGang" | "NguyCoYeu" | "ChuaThamGia";
 }
 
@@ -180,6 +181,13 @@ export interface AdminDashboardOverview {
     isCorrect: boolean;
     timestamp: number;
   }[];
+  recentLogins: {
+    username: string;
+    fullName: string;
+    className: string;
+    lastLoginAt: number;
+    authProvider?: "credentials" | "google";
+  }[]; // 10 lần đăng nhập mới nhất của học sinh (để khối "Đăng nhập gần đây")
   isCloudConnected?: boolean;
   cloudProvider?: "redis" | "google_drive" | "local";
   driveFolderId?: string;

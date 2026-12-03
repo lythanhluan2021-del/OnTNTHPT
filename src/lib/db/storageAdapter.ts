@@ -1074,9 +1074,13 @@ export class StorageAdapter {
       });
 
       const lastAttempt = studentAttempts.sort((a, b) => b.timestamp - a.timestamp)[0];
-      const lastActiveMs = lastAttempt ? lastAttempt.timestamp : student.lastLoginAt;
+      // Hoạt động gần nhất = lần làm bài HOẶC lần đăng nhập mới nhất (trước đây
+      // chỉ lấy lần làm bài nên học sinh vừa đăng nhập mà chưa làm câu nào vẫn
+      // hiện "Không hoạt động" dù em đang online trong lớp).
+      const lastActiveMs =
+        Math.max(lastAttempt?.timestamp || 0, student.lastLoginAt || 0) || undefined;
 
-      // Trạng thái hoạt động theo thời gian thực (tính từ lần làm bài gần nhất)
+      // Trạng thái hoạt động theo thời gian thực (tính từ lần đăng nhập/làm bài gần nhất)
       let activityStatus: StudentProgressSummary["activityStatus"] = "inactive";
       if (lastActiveMs) {
         const ageMs = now - lastActiveMs;
@@ -1134,6 +1138,7 @@ export class StorageAdapter {
         isActive: student.isActive !== false,
         completedWeeks,
         lastActiveAt: lastActiveMs,
+        lastLoginAt: student.lastLoginAt,
         status,
       };
     });
@@ -1241,6 +1246,20 @@ export class StorageAdapter {
       timestamp: a.timestamp,
     }));
 
+    // 10 lần đăng nhập mới nhất của học sinh (kể cả tài khoản Google) để thầy
+    // thấy ai vừa vào lớp theo thời gian thực, không chỉ ai vừa làm bài.
+    const recentLogins = studentUsers
+      .filter((u) => typeof u.lastLoginAt === "number" && u.lastLoginAt > 0)
+      .sort((a, b) => (b.lastLoginAt || 0) - (a.lastLoginAt || 0))
+      .slice(0, 10)
+      .map((u) => ({
+        username: u.username,
+        fullName: u.fullName,
+        className: u.className || "12A1",
+        lastLoginAt: u.lastLoginAt as number,
+        authProvider: u.authProvider,
+      }));
+
     return {
       totalStudents,
       officialStudentsCount,
@@ -1256,6 +1275,7 @@ export class StorageAdapter {
       atRiskCount,
       classes,
       recentActivities,
+      recentLogins,
       isCloudConnected: this.isCloudConnected(),
       cloudProvider: this.getCloudProvider(),
       driveFolderId: GoogleDriveStorage.getFolderId(),
