@@ -30,7 +30,7 @@ export const ApiKeyModal: React.FC<ApiKeyModalProps> = ({
   onKeySaved,
 }) => {
   const [apiKey, setApiKey] = useState("");
-  const [selectedModel, setSelectedModel] = useState("gemini-3.8-flash");
+  const [selectedModel, setSelectedModel] = useState("gemini-3.5-flash-lite");
   const [showKey, setShowKey] = useState(false);
   const [isTesting, setIsTesting] = useState(false);
   const [testResult, setTestResult] = useState<{
@@ -43,7 +43,7 @@ export const ApiKeyModal: React.FC<ApiKeyModalProps> = ({
     if (typeof window !== "undefined") {
       const savedKey = localStorage.getItem("custom_gemini_api_key") || "";
       const savedModel =
-        localStorage.getItem("custom_gemini_model") || "gemini-3.8-flash";
+        localStorage.getItem("custom_gemini_model") || "gemini-3.5-flash-lite";
       setApiKey(savedKey);
       setSelectedModel(savedModel);
       if (savedKey) {
@@ -225,8 +225,9 @@ export const ApiKeyModal: React.FC<ApiKeyModalProps> = ({
                 (Đăng nhập Gmail cá nhân bất kỳ, <strong>không cần thẻ ngân hàng</strong>).
               </li>
               <li>
-                Bấm nút xanh <strong>"Create API key"</strong> &gt; Chọn{" "}
-                <strong>"Create key in new project"</strong>.
+                Bấm <strong>"Get API key"</strong> (hoặc nút xanh{" "}
+                <strong>"Create API key"</strong>) &gt; Chọn{" "}
+                <strong>"Create API key in a new project"</strong>.
               </li>
               <li>
                 Copy chuỗi khóa (bắt đầu bằng <code>AIzaSy...</code>) và dán vào
@@ -266,8 +267,34 @@ export const ApiKeyModal: React.FC<ApiKeyModalProps> = ({
             </div>
             <p className="text-[11px] text-slate-500 dark:text-slate-400 flex items-center gap-1">
               <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
-              Khóa API được lưu cục bộ trên máy của em (Local Storage), tuyệt đối
-              an toàn.
+              Khóa API chỉ lưu cục bộ trên máy của em (Local Storage), không gửi cho
+              ai khác, tuyệt đối an toàn.
+            </p>
+          </div>
+
+          {/* Khi nào cần key, khi nào không — và giới hạn miễn phí */}
+          <div className="p-3 rounded-neu-sm bg-amber-50/90 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/60 space-y-1.5 text-[11px] leading-relaxed text-slate-600 dark:text-slate-300">
+            <p>
+              <strong className="text-amber-800 dark:text-amber-200">
+                Khi nào cần key, khi nào không?
+              </strong>{" "}
+              Giọng đọc mặc định (Edge: Hoài My nữ, Nam Minh nam){" "}
+              <strong>KHÔNG cần key</strong> — vẫn đọc đề bình thường. Key chỉ cần cho:
+              giọng Gemini (5 giọng tên Việt + vùng miền) và Trợ lý Socratic phân tích
+              đáp án. App thử <strong>key máy chủ trước</strong>, không có mới dùng key
+              của em.
+            </p>
+            <p>
+              <strong className="text-amber-800 dark:text-amber-200">
+                Lưu ý giới hạn miễn phí:
+              </strong>{" "}
+              key miễn phí có giới hạn lượt dùng theo phút/ngày của Google (phân tích đáp
+              án: model nhẹ khoảng 15 lượt/phút, 500 lượt/ngày; model mạnh khoảng 5
+              lượt/phút, 20 lượt/ngày — tính theo dự án). Cả lớp cùng dùng 1 key chung
+              sẽ hết lượt nhanh vào giờ cao điểm — lúc đó app{" "}
+              <strong>tự chuyển sang phân tích ngoại tuyến</strong>, không bị đứng,
+              không mất bài. Hết lượt thì đợi (reset khoảng 14–15h chiều giờ Việt Nam)
+              hoặc tạo key khác.
             </p>
           </div>
 
@@ -279,37 +306,37 @@ export const ApiKeyModal: React.FC<ApiKeyModalProps> = ({
             <div className="grid grid-cols-2 gap-2">
               <button
                 type="button"
-                onClick={() => setSelectedModel("gemini-2.5-flash")}
+                onClick={() => setSelectedModel("gemini-3.8-flash")}
                 className={`p-2.5 rounded-neu-sm text-left border transition text-xs ${
-                  selectedModel === "gemini-2.5-flash"
+                  selectedModel === "gemini-3.8-flash"
                     ? "bg-blue-50 dark:bg-blue-950/50 border-blue-500 text-blue-900 dark:text-blue-200 font-bold shadow-neu-flat-xs"
                     : "bg-[#e6ecf5] dark:bg-[#202734] border-slate-300/80 dark:border-slate-700 text-slate-700 dark:text-slate-300"
                 }`}
               >
                 <div className="flex items-center gap-1.5">
                   <Sparkles className="w-3.5 h-3.5 text-blue-600" />
-                  <span>Gemini Flash (Khuyên dùng)</span>
+                  <span>Gemini 3.8 Flash (Mạnh hơn)</span>
                 </div>
                 <p className="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5 font-normal">
-                  Tự động tối ưu • Tư duy sâu &amp; chính xác
+                  Mạnh hơn • Tư duy sâu &amp; chính xác
                 </p>
               </button>
 
               <button
                 type="button"
-                onClick={() => setSelectedModel("gemini-2.0-flash")}
+                onClick={() => setSelectedModel("gemini-3.5-flash-lite")}
                 className={`p-2.5 rounded-neu-sm text-left border transition text-xs ${
-                  selectedModel === "gemini-2.0-flash"
+                  selectedModel === "gemini-3.5-flash-lite"
                     ? "bg-blue-50 dark:bg-blue-950/50 border-blue-500 text-blue-900 dark:text-blue-200 font-bold shadow-neu-flat-xs"
                     : "bg-[#e6ecf5] dark:bg-[#202734] border-slate-300/80 dark:border-slate-700 text-slate-700 dark:text-slate-300"
                 }`}
               >
                 <div className="flex items-center gap-1.5">
                   <Zap className="w-3.5 h-3.5 text-amber-500" />
-                  <span>Gemini 2.0 / 1.5</span>
+                  <span>Gemini 3.5 Flash-Lite (Khuyên dùng)</span>
                 </div>
                 <p className="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5 font-normal">
-                  Độ trễ thấp • Tương thích mọi tài khoản
+                  Nhanh nhất • Tiết kiệm quota miễn phí
                 </p>
               </button>
             </div>

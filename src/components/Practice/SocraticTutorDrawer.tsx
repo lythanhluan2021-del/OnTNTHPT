@@ -48,14 +48,15 @@ export const SocraticTutorDrawer: React.FC<SocraticTutorDrawerProps> = ({
   const [isTyping, setIsTyping] = useState(false);
   const [isApiKeyModalOpen, setIsApiKeyModalOpen] = useState(false);
   const [hasCustomKey, setHasCustomKey] = useState(false);
-  const [currentModel, setCurrentModel] = useState("gemini-2.5-flash");
+  const [currentModel, setCurrentModel] = useState("gemini-3.5-flash-lite");
+  const [engineNote, setEngineNote] = useState<string | null>(null);
 
   // Đồng bộ trạng thái API Key từ LocalStorage
   useEffect(() => {
     if (typeof window !== "undefined") {
       const savedKey = localStorage.getItem("custom_gemini_api_key") || "";
       const savedModel =
-        localStorage.getItem("custom_gemini_model") || "gemini-2.5-flash";
+        localStorage.getItem("custom_gemini_model") || "gemini-3.5-flash-lite";
       setHasCustomKey(!!savedKey);
       setCurrentModel(savedModel);
     }
@@ -71,11 +72,12 @@ export const SocraticTutorDrawer: React.FC<SocraticTutorDrawerProps> = ({
         : "";
     const savedModel =
       typeof window !== "undefined"
-        ? localStorage.getItem("custom_gemini_model") || "gemini-2.5-flash"
-        : "gemini-2.5-flash";
+        ? localStorage.getItem("custom_gemini_model") || "gemini-3.5-flash-lite"
+        : "gemini-3.5-flash-lite";
 
     setHasCustomKey(!!savedKey);
     setCurrentModel(savedModel);
+    setEngineNote(null);
 
     // Trường hợp 1: Chưa có API Key -> Dùng tin nhắn Offline nội bộ
     if (!savedKey) {
@@ -121,6 +123,7 @@ export const SocraticTutorDrawer: React.FC<SocraticTutorDrawerProps> = ({
         question,
         prompt: initialPrompt,
         historyCount: 0,
+        history: [],
         selectedOption,
         isCorrect,
         customApiKey: savedKey,
@@ -138,6 +141,8 @@ export const SocraticTutorDrawer: React.FC<SocraticTutorDrawerProps> = ({
             timestamp: Date.now(),
           },
         ]);
+        if (data.offline && data.offlineNote) setEngineNote(data.offlineNote);
+        else setEngineNote(null);
         if (data.modelUsed) {
           setCurrentModel(data.modelUsed);
         }
@@ -182,8 +187,17 @@ export const SocraticTutorDrawer: React.FC<SocraticTutorDrawerProps> = ({
         : "";
     const model =
       typeof window !== "undefined"
-        ? localStorage.getItem("custom_gemini_model") || "gemini-2.5-flash"
-        : "gemini-2.5-flash";
+        ? localStorage.getItem("custom_gemini_model") || "gemini-3.5-flash-lite"
+        : "gemini-3.5-flash-lite";
+
+    // Lịch sử trao đổi thật (tối đa 6 lượt gần nhất) để tutor nhớ ngữ cảnh.
+    // messages trong closure chưa gồm tin nhắn vừa gửi nên cộng thêm userMsg.
+    const history = [...messages, userMsg]
+      .slice(-6)
+      .map((m) => ({
+        role: m.sender === "student" ? ("student" as const) : ("tutor" as const),
+        text: m.text,
+      }));
 
     // Gửi yêu cầu tới Backend API tích hợp Gemini 3 thực thụ
     fetch("/api/socratic", {
@@ -193,6 +207,7 @@ export const SocraticTutorDrawer: React.FC<SocraticTutorDrawerProps> = ({
         question,
         prompt: text,
         historyCount: studentQuestionsCount,
+        history,
         selectedOption,
         isCorrect,
         customApiKey,
@@ -210,6 +225,8 @@ export const SocraticTutorDrawer: React.FC<SocraticTutorDrawerProps> = ({
           timestamp: Date.now(),
         };
         setMessages((prev) => [...prev, tutorMsg]);
+        if (data.offline && data.offlineNote) setEngineNote(data.offlineNote);
+        else setEngineNote(null);
       })
       .catch((err) => {
         console.warn("Lỗi kết nối /api/socratic, kích hoạt Offline Engine:", err);
@@ -333,6 +350,13 @@ export const SocraticTutorDrawer: React.FC<SocraticTutorDrawerProps> = ({
           </div>
 
           {/* Message history */}
+          {engineNote && (
+            <div className="px-4 pt-2">
+              <p className="text-[11px] text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 rounded-neu-sm px-2.5 py-1.5">
+                {engineNote}
+              </p>
+            </div>
+          )}
           <div className="flex-1 overflow-y-auto p-4 space-y-3">
             {messages.map((msg) => (
               <div

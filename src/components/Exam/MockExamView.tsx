@@ -43,13 +43,74 @@ export const MockExamView: React.FC<MockExamViewProps> = ({
   const isReviewMode = !!initialReviewResult;
 
   const [currentIndex, setCurrentIndex] = useState(0);
-  const [answers, setAnswers] = useState<ExamAnswerState>({
-    mcAnswers: {},
-    tfAnswers: {},
-    flaggedQuestions: {},
+
+  // --- Lưu bài thi vào localStorage để tải lại trang vẫn tiếp tục đúng giờ ---
+  // Deadline (timestamp hết giờ) + thời điểm bắt đầu + đáp án đã làm được lưu
+  // ngay khi bắt đầu; mở lại trang thì đồng hồ chạy tiếp từ deadline chứ không
+  // reset về đủ 50 phút, và đáp án đã làm không bị mất.
+  const deadlineStorageKey = `thpt_mock_exam_deadline_${exam.id}`;
+  const answersStorageKey = `thpt_mock_exam_answers_${exam.id}`;
+  const ACTIVE_MOCK_EXAM_KEY = "thpt_mock_exam_active";
+
+  const readStoredDeadline = (): { deadline: number; startTime: number } | null => {
+    if (typeof window === "undefined" || initialReviewResult) return null;
+    try {
+      const raw = localStorage.getItem(deadlineStorageKey);
+      if (!raw) return null;
+      const parsed = JSON.parse(raw);
+      if (typeof parsed?.deadline === "number" && typeof parsed?.startTime === "number") {
+        return parsed;
+      }
+    } catch {
+      // Bỏ qua lỗi đọc storage
+    }
+    return null;
+  };
+
+  const clearExamStorage = () => {
+    try {
+      localStorage.removeItem(deadlineStorageKey);
+      localStorage.removeItem(answersStorageKey);
+      localStorage.removeItem(ACTIVE_MOCK_EXAM_KEY);
+    } catch {
+      // Bỏ qua lỗi ghi storage
+    }
+  };
+
+  const [answers, setAnswers] = useState<ExamAnswerState>(() => {
+    if (typeof window === "undefined" || initialReviewResult) {
+      return { mcAnswers: {}, tfAnswers: {}, flaggedQuestions: {} };
+    }
+    try {
+      const saved = localStorage.getItem(answersStorageKey);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        return {
+          mcAnswers: parsed.mcAnswers || {},
+          tfAnswers: parsed.tfAnswers || {},
+          flaggedQuestions: parsed.flaggedQuestions || {},
+        };
+      }
+    } catch {
+      // Bỏ qua lỗi đọc storage
+    }
+    return { mcAnswers: {}, tfAnswers: {}, flaggedQuestions: {} };
   });
-  const [remainingSeconds, setRemainingSeconds] = useState(exam.durationMinutes * 60);
-  const [startTime] = useState(Date.now());
+  const [remainingSeconds, setRemainingSeconds] = useState(() => {
+    if (initialReviewResult) return exam.durationMinutes * 60;
+    const stored = readStoredDeadline();
+    if (stored) return Math.max(0, Math.ceil((stored.deadline - Date.now()) / 1000));
+    return exam.durationMinutes * 60;
+  });
+  const [startTime] = useState(() => {
+    if (initialReviewResult) return Date.now();
+    return readStoredDeadline()?.startTime ?? Date.now();
+  });
+  // Deadline cố định của bài thi này (không đổi trong suốt phiên làm bài).
+  const deadlineRef = useRef<number>(
+    readStoredDeadline()?.deadline ?? Date.now() + exam.durationMinutes * 60 * 1000
+  );
+  const submittedRef = useRef(false);
   const [tabSwitchCount, setTabSwitchCount] = useState(0);
   const [showTabWarning, setShowTabWarning] = useState(false);
 
@@ -103,20 +164,44 @@ export const MockExamView: React.FC<MockExamViewProps> = ({
     }
   }, [initialReviewResult]);
 
-  // Bộ đếm thời gian 50 phút
+  // Lưu deadline + đề đang làm ngay khi bắt đầu (để tải lại trang vẫn tiếp tục).
+  useEffect(() => {
+    if (isReviewMode) return;
+    try {
+      if (!localStorage.getItem(deadlineStorageKey)) {
+        localStorage.setItem(
+          deadlineStorageKey,
+          JSON.stringify({ deadline: deadlineRef.current, startTime })
+        );
+      }
+      localStorage.setItem(ACTIVE_MOCK_EXAM_KEY, JSON.stringify(exam));
+    } catch {
+      // Bỏ qua lỗi ghi storage
+    }
+  }, [isReviewMode, exam, startTime, deadlineStorageKey, ACTIVE_MOCK_EXAM_KEY]);
+
+  // Tự động lưu đáp án mỗi khi học sinh thay đổi lựa chọn.
+  useEffect(() => {
+    if (isReviewMode) return;
+    try {
+      localStorage.setItem(answersStorageKey, JSON.stringify(answers));
+    } catch {
+      // Bỏ qua lỗi ghi storage
+    }
+  }, [answers, isReviewMode, answersStorageKey]);
+
+  // Bộ đếm thời gian 50 phút — tính từ deadline đã lưu nên tải lại trang
+  // vẫn tiếp tục đúng giờ (không reset về đủ giờ).
   useEffect(() => {
     if (isReviewMode) return;
 
-    timerRef.current = setInterval(() => {
-      setRemainingSeconds((prev) => {
-        if (prev <= 1) {
-          if (timerRef.current) clearInterval(timerRef.current);
-          handleAutoSubmit();
-          return 0;
-        }
-        return prev - 1;
-      });
-    }, 1000);
+    const tick = () => {
+      setRemainingSeconds(
+        Math.max(0, Math.ceil((deadlineRef.current - Date.now()) / 1000))
+      );
+    };
+    tick();
+    timerRef.current = setInterval(tick, 1000);
 
     return () => {
       if (timerRef.current) clearInterval(timerRef.current);
@@ -147,6 +232,8 @@ export const MockExamView: React.FC<MockExamViewProps> = ({
 
   // Xử lý nộp bài
   const handleSubmitExam = () => {
+    if (submittedRef.current) return;
+    submittedRef.current = true;
     const endTime = Date.now();
     const result = gradeMockExam(
       exam,
@@ -157,6 +244,7 @@ export const MockExamView: React.FC<MockExamViewProps> = ({
       endTime,
       tabSwitchCount
     );
+    clearExamStorage();
     soundManager.playSuccess();
     onFinishExam(result);
   };
@@ -165,6 +253,15 @@ export const MockExamView: React.FC<MockExamViewProps> = ({
     soundManager.playSuccess();
     handleSubmitExam();
   };
+
+  // Hết giờ thì tự nộp. Đặt trong useEffect để closure luôn thấy đáp án mới
+  // nhất (gọi nộp bài trong updater của setRemainingSeconds sẽ chấm bằng
+  // đáp án của lần render đầu tiên — tức 0 điểm).
+  useEffect(() => {
+    if (isReviewMode || remainingSeconds > 0 || submittedRef.current) return;
+    handleAutoSubmit();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [remainingSeconds, isReviewMode]);
 
   // Định dạng thời gian MM:SS
   const formatTimer = (totalSecs: number) => {
@@ -426,6 +523,7 @@ export const MockExamView: React.FC<MockExamViewProps> = ({
                 type="button"
                 onClick={() => {
                   setShowExitConfirm(false);
+                  clearExamStorage();
                   onExitExam();
                 }}
                 className="flex-1 py-2 rounded-neu-sm bg-rose-50 text-rose-600 font-bold text-xs border border-rose-300 hover:bg-rose-100"

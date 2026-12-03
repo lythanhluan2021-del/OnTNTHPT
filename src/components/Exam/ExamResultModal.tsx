@@ -142,6 +142,19 @@ export const ExamResultModal: React.FC<ExamResultModalProps> = ({
           </div>
         </div>
 
+        {/* Cảnh báo khi có rời màn hình: điểm thi thử tự luyện không bị trừ, nhưng
+            cần nói rõ để học sinh tự đánh giá đúng năng lực của mình. */}
+        {result.tabSwitchCount > 0 && (
+          <div className="p-3 rounded-neu-sm bg-amber-50 dark:bg-amber-950/40 border border-amber-300 dark:border-amber-800 flex items-start gap-2 text-xs text-amber-800 dark:text-amber-200">
+            <ShieldAlert className="w-4 h-4 flex-shrink-0 mt-0.5" />
+            <span>
+              Bài này có <strong>{result.tabSwitchCount} lần rời màn hình</strong> — điểm
+              có thể không phản ánh đúng năng lực. Hãy làm lại đề khác trong điều kiện
+              tập trung để tự đánh giá chính xác hơn.
+            </span>
+          </div>
+        )}
+
         {/* Nút hành động */}
         <div className="space-y-2 pt-2">
           {/* Xem lại chi tiết */}

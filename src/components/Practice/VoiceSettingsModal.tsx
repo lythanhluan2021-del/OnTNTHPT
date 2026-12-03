@@ -24,6 +24,7 @@ import {
   TTSProvider,
   VOICE_OPTIONS,
 } from "@/lib/ttsManager";
+import { GEMINI_REGION_OPTIONS, GEMINI_PACE_OPTIONS } from "@/lib/geminiTts";
 import { soundManager } from "@/lib/audioEffects";
 
 interface VoiceSettingsModalProps {
@@ -48,6 +49,9 @@ export const VoiceSettingsModal: React.FC<VoiceSettingsModalProps> = ({
   );
   const [selectedVoiceId, setSelectedVoiceId] = useState<string>(ttsState.voiceId);
   const [speed, setSpeed] = useState<number>(ttsState.speed);
+  // Vùng miền + nhịp độ cho Gemini 3.8 TTS (điều khiển qua speechMetadata.style)
+  const [geminiRegion, setGeminiRegion] = useState<string>(ttsState.geminiRegion);
+  const [geminiPace, setGeminiPace] = useState<string>(ttsState.geminiPace);
 
   // API Key inputs
   const [fptKey, setFptKey] = useState<string>("");
@@ -86,6 +90,8 @@ export const VoiceSettingsModal: React.FC<VoiceSettingsModalProps> = ({
       setSelectedProvider(normProv);
       setSelectedVoiceId(curState.voiceId);
       setSpeed(curState.speed);
+      setGeminiRegion(curState.geminiRegion);
+      setGeminiPace(curState.geminiPace);
       setFptKey(ttsManager.getStoredApiKey("fpt"));
       setOpenaiKey(ttsManager.getStoredApiKey("openai"));
       setGoogleKey(ttsManager.getStoredApiKey("gemini"));
@@ -128,6 +134,8 @@ export const VoiceSettingsModal: React.FC<VoiceSettingsModalProps> = ({
       provider: selectedProvider,
       voiceId: selectedVoiceId,
       speed,
+      geminiRegion,
+      geminiPace,
       fptKey,
       openaiKey,
       googleKey,
@@ -164,6 +172,8 @@ export const VoiceSettingsModal: React.FC<VoiceSettingsModalProps> = ({
       provider: selectedProvider,
       voiceId: selectedVoiceId,
       speed,
+      geminiRegion,
+      geminiPace,
       fptKey,
       openaiKey,
       googleKey,
@@ -256,9 +266,9 @@ export const VoiceSettingsModal: React.FC<VoiceSettingsModalProps> = ({
                   : selectedProvider === "free"
                   ? "Miễn phí 100%, dùng ngay không cần Key"
                   : selectedProvider === "gemini"
-                  ? "Mô hình đa phương thức Google Gemini 2.0"
+                  ? "Gemini 3.8 Flash TTS • 5 giọng tên Việt + vùng miền Bắc/Trung/Nam"
                   : selectedProvider === "fpt"
-                  ? "Giọng Miền Tây & MC Bắc thực thụ"
+                  ? "FPT.AI — Giọng Miền Tây & MC Bắc (cần key riêng, miễn phí 100k ký tự/tháng)"
                   : "Giọng phòng thu quốc tế"}
               </span>
             </label>
@@ -323,7 +333,7 @@ export const VoiceSettingsModal: React.FC<VoiceSettingsModalProps> = ({
                   {selectedProvider === "gemini" && <Check className="w-3.5 h-3.5 text-purple-600" />}
                 </div>
                 <span className="text-[10px] text-slate-500 dark:text-slate-400 mt-1 leading-snug">
-                  Aoede, Puck, Charon (Flash Audio)
+                  10 giọng AI: Minh Anh, Thảo Nguyên, Quốc Bảo… (TTS 3.8)
                 </span>
               </button>
 
@@ -344,7 +354,7 @@ export const VoiceSettingsModal: React.FC<VoiceSettingsModalProps> = ({
                   {selectedProvider === "fpt" && <Check className="w-3.5 h-3.5 text-blue-600" />}
                 </div>
                 <span className="text-[10px] text-slate-500 dark:text-slate-400 mt-1 leading-snug">
-                  Miền Tây &amp; MC Bắc (Free 100k)
+                  FPT.AI: Miền Tây &amp; MC Bắc (cần key)
                 </span>
               </button>
 
@@ -399,10 +409,10 @@ export const VoiceSettingsModal: React.FC<VoiceSettingsModalProps> = ({
                 <div className="text-[11px] text-purple-900 dark:text-purple-200 bg-purple-50/90 dark:bg-purple-950/40 p-2.5 rounded-neu-sm border border-purple-200 dark:border-purple-800 space-y-1">
                   <div className="font-bold flex items-center gap-1.5 text-purple-800 dark:text-purple-300">
                     <Sparkles className="w-3.5 h-3.5 text-purple-600" />
-                    <span>Mô hình giọng nói Google Gemini 2.0 Flash Audio:</span>
+                    <span>Gemini 3.8 Flash TTS (model TTS mới nhất của Google):</span>
                   </div>
                   <p className="text-[10px] text-slate-600 dark:text-slate-300">
-                    Sử dụng công nghệ Audio Modality thế hệ mới từ Google AI (Aoede, Kore, Puck, Charon). Hệ thống <strong>tự động liên kết mã key</strong> từ <strong>Trợ lý Socratic AI</strong> mà bạn đã nhập trước đó. Nếu chưa có, bạn có thể lấy key hoàn toàn miễn phí tại{" "}
+                    Sử dụng công nghệ TTS thế hệ mới từ Google AI (Minh Anh, Thảo Nguyên, Quốc Bảo, Hoàng Nam, Đức Minh…). Model 3.8 điều khiển được <strong>vùng miền (Bắc/Trung/Nam) và nhịp độ</strong> bằng chỉ thị cho AI — chọn ở mục dưới đây. Lưu ý: đây là điều khiển bằng chỉ thị, <strong>không đảm bảo tuyệt đối</strong> như giọng thu sẵn; giọng Miền Tây &amp; MC Bắc chuẩn chỉ có ở FPT.AI. Hệ thống <strong>tự động liên kết mã key</strong> từ <strong>Trợ lý Socratic AI</strong> mà bạn đã nhập trước đó. Nếu chưa có, bạn có thể lấy key hoàn toàn miễn phí tại{" "}
                     <a
                       href="https://aistudio.google.com/app/apikey"
                       target="_blank"
@@ -412,6 +422,48 @@ export const VoiceSettingsModal: React.FC<VoiceSettingsModalProps> = ({
                       aistudio.google.com
                       <ExternalLink className="w-2.5 h-2.5" />
                     </a>.
+                  </p>
+                </div>
+              )}
+
+              {/* Vùng miền + nhịp độ cho Gemini 3.8 TTS (chỉ hiện khi chọn nhóm Gemini) */}
+              {selectedProvider === "gemini" && (
+                <div className="grid grid-cols-2 gap-2">
+                  <label className="block">
+                    <span className="text-[11px] font-bold text-slate-700 dark:text-slate-300">
+                      Vùng miền:
+                    </span>
+                    <select
+                      value={geminiRegion}
+                      onChange={(e) => setGeminiRegion(e.target.value)}
+                      className="mt-1 w-full rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-2 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-200 cursor-pointer"
+                    >
+                      {GEMINI_REGION_OPTIONS.map((opt) => (
+                        <option key={opt.id || "default"} value={opt.id}>
+                          {opt.label}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                  <label className="block">
+                    <span className="text-[11px] font-bold text-slate-700 dark:text-slate-300">
+                      Nhịp độ:
+                    </span>
+                    <select
+                      value={geminiPace}
+                      onChange={(e) => setGeminiPace(e.target.value)}
+                      className="mt-1 w-full rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-2 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-200 cursor-pointer"
+                    >
+                      {GEMINI_PACE_OPTIONS.map((opt) => (
+                        <option key={opt.id} value={opt.id}>
+                          {opt.label}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                  <p className="col-span-2 text-[10px] text-slate-500 dark:text-slate-400 leading-snug">
+                    Vùng miền/nhịp độ được gửi kèm dưới dạng chỉ thị cho AI khi đọc đề — bấm
+                    &quot;Nghe Thử Câu Mẫu&quot; để kiểm tra trước khi lưu.
                   </p>
                 </div>
               )}
@@ -476,6 +528,56 @@ export const VoiceSettingsModal: React.FC<VoiceSettingsModalProps> = ({
                       <ExternalLink className="w-2.5 h-2.5" />
                     </a>{" "}
                     để trải nghiệm giọng đọc Nova và Echo đạt chuẩn phòng thu quốc tế.
+                  </p>
+                </div>
+              )}
+
+              {/* Hướng dẫn lấy key Gemini miễn phí + khi nào cần/không cần key */}
+              {selectedProvider === "gemini" && (
+                <div className="text-[11px] text-purple-900 dark:text-purple-200 bg-purple-50/90 dark:bg-purple-950/40 p-2.5 rounded-neu-sm border border-purple-200 dark:border-purple-800 space-y-1.5">
+                  <div className="font-bold flex items-center gap-1.5 text-purple-800 dark:text-purple-300">
+                    <Key className="w-3.5 h-3.5 text-purple-600" />
+                    <span>Lấy key Gemini miễn phí (chưa tới 1 phút):</span>
+                  </div>
+                  <ol className="list-decimal list-inside space-y-0.5 text-[10px] text-slate-600 dark:text-slate-300 pl-1">
+                    <li>
+                      Vào{" "}
+                      <a
+                        href="https://aistudio.google.com/app/apikey"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-purple-600 font-bold underline inline-flex items-center gap-0.5"
+                      >
+                        aistudio.google.com/app/apikey
+                        <ExternalLink className="w-2.5 h-2.5" />
+                      </a>
+                      , đăng nhập tài khoản Google, bấm{" "}
+                      <strong>&quot;Get API key&quot;</strong> (hoặc{" "}
+                      <strong>&quot;Create API key&quot;</strong>) rồi{" "}
+                      <strong>&quot;Create API key in a new project&quot;</strong>.
+                    </li>
+                    <li>
+                      Sao chép key (bắt đầu bằng <code>AIzaSy...</code>), dán vào ô
+                      bên dưới rồi bấm <strong>&quot;Lưu &amp; Bật Giọng Đọc Này&quot;</strong>.
+                    </li>
+                    <li>
+                      Key chỉ lưu trên máy của em (localStorage), không gửi cho ai khác.
+                    </li>
+                  </ol>
+                  <p className="text-[10px] text-slate-600 dark:text-slate-300 border-t border-purple-200/60 dark:border-purple-800/60 pt-1.5">
+                    <strong>Khi nào cần key, khi nào không?</strong> Giọng mặc định
+                    (Edge: Hoài My nữ, Nam Minh nam) <strong>KHÔNG cần key</strong> — vẫn
+                    đọc đề bình thường. Key chỉ cần cho: giọng Gemini (5 giọng tên Việt +
+                    vùng miền) và Trợ lý Socratic phân tích đáp án. App thử{" "}
+                    <strong>key máy chủ trước</strong>, không có mới dùng key của em.
+                  </p>
+                  <p className="text-[10px] text-slate-600 dark:text-slate-300">
+                    <strong>Lưu ý giới hạn miễn phí:</strong> key miễn phí có giới hạn lượt
+                    dùng theo phút/ngày của Google (giọng đọc TTS chỉ khoảng 3 lượt/phút,
+                    10 lượt/ngày tính theo dự án). Cả lớp cùng dùng 1 key chung sẽ hết lượt
+                    nhanh vào giờ cao điểm — lúc đó app <strong>tự chuyển sang giọng mặc
+                    định</strong>, không bị đứng, không mất bài. Hết lượt thì đợi (reset
+                    khoảng 14–15h chiều giờ Việt Nam) hoặc tạo key khác.
                   </p>
                 </div>
               )}

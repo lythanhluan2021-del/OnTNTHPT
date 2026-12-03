@@ -9,8 +9,12 @@ export async function GET(req: NextRequest) {
     const selectedClass = searchParams.get("class") || "all";
     const accountType = (searchParams.get("accountType") || "all") as "all" | "official" | "free";
 
-    const overview = await StorageAdapter.getAdminDashboardOverview(selectedClass, accountType);
-    const students = await StorageAdapter.getStudentProgressSummaries(selectedClass, accountType);
+    // Chỉ đọc users + attempts 1 lần rồi tính cả tổng quan lẫn bảng học sinh
+    // (trước đây 2 hàm riêng đọc lại toàn bộ 16k attempts -> 3 lần đọc cho 1 poll)
+    const { overview, students } = await StorageAdapter.getAdminDashboardData(
+      selectedClass,
+      accountType
+    );
 
     return NextResponse.json({
       success: true,

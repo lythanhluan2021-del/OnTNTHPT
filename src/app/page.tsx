@@ -15,6 +15,7 @@ import { SubjectSwitchModal } from "@/components/Layout/SubjectSwitchModal";
 import { TheoryViewer } from "@/components/Theory/TheoryViewer";
 import { soundManager } from "@/lib/audioEffects";
 import { ttsManager } from "@/lib/ttsManager";
+import { buildQuestionSpeechText } from "@/lib/questionSpeech";
 import {
   BookOpen,
   ListOrdered,
@@ -43,8 +44,14 @@ import { ExamResultModal } from "@/components/Exam/ExamResultModal";
 import { QuestionPalette } from "@/components/Practice/QuestionPalette";
 import { WeeklyGoalCard } from "@/components/Practice/WeeklyGoalCard";
 import { StageCompletionModal } from "@/components/Practice/StageCompletionModal";
-import { generateMockExam } from "@/data/mockExamGenerator";
+import { generateMockExamForSubject } from "@/lib/matrixExamGenerator";
 import { shuffleTopicQuestions } from "@/lib/questionShuffler";
+import {
+  enqueueAttempts,
+  subscribeSyncQueue,
+  getSyncQueueState,
+  type SyncQueueStatus,
+} from "@/lib/attemptSyncQueue";
 import { ExamDefinition, ExamSubmission } from "@/types/examManagement";
 import { StrictExamRunner } from "@/components/Exam/StrictExamRunner";
 
@@ -55,6 +62,16 @@ export default function AppHome() {
   const [subjects, setSubjects] = useState<Subject[]>(INITIAL_SUBJECTS);
   const [questions, setQuestions] = useState<Question[]>(INITIAL_QUESTIONS);
   const [attempts, setAttempts] = useState<StudentAttempt[]>([]);
+
+  // Trạng thái đồng bộ bài làm lên máy chủ (hàng đợi có retry, xem attemptSyncQueue.ts)
+  const [syncQueue, setSyncQueue] = useState<{ pending: number; status: SyncQueueStatus }>(
+    () => getSyncQueueState()
+  );
+
+  useEffect(() => {
+    const unsubscribe = subscribeSyncQueue(setSyncQueue);
+    return unsubscribe;
+  }, []);
 
   // 2. Navigation States
   const [selectedSubjectId, setSelectedSubjectId] = useState<string>("tin-hoc-12");
@@ -220,12 +237,52 @@ export default function AppHome() {
     };
   }, [user]);
 
+  // Khôi phục bài thi đang làm dở nếu học sinh tải lại trang giữa giờ thi
+  // (MockExamView / StrictExamRunner đã lưu deadline + đáp án vào localStorage).
+  useEffect(() => {
+    if (activeMockExam || activeStrictExam) return;
+    try {
+      const rawMock = localStorage.getItem("thpt_mock_exam_active");
+      if (rawMock) {
+        const savedExam: MockExam = JSON.parse(rawMock);
+        const dl = JSON.parse(
+          localStorage.getItem(`thpt_mock_exam_deadline_${savedExam.id}`) || "null"
+        );
+        if (dl && dl.deadline > Date.now()) {
+          setActiveMockExam(savedExam);
+        } else {
+          localStorage.removeItem("thpt_mock_exam_active");
+          localStorage.removeItem(`thpt_mock_exam_deadline_${savedExam.id}`);
+          localStorage.removeItem(`thpt_mock_exam_answers_${savedExam.id}`);
+        }
+      }
+    } catch { /* ignore */ }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  useEffect(() => {
+    if (activeStrictExam || publishedExams.length === 0) return;
+    try {
+      const raw = localStorage.getItem("thpt_strict_exam_active");
+      if (!raw) return;
+      const { examId } = JSON.parse(raw);
+      const exam = publishedExams.find((e) => e.id === examId);
+      if (exam) setActiveStrictExam(exam);
+      else localStorage.removeItem("thpt_strict_exam_active");
+    } catch { /* ignore */ }
+  }, [publishedExams, activeStrictExam]);
+
   const handleStartMockExam = () => {
     soundManager.playClick();
-    const newExam = generateMockExam(
+    const subjectName =
+      subjects.find((s) => s.id === selectedSubjectId)?.name || "Tin học";
+    const { exam: newExam, warnings } = generateMockExamForSubject(
       questions,
-      `Đề thi thử Tốt nghiệp THPT 2026 - Môn Tin học (${new Date().toLocaleDateString("vi-VN")})`
+      selectedSubjectId,
+      subjectName,
+      `Đề thi thử Tốt nghiệp THPT 2027 - Môn ${subjectName} (${new Date().toLocaleDateString("vi-VN")})`
     );
+    if (warnings.length > 0) console.warn("[Thi thử]", warnings);
     setActiveMockExam(newExam);
     setReviewModeResult(null);
     setExamResult(null);
@@ -372,11 +429,8 @@ export default function AppHome() {
         localStorage.setItem("thpt_attempts", JSON.stringify(enriched));
         setAttempts(enriched);
 
-        fetch("/api/student/attempts", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ attempts: enriched }),
-        }).catch((err) => console.warn("Lỗi đồng bộ attempts lên máy chủ:", err));
+        // Gửi qua hàng đợi có retry: rớt mạng thì giữ lại gửi sau, không mất bài
+        enqueueAttempts(enriched);
       }
     } catch {
       // Ignored
@@ -617,12 +671,9 @@ export default function AppHome() {
       }
 
       // Tự động đồng bộ kết quả lên máy chủ nếu học sinh đã đăng nhập
+      // (qua hàng đợi có retry: rớt mạng thì giữ lại gửi sau, không mất bài)
       if (user) {
-        fetch("/api/student/attempts", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(newAttempt),
-        }).catch((err) => console.warn("Lỗi đồng bộ kết quả:", err));
+        enqueueAttempts([newAttempt]);
       }
       return;
     }
@@ -685,12 +736,9 @@ export default function AppHome() {
     }
 
     // Tự động đồng bộ kết quả lên máy chủ nếu học sinh đã đăng nhập
+    // (qua hàng đợi có retry: rớt mạng thì giữ lại gửi sau, không mất bài)
     if (user) {
-      fetch("/api/student/attempts", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(newAttempt),
-      }).catch((err) => console.warn("Lỗi đồng bộ kết quả:", err));
+      enqueueAttempts([newAttempt]);
     }
   };
 
@@ -1295,8 +1343,9 @@ export default function AppHome() {
                     onSelectTF={handleSelectTF}
                     hasAnswered={hasAnswered}
                     comboStreak={comboStreak}
-                    nextQuestionContent={activePracticeQuestions[currentQuestionIndex + 1]?.content}
-                    nextNextQuestionContent={activePracticeQuestions[currentQuestionIndex + 2]?.content}
+                    nextQuestionContent={buildQuestionSpeechText(
+                      activePracticeQuestions[currentQuestionIndex + 1]
+                    )}
                     onOpenIde={(codeSnippet, title, defaultInput, targetAnswer, questionNumber) => {
                       if (codeSnippet) {
                         setIdeDrawerCode(codeSnippet);
@@ -1419,6 +1468,28 @@ export default function AppHome() {
           onOpenSocraticTutor={() => setIsSocraticOpen(true)}
           hintLevel={hintLevel}
         />
+      )}
+
+      {/* Trạng thái đồng bộ bài làm: hiện khi còn bài chưa gửi được lên máy chủ */}
+      {user && syncQueue.pending > 0 && (
+        <div
+          className={`fixed left-3 bottom-20 md:bottom-24 z-40 px-3 py-1.5 rounded-full text-[11px] font-bold shadow-lg flex items-center gap-1.5 ${
+            syncQueue.status === "failed"
+              ? "bg-rose-100 text-rose-800 border border-rose-300"
+              : "bg-amber-100 text-amber-800 border border-amber-300"
+          }`}
+          role="status"
+        >
+          <span className="relative flex h-2 w-2">
+            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75" />
+            <span className="relative inline-flex rounded-full h-2 w-2 bg-amber-500" />
+          </span>
+          {syncQueue.status === "syncing"
+            ? "Đang đồng bộ bài làm…"
+            : syncQueue.status === "failed"
+              ? `Chưa đồng bộ (${syncQueue.pending}) — kiểm tra mạng, hệ thống sẽ tự gửi lại`
+              : `Chưa đồng bộ (${syncQueue.pending}) — sẽ tự gửi lại`}
+        </div>
       )}
 
       {/* Thanh điều hướng dưới chân — chỉ trên điện thoại, ẩn khi đang làm bài (thanh Kiểm Tra Đáp Án hiện thay) */}

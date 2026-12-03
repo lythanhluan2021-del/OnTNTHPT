@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect, useMemo } from "react";
+import React, { useState, useEffect, useMemo, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import {
@@ -73,6 +73,7 @@ import { ExamManagementView } from "@/components/Admin/ExamManagementView";
 import { UserManagementView } from "@/components/Admin/UserManagementView";
 import { StudentProgressReportView } from "@/components/Admin/StudentProgressReportView";
 import { StudentProgressItem } from "@/lib/db/googleSheetsSync";
+import { getTopicDisplayName } from "@/lib/topicMap";
 
 export default function AdminDashboardPage() {
   const { user, isLoggedIn, isAdmin, login, logout } = useAuth();
@@ -80,15 +81,22 @@ export default function AdminDashboardPage() {
   // 1. Data States
   const [overview, setOverview] = useState<AdminDashboardOverview | null>(null);
   const [students, setStudents] = useState<StudentProgressSummary[]>([]);
-  const [attempts, setAttempts] = useState<StudentAttempt[]>([]);
+  const [detailAttempts, setDetailAttempts] = useState<StudentAttempt[]>([]);
+  const [isDetailLoading, setIsDetailLoading] = useState(false);
   const [allUserAccounts, setAllUserAccounts] = useState<User[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [isRefreshing, setIsRefreshing] = useState(false);
+  const [lastUpdatedAt, setLastUpdatedAt] = useState<number | null>(null);
+  const [loadError, setLoadError] = useState<string | null>(null);
+  const fetchInFlightRef = useRef(false);
+  const lastUsersFetchAtRef = useRef(0);
 
   // 2. Filter & Search States
   const [selectedClass, setSelectedClass] = useState<string>("all");
   const [selectedStatusFilter, setSelectedStatusFilter] = useState<string>("all");
-  const [accountTypeFilter, setAccountTypeFilter] = useState<"all" | "official" | "free">("all");
+  // Mặc định chỉ hiện học sinh được cấp tài khoản (chính khóa); tài khoản Google
+  // tự tạo vẫn xem được khi thầy chọn tab "Tự Do".
+  const [accountTypeFilter, setAccountTypeFilter] = useState<"all" | "official" | "free">("official");
   const [searchQuery, setSearchQuery] = useState<string>("");
 
   // 3. Modal States
@@ -202,50 +210,13 @@ export default function AdminDashboardPage() {
     } catch {}
   }, []);
 
-  // Fetch Dashboard Data
-  const fetchData = async (cls = selectedClass, accType = accountTypeFilter) => {
+  // Lấy danh sách tài khoản (nhỏ, vài chục tài khoản): chỉ gọi khi cần, tối đa
+  // 1 lần/30 giây, không gọi kèm mỗi lần poll dashboard như trước.
+  const fetchUsers = async (force = false) => {
+    const now = Date.now();
+    if (!force && now - lastUsersFetchAtRef.current < 30_000) return;
+    lastUsersFetchAtRef.current = now;
     try {
-      setIsRefreshing(true);
-      const res = await fetch(`/api/admin/dashboard?class=${cls}&accountType=${accType}`);
-      const data = await res.json();
-      if (data.success && data.data) {
-        if (data.data.overview) {
-          setOverview(data.data.overview);
-          try {
-            localStorage.setItem("thpt_overview_cache", JSON.stringify(data.data.overview));
-          } catch {}
-        }
-        if (Array.isArray(data.data.students)) {
-          if (data.data.students.length > 0) {
-            setStudents(data.data.students);
-            try {
-              localStorage.setItem("thpt_students_cache", JSON.stringify(data.data.students));
-            } catch {}
-          } else {
-            // Nếu serverless cold-start instance vừa trả về mảng rỗng trong khi cache client có học sinh,
-            // giữ lại danh sách học sinh từ cache để tránh giao diện của Thầy bị giật từ 11 thành 0
-            const cachedStudents = localStorage.getItem("thpt_students_cache");
-            if (cachedStudents) {
-              try {
-                const parsed = JSON.parse(cachedStudents);
-                if (Array.isArray(parsed) && parsed.length > 0) {
-                  setStudents(parsed);
-                }
-              } catch {}
-            } else {
-              setStudents([]);
-            }
-          }
-        }
-      }
-
-      // Lấy toàn bộ lượt làm bài và tài khoản để chi tiết
-      const attRes = await fetch("/api/student/attempts");
-      const attData = await attRes.json();
-      if (attData.success && Array.isArray(attData.attempts)) {
-        setAttempts(attData.attempts);
-      }
-
       const usersRes = await fetch("/api/admin/students?role=all");
       const usersData = await usersRes.json();
       if (usersData.success) {
@@ -258,10 +229,48 @@ export default function AdminDashboardPage() {
         }
       }
     } catch (err) {
+      console.error("Lỗi nạp danh sách tài khoản:", err);
+    }
+  };
+
+  // Fetch Dashboard Data — CHỈ lấy dữ liệu đã tổng hợp sẵn ở server.
+  // Trước đây mỗi lần poll tải toàn bộ 16.321 attempts + toàn bộ users về
+  // trình duyệt rồi mới tính toán -> nặng, chậm, hay dở dang giữa chừng.
+  const fetchData = async (cls = selectedClass, accType = accountTypeFilter, silent = false) => {
+    if (fetchInFlightRef.current) return;
+    fetchInFlightRef.current = true;
+    try {
+      if (!silent) setIsRefreshing(true);
+      const res = await fetch(`/api/admin/dashboard?class=${cls}&accountType=${accType}`);
+      const data = await res.json();
+      if (data.success && data.data) {
+        if (data.data.overview) {
+          setOverview(data.data.overview);
+          try {
+            localStorage.setItem("thpt_overview_cache", JSON.stringify(data.data.overview));
+          } catch {}
+        }
+        if (Array.isArray(data.data.students)) {
+          // Tin dữ liệu server trả về, kể cả mảng rỗng (lọc đúng là 0 em).
+          // Trước đây giữ lại cache cũ khi server trả rỗng -> danh sách stale,
+          // học sinh đã xóa vẫn hiện, học sinh mới không thấy.
+          setStudents(data.data.students);
+          try {
+            localStorage.setItem("thpt_students_cache", JSON.stringify(data.data.students));
+          } catch {}
+        }
+      }
+      setLastUpdatedAt(Date.now());
+      setLoadError(null);
+      // Danh sách tài khoản chỉ làm mới tối đa 1 lần/30 giây
+      void fetchUsers();
+    } catch (err) {
       console.error("Lỗi nạp dữ liệu dashboard:", err);
+      setLoadError("Không cập nhật được dữ liệu mới — đang hiển thị dữ liệu cũ.");
     } finally {
+      fetchInFlightRef.current = false;
       setIsLoading(false);
-      setIsRefreshing(false);
+      if (!silent) setIsRefreshing(false);
     }
   };
 
@@ -365,6 +374,8 @@ export default function AdminDashboardPage() {
         fetchWeeklyData(selectedWeekId, selectedClass);
       } else if (activeTab === "matrix") {
         fetchMatrixData(selectedClass);
+      } else if (activeTab === "users") {
+        void fetchUsers(true);
       }
     } else {
       setIsLoading(false);
@@ -384,12 +395,17 @@ export default function AdminDashboardPage() {
     return () => window.removeEventListener("focus", handleFocus);
   }, [isAdmin, activeTab, selectedClass, selectedWeekId]);
 
-  // Tự động làm mới dữ liệu ngầm mỗi 8 giây (Realtime Polling)
+  // Tự động làm mới dữ liệu ngầm mỗi 25 giây (Realtime Polling có kiểm soát).
+  // 8 giây trước đây quá dày: mỗi lần poll tải nhiều MB dữ liệu, request chồng
+  // request, trình duyệt và máy chủ đều nghẽn nên số liệu lúc đúng lúc sai.
+  // 25 giây đủ "thời gian thực" cho quản lý lớp, kèm: dừng khi tab ẩn, bỏ qua
+  // khi request trước chưa xong, và không làm nhấp nháy nút Làm mới (silent).
   useEffect(() => {
     if (!isAdmin) return;
     const interval = setInterval(() => {
+      if (document.hidden) return;
       if (activeTab === "overview") {
-        fetchData(selectedClass);
+        fetchData(selectedClass, accountTypeFilter, true);
       } else if (activeTab === "progress") {
         fetchProgressReport();
       } else if (activeTab === "weekly") {
@@ -397,10 +413,10 @@ export default function AdminDashboardPage() {
       } else if (activeTab === "matrix") {
         fetchMatrixData(selectedClass);
       }
-    }, 8000);
+    }, 25000);
 
     return () => clearInterval(interval);
-  }, [isAdmin, activeTab, selectedClass, selectedWeekId]);
+  }, [isAdmin, activeTab, selectedClass, selectedWeekId, accountTypeFilter]);
 
   // Tự động tính toán các chỉ số KPI theo thời gian thực (Reactive Realtime Metrics)
   // Luôn phản ánh tức thời theo sĩ số thực tế và bộ lọc lớp đang chọn
@@ -1432,10 +1448,28 @@ export default function AdminDashboardPage() {
     );
   }
 
-  // Active Student Attempts for Detail Modal
-  const activeStudentAttempts = activeStudent
-    ? attempts.filter((a) => a.studentId === activeStudent.studentId)
-    : [];
+  // Nạp bài làm của 1 học sinh khi mở chi tiết (không tải toàn bộ 16k attempts nữa).
+  // Server khớp bằng cùng logic với bảng tổng hợp (id / username / họ tên + lớp)
+  // nên số liệu chi tiết khớp với số liệu tổng hợp.
+  const openStudentDetail = async (st: StudentProgressSummary) => {
+    soundManager.playClick();
+    setActiveStudent(st);
+    setIsDetailModalOpen(true);
+    setIsDetailLoading(true);
+    setDetailAttempts([]);
+    try {
+      const res = await fetch(`/api/student/attempts?studentId=${encodeURIComponent(st.studentId)}`);
+      const data = await res.json();
+      if (data.success && Array.isArray(data.attempts)) {
+        const sorted = [...data.attempts].sort((a, b) => b.timestamp - a.timestamp);
+        setDetailAttempts(sorted);
+      }
+    } catch (err) {
+      console.error("Lỗi nạp bài làm chi tiết:", err);
+    } finally {
+      setIsDetailLoading(false);
+    }
+  };
 
   return (
     <div className="min-h-screen bg-[#e6ecf5] text-slate-800 p-3 sm:p-6 space-y-6">
@@ -1500,13 +1534,18 @@ export default function AdminDashboardPage() {
           {/* Huy hiệu Realtime Live */}
           <div
             className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-neu-sm bg-indigo-50/80 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 text-xs font-bold shadow-neu-flat-xs border border-indigo-200/60 dark:border-indigo-800/60 whitespace-nowrap flex-shrink-0"
-            title="Dashboard tự động cập nhật kết quả làm bài của học sinh ngầm mỗi 8 giây"
+            title="Dashboard tự động cập nhật kết quả làm bài của học sinh ngầm mỗi 25 giây (dừng khi tab ẩn)"
           >
             <span className="relative flex h-2 w-2">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
               <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
             </span>
-            <span>Live (8s)</span>
+            <span>
+              Live (25s)
+              {lastUpdatedAt
+                ? ` • Cập nhật lúc ${new Date(lastUpdatedAt).toLocaleTimeString("vi-VN")}`
+                : " • Chưa cập nhật"}
+            </span>
           </div>
 
           {/* Nút Đồng bộ Google Sheet & Drive */}
@@ -1961,7 +2000,7 @@ export default function AdminDashboardPage() {
               >
                 <span>🎓 Tất Cả</span>
                 <span className="px-1.5 py-0.2 rounded-full text-[10px] bg-slate-300/80 font-bold">
-                  {students.length}
+                  {overview?.totalStudents ?? students.length}
                 </span>
               </button>
 
@@ -1980,7 +2019,7 @@ export default function AdminDashboardPage() {
               >
                 <span>🏫 Chính Khóa (Excel)</span>
                 <span className="px-1.5 py-0.2 rounded-full text-[10px] bg-blue-100 text-blue-800 font-bold">
-                  {students.filter((s) => (s.accountType || (s.authProvider === "google" || s.className?.toLowerCase().includes("tự do") ? "free" : "official")) === "official").length}
+                  {overview?.filteredOfficialCount ?? students.length}
                 </span>
               </button>
 
@@ -1999,13 +2038,62 @@ export default function AdminDashboardPage() {
               >
                 <span>🌐 Tự Do (Google / Vãng Lai)</span>
                 <span className="px-1.5 py-0.2 rounded-full text-[10px] bg-purple-100 text-purple-800 font-bold">
-                  {students.filter((s) => (s.accountType || (s.authProvider === "google" || s.className?.toLowerCase().includes("tự do") ? "free" : "official")) === "free").length}
+                  {overview?.filteredFreeCount ?? 0}
                 </span>
               </button>
             </div>
           </div>
 
-          <div className="overflow-x-auto">
+                    {/* Thống kê cả lớp theo từng chuyên đề — chuyên đề yếu nhất lên trước để thầy giao bài ôn bổ sung */}
+          {overview?.classTopicStats && overview.classTopicStats.length > 0 && (
+            <div className="bg-[#e6ecf5] p-4 rounded-neu shadow-neu-flat border border-white/60">
+              <h3 className="text-sm font-black text-slate-800 flex items-center gap-2">
+                <BookOpen className="w-4 h-4 text-indigo-600" />
+                Chuyên đề yếu nhất lớp (theo bộ lọc đang chọn)
+              </h3>
+              <p className="text-[11px] text-slate-500 font-medium mt-0.5">
+                Gộp tất cả bài làm của các em trong danh sách — thầy dựa vào đây để giao bài ôn bổ sung.
+              </p>
+              <div className="mt-3 overflow-x-auto">
+                <table className="w-full text-left text-xs">
+                  <thead className="bg-slate-200/60 text-slate-600 uppercase font-bold text-[10px] tracking-wider border-b border-slate-300">
+                    <tr>
+                      <th className="py-2 px-3">Chuyên đề</th>
+                      <th className="py-2 px-3 text-center">Số câu cả lớp</th>
+                      <th className="py-2 px-3 text-center">Số câu đúng</th>
+                      <th className="py-2 px-3 text-center">Tỉ lệ đúng</th>
+                      <th className="py-2 px-3 text-center">Đánh giá</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-300/40">
+                    {overview.classTopicStats.map((t) => (
+                      <tr key={t.topicId} className="hover:bg-blue-50/40">
+                        <td className="py-2 px-3 font-bold text-slate-800">{t.topicName}</td>
+                        <td className="py-2 px-3 text-center font-bold text-slate-700">{t.totalAnswered}</td>
+                        <td className="py-2 px-3 text-center font-bold text-slate-700">{t.correctCount}</td>
+                        <td className="py-2 px-3 text-center">
+                          <span className={`font-black ${t.accuracyRate >= 80 ? "text-emerald-600" : t.accuracyRate >= 50 ? "text-blue-600" : "text-rose-600"}`}>
+                            {t.accuracyRate}%
+                          </span>
+                        </td>
+                        <td className="py-2 px-3 text-center">
+                          {t.accuracyRate < 50 ? (
+                            <span className="px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 font-extrabold text-[10px]">Cần ôn gấp</span>
+                          ) : t.accuracyRate < 80 ? (
+                            <span className="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 font-extrabold text-[10px]">Cần luyện thêm</span>
+                          ) : (
+                            <span className="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-extrabold text-[10px]">Tốt</span>
+                          )}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          )}
+
+<div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
               <thead className="bg-slate-200/60 text-slate-600 uppercase font-bold text-[10px] tracking-wider border-b border-slate-300">
                 <tr>
@@ -2016,6 +2104,7 @@ export default function AdminDashboardPage() {
                   <th className="py-3 px-3 text-center">Số Câu</th>
                   <th className="py-3 px-3 text-center">Tỷ Lệ Đúng</th>
                   <th className="py-3 px-3 text-center">Điểm Dự Kiến</th>
+                  <th className="py-3 px-3 text-center">Hoạt Động</th>
                   <th className="py-3 px-3">Chủ Đề Còn Yếu</th>
                   <th className="py-3 px-3 text-center">Trạng Thái</th>
                   <th className="py-3 px-3 text-right">Thao Tác</th>
@@ -2024,7 +2113,7 @@ export default function AdminDashboardPage() {
               <tbody className="divide-y divide-slate-300/40">
                 {filteredStudents.length === 0 ? (
                   <tr>
-                    <td colSpan={10} className="py-12 text-center text-slate-500 font-medium">
+                    <td colSpan={11} className="py-12 text-center text-slate-500 font-medium">
                       <div className="max-w-md mx-auto space-y-3">
                         <p className="text-slate-600 text-xs font-semibold">
                           Không tìm thấy học sinh nào phù hợp với bộ lọc hiện tại.
@@ -2178,6 +2267,35 @@ export default function AdminDashboardPage() {
                           )}
                         </td>
 
+                        {/* Hoạt động theo thời gian thực: Đang học = làm bài trong 5 phút qua */}
+                        <td className="py-3 px-3 text-center">
+                          {st.activityStatus === "online" ? (
+                            <span
+                              className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-extrabold text-[10px]"
+                              title={st.lastActiveAt ? `Làm bài gần nhất: ${new Date(st.lastActiveAt).toLocaleString("vi-VN")}` : "Chưa từng làm bài"}
+                            >
+                              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                              Đang học
+                            </span>
+                          ) : st.activityStatus === "recent" ? (
+                            <span
+                              className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 font-extrabold text-[10px]"
+                              title={st.lastActiveAt ? `Làm bài gần nhất: ${new Date(st.lastActiveAt).toLocaleString("vi-VN")}` : "Chưa từng làm bài"}
+                            >
+                              <span className="w-1.5 h-1.5 rounded-full bg-amber-500" />
+                              Vừa học
+                            </span>
+                          ) : (
+                            <span
+                              className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-slate-200 text-slate-600 font-bold text-[10px]"
+                              title={st.lastActiveAt ? `Làm bài gần nhất: ${new Date(st.lastActiveAt).toLocaleString("vi-VN")}` : "Chưa từng làm bài"}
+                            >
+                              <span className="w-1.5 h-1.5 rounded-full bg-slate-400" />
+                              Không hoạt động
+                            </span>
+                          )}
+                        </td>
+
                         {/* Weak Topics */}
                         <td className="py-3 px-3 max-w-[200px]">
                           {st.weakTopics.length > 0 ? (
@@ -2188,7 +2306,7 @@ export default function AdminDashboardPage() {
                                   className="text-[10px] font-bold bg-rose-50 text-rose-700 px-1.5 py-0.5 rounded border border-rose-200"
                                   title={wt}
                                 >
-                                  {wt.replace("tin-", "").replace(/-/g, " ")}
+                                  {wt}
                                 </span>
                               ))}
                             </div>
@@ -2235,11 +2353,7 @@ export default function AdminDashboardPage() {
                           <div className="flex items-center justify-end gap-1">
                             {/* Chi tiết */}
                             <button
-                              onClick={() => {
-                                soundManager.playClick();
-                                setActiveStudent(st);
-                                setIsDetailModalOpen(true);
-                              }}
+                              onClick={() => void openStudentDetail(st)}
                               className="p-1.5 rounded-neu-sm bg-[#e6ecf5] shadow-neu-flat-xs active:shadow-neu-inset text-blue-600 hover:text-blue-800 transition"
                               title="Xem chi tiết tiến độ"
                             >
@@ -2318,10 +2432,7 @@ export default function AdminDashboardPage() {
           onRefresh={() => fetchData(selectedClass)}
           onViewStudentDetail={(studentId) => {
             const found = students.find((s) => s.studentId === studentId);
-            if (found) {
-              setActiveStudent(found);
-              setIsDetailModalOpen(true);
-            }
+            if (found) void openStudentDetail(found);
           }}
           classesList={overview?.classes || []}
         />
@@ -3355,6 +3466,47 @@ export default function AdminDashboardPage() {
               </div>
             </div>
 
+            {/* Thống kê theo từng chuyên đề của em */}
+            <div className="space-y-2">
+              <h3 className="text-xs font-bold text-slate-700 uppercase tracking-wider">
+                Thống Kê Theo Từng Chuyên Đề:
+              </h3>
+              {activeStudent.topicStats && activeStudent.topicStats.length > 0 ? (
+                <div className="overflow-x-auto rounded-neu-sm bg-[#e6ecf5] shadow-neu-inset">
+                  <table className="w-full text-left text-xs">
+                    <thead className="text-slate-500 uppercase font-bold text-[10px] tracking-wider border-b border-slate-300/60">
+                      <tr>
+                        <th className="py-2 px-2.5">Chuyên đề</th>
+                        <th className="py-2 px-2.5 text-center">Số câu</th>
+                        <th className="py-2 px-2.5 text-center">Đúng</th>
+                        <th className="py-2 px-2.5 text-center">Tỉ lệ</th>
+                        <th className="py-2 px-2.5 text-center">Lần gần nhất</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-slate-300/40">
+                      {activeStudent.topicStats.map((t) => (
+                        <tr key={t.topicId}>
+                          <td className="py-2 px-2.5 font-bold text-slate-800">{t.topicName}</td>
+                          <td className="py-2 px-2.5 text-center font-bold text-slate-700">{t.totalAnswered}</td>
+                          <td className="py-2 px-2.5 text-center font-bold text-slate-700">{t.correctCount}</td>
+                          <td className="py-2 px-2.5 text-center">
+                            <span className={`font-black ${t.accuracyRate >= 80 ? "text-emerald-600" : t.accuracyRate >= 50 ? "text-blue-600" : "text-rose-600"}`}>
+                              {t.accuracyRate}%
+                            </span>
+                          </td>
+                          <td className="py-2 px-2.5 text-center text-slate-500">
+                            {t.lastAttemptAt ? new Date(t.lastAttemptAt).toLocaleDateString("vi-VN") : "—"}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              ) : (
+                <p className="text-xs text-slate-500">Em chưa làm bài ở chuyên đề nào.</p>
+              )}
+            </div>
+
             {/* Chuyên đề còn yếu */}
             <div className="space-y-1.5">
               <h3 className="text-xs font-bold text-slate-700 uppercase tracking-wider">
@@ -3367,7 +3519,7 @@ export default function AdminDashboardPage() {
                       key={wt}
                       className="px-2.5 py-1 rounded-neu-sm bg-rose-50 border border-rose-200 text-rose-700 font-bold text-xs shadow-neu-flat-xs"
                     >
-                      ⚠️ {wt.replace("tin-", "").replace(/-/g, " ")}
+                      ⚠️ {wt}
                     </span>
                   ))}
                 </div>
@@ -3382,15 +3534,17 @@ export default function AdminDashboardPage() {
             {/* Lịch sử các câu hỏi gần nhất */}
             <div className="space-y-2">
               <h3 className="text-xs font-bold text-slate-700 uppercase tracking-wider">
-                Nhật Ký Các Câu Hỏi Đã Làm Gần Nhất ({activeStudentAttempts.length} lượt):
+                Nhật Ký Các Câu Hỏi Đã Làm Gần Nhất ({isDetailLoading ? "…" : `${detailAttempts.length} lượt`}):
               </h3>
               <div className="max-h-52 overflow-y-auto divide-y divide-slate-300/40 rounded-neu-sm bg-[#e6ecf5] shadow-neu-inset p-2">
-                {activeStudentAttempts.length === 0 ? (
+                {isDetailLoading ? (
+                  <p className="text-center py-4 text-xs text-slate-500">Đang tải nhật ký làm bài…</p>
+                ) : detailAttempts.length === 0 ? (
                   <p className="text-center py-4 text-xs text-slate-500">
                     Chưa có lượt làm bài nào được ghi nhận.
                   </p>
                 ) : (
-                  activeStudentAttempts.map((att, i) => (
+                  detailAttempts.slice(0, 30).map((att, i) => (
                     <div key={att.id || i} className="py-2 px-2 flex items-center justify-between text-xs">
                       <div className="flex items-center gap-2">
                         {att.isCorrect ? (
@@ -3403,7 +3557,7 @@ export default function AdminDashboardPage() {
                             {att.questionId}
                           </p>
                           <p className="text-[10px] text-slate-500">
-                            Chủ đề: {att.topicId.replace("tin-", "").replace(/-/g, " ")}
+                            Chủ đề: {getTopicDisplayName(att.topicId || "chung")}
                           </p>
                         </div>
                       </div>

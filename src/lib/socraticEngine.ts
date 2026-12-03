@@ -45,7 +45,48 @@ export function sanitizeTutorResponse(
     }
   }
 
+  // 3. Chặn tiết lộ đáp án từng ý ở câu Đúng/Sai (vd: "ý a đúng", "b) Sai",
+  // "Ý c) : Đúng"). Chỉ chặn khi có phán quyết Đúng/Sai đi kèm nhãn ý,
+  // nên câu nhắc "ý a nói về..." không bị chạm.
+  if (question.type === "true_false" && question.tfItems) {
+    const tfVerdictPatterns = [
+      /ý\s*[a-f]\s*(\)\s*)?:?\s*(là\s+)?(đúng|sai)\b/gi,
+      /\b[a-f]\)\s*:?\s*(đúng|sai)\b/gi,
+    ];
+    for (const pattern of tfVerdictPatterns) {
+      if (pattern.test(text)) {
+        text = text.replace(
+          pattern,
+          "hãy tự đối chiếu từng ý với kiến thức đã học nhé"
+        );
+      }
+    }
+  }
+
   return text;
+}
+
+/**
+ * Trích phần "an toàn" trong lời giải của câu hỏi (explanation) để gợi ý
+ * cụ thể theo từng câu mà không lộ đáp án: loại bỏ mọi dòng đáp án
+ * ("Đáp án đúng là B", "Ý a) : Đúng", "Đáp án chi tiết từng mệnh đề...").
+ * Hầu hết explanation trong bank chỉ gồm đáp án nên hàm thường trả "" —
+ * khi đó caller dùng hints level1/2/3 thay thế.
+ */
+export function extractSafeExplanation(question: Question): string {
+  const raw = (question.explanation || "").trim();
+  if (!raw) return "";
+  let text = raw
+    .replace(/đáp án chi tiết từng mệnh đề:?\s*/gi, "")
+    .replace(/ý\s*[a-f]\s*\)\s*:\s*(đúng|sai)\s*/gi, "")
+    .replace(/đáp án đúng( là|:)?\s*[A-D]\b\.?/gi, "")
+    .replace(/đáp án\s*[A-D]\b\.?/gi, "")
+    .replace(/phương án\s*[A-D]\s*là đúng\.?/gi, "")
+    .replace(/\n{2,}/g, "\n")
+    .trim();
+  // Chỉ giữ lại nếu còn nội dung thật (không phải toàn dấu gạch đầu dòng rỗng)
+  const meaningful = text.replace(/[-•\s:]/g, "");
+  return meaningful.length >= 10 ? text : "";
 }
 
 /**
@@ -194,6 +235,17 @@ export function generateSocraticGuidance(
     promptLower.includes("em làm sai") ||
     (studentChoice && isCorrect === false && historyCount === 0)
   ) {
+    // Câu Đúng/Sai: không có "phương án đã chọn" — hướng dẫn rà từng ý
+    if (question.type === "true_false" && question.tfItems) {
+      const total = question.tfItems.length;
+      const lastLetter = "abcdef"[total - 1] || "d";
+      return (
+        `⚠️ **Câu Đúng/Sai có ${total} ý (a–${lastLetter}) — em sai ít nhất 1 ý.**\n\n` +
+        `• **Cách rà lại:** đọc từng ý và hỏi "ý này có đúng với *${cleanPedagogicalHint(question.hints.level1_concept) || "kiến thức đã học"}* không?"\n` +
+        `• **Bẫy thường gặp:** ${detectQuestionTraps(question)}\n\n` +
+        `👉 Ý nào chứa từ tuyệt đối (*chỉ, luôn luôn, tất cả*) thì nghi ngờ trước, rồi đối chiếu lại với *${cleanPedagogicalHint(question.hints.level2_formula) || "lý thuyết"}*.`
+      );
+    }
     const chosenOpt = question.options?.find((o) => o.id === studentChoice);
     const chosenText = chosenOpt ? ` "${chosenOpt.content}"` : (studentChoice ? ` phương án ${studentChoice}` : "phương án đã chọn");
     const trap = detectQuestionTraps(question);
@@ -212,6 +264,26 @@ export function generateSocraticGuidance(
       `• **Bẫy từ phủ định/giới hạn:** Chú ý các từ *không phải, chỉ, tất cả, bắt buộc*.\n` +
       `• **Bẫy tương đồng bề ngoài:** Mượn đúng thuật ngữ nhưng sai ngữ cảnh hoặc sai mốc thời gian/chỉ số.\n` +
       `• **Phương pháp:** ${cleanPedagogicalHint(question.hints.level2_formula)}`
+    );
+  }
+
+  // 2b. CÂU ĐÚNG/SAI (chung): gợi ý theo từng ý mà KHÔNG tiết lộ ý nào Đúng/Sai.
+  // Trước đây bộ máy offline không có nhánh riêng cho TF nên trả lời chung
+  // chung như câu MC, học sinh khó áp dụng.
+  if (question.type === "true_false" && question.tfItems && question.tfItems.length > 0) {
+    const total = question.tfItems.length;
+    const lastLetter = "abcdef"[total - 1] || "d";
+    const concept = cleanPedagogicalHint(question.hints.level1_concept);
+    const method = cleanPedagogicalHint(question.hints.level2_formula);
+    const steps = cleanPedagogicalHint(question.hints.level3_steps);
+    const safeExp = extractSafeExplanation(question);
+    return (
+      `🎯 **Câu Đúng/Sai (${total} ý a–${lastLetter}):**\n\n` +
+      `• **Kiến thức cốt lõi:** ${concept || "Đối chiếu từng ý với định nghĩa trong SGK."}\n` +
+      `• **Phương pháp:** ${method || "Đọc kỹ từng ý, gạch chân từ khóa rồi mới kết luận Đúng/Sai."}\n` +
+      (steps ? `• **Các bước:** ${steps}\n` : "") +
+      (safeExp ? `• **Gợi ý thêm từ lời giải (đã ẩn đáp án):** ${safeExp}\n` : "") +
+      `\n👉 Làm từng ý một: ý nào chắc chắn thì chốt trước, ý nào còn lăn tăn thì đánh dấu rồi quay lại sau!`
     );
   }
 
@@ -351,18 +423,24 @@ export function generateSocraticGuidance(
   }
 
   // 6. TIẾN TRÌNH THOẠI SOCRATIC THEO BẬC (FALLBACK)
+  // Gắn thêm phần an toàn của lời giải (đã ẩn đáp án) để gợi ý cụ thể theo
+  // từng câu thay vì chỉ dùng câu mẫu chung chung.
+  const safeExp = extractSafeExplanation(question);
+  const safeExpLine = safeExp ? `• **Gợi ý thêm từ lời giải (đã ẩn đáp án):** ${safeExp}\n` : "";
   if (historyCount === 0) {
     return (
       `🎯 **Bước 1 - Phân tích yêu cầu:**\n\n` +
-      `• **Trọng tâm:** ${cleanPedagogicalHint(question.hints.level1_concept)}\n\n` +
-      `👉 Từ khóa chính trong đề bài là gì? Em hãy đối chiếu với định nghĩa trên!`
+      `• **Trọng tâm:** ${cleanPedagogicalHint(question.hints.level1_concept)}\n` +
+      safeExpLine +
+      `\n👉 Từ khóa chính trong đề bài là gì? Em hãy đối chiếu với định nghĩa trên!`
     );
   } else if (historyCount === 1) {
     return (
       `🎯 **Bước 2 - Phương pháp loại trừ:**\n\n` +
       `• **Quy tắc:** ${cleanPedagogicalHint(question.hints.level2_formula)}\n` +
-      `• **Dẫn dắt:** ${cleanPedagogicalHint(question.hints.level3_steps)}\n\n` +
-      `👉 Phương án nào thỏa mãn đầy đủ các điều kiện trên?`
+      `• **Dẫn dắt:** ${cleanPedagogicalHint(question.hints.level3_steps)}\n` +
+      safeExpLine +
+      `\n👉 Phương án nào thỏa mãn đầy đủ các điều kiện trên?`
     );
   } else {
     return (

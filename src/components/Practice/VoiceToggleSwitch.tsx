@@ -19,6 +19,17 @@ export const VoiceToggleSwitch: React.FC<VoiceToggleSwitchProps> = ({
 }) => {
   const [ttsState, setTtsState] = useState<TTSState>(ttsManager.getState());
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
+  // Ô nạp key riêng ngay trong bảng nhắc hết lượt (không bắt HS đi tìm menu khác)
+  const [keyInput, setKeyInput] = useState("");
+  const [keyInputError, setKeyInputError] = useState<string | null>(null);
+  const [keySavedFlash, setKeySavedFlash] = useState(false);
+  const keySavedTimer = React.useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (keySavedTimer.current) clearTimeout(keySavedTimer.current);
+    };
+  }, []);
 
   useEffect(() => {
     const unsubscribe = ttsManager.subscribe((newState) => {
@@ -55,6 +66,39 @@ export const VoiceToggleSwitch: React.FC<VoiceToggleSwitchProps> = ({
     }
   };
 
+  // Lưu key riêng của học sinh ngay trong bảng nhắc hết lượt: key được nhớ trên
+  // máy em (localStorage) và dùng cho các lượt đọc tiếp theo; đọc lại câu hiện
+  // tại ngay bằng giọng Gemini để em nghe được luôn.
+  const handleSaveStudentKey = () => {
+    const trimmed = keyInput.trim();
+    if (!trimmed) {
+      setKeyInputError("Em chưa dán key — dán key vào ô rồi bấm Lưu key nhé.");
+      return;
+    }
+    if (!trimmed.startsWith("AIza")) {
+      setKeyInputError("Key thường bắt đầu bằng AIzaSy... — em kiểm tra lại key vừa sao chép nhé.");
+      return;
+    }
+    soundManager.playClick();
+    ttsManager.saveAndApplyConfig({
+      provider: ttsState.provider,
+      voiceId: ttsState.voiceId,
+      speed: ttsState.speed,
+      googleKey: trimmed,
+      enabled: ttsState.isEnabled,
+    });
+    setKeyInput("");
+    setKeyInputError(null);
+    ttsManager.clearKeyNotice();
+    setKeySavedFlash(true);
+    if (keySavedTimer.current) clearTimeout(keySavedTimer.current);
+    keySavedTimer.current = setTimeout(() => setKeySavedFlash(false), 5000);
+    if (currentQuestionText) {
+      const prefix = questionNumber ? `Câu số ${questionNumber}` : undefined;
+      ttsManager.speakQuestion(currentQuestionText, prefix);
+    }
+  };
+
   // Nhận diện nhãn phong cách giọng đọc đang áp dụng
   const activeVoice = ttsManager.getActiveVoice();
   const getVoiceBadge = () => {
@@ -67,7 +111,7 @@ export const VoiceToggleSwitch: React.FC<VoiceToggleSwitchProps> = ({
   };
 
   return (
-    <>
+    <div className="flex flex-col items-end gap-0 min-w-0">
       <div
         className={`inline-flex items-center gap-1.5 p-1 rounded-full bg-[#e6ecf5] dark:bg-[#1e2530] shadow-neu-flat-xs border border-white/40 dark:border-slate-800 text-xs transition-all select-none ${className}`}
       >
@@ -154,7 +198,7 @@ export const VoiceToggleSwitch: React.FC<VoiceToggleSwitchProps> = ({
               </button>
             </div>
 
-            {/* Nút mở Cài đặt giọng đọc (Giọng Miền Tây, MC, API Key) */}
+            {/* Nút mở Cài đặt giọng đọc (Giọng, vùng miền, tốc độ, nghe thử, API Key) */}
             <button
               type="button"
               onClick={() => {
@@ -166,27 +210,98 @@ export const VoiceToggleSwitch: React.FC<VoiceToggleSwitchProps> = ({
                   ? "bg-gradient-to-r from-amber-500/20 to-orange-500/20 text-amber-800 dark:text-amber-200 border-amber-300 dark:border-amber-700/80 shadow-neu-flat-xs hover:bg-amber-100"
                   : "bg-white/70 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-white/60 dark:border-slate-700 hover:text-blue-600 dark:hover:text-blue-400 shadow-neu-flat-xs"
               }`}
-              title="Cài đặt giọng đọc AI nâng cao: Giọng Miền Tây, MC hoặc nhập API Key cá nhân"
+              title="Cài đặt giọng đọc: chọn giọng, vùng miền, tốc độ, nghe thử, nhập API Key"
             >
               <span className="whitespace-nowrap">{getVoiceBadge()}</span>
               <Sliders className="w-2.5 h-2.5 opacity-70 flex-shrink-0" />
             </button>
           </>
         ) : (
-          /* Nút cài đặt nhanh ngay cả khi đang Tắt */
+          /* Nút cài đặt giọng đọc luôn hiển thị rõ ràng ngay cả khi đang Tắt —
+             học sinh mở bảng chọn giọng mà không cần bật đọc trước. */
           <button
             type="button"
             onClick={() => {
               soundManager.playClick();
               setIsSettingsOpen(true);
             }}
-            className="w-7 h-7 rounded-full flex items-center justify-center bg-white/50 dark:bg-slate-800/80 text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition cursor-pointer"
-            title="Cài đặt giọng đọc AI (Miền Tây, MC, API Key cá nhân)"
+            className="h-7 px-2.5 rounded-full flex items-center gap-1.5 bg-white/70 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 transition cursor-pointer shadow-neu-flat-xs border border-white/60 dark:border-slate-700 font-bold text-[11px]"
+            title="Cài đặt giọng đọc: chọn giọng, vùng miền, tốc độ, nghe thử, nhập API Key"
           >
-            <Sliders className="w-3 h-3" />
+            <Sliders className="w-3 h-3 flex-shrink-0" />
+            <span className="whitespace-nowrap">Cài đặt giọng</span>
           </button>
         )}
       </div>
+
+      {/* Nhắc hết lượt / chưa có key: hiện ngay tại chỗ đang học, kèm link lấy key
+          + ô dán key + nút Lưu (không bắt HS đi tìm menu khác). Không nạp cũng được —
+          em vẫn nghe giọng mặc định Edge. Không hiện mã lỗi kỹ thuật (429/quota). */}
+      {ttsState.keyNotice && (
+        <div className="mt-1.5 w-full max-w-[22rem] rounded-lg border border-amber-300 dark:border-amber-700/70 bg-amber-50 dark:bg-amber-950/40 px-2.5 py-2 text-[11px] leading-snug text-amber-800 dark:text-amber-200 space-y-1.5">
+          <div className="flex items-start gap-2">
+            <span className="flex-1 font-medium">{ttsState.keyNotice}</span>
+            <button
+              type="button"
+              onClick={() => ttsManager.clearKeyNotice()}
+              className="flex-shrink-0 text-amber-600 dark:text-amber-400 hover:text-amber-800 cursor-pointer font-bold px-1"
+              title="Ẩn nhắc nhở này"
+            >
+              ✕
+            </button>
+          </div>
+          <ol className="list-decimal list-inside space-y-0.5 text-[10px] text-amber-700 dark:text-amber-300">
+            <li>Bấm &quot;Lấy key miễn phí&quot; → đăng nhập Google → bấm &quot;Create API key&quot;.</li>
+            <li>Sao chép key (bắt đầu bằng AIzaSy...).</li>
+            <li>Dán vào ô dưới rồi bấm &quot;Lưu key&quot;.</li>
+          </ol>
+          <div className="flex flex-wrap items-center gap-1.5">
+            <a
+              href="https://aistudio.google.com/app/apikey"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 rounded-full bg-blue-600 px-2.5 py-1 text-[11px] font-bold text-white hover:bg-blue-700 transition"
+            >
+              🔑 Lấy key miễn phí
+            </a>
+            <span className="text-[10px] text-amber-700 dark:text-amber-300">
+              Không nạp cũng được — em vẫn nghe giọng mặc định.
+            </span>
+          </div>
+          <div className="flex items-center gap-1.5">
+            <input
+              type="password"
+              value={keyInput}
+              onChange={(e) => {
+                setKeyInput(e.target.value);
+                setKeyInputError(null);
+              }}
+              onKeyDown={(e) => {
+                if (e.key === "Enter") handleSaveStudentKey();
+              }}
+              placeholder="Dán key AIzaSy... vào đây"
+              className="min-w-0 flex-1 rounded-lg border border-amber-300 dark:border-amber-700 bg-white dark:bg-slate-800 px-2 py-1.5 text-[11px] font-mono text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500"
+            />
+            <button
+              type="button"
+              onClick={handleSaveStudentKey}
+              className="flex-shrink-0 rounded-lg bg-blue-600 px-3 py-1.5 text-[11px] font-bold text-white hover:bg-blue-700 transition cursor-pointer"
+            >
+              Lưu key
+            </button>
+          </div>
+          {keyInputError && (
+            <p className="text-[10px] font-medium text-rose-600 dark:text-rose-400">{keyInputError}</p>
+          )}
+        </div>
+      )}
+
+      {/* Xác nhận đã lưu key riêng */}
+      {keySavedFlash && (
+        <div className="mt-1.5 w-full max-w-[22rem] rounded-lg border border-emerald-300 dark:border-emerald-700/70 bg-emerald-50 dark:bg-emerald-950/40 px-2.5 py-1.5 text-[11px] font-medium leading-snug text-emerald-800 dark:text-emerald-200">
+          Đã lưu key của em! Đang đọc lại bằng giọng Gemini...
+        </div>
+      )}
 
       {/* Modal Cài đặt Giọng đọc thông minh */}
       <VoiceSettingsModal
@@ -194,7 +309,7 @@ export const VoiceToggleSwitch: React.FC<VoiceToggleSwitchProps> = ({
         onClose={() => setIsSettingsOpen(false)}
         currentQuestionText={currentQuestionText}
       />
-    </>
+    </div>
   );
 };
 

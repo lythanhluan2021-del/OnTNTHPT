@@ -32,7 +32,7 @@ import {
   VideoOff,
   RefreshCw,
 } from "lucide-react";
-import { calculateTrueFalseItemScore } from "@/data/mockExamGenerator";
+import { calculateTrueFalseItemScore, isTrueFalseFullyCorrect } from "@/data/mockExamGenerator";
 
 interface StrictExamRunnerProps {
   exam: ExamDefinition;
@@ -69,8 +69,40 @@ export const StrictExamRunner: React.FC<StrictExamRunnerProps> = ({
     };
   });
 
-  const [remainingSeconds, setRemainingSeconds] = useState(exam.durationMinutes * 60);
-  const [startTime] = useState(Date.now());
+  // --- Deadline + thời điểm bắt đầu được lưu để tải lại trang vẫn tiếp tục đúng giờ ---
+  // Deadline (timestamp hết giờ) được lưu ngay khi bắt đầu làm bài; mở lại trang
+  // thì đồng hồ chạy tiếp từ deadline chứ không reset về đủ giờ, và thời gian
+  // đã làm (timeSpentSeconds) cũng tính đúng từ startTime đã lưu.
+  const deadlineStorageKey = `thpt_exam_deadline_${exam.id}_${studentId}`;
+  const ACTIVE_STRICT_EXAM_KEY = "thpt_strict_exam_active";
+
+  const readStoredDeadline = (): { deadline: number; startTime: number } | null => {
+    if (typeof window === "undefined") return null;
+    try {
+      const raw = localStorage.getItem(deadlineStorageKey);
+      if (!raw) return null;
+      const parsed = JSON.parse(raw);
+      if (typeof parsed?.deadline === "number" && typeof parsed?.startTime === "number") {
+        return parsed;
+      }
+    } catch {
+      // Bỏ qua lỗi đọc storage
+    }
+    return null;
+  };
+
+  const [remainingSeconds, setRemainingSeconds] = useState(() => {
+    const stored = readStoredDeadline();
+    if (stored) return Math.max(0, Math.ceil((stored.deadline - Date.now()) / 1000));
+    return exam.durationMinutes * 60;
+  });
+  const [startTime] = useState(() => readStoredDeadline()?.startTime ?? Date.now());
+  // Deadline cố định của bài thi này (không đổi trong suốt phiên làm bài).
+  const deadlineRef = useRef<number>(
+    readStoredDeadline()?.deadline ?? Date.now() + exam.durationMinutes * 60 * 1000
+  );
+  // Ghi lại lúc bắt đầu bị giám thị tạm khóa để bù thời gian khi mở khóa.
+  const lockStartRef = useRef<number | null>(null);
   const [violations, setViolations] = useState<ViolationEvent[]>([]);
   const [tabSwitchCount, setTabSwitchCount] = useState(0);
 
@@ -258,19 +290,60 @@ export const StrictExamRunner: React.FC<StrictExamRunnerProps> = ({
     }
   }, [answers, exam.id, studentId]);
 
-  // Bộ đếm thời gian làm bài (tạm dừng nếu đang bị tạm khóa chờ giám thị mở)
+  // Lưu deadline + đề đang làm ngay khi bắt đầu (để tải lại trang vẫn tiếp tục).
   useEffect(() => {
-    timerRef.current = setInterval(() => {
-      if (isExamLocked) return;
-      setRemainingSeconds((prev) => {
-        if (prev <= 1) {
-          if (timerRef.current) clearInterval(timerRef.current);
-          handleAutoSubmit("Hết thời gian làm bài");
-          return 0;
+    try {
+      if (!localStorage.getItem(deadlineStorageKey)) {
+        localStorage.setItem(
+          deadlineStorageKey,
+          JSON.stringify({ deadline: deadlineRef.current, startTime })
+        );
+      }
+      localStorage.setItem(
+        ACTIVE_STRICT_EXAM_KEY,
+        JSON.stringify({ examId: exam.id, studentId })
+      );
+    } catch {
+      // Ignored
+    }
+  }, [deadlineStorageKey, exam.id, studentId, startTime, ACTIVE_STRICT_EXAM_KEY]);
+
+  // Tạm khóa chờ giám thị thì đồng hồ dừng: bù thời gian bị khóa vào deadline
+  // khi được mở khóa (tránh mất giờ oan trong lúc chờ giám thị).
+  useEffect(() => {
+    if (isExamLocked) {
+      if (lockStartRef.current === null) lockStartRef.current = Date.now();
+      return;
+    }
+    if (lockStartRef.current !== null) {
+      const lockedMs = Date.now() - lockStartRef.current;
+      lockStartRef.current = null;
+      if (lockedMs > 0) {
+        deadlineRef.current += lockedMs;
+        try {
+          localStorage.setItem(
+            deadlineStorageKey,
+            JSON.stringify({ deadline: deadlineRef.current, startTime })
+          );
+        } catch {
+          // Ignored
         }
-        return prev - 1;
-      });
-    }, 1000);
+      }
+    }
+  }, [isExamLocked, deadlineStorageKey, startTime]);
+
+  // Bộ đếm thời gian làm bài — tính từ deadline đã lưu nên tải lại trang vẫn
+  // tiếp tục đúng giờ; tạm khóa chờ giám thị thì đồng hồ đứng yên (deadline
+  // được bù lại khi mở khóa, xem effect ở trên).
+  useEffect(() => {
+    const tick = () => {
+      if (isExamLocked) return;
+      setRemainingSeconds(
+        Math.max(0, Math.ceil((deadlineRef.current - Date.now()) / 1000))
+      );
+    };
+    tick();
+    timerRef.current = setInterval(tick, 1000);
 
     return () => {
       if (timerRef.current) clearInterval(timerRef.current);
@@ -706,7 +779,11 @@ export const StrictExamRunner: React.FC<StrictExamRunnerProps> = ({
         });
       }
 
-      const earned = calculateTrueFalseItemScore(statementCorrectCount);
+      const totalItems =
+        (q.statements && q.statements.length > 0
+          ? q.statements.length
+          : q.tfItems?.length) || 4;
+      const earned = calculateTrueFalseItemScore(statementCorrectCount, totalItems);
       totalTfScore += earned;
 
       details.push({
@@ -716,7 +793,7 @@ export const StrictExamRunner: React.FC<StrictExamRunnerProps> = ({
         correctAnswer: q.statements
           ? q.statements.reduce((acc, st) => ({ ...acc, [st.id]: st.isCorrect }), {})
           : (q.tfItems || []).reduce((acc, it) => ({ ...acc, [it.id]: it.correctAnswer }), {}),
-        isCorrect: statementCorrectCount === 4,
+        isCorrect: isTrueFalseFullyCorrect(statementCorrectCount, totalItems),
         earnedScore: earned,
         maxScore: 1.0,
       });
@@ -775,6 +852,8 @@ export const StrictExamRunner: React.FC<StrictExamRunnerProps> = ({
     // Dọn sạch LocalStorage sau khi nộp
     try {
       localStorage.removeItem(`thpt_active_exam_${exam.id}_${studentId}`);
+      localStorage.removeItem(deadlineStorageKey);
+      localStorage.removeItem(ACTIVE_STRICT_EXAM_KEY);
     } catch {
       // Ignored
     }
@@ -791,6 +870,15 @@ export const StrictExamRunner: React.FC<StrictExamRunnerProps> = ({
   const handleAutoSubmit = (reason: string) => {
     handleSubmitExam(true, false);
   };
+
+  // Hết giờ thì tự nộp. Đặt trong useEffect để closure luôn thấy đáp án và số
+  // lần vi phạm mới nhất (gọi nộp bài trong updater của setRemainingSeconds sẽ
+  // chấm bằng đáp án của lần render đầu tiên — tức 0 điểm — và mất số vi phạm).
+  useEffect(() => {
+    if (remainingSeconds > 0 || isSubmitting) return;
+    handleAutoSubmit("Hết thời gian làm bài");
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [remainingSeconds]);
 
   const handleDisqualifySubmit = (count: number) => {
     handleSubmitExam(true, true);

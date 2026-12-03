@@ -7,6 +7,7 @@ import {
   StudentAttempt,
   StudentProgressSummary,
   AdminDashboardOverview,
+  TopicAnalytics,
   WeekPlanItem,
   StudentWeeklyProgress,
   WeeklyProgressOverview,
@@ -15,6 +16,50 @@ import {
 import { ExamDefinition, ExamSubmission, ProctorUnlockRequest } from "@/types/examManagement";
 import { WEEKLY_PLAN, getAllWeeklyPlans, getWeeklyPlanById } from "@/data/weeklyPlan";
 import { GoogleDriveStorage } from "./googleDriveStorage";
+import { getTopicDisplayName, getTopicChapter } from "@/lib/topicMap";
+
+/**
+ * Khóa ghi attempts trong cùng 1 instance (chuỗi promise nối tiếp).
+ * Trước đây saveAttempt/saveAttemptsBatch đọc toàn bộ mảng rồi ghi đè:
+ * 2 lần ghi song song đọc cùng mảng cũ -> lần ghi sau ghi đè mất bài của lần trước.
+ * Khóa này buộc các lần ghi trong cùng 1 tiến trình phải nối tiếp nhau.
+ * Lưu ý: khóa chỉ có tác dụng trong 1 instance Vercel; ghi đồng thời ở 2 instance
+ * khác nhau vẫn có thể xung đột (ghi chú trong báo cáo, hướng xử lý triệt để: Redis List).
+ */
+let attemptsWriteChain: Promise<void> = Promise.resolve();
+function withAttemptsWriteLock<T>(fn: () => Promise<T>): Promise<T> {
+  const run = attemptsWriteChain.then(fn, fn);
+  attemptsWriteChain = run.then(
+    () => undefined,
+    () => undefined
+  );
+  return run;
+}
+
+/**
+ * Đồng bộ attempts lên Google Drive KHÔNG còn chạy mỗi lần trả lời 1 câu.
+ * Trước đây mỗi saveAttempt upload toàn bộ file ontn_attempts.json (16k+ lượt,
+ * vài MB) lên Drive -> chậm, hay timeout trên Vercel, bài làm mất mà client
+ * không retry nên dashboard thiếu số liệu. Giờ chỉ đồng bộ tối đa 1 lần/60 giây
+ * (luôn đồng bộ toàn bộ mảng hiện tại nên không mất dữ liệu, chỉ chậm hơn tối
+ * đa 60 giây); Redis vẫn là kho chính và được ghi ngay mỗi lần.
+ */
+let lastDriveAttemptsSyncAt = 0;
+const DRIVE_ATTEMPTS_SYNC_MIN_INTERVAL_MS = 60_000;
+async function syncAttemptsToDriveThrottled(
+  attempts: StudentAttempt[],
+  force = false
+): Promise<void> {
+  if (!GoogleDriveStorage.isConfigured()) return;
+  const now = Date.now();
+  if (!force && now - lastDriveAttemptsSyncAt < DRIVE_ATTEMPTS_SYNC_MIN_INTERVAL_MS) return;
+  try {
+    await GoogleDriveStorage.syncAttempts(attempts);
+    lastDriveAttemptsSyncAt = now;
+  } catch (err) {
+    console.warn("[StorageAdapter] ⚠️ Lỗi đồng bộ attempt lên Google Drive:", err);
+  }
+}
 
 const IS_SERVERLESS = Boolean(
   process.env.VERCEL ||
@@ -679,23 +724,24 @@ export class StorageAdapter {
     }
 
     // Dọn sạch các bài làm liên quan để tránh bài thi mồ côi
+    // (ghi qua khóa chung để không xung đột với lượt làm bài đang lưu cùng lúc)
     if (targetUser) {
       try {
-        const attempts = await this.getAttempts();
-        const cleanedAttempts = attempts.filter((a) => !matchStudentAttempt(a, targetUser));
-        if (cleanedAttempts.length !== attempts.length) {
-          globalForStorage.ontnAttemptsCache = cleanedAttempts;
-          if (redis) {
-            await redis.set("thpt:attempts", cleanedAttempts);
+        await withAttemptsWriteLock(async () => {
+          const attempts = await this.getAttempts();
+          const cleanedAttempts = attempts.filter((a) => !matchStudentAttempt(a, targetUser));
+          if (cleanedAttempts.length !== attempts.length) {
+            globalForStorage.ontnAttemptsCache = cleanedAttempts;
+            if (redis) {
+              await redis.set("thpt:attempts", cleanedAttempts);
+            }
+            await syncAttemptsToDriveThrottled(cleanedAttempts, true);
+            safeWriteJson(TMP_DB_DIR, path.join(TMP_DB_DIR, "attempts.json"), cleanedAttempts);
+            if (!IS_SERVERLESS) {
+              safeWriteJson(LOCAL_DB_DIR, path.join(LOCAL_DB_DIR, "attempts.json"), cleanedAttempts);
+            }
           }
-          if (GoogleDriveStorage.isConfigured()) {
-            await GoogleDriveStorage.syncAttempts(cleanedAttempts);
-          }
-          safeWriteJson(TMP_DB_DIR, path.join(TMP_DB_DIR, "attempts.json"), cleanedAttempts);
-          if (!IS_SERVERLESS) {
-            safeWriteJson(LOCAL_DB_DIR, path.join(LOCAL_DB_DIR, "attempts.json"), cleanedAttempts);
-          }
-        }
+        });
       } catch (err) {
         console.warn("[StorageAdapter] Lỗi dọn attempts khi xóa user:", err);
       }
@@ -791,66 +837,66 @@ export class StorageAdapter {
   }
 
   static async saveAttempt(attempt: StudentAttempt): Promise<void> {
-    const attempts = await this.getAttempts();
-    const updated = [...attempts, attempt];
-    globalForStorage.ontnAttemptsCache = updated;
-
-    // 1. Lưu vào Upstash Redis
-    const redis = getRedisClient();
-    if (redis) {
-      try {
-        await redis.set("thpt:attempts", updated);
-      } catch (err) {
-        console.warn("[StorageAdapter] ⚠️ Lỗi lưu attempt lên Upstash Redis:", err);
-      }
-    }
-
-    // 2. Lưu vào Google Drive Cloud
-    if (GoogleDriveStorage.isConfigured()) {
-      try {
-        await GoogleDriveStorage.syncAttempts(updated);
-      } catch (err) {
-        console.warn("[StorageAdapter] ⚠️ Lỗi đồng bộ attempt lên Google Drive:", err);
-      }
-    }
-
-    // 3. Dự phòng /tmp và cục bộ
-    safeWriteJson(TMP_DB_DIR, path.join(TMP_DB_DIR, "attempts.json"), updated);
-    if (!IS_SERVERLESS) {
-      safeWriteJson(LOCAL_DB_DIR, path.join(LOCAL_DB_DIR, "attempts.json"), updated);
-    }
-  }
-
-  static async saveAttemptsBatch(newAttempts: StudentAttempt[]): Promise<void> {
-    const attempts = await this.getAttempts();
-    const existingIds = new Set(attempts.map((a) => a.id));
-    const toAdd = newAttempts.filter((a) => !existingIds.has(a.id));
-    if (toAdd.length > 0) {
-      const updated = [...attempts, ...toAdd];
+    // Khóa ghi + chống trùng id: client retry (mất mạng gửi lại) không tạo 2 bản ghi.
+    return withAttemptsWriteLock(async () => {
+      const attempts = await this.getAttempts();
+      if (attempts.some((a) => a.id === attempt.id)) return;
+      const updated = [...attempts, attempt];
       globalForStorage.ontnAttemptsCache = updated;
 
+      // 1. Lưu vào Upstash Redis (kho chính, ghi ngay)
       const redis = getRedisClient();
       if (redis) {
         try {
           await redis.set("thpt:attempts", updated);
         } catch (err) {
-          console.warn("[StorageAdapter] ⚠️ Lỗi lưu attempts batch lên Upstash Redis:", err);
+          console.warn("[StorageAdapter] ⚠️ Lỗi lưu attempt lên Upstash Redis:", err);
         }
       }
 
-      if (GoogleDriveStorage.isConfigured()) {
-        try {
-          await GoogleDriveStorage.syncAttempts(updated);
-        } catch (err) {
-          console.warn("[StorageAdapter] ⚠️ Lỗi đồng bộ batch attempts lên Google Drive:", err);
-        }
-      }
+      // 2. Đồng bộ lên Google Drive (đã tiết chế: tối đa 1 lần/60 giây)
+      await syncAttemptsToDriveThrottled(updated);
 
+      // 3. Dự phòng /tmp và cục bộ
       safeWriteJson(TMP_DB_DIR, path.join(TMP_DB_DIR, "attempts.json"), updated);
       if (!IS_SERVERLESS) {
         safeWriteJson(LOCAL_DB_DIR, path.join(LOCAL_DB_DIR, "attempts.json"), updated);
       }
-    }
+    });
+  }
+
+  static async saveAttemptsBatch(newAttempts: StudentAttempt[]): Promise<void> {
+    return withAttemptsWriteLock(async () => {
+      const attempts = await this.getAttempts();
+      // Chống trùng cả với dữ liệu cũ lẫn trùng nhau trong chính batch này
+      // (trước đây 2 mục cùng id trong 1 batch đều được ghi -> trùng lặp)
+      const seenIds = new Set(attempts.map((a) => a.id));
+      const toAdd = newAttempts.filter((a) => {
+        if (!a.id || seenIds.has(a.id)) return false;
+        seenIds.add(a.id);
+        return true;
+      });
+      if (toAdd.length > 0) {
+        const updated = [...attempts, ...toAdd];
+        globalForStorage.ontnAttemptsCache = updated;
+
+        const redis = getRedisClient();
+        if (redis) {
+          try {
+            await redis.set("thpt:attempts", updated);
+          } catch (err) {
+            console.warn("[StorageAdapter] ⚠️ Lỗi lưu attempts batch lên Upstash Redis:", err);
+          }
+        }
+
+        await syncAttemptsToDriveThrottled(updated);
+
+        safeWriteJson(TMP_DB_DIR, path.join(TMP_DB_DIR, "attempts.json"), updated);
+        if (!IS_SERVERLESS) {
+          safeWriteJson(LOCAL_DB_DIR, path.join(LOCAL_DB_DIR, "attempts.json"), updated);
+        }
+      }
+    });
   }
 
   // =================== RESET & DỌN DẸP DỮ LIỆU ===================
@@ -888,30 +934,43 @@ export class StorageAdapter {
       );
     }
 
-    // Ghi đè RAM cache
+    // Ghi đè RAM cache (phần users) + ghi users lên các kho
     globalForStorage.ontnUsersCache = finalUsers;
-    globalForStorage.ontnAttemptsCache = finalAttempts;
 
-    // Ghi đè Upstash Redis nếu có kết nối
+    // Ghi đè Upstash Redis nếu có kết nối (phần users)
     const redis = getRedisClient();
     if (redis) {
       try {
         await redis.set("thpt:users", finalUsers);
-        await redis.set("thpt:attempts", finalAttempts);
       } catch (err) {
         console.warn("[StorageAdapter] ⚠️ Lỗi ghi reset lên Upstash Redis:", err);
       }
     }
 
-    // Ghi dự phòng vào /tmp
+    // Ghi dự phòng vào /tmp (phần users)
     safeWriteJson(TMP_DB_DIR, path.join(TMP_DB_DIR, "users.json"), finalUsers);
-    safeWriteJson(TMP_DB_DIR, path.join(TMP_DB_DIR, "attempts.json"), finalAttempts);
 
-    // Ghi vào local nếu đang ở môi trường phát triển cục bộ
+    // Ghi vào local nếu đang ở môi trường phát triển cục bộ (phần users)
     if (!IS_SERVERLESS) {
       safeWriteJson(LOCAL_DB_DIR, path.join(LOCAL_DB_DIR, "users.json"), finalUsers);
-      safeWriteJson(LOCAL_DB_DIR, path.join(LOCAL_DB_DIR, "attempts.json"), finalAttempts);
     }
+
+    // Ghi attempts qua khóa chung (reset là thao tác admin chủ động -> đồng bộ Drive ngay)
+    await withAttemptsWriteLock(async () => {
+      globalForStorage.ontnAttemptsCache = finalAttempts;
+      if (redis) {
+        try {
+          await redis.set("thpt:attempts", finalAttempts);
+        } catch (err) {
+          console.warn("[StorageAdapter] ⚠️ Lỗi ghi reset attempts lên Upstash Redis:", err);
+        }
+      }
+      await syncAttemptsToDriveThrottled(finalAttempts, true);
+      safeWriteJson(TMP_DB_DIR, path.join(TMP_DB_DIR, "attempts.json"), finalAttempts);
+      if (!IS_SERVERLESS) {
+        safeWriteJson(LOCAL_DB_DIR, path.join(LOCAL_DB_DIR, "attempts.json"), finalAttempts);
+      }
+    });
 
     return {
       success: true,
@@ -924,11 +983,17 @@ export class StorageAdapter {
 
   // =================== AGGREGATIONS & PROGRESS ===================
 
-  static async getStudentProgressSummaries(
+  /**
+   * Tính bảng tổng hợp tiến độ từng học sinh từ dữ liệu đã nạp sẵn.
+   * Tách riêng để dashboard chỉ đọc users + attempts 1 lần rồi dùng chung
+   * cho cả bảng học sinh lẫn tổng quan (trước đây mỗi lần poll đọc 3 lần).
+   */
+  static buildStudentProgressSummaries(
+    allUsers: User[],
+    allAttempts: StudentAttempt[],
     className?: string,
     accountTypeFilter?: "all" | "official" | "free"
-  ): Promise<StudentProgressSummary[]> {
-    const allUsers = await this.getUsers();
+  ): StudentProgressSummary[] {
     let users = allUsers.filter((u) => u.role === "student");
 
     // Lọc theo lớp
@@ -941,7 +1006,7 @@ export class StorageAdapter {
       users = users.filter((u) => getUserAccountType(u) === accountTypeFilter);
     }
 
-    const allAttempts = await this.getAttempts();
+    const now = Date.now();
 
     return users.map((student) => {
       const studentAttempts = allAttempts.filter((a) => matchStudentAttempt(a, student));
@@ -967,22 +1032,57 @@ export class StorageAdapter {
         0
       );
 
-      // Phân tích chủ đề yếu (< 50% đúng)
-      const topicStats: Record<string, { total: number; correct: number }> = {};
+      // Thống kê theo từng chuyên đề (join topicId -> tên hiển thị qua topicMap)
+      const topicBuckets = new Map<
+        string,
+        { total: number; correct: number; hints: number; lastAttemptAt: number }
+      >();
       studentAttempts.forEach((a) => {
-        if (!topicStats[a.topicId]) topicStats[a.topicId] = { total: 0, correct: 0 };
-        topicStats[a.topicId].total++;
-        if (a.isCorrect) topicStats[a.topicId].correct++;
+        const tid = a.topicId || "chung";
+        const bucket = topicBuckets.get(tid) || { total: 0, correct: 0, hints: 0, lastAttemptAt: 0 };
+        bucket.total++;
+        if (a.isCorrect) bucket.correct++;
+        bucket.hints += a.hintsViewed || 0;
+        if (a.timestamp > bucket.lastAttemptAt) bucket.lastAttemptAt = a.timestamp;
+        topicBuckets.set(tid, bucket);
       });
 
+      const topicStats: TopicAnalytics[] = Array.from(topicBuckets.entries()).map(([tid, st]) => {
+        const acc = st.total > 0 ? Math.round((st.correct / st.total) * 100) : 0;
+        return {
+          topicId: tid,
+          topicName: getTopicDisplayName(tid),
+          chapterName: getTopicChapter(tid),
+          totalAnswered: st.total,
+          correctCount: st.correct,
+          accuracyRate: acc,
+          averageHintsUsed: st.total > 0 ? Number((st.hints / st.total).toFixed(1)) : 0,
+          weakPoints: [],
+          status: acc >= 80 ? "Dat" : acc >= 50 ? "CanLuyenTap" : "ChuaDat",
+          lastAttemptAt: st.lastAttemptAt || undefined,
+        };
+      });
+      // Yếu nhất lên trước để thầy nhìn thấy ngay chuyên đề cần giao bài
+      topicStats.sort((a, b) => a.accuracyRate - b.accuracyRate || b.totalAnswered - a.totalAnswered);
+
+      // Phân tích chủ đề yếu (< 50% đúng, tối thiểu 2 câu) — trả TÊN chuyên đề để hiển thị
       const weakTopics: string[] = [];
-      Object.entries(topicStats).forEach(([tid, st]) => {
-        if (st.total >= 2 && st.correct / st.total < 0.5) {
-          weakTopics.push(tid);
+      topicStats.forEach((t) => {
+        if (t.totalAnswered >= 2 && t.accuracyRate < 50) {
+          weakTopics.push(t.topicName);
         }
       });
 
       const lastAttempt = studentAttempts.sort((a, b) => b.timestamp - a.timestamp)[0];
+      const lastActiveMs = lastAttempt ? lastAttempt.timestamp : student.lastLoginAt;
+
+      // Trạng thái hoạt động theo thời gian thực (tính từ lần làm bài gần nhất)
+      let activityStatus: StudentProgressSummary["activityStatus"] = "inactive";
+      if (lastActiveMs) {
+        const ageMs = now - lastActiveMs;
+        if (ageMs <= 5 * 60 * 1000) activityStatus = "online";
+        else if (ageMs <= 60 * 60 * 1000) activityStatus = "recent";
+      }
 
       // Đánh giá xếp loại trạng thái
       let status: StudentProgressSummary["status"] = "ChuaThamGia";
@@ -1029,22 +1129,35 @@ export class StorageAdapter {
         totalTimeMinutes,
         socraticHintsUsed,
         weakTopics,
+        topicStats,
+        activityStatus,
+        isActive: student.isActive !== false,
         completedWeeks,
-        lastActiveAt: lastAttempt ? lastAttempt.timestamp : student.lastLoginAt,
+        lastActiveAt: lastActiveMs,
         status,
       };
     });
   }
 
-  static async getAdminDashboardOverview(
+  static async getStudentProgressSummaries(
     className?: string,
     accountTypeFilter?: "all" | "official" | "free"
-  ): Promise<AdminDashboardOverview> {
-    const students = await this.getStudentProgressSummaries(className, accountTypeFilter);
+  ): Promise<StudentProgressSummary[]> {
     const allUsers = await this.getUsers();
+    const allAttempts = await this.getAttempts();
+    return this.buildStudentProgressSummaries(allUsers, allAttempts, className, accountTypeFilter);
+  }
+
+  static buildAdminDashboardOverview(
+    allUsers: User[],
+    allAttempts: StudentAttempt[],
+    students: StudentProgressSummary[],
+    className?: string,
+    accountTypeFilter?: "all" | "official" | "free"
+  ): AdminDashboardOverview {
     const studentUsers = allUsers.filter((u) => u.role === "student");
 
-    // Đếm sĩ số chính khóa và tự do toàn diện
+    // Đếm sĩ số chính khóa và tự do toàn diện (không lọc lớp, để tab lọc hiển thị đúng)
     const officialStudentsCount = studentUsers.filter((u) => getUserAccountType(u) === "official").length;
     const freeStudentsCount = studentUsers.filter((u) => getUserAccountType(u) === "free").length;
 
@@ -1057,11 +1170,14 @@ export class StorageAdapter {
       filteredUsers = filteredUsers.filter((u) => getUserAccountType(u) === accountTypeFilter);
     }
 
-    // Tổng sĩ số theo bộ lọc đang chọn
-    const totalStudents =
-      filteredUsers.length > 0
-        ? filteredUsers.length
-        : (className && className !== "all" ? students.length : (studentUsers.length || students.length));
+    // Tổng sĩ số theo bộ lọc đang chọn (đúng bằng số dòng trong bảng học sinh)
+    const totalStudents = filteredUsers.length;
+    const filteredOfficialCount = filteredUsers.filter(
+      (u) => getUserAccountType(u) === "official"
+    ).length;
+    const filteredFreeCount = filteredUsers.filter(
+      (u) => getUserAccountType(u) === "free"
+    ).length;
 
     const activeStudents = students.filter((s) => s.totalQuestionsAttempted > 0).length;
 
@@ -1087,13 +1203,40 @@ export class StorageAdapter {
     });
     const classes = Array.from(classSet).sort();
 
-    // Lấy hoạt động gần đây
-    const allAttempts = await this.getAttempts();
-    const attempts = allAttempts.sort((a, b) => b.timestamp - a.timestamp).slice(0, 10);
+    // Thống kê cả lớp theo từng chuyên đề (gộp topicStats của các em đã lọc)
+    const classTopicBuckets = new Map<string, { total: number; correct: number }>();
+    students.forEach((s) => {
+      s.topicStats.forEach((t) => {
+        const bucket = classTopicBuckets.get(t.topicId) || { total: 0, correct: 0 };
+        bucket.total += t.totalAnswered;
+        bucket.correct += t.correctCount;
+        classTopicBuckets.set(t.topicId, bucket);
+      });
+    });
+    const classTopicStats: TopicAnalytics[] = Array.from(classTopicBuckets.entries()).map(
+      ([tid, st]) => {
+        const acc = st.total > 0 ? Math.round((st.correct / st.total) * 100) : 0;
+        return {
+          topicId: tid,
+          topicName: getTopicDisplayName(tid),
+          chapterName: getTopicChapter(tid),
+          totalAnswered: st.total,
+          correctCount: st.correct,
+          accuracyRate: acc,
+          averageHintsUsed: 0,
+          weakPoints: [],
+          status: acc >= 80 ? "Dat" : acc >= 50 ? "CanLuyenTap" : "ChuaDat",
+        };
+      }
+    );
+    classTopicStats.sort((a, b) => a.accuracyRate - b.accuracyRate || b.totalAnswered - a.totalAnswered);
+
+    // Lấy hoạt động gần đây (tên chuyên đề đã map, không còn hiện topicId thô)
+    const attempts = [...allAttempts].sort((a, b) => b.timestamp - a.timestamp).slice(0, 10);
     const recentActivities = attempts.map((a) => ({
       studentName: a.studentName || "Học sinh",
       className: a.className || "12A1",
-      topicName: a.topicId,
+      topicName: getTopicDisplayName(a.topicId || "chung"),
       isCorrect: a.isCorrect,
       timestamp: a.timestamp,
     }));
@@ -1102,6 +1245,9 @@ export class StorageAdapter {
       totalStudents,
       officialStudentsCount,
       freeStudentsCount,
+      filteredOfficialCount,
+      filteredFreeCount,
+      classTopicStats,
       activeStudents,
       averageScore,
       passRate,
@@ -1114,6 +1260,31 @@ export class StorageAdapter {
       cloudProvider: this.getCloudProvider(),
       driveFolderId: GoogleDriveStorage.getFolderId(),
     };
+  }
+
+  static async getAdminDashboardOverview(
+    className?: string,
+    accountTypeFilter?: "all" | "official" | "free"
+  ): Promise<AdminDashboardOverview> {
+    const { overview } = await this.getAdminDashboardData(className, accountTypeFilter);
+    return overview;
+  }
+
+  /**
+   * Điểm vào duy nhất cho route /api/admin/dashboard: chỉ đọc users + attempts
+   * 1 lần rồi tính cả tổng quan lẫn bảng học sinh từ cùng 1 snapshot.
+   * Trước đây route gọi 2 hàm riêng, mỗi hàm đọc lại toàn bộ 16k attempts
+   * (tổng cộng 3 lần đọc users + 3 lần đọc attempts cho 1 lần poll).
+   */
+  static async getAdminDashboardData(
+    className?: string,
+    accountTypeFilter?: "all" | "official" | "free"
+  ): Promise<{ overview: AdminDashboardOverview; students: StudentProgressSummary[] }> {
+    const allUsers = await this.getUsers();
+    const allAttempts = await this.getAttempts();
+    const students = this.buildStudentProgressSummaries(allUsers, allAttempts, className, accountTypeFilter);
+    const overview = this.buildAdminDashboardOverview(allUsers, allAttempts, students, className, accountTypeFilter);
+    return { overview, students };
   }
 
   // =================== TIẾN ĐỘ THEO KẾ HOẠCH TUẦN (GD1) ===================

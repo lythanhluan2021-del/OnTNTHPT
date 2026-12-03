@@ -37,6 +37,8 @@ export interface ExamMatrixLevelConfig {
 
 export interface ExamMatrixConfig {
   selectedTopicIds: string[];
+  /** Lọc đề theo môn (vd "tin-hoc-12"). Để trống = lấy mọi môn (hành vi cũ). */
+  subjectId?: string;
   mcCountByLevel: ExamMatrixLevelConfig;
   tfCountByLevel: ExamMatrixLevelConfig;
   shuffleQuestions: boolean;

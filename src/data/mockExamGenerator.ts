@@ -7,11 +7,12 @@ import { shuffleQuestionOptions } from "@/lib/questionShuffler";
  */
 export function generateMockExam(
   allQuestions: Question[],
-  customTitle: string = "Đề thi thử Tốt nghiệp THPT 2026 - Môn Tin học (Đề số 1)"
+  customTitle: string = "Đề thi thử Tốt nghiệp THPT 2027 - Môn Tin học (Đề số 1)"
 ): MockExam {
-  // Lọc riêng MC và TF
+  // Lọc riêng MC và TF (mọi câu TF từ 4 ý trở lên đều được vào đề thi thử —
+  // trước đây chỉ lấy đúng 4 ý nên TF-017 (5 ý) và CD3 TF-154 (6 ý) không bao giờ vào đề)
   const mcPool = allQuestions.filter((q) => q.type !== "true_false");
-  const tfPool = allQuestions.filter((q) => q.type === "true_false" && q.tfItems && q.tfItems.length === 4);
+  const tfPool = allQuestions.filter((q) => q.type === "true_false" && q.tfItems && q.tfItems.length >= 4);
 
   // Hàm xáo trộn ngẫu nhiên Fisher-Yates
   const shuffle = <T>(arr: T[]): T[] => {
@@ -33,7 +34,7 @@ export function generateMockExam(
     part: "mc",
   }));
 
-  // Chọn 4 câu TF và đảo ngẫu nhiên các ý a, b, c, d
+  // Chọn 4 câu TF và đảo ngẫu nhiên các ý a, b, c, d (câu 5–6 ý: a–e, a–f)
   const selectedTf: MockExamQuestion[] = shuffledTf.slice(0, 4).map((q, idx) => ({
     ...shuffleQuestionOptions(q),
     examIndex: selectedMc.length + idx + 1,
@@ -54,22 +55,40 @@ export function generateMockExam(
 }
 
 /**
- * Thang điểm chuẩn Bộ GD&ĐT cho dạng câu hỏi Đúng/Sai (Phần 2)
- * Đúng 1 ý: 0.1đ | Đúng 2 ý: 0.25đ | Đúng 3 ý: 0.5đ | Đúng 4 ý: 1.0đ
+ * Thang điểm cho dạng câu hỏi Đúng/Sai (Phần 2) — HÀM DÙNG CHUNG cho cả
+ * thi thử (mockExamGenerator), thi chính thức (StrictExamRunner) và luyện
+ * tập (QuestionCard) để không lệch nhau.
+ * - Câu 4 ý: thang chuẩn Bộ GD&ĐT — Đúng 1 ý: 0.1đ | 2 ý: 0.25đ | 3 ý: 0.5đ | 4 ý: 1.0đ.
+ * - Câu 5–6 ý (vd TF-017 5 ý, CD3 TF-154 6 ý): Bộ chưa ban hành thang riêng
+ *   nên tính theo tỉ lệ (số ý đúng / tổng số ý, làm tròn 2 chữ số; đúng hết = 1.0đ).
+ *   Ví dụ: 5 ý đúng 3 = 0.6; 6 ý đúng 5 ≈ 0.83.
  */
-export function calculateTrueFalseItemScore(correctCount: number): number {
-  switch (correctCount) {
-    case 1:
-      return 0.1;
-    case 2:
-      return 0.25;
-    case 3:
-      return 0.5;
-    case 4:
-      return 1.0;
-    default:
-      return 0.0;
+export function calculateTrueFalseItemScore(correctCount: number, totalItems = 4): number {
+  const total = Math.max(1, Math.floor(totalItems) || 4);
+  const correct = Math.max(0, Math.min(correctCount, total));
+
+  if (total === 4) {
+    switch (correct) {
+      case 1:
+        return 0.1;
+      case 2:
+        return 0.25;
+      case 3:
+        return 0.5;
+      case 4:
+        return 1.0;
+      default:
+        return 0.0;
+    }
   }
+
+  // Câu 5 ý, 6 ý (và các trường hợp khác): tỉ lệ, làm tròn 2 chữ số
+  return Math.round((correct / total) * 100) / 100;
+}
+
+/** Câu Đúng/Sai được tính là "đúng" khi đúng hết số ý của câu đó (4, 5 hay 6 ý). */
+export function isTrueFalseFullyCorrect(correctCount: number, totalItems: number): boolean {
+  return correctCount === Math.max(1, Math.floor(totalItems) || 4);
 }
 
 /**
@@ -121,7 +140,7 @@ export function gradeMockExam(
         }
       });
 
-      const earned = calculateTrueFalseItemScore(correctInThisQuestion);
+      const earned = calculateTrueFalseItemScore(correctInThisQuestion, tfItems.length);
       tfScore += earned;
 
       details.push({
@@ -129,7 +148,7 @@ export function gradeMockExam(
         type: "true_false",
         studentAnswer: studentTf,
         correctAnswer: tfItems.reduce((acc, it) => ({ ...acc, [it.id]: it.correctAnswer }), {}),
-        isCorrect: correctInThisQuestion === 4,
+        isCorrect: isTrueFalseFullyCorrect(correctInThisQuestion, tfItems.length),
         earnedScore: earned,
         maxScore: 1.0,
       });

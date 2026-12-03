@@ -51,8 +51,9 @@ export function remapExplanationAnswerLabels(
   );
 
   // Đúng/Sai: "Ý a) : Đúng" — mỗi ý đổi theo vị trí mới của chính ý đó.
+  // Hỗ trợ tới ý f (câu 5–6 ý như TF-017, CD3 TF-154).
   out = out.replace(
-    /([Ýý]\s)([a-d])(\)\s*:)/g,
+    /([Ýý]\s)([a-f])(\)\s*:)/g,
     (match, prefix: string, label: string, suffix: string) => {
       const next = labelMap[label];
       return next ? prefix + next + suffix : match;
@@ -87,8 +88,11 @@ export function hasPositionalOptionReferences(
  * Kiểm tra xem các ý Đúng/Sai có chứa tham chiếu đến ý khác không (ví dụ "như ý a").
  */
 export function hasPositionalTFReferences(tfItems: TrueFalseItem[]): boolean {
+  // LƯU Ý: không dùng \b trước "ý" vì \b của JS chỉ tính ký tự ASCII nên
+  // "ý a" sau khoảng trắng không bao giờ khớp — dùng biên ký tự Unicode.
+  // Hỗ trợ tới ý f (câu 5–6 ý như TF-017, CD3 TF-154).
   const tfPatterns = [
-    /\b(ý|câu)\s+[a-d]\b/i,
+    /(^|[^\p{L}\p{N}_])(ý|câu)\s+[a-f](?![\p{L}\p{N}_])/iu,
     /\bở trên\b/i,
   ];
   return tfItems.some((item) =>
@@ -143,8 +147,9 @@ export function shuffleQuestionOptions(question: Question): Question {
     // Xáo trộn mảng các lựa chọn
     const shuffledOptions = shuffleArray(question.options);
 
-    // Gán lại nhãn A, B, C, D theo vị trí mới
+    // Gán lại nhãn A, B, C, D theo vị trí mới (giữ nguyên imageUrl và các trường khác của phương án)
     const reindexedOptions = shuffledOptions.map((opt, idx) => ({
+      ...opt,
       id: (MC_KEYS[idx] || opt.id) as "A" | "B" | "C" | "D",
       content: opt.content,
     }));

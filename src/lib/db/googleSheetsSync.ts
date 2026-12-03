@@ -1,6 +1,8 @@
 import { User, StudentAttempt } from "@/types";
 import { GoogleDriveStorage } from "./googleDriveStorage";
 import { getDefaultServiceAccount, getGoogleAccessToken, ServiceAccountCredentials } from "../googleAuth";
+import { getUserAccountType } from "./storageAdapter";
+import { getTopicDisplayName } from "@/lib/topicMap";
 
 export interface StudentProgressItem {
   id: string;
@@ -88,10 +90,10 @@ export class GoogleSheetsSync {
       const accuracyPercent = totalQuestions > 0 ? Math.round((correctCount / totalQuestions) * 100) : 0;
       const averageScore = totalQuestions > 0 ? Math.round((correctCount / totalQuestions) * 100) / 10 : 0;
 
-      // Các chuyên đề đã làm
+      // Các chuyên đề đã làm (hiển thị TÊN chuyên đề, không hiện topicId thô)
       const topicCounts = new Map<string, number>();
       for (const a of uniqueAttempts) {
-        const topic = a.topicId || "Ôn tập chung";
+        const topic = getTopicDisplayName(a.topicId || "chung");
         topicCounts.set(topic, (topicCounts.get(topic) || 0) + 1);
       }
       const topicsPracticed = Array.from(topicCounts.keys());
@@ -134,7 +136,7 @@ export class GoogleSheetsSync {
         fullName: u.fullName,
         className: u.className || "Chưa phân lớp",
         role: u.role,
-        accountType: u.accountType || "official",
+        accountType: getUserAccountType(u),
         authProvider: u.authProvider,
         isActive: Boolean(u.isActive),
         createdAt: u.createdAt,

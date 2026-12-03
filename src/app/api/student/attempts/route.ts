@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { StorageAdapter } from "@/lib/db/storageAdapter";
+import { StorageAdapter, matchStudentAttempt } from "@/lib/db/storageAdapter";
 import { StudentAttempt } from "@/types";
 
 export const dynamic = "force-dynamic";
@@ -9,7 +9,28 @@ export async function GET(req: NextRequest) {
     const { searchParams } = new URL(req.url);
     const studentId = searchParams.get("studentId");
 
-    const attempts = await StorageAdapter.getAttempts(studentId || undefined);
+    // Khi xin bài làm của 1 học sinh cụ thể (trang quản trị mở chi tiết),
+    // khớp bằng cùng logic với bảng tổng hợp (id / username / họ tên + lớp)
+    // thay vì chỉ so sánh studentId tuyệt đối — nếu không, tổng hợp báo em
+    // đã làm 50 câu nhưng chi tiết lại hiện 0 câu.
+    if (studentId) {
+      const users = await StorageAdapter.getUsers();
+      const student = users.find(
+        (u) =>
+          u.id === studentId ||
+          u.username.toLowerCase() === studentId.toLowerCase()
+      );
+      const allAttempts = await StorageAdapter.getAttempts();
+      const attempts = allAttempts.filter(
+        (a) =>
+          a.studentId === studentId ||
+          (student && matchStudentAttempt(a, student)) ||
+          (a.studentName && a.studentName.toLowerCase() === studentId.toLowerCase())
+      );
+      return NextResponse.json({ success: true, attempts });
+    }
+
+    const attempts = await StorageAdapter.getAttempts();
     return NextResponse.json({ success: true, attempts });
   } catch (error: any) {
     return NextResponse.json({ success: false, message: error.message }, { status: 500 });

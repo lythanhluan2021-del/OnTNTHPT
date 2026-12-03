@@ -1,39 +1,38 @@
 import { NextRequest, NextResponse } from "next/server";
 import { synthesizeEdgeTTS } from "@/lib/edgeTts";
+import { checkRateLimit } from "@/lib/rateLimit";
+import {
+  GEMINI_VOICE_GENDERS,
+  isGeminiQuotaError,
+  resolveGeminiKeys,
+  resolveGeminiVoiceName,
+  synthesizeGeminiAudio,
+  tryGeminiTts,
+} from "@/lib/geminiTts";
 
 export const dynamic = "force-dynamic";
+// Văn bản dài được chia đoạn + ghép WAV phía Gemini (tối đa 4 đoạn/request);
+// cho function đủ thời gian hoàn thành trên Vercel serverless.
+export const maxDuration = 60;
+
+// Giới hạn nhẹ chống dùng chùa quota: 30 yêu cầu/phút/IP (in-memory, theo instance)
+const TTS_RATE_LIMIT = 30;
 
 // Bộ đệm âm thanh RAM trên Server (lưu trữ 1000 tệp âm thanh gần nhất để phát ngay lập tức)
-const serverAudioCache = new Map<string, { buffer: Buffer; mimeType: string; jsonUrl?: string }>();
+// Lưu ý: trên Vercel serverless mỗi instance có cache riêng nên cache này chỉ là
+// tối ưu tạm thời, không được dựa vào để lưu trạng thái.
+const serverAudioCache = new Map<
+  string,
+  { buffer: Buffer; mimeType: string; jsonUrl?: string; quotaFallback?: boolean }
+>();
 
-// Hàm gắn RIFF WAV Header cho dữ liệu thô PCM từ Google Gemini AI Audio
-function convertPcmToWav(pcmData: Buffer, sampleRate: number = 24000): Buffer {
-  if (pcmData.length >= 4 && pcmData.toString("ascii", 0, 4) === "RIFF") {
-    return pcmData;
-  }
-  const numChannels = 1;
-  const bitsPerSample = 16;
-  const byteRate = (sampleRate * numChannels * bitsPerSample) / 8;
-  const blockAlign = (numChannels * bitsPerSample) / 8;
-  const dataSize = pcmData.length;
-  const header = Buffer.alloc(44);
-
-  header.write("RIFF", 0);
-  header.writeUInt32LE(36 + dataSize, 4);
-  header.write("WAVE", 8);
-  header.write("fmt ", 12);
-  header.writeUInt32LE(16, 16); // Subchunk1Size
-  header.writeUInt16LE(1, 20); // AudioFormat: 1 (PCM)
-  header.writeUInt16LE(numChannels, 22); // Mono
-  header.writeUInt32LE(sampleRate, 24); // 24000Hz
-  header.writeUInt32LE(byteRate, 28);
-  header.writeUInt16LE(blockAlign, 32);
-  header.writeUInt16LE(bitsPerSample, 34);
-  header.write("data", 36);
-  header.writeUInt32LE(dataSize, 40);
-
-  return Buffer.concat([header, pcmData]);
-}
+// Thông báo nhẹ khi key hết lượt miễn phí (429): app tự chuyển giọng mặc định,
+// học sinh vẫn nghe được đề — không chặn màn hình, không bắt nạp key lại.
+// Thông báo hết lượt (429): đúng câu chữ thầy dặn cho HS lớp 12 — không hiện
+// mã lỗi kỹ thuật (429/quota). Bảng nhắc chi tiết (link + ô dán key + Lưu) nằm
+// ở banner trong VoiceToggleSwitch.
+const QUOTA_FALLBACK_NOTICE =
+  "Giọng đọc chung đã hết lượt miễn phí hôm nay. Em bấm vào đây để lấy key miễn phí của riêng em (mất khoảng 2 phút), rồi dán vào ô dưới là nghe tiếp được.";
 
 // Hàm chia đoạn văn bản thông minh và tải âm thanh tiếng Việt từ Google Audio Stream
 async function fetchGoogleTranslateAudio(text: string): Promise<Buffer> {
@@ -91,7 +90,28 @@ async function fetchGoogleTranslateAudio(text: string): Promise<Buffer> {
   return Buffer.concat(audioBuffers);
 }
 
+// Chuẩn hóa lỗi cuối chuỗi fallback: client tự đọc bằng speechSynthesis của trình duyệt.
+function browserFallbackResponse(message: string) {
+  return NextResponse.json(
+    { success: false, message, fallback: "browser" },
+    { status: 503 }
+  );
+}
+
 export async function POST(req: NextRequest) {
+  // Chống dùng chùa quota: 30 yêu cầu/phút/IP
+  const rl = checkRateLimit(req, TTS_RATE_LIMIT, 60_000);
+  if (!rl.allowed) {
+    return NextResponse.json(
+      {
+        success: false,
+        message: `Bạn đã gửi quá nhiều yêu cầu đọc đề. Vui lòng đợi ${rl.retryAfterSeconds} giây rồi thử lại.`,
+        retryAfterSeconds: rl.retryAfterSeconds,
+      },
+      { status: 429, headers: { "Retry-After": String(rl.retryAfterSeconds) } }
+    );
+  }
+
   try {
     const body = await req.json();
     const {
@@ -100,6 +120,9 @@ export async function POST(req: NextRequest) {
       voice = "vi-VN-HoaiMyNeural",
       speed = 1.0,
       apiKey = "",
+      // Chỉ thị phong cách giọng đọc cho Gemini 3.8 TTS (speechMetadata.style),
+      // vd "Speak with a Northern Vietnamese accent, newsreader tone, moderate pace".
+      style = "",
     } = body;
 
     if (!text || typeof text !== "string") {
@@ -127,6 +150,9 @@ export async function POST(req: NextRequest) {
           "Content-Type": cached.mimeType,
           "Cache-Control": "public, max-age=86400",
           "X-Cache": "HIT",
+          ...(cached.quotaFallback
+            ? { "X-TTS-Fallback": "edge-quota", "X-TTS-Notice": QUOTA_FALLBACK_NOTICE }
+            : {}),
         },
       });
     }
@@ -165,7 +191,26 @@ export async function POST(req: NextRequest) {
         });
       } catch (err: any) {
         console.error("[Edge TTS Error]:", err);
-        // Fallback sang Google Stream nếu Edge gặp sự cố mạng
+        // Chuỗi fallback: Gemini TTS (nếu có key) -> Google Translate Stream
+        // -> báo client tự đọc bằng giọng trình duyệt (fallback: "browser").
+        const geminiKeys = resolveGeminiKeys(apiKey);
+        if (geminiKeys.length > 0) {
+          const geminiBuffer = await tryGeminiTts(
+            text,
+            resolveGeminiVoiceName(voice, edgeVoice.includes("NamMinh") ? "male" : "female"),
+            geminiKeys,
+            typeof style === "string" ? style : ""
+          );
+          if (geminiBuffer) {
+            return new NextResponse(new Uint8Array(geminiBuffer), {
+              headers: {
+                "Content-Type": "audio/wav",
+                "Cache-Control": "public, max-age=86400",
+                "X-TTS-Engine": "gemini-fallback",
+              },
+            });
+          }
+        }
         try {
           const fallbackBuffer = await fetchGoogleTranslateAudio(text);
           return new NextResponse(new Uint8Array(fallbackBuffer), {
@@ -176,9 +221,8 @@ export async function POST(req: NextRequest) {
             },
           });
         } catch {
-          return NextResponse.json(
-            { success: false, message: `Lỗi phát âm Microsoft Edge TTS: ${err.message}` },
-            { status: 500 }
+          return browserFallbackResponse(
+            `Giọng đọc Edge tạm thời lỗi (${err.message || "không rõ nguyên nhân"}). Đang chuyển sang giọng đọc của trình duyệt.`
           );
         }
       }
@@ -187,33 +231,41 @@ export async function POST(req: NextRequest) {
     // 2. NHÀ CUNG CẤP: MIỄN PHÍ DỰ PHÒNG (Google Stream MP3 / Microsoft Edge)
     if (provider === "free") {
       const vLower = (voice || "").toLowerCase();
-      // Nếu chọn giọng Nam -> Tổng hợp giọng Nam Minh Neural của Edge
+      const rate = typeof speed === "number" ? speed : 1.0;
+      // Nếu chọn giọng Nam -> Edge Nam Minh; lỗi thì thử Hoài My, rồi Google Stream,
+      // cuối cùng báo client tự đọc bằng giọng trình duyệt (không trả 400 "Native Engine" nữa).
       if (vLower.includes("nam") || vLower.includes("male")) {
+        for (const edgeVoice of ["vi-VN-NamMinhNeural", "vi-VN-HoaiMyNeural"]) {
+          try {
+            const audioBuffer = await synthesizeEdgeTTS(text, { voice: edgeVoice, rate });
+            return new NextResponse(new Uint8Array(audioBuffer), {
+              headers: {
+                "Content-Type": "audio/mpeg",
+                "Cache-Control": "public, max-age=86400",
+                "X-TTS-Engine": edgeVoice.includes("NamMinh") ? "edge-neural-male" : "edge-neural-female",
+              },
+            });
+          } catch {
+            // thử giọng Edge còn lại
+          }
+        }
         try {
-          const audioBuffer = await synthesizeEdgeTTS(text, {
-            voice: "vi-VN-NamMinhNeural",
-            rate: typeof speed === "number" ? speed : 1.0,
-          });
+          const audioBuffer = await fetchGoogleTranslateAudio(text);
           return new NextResponse(new Uint8Array(audioBuffer), {
             headers: {
               "Content-Type": "audio/mpeg",
               "Cache-Control": "public, max-age=86400",
-              "X-TTS-Engine": "edge-neural-male",
+              "X-TTS-Engine": "google-stream",
             },
           });
-        } catch (_) {
-          // Native device fallback handled on client
-          return NextResponse.json(
-            {
-              success: false,
-              message: "Giọng Nam sử dụng Native Engine của thiết bị.",
-            },
-            { status: 400 }
+        } catch {
+          return browserFallbackResponse(
+            "Giọng đọc miễn phí tạm thời lỗi. Đang chuyển sang giọng đọc của trình duyệt."
           );
         }
       }
 
-      // Giọng Nữ -> Ưu tiên Hoài My Neural, fallback Google Stream
+      // Giọng Nữ -> Ưu tiên Hoài My Neural, fallback Google Stream, rồi giọng trình duyệt
       try {
         const audioBuffer = await synthesizeEdgeTTS(text, {
           voice: "vi-VN-HoaiMyNeural",
@@ -237,23 +289,23 @@ export async function POST(req: NextRequest) {
             },
           });
         } catch (err: any) {
-          return NextResponse.json(
-            { success: false, message: "Lỗi tải âm thanh: " + err.message },
-            { status: 500 }
+          return browserFallbackResponse(
+            "Giọng đọc miễn phí tạm thời lỗi" +
+              (err?.message ? `: ${err.message}` : ".") +
+              " Đang chuyển sang giọng đọc của trình duyệt."
           );
         }
       }
     }
 
-    // 2. NHÀ CUNG CẤP: Google Gemini AI Audio (gemini-2.0-flash)
+    // 2. NHÀ CUNG CẤP: Google Gemini AI Audio (model -tts chuyên dụng)
+    // Model: gemini-3.8-flash-lite-tts (chính) -> gemini-3.8-flash-tts (dự phòng).
+    // Văn bản dài được chia đoạn (<= 600 ký tự/đoạn, tối đa 4 đoạn) rồi ghép WAV.
+    // `style` (nếu có) truyền qua speechMetadata.style để điều khiển vùng miền/cảm xúc.
     if (provider === "gemini" || provider === "google") {
-      const activeKey =
-        apiKey?.trim() ||
-        process.env.GEMINI_API_KEY ||
-        process.env.GOOGLE_TTS_API_KEY ||
-        "";
+      const keys = resolveGeminiKeys(apiKey);
 
-      if (!activeKey) {
+      if (keys.length === 0) {
         return NextResponse.json(
           {
             success: false,
@@ -264,110 +316,71 @@ export async function POST(req: NextRequest) {
         );
       }
 
-      // Xác định tên giọng Gemini chính thức (Aoede, Puck, Charon, Kore, Fenrir)
-      let geminiVoiceName = "Aoede";
-      const vLower = (voice || "").toLowerCase();
-      if (vLower.includes("puck")) geminiVoiceName = "Puck";
-      else if (vLower.includes("charon")) geminiVoiceName = "Charon";
-      else if (vLower.includes("kore")) geminiVoiceName = "Kore";
-      else if (vLower.includes("fenrir")) geminiVoiceName = "Fenrir";
-      else if (vLower.includes("aoede")) geminiVoiceName = "Aoede";
+      const geminiVoiceName = resolveGeminiVoiceName(voice);
 
-      const promptInstruction = `Bạn là một người đọc đề thi tốt nghiệp THPT chuyên nghiệp. Hãy đọc to, rõ ràng, dứt khoát và tự nhiên từng từ trong văn bản sau bằng tiếng Việt, tuyệt đối không thêm bất kỳ lời dẫn hay bình luận nào:\n\n${text}`;
+      try {
+        const audioBuffer = await synthesizeGeminiAudio(text, geminiVoiceName, keys, {
+          style: typeof style === "string" ? style : "",
+        });
+        const mimeType = "audio/wav";
 
-      const ttsModels = ["gemini-2.0-flash", "gemini-2.0-flash-exp"];
-      let geminiRes: Response | null = null;
-      let lastErrorText = "";
+        if (serverAudioCache.size > 1000) {
+          const firstKey = serverAudioCache.keys().next().value;
+          if (firstKey) serverAudioCache.delete(firstKey);
+        }
+        serverAudioCache.set(cacheKey, { buffer: audioBuffer, mimeType });
 
-      for (const model of ttsModels) {
-        try {
-          const geminiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${activeKey}`;
-          const geminiPayload = {
-            contents: [
-              {
-                role: "user",
-                parts: [{ text: promptInstruction }],
-              },
-            ],
-            generationConfig: {
-              responseModalities: ["AUDIO"],
-              speechConfig: {
-                voiceConfig: {
-                  prebuiltVoiceConfig: {
-                    voiceName: geminiVoiceName,
-                  },
-                },
-              },
-            },
-          };
-
-          const res = await fetch(geminiUrl, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(geminiPayload),
-          });
-
-          if (res.ok) {
-            geminiRes = res;
-            break;
-          } else {
-            lastErrorText = await res.text();
-            if (res.status === 429) {
-              await new Promise((r) => setTimeout(r, 1200));
+        return new NextResponse(new Uint8Array(audioBuffer), {
+          headers: {
+            "Content-Type": mimeType,
+            "Cache-Control": "public, max-age=86400",
+            "X-TTS-Engine": "gemini-audio",
+            "X-TTS-Voice": geminiVoiceName,
+          },
+        });
+      } catch (err: any) {
+        // Key hết lượt miễn phí (429) sau khi đã thử key máy chủ -> key học sinh:
+        // TỰ ĐỘNG chuyển sang giọng mặc định Edge (không cần key) cho lượt đọc này
+        // để học sinh vẫn nghe được đề; chỉ báo nhẹ qua header X-TTS-Fallback.
+        if (isGeminiQuotaError(err)) {
+          console.warn(
+            "[TTS] Cả key máy chủ và key học sinh đều hết lượt miễn phí (429) — chuyển giọng mặc định Edge."
+          );
+          const gender = GEMINI_VOICE_GENDERS[geminiVoiceName] || "female";
+          const edgeVoice = gender === "male" ? "vi-VN-NamMinhNeural" : "vi-VN-HoaiMyNeural";
+          try {
+            const edgeBuffer = await synthesizeEdgeTTS(text, {
+              voice: edgeVoice,
+              rate: typeof speed === "number" ? speed : 1.0,
+            });
+            if (serverAudioCache.size > 1000) {
+              const firstKey = serverAudioCache.keys().next().value;
+              if (firstKey) serverAudioCache.delete(firstKey);
             }
+            serverAudioCache.set(cacheKey, {
+              buffer: edgeBuffer,
+              mimeType: "audio/mpeg",
+              quotaFallback: true,
+            });
+            return new NextResponse(new Uint8Array(edgeBuffer), {
+              headers: {
+                "Content-Type": "audio/mpeg",
+                "Cache-Control": "public, max-age=86400",
+                "X-TTS-Engine": "edge-quota-fallback",
+                "X-TTS-Voice": edgeVoice,
+                "X-TTS-Fallback": "edge-quota",
+                "X-TTS-Notice": QUOTA_FALLBACK_NOTICE,
+              },
+            });
+          } catch (edgeErr: any) {
+            console.warn("[TTS] Fallback Edge sau 429 cũng lỗi:", edgeErr?.message);
           }
-        } catch (e: any) {
-          lastErrorText = e.message;
         }
-      }
-
-      if (!geminiRes || !geminiRes.ok) {
-        let userMsg = `Lỗi Google Gemini AI: ${lastErrorText}`;
-        if (lastErrorText.includes("RESOURCE_EXHAUSTED") || lastErrorText.includes("429")) {
-          userMsg =
-            "Google Gemini API đang bị nghẽn (vượt giới hạn 15 yêu cầu/phút của gói miễn phí). Vui lòng đợi vài giây và bấm thử lại.";
-        } else if (lastErrorText.includes("API_KEY_INVALID")) {
-          userMsg = "Google Gemini API Key không hợp lệ. Vui lòng kiểm tra lại mã key tại aistudio.google.com.";
-        }
-        return NextResponse.json({ success: false, message: userMsg }, { status: 400 });
-      }
-
-      const geminiData = await geminiRes.json();
-      const candidate = geminiData.candidates?.[0];
-      const audioPart = candidate?.content?.parts?.find(
-        (p: any) => p.inlineData && p.inlineData.data
-      );
-
-      if (!audioPart || !audioPart.inlineData?.data) {
         return NextResponse.json(
-          { success: false, message: "Gemini không trả về dữ liệu âm thanh cho nội dung này." },
-          { status: 500 }
+          { success: false, message: err?.message || "Lỗi Google Gemini AI." },
+          { status: 400 }
         );
       }
-
-      const rawBase64 = audioPart.inlineData.data;
-      let sampleRate = 24000;
-      const rateMatch = (audioPart.inlineData.mimeType || "").match(/rate=(\d+)/);
-      if (rateMatch) {
-        sampleRate = parseInt(rateMatch[1], 10);
-      }
-      const rawPcm = Buffer.from(rawBase64, "base64");
-      const audioBuffer = convertPcmToWav(rawPcm, sampleRate);
-      const mimeType = "audio/wav";
-
-      if (serverAudioCache.size > 1000) {
-        const firstKey = serverAudioCache.keys().next().value;
-        if (firstKey) serverAudioCache.delete(firstKey);
-      }
-      serverAudioCache.set(cacheKey, { buffer: audioBuffer, mimeType });
-
-      return new NextResponse(new Uint8Array(audioBuffer), {
-        headers: {
-          "Content-Type": mimeType,
-          "Cache-Control": "public, max-age=86400",
-          "X-TTS-Engine": "gemini-audio",
-        },
-      });
     }
 
     // 3. NHÀ CUNG CẤP: FPT.AI (Chuyên gia giọng Miền Tây & MC Bắc chuẩn - Yêu cầu Key)

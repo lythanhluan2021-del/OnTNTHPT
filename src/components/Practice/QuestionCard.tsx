@@ -7,6 +7,8 @@ import { ImageZoomModal } from "../UI/ImageZoomModal";
 import { Check, X, Bookmark, FileText, CheckCircle2, XCircle, Terminal, Globe, Database, Bot, Sparkles, Maximize2 } from "lucide-react";
 import { soundManager } from "@/lib/audioEffects";
 import { ttsManager } from "@/lib/ttsManager";
+import { buildQuestionSpeechText } from "@/lib/questionSpeech";
+import { calculateTrueFalseItemScore } from "@/data/mockExamGenerator";
 import { VoiceToggleSwitch } from "./VoiceToggleSwitch";
 import { PYTHON_QUESTION_EXERCISES } from "@/data/pythonQuestionCodes";
 import { HTML_CSS_QUESTION_EXERCISES } from "@/data/htmlCssTemplates";
@@ -45,7 +47,6 @@ interface QuestionCardProps {
   onAskAiTutor?: () => void;
   comboStreak?: number;
   nextQuestionContent?: string;
-  nextNextQuestionContent?: string;
 }
 
 export const QuestionCard: React.FC<QuestionCardProps> = ({
@@ -63,7 +64,6 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
   onAskAiTutor,
   comboStreak = 0,
   nextQuestionContent,
-  nextNextQuestionContent,
 }) => {
   const isTrueFalse = question.type === "true_false" && question.tfItems && question.tfItems.length > 0;
   const isPythonQuestion =
@@ -152,7 +152,9 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
     }
   };
 
-  // Tính điểm chuẩn THPT cho câu Đúng/Sai (1 ý: 0.1đ, 2 ý: 0.25đ, 3 ý: 0.5đ, 4 ý: 1.0đ)
+  // Tính điểm chuẩn THPT cho câu Đúng/Sai — dùng HÀM DÙNG CHUNG với thi thử
+  // và thi chính thức (mockExamGenerator): câu 4 ý theo thang Bộ GD&ĐT
+  // (1→0.1, 2→0.25, 3→0.5, 4→1.0); câu 5–6 ý theo tỉ lệ (vd 5 ý đúng 3 = 0.6).
   const getTFScore = () => {
     if (!isTrueFalse || !hasAnswered || !question.tfItems) return null;
     let correctCount = 0;
@@ -162,27 +164,28 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
       }
     });
 
-    let score = "0.0";
-    if (correctCount === 1) score = "0.1";
-    else if (correctCount === 2) score = "0.25";
-    else if (correctCount === 3) score = "0.5";
-    else if (correctCount === 4) score = "1.0";
+    const total = question.tfItems.length;
+    const scoreValue = calculateTrueFalseItemScore(correctCount, total);
+    // Hiển thị gọn: 1 -> "1.0", 0.6 -> "0.6", 0.83 -> "0.83", 0 -> "0.0"
+    const score = scoreValue.toFixed(2).replace(/0$/, "");
 
-    return { correctCount, total: question.tfItems.length, score };
+    return { correctCount, total, score };
   };
 
   const tfScore = getTFScore();
 
-  // Tự động phát âm đề bài nếu chế độ đọc đang BẬT và câu hỏi chưa được trả lời
+  // Tự động phát âm đề bài + các phương án/ý nếu chế độ đọc đang BẬT và câu hỏi chưa được trả lời
   useEffect(() => {
     if (ttsManager.getState().isEnabled && !hasAnswered && question?.content) {
       // Bắt đầu đọc câu hỏi sau 25ms
       const timer = setTimeout(() => {
-        ttsManager.speakQuestion(question.content, `Câu ${currentIndex + 1}`);
+        ttsManager.speakQuestion(buildQuestionSpeechText(question), `Câu ${currentIndex + 1}`);
       }, 25);
 
-      // TẢI TRƯỚC SIÊU TỐC: Ngay sau 60ms, tải ngầm câu tiếp theo (N + 1)
-      // Đảm bảo khi học sinh bấm chuyển câu, âm thanh ĐÃ CÓ SẴN 100% trong RAM -> phát ngay lập tức 0ms!
+      // TẢI TRƯỚC: sau 60ms, tải ngầm câu tiếp theo (N + 1) để khi học sinh
+      // bấm chuyển câu, âm thanh ĐÃ CÓ SẴN trong RAM -> phát ngay lập tức.
+      // Chỉ tải N+1 (không tải N+2 nữa) để giảm 1/3 số request TTS — tránh
+      // chạm giới hạn 15 req/phút của Gemini miễn phí và bị Edge chặn.
       let prefetchTimer: NodeJS.Timeout | null = null;
       if (nextQuestionContent) {
         prefetchTimer = setTimeout(() => {
@@ -190,24 +193,15 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
         }, 60);
       }
 
-      // Tải trước dự phòng cả câu sau nữa (N + 2) sau 300ms nếu học sinh thao tác lướt nhanh
-      let prefetchNextNextTimer: NodeJS.Timeout | null = null;
-      if (nextNextQuestionContent) {
-        prefetchNextNextTimer = setTimeout(() => {
-          ttsManager.prefetchQuestion(nextNextQuestionContent, `Câu ${currentIndex + 3}`);
-        }, 300);
-      }
-
       return () => {
         clearTimeout(timer);
         if (prefetchTimer) clearTimeout(prefetchTimer);
-        if (prefetchNextNextTimer) clearTimeout(prefetchNextNextTimer);
         ttsManager.stop();
       };
     } else {
       ttsManager.stop();
     }
-  }, [question?.id, currentIndex, hasAnswered, nextQuestionContent, nextNextQuestionContent]);
+  }, [question?.id, currentIndex, hasAnswered, nextQuestionContent]);
 
   // Ngắt phát âm khi unmount khỏi giao diện
   useEffect(() => {
@@ -262,9 +256,9 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
             </div>
 
             <div className="flex items-center gap-2 flex-wrap sm:flex-nowrap">
-              {/* Nút gạt Đọc đề bài thông minh (Giọng Nam / Nữ) */}
+              {/* Nút gạt Đọc đề bài thông minh (Giọng Nam / Nữ) — đọc đề + phương án/ý */}
               <VoiceToggleSwitch
-                currentQuestionText={question.content}
+                currentQuestionText={buildQuestionSpeechText(question)}
                 questionNumber={currentIndex + 1}
               />
 

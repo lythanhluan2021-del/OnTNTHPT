@@ -1,4 +1,4 @@
-import { Question, MockExamQuestion, DifficultyLevel } from "@/types";
+import { Question, MockExam, MockExamQuestion, DifficultyLevel } from "@/types";
 import { ExamMatrixConfig } from "@/types/examManagement";
 import { shuffleArray, shuffleQuestionOptions } from "@/lib/questionShuffler";
 
@@ -25,8 +25,9 @@ export function generateExamFromMatrix(
     shuffleOptions = true,
   } = config;
 
-  // 1. Lọc ngân hàng câu hỏi theo các chủ đề được giáo viên chọn
+  // 1. Lọc ngân hàng câu hỏi theo môn (nếu có) rồi theo các chủ đề được giáo viên chọn
   const pool = allQuestions.filter((q) => {
+    if (config.subjectId && q.subjectId !== config.subjectId) return false;
     if (selectedTopicIds.length === 0) return true; // Nếu không chọn thì lấy tất cả
     return selectedTopicIds.includes(q.topicId);
   });
@@ -209,4 +210,209 @@ export function getTopicStatsMatrix(
   });
 
   return result;
+}
+
+// ============================================================================
+// ĐỀ THI THỬ THEO MÔN + TỈ LỆ CHUYÊN ĐỀ (dùng cho nút "Thi Thử" của học sinh)
+// ============================================================================
+
+export interface SubjectMockExamResult {
+  exam: MockExam;
+  warnings: string[];
+  topicBreakdown: { topicId: string; topicName: string; mc: number; tf: number }[];
+}
+
+function isTfQuestionShape(q: Question): boolean {
+  return (
+    q.type === "true_false" ||
+    (q.tfItems !== undefined && q.tfItems.length > 0) ||
+    (q.statements !== undefined && q.statements.length > 0)
+  );
+}
+
+/** Câu MC hợp lệ để đưa vào đề: có đủ phương án và đáp án đúng trỏ tới 1 phương án có thật. */
+function isValidMcQuestion(q: Question): boolean {
+  if (isTfQuestionShape(q)) return false;
+  if (!q.options || q.options.length < 2) return false;
+  const key = q.correctOptionId || q.correctAnswer;
+  if (!key) return false;
+  return q.options.some((opt) => opt.id === key);
+}
+
+/**
+ * Câu Đ/S hợp lệ để đưa vào đề: có từ 4 ý trở lên và mỗi ý đều có đáp án Đ/S rõ ràng.
+ * (Câu 5–6 ý được chấm theo thang tỉ lệ — xem calculateTrueFalseItemScore.)
+ */
+function isValidTfQuestion(q: Question): boolean {
+  if (!isTfQuestionShape(q)) return false;
+  const items = q.tfItems || q.statements || [];
+  if (items.length < 4) return false;
+  return items.every((it: any) => typeof it.correctAnswer === "boolean" || typeof it.isCorrect === "boolean");
+}
+
+/**
+ * Chia `total` suất theo tỉ lệ số câu của từng chuyên đề (phương pháp phần dư lớn nhất
+ * — largest remainder: lấy phần nguyên trước, suất còn lại chia cho chuyên đề có
+ * phần lẻ lớn nhất). Tổng các suất trả về luôn đúng bằng `total`.
+ */
+function allocateProportionalQuotas(
+  counts: Record<string, number>,
+  total: number
+): Record<string, number> {
+  const ids = Object.keys(counts);
+  const grand = ids.reduce((sum, id) => sum + counts[id], 0);
+  const quotas: Record<string, number> = {};
+  if (grand === 0 || total <= 0) return quotas;
+  let assigned = 0;
+  const remainders = ids.map((id) => {
+    const exact = (counts[id] / grand) * total;
+    const base = Math.floor(exact);
+    quotas[id] = base;
+    assigned += base;
+    return { id, frac: exact - base, count: counts[id] };
+  });
+  remainders.sort((a, b) => b.frac - a.frac || b.count - a.count);
+  let i = 0;
+  while (assigned < total && remainders.length > 0) {
+    quotas[remainders[i % remainders.length].id] += 1;
+    assigned += 1;
+    i += 1;
+  }
+  return quotas;
+}
+
+/**
+ * Sinh đề thi thử chuẩn Bộ (24 MC + 4 TF, 50 phút, thang 10 điểm) CHỈ từ câu hỏi
+ * của đúng 1 môn, với số câu mỗi chuyên đề chia theo tỉ lệ số câu của chuyên đề
+ * đó trong ngân hàng môn đó — chuyên đề lớn không lấn át, chuyên đề nhỏ vẫn có mặt.
+ * Câu thiếu đáp án đúng bị loại khỏi pool (không bao giờ gán mặc định đáp án A).
+ */
+export function generateMockExamForSubject(
+  allQuestions: Question[],
+  subjectId: string,
+  subjectName: string,
+  customTitle?: string,
+  totalMc: number = 24,
+  totalTf: number = 4,
+  durationMinutes: number = 50
+): SubjectMockExamResult {
+  const warnings: string[] = [];
+
+  // 1. Chỉ lấy câu đúng môn + hợp lệ (có đáp án đúng rõ ràng)
+  const subjectPool = allQuestions.filter((q) => q.subjectId === subjectId);
+  const invalidMc = subjectPool.filter(
+    (q) => !isTfQuestionShape(q) && !isValidMcQuestion(q)
+  );
+  const invalidTf = subjectPool.filter(
+    (q) => isTfQuestionShape(q) && !isValidTfQuestion(q)
+  );
+  if (invalidMc.length > 0 || invalidTf.length > 0) {
+    const badIds = [...invalidMc, ...invalidTf].map((q) => q.id).join(", ");
+    warnings.push(
+      `Đã loại ${invalidMc.length + invalidTf.length} câu thiếu đáp án đúng khỏi đề thi thử (${badIds}).`
+    );
+    console.warn(`[Thi thử ${subjectId}] Loại câu thiếu đáp án đúng: ${badIds}`);
+  }
+  const mcPool = subjectPool.filter((q) => isValidMcQuestion(q));
+  const tfPool = subjectPool.filter((q) => isValidTfQuestion(q));
+
+  // 2. Chia suất theo tỉ lệ chuyên đề
+  const mcCounts: Record<string, number> = {};
+  const tfCounts: Record<string, number> = {};
+  const topicNames: Record<string, string> = {};
+  mcPool.forEach((q) => {
+    mcCounts[q.topicId] = (mcCounts[q.topicId] || 0) + 1;
+    topicNames[q.topicId] = q.topicName;
+  });
+  tfPool.forEach((q) => {
+    tfCounts[q.topicId] = (tfCounts[q.topicId] || 0) + 1;
+    topicNames[q.topicId] = q.topicName;
+  });
+  const mcQuotas = allocateProportionalQuotas(mcCounts, totalMc);
+  const tfQuotas = allocateProportionalQuotas(tfCounts, totalTf);
+
+  // 3. Bốc câu theo từng chuyên đề (xáo trộn trong chuyên đề rồi lấy đủ suất)
+  const pickByTopic = (pool: Question[], quotas: Record<string, number>, total: number) => {
+    const picked: Question[] = [];
+    const pickedIds = new Set<string>();
+    const byTopic: Record<string, Question[]> = {};
+    pool.forEach((q) => {
+      (byTopic[q.topicId] = byTopic[q.topicId] || []).push(q);
+    });
+    Object.keys(quotas).forEach((topicId) => {
+      const shuffled = shuffleArray(byTopic[topicId] || []);
+      const taken = shuffled.slice(0, quotas[topicId]);
+      taken.forEach((q) => {
+        picked.push(q);
+        pickedIds.add(q.id);
+      });
+    });
+    // Bù từ chuyên đề khác nếu có chuyên đề thiếu câu
+    if (picked.length < total) {
+      const remaining = shuffleArray(pool.filter((q) => !pickedIds.has(q.id)));
+      const backup = remaining.slice(0, total - picked.length);
+      backup.forEach((q) => {
+        picked.push(q);
+        pickedIds.add(q.id);
+      });
+      if (backup.length > 0) {
+        warnings.push(
+          `Đã lấy thêm ${backup.length} câu từ chuyên đề khác để đủ ${total} câu (có chuyên đề thiếu câu).`
+        );
+      }
+    }
+    if (picked.length < total) {
+      warnings.push(
+        `Ngân hàng môn này chỉ đủ ${picked.length}/${total} câu — đề thi sẽ thiếu câu, cần bổ sung ngân hàng.`
+      );
+    }
+    return picked;
+  };
+
+  const pickedMc = pickByTopic(mcPool, mcQuotas, totalMc);
+  const pickedTf = pickByTopic(tfPool, tfQuotas, totalTf);
+
+  // 4. Đảo thứ tự câu + phương án, gán số thứ tự và phần thi
+  const finalMc = shuffleArray(pickedMc);
+  const finalTf = shuffleArray(pickedTf);
+  const examQuestions: MockExamQuestion[] = [];
+  finalMc.forEach((q, idx) => {
+    examQuestions.push({
+      ...shuffleQuestionOptions(q),
+      examIndex: idx + 1,
+      part: "mc",
+    });
+  });
+  const mcCount = examQuestions.length;
+  finalTf.forEach((q, idx) => {
+    examQuestions.push({
+      ...shuffleQuestionOptions(q),
+      examIndex: mcCount + idx + 1,
+      part: "tf",
+    });
+  });
+
+  const topicBreakdown = Object.keys(topicNames)
+    .map((topicId) => ({
+      topicId,
+      topicName: topicNames[topicId],
+      mc: examQuestions.filter((q) => q.topicId === topicId && q.part === "mc").length,
+      tf: examQuestions.filter((q) => q.topicId === topicId && q.part === "tf").length,
+    }))
+    .filter((row) => row.mc > 0 || row.tf > 0)
+    .sort((a, b) => b.mc + b.tf - (a.mc + a.tf));
+
+  const exam: MockExam = {
+    id: "exam-" + Date.now() + "-" + Math.random().toString(36).slice(2, 6),
+    title:
+      customTitle ||
+      `Đề thi thử Tốt nghiệp THPT 2027 - Môn ${subjectName}`,
+    subjectId,
+    durationMinutes,
+    totalQuestions: examQuestions.length,
+    questions: examQuestions,
+    createdAt: Date.now(),
+  };
+
+  return { exam, warnings, topicBreakdown };
 }

@@ -5,13 +5,18 @@
  *    - 🌸 Mai Linh (Nữ Tự Nhiên - Google Stream MP3)
  *    - 👔 Quốc Tuấn (Nam Trầm Ấm - Native Engine)
  *    - ✨ Nam Minh / Hoài My (Microsoft Neural AI - Tự động nhận diện trên Windows/Edge)
- * 2. GOOGLE GEMINI AI AUDIO:
- *    - ✨ Aoede (Nữ AI) & Kore (Nữ Truyền Cảm)
- *    - ✨ Puck (Nam AI) & Charon (Nam Trầm Đĩnh Đạc)
+ * 2. GOOGLE GEMINI AI AUDIO (Gemini 3.8 Flash TTS — model -tts chuyên dụng):
+ *    - ✨ Aoede, Kore, Leda, Zephyr, Sulafat, Callirrhoe (Nữ AI)
+ *    - ✨ Puck, Charon, Fenrir, Orus (Nam AI)
+ *    Giọng AI đa dạng theo phong cách (trầm, tươi sáng, truyền cảm...).
+ *    Model 3.8 điều khiển được vùng miền/nhịp độ qua chỉ thị style
+ *    (Bắc/Trung/Nam + chậm/vừa/nhanh). Cần key miễn phí Google AI Studio.
  * 3. FPT.AI (Gói Miễn Phí 100.000 ký tự/tháng):
  *    - 🌾 Giọng Miền Tây (Thu Minh / Minh Quang) & 🎙️ Giọng MC Bắc (Ban Mai / Lê Minh)
  * 4. OPENAI STUDIO: ✨ Nova & Echo chuẩn phòng thu quốc tế.
  */
+
+import { buildGeminiStyle } from "@/lib/geminiTts";
 
 export type TTSProvider = "edge" | "free" | "gemini" | "fpt" | "openai" | "google" | "browser";
 export type VoiceGender = "female" | "male";
@@ -95,37 +100,103 @@ export const BASE_VOICE_OPTIONS: TTSVoiceOption[] = [
   },
   {
     id: "gemini_kore",
-    name: "Kore (Nữ Truyền Cảm)",
+    name: "Minh Anh (Nữ, trong trẻo)",
     region: "studio",
     gender: "female",
     category: "gemini",
     provider: "gemini",
     apiVoiceKey: "kore",
-    description: "Giọng Nữ AI dịu dàng, ấm áp, sâu lắng, phong cách phát thanh viên truyền cảm",
+    description: "Giọng Nữ AI trong trẻo, tròn vành rõ chữ — giọng nền Gemini Kore (phòng thu Thanh Âm Studio)",
     badge: "✨ Nữ Gemini AI",
   },
   {
     id: "gemini_puck",
-    name: "Puck (Nam Gemini AI)",
+    name: "Quốc Bảo (Nam, trẻ trung)",
     region: "studio",
     gender: "male",
     category: "gemini",
     provider: "gemini",
     apiVoiceKey: "puck",
-    description: "Giọng Nam AI tươi sáng, rành mạch, dứt khoát, phong cách hiện đại từ Google",
+    description: "Giọng Nam AI trẻ trung, linh hoạt, tươi sáng — giọng nền Gemini Puck",
     badge: "✨ Nam Gemini AI",
     recommended: true,
   },
   {
     id: "gemini_charon",
-    name: "Charon (Nam Trầm Đĩnh Đạc)",
+    name: "Hoàng Nam (Nam, trầm ấm)",
     region: "studio",
     gender: "male",
     category: "gemini",
     provider: "gemini",
     apiVoiceKey: "charon",
-    description: "Giọng Nam AI trầm ấm, uy quyền, đĩnh đạc chuẩn phong thái người dẫn chương trình",
+    description: "Giọng Nam AI trầm ấm, điềm đạm — giọng nền Gemini Charon",
     badge: "✨ Nam Gemini AI",
+  },
+  {
+    id: "gemini_leda",
+    name: "Leda (Nữ Trẻ Trung)",
+    region: "studio",
+    gender: "female",
+    category: "gemini",
+    provider: "gemini",
+    apiVoiceKey: "leda",
+    description: "Giọng Nữ AI trẻ trung, trong sáng, giàu năng lượng",
+    badge: "✨ Nữ Gemini AI",
+  },
+  {
+    id: "gemini_zephyr",
+    name: "Thảo Nguyên (Nữ, ấm áp)",
+    region: "studio",
+    gender: "female",
+    category: "gemini",
+    provider: "gemini",
+    apiVoiceKey: "zephyr",
+    description: "Giọng Nữ AI ấm áp, nhẹ nhàng, giàu cảm xúc — giọng nền Gemini Zephyr",
+    badge: "✨ Nữ Gemini AI",
+  },
+  {
+    id: "gemini_fenrir",
+    name: "Đức Minh (Nam, mạnh mẽ)",
+    region: "studio",
+    gender: "male",
+    category: "gemini",
+    provider: "gemini",
+    apiVoiceKey: "fenrir",
+    description: "Giọng Nam AI mạnh mẽ, dứt khoát, cuốn hút — giọng nền Gemini Fenrir",
+    badge: "✨ Nam Gemini AI",
+  },
+  {
+    id: "gemini_orus",
+    name: "Orus (Nam Vững Vàng)",
+    region: "studio",
+    gender: "male",
+    category: "gemini",
+    provider: "gemini",
+    apiVoiceKey: "orus",
+    description: "Giọng Nam AI vững vàng, rõ ràng, đáng tin cậy",
+    badge: "✨ Nam Gemini AI",
+  },
+  {
+    id: "gemini_sulafat",
+    name: "Sulafat (Nữ Dịu Dàng)",
+    region: "studio",
+    gender: "female",
+    category: "gemini",
+    provider: "gemini",
+    apiVoiceKey: "sulafat",
+    description: "Giọng Nữ AI dịu dàng, ấm áp, dễ nghe trong thời gian dài",
+    badge: "✨ Nữ Gemini AI",
+  },
+  {
+    id: "gemini_callirrhoe",
+    name: "Callirrhoe (Nữ Nhẹ Nhàng)",
+    region: "studio",
+    gender: "female",
+    category: "gemini",
+    provider: "gemini",
+    apiVoiceKey: "callirrhoe",
+    description: "Giọng Nữ AI nhẹ nhàng, thư thái, phù hợp nghe đề dài",
+    badge: "✨ Nữ Gemini AI",
   },
 
   // 3. FPT.AI - Chuyên gia Tiếng Việt (Miễn phí 100.000 ký tự/tháng)
@@ -209,12 +280,16 @@ export interface TTSState {
   voiceId: string;
   gender: VoiceGender;
   speed: number;
+  geminiRegion: string;
+  geminiPace: string;
   isSpeaking: boolean;
   isPaused: boolean;
   isLoading: boolean;
   hasCustomKey: boolean;
   hasServerKey: boolean;
+  hasServerGeminiKey: boolean;
   errorMessage?: string | null;
+  keyNotice?: string | null;
 }
 
 type TTSListener = (state: TTSState) => void;
@@ -227,13 +302,45 @@ export function normalizeTextForSpeech(text: string): string {
 
   let cleaned = text;
 
+  // 0. Bỏ thẻ HTML / ảnh markdown / placeholder ảnh, chuyển URL thành dạng đọc được.
+  // (Chạy TRƯỚC các bước khác vì URL chứa /, :, . mà các bước sau sẽ chuyển đổi.)
+  // Thẻ <sup>/<sub> chuyển thành "mũ"/chỉ số trước khi bỏ thẻ (vd R<sup>2</sup> -> R mũ 2).
+  cleaned = cleaned.replace(/<sup[^>]*>(.*?)<\/sup>/gi, " mũ $1");
+  cleaned = cleaned.replace(/<sub[^>]*>(.*?)<\/sub>/gi, " $1");
+  cleaned = cleaned.replace(/!\[([^\]]*)\]\([^)]*\)/g, ""); // ảnh markdown ![alt](src): bỏ hẳn
+  cleaned = cleaned.replace(/\[([^\]]+)\]\([^)]*\)/g, "$1"); // liên kết [text](url) -> text
+  cleaned = cleaned.replace(/<\/?(image|picture|jpg|jpeg|png)\b[^>]*>/gi, " "); // placeholder <image>/<picture>/<jpg>
+  cleaned = cleaned.replace(
+    /<\/?(img|div|span|p|br|strong|em|b|i|u|table|tr|td|th|sup|sub|code|pre|a|ul|ol|li|h[1-6]|section|article|figure|figcaption)\b[^>]*>/gi,
+    " "
+  );
+  // URL: đọc từng phần để phân biệt được các đáp án là địa chỉ web (vd MC-91:
+  // "http://hnue.edu.vn/index.html" -> "hờ tê tê pê hai chấm gạch chéo gạch chéo...").
+  cleaned = cleaned.replace(/https?:\/\/[^\s<>"')]+/gi, (url) =>
+    url
+      .replace("://", " hai chấm gạch chéo gạch chéo ")
+      .replace(/\./g, " chấm ")
+      .replace(/\//g, " gạch chéo ")
+      .replace(/-/g, " gạch ngang ")
+      .replace(/_/g, " gạch dưới ")
+  );
+
   // 1. Chuyển đổi khối mã code
   cleaned = cleaned.replace(/```[a-z]*\n([\s\S]*?)```/gi, " . Đoạn mã lập trình: $1 . ");
   cleaned = cleaned.replace(/`([^`]+)`/g, "$1");
 
   // 2. Chuyển đổi công thức LaTeX phổ biến
-  cleaned = cleaned.replace(/\\frac\{([^}]+)\}\{([^}]+)\}/g, "$1 phần $2");
+  cleaned = cleaned.replace(/\\frac\{([^}]+)\}\{([^}]+)\}/g, "$1 trên $2");
+  cleaned = cleaned.replace(/\\sqrt\[([^\]]+)\]\{([^}]+)\}/g, "căn bậc $1 của $2");
   cleaned = cleaned.replace(/\\sqrt\{([^}]+)\}/g, "căn bậc hai của $1");
+  cleaned = cleaned.replace(/\\div\b/g, " chia ");
+  cleaned = cleaned.replace(/\\cdot\b/g, " nhân ");
+  cleaned = cleaned.replace(/\\sum\b/g, " tổng ");
+  cleaned = cleaned.replace(/\\infty\b/g, " vô cùng ");
+  cleaned = cleaned.replace(/\\rightarrow\b/g, " suy ra ");
+  cleaned = cleaned.replace(/\\(?:left|right)\b/g, "");
+  cleaned = cleaned.replace(/\\[()[\]]/g, " ");
+  cleaned = cleaned.replace(/\\\\/g, " . ");
   cleaned = cleaned.replace(/\^2\b/g, " bình phương");
   cleaned = cleaned.replace(/\^3\b/g, " lập phương");
   cleaned = cleaned.replace(/\^\{([^}]+)\}/g, " mũ $1");
@@ -250,6 +357,39 @@ export function normalizeTextForSpeech(text: string): string {
   cleaned = cleaned.replace(/\\Delta\b/g, " đenta ");
   cleaned = cleaned.replace(/\\in\b/g, " thuộc ");
   cleaned = cleaned.replace(/\\notin\b/g, " không thuộc ");
+
+  // 2b. Toán tử & ký hiệu lập trình -> đọc thành lời.
+  // Chạy TRƯỚC bước Markdown (bước 5) vì bước đó xóa dấu * — "R*R" mà qua đó
+  // sẽ thành "RR" khó nghe (đúng lỗi hiển thị PY-48: "S=R*R*pi." -> "S=RRpi.").
+  cleaned = cleaned.replace(/\*\*/g, " mũ "); // lũy thừa Python: 3**4 -> 3 mũ 4
+  // Dấu * giữa 2 ký tự chữ/số (hoặc ngoặc) là phép nhân (R*R, 3*3); * lẻ thì bỏ.
+  // Dùng callback xét ký tự kề trong chuỗi gốc để xử lý đúng cả "R*R*pi"
+  // (regex thường bỏ qua dấu * thứ hai vì ký tự trước nó đã bị "ăn" mất).
+  cleaned = cleaned.replace(/\*/g, (m, offset, str) => {
+    const prev = str.slice(0, offset).trimEnd().slice(-1);
+    const next = str.slice(offset + 1).trimStart().charAt(0);
+    const isOperand = (ch: string) => /[A-Za-z0-9À-ỹ)\]]/.test(ch);
+    const isOperandStart = (ch: string) => /[A-Za-z0-9À-ỹ([]/.test(ch);
+    return isOperand(prev) && isOperandStart(next) ? " nhân " : " ";
+  });
+  cleaned = cleaned.replace(/:=/g, " bằng "); // walrus Python: S:=... -> S bằng ...
+  cleaned = cleaned.replace(/==/g, " bằng ");
+  cleaned = cleaned.replace(/!=/g, " khác ");
+  cleaned = cleaned.replace(/>=/g, " lớn hơn hoặc bằng ");
+  cleaned = cleaned.replace(/<=/g, " nhỏ hơn hoặc bằng ");
+  cleaned = cleaned.replace(/>/g, " lớn hơn ");
+  cleaned = cleaned.replace(/</g, " nhỏ hơn ");
+  cleaned = cleaned.replace(/=/g, " bằng ");
+  cleaned = cleaned.replace(/\/\//g, " chia lấy phần nguyên "); // chia nguyên Python: 7//2
+  cleaned = cleaned.replace(/%/g, " chia lấy dư "); // modulo Python
+  cleaned = cleaned.replace(/&&/g, " và ");
+  cleaned = cleaned.replace(/&/g, " và ");
+  cleaned = cleaned.replace(/\bC\+\+/g, "C cộng cộng");
+  cleaned = cleaned.replace(/\bC#/g, "C thăng");
+  cleaned = cleaned.replace(/([0-9])\s*\+\s*([0-9])/g, "$1 cộng $2");
+  cleaned = cleaned.replace(/([0-9])\s*-\s*([0-9])/g, "$1 trừ $2");
+  cleaned = cleaned.replace(/([A-Za-z0-9À-ỹ])\s*\/\s*([A-Za-z0-9À-ỹ])/g, "$1 chia $2");
+  cleaned = cleaned.replace(/_/g, " "); // gạch dưới trong mã/tên biến
 
   // Xóa các thẻ \text{...} và ký hiệu dollar $...$, $$...$$
   cleaned = cleaned.replace(/\\text\{([^}]+)\}/g, "$1");
@@ -322,12 +462,17 @@ class TTSManager {
   private voiceId: string = "free_female";
   private gender: VoiceGender = "female";
   private speed: number = 1.0;
+  private geminiRegion: string = "";
+  private geminiPace: string = "vua";
 
   private fptApiKey: string = "";
   private openaiApiKey: string = "";
   private googleApiKey: string = "";
   private hasServerFptKey: boolean = false;
   private hasServerOpenaiKey: boolean = false;
+  private hasServerGeminiKey: boolean = false;
+  // Nhắc nhẹ khi phải dùng giọng mặc định vì chưa có key / key hết lượt (429).
+  private keyNoticeState: string | null = null;
 
   private isSpeakingState: boolean = false;
   private isPausedState: boolean = false;
@@ -340,6 +485,9 @@ class TTSManager {
   private listeners: Set<TTSListener> = new Set();
   private browserVoices: SpeechSynthesisVoice[] = [];
   private currentAbortController: AbortController | null = null;
+  // Hàng đợi TTS phía client: tối đa 2 request /api/tts đồng thời.
+  private prefetchAbortController: AbortController | null = null;
+  private activeTtsRequests = 0;
 
   constructor() {
     if (typeof window !== "undefined") {
@@ -356,6 +504,7 @@ class TTSManager {
         const data = await res.json();
         this.hasServerFptKey = Boolean(data.hasServerFptKey);
         this.hasServerOpenaiKey = Boolean(data.hasServerOpenaiKey);
+        this.hasServerGeminiKey = Boolean(data.hasServerGeminiKey);
         this.notify();
       }
     } catch {
@@ -402,6 +551,10 @@ class TTSManager {
         }
       }
 
+      const savedRegion = localStorage.getItem("thpt_tts_gemini_region") || "";
+      if (["bac", "trung", "nam"].includes(savedRegion)) this.geminiRegion = savedRegion;
+      const savedPace = localStorage.getItem("thpt_tts_gemini_pace") || "";
+      if (["cham", "vua", "nhanh"].includes(savedPace)) this.geminiPace = savedPace;
       this.fptApiKey = localStorage.getItem("thpt_tts_fpt_key") || "";
       this.openaiApiKey = localStorage.getItem("thpt_tts_openai_key") || "";
       this.googleApiKey =
@@ -523,13 +676,36 @@ class TTSManager {
       voiceId: this.voiceId,
       gender: this.gender,
       speed: this.speed,
+      geminiRegion: this.geminiRegion,
+      geminiPace: this.geminiPace,
       isSpeaking: this.isSpeakingState,
       isPaused: this.isPausedState,
       isLoading: this.isLoadingState,
       hasCustomKey,
       hasServerKey: this.provider === "fpt" ? this.hasServerFptKey : this.hasServerOpenaiKey,
+      hasServerGeminiKey: this.hasServerGeminiKey,
       errorMessage: this.errorMessageState,
+      keyNotice: this.keyNoticeState,
     };
+  }
+
+  // Máy chủ có key cho nhà cung cấp này không (chỉ trả boolean, không lộ key).
+  public hasServerKeyFor(provider: TTSProvider): boolean {
+    if (provider === "gemini" || provider === "google") return this.hasServerGeminiKey;
+    if (provider === "fpt") return this.hasServerFptKey;
+    if (provider === "openai") return this.hasServerOpenaiKey;
+    return false;
+  }
+
+  // Xóa nhắc nhẹ về key (học sinh bấm X trên banner).
+  public clearKeyNotice() {
+    this.keyNoticeState = null;
+    this.notify();
+  }
+
+  // Chỉ thị style cho Gemini 3.8 TTS, ghép từ vùng miền + nhịp độ đã chọn.
+  public getGeminiStyle(): string {
+    return buildGeminiStyle(this.geminiRegion, this.geminiPace);
   }
 
   public getActiveVoice(): TTSVoiceOption {
@@ -588,6 +764,8 @@ class TTSManager {
     fptKey?: string;
     openaiKey?: string;
     googleKey?: string;
+    geminiRegion?: string;
+    geminiPace?: string;
     enabled?: boolean;
   }) {
     this.stop();
@@ -608,6 +786,19 @@ class TTSManager {
         if (this.googleApiKey) {
           localStorage.setItem("custom_gemini_api_key", this.googleApiKey);
         }
+      }
+    }
+
+    if (config.geminiRegion !== undefined) {
+      this.geminiRegion = config.geminiRegion;
+      if (typeof window !== "undefined") {
+        localStorage.setItem("thpt_tts_gemini_region", this.geminiRegion);
+      }
+    }
+    if (config.geminiPace !== undefined) {
+      this.geminiPace = config.geminiPace;
+      if (typeof window !== "undefined") {
+        localStorage.setItem("thpt_tts_gemini_pace", this.geminiPace);
       }
     }
 
@@ -780,6 +971,44 @@ class TTSManager {
   }
 
   /**
+   * Hủy request tải trước (prefetch) đang chạy — gọi khi học sinh chuyển câu
+   * hoặc khi bắt đầu đọc câu hiện tại, để request cũ không chiếm suất và
+   * không trả âm thanh muộn đè lên câu mới.
+   */
+  private abortPrefetch() {
+    if (this.prefetchAbortController) {
+      this.prefetchAbortController.abort();
+      this.prefetchAbortController = null;
+    }
+  }
+
+  /**
+   * Gọi /api/tts qua "hàng đợi" tối đa 2 request đồng thời.
+   * - Đọc câu hiện tại (isPrefetch=false): luôn được gửi (ưu tiên cao nhất).
+   * - Tải trước (isPrefetch=true): bỏ qua nếu đã có 2 request đang chạy
+   *   (prefetch chỉ là tối ưu, bỏ qua không ảnh hưởng trải nghiệm).
+   * Trả null khi prefetch bị bỏ qua vì quá tải.
+   */
+  private async postTts(
+    body: Record<string, unknown>,
+    signal: AbortSignal | undefined,
+    isPrefetch: boolean
+  ): Promise<Response | null> {
+    if (isPrefetch && this.activeTtsRequests >= 2) return null;
+    this.activeTtsRequests++;
+    try {
+      return await fetch("/api/tts", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        signal,
+        body: JSON.stringify(body),
+      });
+    } finally {
+      this.activeTtsRequests--;
+    }
+  }
+
+  /**
    * Đọc câu hỏi thông minh
    */
   public async speakQuestion(rawContent: string, questionPrefix?: string) {
@@ -789,6 +1018,8 @@ class TTSManager {
       this.currentAbortController.abort();
       this.currentAbortController = null;
     }
+    // Hủy tải trước câu cũ để nhường suất cho câu đang đọc
+    this.abortPrefetch();
 
     this.stop();
     this.errorMessageState = null;
@@ -804,7 +1035,7 @@ class TTSManager {
 
     // 0. GIỌNG MICROSOFT EDGE NEURAL AI (100% MIỄN PHÍ - PHÒNG THU ĐỈNH CAO - KHÔNG CẦN KEY)
     if (activeVoice.provider === "edge") {
-      const cacheKey = `${activeVoice.id}_${this.speed}_${fullText}`;
+      const cacheKey = `${activeVoice.id}_${this.speed}_${this.getGeminiStyle()}_${fullText}`;
       if (this.audioCache.has(cacheKey)) {
         this.playAudioUrl(this.audioCache.get(cacheKey)!, activeVoice.gender, activeVoice.apiVoiceKey);
         return;
@@ -817,21 +1048,29 @@ class TTSManager {
       this.currentAbortController = controller;
 
       try {
-        const res = await fetch("/api/tts", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          signal: controller.signal,
-          body: JSON.stringify({
+        const res = await this.postTts(
+          {
             text: fullText,
             provider: "edge",
             voice: activeVoice.apiVoiceKey,
             speed: this.speed,
-          }),
-        });
+            style: this.getGeminiStyle() || undefined,
+          },
+          controller.signal,
+          false
+        );
 
         if (controller.signal.aborted) return;
+        if (!res) throw new Error("Hệ thống giọng đọc đang bận, vui lòng thử lại.");
         if (!res.ok) {
           const errData = await res.json().catch(() => ({}));
+          // Server báo hết chuỗi fallback -> tự đọc bằng giọng trình duyệt
+          if (errData.fallback === "browser") {
+            this.isLoadingState = false;
+            this.currentAbortController = null;
+            this.speakBrowserUtterance(fullText, activeVoice.gender);
+            return;
+          }
           throw new Error(errData.message || `Lỗi API (${res.status})`);
         }
 
@@ -864,7 +1103,7 @@ class TTSManager {
 
     // 2. GIỌNG NỮ MIỄN PHÍ: Phát qua Google Stream MP3 (có RAM Cache 0ms)
     if (activeVoice.id === "free_female") {
-      const cacheKey = `free_female_${this.speed}_${fullText}`;
+      const cacheKey = `free_female_${this.speed}_${this.getGeminiStyle()}_${fullText}`;
       if (this.audioCache.has(cacheKey)) {
         this.playAudioUrl(this.audioCache.get(cacheKey)!, "female", "google_stream_female");
         return;
@@ -877,21 +1116,28 @@ class TTSManager {
       this.currentAbortController = controller;
 
       try {
-        const res = await fetch("/api/tts", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          signal: controller.signal,
-          body: JSON.stringify({
+        const res = await this.postTts(
+          {
             text: fullText,
             provider: "free",
             voice: "google_stream_female",
             speed: this.speed,
-          }),
-        });
+          },
+          controller.signal,
+          false
+        );
 
         if (controller.signal.aborted) return;
+        if (!res) throw new Error("Hệ thống giọng đọc đang bận, vui lòng thử lại.");
         if (!res.ok) {
           const errData = await res.json().catch(() => ({}));
+          // Server báo hết chuỗi fallback -> tự đọc bằng giọng trình duyệt
+          if (errData.fallback === "browser") {
+            this.isLoadingState = false;
+            this.currentAbortController = null;
+            this.speakBrowserUtterance(fullText, "female");
+            return;
+          }
           throw new Error(errData.message || `Lỗi API (${res.status})`);
         }
 
@@ -916,19 +1162,35 @@ class TTSManager {
 
     // 3. GIỌNG GEMINI AI, FPT.AI HOẶC OPENAI STUDIO: Có thể dùng Key người dùng hoặc Key máy chủ
     const apiKey = this.getActiveApiKey();
-    const canUseKey = Boolean(apiKey || (activeVoice.provider === "fpt" && this.hasServerFptKey));
+    const canUseKey = Boolean(apiKey || this.hasServerKeyFor(activeVoice.provider));
 
     if (!canUseKey) {
-      const provName =
-        activeVoice.provider === "gemini"
-          ? "Google Gemini AI"
-          : activeVoice.provider.toUpperCase();
-      this.errorMessageState = `Giọng "${activeVoice.name}" cần API Key ${provName}. Vui lòng dán mã Key trong Cài đặt hoặc chọn nhóm giọng Miễn Phí.`;
+      // Không có key (cả máy chủ lẫn cá nhân): VẪN đọc bằng giọng mặc định Edge
+      // để học sinh làm bài bình thường; chỉ nhắc nhẹ nạp key (kèm nút mở hướng dẫn).
+      const edgeVoice =
+        activeVoice.gender === "male" ? "vi-VN-NamMinhNeural" : "vi-VN-HoaiMyNeural";
+      const edgeVoiceName = activeVoice.gender === "male" ? "Nam Minh" : "Hoài My";
+      this.keyNoticeState = `Chưa có key cho giọng Gemini. Em bấm vào đây để lấy key miễn phí của riêng em (mất khoảng 2 phút), rồi dán vào ô dưới là nghe được giọng Gemini.`;
       this.notify();
+      try {
+        const res = await this.postTts(
+          { text: fullText, provider: "edge", voice: edgeVoice, speed: this.speed },
+          undefined,
+          false
+        );
+        if (res && res.ok) {
+          const blob = await res.blob();
+          this.playAudioUrl(URL.createObjectURL(blob), activeVoice.gender, edgeVoice);
+        } else {
+          this.speakBrowserUtterance(fullText, activeVoice.gender);
+        }
+      } catch {
+        this.speakBrowserUtterance(fullText, activeVoice.gender);
+      }
       return;
     }
 
-    const cacheKey = `${activeVoice.id}_${this.speed}_${fullText}`;
+    const cacheKey = `${activeVoice.id}_${this.speed}_${this.getGeminiStyle()}_${fullText}`;
     if (this.audioCache.has(cacheKey)) {
       this.playAudioUrl(this.audioCache.get(cacheKey)!, activeVoice.gender, activeVoice.apiVoiceKey);
       return;
@@ -941,25 +1203,37 @@ class TTSManager {
     this.currentAbortController = controller;
 
     try {
-      const res = await fetch("/api/tts", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        signal: controller.signal,
-        body: JSON.stringify({
+      const res = await this.postTts(
+        {
           text: fullText,
           provider: activeVoice.provider,
           voice: activeVoice.apiVoiceKey,
           speed: this.speed,
+          style: this.getGeminiStyle() || undefined,
           apiKey: apiKey,
-        }),
-      });
+        },
+        controller.signal,
+        false
+      );
 
       if (controller.signal.aborted) return;
 
+      if (!res) throw new Error("Hệ thống giọng đọc đang bận, vui lòng thử lại.");
       if (!res.ok) {
         const errData = await res.json().catch(() => ({}));
+        // Server báo hết chuỗi fallback -> tự đọc bằng giọng trình duyệt
+        if (errData.fallback === "browser") {
+          this.isLoadingState = false;
+          this.currentAbortController = null;
+          this.speakBrowserUtterance(fullText, activeVoice.gender);
+          return;
+        }
         throw new Error(errData.message || `Lỗi API (${res.status})`);
       }
+
+      // Server tự chuyển giọng mặc định Edge vì key hết lượt (429): vẫn phát
+      // bình thường, chỉ nhắc nhẹ để học sinh biết (kèm nút mở hướng dẫn nạp key).
+      const quotaNotice = res.headers.get("X-TTS-Notice");
 
       const contentType = res.headers.get("content-type") || "";
       let finalAudioUrl = "";
@@ -981,6 +1255,11 @@ class TTSManager {
       this.audioCache.set(cacheKey, finalAudioUrl);
       this.isLoadingState = false;
       this.currentAbortController = null;
+      if (quotaNotice) {
+        this.keyNoticeState = quotaNotice;
+      } else {
+        this.keyNoticeState = null;
+      }
       this.playAudioUrl(finalAudioUrl, activeVoice.gender, activeVoice.apiVoiceKey);
     } catch (err: any) {
       if (err.name === "AbortError" || controller.signal.aborted) return;
@@ -1002,7 +1281,7 @@ class TTSManager {
     if (activeVoice.id === "free_male" || activeVoice.id.startsWith("browser_")) return;
 
     const apiKey = this.getActiveApiKey();
-    const canUseKey = Boolean(apiKey || (activeVoice.provider === "fpt" && this.hasServerFptKey));
+    const canUseKey = Boolean(apiKey || this.hasServerKeyFor(activeVoice.provider));
     if (
       (activeVoice.provider === "gemini" ||
         activeVoice.provider === "fpt" ||
@@ -1019,23 +1298,30 @@ class TTSManager {
       ? `${questionPrefix} . ${normalizedContent}`
       : normalizedContent;
 
-    const cacheKey = `${activeVoice.id}_${this.speed}_${fullText}`;
+    const cacheKey = `${activeVoice.id}_${this.speed}_${this.getGeminiStyle()}_${fullText}`;
     if (this.audioCache.has(cacheKey)) return;
 
+    // Chỉ 1 prefetch chạy tại 1 thời điểm: hủy request tải trước cũ khi chuyển câu nhanh.
+    // Nếu đã có 2 request TTS đang chạy (câu hiện tại + 1 tải trước), bỏ qua lần này.
+    this.abortPrefetch();
+    const prefetchController = new AbortController();
+    this.prefetchAbortController = prefetchController;
+
     try {
-      const res = await fetch("/api/tts", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
+      const res = await this.postTts(
+        {
           text: fullText,
           provider: activeVoice.provider,
           voice: activeVoice.apiVoiceKey,
           speed: this.speed,
+          style: this.getGeminiStyle() || undefined,
           apiKey: apiKey,
-        }),
-      });
+        },
+        prefetchController.signal,
+        true
+      );
 
-      if (!res.ok) return;
+      if (!res || !res.ok) return;
 
       const contentType = res.headers.get("content-type") || "";
       let finalAudioUrl = "";
@@ -1220,6 +1506,9 @@ class TTSManager {
       this.currentAbortController = null;
     }
 
+    // Hủy cả request tải trước đang chạy
+    this.abortPrefetch();
+
     if (this.currentAudio) {
       this.currentAudio.pause();
       this.currentAudio.currentTime = 0;
@@ -1284,8 +1573,8 @@ class TTSManager {
         ? "Chào bạn! Đây là giọng đọc phát thanh viên truyền cảm, chúc bạn ôn thi môn Tin học đạt kết quả xuất sắc nhất!"
         : targetVoice.provider === "gemini"
         ? targetVoice.gender === "male"
-          ? "Chào bạn! Đây là giọng Nam trí tuệ nhân tạo Google Gemini 2.0 Flash Audio, chúc bạn ôn thi đạt kết quả tốt nhất."
-          : "Chào bạn! Đây là giọng Nữ trí tuệ nhân tạo Google Gemini 2.0 Flash Audio, chúc bạn ôn thi đạt kết quả tốt nhất."
+          ? "Chào bạn! Đây là giọng Nam trí tuệ nhân tạo Google Gemini 3.8 Flash TTS, chúc bạn ôn thi đạt kết quả tốt nhất."
+          : "Chào bạn! Đây là giọng Nữ trí tuệ nhân tạo Google Gemini 3.8 Flash TTS, chúc bạn ôn thi đạt kết quả tốt nhất."
         : targetVoice.gender === "male"
         ? "Chào bạn! Đây là giọng Nam trầm ấm, dứt khoát, sẵn sàng đồng hành cùng bạn ôn thi tốt nghiệp THPT."
         : "Chào bạn! Đây là giọng Nữ dịu dàng, trong trẻo, sẵn sàng đồng hành cùng bạn ôn thi tốt nghiệp THPT.";
@@ -1372,7 +1661,7 @@ class TTSManager {
         ? this.fptApiKey
         : this.openaiApiKey;
 
-    const canUseKey = Boolean(apiKey || (targetVoice.provider === "fpt" && this.hasServerFptKey));
+    const canUseKey = Boolean(apiKey || this.hasServerKeyFor(targetVoice.provider));
 
     if (!canUseKey) {
       const provName =
@@ -1381,7 +1670,7 @@ class TTSManager {
           : targetVoice.provider.toUpperCase();
       return {
         success: false,
-        message: `Chưa có API Key cho ${provName}. Vui lòng dán mã API Key cá nhân để nghe thử giọng ${targetVoice.name}.`,
+        message: `Chưa có API Key cho ${provName} nên chưa nghe thử được giọng ${targetVoice.name}. Giọng mặc định (Edge Hoài My/Nam Minh) không cần key và vẫn dùng được — xem mục "Lấy key Gemini miễn phí" ngay trong bảng này để lấy key.`,
       };
     }
 
@@ -1389,16 +1678,27 @@ class TTSManager {
     this.notify();
 
     try {
-      const res = await fetch("/api/tts", {
+      // Giọng Gemini: nghe thử qua /api/tts/preview (câu mẫu + phong cách đã chọn).
+      const isGeminiTest = targetVoice.provider === "gemini";
+      const res = await fetch(isGeminiTest ? "/api/tts/preview" : "/api/tts", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          text: sampleText,
-          provider: targetVoice.provider,
-          voice: targetVoice.apiVoiceKey,
-          speed: this.speed,
-          apiKey: apiKey,
-        }),
+        body: JSON.stringify(
+          isGeminiTest
+            ? {
+                voice: targetVoice.apiVoiceKey,
+                style: this.getGeminiStyle() || undefined,
+                text: sampleText,
+                apiKey: apiKey,
+              }
+            : {
+                text: sampleText,
+                provider: targetVoice.provider,
+                voice: targetVoice.apiVoiceKey,
+                speed: this.speed,
+                apiKey: apiKey,
+              }
+        ),
       });
 
       if (!res.ok) {

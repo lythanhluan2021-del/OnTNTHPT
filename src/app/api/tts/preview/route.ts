@@ -1,0 +1,73 @@
+import { NextRequest, NextResponse } from "next/server";
+import { checkRateLimit } from "@/lib/rateLimit";
+import {
+  resolveGeminiKeys,
+  resolveGeminiVoiceName,
+  synthesizeGeminiAudio,
+} from "@/lib/geminiTts";
+
+export const dynamic = "force-dynamic";
+export const maxDuration = 60;
+
+// Nghe thử giọng mẫu trước khi chọn (kế hoạch "Thanh Âm Studio").
+// POST /api/tts/preview { voice, style?, text?, apiKey? }
+// - voice: tên giọng Gemini (vd "Kore") hoặc id giọng client ("gemini_kore").
+// - style: chỉ thị phong cách (speechMetadata.style), vd giọng Bắc/đọc tin tức.
+// - text: câu mẫu tùy chọn (tối đa 300 ký tự); mặc định dùng câu mẫu SINO.
+// Trả về file audio/wav. Key máy chủ làm chính, key học sinh làm dự phòng.
+const TTS_PREVIEW_RATE_LIMIT = 30;
+const SAMPLE_TEXT =
+  "Xin chào! Đây là giọng đọc mẫu của SINO. Chúc em ôn thi thật tốt và đạt kết quả cao trong kỳ thi tốt nghiệp trung học phổ thông.";
+
+export async function POST(req: NextRequest) {
+  const rl = checkRateLimit(req, TTS_PREVIEW_RATE_LIMIT, 60_000);
+  if (!rl.allowed) {
+    return NextResponse.json(
+      {
+        success: false,
+        message: `Bạn đã nghe thử quá nhiều lần. Vui lòng đợi ${rl.retryAfterSeconds} giây rồi thử lại.`,
+        retryAfterSeconds: rl.retryAfterSeconds,
+      },
+      { status: 429, headers: { "Retry-After": String(rl.retryAfterSeconds) } }
+    );
+  }
+
+  try {
+    const body = await req.json().catch(() => ({}));
+    const { voice = "Aoede", style = "", text, apiKey = "" } = body;
+
+    const keys = resolveGeminiKeys(typeof apiKey === "string" ? apiKey : "");
+    if (keys.length === 0) {
+      return NextResponse.json(
+        {
+          success: false,
+          message:
+            "Chưa có Google Gemini API Key. Vui lòng nhập API Key trong phần Cài đặt giọng đọc (miễn phí tại aistudio.google.com) để nghe thử giọng Gemini.",
+        },
+        { status: 400 }
+      );
+    }
+
+    const voiceName = resolveGeminiVoiceName(typeof voice === "string" ? voice : undefined);
+    const sample =
+      typeof text === "string" && text.trim() ? text.trim().slice(0, 300) : SAMPLE_TEXT;
+
+    const audio = await synthesizeGeminiAudio(sample, voiceName, keys, {
+      style: typeof style === "string" ? style : "",
+    });
+
+    return new NextResponse(new Uint8Array(audio), {
+      headers: {
+        "Content-Type": "audio/wav",
+        "Cache-Control": "no-store",
+        "X-TTS-Engine": "gemini-preview",
+        "X-TTS-Voice": voiceName,
+      },
+    });
+  } catch (err: any) {
+    return NextResponse.json(
+      { success: false, message: err?.message || "Không tạo được giọng mẫu, vui lòng thử lại." },
+      { status: 400 }
+    );
+  }
+}

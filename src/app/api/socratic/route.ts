@@ -1,9 +1,46 @@
 import { NextRequest, NextResponse } from "next/server";
 import { generateSocraticGuidance, sanitizeTutorResponse } from "@/lib/socraticEngine";
+import { resolveSocraticKeys, noteSocraticServerKeyQuotaExhausted, isQuotaOrAuthError } from "@/lib/geminiTts";
 import { Question } from "@/types";
+import { checkRateLimit } from "@/lib/rateLimit";
+
+// Model text của Google — ĐÃ KIỂM CHỨNG 2026-12-03 (Google Cloud lifecycle +
+// Gemini API release notes + kiểm thử thực tế với key miễn phí mới):
+// - gemini-2.5-flash / gemini-2.5-pro: NGỪNG PHỤC VỤ 2026-12-01 (key mới gọi
+//   vào chỉ nhận 404 "no longer available to new users").
+// - gemini-2.0-flash / gemini-2.0-flash-lite: nghỉ hưu 2026-06-01.
+// - gemini-1.5-flash / gemini-1.5-pro: nghỉ hưu 2025-09-24.
+// - Model hiện hành (key miễn phí mới dùng được): gemini-3.5-flash-lite
+//   (rẻ/nhanh nhất, mặc định), gemini-3.8-flash. LƯU Ý: "gemini-3.5-flash"
+//   (không có -lite) KHÔNG TỒN TẠI — đừng dùng làm mặc định.
+// - gemini-2.5-flash-lite chỉ còn phục vụ key/project đã dùng nó trước đây
+//   (giữ ở cuối cascade cho key cũ của thầy).
+// LƯU Ý: "gemini-3.8-flash" và "gemini-3.5-flash-lite" TỒN TẠI (ra mắt
+// 2026-09-02 và 2026-07-21) — chẩn đoán cũ nói chúng "không tồn tại" đã lỗi thời.
+const CURRENT_TEXT_MODELS = [
+  "gemini-3.5-flash-lite",
+  "gemini-3.8-flash",
+  "gemini-2.5-flash-lite",
+  "gemini-2.5-flash",
+] as const;
+
+// Ánh xạ tên model cũ (học sinh đã lưu từ trước) sang model hiện hành,
+// để key/model đã lưu không bị 404 ngay lần gọi đầu.
+const LEGACY_MODEL_ALIASES: Record<string, string> = {
+  "gemini-2.5-flash": "gemini-3.5-flash-lite",
+  "gemini-2.5-pro": "gemini-3.8-flash",
+  "gemini-2.0-flash": "gemini-3.8-flash",
+  "gemini-2.0-flash-lite": "gemini-3.5-flash-lite",
+  "gemini-1.5-flash": "gemini-3.5-flash-lite",
+  "gemini-1.5-flash-8b": "gemini-3.5-flash-lite",
+  "gemini-1.5-pro": "gemini-3.8-flash",
+};
+
+const DEFAULT_TEXT_MODEL = "gemini-3.5-flash-lite";
 
 /**
- * Gọi REST API tới Google Gemini với cấu hình tương thích mọi phiên bản
+ * Gọi REST API tới Google Gemini với cấu hình tương thích mọi phiên bản.
+ * Timeout 25 giây/lần gọi; thử lại 1 lần khi gặp 429 hoặc lỗi 5xx.
  */
 async function callGeminiApi(
   model: string,
@@ -29,42 +66,65 @@ async function callGeminiApi(
     },
   };
 
-  const response = await fetch(url, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify(payload),
-  });
+  let lastError: (Error & { status?: number }) | null = null;
 
-  if (!response.ok) {
-    const errorData = await response.json().catch(() => null);
-    const errorMsg =
-      errorData?.error?.message ||
-      `Lỗi từ Gemini API (Mã: ${response.status})`;
-    throw new Error(errorMsg);
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try {
+      const response = await fetch(url, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(payload),
+        signal: AbortSignal.timeout(25_000),
+      });
+
+      if (!response.ok) {
+        const errorData = await response.json().catch(() => null);
+        const errorMsg =
+          errorData?.error?.message ||
+          `Lỗi từ Gemini API (Mã: ${response.status})`;
+        const err = new Error(errorMsg) as Error & { status?: number };
+        err.status = response.status;
+        throw err;
+      }
+
+      const data = await response.json();
+      const candidate = data?.candidates?.[0];
+      const parts = candidate?.content?.parts || [];
+      const text = parts
+        .map((p: any) => p.text || "")
+        .filter(Boolean)
+        .join("\n")
+        .trim();
+
+      // Đảm bảo không trả về mẩu câu cụt ngắn bất thường
+      if (!text || text.length < 25) {
+        throw new Error("Gemini trả về phản hồi chưa hoàn chỉnh hoặc bị ngắt quãng.");
+      }
+
+      return text;
+    } catch (err: any) {
+      lastError = err as Error & { status?: number };
+      const status = lastError.status;
+      const isTimeout = err?.name === "TimeoutError";
+      const isRetryable = status === 429 || (typeof status === "number" && status >= 500);
+      // Chỉ thử lại 1 lần khi lỗi do nghẽn/quá tải hoặc hết thời gian chờ
+      if (attempt === 0 && (isRetryable || isTimeout)) {
+        await new Promise((r) => setTimeout(r, 1200));
+        continue;
+      }
+      throw lastError;
+    }
   }
 
-  const data = await response.json();
-  const candidate = data?.candidates?.[0];
-  const parts = candidate?.content?.parts || [];
-  const text = parts
-    .map((p: any) => p.text || "")
-    .filter(Boolean)
-    .join("\n")
-    .trim();
-
-  // Đảm bảo không trả về mẩu câu cụt ngắn bất thường
-  if (!text || text.length < 25) {
-    throw new Error("Gemini trả về phản hồi chưa hoàn chỉnh hoặc bị ngắt quãng.");
-  }
-
-  return text;
+  throw lastError || new Error("Không thể kết nối với mô hình Gemini khả dụng.");
 }
 
 /**
- * Thử gọi theo chuỗi mô hình dự phòng (Cascade Fallback)
- * Giúp tự động nhận diện mô hình nào đang mở trên tài khoản Google AI Studio của học sinh
+ * Thử gọi theo chuỗi mô hình dự phòng (Cascade Fallback).
+ * Chỉ gồm model thật đã kiểm chứng còn phục vụ (xem CURRENT_TEXT_MODELS).
+ * Model cũ học sinh đã lưu được ánh xạ sang model hiện hành trước khi thử.
  */
 async function callGeminiWithFallback(
   preferredModel: string,
@@ -72,17 +132,11 @@ async function callGeminiWithFallback(
   systemInstruction: string,
   userMessage: string
 ): Promise<{ text: string; modelUsed: string }> {
+  const normalizedPreferred =
+    LEGACY_MODEL_ALIASES[preferredModel?.trim()] || preferredModel?.trim() || DEFAULT_TEXT_MODEL;
+
   const candidateModels = Array.from(
-    new Set([
-      preferredModel,
-      "gemini-2.5-flash",
-      "gemini-2.0-flash",
-      "gemini-1.5-flash",
-      "gemini-1.5-flash-8b",
-      "gemini-3.8-flash",
-      "gemini-3.5-flash-lite",
-      "gemini-1.5-pro",
-    ])
+    new Set([normalizedPreferred, ...CURRENT_TEXT_MODELS])
   ).filter(Boolean);
 
   let lastError: any = null;
@@ -93,13 +147,18 @@ async function callGeminiWithFallback(
       return { text, modelUsed: model };
     } catch (err: any) {
       lastError = err;
-      // Nếu API key sai định dạng hoặc bị từ chối, dừng ngay không thử các model khác
+      // Nếu API key sai định dạng hoặc bị từ chối, dừng cascade model của key này
+      // (gắn mã GEMINI_AUTH để vòng key bên ngoài thử key tiếp theo).
       if (
         err.message?.includes("API_KEY_INVALID") ||
         err.message?.includes("API key not valid") ||
         err.message?.includes("PERMISSION_DENIED")
       ) {
-        throw new Error("Khóa API không hợp lệ. Vui lòng kiểm tra lại mã API Key đã sao chép từ Google AI Studio.");
+        const authErr = new Error(
+          "Khóa API không hợp lệ. Vui lòng kiểm tra lại mã API Key đã sao chép từ Google AI Studio."
+        ) as Error & { code?: string };
+        authErr.code = "GEMINI_AUTH";
+        throw authErr;
       }
     }
   }
@@ -107,14 +166,39 @@ async function callGeminiWithFallback(
   throw lastError || new Error("Không thể kết nối với mô hình Gemini khả dụng.");
 }
 
+// Thứ tự thử key cho mỗi yêu cầu phân tích: key máy chủ -> key học sinh.
+// Giới hạn miễn phí tính theo DỰ ÁN Google (model chữ 3.8-flash: 5 lượt/phút,
+// 20 lượt/ngày; model nhẹ 3.5-flash-lite: 15 lượt/phút, 500 lượt/ngày theo số
+// liệu AI Studio 10-11/2026) nên 1 key chung KHÔNG đủ cho cả lớp — hết lượt
+// thì dùng phân tích ngoại tuyến, không chặn học sinh.
+// Thứ tự thử key (key máy chủ → key học sinh) + chặn key máy chủ 60 giây sau
+// khi 429 nằm trong @/lib/geminiTts — file route Next.js không được export helper.
+
+
+
+const OFFLINE_NOTE =
+  "Đang dùng phân tích ngoại tuyến (bộ máy nội bộ theo gợi ý Socratic 3 tầng của câu hỏi) vì Gemini hết lượt miễn phí hoặc chưa có key — nạp key miễn phí để dùng phân tích AI.";
+
 export async function POST(req: NextRequest) {
+  // Chống dùng chùa quota: 30 yêu cầu/phút/IP
+  const rl = checkRateLimit(req, 30, 60_000);
+  if (!rl.allowed) {
+    return NextResponse.json(
+      {
+        error: `Bạn đã gửi quá nhiều yêu cầu. Vui lòng đợi ${rl.retryAfterSeconds} giây rồi thử lại.`,
+        retryAfterSeconds: rl.retryAfterSeconds,
+      },
+      { status: 429, headers: { "Retry-After": String(rl.retryAfterSeconds) } }
+    );
+  }
+
   try {
     const body = await req.json();
 
     // 1. CHẾ ĐỘ KIỂM TRA KẾT NỐI (TEST CONNECTION)
     if (body.testConnection) {
       const apiKey = body.customApiKey?.trim() || process.env.GEMINI_API_KEY || "";
-      const model = body.model?.trim() || "gemini-2.5-flash";
+      const model = body.model?.trim() || DEFAULT_TEXT_MODEL;
 
       if (!apiKey) {
         return NextResponse.json(
@@ -148,14 +232,16 @@ export async function POST(req: NextRequest) {
       question,
       prompt,
       historyCount,
+      history,
       selectedOption,
       isCorrect,
       customApiKey,
-      model = "gemini-2.5-flash",
+      model = DEFAULT_TEXT_MODEL,
     }: {
       question: Question;
       prompt: string;
       historyCount?: number;
+      history?: Array<{ role: "student" | "tutor"; text: string }>;
       selectedOption?: "A" | "B" | "C" | "D" | null;
       isCorrect?: boolean;
       customApiKey?: string;
@@ -169,14 +255,28 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const apiKey = customApiKey?.trim() || process.env.GEMINI_API_KEY || "";
+    const apiKeys = resolveSocraticKeys(customApiKey);
 
-    // Nếu không có API Key, chạy bộ máy Offline nội bộ
-    if (!apiKey) {
+    // Lịch sử trao đổi thật (tối đa 6 lượt gần nhất) để tutor nhớ ngữ cảnh.
+    const recentHistory = Array.isArray(history)
+      ? history
+          .filter((h) => h && typeof h.text === "string" && h.text.trim())
+          .slice(-6)
+      : [];
+    const historyText =
+      recentHistory.length > 0
+        ? recentHistory
+            .map((h) => `${h.role === "student" ? "Học sinh" : "Gia sư"}: ${h.text}`)
+            .join("\n")
+        : "";
+    const effectiveHistoryCount = recentHistory.length > 0 ? recentHistory.length : historyCount || 0;
+
+    // Nếu không có API Key (cả máy chủ lẫn học sinh), chạy bộ máy Offline nội bộ
+    if (apiKeys.length === 0) {
       const rawFallback = generateSocraticGuidance(
         question,
         prompt,
-        historyCount || 0,
+        effectiveHistoryCount,
         selectedOption,
         isCorrect
       );
@@ -185,13 +285,29 @@ export async function POST(req: NextRequest) {
         success: true,
         response: safeFallback,
         engine: "offline",
+        offline: true,
+        offlineNote: OFFLINE_NOTE,
       });
     }
 
     // XÂY DỰNG SOCRATIC SYSTEM PROMPT CHUẨN SƯ PHẠM GDPT 2018
+    // - Câu MC: liệt kê 4 phương án như trước.
+    // - Câu Đúng/Sai: liệt kê từng ý a–f để tutor phân tích được từng ý
+    //   (trước đây chỉ ghi chung "Dạng câu hỏi Đúng / Sai" nên tutor mù nội dung).
+    const isTF = question.type === "true_false" && Array.isArray(question.tfItems);
     const optionsText = question.options
       ? question.options.map((opt) => `${opt.id}. ${opt.content}`).join("\n")
-      : "Dạng câu hỏi Đúng / Sai hoặc thực hành";
+      : isTF
+        ? question.tfItems!.map((it) => `${it.id}. ${it.content}`).join("\n")
+        : "Dạng câu hỏi thực hành";
+
+    // Đáp án tham khảo CHỈ cho tutor (tuyệt đối không tiết lộ cho học sinh):
+    // MC dùng correctAnswer; TF dùng đáp án từng ý.
+    const referenceAnswer = isTF
+      ? question.tfItems!
+          .map((it) => `${it.id}) ${it.correctAnswer ? "Đúng" : "Sai"}`)
+          .join("; ")
+      : question.correctAnswer || "Chưa cung cấp";
 
     const systemInstruction = `Bạn là Trợ lý Gia sư Socratic đồng hành ôn thi Tốt nghiệp THPT môn Tin học (Chương trình GDPT 2018).
 
@@ -207,41 +323,77 @@ NGUYÊN TẮC SƯ PHẠM CỐT LÕI (BẮT BUỘC TUÂN THỦ):
     const userMessage = `NGỮ CẢNH CÂU HỎI THI THPT:
 - Đề bài: ${question.content}
 - Chuyên đề: ${question.chapterName || question.topicName}
-- Các phương án:
+- ${isTF ? "Các ý Đúng/Sai:" : "Các phương án:"}
 ${optionsText}
-- Phương án đúng trong đáp án: ${question.correctAnswer || "Chưa cung cấp"} (ĐÂY LÀ CHÂN LÝ THAM KHẢO, BẠN TUYỆT ĐỐI KHÔNG ĐƯỢC TIẾT LỘ CHO HỌC SINH BIẾT)
+- Đáp án tham khảo: ${referenceAnswer} (ĐÂY LÀ CHÂN LÝ THAM KHẢO, BẠN TUYỆT ĐỐI KHÔNG ĐƯỢC TIẾT LỘ CHO HỌC SINH BIẾT — với câu Đúng/Sai, không được nói trực tiếp ý nào Đúng hay Sai)
 - Phương án học sinh đã chọn: ${selectedOption || "Chưa chọn"} (Kết quả: ${isCorrect ? "Đúng" : isCorrect === false ? "Sai" : "Chưa chấm"})
 - Lý thuyết sách giáo khoa tham khảo: ${question.hints?.level1_concept || ""}
+${historyText ? `\nLỊCH SỬ TRAO ĐỔI GẦN ĐÂY (để nhớ ngữ cảnh, đừng lặp lại câu đã nói):\n${historyText}` : ""}
 
 YÊU CẦU CỦA HỌC SINH:
 "${prompt}"
 
 Hãy hoàn thiện câu trả lời đầy đủ 3 ý trên theo phương pháp Socratic ngắn gọn và chuẩn xác!`;
 
-    try {
-      const result = await callGeminiWithFallback(
-        model,
-        apiKey,
-        systemInstruction,
-        userMessage
-      );
+    // Thử từng key theo thứ tự máy chủ -> học sinh; key hết lượt (429) hoặc
+    // key lỗi thì thử key tiếp theo (có log để thầy kiểm tra).
+    let aiResult: { text: string; modelUsed: string } | null = null;
+    let aiErr: any = null;
+    for (let keyIdx = 0; keyIdx < apiKeys.length; keyIdx++) {
+      try {
+        aiResult = await callGeminiWithFallback(
+          model,
+          apiKeys[keyIdx],
+          systemInstruction,
+          userMessage
+        );
+        break;
+      } catch (err: any) {
+        aiErr = err;
+        if (isQuotaOrAuthError(err)) {
+          const serverKey = (process.env.GEMINI_API_KEY || "").trim();
+          const isServerKey = serverKey !== "" && apiKeys[keyIdx] === serverKey;
+          const isQuota =
+            err.status === 429 ||
+            (err.message || "").includes("429") ||
+            (err.message || "").includes("RESOURCE_EXHAUSTED");
+          if (isServerKey && isQuota) {
+            noteSocraticServerKeyQuotaExhausted();
+            console.warn("[Socratic] Key máy chủ hết lượt miễn phí (429) — tạm bỏ qua key máy chủ trong 60 giây.");
+          }
+          if (keyIdx < apiKeys.length - 1) {
+            console.warn(
+              `[Socratic] ${isServerKey ? "Key máy chủ" : "Key học sinh"} ${
+                isQuota ? "hết lượt miễn phí (429)" : "không hợp lệ"
+              } — thử key tiếp theo.`
+            );
+            continue;
+          }
+        }
+        break;
+      }
+    }
 
+    if (aiResult) {
       // Chạy qua Guardrail bảo vệ đáp án 2 lớp
-      const safeAI = sanitizeTutorResponse(result.text, question);
+      const safeAI = sanitizeTutorResponse(aiResult.text, question);
 
       return NextResponse.json({
         success: true,
         response: safeAI,
         engine: "gemini",
-        modelUsed: result.modelUsed,
+        modelUsed: aiResult.modelUsed,
       });
-    } catch (aiErr: any) {
-      console.warn("Lỗi gọi Gemini API, chuyển sang Offline Engine:", aiErr.message);
+    } else {
+      console.warn(
+        "[Socratic] Hết key khả dụng hoặc Gemini lỗi, chuyển sang phân tích ngoại tuyến:",
+        aiErr?.message
+      );
       // Fallback êm ái sang bộ máy nội bộ nếu mất mạng hoặc key lỗi
       const fallbackText = generateSocraticGuidance(
         question,
         prompt,
-        historyCount || 0,
+        effectiveHistoryCount,
         selectedOption,
         isCorrect
       );
@@ -250,7 +402,9 @@ Hãy hoàn thiện câu trả lời đầy đủ 3 ý trên theo phương pháp 
         success: true,
         response: safeFallback,
         engine: "offline_fallback",
-        warning: aiErr.message || "Đã chuyển sang bộ máy Offline do lỗi kết nối Gemini API.",
+        offline: true,
+        offlineNote: OFFLINE_NOTE,
+        warning: aiErr?.message || "Đã chuyển sang bộ máy Offline do lỗi kết nối Gemini API.",
       });
     }
   } catch (error: any) {

@@ -97,6 +97,7 @@ export interface TopicAnalytics {
   averageHintsUsed: number;
   weakPoints: string[]; // Các dạng kiến thức chưa đạt
   status: "Dat" | "CanLuyenTap" | "ChuaDat";
+  lastAttemptAt?: number; // Lần làm bài gần nhất ở chuyên đề này
 }
 
 export interface SocraticMessage {
@@ -149,7 +150,10 @@ export interface StudentProgressSummary {
   estimatedScore: number; // Thang điểm 10 THPT
   totalTimeMinutes: number;
   socraticHintsUsed: number;
-  weakTopics: string[]; // Các chủ đề có tỷ lệ đúng < 50%
+  weakTopics: string[]; // Tên chuyên đề có tỷ lệ đúng < 50% (đã map sang tên hiển thị)
+  topicStats: TopicAnalytics[]; // Thống kê theo từng chuyên đề (sắp xếp yếu nhất trước)
+  activityStatus: "online" | "recent" | "inactive"; // online: làm bài trong 5 phút; recent: trong 60 phút; inactive: còn lại
+  isActive: boolean; // Tài khoản còn được mở hay đã bị khóa
   completedWeeks: number[]; // Các tuần học đã làm bài
   lastActiveAt?: number;
   status: "XuatSac" | "Dat" | "CanCoGang" | "NguyCoYeu" | "ChuaThamGia";
@@ -165,6 +169,9 @@ export interface AdminDashboardOverview {
   targetPassRate: number; // 73% theo KH GD1
   targetAverageScore: number; // 6.00 theo KH GD1
   atRiskCount: number; // Số học sinh < 5.0đ
+  filteredOfficialCount: number; // Số HS chính khóa theo bộ lọc lớp đang chọn
+  filteredFreeCount: number; // Số HS tự do theo bộ lọc lớp đang chọn
+  classTopicStats: TopicAnalytics[]; // Thống kê cả lớp theo từng chuyên đề (yếu nhất trước)
   classes: string[];
   recentActivities: {
     studentName: string;
