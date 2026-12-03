@@ -72,8 +72,11 @@ export const VoiceToggleSwitch: React.FC<VoiceToggleSwitchProps> = ({
       setKeyInputError("Em chưa dán key — dán key vào ô rồi bấm Lưu key nhé.");
       return;
     }
-    if (!trimmed.startsWith("AIza")) {
-      setKeyInputError("Key thường bắt đầu bằng AIzaSy... — em kiểm tra lại key vừa sao chép nhé.");
+    // Key Gemini có 2 định dạng đang lưu hành: "AIzaSy..." (cũ) và "AQ...."
+    // (mới — key chung của thầy cũng dạng này và đã chạy được); máy chủ cũng
+    // chấp nhận cả hai (xem /api/tts/route.ts) nên ô dán key chấp nhận cả hai.
+    if (!trimmed.startsWith("AIza") && !trimmed.startsWith("AQ.")) {
+      setKeyInputError("Key thường bắt đầu bằng AIzaSy... hoặc AQ.... — em kiểm tra lại key vừa sao chép nhé.");
       return;
     }
     soundManager.playClick();
@@ -248,7 +251,7 @@ export const VoiceToggleSwitch: React.FC<VoiceToggleSwitchProps> = ({
           </div>
           <ol className="list-decimal list-inside space-y-0.5 text-[10px] text-amber-700 dark:text-amber-300">
             <li>Bấm &quot;Lấy key miễn phí&quot; → đăng nhập Google → bấm &quot;Create API key&quot;.</li>
-            <li>Sao chép key (bắt đầu bằng AIzaSy...).</li>
+            <li>Sao chép key (bắt đầu bằng AIzaSy... hoặc AQ....).</li>
             <li>Dán vào ô dưới rồi bấm &quot;Lưu key&quot;.</li>
           </ol>
           <div className="flex flex-wrap items-center gap-1.5">

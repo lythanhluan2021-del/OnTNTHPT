@@ -557,8 +557,9 @@ export const VoiceSettingsModal: React.FC<VoiceSettingsModalProps> = ({
                       <strong>&quot;Create API key in a new project&quot;</strong>.
                     </li>
                     <li>
-                      Sao chép key (bắt đầu bằng <code>AIzaSy...</code>), dán vào ô
-                      bên dưới rồi bấm <strong>&quot;Lưu &amp; Bật Giọng Đọc Này&quot;</strong>.
+                      Sao chép key (bắt đầu bằng <code>AIzaSy...</code> hoặc{" "}
+                      <code>AQ....</code>), dán vào ô bên dưới rồi bấm{" "}
+                      <strong>&quot;Lưu &amp; Bật Giọng Đọc Này&quot;</strong>.
                     </li>
                     <li>
                       Key chỉ lưu trên máy của em (localStorage), không gửi cho ai khác.
@@ -649,7 +650,7 @@ export const VoiceSettingsModal: React.FC<VoiceSettingsModalProps> = ({
                   }}
                   placeholder={
                     selectedProvider === "gemini"
-                      ? "Dán Google Gemini API Key (AIzaSy...)"
+                      ? "Dán Google Gemini API Key (AIzaSy... hoặc AQ....)"
                       : selectedProvider === "fpt"
                       ? "Dán API Key FPT.AI (32 ký tự, ví dụ: 4f9a72b...)"
                       : "Dán OpenAI API Key (sk-proj-...)"

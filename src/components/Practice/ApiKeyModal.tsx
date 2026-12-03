@@ -230,8 +230,8 @@ export const ApiKeyModal: React.FC<ApiKeyModalProps> = ({
                 <strong>"Create API key in a new project"</strong>.
               </li>
               <li>
-                Copy chuỗi khóa (bắt đầu bằng <code>AIzaSy...</code>) và dán vào
-                ô bên dưới.
+                Copy chuỗi khóa (bắt đầu bằng <code>AIzaSy...</code> hoặc{" "}
+                <code>AQ....</code>) và dán vào ô bên dưới.
               </li>
             </ol>
           </div>
@@ -249,7 +249,7 @@ export const ApiKeyModal: React.FC<ApiKeyModalProps> = ({
                 type={showKey ? "text" : "password"}
                 value={apiKey}
                 onChange={(e) => setApiKey(e.target.value)}
-                placeholder="Dán mã AIzaSy..."
+                placeholder="Dán mã AIzaSy... hoặc AQ...."
                 className="w-full pl-9 pr-20 py-2.5 rounded-neu-sm bg-[#e6ecf5] dark:bg-[#202734] shadow-neu-inset dark:shadow-none border border-slate-300 dark:border-slate-700 text-xs sm:text-sm font-mono text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500"
               />
               <button
