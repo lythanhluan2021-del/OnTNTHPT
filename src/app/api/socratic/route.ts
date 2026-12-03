@@ -212,7 +212,9 @@ export async function POST(req: NextRequest) {
           model,
           apiKey,
           "Bạn là trợ lý kiểm tra kết nối API.",
-          "Hãy phản hồi duy nhất 1 từ: 'OK'."
+          // Yêu cầu câu trả lời đủ dài: callGeminiApi từ chối phản hồi dưới 25 ký tự,
+          // nên không được yêu cầu trả lời đúng 1 từ "OK" (luôn bị coi là "chưa hoàn chỉnh").
+          "Hãy phản hồi một câu ngắn bằng tiếng Việt xác nhận kết nối thành công."
         );
         return NextResponse.json({
           success: true,
