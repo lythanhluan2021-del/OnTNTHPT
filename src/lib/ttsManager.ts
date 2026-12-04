@@ -1181,16 +1181,14 @@ class TTSManager {
   public async speakQuestion(rawContent: string, questionPrefix?: string) {
     if (typeof window === "undefined") return;
 
-    if (this.currentAbortController) {
-      this.currentAbortController.abort();
-      this.currentAbortController = null;
-    }
+    // Chuyển câu: KHÔNG hủy lượt tải máy chủ của câu cũ (xem stop(false)
+    // bên dưới) — lượt đó đã tốn quota từ lúc gửi, cứ để tải xong vào cache.
     // Hủy tải trước câu cũ để nhường suất cho câu đang đọc
     this.abortPrefetch();
     // Bắt đầu đọc câu mới thì lần tải trước đang chờ của câu cũ không còn ý nghĩa.
     this.pendingPrefetch = null;
 
-    this.stop();
+    this.stop(false);
     this.errorMessageState = null;
 
     const normalizedContent = normalizeTextForSpeech(rawContent);
@@ -1301,30 +1299,32 @@ class TTSManager {
 
       if (result) {
         this.audioCache.set(cacheKey, result.url);
-        if (!instantStarted) {
+        // Chỉ phát/nhắc khi lần đọc này vẫn là câu hiện tại: học sinh đã
+        // chuyển câu khác thì chỉ lưu cache (để bấm nghe lại vẫn có giọng
+        // máy chủ), không phát đè lên câu mới.
+        const isCurrent = this.currentSpeechCacheKey === cacheKey;
+        if (!instantStarted && isCurrent) {
           // Âm thanh máy chủ về kịp: phát giọng đã chọn.
           this.isLoadingState = false;
-          this.currentAbortController = null;
           if (result.quotaNotice) {
             this.keyNoticeState = result.quotaNotice;
           } else {
             this.keyNoticeState = null;
           }
           this.playAudioUrl(result.url, activeVoice.gender, activeVoice.apiVoiceKey);
-        } else if (result.quotaNotice) {
+        } else if (result.quotaNotice && isCurrent) {
           // Giọng trình duyệt đã đọc: chỉ lưu cache + nhắc nhẹ hết lượt key.
           this.keyNoticeState = result.quotaNotice;
-          this.currentAbortController = null;
           this.notify();
-        } else {
-          this.currentAbortController = null;
         }
-      } else if (!instantStarted) {
+      } else if (!instantStarted && this.currentSpeechCacheKey === cacheKey) {
         // Máy chủ lỗi mà cầu chì chưa nổ (hiếm): đọc ngay bằng giọng trình duyệt.
         this.isLoadingState = false;
-        this.currentAbortController = null;
         this.speakBrowserUtterance(fullText, activeVoice.gender);
-      } else {
+      }
+      // Chỉ xóa controller khi nó vẫn là của lần đọc này (lần đọc mới hơn đã
+      // thay controller khác thì không được động vào).
+      if (this.currentAbortController === controller) {
         this.currentAbortController = null;
       }
     } catch (err: any) {
@@ -1334,8 +1334,13 @@ class TTSManager {
       }
       this.inFlightCacheKeys.delete(cacheKey);
       if (err.name === "AbortError" || controller.signal.aborted) return;
+      if (this.currentAbortController === controller) {
+        this.currentAbortController = null;
+      }
+      // Lần đọc cũ đã bị chuyển câu khác: không hiện lỗi hay đọc dự phòng
+      // (câu mới tự lo phần đọc của nó).
+      if (this.currentSpeechCacheKey !== cacheKey) return;
       this.isLoadingState = false;
-      this.currentAbortController = null;
       this.errorMessageState = `Lỗi giọng đọc: ${err.message}`;
       this.notify();
       if (!instantStarted) this.speakBrowserUtterance(fullText, activeVoice.gender);
@@ -1587,7 +1592,7 @@ class TTSManager {
   /**
    * Dừng phát âm thanh ngay lập tức
    */
-  public stop() {
+  public stop(abortFetch = true) {
     // Hủy cầu chì giọng tức thì của câu cũ (tránh đọc câu cũ đè lên câu mới
     // khi học sinh chuyển câu nhanh) và đánh dấu hết hiệu lực mọi lần đọc
     // trình duyệt đang chờ phát (xem speechGeneration).
@@ -1598,7 +1603,11 @@ class TTSManager {
     this.speechGeneration++;
     this.currentSpeechCacheKey = null;
 
-    if (this.currentAbortController) {
+    // Mặc định hủy cả request tải âm thanh đang chạy. Riêng khi chuyển câu
+    // (speakQuestion gọi stop(false)): KHÔNG hủy lượt tải máy chủ của câu cũ
+    // — lượt đó đã tốn quota từ lúc gửi nên hủy cũng không lấy lại được, cứ
+    // để nó tải xong vào cache để bấm nghe lại vẫn có giọng máy chủ.
+    if (abortFetch && this.currentAbortController) {
       this.currentAbortController.abort();
       this.currentAbortController = null;
     }

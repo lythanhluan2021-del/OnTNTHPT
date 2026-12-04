@@ -342,7 +342,18 @@ export async function POST(req: NextRequest) {
         // Key hết lượt miễn phí (429) sau khi đã thử key máy chủ -> key học sinh:
         // TỰ ĐỘNG chuyển sang giọng mặc định Edge (không cần key) cho lượt đọc này
         // để học sinh vẫn nghe được đề; chỉ báo nhẹ qua header X-TTS-Fallback.
-        if (isGeminiQuotaError(err)) {
+        // Nhận diện cả trường hợp mã lỗi bị mất trên đường ném lỗi (chỉ còn
+        // lại thông điệp): kiểm chứng live 04/12/2026 — lỗi quota trả 400
+        // thay vì fallback Edge vì isGeminiQuotaError chỉ nhìn err.code.
+        const errMsg = err?.message || "";
+        const looksQuota =
+          isGeminiQuotaError(err) ||
+          errMsg.includes("nghẽn") ||
+          errMsg.includes("vượt giới hạn") ||
+          errMsg.includes("RESOURCE_EXHAUSTED") ||
+          errMsg.includes("429") ||
+          errMsg.toLowerCase().includes("quota");
+        if (looksQuota) {
           console.warn(
             "[TTS] Cả key máy chủ và key học sinh đều hết lượt miễn phí (429) — chuyển giọng mặc định Edge."
           );
