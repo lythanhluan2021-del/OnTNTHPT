@@ -628,7 +628,12 @@ class TTSManager {
       } else if (savedProvider === "google") {
         this.provider = "gemini";
       } else {
-        this.provider = "edge";
+        // Mặc định dùng giọng Gemini khi chưa chọn giọng: thầy đã cung cấp
+        // key máy chủ nên không cần vào cài đặt chọn tay nữa. Chỉ khi thật
+        // sự không có key (hoặc key hết lượt) thì speakQuestion mới tự
+        // chuyển sang giọng mặc định Edge (xem nhánh else bên dưới). Ai đã
+        // lưu lựa chọn riêng thì vẫn giữ nguyên lựa chọn đó.
+        this.provider = "gemini";
       }
 
       const savedVoiceId = localStorage.getItem("thpt_tts_voice_id");
@@ -1267,7 +1272,17 @@ class TTSManager {
     }
 
     // 2. Âm thanh đã có trong cache phiên: phát ngay lập tức.
-    const cacheKey = `${activeVoice.id}_${this.speed}_${this.getGeminiStyle()}_${fullText}`;
+    // Cache theo giọng THỰC SỰ đã yêu cầu: khi chưa có key mà phải dùng
+    // giọng mặc định Edge thay cho giọng Gemini đã chọn, âm thanh Edge
+    // không được lưu dưới khóa của giọng Gemini (kẻo nghe lại câu đó vẫn
+    // phát giọng Edge dù key đã có).
+    const effectiveVoiceId =
+      serverBody.provider === "edge" && activeVoice.provider !== "edge"
+        ? activeVoice.gender === "male"
+          ? "edge_namminh"
+          : "edge_hoaimy"
+        : activeVoice.id;
+    const cacheKey = `${effectiveVoiceId}_${this.speed}_${this.getGeminiStyle()}_${fullText}`;
     if (this.audioCache.has(cacheKey)) {
       this.playAudioUrl(this.audioCache.get(cacheKey)!, activeVoice.gender, activeVoice.apiVoiceKey);
       return;
