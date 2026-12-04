@@ -6,7 +6,7 @@ import { LatexRenderer } from "../UI/LatexRenderer";
 import { ImageZoomModal } from "../UI/ImageZoomModal";
 import { Check, X, Bookmark, FileText, CheckCircle2, XCircle, Terminal, Globe, Database, Bot, Sparkles, Maximize2 } from "lucide-react";
 import { soundManager } from "@/lib/audioEffects";
-import { ttsManager } from "@/lib/ttsManager";
+import { getQuestionLanguage, ttsManager } from "@/lib/ttsManager";
 import { buildQuestionSpeechText } from "@/lib/questionSpeech";
 import { calculateTrueFalseItemScore } from "@/data/mockExamGenerator";
 import { VoiceToggleSwitch } from "./VoiceToggleSwitch";
@@ -23,6 +23,12 @@ interface QuestionCardProps {
   // Dành cho dạng câu hỏi Đúng/Sai (Phần 2)
   selectedTF?: Record<string, boolean | null>;
   onSelectTF?: (itemId: string, value: boolean) => void;
+  // Dành cho dạng câu hỏi Trả lời ngắn (Phần 3: Toán/Lí/Hóa/Sinh)
+  shortAnswer?: string;
+  onShortAnswerChange?: (value: string) => void;
+  // Kết quả chấm câu trả lời ngắn (component cha chấm bằng hàm dùng chung):
+  // true = đúng, false = sai, null/undefined = chưa chấm
+  shortAnswerCorrect?: boolean | null;
   hasAnswered: boolean;
   onOpenIde?: (
     codeSnippet?: string,
@@ -57,6 +63,9 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
   onSelectOption,
   selectedTF = {},
   onSelectTF,
+  shortAnswer,
+  onShortAnswerChange,
+  shortAnswerCorrect,
   hasAnswered,
   onOpenIde,
   onOpenWebIde,
@@ -66,6 +75,10 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
   nextQuestionContent,
 }) => {
   const isTrueFalse = question.type === "true_false" && question.tfItems && question.tfItems.length > 0;
+  const isShortAnswer = question.type === "short_answer";
+  // Ngôn ngữ của câu hỏi đang hiển thị (môn Anh -> "en", còn lại "vi") để
+  // giọng đọc + mọi giọng dự phòng đều đúng ngôn ngữ của câu.
+  const questionLang = getQuestionLanguage(question.subjectId, question.topicId);
   const isPythonQuestion =
     question.topicId === "tin-lap-trinh-python" ||
     question.topicId === "tin-python-dung-sai" ||
@@ -179,7 +192,7 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
     if (ttsManager.getState().isEnabled && !hasAnswered && question?.content) {
       // Bắt đầu đọc câu hỏi sau 25ms
       const timer = setTimeout(() => {
-        ttsManager.speakQuestion(buildQuestionSpeechText(question));
+        ttsManager.speakQuestion(buildQuestionSpeechText(question), undefined, questionLang);
       }, 25);
 
       // TẢI TRƯỚC: sau 60ms, tải ngầm câu HIỆN TẠI (để khi học sinh đọc xong
@@ -193,9 +206,11 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
       // giới hạn 15 req/phút của Gemini miễn phí và bị Edge chặn.
       let prefetchTimer: NodeJS.Timeout | null = null;
       prefetchTimer = setTimeout(() => {
-        ttsManager.prefetchQuestion(buildQuestionSpeechText(question));
+        ttsManager.prefetchQuestion(buildQuestionSpeechText(question), undefined, questionLang);
         if (nextQuestionContent) {
-          ttsManager.prefetchQuestion(nextQuestionContent);
+          // Câu tiếp theo luyện cùng chuyên đề nên cùng môn/ngôn ngữ với câu
+          // hiện tại (danh sách luyện lọc theo 1 chuyên đề).
+          ttsManager.prefetchQuestion(nextQuestionContent, undefined, questionLang);
         }
       }, 60);
 
@@ -244,6 +259,11 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
                     Đúng / Sai
                   </span>
                 )}
+                {isShortAnswer && (
+                  <span className="text-[10px] bg-violet-600 text-white px-1.5 py-0.5 rounded-full font-bold">
+                    Trả lời ngắn
+                  </span>
+                )}
                 {comboStreak >= 2 && (
                   <span
                     className="inline-flex items-center gap-0.5 text-[10px] font-black px-1.5 py-0.2 rounded-full bg-gradient-to-r from-amber-500 to-rose-500 text-white shadow-sm animate-pulse"
@@ -265,6 +285,7 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
               {/* Nút gạt Đọc đề bài thông minh (Giọng Nam / Nữ) — đọc đề + phương án/ý */}
               <VoiceToggleSwitch
                 currentQuestionText={buildQuestionSpeechText(question)}
+                currentQuestionLang={questionLang}
                 questionNumber={currentIndex + 1}
               />
 
@@ -685,9 +706,107 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
         </div>
       )}
 
+      {/* DẠNG 3: CÂU HỎI TRẢ LỜI NGẮN (PHẦN III: TOÁN/LÍ/HÓA/SINH) */}
+      {isShortAnswer && (
+        <div className="space-y-3">
+          <div className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider px-1">
+            Nhập đáp án ngắn của bạn:
+          </div>
+          <div
+            className={`flex items-center gap-2 p-3.5 rounded-neu-sm bg-[#e6ecf5] dark:bg-[#1a1f26] shadow-neu-flat-sm transition-all ${
+              hasAnswered
+                ? shortAnswerCorrect === true
+                  ? "border-2 border-emerald-500 bg-emerald-50/40 dark:bg-emerald-950/40"
+                  : shortAnswerCorrect === false
+                  ? "border-2 border-rose-500 bg-rose-50/40 dark:bg-rose-950/40"
+                  : ""
+                : ""
+            }`}
+          >
+            <input
+              type="text"
+              value={shortAnswer ?? ""}
+              disabled={hasAnswered}
+              onChange={(e) => {
+                if (!hasAnswered && onShortAnswerChange) {
+                  onShortAnswerChange(e.target.value);
+                }
+              }}
+              placeholder="Nhập đáp án (vd: 2,67)"
+              inputMode="decimal"
+              className="flex-1 min-w-0 bg-transparent text-sm sm:text-base font-bold text-slate-800 dark:text-slate-100 placeholder:text-slate-400 placeholder:font-medium outline-none"
+            />
+            {hasAnswered && shortAnswerCorrect === true && (
+              <Check className="w-5 h-5 text-emerald-600 flex-shrink-0" />
+            )}
+            {hasAnswered && shortAnswerCorrect === false && (
+              <X className="w-5 h-5 text-rose-600 flex-shrink-0" />
+            )}
+          </div>
+          <p className="text-[11px] text-slate-500 dark:text-slate-400 px-1">
+            Gõ số thập phân bằng dấu phẩy (,) hoặc dấu chấm (.) đều được — hệ thống tự đổi dấu phẩy thành dấu chấm khi chấm.
+          </p>
+          {/* Hiện đáp án đúng sau khi đã kiểm tra */}
+          {hasAnswered && question.shortAnswer && (
+            <div className="p-2.5 rounded-neu-sm bg-slate-100 dark:bg-slate-800/60 border border-slate-300 dark:border-slate-700 text-xs sm:text-sm text-slate-700 dark:text-slate-200">
+              <span className="font-bold">Đáp án đúng: </span>
+              <LatexRenderer content={question.shortAnswer} />
+            </div>
+          )}
+        </div>
+      )}
+
       {/* Phân tích lời giải và Trợ lý Sino AI sau khi hoàn thành */}
       {hasAnswered && (
         <div className="space-y-3">
+          {/* Thông báo nếu làm SAI (trả lời ngắn): Dải thông báo 1 dòng tinh gọn */}
+          {isShortAnswer && shortAnswerCorrect === false && (
+            <div className="p-2.5 rounded-neu-sm bg-rose-50/90 dark:bg-rose-950/40 border border-rose-300 dark:border-rose-900/60 flex items-center justify-between gap-2 shadow-neu-flat-xs">
+              <div className="flex items-center gap-2 text-rose-800 dark:text-rose-300 font-bold text-xs sm:text-sm">
+                <XCircle className="w-4 h-4 text-rose-600 dark:text-rose-400 flex-shrink-0" />
+                <span>Chưa chính xác (Bạn nhập: {shortAnswer})</span>
+              </div>
+              {onAskAiTutor && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    soundManager.playClick();
+                    onAskAiTutor();
+                  }}
+                  className="px-2.5 py-1 rounded-neu-xs bg-rose-100 hover:bg-rose-200 dark:bg-rose-900/60 dark:hover:bg-rose-900/80 text-rose-900 dark:text-rose-200 text-xs font-bold flex items-center gap-1 transition shadow-neu-flat-xs active:shadow-neu-inset cursor-pointer flex-shrink-0"
+                  title="Hỏi AI: Vì sao đáp án này lại sai?"
+                >
+                  <span className="text-sm">🤖</span>
+                  <span>Vì sao sai?</span>
+                </button>
+              )}
+            </div>
+          )}
+
+          {/* Thông báo nếu làm ĐÚNG (trả lời ngắn): Dải thông báo 1 dòng tinh gọn */}
+          {isShortAnswer && shortAnswerCorrect === true && (
+            <div className="p-2.5 rounded-neu-sm bg-emerald-50/90 dark:bg-emerald-950/40 border border-emerald-300 dark:border-emerald-900/60 flex items-center justify-between gap-2 shadow-neu-flat-xs">
+              <div className="flex items-center gap-2 text-emerald-800 dark:text-emerald-300 font-bold text-xs sm:text-sm">
+                <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 flex-shrink-0" />
+                <span>Chính xác! (Bạn nhập: {shortAnswer})</span>
+              </div>
+              {onAskAiTutor && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    soundManager.playClick();
+                    onAskAiTutor();
+                  }}
+                  className="px-2.5 py-1 rounded-neu-xs bg-emerald-100 hover:bg-emerald-200 dark:bg-emerald-900/60 dark:hover:bg-emerald-900/80 text-emerald-900 dark:text-emerald-200 text-xs font-bold flex items-center gap-1 transition shadow-neu-flat-xs active:shadow-neu-inset cursor-pointer flex-shrink-0"
+                  title="Đào sâu kiến thức cùng AI"
+                >
+                  <span className="text-sm">🤖</span>
+                  <span>Đào sâu</span>
+                </button>
+              )}
+            </div>
+          )}
+
           {/* Thông báo nếu làm SAI: Dải thông báo 1 dòng tinh gọn */}
           {!isTrueFalse && selectedOption && selectedOption !== question.correctAnswer && (
             <div className="p-2.5 rounded-neu-sm bg-rose-50/90 dark:bg-rose-950/40 border border-rose-300 dark:border-rose-900/60 flex items-center justify-between gap-2 shadow-neu-flat-xs">

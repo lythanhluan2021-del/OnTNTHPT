@@ -38,7 +38,10 @@ export function generateExamFromMatrix(
     (q.tfItems && q.tfItems.length > 0) ||
     (q.statements && q.statements.length > 0);
 
-  const mcPool = pool.filter((q) => !isTfQuestion(q));
+  // Câu trả lời ngắn (short_answer, Phần III) CHƯA vào đề thi thử (đề thi thử
+  // hiện chỉ có 2 phần MC + TF) nên loại khỏi cả 2 pool ở đây; isValidMcQuestion
+  // cũng đã chặn (câu trả lời ngắn không có phương án), đây là lớp lọc rõ ràng.
+  const mcPool = pool.filter((q) => !isTfQuestion(q) && q.type !== "short_answer");
   const tfPool = pool.filter((q) => isTfQuestion(q));
 
   // Phân nhóm câu hỏi theo 4 mức độ nhận thức
@@ -202,6 +205,8 @@ export function getTopicStatsMatrix(
     const diff = (q.difficulty as DifficultyLevel) || "ThongHieu";
     result[q.topicId].total++;
     const isTf = q.type === "true_false" || (q.tfItems && q.tfItems.length > 0) || (q.statements && q.statements.length > 0);
+    // Câu trả lời ngắn không tính vào MC hay TF (chưa vào đề thi thử); total vẫn đếm.
+    if (q.type === "short_answer") return;
     if (isTf) {
       result[q.topicId].tf[diff] = (result[q.topicId].tf[diff] || 0) + 1;
     } else {

@@ -40,8 +40,10 @@ const QUOTA_FALLBACK_NOTICE =
 // 04/12/2026: lỗi "character at index 2 has a value of 7885" chính là chữ "ọ"
 // trong "Giọng...").
 
-// Hàm chia đoạn văn bản thông minh và tải âm thanh tiếng Việt từ Google Audio Stream
-async function fetchGoogleTranslateAudio(text: string): Promise<Buffer> {
+// Hàm chia đoạn văn bản thông minh và tải âm thanh từ Google Audio Stream.
+// lang: ngôn ngữ của câu ("vi" mặc định, "en" cho môn Tiếng Anh) — giọng
+// đọc Google Stream phải đúng ngôn ngữ, không phải lúc nào cũng tl=vi.
+async function fetchGoogleTranslateAudio(text: string, lang: "vi" | "en" = "vi"): Promise<Buffer> {
   const clean = text.replace(/[\r\n\t]+/g, " ").trim();
   const sentences = clean.split(/(?<=[.?!;,:])\s+/);
   const chunks: string[] = [];
@@ -75,7 +77,7 @@ async function fetchGoogleTranslateAudio(text: string): Promise<Buffer> {
   const audioBuffers: Buffer[] = [];
   for (const chunk of chunks) {
     if (!chunk.trim()) continue;
-    const url = `https://translate.google.com/translate_tts?ie=UTF-8&q=${encodeURIComponent(chunk.trim())}&tl=vi&client=tw-ob`;
+    const url = `https://translate.google.com/translate_tts?ie=UTF-8&q=${encodeURIComponent(chunk.trim())}&tl=${lang}&client=tw-ob`;
     const res = await fetch(url, {
       headers: {
         "User-Agent":
@@ -126,10 +128,14 @@ export async function POST(req: NextRequest) {
       voice = "vi-VN-HoaiMyNeural",
       speed = 1.0,
       apiKey = "",
+      // Ngôn ngữ của câu hỏi ("vi" mặc định, "en" cho môn Tiếng Anh): máy chủ
+      // dùng để chọn giọng Edge/Google Stream đúng ngôn ngữ khi phải dự phòng.
+      lang = "vi",
       // Chỉ thị phong cách giọng đọc cho Gemini 3.8 TTS (speechMetadata.style),
       // vd "Speak with a Northern Vietnamese accent, newsreader tone, moderate pace".
       style = "",
     } = body;
+    const ttsLang: "vi" | "en" = lang === "en" ? "en" : "vi";
 
     if (!text || typeof text !== "string") {
       return NextResponse.json(
@@ -139,7 +145,9 @@ export async function POST(req: NextRequest) {
     }
 
     // 0. Kiểm tra Server-side Memory Cache để trả kết quả ngay tức thì (< 5ms)
-    const cacheKey = `${provider}_${voice}_${speed}_${text.trim()}`;
+    // Cache theo cả ngôn ngữ: cùng 1 câu mà tiếng Anh với tiếng Việt là 2
+    // file âm thanh khác nhau (style Gemini khác, giọng Edge khác).
+    const cacheKey = `${provider}_${voice}_${speed}_${ttsLang}_${text.trim()}`;
     if (serverAudioCache.has(cacheKey)) {
       const cached = serverAudioCache.get(cacheKey)!;
       if (cached.jsonUrl) {
@@ -165,14 +173,23 @@ export async function POST(req: NextRequest) {
 
     // 1. NHÀ CUNG CẤP: MICROSOFT EDGE NEURAL TTS (100% Miễn phí, chất lượng phòng thu đỉnh cao)
     if (provider === "edge") {
-      let edgeVoice = "vi-VN-HoaiMyNeural";
+      // Giọng Edge theo ngôn ngữ của câu: câu tiếng Anh dùng Aria (nữ) /
+      // Guy (nam), câu tiếng Việt dùng Hoài My / Nam Minh. Tên giọng đầy đủ
+      // đã đúng ngôn ngữ (vd "en-US-AriaNeural") thì giữ nguyên.
+      const enMale = "en-US-GuyNeural";
+      const enFemale = "en-US-AriaNeural";
+      const viMale = "vi-VN-NamMinhNeural";
+      const viFemale = "vi-VN-HoaiMyNeural";
+      let edgeVoice = ttsLang === "en" ? enFemale : viFemale;
       const vLower = (voice || "").toLowerCase();
-      if (vLower.includes("namminh") || vLower.includes("male") || vLower.includes("nam")) {
-        edgeVoice = "vi-VN-NamMinhNeural";
-      } else if (vLower.includes("hoaimy") || vLower.includes("female") || vLower.includes("nu")) {
-        edgeVoice = "vi-VN-HoaiMyNeural";
+      if (voice.startsWith("en-US-")) {
+        edgeVoice = voice;
       } else if (voice.startsWith("vi-VN-")) {
         edgeVoice = voice;
+      } else if (vLower.includes("namminh") || vLower.includes("male") || vLower.includes("nam")) {
+        edgeVoice = ttsLang === "en" ? enMale : viMale;
+      } else if (vLower.includes("hoaimy") || vLower.includes("female") || vLower.includes("nu")) {
+        edgeVoice = ttsLang === "en" ? enFemale : viFemale;
       }
 
       try {
@@ -203,7 +220,10 @@ export async function POST(req: NextRequest) {
         if (geminiKeys.length > 0) {
           const geminiBuffer = await tryGeminiTts(
             text,
-            resolveGeminiVoiceName(voice, edgeVoice.includes("NamMinh") ? "male" : "female"),
+            resolveGeminiVoiceName(
+              voice,
+              edgeVoice.includes("NamMinh") || edgeVoice.includes("Guy") ? "male" : "female"
+            ),
             geminiKeys,
             typeof style === "string" ? style : ""
           );
@@ -221,7 +241,7 @@ export async function POST(req: NextRequest) {
           }
         }
         try {
-          const fallbackBuffer = await fetchGoogleTranslateAudio(text);
+          const fallbackBuffer = await fetchGoogleTranslateAudio(text, ttsLang);
           return new NextResponse(new Uint8Array(fallbackBuffer), {
             headers: {
               "Content-Type": "audio/mpeg",
@@ -241,10 +261,15 @@ export async function POST(req: NextRequest) {
     if (provider === "free") {
       const vLower = (voice || "").toLowerCase();
       const rate = typeof speed === "number" ? speed : 1.0;
-      // Nếu chọn giọng Nam -> Edge Nam Minh; lỗi thì thử Hoài My, rồi Google Stream,
-      // cuối cùng báo client tự đọc bằng giọng trình duyệt (không trả 400 "Native Engine" nữa).
+      // Nếu chọn giọng Nam -> Edge Nam Minh (câu tiếng Anh: Guy); lỗi thì thử
+      // Hoài My (câu tiếng Anh: Aria), rồi Google Stream, cuối cùng báo client
+      // tự đọc bằng giọng trình duyệt (không trả 400 "Native Engine" nữa).
       if (vLower.includes("nam") || vLower.includes("male")) {
-        for (const edgeVoice of ["vi-VN-NamMinhNeural", "vi-VN-HoaiMyNeural"]) {
+        const maleFirst =
+          ttsLang === "en"
+            ? ["en-US-GuyNeural", "en-US-AriaNeural"]
+            : ["vi-VN-NamMinhNeural", "vi-VN-HoaiMyNeural"];
+        for (const edgeVoice of maleFirst) {
           try {
             const audioBuffer = await synthesizeEdgeTTS(text, { voice: edgeVoice, rate });
             return new NextResponse(new Uint8Array(audioBuffer), {
@@ -259,7 +284,7 @@ export async function POST(req: NextRequest) {
           }
         }
         try {
-          const audioBuffer = await fetchGoogleTranslateAudio(text);
+          const audioBuffer = await fetchGoogleTranslateAudio(text, ttsLang);
           return new NextResponse(new Uint8Array(audioBuffer), {
             headers: {
               "Content-Type": "audio/mpeg",
@@ -274,10 +299,10 @@ export async function POST(req: NextRequest) {
         }
       }
 
-      // Giọng Nữ -> Ưu tiên Hoài My Neural, fallback Google Stream, rồi giọng trình duyệt
+      // Giọng Nữ -> Ưu tiên Hoài My Neural (câu tiếng Anh: Aria), fallback Google Stream, rồi giọng trình duyệt
       try {
         const audioBuffer = await synthesizeEdgeTTS(text, {
-          voice: "vi-VN-HoaiMyNeural",
+          voice: ttsLang === "en" ? "en-US-AriaNeural" : "vi-VN-HoaiMyNeural",
           rate: typeof speed === "number" ? speed : 1.0,
         });
         return new NextResponse(new Uint8Array(audioBuffer), {
@@ -289,7 +314,7 @@ export async function POST(req: NextRequest) {
         });
       } catch {
         try {
-          const audioBuffer = await fetchGoogleTranslateAudio(text);
+          const audioBuffer = await fetchGoogleTranslateAudio(text, ttsLang);
           return new NextResponse(new Uint8Array(audioBuffer), {
             headers: {
               "Content-Type": "audio/mpeg",
@@ -371,7 +396,16 @@ export async function POST(req: NextRequest) {
             "[TTS] Cả key máy chủ và key học sinh đều hết lượt miễn phí (429) — chuyển giọng mặc định Edge."
           );
           const gender = GEMINI_VOICE_GENDERS[geminiVoiceName] || "female";
-          const edgeVoice = gender === "male" ? "vi-VN-NamMinhNeural" : "vi-VN-HoaiMyNeural";
+          // Giọng Edge dự phòng theo ngôn ngữ của câu: câu tiếng Anh dùng
+          // Guy/Aria thay vì Nam Minh/Hoài My.
+          const edgeVoice =
+            gender === "male"
+              ? ttsLang === "en"
+                ? "en-US-GuyNeural"
+                : "vi-VN-NamMinhNeural"
+              : ttsLang === "en"
+                ? "en-US-AriaNeural"
+                : "vi-VN-HoaiMyNeural";
           // Edge TTS (WebSocket sang Microsoft) thỉnh thoảng bị chặn 403 từ
           // IP máy chủ dùng chung của Vercel (kiểm chứng log live 04/12/2026:
           // fallback Edge lỗi "Unexpected server response: 403" lúc 07:21:27,
@@ -414,7 +448,7 @@ export async function POST(req: NextRequest) {
             });
           }
           try {
-            const gtBuffer = await fetchGoogleTranslateAudio(text);
+            const gtBuffer = await fetchGoogleTranslateAudio(text, ttsLang);
             if (serverAudioCache.size > 1000) {
               const firstKey = serverAudioCache.keys().next().value;
               if (firstKey) serverAudioCache.delete(firstKey);

@@ -102,6 +102,18 @@ export function buildGeminiStyle(region: string, pace: string): string {
   return `Speak with a ${accent} Vietnamese accent, clear and natural tone, ${paceText}`;
 }
 
+// Chỉ thị style cho câu TIẾNG ANH (xem TtsLang trong ttsManager): đọc bằng
+// tiếng Anh Mỹ rõ ràng, tự nhiên, đúng giới tính giọng đã chọn — KHÔNG dùng
+// style vùng miền tiếng Việt (Bắc/Trung/Nam) cho câu tiếng Anh, vì Gemini sẽ
+// đọc chen giọng Việt. Luôn trả chuỗi khác rỗng để client luôn gửi style
+// tiếng Anh lên máy chủ (khác bản tiếng Việt: không vùng miền + nhịp vừa
+// thì trả "" = không gửi style).
+export function buildEnglishGeminiStyle(pace: string, gender?: string): string {
+  const paceText = pace === "cham" ? "slow pace" : pace === "nhanh" ? "fast pace" : "moderate pace";
+  const voice = gender === "male" ? "a warm male voice" : "a warm female voice";
+  return `Speak in clear, natural American English, ${voice}, ${paceText}`;
+}
+
 // Chuẩn hóa tên giọng người dùng chọn về đúng tên giọng Gemini.
 // Nhận cả tên đầy đủ ("Aoede"), id giọng của client ("gemini_aoede") và
 // gợi ý theo giới tính ("female"/"nu" -> Aoede, "male"/"nam" -> Puck).

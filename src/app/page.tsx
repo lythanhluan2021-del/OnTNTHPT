@@ -20,6 +20,7 @@ import {
   BookOpen,
   ListOrdered,
   CheckCheck,
+  PenLine,
   Terminal,
   Globe,
   Database,
@@ -45,6 +46,7 @@ import { QuestionPalette } from "@/components/Practice/QuestionPalette";
 import { WeeklyGoalCard } from "@/components/Practice/WeeklyGoalCard";
 import { StageCompletionModal } from "@/components/Practice/StageCompletionModal";
 import { generateMockExamForSubject } from "@/lib/matrixExamGenerator";
+import { checkShortAnswer } from "@/data/mockExamGenerator";
 import { shuffleTopicQuestions } from "@/lib/questionShuffler";
 import {
   enqueueAttempts,
@@ -138,12 +140,13 @@ export default function AppHome() {
     null
   );
   const [selectedTF, setSelectedTF] = useState<Record<string, boolean | null>>({});
+  const [shortAnswerInput, setShortAnswerInput] = useState<string>("");
   const [hasAnswered, setHasAnswered] = useState(false);
   const [hintLevel, setHintLevel] = useState(0);
   const [isHintOpen, setIsHintOpen] = useState(false);
   const [isSocraticOpen, setIsSocraticOpen] = useState(false);
   const [questionStartTime, setQuestionStartTime] = useState<number>(Date.now());
-  const [activeQuestionFormat, setActiveQuestionFormat] = useState<"all" | "mc" | "tf">("mc");
+  const [activeQuestionFormat, setActiveQuestionFormat] = useState<"all" | "mc" | "tf" | "sa">("mc");
 
   // Đảo ngẫu nhiên câu hỏi & đáp án (Tránh học thuộc lòng theo vị trí)
   const [isShuffleEnabled, setIsShuffleEnabled] = useState<boolean>(true);
@@ -156,6 +159,7 @@ export default function AppHome() {
         isCorrect: boolean;
         selectedOption?: "A" | "B" | "C" | "D" | null;
         selectedTF?: Record<string, boolean>;
+        shortAnswer?: string;
       }
     >
   >({});
@@ -493,11 +497,16 @@ export default function AppHome() {
 
   // Đếm số lượng câu hỏi trắc nghiệm 4 lựa chọn và Đúng / Sai
   const mcQuestionsCount = useMemo(() => {
-    return allTopicQuestions.filter((q) => q.type !== "true_false").length;
+    // Câu trả lời ngắn không tính vào Phần 1 (có định dạng riêng "sa")
+    return allTopicQuestions.filter((q) => q.type !== "true_false" && q.type !== "short_answer").length;
   }, [allTopicQuestions]);
 
   const tfQuestionsCount = useMemo(() => {
     return allTopicQuestions.filter((q) => q.type === "true_false").length;
+  }, [allTopicQuestions]);
+
+  const saQuestionsCount = useMemo(() => {
+    return allTopicQuestions.filter((q) => q.type === "short_answer").length;
   }, [allTopicQuestions]);
 
   // Tự động điều chỉnh định dạng nếu chủ đề không có dạng câu hỏi đang chọn
@@ -506,18 +515,25 @@ export default function AppHome() {
       setActiveQuestionFormat("mc");
     } else if (activeQuestionFormat === "mc" && mcQuestionsCount === 0 && tfQuestionsCount > 0) {
       setActiveQuestionFormat("tf");
+    } else if (activeQuestionFormat === "sa" && saQuestionsCount === 0 && mcQuestionsCount > 0) {
+      setActiveQuestionFormat("mc");
+    } else if (activeQuestionFormat === "mc" && mcQuestionsCount === 0 && tfQuestionsCount === 0 && saQuestionsCount > 0) {
+      setActiveQuestionFormat("sa");
     }
-  }, [selectedTopicId, mcQuestionsCount, tfQuestionsCount, activeQuestionFormat]);
+  }, [selectedTopicId, mcQuestionsCount, tfQuestionsCount, saQuestionsCount, activeQuestionFormat]);
 
-  // Danh sách câu hỏi hiển thị theo định dạng đang chọn (MC hoặc TF), hỗ trợ đảo câu hỏi & đáp án
+  // Danh sách câu hỏi hiển thị theo định dạng đang chọn (MC, TF hoặc trả lời ngắn), hỗ trợ đảo câu hỏi & đáp án
   const topicQuestions = useMemo(() => {
     let baseList: Question[] = [];
     if (activeQuestionFormat === "mc") {
-      const mcList = allTopicQuestions.filter((q) => q.type !== "true_false");
+      const mcList = allTopicQuestions.filter((q) => q.type !== "true_false" && q.type !== "short_answer");
       baseList = mcList.length > 0 ? mcList : allTopicQuestions;
     } else if (activeQuestionFormat === "tf") {
       const tfList = allTopicQuestions.filter((q) => q.type === "true_false");
       baseList = tfList.length > 0 ? tfList : allTopicQuestions;
+    } else if (activeQuestionFormat === "sa") {
+      const saList = allTopicQuestions.filter((q) => q.type === "short_answer");
+      baseList = saList.length > 0 ? saList : allTopicQuestions;
     } else {
       baseList = allTopicQuestions;
     }
@@ -578,10 +594,12 @@ export default function AppHome() {
       const state = sessionAnswers[q.id];
       setSelectedOption(state.selectedOption || null);
       setSelectedTF(state.selectedTF || {});
+      setShortAnswerInput(state.shortAnswer || "");
       setHasAnswered(true);
     } else {
       setSelectedOption(null);
       setSelectedTF({});
+      setShortAnswerInput("");
       setHasAnswered(false);
     }
     setHintLevel(0);
@@ -678,7 +696,77 @@ export default function AppHome() {
       return;
     }
 
-    // 2. Kiểm tra cho dạng câu hỏi Trắc nghiệm 4 lựa chọn (Phần 1)
+    // 2. Kiểm tra cho dạng câu hỏi Trả lời ngắn (Phần 3: Toán/Lí/Hóa/Sinh)
+    if (currentQuestion.type === "short_answer") {
+      if (!shortAnswerInput.trim()) return;
+
+      // Quy tắc chấm dùng chung (mockExamGenerator.checkShortAnswer):
+      // chuẩn hóa dấu phẩy thập phân, số thì chấp nhận sai số ≤ 0.01
+      const isCorrect = checkShortAnswer(currentQuestion.shortAnswer, shortAnswerInput);
+      if (isCorrect) {
+        setComboStreak((prev) => {
+          const next = prev + 1;
+          if (next >= 3) {
+            soundManager.playCombo(next);
+          } else {
+            soundManager.playCorrect();
+          }
+          setMaxComboInSession((m) => Math.max(m, next));
+          return next;
+        });
+      } else {
+        setComboStreak(0);
+        soundManager.playIncorrect();
+      }
+
+      const newAttempt: StudentAttempt = {
+        id: "att-" + Date.now() + "-" + Math.random().toString(36).slice(2, 6),
+        studentId: user?.id || user?.username,
+        studentName: user?.fullName,
+        className: user?.className,
+        questionId: currentQuestion.id,
+        subjectId: currentQuestion.subjectId,
+        topicId: currentQuestion.topicId,
+        selectedOption: null,
+        shortAnswer: shortAnswerInput.trim(),
+        isCorrect,
+        hintsViewed: hintLevel,
+        socraticQuestionsAsked: 0,
+        timeSpentSeconds: timeSpent,
+        timestamp: Date.now(),
+      };
+
+      const updatedAttempts = [...attempts, newAttempt];
+      setAttempts(updatedAttempts);
+      setHasAnswered(true);
+
+      // Lưu kết quả vào phiên làm bài hiện tại
+      setSessionAnswers((prev) => ({
+        ...prev,
+        [currentQuestion.id]: {
+          answered: true,
+          isCorrect,
+          selectedOption: null,
+          selectedTF: {},
+          shortAnswer: shortAnswerInput.trim(),
+        },
+      }));
+
+      try {
+        localStorage.setItem("thpt_attempts", JSON.stringify(updatedAttempts));
+      } catch {
+        // Storage error handled
+      }
+
+      // Tự động đồng bộ kết quả lên máy chủ nếu học sinh đã đăng nhập
+      // (qua hàng đợi có retry: rớt mạng thì giữ lại gửi sau, không mất bài)
+      if (user) {
+        enqueueAttempts([newAttempt]);
+      }
+      return;
+    }
+
+    // 3. Kiểm tra cho dạng câu hỏi Trắc nghiệm 4 lựa chọn (Phần 1)
     if (!selectedOption) return;
 
     const isCorrect = selectedOption === currentQuestion.correctAnswer;
@@ -1019,7 +1107,7 @@ export default function AppHome() {
           }`}
         >
           {/* Bộ chuyển đổi nhanh 1-chạm giữa Lý thuyết, Phần 1 (4 lựa chọn), Phần 2 (Đúng / Sai), Chạy Code Python, Web IDE & SQL Studio */}
-          {activeTab !== "analytics" && (currentHasTheory || tfQuestionsCount > 0 || isPythonTopic || isWebTopic || isSqlTopic) && (
+          {activeTab !== "analytics" && (currentHasTheory || tfQuestionsCount > 0 || saQuestionsCount > 0 || isPythonTopic || isWebTopic || isSqlTopic) && (
             <div className="flex items-center gap-1.5 sm:gap-2 p-1.5 rounded-neu-sm bg-[#e6ecf5] dark:bg-[#181d24] shadow-neu-inset-sm dark:shadow-none border border-transparent dark:border-slate-800">
               {currentHasTheory && (
                 <button
@@ -1110,6 +1198,43 @@ export default function AppHome() {
                       }`}
                     >
                       {tfQuestionsCount}
+                    </span>
+                  </div>
+                </button>
+              )}
+
+              {saQuestionsCount > 0 && (
+                <button
+                  onClick={() => {
+                    soundManager.playClick();
+                    setActiveTab("practice");
+                    setActiveQuestionFormat("sa");
+                    setCurrentQuestionIndex(0);
+                  }}
+                  className={`flex-1 flex flex-col items-center justify-center gap-1 py-2 px-1.5 rounded-neu-sm text-[11px] font-semibold transition-all ${
+                    activeTab === "practice" && activeQuestionFormat === "sa"
+                      ? "bg-[#e6ecf5] dark:bg-[#202734] text-blue-600 dark:text-blue-400 shadow-neu-inset dark:shadow-none font-bold border border-transparent dark:border-blue-600/50"
+                      : "bg-[#e6ecf5] dark:bg-[#181d24] text-slate-600 dark:text-slate-400 shadow-neu-flat-sm dark:shadow-none active:shadow-neu-inset hover:text-blue-600 dark:hover:text-blue-300"
+                  }`}
+                  title="Phần 3: Trả lời ngắn"
+                >
+                  <PenLine
+                    className={`w-4 h-4 ${
+                      activeTab === "practice" && activeQuestionFormat === "sa"
+                        ? "text-blue-600 dark:text-blue-400"
+                        : "text-violet-600 dark:text-slate-400"
+                    }`}
+                  />
+                  <div className="flex items-center justify-center gap-1 w-full leading-tight">
+                    <span className="truncate">Phần 3</span>
+                    <span
+                      className={`text-[9px] px-1.5 py-0.2 rounded-full font-bold ${
+                        activeTab === "practice" && activeQuestionFormat === "sa"
+                          ? "bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300"
+                          : "bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400"
+                      }`}
+                    >
+                      {saQuestionsCount}
                     </span>
                   </div>
                 </button>
@@ -1341,6 +1466,13 @@ export default function AppHome() {
                     onSelectOption={setSelectedOption}
                     selectedTF={selectedTF}
                     onSelectTF={handleSelectTF}
+                    shortAnswer={shortAnswerInput}
+                    onShortAnswerChange={setShortAnswerInput}
+                    shortAnswerCorrect={
+                      hasAnswered && currentQuestion.type === "short_answer"
+                        ? sessionAnswers[currentQuestion.id]?.isCorrect ?? null
+                        : null
+                    }
                     hasAnswered={hasAnswered}
                     comboStreak={comboStreak}
                     nextQuestionContent={buildQuestionSpeechText(
@@ -1458,6 +1590,8 @@ export default function AppHome() {
           canSubmit={
             currentQuestion.type === "true_false"
               ? Object.keys(selectedTF).length > 0
+              : currentQuestion.type === "short_answer"
+              ? shortAnswerInput.trim().length > 0
               : !!selectedOption
           }
           isLastQuestion={currentQuestionIndex === topicQuestions.length - 1}
@@ -1515,6 +1649,8 @@ export default function AppHome() {
             hasAnswered
               ? currentQuestion.type === "true_false"
                 ? true
+                : currentQuestion.type === "short_answer"
+                ? sessionAnswers[currentQuestion.id]?.isCorrect
                 : selectedOption === currentQuestion.correctAnswer
               : undefined
           }

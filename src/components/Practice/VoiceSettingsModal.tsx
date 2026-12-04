@@ -22,6 +22,7 @@ import {
   ttsManager,
   TTSState,
   TTSProvider,
+  TtsLang,
   VOICE_OPTIONS,
 } from "@/lib/ttsManager";
 import { GEMINI_REGION_OPTIONS, GEMINI_PACE_OPTIONS } from "@/lib/geminiTts";
@@ -31,12 +32,14 @@ interface VoiceSettingsModalProps {
   isOpen: boolean;
   onClose: () => void;
   currentQuestionText?: string;
+  currentQuestionLang?: TtsLang;
 }
 
 export const VoiceSettingsModal: React.FC<VoiceSettingsModalProps> = ({
   isOpen,
   onClose,
   currentQuestionText,
+  currentQuestionLang = "vi",
 }) => {
   const [mounted, setMounted] = useState<boolean>(false);
   const [ttsState, setTtsState] = useState<TTSState>(ttsManager.getState());
@@ -182,7 +185,7 @@ export const VoiceSettingsModal: React.FC<VoiceSettingsModalProps> = ({
 
     // Nếu đang có câu hỏi trên màn hình, phát ngay với giọng mới
     if (currentQuestionText) {
-      ttsManager.speakQuestion(currentQuestionText);
+      ttsManager.speakQuestion(currentQuestionText, undefined, currentQuestionLang);
     }
 
     onClose();

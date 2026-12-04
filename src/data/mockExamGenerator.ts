@@ -10,8 +10,11 @@ export function generateMockExam(
   customTitle: string = "Đề thi thử Tốt nghiệp THPT 2027 - Môn Tin học (Đề số 1)"
 ): MockExam {
   // Lọc riêng MC và TF (mọi câu TF từ 4 ý trở lên đều được vào đề thi thử —
-  // trước đây chỉ lấy đúng 4 ý nên TF-017 (5 ý) và CD3 TF-154 (6 ý) không bao giờ vào đề)
-  const mcPool = allQuestions.filter((q) => q.type !== "true_false");
+  // trước đây chỉ lấy đúng 4 ý nên TF-017 (5 ý) và CD3 TF-154 (6 ý) không bao giờ vào đề).
+  // Câu trả lời ngắn (short_answer, Phần III) CHƯA vào đề thi thử: đề thi thử
+  // hiện chỉ có 2 phần MC + TF, câu trả lời ngắn cần khung chấm + hiển thị
+  // riêng trong đề thi nên loại ra ở đây (không ép thành MC).
+  const mcPool = allQuestions.filter((q) => q.type !== "true_false" && q.type !== "short_answer");
   const tfPool = allQuestions.filter((q) => q.type === "true_false" && q.tfItems && q.tfItems.length >= 4);
 
   // Hàm xáo trộn ngẫu nhiên Fisher-Yates
@@ -89,6 +92,32 @@ export function calculateTrueFalseItemScore(correctCount: number, totalItems = 4
 /** Câu Đúng/Sai được tính là "đúng" khi đúng hết số ý của câu đó (4, 5 hay 6 ý). */
 export function isTrueFalseFullyCorrect(correctCount: number, totalItems: number): boolean {
   return correctCount === Math.max(1, Math.floor(totalItems) || 4);
+}
+
+/**
+ * Chấm câu trả lời ngắn (Phần III: Toán/Lí/Hóa/Sinh) — HÀM DÙNG CHUNG cho
+ * luyện tập (page.tsx) để không lệch nhau. Quy tắc chấm (thầy chốt 04/12/2026):
+ * - Chuẩn hóa cả 2 phía: cắt khoảng trắng 2 đầu, dấu phẩy thập phân kiểu Việt
+ *   (",") đổi thành dấu chấm ("."), bỏ khoảng trắng trong số.
+ * - Nếu cả đáp án đúng và đáp án học sinh đều đọc được thành số thì chấp nhận
+ *   khi |học sinh − đáp án| ≤ 0.01 (cho phép sai số làm tròn ở chữ số thập
+ *   phân thứ 2, vd đề yêu cầu làm tròn 2 chữ số như Q-LY-T13-SA-01 "2,67").
+ * - Còn lại (đáp án không phải số): yêu cầu khớp chính xác sau khi chuẩn hóa.
+ */
+export function normalizeShortAnswer(value: string | undefined | null): string {
+  return (value ?? "").trim().replace(/,/g, ".").replace(/\s+/g, "");
+}
+
+export function checkShortAnswer(expected: string | undefined | null, given: string | undefined | null): boolean {
+  const exp = normalizeShortAnswer(expected);
+  const got = normalizeShortAnswer(given);
+  if (!exp || !got) return false;
+  const expNum = Number(exp);
+  const gotNum = Number(got);
+  if (Number.isFinite(expNum) && Number.isFinite(gotNum)) {
+    return Math.abs(gotNum - expNum) <= 0.01;
+  }
+  return got === exp;
 }
 
 /**

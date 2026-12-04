@@ -1,4 +1,4 @@
-import { Question, DifficultyLevel, MockExamQuestion } from "./index";
+import { Question, QuestionType, DifficultyLevel, MockExamQuestion } from "./index";
 
 export type ExamStatus = "draft" | "published" | "closed";
 export type ExamSourceType = "uploaded_file" | "matrix_bank" | "manual";
@@ -122,7 +122,9 @@ export interface ItemDifficultyStat {
   questionIndex: number;
   questionId: string;
   content: string;
-  type: "multiple_choice" | "true_false";
+  // Dùng QuestionType thay vì union hẹp: thống kê độ khó phải nhận cả câu
+  // trả lời ngắn ("short_answer") nếu sau này loại câu này vào đề thi.
+  type: QuestionType;
   correctCount: number;
   totalAttempts: number;
   accuracyRate: number; // % HS làm đúng

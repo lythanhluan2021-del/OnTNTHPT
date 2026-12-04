@@ -238,9 +238,10 @@ export const INITIAL_SUBJECTS: Subject[] = [
         "name": "Tuần 13: Chủ đề 2: Phương trình trạng thái khí lí tưởng",
         "subjectId": "vat-ly-12",
         "chapter": "Chủ đề 2: Khí lí tưởng (Tuần 10 – 17)",
-        "totalQuestions": 22,
+        "totalQuestions": 28,
         "mcCount": 18,
-        "tfCount": 4
+        "tfCount": 4,
+        "saCount": 6
       },
       {
         "id": "ly-tuan-14-ap-suat-dong-nang-phan-tu",
@@ -266,6 +267,13 @@ export const INITIAL_SUBJECTS: Subject[] = [
       {
         "id": "ly-tuan-17-tu-truong-tong-on-1-2",
         "name": "Tuần 17: Chủ đề 2: Khái niệm Từ trường - Tổng ôn Chương I, II",
+        "subjectId": "vat-ly-12",
+        "chapter": "Chủ đề 2: Khí lí tưởng (Tuần 10 – 17)",
+        "totalQuestions": 0
+      },
+      {
+        "id": "ly-tuan-18-tuan-thi",
+        "name": "Tuần 18: Tuần thi",
         "subjectId": "vat-ly-12",
         "chapter": "Chủ đề 2: Khí lí tưởng (Tuần 10 – 17)",
         "totalQuestions": 0
@@ -378,6 +386,13 @@ export const INITIAL_SUBJECTS: Subject[] = [
       {
         "id": "ly-tuan-34-luyen-de-lien-chu-de-2",
         "name": "Tuần 34: Luyện đề tổng hợp liên chủ đề số 2 (toàn chương trình) - Tổng ôn Chương IV",
+        "subjectId": "vat-ly-12",
+        "chapter": "Luyện đề tổng hợp toàn chương trình (Tuần 34, 36 – 37)",
+        "totalQuestions": 0
+      },
+      {
+        "id": "ly-tuan-35-tuan-thi",
+        "name": "Tuần 35: Tuần thi",
         "subjectId": "vat-ly-12",
         "chapter": "Luyện đề tổng hợp toàn chương trình (Tuần 34, 36 – 37)",
         "totalQuestions": 0
@@ -40857,6 +40872,114 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level3_steps": "Kiểm tra từng ý: a) với R = 8,31 J/(mol.K), áp suất phải dùng đơn vị nào?; b) thể tích có được dùng lít/dm³ với hằng số R này không?; c) T trong phương trình là nhiệt độ gì, đổi sang Kelvin bằng công thức nào?; d) R = 8,31 J/(mol.K) ứng với bộ đơn vị nào của p và V?"
     },
     "explanation": "Kết luận: a) Đúng; b) Sai; c) Đúng; d) Đúng.",
+    "sourceDocTitle": "TUẦN 13 - AZOTA.docx (Google Drive)"
+  },
+  {
+    "id": "Q-LY-T13-SA-01",
+    "subjectId": "vat-ly-12",
+    "topicId": "ly-tuan-13-phuong-trinh-trang-thai-khi-li-tuong",
+    "topicName": "Tuần 13: Phương trình trạng thái khí lí tưởng",
+    "chapterName": "Chủ đề 2: Khí lí tưởng (Tuần 10 – 17)",
+    "difficulty": "VanDung",
+    "type": "short_answer",
+    "content": "Một khối khí lí tưởng ở trạng thái 1 có thể tích 10 lít, áp suất 1 atm và nhiệt độ 27°C. Người ta chuyển khối khí sang trạng thái 2 có thể tích 5 lít và nhiệt độ 127°C. Áp suất của khối khí ở trạng thái 2 là bao nhiêu atm? (Làm tròn kết quả đến hai chữ số thập phân).",
+    "shortAnswer": "2,67",
+    "hints": {
+      "level1_concept": "Trạng thái khí thay đổi cả áp suất, thể tích và nhiệt độ thì dùng phương trình trạng thái của khí lí tưởng.",
+      "level2_formula": "Phương trình trạng thái: $p_1V_1/T_1 = p_2V_2/T_2$; nhớ đổi nhiệt độ Celsius sang Kelvin (cộng 273).",
+      "level3_steps": "Đổi $T_1 = 27 + 273$ K và $T_2 = 127 + 273$ K; rút $p_2$ từ phương trình trạng thái rồi thay số, làm tròn 2 chữ số thập phân."
+    },
+    "explanation": "Đổi sang nhiệt độ tuyệt đối: $T_1 = 300$ K, $T_2 = 400$ K. Từ $p_1V_1/T_1 = p_2V_2/T_2$ suy ra $p_2 = p_1V_1T_2/(V_2T_1) = 1 × 10 × 400/(5 × 300) = 2,67$ atm.",
+    "sourceDocTitle": "TUẦN 13 - AZOTA.docx (Google Drive)"
+  },
+  {
+    "id": "Q-LY-T13-SA-02",
+    "subjectId": "vat-ly-12",
+    "topicId": "ly-tuan-13-phuong-trinh-trang-thai-khi-li-tuong",
+    "topicName": "Tuần 13: Phương trình trạng thái khí lí tưởng",
+    "chapterName": "Chủ đề 2: Khí lí tưởng (Tuần 10 – 17)",
+    "difficulty": "VanDung",
+    "type": "short_answer",
+    "content": "Một bình kín dung tích không đổi chứa một lượng khí lí tưởng ở nhiệt độ 27°C và áp suất 1,5 atm. Người ta nung nóng bình đến khi áp suất khí trong bình đạt 2,5 atm. Nhiệt độ của khí trong bình lúc này là bao nhiêu độ C?",
+    "shortAnswer": "227",
+    "hints": {
+      "level1_concept": "Bình kín, dung tích không đổi nên đây là quá trình đẳng tích.",
+      "level2_formula": "Quá trình đẳng tích: $p_1/T_1 = p_2/T_2$ với T là nhiệt độ tuyệt đối (Kelvin).",
+      "level3_steps": "Đổi $T_1 = 27 + 273$ K; tính $T_2$ từ tỉ lệ áp suất rồi trừ 273 để về độ C."
+    },
+    "explanation": "Đẳng tích: $p_1/T_1 = p_2/T_2$ nên $T_2 = T_1p_2/p_1 = 300 × 2,5/1,5 = 500$ K. Nhiệt độ Celsius: $t_2 = 500 - 273 = 227$°C.",
+    "sourceDocTitle": "TUẦN 13 - AZOTA.docx (Google Drive)"
+  },
+  {
+    "id": "Q-LY-T13-SA-03",
+    "subjectId": "vat-ly-12",
+    "topicId": "ly-tuan-13-phuong-trinh-trang-thai-khi-li-tuong",
+    "topicName": "Tuần 13: Phương trình trạng thái khí lí tưởng",
+    "chapterName": "Chủ đề 2: Khí lí tưởng (Tuần 10 – 17)",
+    "difficulty": "ThongHieu",
+    "type": "short_answer",
+    "content": "Một khối khí lí tưởng có thể tích 6 lít ở nhiệt độ 27°C. Khi đun nóng đẳng áp khối khí này đến nhiệt độ 127°C thì thể tích của khối khí lúc này là bao nhiêu lít?",
+    "shortAnswer": "8",
+    "hints": {
+      "level1_concept": "Đun nóng đẳng áp (áp suất không đổi) thì dùng định luật Charles.",
+      "level2_formula": "Định luật Charles: $V_1/T_1 = V_2/T_2$ với T là nhiệt độ tuyệt đối (Kelvin).",
+      "level3_steps": "Đổi $T_1 = 27 + 273$ K và $T_2 = 127 + 273$ K; rút $V_2$ rồi thay số."
+    },
+    "explanation": "Đẳng áp: $V_1/T_1 = V_2/T_2$ nên $V_2 = V_1T_2/T_1 = 6 × 400/300 = 8$ lít.",
+    "sourceDocTitle": "TUẦN 13 - AZOTA.docx (Google Drive)"
+  },
+  {
+    "id": "Q-LY-T13-SA-04",
+    "subjectId": "vat-ly-12",
+    "topicId": "ly-tuan-13-phuong-trinh-trang-thai-khi-li-tuong",
+    "topicName": "Tuần 13: Phương trình trạng thái khí lí tưởng",
+    "chapterName": "Chủ đề 2: Khí lí tưởng (Tuần 10 – 17)",
+    "difficulty": "VanDung",
+    "type": "short_answer",
+    "content": "Khi đun nóng đẳng áp một khối khí lí tưởng thêm 150 K thì thể tích của nó tăng gấp đôi. Nhiệt độ ban đầu của khối khí theo thang Kelvin là bao nhiêu?",
+    "shortAnswer": "150",
+    "hints": {
+      "level1_concept": "Đun nóng đẳng áp thì thể tích tỉ lệ thuận với nhiệt độ tuyệt đối (định luật Charles).",
+      "level2_formula": "Đặt nhiệt độ ban đầu là $T_1$ thì nhiệt độ sau là $T_2 = T_1 + 150$; thể tích tăng gấp đôi nên $V_2 = 2V_1$.",
+      "level3_steps": "Từ $V_1/T_1 = V_2/T_2$ suy ra $T_2 = 2T_1$; kết hợp $T_2 - T_1 = 150$ để tìm $T_1$."
+    },
+    "explanation": "Đẳng áp: $V_1/T_1 = V_2/T_2$ với $V_2 = 2V_1$ nên $T_2 = 2T_1$. Mà $T_2 - T_1 = 150$ K nên $T_1 = 150$ K.",
+    "sourceDocTitle": "TUẦN 13 - AZOTA.docx (Google Drive)"
+  },
+  {
+    "id": "Q-LY-T13-SA-05",
+    "subjectId": "vat-ly-12",
+    "topicId": "ly-tuan-13-phuong-trinh-trang-thai-khi-li-tuong",
+    "topicName": "Tuần 13: Phương trình trạng thái khí lí tưởng",
+    "chapterName": "Chủ đề 2: Khí lí tưởng (Tuần 10 – 17)",
+    "difficulty": "VanDung",
+    "type": "short_answer",
+    "content": "Một lượng khí ở nhiệt độ không đổi có thể tích 2 m³ dưới áp suất $1,5 \\cdot 10^{5}$ Pa. Nếu nén khí đẳng nhiệt đến áp suất 3 atm thì thể tích của lượng khí lúc này là bao nhiêu lít? Biết 1 atm = $10^{5}$ Pa.",
+    "shortAnswer": "1000",
+    "hints": {
+      "level1_concept": "Nhiệt độ không đổi nên đây là quá trình đẳng nhiệt, dùng định luật Boyle.",
+      "level2_formula": "Định luật Boyle: $p_1V_1 = p_2V_2$; đổi hết áp suất về cùng đơn vị (1 atm = $10^{5}$ Pa).",
+      "level3_steps": "Đổi $p_2 = 3$ atm thành Pa; rút $V_2$ rồi đổi m³ sang lít (1 m³ = 1000 lít)."
+    },
+    "explanation": "Đẳng nhiệt: $p_1V_1 = p_2V_2$. Đổi $p_2 = 3$ atm = 300000 Pa, suy ra $V_2 = p_1V_1/p_2 = 1,5 × 10⁵ × 2/(3 × 10⁵) = 1$ m³ = 1000 lít.",
+    "sourceDocTitle": "TUẦN 13 - AZOTA.docx (Google Drive)"
+  },
+  {
+    "id": "Q-LY-T13-SA-06",
+    "subjectId": "vat-ly-12",
+    "topicId": "ly-tuan-13-phuong-trinh-trang-thai-khi-li-tuong",
+    "topicName": "Tuần 13: Phương trình trạng thái khí lí tưởng",
+    "chapterName": "Chủ đề 2: Khí lí tưởng (Tuần 10 – 17)",
+    "difficulty": "VanDung",
+    "type": "short_answer",
+    "content": "Một lượng khí xác định ở trạng thái ban đầu có thể tích 4 lít và áp suất $10^{5}$ Pa. Tiến hành nén đẳng nhiệt khí này sao cho áp suất tăng thêm 0,6 atm. Thể tích của khối khí sau khi nén là bao nhiêu lít? Biết 1 atm = $10^{5}$ Pa.",
+    "shortAnswer": "2,5",
+    "hints": {
+      "level1_concept": "Nén đẳng nhiệt (nhiệt độ không đổi) thì dùng định luật Boyle.",
+      "level2_formula": "Định luật Boyle: $p_1V_1 = p_2V_2$; đổi hết áp suất về cùng đơn vị trước khi thay số.",
+      "level3_steps": "Đổi $p_1 = 10^{5}$ Pa = 1 atm; áp suất sau khi nén là $p_2 = 1 + 0,6$ atm; rút $V_2$ rồi thay số."
+    },
+    "explanation": "Đẳng nhiệt: $p_1V_1 = p_2V_2$. Đổi $p_1 = 10^{5}$ Pa = 1 atm; $p_2 = 1 + 0,6 = 1,6$ atm nên $V_2 = p_1V_1/p_2 = 4 × 1/1,6 = 2,5$ lít.",
     "sourceDocTitle": "TUẦN 13 - AZOTA.docx (Google Drive)"
   },
   ...ENGLISH_12_QUESTIONS

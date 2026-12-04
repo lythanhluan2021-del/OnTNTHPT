@@ -16,10 +16,40 @@
  * 4. OPENAI STUDIO: ✨ Nova & Echo chuẩn phòng thu quốc tế.
  */
 
-import { buildGeminiStyle } from "@/lib/geminiTts";
+import { buildEnglishGeminiStyle, buildGeminiStyle } from "@/lib/geminiTts";
 
 export type TTSProvider = "edge" | "free" | "gemini" | "fpt" | "openai" | "google" | "browser";
 export type VoiceGender = "female" | "male";
+
+// Ngôn ngữ của câu hỏi đang đọc: "vi" (mặc định) hoặc "en" (môn Tiếng Anh).
+// Nguồn chân lý DUY NHẤT là subjectId/topicId của câu hỏi — không đoán ngôn
+// ngữ từ nội dung câu (classifier dễ sai với câu Tin có từ tiếng Anh).
+// Mọi giọng dự phòng (Gemini style, Edge, Google Stream, giọng trình duyệt)
+// đều đi theo ngôn ngữ này để câu tiếng Anh không bị đọc bằng giọng Việt.
+export type TtsLang = "vi" | "en";
+
+export function getQuestionLanguage(subjectId?: string, topicId?: string): TtsLang {
+  if (subjectId === "tieng-anh-12") return "en";
+  if (topicId && topicId.startsWith("anh-")) return "en";
+  return "vi";
+}
+
+// Giọng Edge dự phòng theo ngôn ngữ của câu: câu tiếng Anh dùng giọng Anh
+// (Aria nữ / Guy nam), câu tiếng Việt dùng Hoài My / Nam Minh. Giọng Edge đã
+// đúng ngôn ngữ thì giữ nguyên (học sinh đã chọn giọng Anh thì không đổi).
+export function resolveEdgeVoice(
+  voiceKey: string | undefined,
+  gender: VoiceGender,
+  lang: TtsLang
+): string {
+  const key = (voiceKey || "").toLowerCase();
+  if (lang === "en") {
+    if (key.startsWith("en-us-")) return voiceKey as string;
+    return gender === "male" ? "en-US-GuyNeural" : "en-US-AriaNeural";
+  }
+  if (key.startsWith("vi-vn-")) return voiceKey as string;
+  return gender === "male" ? "vi-VN-NamMinhNeural" : "vi-VN-HoaiMyNeural";
+}
 
 export interface TTSVoiceOption {
   id: string;
@@ -297,9 +327,17 @@ type TTSListener = (state: TTSState) => void;
 /**
  * Chuẩn hoá văn bản đề bài trước khi đọc (Text Normalization)
  */
-export function normalizeTextForSpeech(text: string): string {
+export function normalizeTextForSpeech(text: string, lang: TtsLang = "vi"): string {
   if (!text) return "";
+  // Câu tiếng Anh: chuẩn hoá bằng từ tiếng Anh (vd "2^8" -> "2 to the power
+  // of 8", "A." -> "Answer A:") — nếu dùng bản tiếng Việt thì giọng Anh sẽ
+  // đọc chen từ tiếng Việt ("mũ", "Đáp án A:") giữa câu tiếng Anh.
+  return lang === "en" ? normalizeTextForSpeechEn(text) : normalizeTextForSpeechVi(text);
+}
 
+// Bản tiếng Việt: giữ NGUYÊN từng quy tắc cũ (byte-identical — harness so
+// sánh với bản trước khi sửa) — chỉ đổi tên hàm, không sửa nội dung.
+function normalizeTextForSpeechVi(text: string): string {
   let cleaned = text;
 
   // 0. Bỏ thẻ HTML / ảnh markdown / placeholder ảnh, chuyển URL thành dạng đọc được.
@@ -456,6 +494,131 @@ export function normalizeTextForSpeech(text: string): string {
   return cleaned;
 }
 
+// Bản tiếng Anh: soi gương từng bước của bản tiếng Việt nhưng dùng từ tiếng
+// Anh để giọng Anh đọc đúng — các từ viết tắt (LAN, HTML, AI...) giữ nguyên
+// vì giọng Anh đọc chữ cái tự nhiên, không cần phiên âm như tiếng Việt.
+function normalizeTextForSpeechEn(text: string): string {
+  let cleaned = text;
+
+  // 0. Bỏ thẻ HTML / ảnh markdown / placeholder ảnh, URL đọc từng phần.
+  cleaned = cleaned.replace(/<sup[^>]*>(.*?)<\/sup>/gi, " to the power of $1");
+  cleaned = cleaned.replace(/<sub[^>]*>(.*?)<\/sub>/gi, " sub $1");
+  cleaned = cleaned.replace(/!\[([^\]]*)\]\([^)]*\)/g, "");
+  cleaned = cleaned.replace(/\[([^\]]+)\]\([^)]*\)/g, "$1");
+  cleaned = cleaned.replace(/<\/?(image|picture|jpg|jpeg|png)\b[^>]*>/gi, " ");
+  cleaned = cleaned.replace(
+    /<\/?(img|div|span|p|br|strong|em|b|i|u|table|tr|td|th|sup|sub|code|pre|a|ul|ol|li|h[1-6]|section|article|figure|figcaption)\b[^>]*>/gi,
+    " "
+  );
+  cleaned = cleaned.replace(/https?:\/\/[^\s<>"')]+/gi, (url) =>
+    url
+      .replace("://", " colon slash slash ")
+      .replace(/\./g, " dot ")
+      .replace(/\//g, " slash ")
+      .replace(/-/g, " hyphen ")
+      .replace(/_/g, " underscore ")
+  );
+
+  // 1. Chuyển đổi khối mã code
+  cleaned = cleaned.replace(/```[a-z]*\n([\s\S]*?)```/gi, " . Code: $1 . ");
+  cleaned = cleaned.replace(/`([^`]+)`/g, "$1");
+
+  // 2. Chuyển đổi công thức LaTeX phổ biến
+  cleaned = cleaned.replace(/\\frac\{([^}]+)\}\{([^}]+)\}/g, "$1 over $2");
+  cleaned = cleaned.replace(/\\sqrt\[([^\]]+)\]\{([^}]+)\}/g, "the $1th root of $2");
+  cleaned = cleaned.replace(/\\sqrt\{([^}]+)\}/g, "the square root of $1");
+  cleaned = cleaned.replace(/\\div\b/g, " divided by ");
+  cleaned = cleaned.replace(/\\cdot\b/g, " times ");
+  cleaned = cleaned.replace(/\\sum\b/g, " the sum of ");
+  cleaned = cleaned.replace(/\\infty\b/g, " infinity ");
+  cleaned = cleaned.replace(/\\rightarrow\b/g, " implies ");
+  cleaned = cleaned.replace(/\\(?:left|right)\b/g, "");
+  cleaned = cleaned.replace(/\\[()[\]]/g, " ");
+  cleaned = cleaned.replace(/\\\\/g, " . ");
+  cleaned = cleaned.replace(/\^2\b/g, " squared");
+  cleaned = cleaned.replace(/\^3\b/g, " cubed");
+  cleaned = cleaned.replace(/\^\{([^}]+)\}/g, " to the power of $1");
+  cleaned = cleaned.replace(/\^([a-zA-Z0-9]+)/g, " to the power of $1");
+  cleaned = cleaned.replace(/\\(?:ge|geq)\b/g, " greater than or equal to ");
+  cleaned = cleaned.replace(/\\(?:le|leq)\b/g, " less than or equal to ");
+  cleaned = cleaned.replace(/\\neq\b/g, " not equal to ");
+  cleaned = cleaned.replace(/\\times\b/g, " times ");
+  cleaned = cleaned.replace(/\\pm\b/g, " plus or minus ");
+  cleaned = cleaned.replace(/\\approx\b/g, " approximately ");
+  cleaned = cleaned.replace(/\\pi\b/g, " pi ");
+  cleaned = cleaned.replace(/\\alpha\b/g, " alpha ");
+  cleaned = cleaned.replace(/\\beta\b/g, " beta ");
+  cleaned = cleaned.replace(/\\Delta\b/g, " delta ");
+  cleaned = cleaned.replace(/\\in\b/g, " in ");
+  cleaned = cleaned.replace(/\\notin\b/g, " not in ");
+
+  // 2b. Toán tử & ký hiệu lập trình -> đọc thành lời.
+  cleaned = cleaned.replace(/\*\*/g, " to the power of ");
+  cleaned = cleaned.replace(/\*/g, (m, offset, str) => {
+    const prev = str.slice(0, offset).trimEnd().slice(-1);
+    const next = str.slice(offset + 1).trimStart().charAt(0);
+    const isOperand = (ch: string) => /[A-Za-z0-9)\]]/.test(ch);
+    const isOperandStart = (ch: string) => /[A-Za-z0-9([]/.test(ch);
+    return isOperand(prev) && isOperandStart(next) ? " times " : " ";
+  });
+  cleaned = cleaned.replace(/:=/g, " is ");
+  cleaned = cleaned.replace(/==/g, " equals ");
+  cleaned = cleaned.replace(/!=/g, " is not equal to ");
+  cleaned = cleaned.replace(/>=/g, " greater than or equal to ");
+  cleaned = cleaned.replace(/<=/g, " less than or equal to ");
+  cleaned = cleaned.replace(/>/g, " greater than ");
+  cleaned = cleaned.replace(/</g, " less than ");
+  cleaned = cleaned.replace(/=/g, " equals ");
+  cleaned = cleaned.replace(/\/\//g, " divided by ");
+  cleaned = cleaned.replace(/%/g, " percent ");
+  cleaned = cleaned.replace(/&&/g, " and ");
+  cleaned = cleaned.replace(/&/g, " and ");
+  cleaned = cleaned.replace(/\bC\+\+/g, "C plus plus");
+  cleaned = cleaned.replace(/\bC#/g, "C sharp");
+  cleaned = cleaned.replace(/([0-9])\s*\+\s*([0-9])/g, "$1 plus $2");
+  cleaned = cleaned.replace(/([0-9])\s*-\s*([0-9])/g, "$1 minus $2");
+  cleaned = cleaned.replace(/([A-Za-z0-9])\s*\/\s*([A-Za-z0-9])/g, "$1 divided by $2");
+  cleaned = cleaned.replace(/_/g, " ");
+
+  // Xóa các thẻ \text{...} và ký hiệu dollar $...$, $$...$$
+  cleaned = cleaned.replace(/\\text\{([^}]+)\}/g, "$1");
+  cleaned = cleaned.replace(/\$\$([^$]+)\$\$/g, "$1");
+  cleaned = cleaned.replace(/\$([^$]+)\$/g, "$1");
+
+  // 4. Nhãn phương án/ý trong đề (thường nằm ngay trong đề bài tiếng Anh):
+  // "A. played" -> "Answer A: played" (bản tiếng Việt là "Đáp án A:").
+  cleaned = cleaned.replace(/\bA\.\s+/g, "Answer A: ");
+  cleaned = cleaned.replace(/\bB\.\s+/g, "Answer B: ");
+  cleaned = cleaned.replace(/\bC\.\s+/g, "Answer C: ");
+  cleaned = cleaned.replace(/\bD\.\s+/g, "Answer D: ");
+  cleaned = cleaned.replace(/\ba\)\s+/g, "Part a: ");
+  cleaned = cleaned.replace(/\bb\)\s+/g, "Part b: ");
+  cleaned = cleaned.replace(/\bc\)\s+/g, "Part c: ");
+  cleaned = cleaned.replace(/\bd\)\s+/g, "Part d: ");
+
+  // Điền khuyết dấu ba chấm ...
+  cleaned = cleaned.replace(/\.{3,}/g, " ... , ");
+  cleaned = cleaned.replace(/_{3,}/g, " blank ");
+
+  // Nhấn mạnh các từ khóa bẫy phủ định
+  cleaned = cleaned.replace(/\b(NOT|EXCEPT|INCORRECT)\b/g, ", $1 ,");
+
+  // 5. Xóa các ký tự định dạng Markdown
+  cleaned = cleaned.replace(/\*\*([^*]+)\*\*/g, "$1");
+  cleaned = cleaned.replace(/\*([^*]+)\*/g, "$1");
+  cleaned = cleaned.replace(/__([^_]+)__/g, "$1");
+  cleaned = cleaned.replace(/_([^_]+)_/g, "$1");
+  cleaned = cleaned.replace(/^#+\s+/gm, "");
+  cleaned = cleaned.replace(/^\s*[-*+]\s+/gm, " , ");
+
+  // 6. Chuẩn hoá khoảng trắng
+  cleaned = cleaned.replace(/[ \t]+/g, " ");
+  cleaned = cleaned.replace(/\n+/g, " . ");
+  cleaned = cleaned.trim();
+
+  return cleaned;
+}
+
 // Cầu chì giọng đọc tức thì (xem speakQuestion): tối đa 6 giây chờ âm thanh
 // máy chủ, quá thì đọc ngay bằng giọng trình duyệt (không cần tải gì).
 // 6 giây (không phải 2 giây như trước) vì trên mạng chậm (~1,5 KB/s) file
@@ -500,7 +663,7 @@ class TTSManager {
   private activeTtsRequests = 0;
   // Tải trước bị hoãn lại khi câu hiện tại đang tải (xem prefetchQuestion):
   // tự chạy ngay khi hàng đợi rỗng, thay vì tranh suất với câu đang đọc.
-  private pendingPrefetch: { rawContent: string; questionPrefix?: string } | null = null;
+  private pendingPrefetch: { rawContent: string; questionPrefix?: string; lang?: TtsLang } | null = null;
   // Đã kiểm tra xong key máy chủ hay chưa (xem checkServerKeys): chỉ khi đã
   // chắc không có key mới bỏ qua lượt tải trước / nhắc nạp key.
   private serverKeysChecked = false;
@@ -509,6 +672,23 @@ class TTSManager {
   // Số thế hệ lần đọc: tăng mỗi lần stop() để hủy các lần đọc trình duyệt
   // đang chờ phát của câu cũ.
   private speechGeneration = 0;
+  // Thời điểm (ms) lần cancel() giọng trình duyệt gần nhất: Chrome/Android
+  // nuốt utterance nếu speak() gọi quá sớm sau cancel() (nghe lại bị im lặng
+  // — thầy báo 04/12/2026), nên speakBrowserUtterance đợi đủ nhịp sau mốc này.
+  private lastBrowserCancelAt = 0;
+  // Giọng trình duyệt của lần đọc hiện tại đã THỰC SỰ bắt đầu phát tiếng
+  // (onstart đã chạy) hay chưa — để khi file máy chủ về muộn mà giọng trình
+  // duyệt vẫn im (vd ẩn danh chưa có giọng) thì phát file máy chủ thay vì
+  // để im lặng; giọng đã phát có tiếng thì không chen ngang.
+  private browserVoiceStarted = false;
+  // Audio element dùng chung cho MỌI lần phát file máy chủ (xem playAudioUrl)
+  // + mở khóa (xem unlockAudio): Chrome chỉ cho play() khi element đã từng
+  // phát trong cử chỉ bấm (hoặc MEI đủ cao) — ở ẩn danh MEI = 0 nên element
+  // mới tạo nào cũng bị chặn khi file về muộn hơn ~5 giây sau cú bấm; element
+  // dùng chung đã được "mở khóa" trong cú bấm thì phát được.
+  private sharedAudio: HTMLAudioElement | null = null;
+  // URL của file WAV im lặng (~0,1s) dùng để "mở khóa" âm thanh.
+  private silentWavUrl: string | null = null;
   // Cache key của câu đang được đọc chính (để prefetch không tải trùng).
   private currentSpeechCacheKey: string | null = null;
   // Các cache key đang có request /api/tts chạy (đọc chính hoặc tải trước):
@@ -816,8 +996,10 @@ class TTSManager {
     this.notify();
   }
 
-  // Chỉ thị style cho Gemini 3.8 TTS, ghép từ vùng miền + nhịp độ đã chọn.
-  public getGeminiStyle(): string {
+  // Chỉ thị style cho Gemini 3.8 TTS: tiếng Việt ghép từ vùng miền + nhịp độ
+  // đã chọn; tiếng Anh dùng style tiếng Anh Mỹ (không vùng miền Việt).
+  public getGeminiStyle(lang: TtsLang = "vi"): string {
+    if (lang === "en") return buildEnglishGeminiStyle(this.geminiPace, this.gender);
     return buildGeminiStyle(this.geminiRegion, this.geminiPace);
   }
 
@@ -1125,7 +1307,7 @@ class TTSManager {
       if (this.activeTtsRequests === 0 && this.pendingPrefetch) {
         const pending = this.pendingPrefetch;
         this.pendingPrefetch = null;
-        void this.prefetchQuestion(pending.rawContent, pending.questionPrefix);
+        void this.prefetchQuestion(pending.rawContent, pending.questionPrefix, pending.lang);
       }
     }
   }
@@ -1222,8 +1404,12 @@ class TTSManager {
    * Không đợi kiểm tra key máy chủ nữa: máy chủ tự dùng key của nó khi tạo
    * âm thanh, nên request cứ gửi ngay.
    */
-  public async speakQuestion(rawContent: string, questionPrefix?: string) {
+  public async speakQuestion(rawContent: string, questionPrefix?: string, lang: TtsLang = "vi") {
     if (typeof window === "undefined") return;
+
+    // Mở khóa âm thanh NGAY trong cử chỉ bấm (xem unlockAudio): ở ẩn danh
+    // MEI = 0 nên play() gọi sau khi fetch xong (ngoài cử chỉ) sẽ bị chặn.
+    this.unlockAudio();
 
     // Chuyển câu: KHÔNG hủy lượt tải máy chủ của câu cũ (xem stop(false)
     // bên dưới) — lượt đó đã tốn quota từ lúc gửi, cứ để tải xong vào cache.
@@ -1235,7 +1421,7 @@ class TTSManager {
     this.stop(false);
     this.errorMessageState = null;
 
-    const normalizedContent = normalizeTextForSpeech(rawContent);
+    const normalizedContent = normalizeTextForSpeech(rawContent, lang);
     if (!normalizedContent) return;
 
     const fullText = questionPrefix
@@ -1250,7 +1436,7 @@ class TTSManager {
       activeVoice.id === "free_male" ||
       activeVoice.id.startsWith("browser_")
     ) {
-      this.speakBrowserUtterance(fullText, activeVoice.gender, activeVoice.apiVoiceKey);
+      this.speakBrowserUtterance(fullText, activeVoice.gender, activeVoice.apiVoiceKey, lang);
       return;
     }
 
@@ -1264,12 +1450,15 @@ class TTSManager {
 
     let serverBody: Record<string, unknown>;
     if (activeVoice.provider === "edge") {
+      // Giọng Edge đã lưu mà sai ngôn ngữ của câu (vd đã lưu Hoài My mà đang
+      // học môn Anh) thì đổi sang giọng Edge đúng ngôn ngữ, cùng giới tính.
       serverBody = {
         text: fullText,
         provider: "edge",
-        voice: activeVoice.apiVoiceKey,
+        voice: resolveEdgeVoice(activeVoice.apiVoiceKey, activeVoice.gender, lang),
         speed: this.speed,
-        style: this.getGeminiStyle() || undefined,
+        lang,
+        style: this.getGeminiStyle(lang) || undefined,
       };
     } else if (activeVoice.id === "free_female") {
       serverBody = {
@@ -1277,6 +1466,7 @@ class TTSManager {
         provider: "free",
         voice: "google_stream_female",
         speed: this.speed,
+        lang,
       };
     } else if (needsKey && canUseKey) {
       serverBody = {
@@ -1284,16 +1474,16 @@ class TTSManager {
         provider: activeVoice.provider,
         voice: activeVoice.apiVoiceKey,
         speed: this.speed,
-        style: this.getGeminiStyle() || undefined,
+        lang,
+        style: this.getGeminiStyle(lang) || undefined,
         apiKey: apiKey,
       };
     } else {
       // Không có key (cả máy chủ lẫn cá nhân): giọng dự phòng Edge để học
       // sinh vẫn nghe được giọng máy chủ khi mạng nhanh; chỉ nhắc nạp key
       // khi đã chắc chắn không có key (kiểm tra key xong rồi).
-      const edgeVoice =
-        activeVoice.gender === "male" ? "vi-VN-NamMinhNeural" : "vi-VN-HoaiMyNeural";
-      serverBody = { text: fullText, provider: "edge", voice: edgeVoice, speed: this.speed };
+      const edgeVoice = resolveEdgeVoice(undefined, activeVoice.gender, lang);
+      serverBody = { text: fullText, provider: "edge", voice: edgeVoice, speed: this.speed, lang };
       if (this.serverKeysChecked && !canUseKey) {
         this.keyNoticeState = `Chưa có key cho giọng Gemini. Em bấm vào đây để lấy key miễn phí của riêng em (mất khoảng 2 phút), rồi dán vào ô dưới là nghe được giọng Gemini.`;
         this.notify();
@@ -1311,7 +1501,9 @@ class TTSManager {
           ? "edge_namminh"
           : "edge_hoaimy"
         : activeVoice.id;
-    const cacheKey = `${effectiveVoiceId}_${this.speed}_${this.getGeminiStyle()}_${fullText}`;
+    // Cache theo ngôn ngữ + giọng THỰC SỰ đã yêu cầu: cùng 1 câu mà tiếng Anh
+    // với tiếng Việt là 2 file âm thanh khác nhau, không được dùng chung khóa.
+    const cacheKey = `${lang}_${effectiveVoiceId}_${this.speed}_${this.getGeminiStyle(lang)}_${fullText}`;
     if (this.audioCache.has(cacheKey)) {
       this.playAudioUrl(this.audioCache.get(cacheKey)!, activeVoice.gender, activeVoice.apiVoiceKey);
       return;
@@ -1335,7 +1527,7 @@ class TTSManager {
       this.isLoadingState = false;
       this.notify();
       // Giọng trình duyệt đọc ngay; request máy chủ vẫn chạy nền để lưu cache.
-      this.speakBrowserUtterance(fullText, activeVoice.gender);
+      this.speakBrowserUtterance(fullText, activeVoice.gender, undefined, lang);
     }, INSTANT_VOICE_FUSE_MS);
     this.instantVoiceFuseTimer = fuseTimer;
 
@@ -1382,6 +1574,18 @@ class TTSManager {
             this.keyNoticeState = null;
           }
           this.playAudioUrl(result.url, activeVoice.gender, activeVoice.apiVoiceKey);
+        } else if (instantStarted && isCurrent && !this.browserVoiceStarted) {
+          // Cầu chì đã nổ nhưng giọng trình duyệt CHƯA thực sự phát tiếng
+          // (vd ẩn danh chưa có giọng lúc đó, hoặc utterance bị nuốt) -> phát
+          // file máy chủ thay vì để im lặng. Giọng trình duyệt đã phát có
+          // tiếng thì giữ nguyên hành vi không chen ngang.
+          this.isLoadingState = false;
+          if (result.quotaNotice) {
+            this.keyNoticeState = result.quotaNotice;
+          } else {
+            this.keyNoticeState = null;
+          }
+          this.playAudioUrl(result.url, activeVoice.gender, activeVoice.apiVoiceKey);
         } else if (result.quotaNotice && isCurrent) {
           // Giọng trình duyệt đã đọc: chỉ lưu cache + nhắc nhẹ hết lượt key.
           this.keyNoticeState = result.quotaNotice;
@@ -1390,7 +1594,7 @@ class TTSManager {
       } else if (!instantStarted && this.currentSpeechCacheKey === cacheKey) {
         // Máy chủ lỗi mà cầu chì chưa nổ (hiếm): đọc ngay bằng giọng trình duyệt.
         this.isLoadingState = false;
-        this.speakBrowserUtterance(fullText, activeVoice.gender);
+        this.speakBrowserUtterance(fullText, activeVoice.gender, undefined, lang);
       }
       // Chỉ xóa controller khi nó vẫn là của lần đọc này (lần đọc mới hơn đã
       // thay controller khác thì không được động vào).
@@ -1413,14 +1617,14 @@ class TTSManager {
       this.isLoadingState = false;
       this.errorMessageState = `Lỗi giọng đọc: ${err.message}`;
       this.notify();
-      if (!instantStarted) this.speakBrowserUtterance(fullText, activeVoice.gender);
+      if (!instantStarted) this.speakBrowserUtterance(fullText, activeVoice.gender, undefined, lang);
     }
   }
 
   /**
    * Tải trước (pre-fetch) âm thanh của câu hỏi tiếp theo chạy ngầm
    */
-  public async prefetchQuestion(rawContent: string, questionPrefix?: string) {
+  public async prefetchQuestion(rawContent: string, questionPrefix?: string, lang: TtsLang = "vi") {
     if (typeof window === "undefined" || !this.isEnabled) return;
     const activeVoice = this.getActiveVoice();
 
@@ -1443,14 +1647,14 @@ class TTSManager {
       return;
     }
 
-    const normalizedContent = normalizeTextForSpeech(rawContent);
+    const normalizedContent = normalizeTextForSpeech(rawContent, lang);
     if (!normalizedContent) return;
 
     const fullText = questionPrefix
       ? `${questionPrefix} . ${normalizedContent}`
       : normalizedContent;
 
-    const cacheKey = `${activeVoice.id}_${this.speed}_${this.getGeminiStyle()}_${fullText}`;
+    const cacheKey = `${lang}_${activeVoice.id}_${this.speed}_${this.getGeminiStyle(lang)}_${fullText}`;
     if (this.audioCache.has(cacheKey)) return;
     // Câu đang được đọc chính / đang có request chạy: không tải trùng (tránh
     // 2 lần gọi Gemini cho cùng 1 câu khi học sinh chuyển câu nhanh — lần tải
@@ -1464,7 +1668,7 @@ class TTSManager {
     // 2 request cùng lúc vào key chung (3 lượt/phút) dễ bị 429 + thử lại, làm
     // chậm chính câu đang nghe. Lần hoãn này tự chạy khi hàng đợi rỗng.
     if (this.activeTtsRequests > 0) {
-      this.pendingPrefetch = { rawContent, questionPrefix };
+      this.pendingPrefetch = { rawContent, questionPrefix, lang };
       return;
     }
 
@@ -1475,13 +1679,21 @@ class TTSManager {
 
     this.inFlightCacheKeys.add(cacheKey);
     try {
+      // Giọng Edge đã lưu mà sai ngôn ngữ của câu thì đổi sang giọng Edge
+      // đúng ngôn ngữ (xem speakQuestion) — còn Gemini/FPT/OpenAI thì giữ
+      // nguyên giọng đã chọn, chỉ gửi thêm lang để máy chủ chọn style đúng.
+      const prefetchVoice =
+        activeVoice.provider === "edge"
+          ? resolveEdgeVoice(activeVoice.apiVoiceKey, activeVoice.gender, lang)
+          : activeVoice.apiVoiceKey;
       const result = await this.fetchServerAudio(
         {
           text: fullText,
           provider: activeVoice.provider,
-          voice: activeVoice.apiVoiceKey,
+          voice: prefetchVoice,
           speed: this.speed,
-          style: this.getGeminiStyle() || undefined,
+          lang,
+          style: this.getGeminiStyle(lang) || undefined,
           apiKey: apiKey,
         },
         prefetchController,
@@ -1503,13 +1715,106 @@ class TTSManager {
     }
   }
 
+  // Đợi danh sách giọng trình duyệt về (hồ sơ mới/ẩn danh getVoices() trống
+  // lúc đầu, giọng chỉ về sau qua onvoiceschanged): poll mỗi 100ms, tối đa
+  // timeoutMs. Không ghi đè onvoiceschanged (initBrowserVoices đã dùng) để
+  // tránh xung đột.
+  private waitForBrowserVoices(timeoutMs: number): Promise<void> {
+    return new Promise((resolve) => {
+      if (typeof window === "undefined" || !("speechSynthesis" in window)) {
+        resolve();
+        return;
+      }
+      const started = Date.now();
+      const tick = () => {
+        try {
+          const voices = window.speechSynthesis.getVoices();
+          if (voices && voices.length > 0) {
+            this.browserVoices = voices;
+            resolve();
+            return;
+          }
+        } catch {}
+        if (Date.now() - started >= timeoutMs) {
+          resolve();
+          return;
+        }
+        setTimeout(tick, 100);
+      };
+      tick();
+    });
+  }
+
+  private getSharedAudio(): HTMLAudioElement {
+    if (!this.sharedAudio) {
+      this.sharedAudio = new Audio();
+      this.sharedAudio.preload = "auto";
+    }
+    return this.sharedAudio;
+  }
+
+  private getSilentWavUrl(): string {
+    if (this.silentWavUrl) return this.silentWavUrl;
+    // WAV PCM 8kHz, 8-bit, mono, 800 mẫu im lặng (~0,1s). PCM 8-bit không dấu:
+    // giá trị 128 = im lặng.
+    const sampleCount = 800;
+    const buf = new ArrayBuffer(44 + sampleCount);
+    const v = new DataView(buf);
+    const writeStr = (off: number, s: string) => {
+      for (let i = 0; i < s.length; i++) v.setUint8(off + i, s.charCodeAt(i));
+    };
+    writeStr(0, "RIFF");
+    v.setUint32(4, 36 + sampleCount, true);
+    writeStr(8, "WAVE");
+    writeStr(12, "fmt ");
+    v.setUint32(16, 16, true);
+    v.setUint16(20, 1, true); // PCM
+    v.setUint16(22, 1, true); // mono
+    v.setUint32(24, 8000, true); // sample rate
+    v.setUint32(28, 8000, true); // byte rate
+    v.setUint16(32, 1, true); // block align
+    v.setUint16(34, 8, true); // bits per sample
+    writeStr(36, "data");
+    v.setUint32(40, sampleCount, true);
+    for (let i = 0; i < sampleCount; i++) v.setUint8(44 + i, 128);
+    this.silentWavUrl = URL.createObjectURL(new Blob([buf], { type: "audio/wav" }));
+    return this.silentWavUrl;
+  }
+
+  // "Mở khóa" âm thanh NGAY trong cử chỉ bấm của người dùng (gọi đầu
+  // speakQuestion / testVoice): phát 1 đoạn im lặng trên element dùng chung
+  // để lần play() thật sau đó (sau khi fetch xong, ngoài cử chỉ) được phép
+  // ngay cả khi MEI = 0 (cửa sổ ẩn danh). Không có cử chỉ (vd tự đọc khi
+  // vừa mở trang) thì play() im lặng có thể bị chặn — khi đó giọng trình
+  // duyệt (không bị chặn autoplay) là đường dự phòng.
+  private unlockAudio() {
+    if (typeof window === "undefined") return;
+    try {
+      const el = this.getSharedAudio();
+      el.src = this.getSilentWavUrl();
+      void el
+        .play()
+        .then(() => {
+          try {
+            el.pause();
+            el.currentTime = 0;
+          } catch {}
+        })
+        .catch(() => {});
+    } catch {}
+  }
+
   /**
    * Phát âm thanh qua thẻ HTMLAudioElement
    */
   private playAudioUrl(url: string, gender?: VoiceGender, voiceKey?: string) {
     this.stop();
 
-    const audio = new Audio(url);
+    // Phát bằng element dùng chung đã "mở khóa" trong cú bấm (xem unlockAudio):
+    // tạo Audio mới mỗi lần thì ở ẩn danh (MEI = 0) play() bị chặn khi file
+    // về muộn hơn ~5 giây sau cú bấm.
+    const audio = this.getSharedAudio();
+    audio.src = url;
     this.currentAudio = audio;
     audio.playbackRate = this.speed;
 
@@ -1542,77 +1847,140 @@ class TTSManager {
   }
 
   /**
+   * Hủy giọng trình duyệt đang đọc — CHỈ khi thực sự có giọng đang đọc/chờ
+   * (speaking/pending). cancel() vô cớ trên Chrome/Android làm các lần
+   * speak() sau đó bị câm: utterance bị nuốt, không phát tiếng cho tới khi
+   * tải lại trang (thầy báo nghe lại bị im lặng 04/12/2026). Lần đọc cũ
+   * đang chờ phát (chưa speak) thì không cần cancel — bộ đếm speechGeneration
+   * đã ngăn nó phát đè lên câu mới.
+   */
+  private cancelBrowserSpeech() {
+    if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
+    const synth = window.speechSynthesis;
+    if (synth.speaking || synth.pending) {
+      synth.cancel();
+      this.lastBrowserCancelAt = Date.now();
+    }
+  }
+
+  /**
    * Phát âm qua Web Speech API (Trình duyệt) với phân biệt Nam/Nữ rõ rệt
    */
-  private speakBrowserUtterance(text: string, forceGender?: VoiceGender, specificVoiceName?: string) {
+  private speakBrowserUtterance(text: string, forceGender?: VoiceGender, specificVoiceName?: string, lang: TtsLang = "vi") {
     if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
 
     const currentGender = forceGender || this.gender;
 
-    window.speechSynthesis.cancel();
+    this.cancelBrowserSpeech();
+    this.browserVoiceStarted = false;
 
-    // Chống đọc câu cũ đè câu mới: nếu stop()/chuyển câu xảy ra trong 100ms
+    // Sau cancel() phải đợi đủ nhịp rồi mới speak(): Chrome/Android nuốt
+    // utterance gọi quá sớm sau cancel() (nghe lại bị im lặng). Bình thường
+    // vẫn chỉ đợi 100ms như cũ; nếu vừa cancel xong thì đợi tới khi đủ 300ms
+    // kể từ lúc cancel.
+    const sinceCancel = Date.now() - this.lastBrowserCancelAt;
+    const delay =
+      this.lastBrowserCancelAt > 0 ? Math.max(100, 300 - sinceCancel) : 100;
+
+    // Chống đọc câu cũ đè câu mới: nếu stop()/chuyển câu xảy ra trong lúc
     // chờ này thì bỏ qua lần đọc đã lên lịch.
     const generation = this.speechGeneration;
-    setTimeout(() => {
+    setTimeout(async () => {
       if (generation !== this.speechGeneration) return;
-      try {
-        if (window.speechSynthesis.paused) {
-          window.speechSynthesis.resume();
-        }
+      // Hồ sơ mới/ẩn danh: getVoices() lúc đầu TRỐNG, giọng chỉ về sau qua
+      // onvoiceschanged — đợi tối đa 2 giây cho giọng về rồi mới đọc; hết
+      // thời gian vẫn chưa có giọng thì đọc không kèm giọng như cũ (Chrome
+      // có thể bỏ qua -> im lặng, nhưng file máy chủ về muộn sẽ được phát
+      // thay, xem speakQuestion).
+      await this.waitForBrowserVoices(2000);
+      if (generation !== this.speechGeneration) return;
+      // Thử phát tối đa 2 lần: Chrome/Android đôi khi vẫn nuốt utterance
+      // ngay sau cancel() (không onstart, không tiếng) — phát hiện bằng
+      // watchdog rồi thử lại với utterance MỚI (utterance đã bị nuốt thì
+      // phát lại cũng không lên tiếng).
+      let started = false;
+      const trySpeak = (attempt: number) => {
+        if (generation !== this.speechGeneration) return;
+        try {
+          // Gỡ kẹt hàng đợi sau cancel() trước mỗi lần speak: resume() là
+          // no-op khi máy không bị tạm dừng, nhưng mở lại hàng đợi đã kẹt.
+          try {
+            window.speechSynthesis.resume();
+          } catch {}
 
-        const utterance = new SpeechSynthesisUtterance(text);
-        const { voice, isNativeMale } = this.getBestBrowserVoice(currentGender, specificVoiceName);
+          const utterance = new SpeechSynthesisUtterance(text);
+          const { voice, isNativeMale } = this.getBestBrowserVoice(currentGender, specificVoiceName, lang);
 
-        if (voice) {
-          utterance.voice = voice;
-          utterance.lang = voice.lang || "vi-VN";
-        } else {
-          utterance.lang = "vi-VN";
-        }
-
-        if (currentGender === "female") {
-          utterance.pitch = 1.05;
-          utterance.rate = this.speed;
-        } else {
-          utterance.pitch = isNativeMale ? 0.98 : 0.55;
-          utterance.rate = this.speed * 0.90;
-        }
-
-        utterance.onstart = () => {
-          this.isSpeakingState = true;
-          this.isPausedState = false;
-          this.notify();
-        };
-
-        utterance.onend = () => {
-          this.isSpeakingState = false;
-          this.isPausedState = false;
-          this.currentUtterance = null;
-          this.notify();
-        };
-
-        utterance.onerror = (e) => {
-          if (e.error !== "interrupted" && e.error !== "canceled") {
-            console.warn("TTS SpeechSynthesis warning:", e.error);
+          if (voice) {
+            utterance.voice = voice;
+            utterance.lang = voice.lang || (lang === "en" ? "en-US" : "vi-VN");
+          } else {
+            utterance.lang = lang === "en" ? "en-US" : "vi-VN";
           }
-          this.isSpeakingState = false;
-          this.isPausedState = false;
-          this.currentUtterance = null;
-          this.notify();
-        };
 
-        this.currentUtterance = utterance;
-        window.speechSynthesis.speak(utterance);
-      } catch (err) {
-        console.warn("SpeechSynthesis error:", err);
-      }
-    }, 100);
+          if (lang === "en") {
+            // Câu tiếng Anh: cao độ + tốc độ trung tính — KHÔNG dùng mẹo hạ
+            // pitch 0.55 của tiếng Việt (giọng Việt đọc tiếng Anh đã tệ, hạ
+            // pitch nữa càng khó nghe).
+            utterance.pitch = 1;
+            utterance.rate = this.speed;
+          } else if (currentGender === "female") {
+            utterance.pitch = 1.05;
+            utterance.rate = this.speed;
+          } else {
+            utterance.pitch = isNativeMale ? 0.98 : 0.55;
+            utterance.rate = this.speed * 0.90;
+          }
+
+          utterance.onstart = () => {
+            started = true;
+            this.browserVoiceStarted = true;
+            this.isSpeakingState = true;
+            this.isPausedState = false;
+            this.notify();
+          };
+
+          utterance.onend = () => {
+            this.isSpeakingState = false;
+            this.isPausedState = false;
+            this.currentUtterance = null;
+            this.notify();
+          };
+
+          utterance.onerror = (e) => {
+            if (e.error !== "interrupted" && e.error !== "canceled") {
+              console.warn("TTS SpeechSynthesis warning:", e.error);
+            }
+            this.isSpeakingState = false;
+            this.isPausedState = false;
+            this.currentUtterance = null;
+            this.notify();
+          };
+
+          this.currentUtterance = utterance;
+          window.speechSynthesis.speak(utterance);
+          // Watchdog: 800ms sau mà chưa onstart, máy cũng không báo đang
+          // đọc/chờ, và lần đọc này vẫn là câu hiện tại -> utterance đã bị
+          // nuốt, thử lại 1 lần với utterance mới.
+          setTimeout(() => {
+            if (generation !== this.speechGeneration) return;
+            if (started) return;
+            if (this.currentUtterance !== utterance) return;
+            if (window.speechSynthesis.speaking || window.speechSynthesis.pending) return;
+            if (attempt < 2) trySpeak(attempt + 1);
+          }, 800);
+        } catch (err) {
+          console.warn("SpeechSynthesis error:", err);
+        }
+      };
+      trySpeak(1);
+    }, delay);
   }
 
   private getBestBrowserVoice(
     gender: VoiceGender,
-    specificVoiceName?: string
+    specificVoiceName?: string,
+    lang: TtsLang = "vi"
   ): {
     voice: SpeechSynthesisVoice | null;
     isNativeMale: boolean;
@@ -1624,38 +1992,63 @@ class TTSManager {
       }
     }
 
+    // Giọng chỉ định theo tên (vd giọng máy đã lưu) chỉ dùng khi đúng ngôn
+    // ngữ của câu — giọng Việt đã lưu không được đọc câu tiếng Anh.
     if (specificVoiceName && specificVoiceName !== "native_male") {
       const exact = this.browserVoices.find((v) =>
         v.name.toLowerCase().includes(specificVoiceName.toLowerCase())
       );
       if (exact) {
-        const isMale = /nam|minh|male|an|huy/i.test(exact.name);
-        return { voice: exact, isNativeMale: isMale };
+        const exactLang = exact.lang.toLowerCase();
+        const langMatches =
+          lang === "en" ? exactLang.startsWith("en") : exactLang.startsWith("vi");
+        if (langMatches) {
+          const isMale = /nam|minh|male|an|huy/i.test(exact.name);
+          return { voice: exact, isNativeMale: lang === "vi" && isMale };
+        }
       }
     }
 
-    const viVoices = this.browserVoices.filter((v) =>
-      v.lang.toLowerCase().startsWith("vi")
+    // Chọn trong nhóm giọng đúng ngôn ngữ của câu: câu tiếng Anh mà lấy
+    // giọng vi-VN là nguyên nhân "giọng máy nghe rất tệ" (thầy báo 04/12).
+    const prefix = lang === "en" ? "en" : "vi";
+    const langVoices = this.browserVoices.filter((v) =>
+      v.lang.toLowerCase().startsWith(prefix)
     );
 
-    if (viVoices.length === 0) {
+    if (langVoices.length === 0) {
+      // Thiết bị không có giọng đúng ngôn ngữ: dùng giọng mặc định của máy
+      // thay vì không đọc gì — utterance.lang vẫn đặt theo ngôn ngữ câu.
       const fallback = this.browserVoices.find((v) => v.default) || this.browserVoices[0] || null;
       return { voice: fallback, isNativeMale: false };
     }
 
+    if (lang === "en") {
+      if (gender === "female") {
+        const female = langVoices.find((v) =>
+          /female|aria|zira|jenny|samantha|google us english/i.test(v.name)
+        );
+        return { voice: female || langVoices[0], isNativeMale: false };
+      }
+      const male = langVoices.find((v) =>
+        /male|guy|david|mark|google uk english male/i.test(v.name)
+      );
+      return { voice: male || langVoices[0], isNativeMale: false };
+    }
+
     if (gender === "female") {
-      const female = viVoices.find((v) =>
+      const female = langVoices.find((v) =>
         /hoaimy|female|nữ|linh|lan|mai|my/i.test(v.name)
       );
-      return { voice: female || viVoices[0], isNativeMale: false };
+      return { voice: female || langVoices[0], isNativeMale: false };
     } else {
-      const nativeMale = viVoices.find((v) =>
+      const nativeMale = langVoices.find((v) =>
         /namminh|nam|minh|male|an|huy|khoa/i.test(v.name)
       );
       if (nativeMale) {
         return { voice: nativeMale, isNativeMale: true };
       }
-      return { voice: viVoices[0], isNativeMale: false };
+      return { voice: langVoices[0], isNativeMale: false };
     }
   }
 
@@ -1692,13 +2085,16 @@ class TTSManager {
     }
 
     if (typeof window !== "undefined" && "speechSynthesis" in window) {
-      window.speechSynthesis.cancel();
+      // Chỉ cancel khi thực sự có giọng đang đọc/chờ (xem cancelBrowserSpeech):
+      // cancel() vô cớ làm các lần speak() sau bị câm trên Chrome/Android.
+      this.cancelBrowserSpeech();
     }
 
     this.isSpeakingState = false;
     this.isPausedState = false;
     this.isLoadingState = false;
     this.currentUtterance = null;
+    this.browserVoiceStarted = false;
     this.notify();
   }
 
@@ -1734,6 +2130,9 @@ class TTSManager {
    * Thử giọng phát âm mẫu trong modal cài đặt
    */
   public async testVoice(voiceId?: string): Promise<{ success: boolean; message?: string }> {
+    // Nghe thử cũng bấm trong cử chỉ: mở khóa âm thanh ngay để file mẫu về
+    // muộn vẫn phát được ở ẩn danh (MEI = 0).
+    this.unlockAudio();
     const targetVoice = voiceId
       ? VOICE_OPTIONS.find((v) => v.id === voiceId) || this.getActiveVoice()
       : this.getActiveVoice();

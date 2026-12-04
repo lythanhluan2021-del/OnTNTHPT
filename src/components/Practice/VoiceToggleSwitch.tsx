@@ -2,18 +2,20 @@
 
 import React, { useEffect, useState } from "react";
 import { Volume2, VolumeX, Square, Play, RotateCcw, Sliders, Sparkles } from "lucide-react";
-import { ttsManager, TTSState, VoiceGender } from "@/lib/ttsManager";
+import { ttsManager, TTSState, TtsLang, VoiceGender } from "@/lib/ttsManager";
 import { soundManager } from "@/lib/audioEffects";
 import { VoiceSettingsModal } from "./VoiceSettingsModal";
 
 interface VoiceToggleSwitchProps {
   currentQuestionText?: string;
+  currentQuestionLang?: TtsLang;
   questionNumber?: number;
   className?: string;
 }
 
 export const VoiceToggleSwitch: React.FC<VoiceToggleSwitchProps> = ({
   currentQuestionText,
+  currentQuestionLang = "vi",
   questionNumber,
   className = "",
 }) => {
@@ -42,7 +44,7 @@ export const VoiceToggleSwitch: React.FC<VoiceToggleSwitchProps> = ({
     soundManager.playClick();
     const nextState = ttsManager.toggleEnabled();
     if (nextState && currentQuestionText) {
-      ttsManager.speakQuestion(currentQuestionText);
+      ttsManager.speakQuestion(currentQuestionText, undefined, currentQuestionLang);
     }
   };
 
@@ -50,7 +52,7 @@ export const VoiceToggleSwitch: React.FC<VoiceToggleSwitchProps> = ({
     soundManager.playClick();
     ttsManager.setGender(gender);
     if (ttsState.isSpeaking && currentQuestionText) {
-      ttsManager.speakQuestion(currentQuestionText);
+      ttsManager.speakQuestion(currentQuestionText, undefined, currentQuestionLang);
     }
   };
 
@@ -59,7 +61,7 @@ export const VoiceToggleSwitch: React.FC<VoiceToggleSwitchProps> = ({
     if (ttsState.isSpeaking) {
       ttsManager.stop();
     } else if (currentQuestionText) {
-      ttsManager.speakQuestion(currentQuestionText);
+      ttsManager.speakQuestion(currentQuestionText, undefined, currentQuestionLang);
     }
   };
 
@@ -94,7 +96,7 @@ export const VoiceToggleSwitch: React.FC<VoiceToggleSwitchProps> = ({
     if (keySavedTimer.current) clearTimeout(keySavedTimer.current);
     keySavedTimer.current = setTimeout(() => setKeySavedFlash(false), 5000);
     if (currentQuestionText) {
-      ttsManager.speakQuestion(currentQuestionText);
+      ttsManager.speakQuestion(currentQuestionText, undefined, currentQuestionLang);
     }
   };
 
@@ -307,6 +309,7 @@ export const VoiceToggleSwitch: React.FC<VoiceToggleSwitchProps> = ({
         isOpen={isSettingsOpen}
         onClose={() => setIsSettingsOpen(false)}
         currentQuestionText={currentQuestionText}
+        currentQuestionLang={currentQuestionLang}
       />
     </div>
   );

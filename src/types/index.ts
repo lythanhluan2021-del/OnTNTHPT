@@ -1,7 +1,7 @@
 export type DifficultyLevel = "NhanBiet" | "ThongHieu" | "VanDung" | "VanDungCao";
 export type CognitiveLevel = DifficultyLevel | "NB" | "TH" | "VD" | "VDC";
 
-export type QuestionType = "multiple_choice" | "true_false";
+export type QuestionType = "multiple_choice" | "true_false" | "short_answer";
 
 export interface TrueFalseItem {
   id: "a" | "b" | "c" | "d" | "e" | "f"; // đề gốc có câu Đúng/Sai tới 6 ý (a–f), VD CD3 TF-154
@@ -27,7 +27,7 @@ export interface Question {
   topicName: string;
   chapterName: string;
   difficulty: DifficultyLevel;
-  type?: QuestionType; // 'multiple_choice' (mặc định) hoặc 'true_false'
+  type?: QuestionType; // 'multiple_choice' (mặc định), 'true_false' hoặc 'short_answer' (trả lời ngắn, Phần III: Toán/Lí/Hóa/Sinh)
   content: string; // Đề bài hoặc ngữ cảnh tình huống
   images?: { src: string; alt?: string }[]; // Ảnh minh họa gắn với đề bài (stem); src là đường dẫn trong public/, ví dụ "/images/cd3/mc-143-router.png"
   // Dành cho dạng trắc nghiệm 4 lựa chọn
@@ -41,6 +41,9 @@ export interface Question {
   // Dành cho dạng trắc nghiệm Đúng / Sai (Phần 2)
   tfItems?: TrueFalseItem[];
   statements?: MockExamStatement[]; // alias for tfItems
+  // Dành cho dạng trả lời ngắn (Phần 3: Toán/Lí/Hóa/Sinh) — đáp án là giá
+  // trị ngắn, thường là số, ghi đúng như trong đề gốc (vd "2,67")
+  shortAnswer?: string;
   hints: {
     level1_concept: string; // Lý thuyết, định lý cốt lõi
     level2_formula: string; // Công thức và phương pháp tiếp cận
@@ -59,6 +62,7 @@ export interface Topic {
   totalQuestions: number;
   mcCount?: number;
   tfCount?: number;
+  saCount?: number; // Số câu trả lời ngắn (Phần III: Toán/Lí/Hóa/Sinh)
   hasTheory?: boolean;
 }
 
@@ -80,6 +84,7 @@ export interface StudentAttempt {
   topicId: string;
   selectedOption: "A" | "B" | "C" | "D" | null;
   selectedTF?: Record<string, boolean>; // Lưu đáp án học sinh chọn cho từng ý a, b, c, d
+  shortAnswer?: string; // Câu trả lời ngắn học sinh đã nhập (dạng trả lời ngắn, Phần III)
   isCorrect: boolean;
   hintsViewed: number; // 0, 1, 2, 3
   socraticQuestionsAsked: number;
