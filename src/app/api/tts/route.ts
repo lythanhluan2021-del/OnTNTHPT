@@ -10,6 +10,12 @@ import {
   synthesizeGeminiAudio,
   tryGeminiTts,
 } from "@/lib/geminiTts";
+import {
+  buildTtsCacheKey,
+  getPersistentTtsAudio,
+  getTtsStoreKey,
+  setPersistentTtsAudio,
+} from "@/lib/ttsAudioCache";
 
 export const dynamic = "force-dynamic";
 // Văn bản dài được chia đoạn + ghép WAV phía Gemini (tối đa 4 đoạn/request);
@@ -147,7 +153,18 @@ export async function POST(req: NextRequest) {
     // 0. Kiểm tra Server-side Memory Cache để trả kết quả ngay tức thì (< 5ms)
     // Cache theo cả ngôn ngữ: cùng 1 câu mà tiếng Anh với tiếng Việt là 2
     // file âm thanh khác nhau (style Gemini khác, giọng Edge khác).
-    const cacheKey = `${provider}_${voice}_${speed}_${ttsLang}_${text.trim()}`;
+    // Khóa gồm cả `style` (vùng miền/nhịp độ của Gemini): 2 học sinh khác
+    // vùng miền không được nhận nhầm giọng của nhau (khóa cũ thiếu style).
+    const cacheKey = buildTtsCacheKey({
+      provider,
+      voice,
+      speed,
+      lang: ttsLang,
+      text,
+      style: typeof style === "string" ? style : "",
+    });
+    // Khóa kho bền vững (Redis): SHA-256 của khóa trên — an toàn làm key.
+    const storeKey = getTtsStoreKey(cacheKey);
     if (serverAudioCache.has(cacheKey)) {
       const cached = serverAudioCache.get(cacheKey)!;
       if (cached.jsonUrl) {
@@ -169,6 +186,40 @@ export async function POST(req: NextRequest) {
             : {}),
         },
       });
+    }
+
+    // 0b. Cache BỀN VỮNG (Redis): cùng câu + cùng giọng Gemini đã tạo rồi
+    // thì trả ngay, 0 lượt Gemini — kể cả sau cold start / deploy mới
+    // (Map RAM ở trên mất khi instance bị thu hồi). Chỉ áp dụng cho
+    // provider gemini (giọng đắt lượt); Edge/Google Stream/FPT/OpenAI
+    // không lưu bền. Mục hỏng được bỏ qua trong getPersistentTtsAudio.
+    // Tính sẵn tên giọng Gemini để trả đúng header khi trúng cache.
+    const geminiVoiceName =
+      provider === "gemini" || provider === "google"
+        ? resolveGeminiVoiceName(voice)
+        : "";
+    if (geminiVoiceName) {
+      const persisted = await getPersistentTtsAudio(storeKey);
+      if (persisted) {
+        if (serverAudioCache.size > 1000) {
+          const firstKey = serverAudioCache.keys().next().value;
+          if (firstKey) serverAudioCache.delete(firstKey);
+        }
+        serverAudioCache.set(cacheKey, {
+          buffer: persisted.buffer,
+          mimeType: persisted.mimeType,
+        });
+        return new NextResponse(new Uint8Array(persisted.buffer), {
+          headers: {
+            "Content-Type": persisted.mimeType,
+            "Cache-Control": "public, max-age=86400",
+            "X-Cache": "HIT",
+            "X-TTS-Cache": "persistent",
+            "X-TTS-Engine": "gemini-audio",
+            "X-TTS-Voice": geminiVoiceName,
+          },
+        });
+      }
     }
 
     // 1. NHÀ CUNG CẤP: MICROSOFT EDGE NEURAL TTS (100% Miễn phí, chất lượng phòng thu đỉnh cao)
@@ -350,8 +401,7 @@ export async function POST(req: NextRequest) {
         );
       }
 
-      const geminiVoiceName = resolveGeminiVoiceName(voice);
-
+      // (geminiVoiceName đã tính sẵn ở bước 0b để phục vụ cache bền vững.)
       try {
         const wavBuffer = await synthesizeGeminiAudio(text, geminiVoiceName, keys, {
           style: typeof style === "string" ? style : "",
@@ -367,11 +417,17 @@ export async function POST(req: NextRequest) {
           if (firstKey) serverAudioCache.delete(firstKey);
         }
         serverAudioCache.set(cacheKey, { buffer: audioBuffer, mimeType });
+        // Lưu BỀN VỮNG (Redis): lần sau cùng câu + cùng giọng trả ngay,
+        // 0 lượt Gemini. Ghi hỏng không làm hỏng response (hàm không ném lỗi).
+        // KHÔNG lưu mục dự phòng khi hết lượt (nhánh quota bên dưới) — nếu
+        // không sau khi có lượt lại, lần sau sẽ trả nhầm giọng Edge.
+        await setPersistentTtsAudio(storeKey, audioBuffer, mimeType);
 
         return new NextResponse(new Uint8Array(audioBuffer), {
           headers: {
             "Content-Type": mimeType,
             "Cache-Control": "public, max-age=86400",
+            "X-Cache": "MISS",
             "X-TTS-Engine": "gemini-audio",
             "X-TTS-Voice": geminiVoiceName,
           },

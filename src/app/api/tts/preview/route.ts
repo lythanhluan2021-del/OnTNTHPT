@@ -6,6 +6,12 @@ import {
   resolveGeminiVoiceName,
   synthesizeGeminiAudio,
 } from "@/lib/geminiTts";
+import {
+  buildTtsCacheKey,
+  getPersistentTtsAudio,
+  getTtsStoreKey,
+  setPersistentTtsAudio,
+} from "@/lib/ttsAudioCache";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 60;
@@ -54,16 +60,44 @@ export async function POST(req: NextRequest) {
     const sample =
       typeof text === "string" && text.trim() ? text.trim().slice(0, 300) : SAMPLE_TEXT;
 
+    // Cache bền vững (Redis): câu mẫu cố định nên trúng rất cao — nghe thử
+    // lần sau trả ngay, 0 lượt Gemini. Khóa gồm cả style (vùng miền/nhịp độ).
+    const previewCacheKey = buildTtsCacheKey({
+      provider: "gemini",
+      voice: voiceName,
+      speed: 1,
+      lang: "vi",
+      text: sample,
+      style: typeof style === "string" ? style : "",
+    });
+    const previewStoreKey = getTtsStoreKey(previewCacheKey);
+    const persisted = await getPersistentTtsAudio(previewStoreKey);
+    if (persisted) {
+      return new NextResponse(new Uint8Array(persisted.buffer), {
+        headers: {
+          "Content-Type": persisted.mimeType,
+          "Cache-Control": "no-store",
+          "X-Cache": "HIT",
+          "X-TTS-Cache": "persistent",
+          "X-TTS-Engine": "gemini-preview",
+          "X-TTS-Voice": voiceName,
+        },
+      });
+    }
+
     const wav = await synthesizeGeminiAudio(sample, voiceName, keys, {
       style: typeof style === "string" ? style : "",
     });
     // Nén WAV -> MP3 như /api/tts chính (nhỏ hơn ~12 lần, tải nhanh trên mạng chậm).
     const { buffer: audio, mimeType } = convertWavToMp3(wav);
+    // Lưu bền vững: lần nghe thử sau cùng giọng + cùng style trả ngay.
+    await setPersistentTtsAudio(previewStoreKey, audio, mimeType);
 
     return new NextResponse(new Uint8Array(audio), {
       headers: {
         "Content-Type": mimeType,
         "Cache-Control": "no-store",
+        "X-Cache": "MISS",
         "X-TTS-Engine": "gemini-preview",
         "X-TTS-Voice": voiceName,
       },
