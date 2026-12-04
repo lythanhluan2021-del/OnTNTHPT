@@ -33,6 +33,11 @@ const serverAudioCache = new Map<
 // ở banner trong VoiceToggleSwitch.
 const QUOTA_FALLBACK_NOTICE =
   "Giọng đọc chung đã hết lượt miễn phí hôm nay. Em bấm vào đây để lấy key miễn phí của riêng em (mất khoảng 2 phút), rồi dán vào ô dưới là nghe tiếp được.";
+// Header HTTP chỉ chứa ký tự Latin-1 nên thông báo tiếng Việt phải mã hóa
+// percent-encoding khi gửi (client giải mã lại) — nếu không NextResponse sẽ
+// ném lỗi ByteString và cả chuỗi fallback coi như thất bại (kiểm chứng live
+// 04/12/2026: lỗi "character at index 2 has a value of 7885" chính là chữ "ọ"
+// trong "Giọng...").
 
 // Hàm chia đoạn văn bản thông minh và tải âm thanh tiếng Việt từ Google Audio Stream
 async function fetchGoogleTranslateAudio(text: string): Promise<Buffer> {
@@ -151,7 +156,7 @@ export async function POST(req: NextRequest) {
           "Cache-Control": "public, max-age=86400",
           "X-Cache": "HIT",
           ...(cached.quotaFallback
-            ? { "X-TTS-Fallback": "edge-quota", "X-TTS-Notice": QUOTA_FALLBACK_NOTICE }
+            ? { "X-TTS-Fallback": "edge-quota", "X-TTS-Notice": encodeURIComponent(QUOTA_FALLBACK_NOTICE) }
             : {}),
         },
       });
@@ -396,7 +401,7 @@ export async function POST(req: NextRequest) {
                 "X-TTS-Engine": "edge-quota-fallback",
                 "X-TTS-Voice": edgeVoice,
                 "X-TTS-Fallback": "edge-quota",
-                "X-TTS-Notice": QUOTA_FALLBACK_NOTICE,
+                "X-TTS-Notice": encodeURIComponent(QUOTA_FALLBACK_NOTICE),
               },
             });
           }
@@ -418,7 +423,7 @@ export async function POST(req: NextRequest) {
                 "X-TTS-Engine": "google-stream-quota-fallback",
                 "X-TTS-Voice": edgeVoice,
                 "X-TTS-Fallback": "edge-quota",
-                "X-TTS-Notice": QUOTA_FALLBACK_NOTICE,
+                "X-TTS-Notice": encodeURIComponent(QUOTA_FALLBACK_NOTICE),
               },
             });
           } catch (gtErr: any) {

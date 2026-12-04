@@ -124,26 +124,63 @@ export function resolveGeminiKey(bodyKey?: string): string {
 // tiếp theo dùng thẳng key học sinh (nếu có) thay vì thử lại key đã hết lượt
 // rồi mới chuyển — tránh mỗi lần đọc đều chậm vì backoff vô ích.
 // Chỉ có tác dụng trong từng instance Vercel (best-effort).
-let geminiServerKeyBlockedUntil = 0;
+// --- Danh sách key máy chủ (luân phiên tự động; thầy cung cấp 3–4 key khác
+// project từ 04/12/2026): đọc từ GEMINI_API_KEYS (các key cách nhau bằng dấu
+// phẩy) + key đơn cũ GEMINI_API_KEY / GOOGLE_TTS_API_KEY để tương thích ngược.
+// Mỗi key thuộc một Google Cloud project khác nhau thì có riêng 10 lượt
+// TTS/ngày — 4 key = 40 lượt/ngày. Key cùng project xài chung một pool nên
+// luân phiên không thêm lượt.
+// Chặn key theo từng key (Map) thay vì một mốc chung: key nào hết lượt (429)
+// thì chỉ key đó bị bỏ qua 60 giây, các key khác vẫn dùng được. TTS và
+// Socratic chặn riêng vì hạn mức chữ và hạn mức giọng đọc tính riêng.
+// Xoay vòng điểm bắt đầu để các key được dùng đều nhau thay vì key đầu luôn
+// cạn trước. Chỉ có tác dụng trong từng instance Vercel (best-effort).
+export function getServerGeminiKeys(): string[] {
+  const fromList = (process.env.GEMINI_API_KEYS || "")
+    .split(",")
+    .map((k) => k.trim())
+    .filter(Boolean);
+  const legacy = [
+    process.env.GEMINI_API_KEY || "",
+    process.env.GOOGLE_TTS_API_KEY || "",
+  ]
+    .map((k) => k.trim())
+    .filter(Boolean);
+  return Array.from(new Set([...fromList, ...legacy]));
+}
+
+const ttsKeyBlockedUntil = new Map<string, number>();
+const socraticKeyBlockedUntil = new Map<string, number>();
+const keyRotation = { tts: 0, socratic: 0 };
+
+function pickServerKeys(kind: "tts" | "socratic"): string[] {
+  const blockedUntil = kind === "tts" ? ttsKeyBlockedUntil : socraticKeyBlockedUntil;
+  const all = getServerGeminiKeys();
+  if (all.length === 0) return [];
+  const now = Date.now();
+  const start = keyRotation[kind] % all.length;
+  keyRotation[kind] += 1;
+  const ordered = [...all.slice(start), ...all.slice(0, start)];
+  return ordered.filter((k) => (blockedUntil.get(k) || 0) <= now);
+}
 
 // --- Thứ tự thử key cho Socratic (đặt ở đây vì file route Next.js không được
 // export helper — export thêm hàm khỏi route sẽ làm tsc lỗi ở .next/types). ---
-// Key máy chủ vừa hết lượt (429): tạm bỏ qua trong 60 giây để các lượt hỏi
-// tiếp theo dùng thẳng key học sinh (nếu có). Chỉ có tác dụng trong từng
+// Key máy chủ vừa hết lượt (429): tạm bỏ qua key đó trong 60 giây để các lượt
+// hỏi tiếp theo dùng thẳng key khác (nếu có). Chỉ có tác dụng trong từng
 // instance Vercel (best-effort).
-let socraticServerKeyBlockedUntil = 0;
 
 export function resolveSocraticKeys(customApiKey?: string): string[] {
-  const serverKey = (process.env.GEMINI_API_KEY || "").trim();
   const keys = [
-    Date.now() < socraticServerKeyBlockedUntil ? "" : serverKey,
+    ...pickServerKeys("socratic"),
     (customApiKey || "").trim(),
   ].filter(Boolean);
   return Array.from(new Set(keys));
 }
 
-export function noteSocraticServerKeyQuotaExhausted() {
-  socraticServerKeyBlockedUntil = Date.now() + 60_000;
+export function noteSocraticServerKeyQuotaExhausted(key?: string) {
+  const target = (key || "").trim() || getServerGeminiKeys()[0] || "";
+  if (target) socraticKeyBlockedUntil.set(target, Date.now() + 60_000);
 }
 
 // Phân loại lỗi Gemini cho Socratic: 429 (hết lượt) hoặc 401/403 (key lỗi) —
@@ -157,9 +194,8 @@ export function isQuotaOrAuthError(err: any): boolean {
 }
 
 export function resolveGeminiKeys(bodyKey?: string): string[] {
-  const serverKey = (process.env.GEMINI_API_KEY || process.env.GOOGLE_TTS_API_KEY || "").trim();
   const keys = [
-    Date.now() < geminiServerKeyBlockedUntil ? "" : serverKey,
+    ...pickServerKeys("tts"),
     bodyKey?.trim() || "",
   ]
     .map((k) => k.trim())
@@ -380,7 +416,7 @@ async function synthesizeGeminiChunk(
 
   for (let keyIdx = 0; keyIdx < keys.length; keyIdx++) {
     const apiKey = keys[keyIdx];
-    const keyLabel = keyIdx === 0 ? "key máy chủ" : "key học sinh";
+    const keyLabel = getServerGeminiKeys().includes(apiKey) ? "key máy chủ" : "key học sinh";
     let lastErrorText = "";
     let lastStatus = 0;
 
@@ -458,11 +494,11 @@ async function synthesizeGeminiChunk(
 
     // Hết lượt hoặc key lỗi: thử key tiếp theo (nếu còn); lỗi khác: dừng ngay.
     if (isGeminiQuotaError(lastError) || isGeminiAuthError(lastError)) {
-      // Key máy chủ hết lượt: chặn 60 giây để lượt sau dùng thẳng key học sinh.
-      const serverKey = (process.env.GEMINI_API_KEY || process.env.GOOGLE_TTS_API_KEY || "").trim();
-      if (serverKey && apiKey === serverKey && isGeminiQuotaError(lastError)) {
-        geminiServerKeyBlockedUntil = Date.now() + 60_000;
-        console.warn("[TTS] Key máy chủ hết lượt miễn phí (429) — tạm bỏ qua key máy chủ trong 60 giây.");
+      // Key này hết lượt: chặn riêng key đó 60 giây (các key khác trong danh
+      // sách vẫn dùng được); lượt sau dùng thẳng key tiếp theo.
+      if (isGeminiQuotaError(lastError) && getServerGeminiKeys().includes(apiKey)) {
+        ttsKeyBlockedUntil.set(apiKey, Date.now() + 60_000);
+        console.warn("[TTS] Key máy chủ hết lượt miễn phí (429) — tạm bỏ qua key này trong 60 giây.");
       }
       if (keyIdx < keys.length - 1) {
         console.warn(

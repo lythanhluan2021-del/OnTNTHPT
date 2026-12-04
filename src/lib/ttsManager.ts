@@ -1144,7 +1144,17 @@ class TTSManager {
       }
       // Server tự chuyển giọng mặc định Edge vì key hết lượt (429): vẫn phát
       // bình thường, chỉ nhắc nhẹ để học sinh biết (kèm nút mở hướng dẫn nạp key).
-      const quotaNotice = res.headers.get("X-TTS-Notice");
+      // Thông báo hết lượt được mã hóa percent-encoding ở header (header
+      // HTTP không chứa được tiếng Việt) — giải mã lại để hiển thị.
+      const quotaNoticeRaw = res.headers.get("X-TTS-Notice");
+      let quotaNotice: string | null = null;
+      if (quotaNoticeRaw) {
+        try {
+          quotaNotice = decodeURIComponent(quotaNoticeRaw);
+        } catch {
+          quotaNotice = quotaNoticeRaw;
+        }
+      }
       const contentType = res.headers.get("content-type") || "";
       if (contentType.includes("application/json")) {
         const data = await res.json();

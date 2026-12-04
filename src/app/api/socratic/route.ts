@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { generateSocraticGuidance, sanitizeTutorResponse } from "@/lib/socraticEngine";
-import { resolveSocraticKeys, noteSocraticServerKeyQuotaExhausted, isQuotaOrAuthError } from "@/lib/geminiTts";
+import { resolveSocraticKeys, noteSocraticServerKeyQuotaExhausted, isQuotaOrAuthError, getServerGeminiKeys } from "@/lib/geminiTts";
 import { Question } from "@/types";
 import { checkRateLimit } from "@/lib/rateLimit";
 
@@ -357,13 +357,12 @@ function streamSocraticResponse(args: {
             }
           }
           if (!done && lastError && isQuotaOrAuthError(lastError)) {
-            const serverKey = (process.env.GEMINI_API_KEY || "").trim();
+            const failedKey = apiKeys[keyIdx] || "";
             if (
-              serverKey !== "" &&
-              apiKeys[keyIdx] === serverKey &&
+              failedKey !== "" &&
               (lastError.status === 429 || (lastError.message || "").includes("429"))
             ) {
-              noteSocraticServerKeyQuotaExhausted();
+              noteSocraticServerKeyQuotaExhausted(failedKey);
             }
           }
         }
@@ -632,15 +631,15 @@ ${isDirectExplanation ? "Hãy trả lời trực tiếp, tối đa 2–3 dòng: 
       } catch (err: any) {
         aiErr = err;
         if (isQuotaOrAuthError(err)) {
-          const serverKey = (process.env.GEMINI_API_KEY || "").trim();
-          const isServerKey = serverKey !== "" && apiKeys[keyIdx] === serverKey;
+          const failedKey = apiKeys[keyIdx] || "";
+          const isServerKey = getServerGeminiKeys().includes(failedKey);
           const isQuota =
             err.status === 429 ||
             (err.message || "").includes("429") ||
             (err.message || "").includes("RESOURCE_EXHAUSTED");
-          if (isServerKey && isQuota) {
-            noteSocraticServerKeyQuotaExhausted();
-            console.warn("[Socratic] Key máy chủ hết lượt miễn phí (429) — tạm bỏ qua key máy chủ trong 60 giây.");
+          if (failedKey !== "" && isQuota) {
+            noteSocraticServerKeyQuotaExhausted(failedKey);
+            console.warn("[Socratic] Key máy chủ hết lượt miễn phí (429) — tạm bỏ qua key này trong 60 giây.");
           }
           if (keyIdx < apiKeys.length - 1) {
             console.warn(
