@@ -483,15 +483,10 @@ export async function POST(req: NextRequest) {
             }
           }
           if (edgeBuffer) {
-            if (serverAudioCache.size > 1000) {
-              const firstKey = serverAudioCache.keys().next().value;
-              if (firstKey) serverAudioCache.delete(firstKey);
-            }
-            serverAudioCache.set(cacheKey, {
-              buffer: edgeBuffer,
-              mimeType: "audio/mpeg",
-              quotaFallback: true,
-            });
+            // KHÔNG lưu giọng dự phòng vào cache (kiểm chứng live 04/12/2026):
+            // mục dự phòng lưu trong L1 sẽ được trả lại ở lần nghe sau kể cả
+            // khi key đã có lượt lại — học sinh mãi nghe giọng máy thay vì
+            // Gemini. Giọng dự phòng (miễn phí, tạo nhanh) cứ tạo mới mỗi lần.
             return new NextResponse(new Uint8Array(edgeBuffer), {
               headers: {
                 "Content-Type": "audio/mpeg",
@@ -505,15 +500,7 @@ export async function POST(req: NextRequest) {
           }
           try {
             const gtBuffer = await fetchGoogleTranslateAudio(text, ttsLang);
-            if (serverAudioCache.size > 1000) {
-              const firstKey = serverAudioCache.keys().next().value;
-              if (firstKey) serverAudioCache.delete(firstKey);
-            }
-            serverAudioCache.set(cacheKey, {
-              buffer: gtBuffer,
-              mimeType: "audio/mpeg",
-              quotaFallback: true,
-            });
+            // KHÔNG lưu giọng dự phòng vào cache (như nhánh Edge ở trên).
             return new NextResponse(new Uint8Array(gtBuffer), {
               headers: {
                 "Content-Type": "audio/mpeg",

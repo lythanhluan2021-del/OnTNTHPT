@@ -1560,7 +1560,13 @@ class TTSManager {
       if (controller.signal.aborted) return;
 
       if (result) {
-        this.audioCache.set(cacheKey, result.url);
+        // Chỉ lưu âm thanh THẬT (Gemini/Edge đúng giọng đã chọn) vào cache
+        // phiên. Âm thanh dự phòng khi hết lượt (quotaNotice) KHÔNG được lưu
+        // dưới khóa giọng Gemini — nếu không nghe lại vẫn ra giọng máy dù
+        // key đã có lượt lại (kiểm chứng live 04/12/2026).
+        if (!result.quotaNotice) {
+          this.audioCache.set(cacheKey, result.url);
+        }
         // Chỉ phát/nhắc khi lần đọc này vẫn là câu hiện tại: học sinh đã
         // chuyển câu khác thì chỉ lưu cache (để bấm nghe lại vẫn có giọng
         // máy chủ), không phát đè lên câu mới.
@@ -1590,6 +1596,13 @@ class TTSManager {
           // Giọng trình duyệt đã đọc: chỉ lưu cache + nhắc nhẹ hết lượt key.
           this.keyNoticeState = result.quotaNotice;
           this.notify();
+        } else if (isCurrent && !result.quotaNotice) {
+          // Âm thanh thật về sau khi giọng trình duyệt đã đọc: xóa bảng nhắc
+          // hết lượt cũ (nếu có) để lần sau không hiện sai.
+          if (this.keyNoticeState !== null) {
+            this.keyNoticeState = null;
+            this.notify();
+          }
         }
       } else if (!instantStarted && this.currentSpeechCacheKey === cacheKey) {
         // Máy chủ lỗi mà cầu chì chưa nổ (hiếm): đọc ngay bằng giọng trình duyệt.
@@ -1701,7 +1714,10 @@ class TTSManager {
       );
 
       if (result) {
-        this.audioCache.set(cacheKey, result.url);
+        // Như speakQuestion: không lưu âm thanh dự phòng khi hết lượt.
+        if (!result.quotaNotice) {
+          this.audioCache.set(cacheKey, result.url);
+        }
         try {
           const preAudio = new Audio(result.url);
           preAudio.preload = "auto";
