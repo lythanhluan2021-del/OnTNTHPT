@@ -157,18 +157,244 @@ export const INITIAL_SUBJECTS: Subject[] = [
     "icon": "Atom",
     "topics": [
       {
-        "id": "ly-dao-dong-dieu-hoa",
-        "name": "Đại cương Dao động điều hòa",
+        "id": "ly-tuan-02-cau-truc-chat-chuyen-the",
+        "name": "Tuần 2: Chủ đề 1: Cấu trúc chất - Sự chuyển thể",
         "subjectId": "vat-ly-12",
-        "chapter": "Chương 1: Dao động cơ",
-        "totalQuestions": 2
+        "chapter": "Chủ đề 1: Vật lí nhiệt (Tuần 2 – 9)",
+        "totalQuestions": 0
       },
       {
-        "id": "ly-con-lac-lo-xo",
-        "name": "Con lắc lò xo và năng lượng",
+        "id": "ly-tuan-03-noi-nang-dinh-luat-1",
+        "name": "Tuần 3: Chủ đề 1: Nội năng - Định luật I nhiệt động lực học",
         "subjectId": "vat-ly-12",
-        "chapter": "Chương 1: Dao động cơ",
-        "totalQuestions": 2
+        "chapter": "Chủ đề 1: Vật lí nhiệt (Tuần 2 – 9)",
+        "totalQuestions": 0
+      },
+      {
+        "id": "ly-tuan-04-thang-nhiet-do-nhiet-ke",
+        "name": "Tuần 4: Chủ đề 1: Thang nhiệt độ - Nhiệt kế và đồ thị trao đổi nhiệt",
+        "subjectId": "vat-ly-12",
+        "chapter": "Chủ đề 1: Vật lí nhiệt (Tuần 2 – 9)",
+        "totalQuestions": 0
+      },
+      {
+        "id": "ly-tuan-05-nhiet-dung-rieng",
+        "name": "Tuần 5: Chủ đề 1: Nhiệt dung riêng - Nhiệt chuyển thể riêng",
+        "subjectId": "vat-ly-12",
+        "chapter": "Chủ đề 1: Vật lí nhiệt (Tuần 2 – 9)",
+        "totalQuestions": 0
+      },
+      {
+        "id": "ly-tuan-06-luyen-dung-sai-1",
+        "name": "Tuần 6: Chủ đề 1: Luyện tập dạng câu Đúng/Sai và Trả lời ngắn",
+        "subjectId": "vat-ly-12",
+        "chapter": "Chủ đề 1: Vật lí nhiệt (Tuần 2 – 9)",
+        "totalQuestions": 0
+      },
+      {
+        "id": "ly-tuan-07-luyen-de-minh-hoa-1",
+        "name": "Tuần 7: Chủ đề 1: Luyện đề minh hoạ (đề rút gọn)",
+        "subjectId": "vat-ly-12",
+        "chapter": "Chủ đề 1: Vật lí nhiệt (Tuần 2 – 9)",
+        "totalQuestions": 0
+      },
+      {
+        "id": "ly-tuan-08-chua-de-cong-thuc",
+        "name": "Tuần 8: Chủ đề 1: Chữa đề - Hệ thống công thức trọng tâm",
+        "subjectId": "vat-ly-12",
+        "chapter": "Chủ đề 1: Vật lí nhiệt (Tuần 2 – 9)",
+        "totalQuestions": 0
+      },
+      {
+        "id": "ly-tuan-09-tong-on-chuong-1",
+        "name": "Tuần 9: Chủ đề 1: Tổng ôn tập Chương I - Vật lí nhiệt",
+        "subjectId": "vat-ly-12",
+        "chapter": "Chủ đề 1: Vật lí nhiệt (Tuần 2 – 9)",
+        "totalQuestions": 0
+      },
+      {
+        "id": "ly-tuan-10-mo-hinh-dong-hoc-phan-tu",
+        "name": "Tuần 10: Chủ đề 2: Mô hình động học phân tử chất khí",
+        "subjectId": "vat-ly-12",
+        "chapter": "Chủ đề 2: Khí lí tưởng (Tuần 10 – 17)",
+        "totalQuestions": 0
+      },
+      {
+        "id": "ly-tuan-11-boyle",
+        "name": "Tuần 11: Chủ đề 2: Định luật Boyle",
+        "subjectId": "vat-ly-12",
+        "chapter": "Chủ đề 2: Khí lí tưởng (Tuần 10 – 17)",
+        "totalQuestions": 0
+      },
+      {
+        "id": "ly-tuan-12-charles",
+        "name": "Tuần 12: Chủ đề 2: Định luật Charles",
+        "subjectId": "vat-ly-12",
+        "chapter": "Chủ đề 2: Khí lí tưởng (Tuần 10 – 17)",
+        "totalQuestions": 0
+      },
+      {
+        "id": "ly-tuan-13-phuong-trinh-trang-thai-khi-li-tuong",
+        "name": "Tuần 13: Chủ đề 2: Phương trình trạng thái khí lí tưởng",
+        "subjectId": "vat-ly-12",
+        "chapter": "Chủ đề 2: Khí lí tưởng (Tuần 10 – 17)",
+        "totalQuestions": 22,
+        "mcCount": 18,
+        "tfCount": 4
+      },
+      {
+        "id": "ly-tuan-14-ap-suat-dong-nang-phan-tu",
+        "name": "Tuần 14: Chủ đề 2: Áp suất khí và động năng phân tử",
+        "subjectId": "vat-ly-12",
+        "chapter": "Chủ đề 2: Khí lí tưởng (Tuần 10 – 17)",
+        "totalQuestions": 0
+      },
+      {
+        "id": "ly-tuan-15-luyen-dung-sai-2",
+        "name": "Tuần 15: Chủ đề 2: Luyện tập dạng câu Đúng/Sai và Trả lời ngắn",
+        "subjectId": "vat-ly-12",
+        "chapter": "Chủ đề 2: Khí lí tưởng (Tuần 10 – 17)",
+        "totalQuestions": 0
+      },
+      {
+        "id": "ly-tuan-16-luyen-de-minh-hoa-2",
+        "name": "Tuần 16: Chủ đề 2: Luyện đề minh hoạ (đề rút gọn)",
+        "subjectId": "vat-ly-12",
+        "chapter": "Chủ đề 2: Khí lí tưởng (Tuần 10 – 17)",
+        "totalQuestions": 0
+      },
+      {
+        "id": "ly-tuan-17-tu-truong-tong-on-1-2",
+        "name": "Tuần 17: Chủ đề 2: Khái niệm Từ trường - Tổng ôn Chương I, II",
+        "subjectId": "vat-ly-12",
+        "chapter": "Chủ đề 2: Khí lí tưởng (Tuần 10 – 17)",
+        "totalQuestions": 0
+      },
+      {
+        "id": "ly-tuan-19-luc-tu-cam-ung-tu",
+        "name": "Tuần 19: Chủ đề 3: Lực từ - Cảm ứng từ",
+        "subjectId": "vat-ly-12",
+        "chapter": "Chủ đề 3: Từ trường (Tuần 19 – 23)",
+        "totalQuestions": 0
+      },
+      {
+        "id": "ly-tuan-20-tu-thong-cam-ung-dien-tu",
+        "name": "Tuần 20: Chủ đề 3: Từ thông - Hiện tượng cảm ứng điện từ",
+        "subjectId": "vat-ly-12",
+        "chapter": "Chủ đề 3: Từ trường (Tuần 19 – 23)",
+        "totalQuestions": 0
+      },
+      {
+        "id": "ly-tuan-21-may-phat-dien-xoay-chieu",
+        "name": "Tuần 21: Chủ đề 3: Máy phát điện xoay chiều",
+        "subjectId": "vat-ly-12",
+        "chapter": "Chủ đề 3: Từ trường (Tuần 19 – 23)",
+        "totalQuestions": 0
+      },
+      {
+        "id": "ly-tuan-22-ung-dung-cam-ung-dien-tu",
+        "name": "Tuần 22: Chủ đề 3: Ứng dụng cảm ứng điện từ trong đời sống - kĩ thuật",
+        "subjectId": "vat-ly-12",
+        "chapter": "Chủ đề 3: Từ trường (Tuần 19 – 23)",
+        "totalQuestions": 0
+      },
+      {
+        "id": "ly-tuan-23-dien-tu-truong-song-dien-tu",
+        "name": "Tuần 23: Chủ đề 3: Điện từ trường - Sóng điện từ - Luyện đề",
+        "subjectId": "vat-ly-12",
+        "chapter": "Chủ đề 3: Từ trường (Tuần 19 – 23)",
+        "totalQuestions": 0
+      },
+      {
+        "id": "ly-tuan-24-luyen-tap-tong-hop-tu-truong",
+        "name": "Tuần 24: Chủ đề 4: Luyện tập tổng hợp Từ trường",
+        "subjectId": "vat-ly-12",
+        "chapter": "Chủ đề 4: Luyện tập tổng hợp Từ trường (Tuần 24 – 26)",
+        "totalQuestions": 0
+      },
+      {
+        "id": "ly-tuan-25-luyen-de-lien-chu-de-1",
+        "name": "Tuần 25: Chủ đề 4: Luyện đề tổng hợp liên chủ đề số 1 (Nhiệt - Khí - Từ trường)",
+        "subjectId": "vat-ly-12",
+        "chapter": "Chủ đề 4: Luyện tập tổng hợp Từ trường (Tuần 24 – 26)",
+        "totalQuestions": 0
+      },
+      {
+        "id": "ly-tuan-26-tong-on-chuong-3",
+        "name": "Tuần 26: Chủ đề 4: Tổng ôn tập Chương III - Từ trường",
+        "subjectId": "vat-ly-12",
+        "chapter": "Chủ đề 4: Luyện tập tổng hợp Từ trường (Tuần 24 – 26)",
+        "totalQuestions": 0
+      },
+      {
+        "id": "ly-tuan-27-cau-truc-hat-nhan",
+        "name": "Tuần 27: Chủ đề 5: Cấu trúc hạt nhân nguyên tử",
+        "subjectId": "vat-ly-12",
+        "chapter": "Chủ đề 5: Vật lí hạt nhân (Tuần 27 – 30)",
+        "totalQuestions": 0
+      },
+      {
+        "id": "ly-tuan-28-he-thuc-e-mc2",
+        "name": "Tuần 28: Chủ đề 5: Hệ thức E = mc² - Năng lượng liên kết hạt nhân",
+        "subjectId": "vat-ly-12",
+        "chapter": "Chủ đề 5: Vật lí hạt nhân (Tuần 27 – 30)",
+        "totalQuestions": 0
+      },
+      {
+        "id": "ly-tuan-29-nang-luong-lien-ket-rieng",
+        "name": "Tuần 29: Chủ đề 5: Năng lượng liên kết riêng - Độ bền vững hạt nhân",
+        "subjectId": "vat-ly-12",
+        "chapter": "Chủ đề 5: Vật lí hạt nhân (Tuần 27 – 30)",
+        "totalQuestions": 0
+      },
+      {
+        "id": "ly-tuan-30-luyen-dung-sai-5",
+        "name": "Tuần 30: Chủ đề 5: Luyện tập dạng câu Đúng/Sai, Trả lời ngắn",
+        "subjectId": "vat-ly-12",
+        "chapter": "Chủ đề 5: Vật lí hạt nhân (Tuần 27 – 30)",
+        "totalQuestions": 0
+      },
+      {
+        "id": "ly-tuan-31-phong-xa-chu-ki-ban-ra",
+        "name": "Tuần 31: Chủ đề 6: Hiện tượng phóng xạ - Độ phóng xạ, chu kì bán rã",
+        "subjectId": "vat-ly-12",
+        "chapter": "Chủ đề 6: Phóng xạ và công nghiệp hạt nhân (Tuần 31 – 33)",
+        "totalQuestions": 0
+      },
+      {
+        "id": "ly-tuan-32-dinh-luat-phong-xa",
+        "name": "Tuần 32: Chủ đề 6: Định luật phóng xạ - Tính chất các tia phóng xạ",
+        "subjectId": "vat-ly-12",
+        "chapter": "Chủ đề 6: Phóng xạ và công nghiệp hạt nhân (Tuần 31 – 33)",
+        "totalQuestions": 0
+      },
+      {
+        "id": "ly-tuan-33-cong-nghiep-hat-nhan",
+        "name": "Tuần 33: Chủ đề 6: Công nghiệp hạt nhân - An toàn phóng xạ - Luyện đề",
+        "subjectId": "vat-ly-12",
+        "chapter": "Chủ đề 6: Phóng xạ và công nghiệp hạt nhân (Tuần 31 – 33)",
+        "totalQuestions": 0
+      },
+      {
+        "id": "ly-tuan-34-luyen-de-lien-chu-de-2",
+        "name": "Tuần 34: Luyện đề tổng hợp liên chủ đề số 2 (toàn chương trình) - Tổng ôn Chương IV",
+        "subjectId": "vat-ly-12",
+        "chapter": "Luyện đề tổng hợp toàn chương trình (Tuần 34, 36 – 37)",
+        "totalQuestions": 0
+      },
+      {
+        "id": "ly-tuan-36-luyen-de-thi-thu-3",
+        "name": "Tuần 36: Luyện đề thi thử tổng hợp toàn chương trình (đề thi thử số 3)",
+        "subjectId": "vat-ly-12",
+        "chapter": "Luyện đề tổng hợp toàn chương trình (Tuần 34, 36 – 37)",
+        "totalQuestions": 0
+      },
+      {
+        "id": "ly-tuan-37-tong-on-de-thi-thu-4",
+        "name": "Tuần 37: Tổng ôn: Giải đề thi thử số 4 và chiến thuật làm bài",
+        "subjectId": "vat-ly-12",
+        "chapter": "Luyện đề tổng hợp toàn chương trình (Tuần 34, 36 – 37)",
+        "totalQuestions": 0
       }
     ]
   },
@@ -39816,6 +40042,822 @@ export const INITIAL_QUESTIONS: Question[] = [
     "sourceDocId": "194sTkPkdn29NAle3x3ScPFIcT4JZf2mk",
     "sourceDocTitle": "CD3-Một số thiết bị Mạng thông dụng.docx (Google Drive)",
     "id": "Q-TIN-CD3-TF-191"
+  },
+  {
+    "id": "Q-LY-T13-MC-01",
+    "subjectId": "vat-ly-12",
+    "topicId": "ly-tuan-13-phuong-trinh-trang-thai-khi-li-tuong",
+    "topicName": "Tuần 13: Phương trình trạng thái khí lí tưởng",
+    "chapterName": "Chủ đề 2: Khí lí tưởng (Tuần 10 – 17)",
+    "difficulty": "NhanBiet",
+    "type": "multiple_choice",
+    "content": "Nhận định nào sau đây là đúng khi nói về lực tương tác giữa các phân tử ở thể khí?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Lực liên kết giữa các phân tử ở thể khí chỉ có lực đẩy, không có lực hút."
+      },
+      {
+        "id": "B",
+        "content": "Lực liên kết giữa các phân tử ở thể khí rất yếu vì khoảng cách giữa các phân tử khí rất lớn so với ở thể lỏng và thể rắn."
+      },
+      {
+        "id": "C",
+        "content": "Lực liên kết giữa các phân tử ở thể khí rất mạnh vì các phân tử khí luôn chuyển động hỗn loạn với tốc độ lớn."
+      },
+      {
+        "id": "D",
+        "content": "Lực liên kết giữa các phân tử ở thể khí chỉ có lực hút, không có lực đẩy."
+      }
+    ],
+    "correctAnswer": "B",
+    "hints": {
+      "level1_concept": "Nhớ lại mô hình cấu trúc chất: khoảng cách giữa các phân tử ở thể khí so với thể lỏng và thể rắn như thế nào?",
+      "level2_formula": "Lực tương tác giữa các phân tử phụ thuộc vào khoảng cách giữa chúng — khoảng cách càng lớn thì lực càng yếu.",
+      "level3_steps": "Đối chiếu 4 phương án: phương án nào nói đúng về độ lớn của lực liên kết ở thể khí và nguyên nhân của nó?"
+    },
+    "explanation": "Ở thể khí, khoảng cách giữa các phân tử rất lớn so với thể lỏng và thể rắn nên lực liên kết giữa chúng rất yếu. Đáp án B.",
+    "sourceDocTitle": "TUẦN 13 - AZOTA.docx (Google Drive)"
+  },
+  {
+    "id": "Q-LY-T13-MC-02",
+    "subjectId": "vat-ly-12",
+    "topicId": "ly-tuan-13-phuong-trinh-trang-thai-khi-li-tuong",
+    "topicName": "Tuần 13: Phương trình trạng thái khí lí tưởng",
+    "chapterName": "Chủ đề 2: Khí lí tưởng (Tuần 10 – 17)",
+    "difficulty": "NhanBiet",
+    "type": "multiple_choice",
+    "content": "Theo mô hình động học phân tử chất khí, áp suất mà chất khí tác dụng lên thành bình chứa có nguyên nhân chủ yếu là do",
+    "options": [
+      {
+        "id": "A",
+        "content": "các phân tử khí đứng yên và đẩy nhau, tạo ra lực ép lên thành bình."
+      },
+      {
+        "id": "B",
+        "content": "lực liên kết giữa các phân tử khí và các phân tử cấu tạo nên thành bình rất mạnh."
+      },
+      {
+        "id": "C",
+        "content": "lực hút Trái Đất tác dụng lên các phân tử khí làm chúng đè nặng lên thành bình."
+      },
+      {
+        "id": "D",
+        "content": "các phân tử khí chuyển động hỗn loạn, va chạm với thành bình và tác dụng lực lên thành bình."
+      }
+    ],
+    "correctAnswer": "D",
+    "hints": {
+      "level1_concept": "Áp suất của khí lên thành bình do đâu mà có?",
+      "level2_formula": "Theo mô hình động học phân tử, các phân tử khí chuyển động hỗn loạn và liên tục va chạm với thành bình.",
+      "level3_steps": "Phương án nào mô tả đúng cơ chế tạo ra áp suất: chuyển động hỗn loạn + va chạm với thành bình?"
+    },
+    "explanation": "Áp suất khí tác dụng lên thành bình là do các phân tử khí chuyển động hỗn loạn, va chạm với thành bình và tác dụng lực lên thành bình. Đáp án D.",
+    "sourceDocTitle": "TUẦN 13 - AZOTA.docx (Google Drive)"
+  },
+  {
+    "id": "Q-LY-T13-MC-03",
+    "subjectId": "vat-ly-12",
+    "topicId": "ly-tuan-13-phuong-trinh-trang-thai-khi-li-tuong",
+    "topicName": "Tuần 13: Phương trình trạng thái khí lí tưởng",
+    "chapterName": "Chủ đề 2: Khí lí tưởng (Tuần 10 – 17)",
+    "difficulty": "NhanBiet",
+    "type": "multiple_choice",
+    "content": "Trong mô hình khí lí tưởng, các phân tử khí được coi là các chất điểm nghĩa là chúng",
+    "options": [
+      {
+        "id": "A",
+        "content": "có khối lượng nhưng kích thước có thể bỏ qua so với khoảng cách giữa chúng."
+      },
+      {
+        "id": "B",
+        "content": "không có khối lượng và kích thước vô cùng nhỏ."
+      },
+      {
+        "id": "C",
+        "content": "có khối lượng và kích thước bằng không."
+      },
+      {
+        "id": "D",
+        "content": "có kích thước rất lớn nhưng khối lượng rất nhỏ."
+      }
+    ],
+    "correctAnswer": "A",
+    "hints": {
+      "level1_concept": "Trong mô hình khí lí tưởng, các phân tử được coi là các chất điểm — chất điểm nghĩa là gì?",
+      "level2_formula": "Chất điểm là vật có khối lượng nhưng kích thước có thể bỏ qua so với khoảng cách giữa các vật.",
+      "level3_steps": "Phương án nào vừa giữ khối lượng, vừa bỏ qua kích thước?"
+    },
+    "explanation": "Trong mô hình khí lí tưởng, các phân tử được coi là các chất điểm: có khối lượng nhưng kích thước có thể bỏ qua so với khoảng cách giữa chúng. Đáp án A.",
+    "sourceDocTitle": "TUẦN 13 - AZOTA.docx (Google Drive)"
+  },
+  {
+    "id": "Q-LY-T13-MC-04",
+    "subjectId": "vat-ly-12",
+    "topicId": "ly-tuan-13-phuong-trinh-trang-thai-khi-li-tuong",
+    "topicName": "Tuần 13: Phương trình trạng thái khí lí tưởng",
+    "chapterName": "Chủ đề 2: Khí lí tưởng (Tuần 10 – 17)",
+    "difficulty": "NhanBiet",
+    "type": "multiple_choice",
+    "content": "Phát biểu nào sau đây là đúng về tương tác giữa các phân tử khí lí tưởng?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Các phân tử khí không bao giờ va chạm với nhau mà chỉ va chạm với thành bình."
+      },
+      {
+        "id": "B",
+        "content": "Các phân tử khí chỉ tương tác với nhau khi khoảng cách giữa chúng rất lớn."
+      },
+      {
+        "id": "C",
+        "content": "Các phân tử khí không tương tác với nhau khi chưa va chạm, chỉ tương tác khi va chạm."
+      },
+      {
+        "id": "D",
+        "content": "Các phân tử khí luôn tương tác với nhau bằng lực hút rất mạnh ở mọi khoảng cách."
+      }
+    ],
+    "correctAnswer": "C",
+    "hints": {
+      "level1_concept": "Khí lí tưởng có một giả thiết quan trọng về tương tác giữa các phân tử — đó là gì?",
+      "level2_formula": "Ngoài lúc va chạm, các phân tử khí lí tưởng được coi là không tương tác với nhau.",
+      "level3_steps": "Phương án nào nói đúng: chỉ tương tác khi va chạm, còn bình thường thì không tương tác?"
+    },
+    "explanation": "Theo mô hình khí lí tưởng, các phân tử không tương tác với nhau khi chưa va chạm, chỉ tương tác khi va chạm. Đáp án C.",
+    "sourceDocTitle": "TUẦN 13 - AZOTA.docx (Google Drive)"
+  },
+  {
+    "id": "Q-LY-T13-MC-05",
+    "subjectId": "vat-ly-12",
+    "topicId": "ly-tuan-13-phuong-trinh-trang-thai-khi-li-tuong",
+    "topicName": "Tuần 13: Phương trình trạng thái khí lí tưởng",
+    "chapterName": "Chủ đề 2: Khí lí tưởng (Tuần 10 – 17)",
+    "difficulty": "NhanBiet",
+    "type": "multiple_choice",
+    "content": "Phát biểu nào sau đây là không đúng khi so sánh chất khí với chất rắn và chất lỏng?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Khoảng cách giữa các phân tử chất khí lớn hơn chất lỏng và chất rắn."
+      },
+      {
+        "id": "B",
+        "content": "Lực tương tác giữa các phân tử chất khí mạnh hơn chất lỏng và chất rắn."
+      },
+      {
+        "id": "C",
+        "content": "Chất khí không có hình dạng xác định còn chất rắn có hình dạng xác định."
+      },
+      {
+        "id": "D",
+        "content": "Chất khí dễ nén hơn chất lỏng và chất rắn."
+      }
+    ],
+    "correctAnswer": "B",
+    "hints": {
+      "level1_concept": "Câu hỏi tìm phát biểu KHÔNG đúng — đọc kỹ từng phương án.",
+      "level2_formula": "So sánh lực tương tác giữa các phân tử ở thể khí với thể lỏng và thể rắn.",
+      "level3_steps": "Phương án nào đảo ngược sự thật về độ mạnh của lực liên kết ở thể khí?"
+    },
+    "explanation": "Lực tương tác giữa các phân tử khí yếu hơn nhiều so với chất lỏng và chất rắn (do khoảng cách lớn). Phát biểu B là không đúng. Đáp án B.",
+    "sourceDocTitle": "TUẦN 13 - AZOTA.docx (Google Drive)"
+  },
+  {
+    "id": "Q-LY-T13-MC-06",
+    "subjectId": "vat-ly-12",
+    "topicId": "ly-tuan-13-phuong-trinh-trang-thai-khi-li-tuong",
+    "topicName": "Tuần 13: Phương trình trạng thái khí lí tưởng",
+    "chapterName": "Chủ đề 2: Khí lí tưởng (Tuần 10 – 17)",
+    "difficulty": "NhanBiet",
+    "type": "multiple_choice",
+    "content": "Khi nói về một lượng khí xác định, đại lượng nào sau đây không phải là thông số trạng thái của lượng khí đó?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Nhiệt độ tuyệt đối của lượng khí."
+      },
+      {
+        "id": "B",
+        "content": "Khối lượng của lượng khí."
+      },
+      {
+        "id": "C",
+        "content": "Áp suất của lượng khí."
+      },
+      {
+        "id": "D",
+        "content": "Thể tích của lượng khí."
+      }
+    ],
+    "correctAnswer": "B",
+    "hints": {
+      "level1_concept": "Ba thông số trạng thái của một lượng khí xác định là gì?",
+      "level2_formula": "Áp suất, thể tích và nhiệt độ tuyệt đối là ba thông số trạng thái; khối lượng là đại lượng xác định lượng khí, không phải thông số trạng thái.",
+      "level3_steps": "Phương án nào không nằm trong bộ ba thông số trạng thái (p, V, T)?"
+    },
+    "explanation": "Ba thông số trạng thái của một lượng khí xác định là áp suất, thể tích và nhiệt độ tuyệt đối. Khối lượng không phải là thông số trạng thái. Đáp án B.",
+    "sourceDocTitle": "TUẦN 13 - AZOTA.docx (Google Drive)"
+  },
+  {
+    "id": "Q-LY-T13-MC-07",
+    "subjectId": "vat-ly-12",
+    "topicId": "ly-tuan-13-phuong-trinh-trang-thai-khi-li-tuong",
+    "topicName": "Tuần 13: Phương trình trạng thái khí lí tưởng",
+    "chapterName": "Chủ đề 2: Khí lí tưởng (Tuần 10 – 17)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "Trong quá trình đẳng nhiệt của một lượng khí xác định, mối quan hệ giữa áp suất p và thể tích V tuân theo định luật Boyle là",
+    "options": [
+      {
+        "id": "A",
+        "content": "áp suất không phụ thuộc vào thể tích."
+      },
+      {
+        "id": "B",
+        "content": "áp suất tỉ lệ thuận với thể tích."
+      },
+      {
+        "id": "C",
+        "content": "áp suất tỉ lệ nghịch với thể tích."
+      },
+      {
+        "id": "D",
+        "content": "áp suất tỉ lệ thuận với bình phương thể tích."
+      }
+    ],
+    "correctAnswer": "C",
+    "hints": {
+      "level1_concept": "Định luật Boyle phát biểu mối quan hệ giữa áp suất và thể tích như thế nào trong quá trình đẳng nhiệt?",
+      "level2_formula": "Khi thể tích tăng thì áp suất giảm và ngược lại — đó là tỉ lệ nghịch.",
+      "level3_steps": "Phương án nào nói đúng: áp suất tỉ lệ nghịch với thể tích?"
+    },
+    "explanation": "Theo định luật Boyle, trong quá trình đẳng nhiệt của một lượng khí xác định, áp suất tỉ lệ nghịch với thể tích. Đáp án C.",
+    "sourceDocTitle": "TUẦN 13 - AZOTA.docx (Google Drive)"
+  },
+  {
+    "id": "Q-LY-T13-MC-08",
+    "subjectId": "vat-ly-12",
+    "topicId": "ly-tuan-13-phuong-trinh-trang-thai-khi-li-tuong",
+    "topicName": "Tuần 13: Phương trình trạng thái khí lí tưởng",
+    "chapterName": "Chủ đề 2: Khí lí tưởng (Tuần 10 – 17)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "Khi nén một khối lượng khí xác định ở nhiệt độ không đổi, nếu thể tích của khí giảm đi 2 lần thì áp suất của khí sẽ thay đổi như thế nào?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Giảm đi 2 lần."
+      },
+      {
+        "id": "B",
+        "content": "Tăng lên 2 lần."
+      },
+      {
+        "id": "C",
+        "content": "Không thay đổi."
+      },
+      {
+        "id": "D",
+        "content": "Tăng lên 4 lần."
+      }
+    ],
+    "correctAnswer": "B",
+    "hints": {
+      "level1_concept": "Dùng định luật Boyle: pV = hằng số khi nhiệt độ không đổi.",
+      "level2_formula": "Thể tích giảm 2 lần thì áp suất thay đổi ngược lại bao nhiêu lần?",
+      "level3_steps": "p₂ = p₁ × V₁/V₂ = p₁ × 2 — áp suất tăng lên 2 lần."
+    },
+    "explanation": "Theo định luật Boyle, p₁V₁ = p₂V₂ nên khi V giảm 2 lần thì p tăng 2 lần. Đáp án B.",
+    "sourceDocTitle": "TUẦN 13 - AZOTA.docx (Google Drive)"
+  },
+  {
+    "id": "Q-LY-T13-MC-09",
+    "subjectId": "vat-ly-12",
+    "topicId": "ly-tuan-13-phuong-trinh-trang-thai-khi-li-tuong",
+    "topicName": "Tuần 13: Phương trình trạng thái khí lí tưởng",
+    "chapterName": "Chủ đề 2: Khí lí tưởng (Tuần 10 – 17)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "Hệ thức nào sau đây không biểu diễn đúng mối quan hệ giữa áp suất p và thể tích V của một khối khí xác định trong quá trình đẳng nhiệt?",
+    "options": [
+      {
+        "id": "A",
+        "content": "$p \\sim V$"
+      },
+      {
+        "id": "B",
+        "content": "$V \\sim \\frac{1}{p}$"
+      },
+      {
+        "id": "C",
+        "content": "$p \\sim \\frac{1}{V}$"
+      },
+      {
+        "id": "D",
+        "content": "$pV$ = hằng số"
+      }
+    ],
+    "correctAnswer": "A",
+    "hints": {
+      "level1_concept": "Câu hỏi tìm hệ thức KHÔNG đúng — trong quá trình đẳng nhiệt, p và V có quan hệ gì?",
+      "level2_formula": "Định luật Boyle: pV = hằng số, tức là p tỉ lệ nghịch với V (p ∼ 1/V).",
+      "level3_steps": "Phương án nào viết p tỉ lệ thuận với V — trái với định luật Boyle?"
+    },
+    "explanation": "Trong quá trình đẳng nhiệt, pV = hằng số nên p tỉ lệ nghịch với V (p ∼ 1/V). Hệ thức p ∼ V là không đúng. Đáp án A.",
+    "sourceDocTitle": "TUẦN 13 - AZOTA.docx (Google Drive)"
+  },
+  {
+    "id": "Q-LY-T13-MC-10",
+    "subjectId": "vat-ly-12",
+    "topicId": "ly-tuan-13-phuong-trinh-trang-thai-khi-li-tuong",
+    "topicName": "Tuần 13: Phương trình trạng thái khí lí tưởng",
+    "chapterName": "Chủ đề 2: Khí lí tưởng (Tuần 10 – 17)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "Một khối khí xác định có thể tích 4 lít ở áp suất $10^{5}$ Pa. Nếu nén đẳng nhiệt khối khí này đến thể tích 2 lít thì áp suất của khối khí lúc này là bao nhiêu?",
+    "options": [
+      {
+        "id": "A",
+        "content": "$4 \\cdot 10^{5}$ Pa"
+      },
+      {
+        "id": "B",
+        "content": "$1,5 \\cdot 10^{5}$ Pa"
+      },
+      {
+        "id": "C",
+        "content": "$0,5 \\cdot 10^{5}$ Pa"
+      },
+      {
+        "id": "D",
+        "content": "$2 \\cdot 10^{5}$ Pa"
+      }
+    ],
+    "correctAnswer": "D",
+    "hints": {
+      "level1_concept": "Dùng định luật Boyle: p₁V₁ = p₂V₂.",
+      "level2_formula": "p₂ = p₁ × V₁/V₂ — thay số: 10⁵ × 4/2.",
+      "level3_steps": "Tính ra p₂ = 2×10⁵ Pa — đối chiếu với 4 phương án."
+    },
+    "explanation": "p₂ = p₁V₁/V₂ = 10⁵ × 4/2 = 2×10⁵ Pa. Đáp án D.",
+    "sourceDocTitle": "TUẦN 13 - AZOTA.docx (Google Drive)"
+  },
+  {
+    "id": "Q-LY-T13-MC-11",
+    "subjectId": "vat-ly-12",
+    "topicId": "ly-tuan-13-phuong-trinh-trang-thai-khi-li-tuong",
+    "topicName": "Tuần 13: Phương trình trạng thái khí lí tưởng",
+    "chapterName": "Chủ đề 2: Khí lí tưởng (Tuần 10 – 17)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "Trong hệ tọa độ (V, t) với t là nhiệt độ Celsius, đường đẳng áp của một khối lượng khí xác định có đặc điểm nào sau đây?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Là đường thẳng không đi qua gốc tọa độ, nếu kéo dài sẽ cắt trục hoành tại −273°C."
+      },
+      {
+        "id": "B",
+        "content": "Là đường thẳng song song với trục hoành Ot."
+      },
+      {
+        "id": "C",
+        "content": "Là đường hyperbol nhận hai trục tọa độ làm tiệm cận."
+      },
+      {
+        "id": "D",
+        "content": "Là đường thẳng đi qua gốc tọa độ O."
+      }
+    ],
+    "correctAnswer": "A",
+    "hints": {
+      "level1_concept": "Trong hệ tọa độ (V, t) với t là nhiệt độ Celsius, phương trình đường đẳng áp có dạng V = V₀(1 + t/273).",
+      "level2_formula": "Đường thẳng này có đi qua gốc tọa độ không? Khi V = 0 thì t bằng bao nhiêu?",
+      "level3_steps": "V = 0 khi t = −273°C — đường thẳng cắt trục hoành tại −273°C và không đi qua gốc tọa độ."
+    },
+    "explanation": "Đường đẳng áp trong hệ (V, t) là đường thẳng V = V₀(1 + t/273), không đi qua gốc tọa độ; kéo dài cắt trục hoành tại t = −273°C. Đáp án A.",
+    "sourceDocTitle": "TUẦN 13 - AZOTA.docx (Google Drive)"
+  },
+  {
+    "id": "Q-LY-T13-MC-12",
+    "subjectId": "vat-ly-12",
+    "topicId": "ly-tuan-13-phuong-trinh-trang-thai-khi-li-tuong",
+    "topicName": "Tuần 13: Phương trình trạng thái khí lí tưởng",
+    "chapterName": "Chủ đề 2: Khí lí tưởng (Tuần 10 – 17)",
+    "difficulty": "NhanBiet",
+    "type": "multiple_choice",
+    "content": "Các định luật chất khí như định luật Boyle và định luật Charles nghiệm đúng chính xác nhất đối với mô hình chất khí nào sau đây?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Mọi chất khí thực ở điều kiện bất kì."
+      },
+      {
+        "id": "B",
+        "content": "Khí lí tưởng."
+      },
+      {
+        "id": "C",
+        "content": "Khí thực ở áp suất rất cao."
+      },
+      {
+        "id": "D",
+        "content": "Khí thực ở nhiệt độ rất thấp."
+      }
+    ],
+    "correctAnswer": "B",
+    "hints": {
+      "level1_concept": "Định luật Boyle và định luật Charles là các định luật của mô hình khí nào?",
+      "level2_formula": "Các định luật chất khí nghiệm đúng chính xác đối với khí lí tưởng; khí thực chỉ gần đúng ở áp suất thấp và nhiệt độ cao.",
+      "level3_steps": "Phương án nào nêu đúng mô hình khí lí tưởng?"
+    },
+    "explanation": "Các định luật chất khí nghiệm đúng chính xác nhất đối với mô hình khí lí tưởng. Đáp án B.",
+    "sourceDocTitle": "TUẦN 13 - AZOTA.docx (Google Drive)"
+  },
+  {
+    "id": "Q-LY-T13-MC-13",
+    "subjectId": "vat-ly-12",
+    "topicId": "ly-tuan-13-phuong-trinh-trang-thai-khi-li-tuong",
+    "topicName": "Tuần 13: Phương trình trạng thái khí lí tưởng",
+    "chapterName": "Chủ đề 2: Khí lí tưởng (Tuần 10 – 17)",
+    "difficulty": "VanDung",
+    "type": "multiple_choice",
+    "content": "Cho đồ thị biểu diễn hai đường đẳng áp của cùng một khối lượng khí lí tưởng xác định trong hệ tọa độ (V, T) như hình vẽ: Mối quan hệ giữa áp suất $p_{1}$ và $p_{2}$ là gì?",
+    "options": [
+      {
+        "id": "A",
+        "content": "$p_{1} > p_{2}$."
+      },
+      {
+        "id": "B",
+        "content": "$p_{1} = p_{2}$."
+      },
+      {
+        "id": "C",
+        "content": "$p_{1} < p_{2}$."
+      },
+      {
+        "id": "D",
+        "content": "$p_{1} = 2p_{2}$."
+      }
+    ],
+    "correctAnswer": "A",
+    "hints": {
+      "level1_concept": "Trên đồ thị (V, T), đường đẳng áp có dạng V = (nR/p)·T — hệ số góc của đường thẳng bằng nR/p.",
+      "level2_formula": "Đường nào dốc hơn thì hệ số góc lớn hơn, tức là áp suất nhỏ hơn.",
+      "level3_steps": "Đường (p₂) dốc hơn đường (p₁) nên p₂ < p₁."
+    },
+    "explanation": "Đường đẳng áp trong hệ (V, T) là đường thẳng qua gốc tọa độ với hệ số góc nR/p. Đường (p₂) dốc hơn nên p₂ nhỏ hơn p₁, tức là p₁ > p₂. Đáp án A.",
+    "sourceDocTitle": "TUẦN 13 - AZOTA.docx (Google Drive)",
+    "images": [
+      {
+        "src": "/images/ly-tuan-13/cau-13-do-thi-dang-ap.png",
+        "alt": "Đồ thị hai đường đẳng áp (p₁), (p₂) trong hệ tọa độ (V, T)"
+      }
+    ]
+  },
+  {
+    "id": "Q-LY-T13-MC-14",
+    "subjectId": "vat-ly-12",
+    "topicId": "ly-tuan-13-phuong-trinh-trang-thai-khi-li-tuong",
+    "topicName": "Tuần 13: Phương trình trạng thái khí lí tưởng",
+    "chapterName": "Chủ đề 2: Khí lí tưởng (Tuần 10 – 17)",
+    "difficulty": "VanDung",
+    "type": "multiple_choice",
+    "content": "Cho đồ thị biểu diễn chu trình biến đổi trạng thái của một khối khí lí tưởng xác định trong hệ tọa độ (V, T) như hình vẽ: Quá trình nào sau đây là quá trình đẳng áp?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Quá trình 3 → 1."
+      },
+      {
+        "id": "B",
+        "content": "Không có quá trình nào là đẳng áp."
+      },
+      {
+        "id": "C",
+        "content": "Quá trình 1 → 2."
+      },
+      {
+        "id": "D",
+        "content": "Quá trình 2 → 3."
+      }
+    ],
+    "correctAnswer": "C",
+    "hints": {
+      "level1_concept": "Trong hệ tọa độ (V, T), quá trình đẳng áp (p = const) có đồ thị là đường thẳng đi qua gốc tọa độ.",
+      "level2_formula": "Nhìn chu trình: đoạn nào là đường thẳng hướng về gốc tọa độ?",
+      "level3_steps": "Đoạn 1→2 nằm trên đường thẳng kéo dài đi qua gốc tọa độ — đó là quá trình đẳng áp; 2→3 là đẳng tích, 3→1 là đẳng nhiệt."
+    },
+    "explanation": "Trong hệ (V, T), đường đẳng áp là đường thẳng đi qua gốc tọa độ. Đoạn 1→2 thỏa mãn điều này. Đáp án C.",
+    "sourceDocTitle": "TUẦN 13 - AZOTA.docx (Google Drive)",
+    "images": [
+      {
+        "src": "/images/ly-tuan-13/cau-14-chu-trinh.png",
+        "alt": "Chu trình biến đổi trạng thái 1 → 2 → 3 → 1 trong hệ tọa độ (V, T)"
+      }
+    ]
+  },
+  {
+    "id": "Q-LY-T13-MC-15",
+    "subjectId": "vat-ly-12",
+    "topicId": "ly-tuan-13-phuong-trinh-trang-thai-khi-li-tuong",
+    "topicName": "Tuần 13: Phương trình trạng thái khí lí tưởng",
+    "chapterName": "Chủ đề 2: Khí lí tưởng (Tuần 10 – 17)",
+    "difficulty": "VanDung",
+    "type": "multiple_choice",
+    "content": "Đồ thị nào sau đây không biểu diễn quá trình đẳng áp của một khối lượng khí lí tưởng xác định?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Đường thẳng song song với trục hoành trong hệ tọa độ (p, T)."
+      },
+      {
+        "id": "B",
+        "content": "Đường thẳng song song với trục hoành trong hệ tọa độ (p, V)."
+      },
+      {
+        "id": "C",
+        "content": "Đường thẳng có đường kéo dài đi qua gốc tọa độ trong hệ tọa độ (V, T)."
+      },
+      {
+        "id": "D",
+        "content": "Đường thẳng đi qua gốc tọa độ trong hệ tọa độ (p, T)."
+      }
+    ],
+    "correctAnswer": "D",
+    "hints": {
+      "level1_concept": "Câu hỏi tìm đồ thị KHÔNG biểu diễn quá trình đẳng áp.",
+      "level2_formula": "Quá trình đẳng áp có p = const: trong hệ (p, T) là đường thẳng song song với trục hoành; trong hệ (p, V) cũng vậy; trong hệ (V, T) là đường thẳng qua gốc tọa độ.",
+      "level3_steps": "Đường thẳng qua gốc tọa độ trong hệ (p, T) có p tỉ lệ thuận với T — đó là quá trình đẳng tích, không phải đẳng áp."
+    },
+    "explanation": "Trong hệ (p, T), đường thẳng qua gốc tọa độ biểu diễn p tỉ lệ thuận với T, tức là quá trình đẳng tích. Đáp án D.",
+    "sourceDocTitle": "TUẦN 13 - AZOTA.docx (Google Drive)"
+  },
+  {
+    "id": "Q-LY-T13-MC-16",
+    "subjectId": "vat-ly-12",
+    "topicId": "ly-tuan-13-phuong-trinh-trang-thai-khi-li-tuong",
+    "topicName": "Tuần 13: Phương trình trạng thái khí lí tưởng",
+    "chapterName": "Chủ đề 2: Khí lí tưởng (Tuần 10 – 17)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "Trong phương trình Clapeyron $pV = nRT$, các đại lượng p, V, T phải sử dụng các đơn vị đo nào sau đây trong hệ SI?",
+    "options": [
+      {
+        "id": "A",
+        "content": "p đo bằng atmosphere (atm), V đo bằng lít (L), T đo bằng Kelvin (K)."
+      },
+      {
+        "id": "B",
+        "content": "p đo bằng Pascal (Pa), V đo bằng mét khối ($m^{3}$), T đo bằng Kelvin (K)."
+      },
+      {
+        "id": "C",
+        "content": "p đo bằng Pascal (Pa), V đo bằng lít (L), T đo bằng độ Celsius (°C)."
+      },
+      {
+        "id": "D",
+        "content": "p đo bằng mmHg, V đo bằng mét khối ($m^{3}$), T đo bằng Kelvin (K)."
+      }
+    ],
+    "correctAnswer": "B",
+    "hints": {
+      "level1_concept": "Phương trình Clapeyron pV = nRT dùng hằng số R = 8,31 J/(mol.K) — các đại lượng phải dùng đơn vị SI.",
+      "level2_formula": "Trong hệ SI: áp suất tính bằng Pascal, thể tích bằng mét khối, nhiệt độ tuyệt đối bằng Kelvin.",
+      "level3_steps": "Phương án nào có đủ cả ba: Pa, m³, K?"
+    },
+    "explanation": "Với R = 8,31 J/(mol.K), p phải tính bằng Pa, V bằng m³ và T bằng K (hệ SI). Đáp án B.",
+    "sourceDocTitle": "TUẦN 13 - AZOTA.docx (Google Drive)"
+  },
+  {
+    "id": "Q-LY-T13-MC-17",
+    "subjectId": "vat-ly-12",
+    "topicId": "ly-tuan-13-phuong-trinh-trang-thai-khi-li-tuong",
+    "topicName": "Tuần 13: Phương trình trạng thái khí lí tưởng",
+    "chapterName": "Chủ đề 2: Khí lí tưởng (Tuần 10 – 17)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "Cho một lượng khí lí tưởng xác định biến đổi trạng thái từ trạng thái 1 ($p_{1}, V_{1}, T_{1}$) sang trạng thái 2 ($p_{2}, V_{2}, T_{2}$). Biểu thức nào sau đây biểu diễn đúng mối quan hệ giữa các thông số trạng thái?",
+    "options": [
+      {
+        "id": "A",
+        "content": "$\\frac{p_{1}V_{1}}{p_{2}V_{2}} = \\frac{T_{1}}{T_{2}}$"
+      },
+      {
+        "id": "B",
+        "content": "$\\frac{p_{1}V_{2}}{p_{2}V_{1}} = \\frac{T_{1}}{T_{2}}$"
+      },
+      {
+        "id": "C",
+        "content": "$p_{1}V_{1}T_{2} = p_{2}V_{2}T_{1}$"
+      },
+      {
+        "id": "D",
+        "content": "$\\frac{p_{1}T_{1}}{p_{2}T_{2}} = \\frac{V_{2}}{V_{1}}$"
+      }
+    ],
+    "correctAnswer": "A",
+    "hints": {
+      "level1_concept": "Phương trình trạng thái khí lí tưởng: pV/T = hằng số.",
+      "level2_formula": "Áp dụng cho hai trạng thái: p₁V₁/T₁ = p₂V₂/T₂ — biến đổi tương đương.",
+      "level3_steps": "Biến đổi p₁V₁/T₁ = p₂V₂/T₂ thành dạng p₁V₁/(p₂V₂) = T₁/T₂ — phương án nào khớp?"
+    },
+    "explanation": "Từ p₁V₁/T₁ = p₂V₂/T₂ suy ra p₁V₁/(p₂V₂) = T₁/T₂. Đáp án A.",
+    "sourceDocTitle": "TUẦN 13 - AZOTA.docx (Google Drive)"
+  },
+  {
+    "id": "Q-LY-T13-MC-18",
+    "subjectId": "vat-ly-12",
+    "topicId": "ly-tuan-13-phuong-trinh-trang-thai-khi-li-tuong",
+    "topicName": "Tuần 13: Phương trình trạng thái khí lí tưởng",
+    "chapterName": "Chủ đề 2: Khí lí tưởng (Tuần 10 – 17)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "Phát biểu nào sau đây là đúng khi nói về quá trình chuyển trạng thái của một lượng khí xác định?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Quá trình chuyển trạng thái không phụ thuộc vào cách chuyển mà chỉ phụ thuộc vào trạng thái đầu và trạng thái cuối."
+      },
+      {
+        "id": "B",
+        "content": "Quá trình chuyển trạng thái chỉ phụ thuộc vào trạng thái cuối mà không phụ thuộc vào trạng thái đầu."
+      },
+      {
+        "id": "C",
+        "content": "Quá trình chuyển trạng thái phụ thuộc chặt chẽ vào cách thức chuyển trạng thái."
+      },
+      {
+        "id": "D",
+        "content": "Quá trình chuyển trạng thái chỉ phụ thuộc vào trạng thái đầu mà không phụ thuộc vào trạng thái cuối."
+      }
+    ],
+    "correctAnswer": "A",
+    "hints": {
+      "level1_concept": "Trạng thái của một lượng khí được xác định bởi ba thông số p, V, T.",
+      "level2_formula": "Sự thay đổi trạng thái (hiệu số các thông số giữa hai trạng thái) chỉ phụ thuộc vào trạng thái đầu và trạng thái cuối.",
+      "level3_steps": "Phương án nào nói đúng: không phụ thuộc vào cách chuyển, chỉ phụ thuộc vào trạng thái đầu và cuối?"
+    },
+    "explanation": "Quá trình chuyển trạng thái không phụ thuộc vào cách chuyển mà chỉ phụ thuộc vào trạng thái đầu và trạng thái cuối. Đáp án A.",
+    "sourceDocTitle": "TUẦN 13 - AZOTA.docx (Google Drive)"
+  },
+  {
+    "id": "Q-LY-T13-TF-01",
+    "subjectId": "vat-ly-12",
+    "topicId": "ly-tuan-13-phuong-trinh-trang-thai-khi-li-tuong",
+    "topicName": "Tuần 13: Phương trình trạng thái khí lí tưởng",
+    "chapterName": "Chủ đề 2: Khí lí tưởng (Tuần 10 – 17)",
+    "difficulty": "ThongHieu",
+    "type": "true_false",
+    "content": "Xét các nhận định sau đây về chuyển động và tương tác của các phân tử khí theo mô hình động học phân tử chất khí:",
+    "tfItems": [
+      {
+        "id": "a",
+        "content": "Các phân tử khí chuyển động hỗn loạn, không ngừng; nhiệt độ của khí càng cao thì các phân tử chuyển động càng nhanh.",
+        "correctAnswer": true
+      },
+      {
+        "id": "b",
+        "content": "Chuyển động Brown là chuyển động hỗn loạn của các phân tử khí khi nhiệt độ môi trường thay đổi đột ngột.",
+        "correctAnswer": false
+      },
+      {
+        "id": "c",
+        "content": "Lực liên kết giữa các phân tử ở thể khí rất yếu so với ở thể lỏng và thể rắn do khoảng cách giữa các phân tử khí rất lớn.",
+        "correctAnswer": true
+      },
+      {
+        "id": "d",
+        "content": "Tốc độ của từng phân tử khí luôn không đổi theo thời gian và bằng tốc độ trung bình của cả khối khí.",
+        "correctAnswer": false
+      }
+    ],
+    "hints": {
+      "level1_concept": "Ôn lại mô hình động học phân tử: chuyển động của phân tử khí, chuyển động Brown, lực liên kết giữa các phân tử.",
+      "level2_formula": "Xét từng ý: a) chuyển động hỗn loạn + nhiệt độ; b) chuyển động Brown là gì; c) lực liên kết ở thể khí; d) tốc độ của từng phân tử có cố định không?",
+      "level3_steps": "Kiểm tra từng ý: a) đối chiếu tính chất chuyển động hỗn loạn và ảnh hưởng của nhiệt độ; b) nhớ lại chuyển động Brown là chuyển động của hạt nào, do đâu mà có; c) so sánh lực liên kết ở thể khí với thể lỏng và thể rắn; d) tốc độ của từng phân tử có cố định và bằng tốc độ trung bình không?"
+    },
+    "explanation": "Kết luận: a) Đúng; b) Sai; c) Đúng; d) Sai.",
+    "sourceDocTitle": "TUẦN 13 - AZOTA.docx (Google Drive)"
+  },
+  {
+    "id": "Q-LY-T13-TF-02",
+    "subjectId": "vat-ly-12",
+    "topicId": "ly-tuan-13-phuong-trinh-trang-thai-khi-li-tuong",
+    "topicName": "Tuần 13: Phương trình trạng thái khí lí tưởng",
+    "chapterName": "Chủ đề 2: Khí lí tưởng (Tuần 10 – 17)",
+    "difficulty": "ThongHieu",
+    "type": "true_false",
+    "content": "Xét các thông số trạng thái và sự biến đổi trạng thái của một khối khí xác định:",
+    "tfItems": [
+      {
+        "id": "a",
+        "content": "Ba thông số trạng thái của một lượng khí xác định là thể tích (V), áp suất (p) và nhiệt độ tuyệt đối (T).",
+        "correctAnswer": true
+      },
+      {
+        "id": "b",
+        "content": "Đẳng quá trình là quá trình biến đổi trạng thái mà trong đó cả ba thông số trạng thái đều thay đổi.",
+        "correctAnswer": false
+      },
+      {
+        "id": "c",
+        "content": "Khi nén khí đẳng nhiệt, mật độ phân tử khí trong bình tăng lên làm cho áp suất khí tăng.",
+        "correctAnswer": true
+      },
+      {
+        "id": "d",
+        "content": "Trong quá trình đẳng nhiệt, nếu thể tích khí tăng 20% thì áp suất của khí giảm 20%.",
+        "correctAnswer": false
+      }
+    ],
+    "hints": {
+      "level1_concept": "Ba thông số trạng thái là p, V, T; đẳng quá trình là quá trình giữ một thông số không đổi; trong quá trình đẳng nhiệt, pV = hằng số.",
+      "level2_formula": "Xét từng ý: a) kể đủ ba thông số trạng thái; b) đẳng quá trình giữ mấy thông số không đổi?; c) nén đẳng nhiệt thì mật độ phân tử và áp suất thay đổi ra sao?; d) V tăng 20% thì p giảm đúng 20% không — tính p₂ = p₁/1,2.",
+      "level3_steps": "Kiểm tra từng ý: a) kể đủ ba thông số trạng thái; b) đẳng quá trình chỉ giữ một thông số không đổi, hai thông số còn lại thay đổi; c) nén đẳng nhiệt làm mật độ phân tử tăng nên áp suất tăng; d) dùng p₁V₁ = p₂V₂ với V₂ = 1,2V₁ để tính p₂ rồi so sánh mức giảm với 20%."
+    },
+    "explanation": "Kết luận: a) Đúng; b) Sai; c) Đúng; d) Sai.",
+    "sourceDocTitle": "TUẦN 13 - AZOTA.docx (Google Drive)"
+  },
+  {
+    "id": "Q-LY-T13-TF-03",
+    "subjectId": "vat-ly-12",
+    "topicId": "ly-tuan-13-phuong-trinh-trang-thai-khi-li-tuong",
+    "topicName": "Tuần 13: Phương trình trạng thái khí lí tưởng",
+    "chapterName": "Chủ đề 2: Khí lí tưởng (Tuần 10 – 17)",
+    "difficulty": "ThongHieu",
+    "type": "true_false",
+    "content": "Một khối khí lí tưởng có thể tích $V_{1} = 3$ lít ở nhiệt độ tuyệt đối $T_{1} = 300$ K được đun nóng đẳng áp đến trạng thái 2 có thể tích $V_{2} = 4,5$ lít. Xét tính đúng/sai của các nhận định sau:",
+    "tfItems": [
+      {
+        "id": "a",
+        "content": "Nhiệt độ tuyệt đối của khối khí ở trạng thái 2 là $T_{2} = 450$ K.",
+        "correctAnswer": true
+      },
+      {
+        "id": "b",
+        "content": "Nhiệt độ Celsius của khối khí ở trạng thái 2 là 150°C.",
+        "correctAnswer": false
+      },
+      {
+        "id": "c",
+        "content": "Độ biến thiên nhiệt độ của khối khí trong quá trình này là $\\Delta T = 150$ K, tương ứng với độ tăng nhiệt độ Celsius là $\\Delta t = 150$°C.",
+        "correctAnswer": true
+      },
+      {
+        "id": "d",
+        "content": "Nếu áp suất ban đầu của khối khí là $2 \\times 10^{5}$ Pa thì áp suất ở trạng thái 2 phải tăng lên thành $3 \\times 10^{5}$ Pa.",
+        "correctAnswer": false
+      }
+    ],
+    "hints": {
+      "level1_concept": "Quá trình đẳng áp: V/T = hằng số; nhiệt độ Celsius và Kelvin hơn kém nhau 273.",
+      "level2_formula": "Tính T₂ = T₁ × V₂/V₁; đổi sang độ C bằng t = T − 273; độ biến thiên ΔT (K) bằng độ biến thiên Δt (°C).",
+      "level3_steps": "Kiểm tra từng ý: a) dùng V₁/T₁ = V₂/T₂ để tính T₂; b) đổi T₂ sang độ Celsius bằng t = T − 273 rồi so sánh với 150°C; c) tính ΔT = T₂ − T₁ và Δt theo thang Celsius; d) quá trình đẳng áp thì áp suất thay đổi hay không đổi?"
+    },
+    "explanation": "Kết luận: a) Đúng; b) Sai; c) Đúng; d) Sai. (T₂ = 300 × 4,5/3 = 450 K; t₂ = 450 − 273 = 177°C, không phải 150°C; ΔT = 150 K = Δt; quá trình đẳng áp nên áp suất không đổi.)",
+    "sourceDocTitle": "TUẦN 13 - AZOTA.docx (Google Drive)"
+  },
+  {
+    "id": "Q-LY-T13-TF-04",
+    "subjectId": "vat-ly-12",
+    "topicId": "ly-tuan-13-phuong-trinh-trang-thai-khi-li-tuong",
+    "topicName": "Tuần 13: Phương trình trạng thái khí lí tưởng",
+    "chapterName": "Chủ đề 2: Khí lí tưởng (Tuần 10 – 17)",
+    "difficulty": "ThongHieu",
+    "type": "true_false",
+    "content": "Phương trình Clapeyron biểu diễn mối quan hệ giữa các thông số trạng thái của n mol khí lí tưởng: $pV = nRT$. Phát biểu sau đây đúng hay sai về các đại lượng trong phương trình này?",
+    "tfItems": [
+      {
+        "id": "a",
+        "content": "Áp suất p của chất khí trong phương trình bắt buộc phải tính theo đơn vị Pascal (Pa) hoặc $N/m^{2}$ khi sử dụng hằng số $R = 8,31$ J/(mol.K).",
+        "correctAnswer": true
+      },
+      {
+        "id": "b",
+        "content": "Thể tích V của chất khí có thể sử dụng đơn vị lít (l) hoặc $dm^{3}$ trong mọi trường hợp tính toán với hằng số $R = 8,31$ J/(mol.K).",
+        "correctAnswer": false
+      },
+      {
+        "id": "c",
+        "content": "Nhiệt độ T trong phương trình là nhiệt độ tuyệt đối, đo bằng Kelvin (K), với công thức chuyển đổi $T = t+273$ (với t là nhiệt độ theo thang Celsius).",
+        "correctAnswer": true
+      },
+      {
+        "id": "d",
+        "content": "Hằng số khí lí tưởng R có giá trị xấp xỉ 8,31 J/(mol.K) khi áp suất tính bằng Pa và thể tích tính bằng $m^{3}$.",
+        "correctAnswer": true
+      }
+    ],
+    "hints": {
+      "level1_concept": "Phương trình Clapeyron pV = nRT với R = 8,31 J/(mol.K) yêu cầu các đại lượng phải dùng đơn vị SI.",
+      "level2_formula": "Trong hệ SI: p tính bằng Pa (hoặc N/m²), V bằng m³, T bằng Kelvin; 1 lít = 1 dm³ = 10⁻³ m³ nên không dùng trực tiếp được.",
+      "level3_steps": "Kiểm tra từng ý: a) với R = 8,31 J/(mol.K), áp suất phải dùng đơn vị nào?; b) thể tích có được dùng lít/dm³ với hằng số R này không?; c) T trong phương trình là nhiệt độ gì, đổi sang Kelvin bằng công thức nào?; d) R = 8,31 J/(mol.K) ứng với bộ đơn vị nào của p và V?"
+    },
+    "explanation": "Kết luận: a) Đúng; b) Sai; c) Đúng; d) Đúng.",
+    "sourceDocTitle": "TUẦN 13 - AZOTA.docx (Google Drive)"
   },
   ...ENGLISH_12_QUESTIONS
 ];
