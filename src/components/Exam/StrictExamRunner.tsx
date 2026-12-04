@@ -32,7 +32,7 @@ import {
   VideoOff,
   RefreshCw,
 } from "lucide-react";
-import { calculateTrueFalseItemScore, isTrueFalseFullyCorrect } from "@/data/mockExamGenerator";
+import { calculateTrueFalseItemScore, isTrueFalseFullyCorrect, checkShortAnswer } from "@/data/mockExamGenerator";
 
 interface StrictExamRunnerProps {
   exam: ExamDefinition;
@@ -57,7 +57,17 @@ export const StrictExamRunner: React.FC<StrictExamRunnerProps> = ({
     if (typeof window !== "undefined") {
       try {
         const saved = localStorage.getItem(`thpt_active_exam_${exam.id}_${studentId}`);
-        if (saved) return JSON.parse(saved);
+        if (saved) {
+          // Bài làm lưu từ trước khi có Phần III sẽ thiếu saAnswers — gộp
+          // với mặc định để answers.saAnswers không bao giờ undefined.
+          const parsed = JSON.parse(saved);
+          return {
+            mcAnswers: parsed.mcAnswers || {},
+            tfAnswers: parsed.tfAnswers || {},
+            saAnswers: parsed.saAnswers || {},
+            flaggedQuestions: parsed.flaggedQuestions || {},
+          };
+        }
       } catch {
         // Ignored
       }
@@ -65,6 +75,7 @@ export const StrictExamRunner: React.FC<StrictExamRunnerProps> = ({
     return {
       mcAnswers: {},
       tfAnswers: {},
+      saAnswers: {},
       flaggedQuestions: {},
     };
   });
@@ -257,6 +268,9 @@ export const StrictExamRunner: React.FC<StrictExamRunnerProps> = ({
       ...q,
       correctOptionId: undefined as any,
       correctAnswer: undefined as any,
+      // Đáp án trả lời ngắn cũng phải bóc khỏi bản hiển thị (chống gian lận) —
+      // đáp án đúng chỉ nằm ở activeQuestions để chấm điểm lúc nộp bài.
+      shortAnswer: undefined as any,
       explanation: undefined,
       options: q.options?.map((opt) => ({
         id: opt.id,
@@ -713,6 +727,17 @@ export const StrictExamRunner: React.FC<StrictExamRunnerProps> = ({
     });
   };
 
+  // Nhập đáp án trả lời ngắn (Phần 3) — gõ phím không phát tiếng.
+  const handleSelectSa = (qId: string, value: string) => {
+    setAnswers((prev) => ({
+      ...prev,
+      saAnswers: {
+        ...prev.saAnswers,
+        [qId]: value,
+      },
+    }));
+  };
+
   // Gắn cờ câu hỏi khó
   const handleToggleFlag = (idx: number) => {
     const q = activeQuestions[idx];
@@ -731,10 +756,12 @@ export const StrictExamRunner: React.FC<StrictExamRunnerProps> = ({
   const calculateFinalScores = () => {
     const mcQuestions = activeQuestions.filter((q) => q.part === "mc" || q.type === "multiple_choice");
     const tfQuestions = activeQuestions.filter((q) => q.part === "tf" || q.type === "true_false");
+    const saQuestions = activeQuestions.filter((q) => q.part === "sa" || q.type === "short_answer");
 
     let totalCorrectMc = 0;
     let totalCorrectTfStatements = 0;
     let totalTfScore = 0;
+    let totalCorrectSa = 0;
 
     const details: ExamSubmissionDetail[] = [];
 
@@ -756,7 +783,10 @@ export const StrictExamRunner: React.FC<StrictExamRunnerProps> = ({
       });
     });
 
-    const mcTotalScore = (totalCorrectMc / (mcQuestions.length || 1)) * 6.0;
+    // Đề có Phần III thì dùng thang chuẩn Bộ (MC 4.5 + TF 4.0 + SA 1.5 = 10.0);
+    // đề không có Phần III giữ nguyên thang cũ (MC 6.0 + TF 4.0 = 10.0).
+    const hasSa = saQuestions.length > 0;
+    const mcTotalScore = (totalCorrectMc / (mcQuestions.length || 1)) * (hasSa ? 4.5 : 6.0);
 
     // Chấm Phần 2 (TF) theo chuẩn Bộ GD&ĐT
     tfQuestions.forEach((q) => {
@@ -799,16 +829,41 @@ export const StrictExamRunner: React.FC<StrictExamRunnerProps> = ({
       });
     });
 
+    // Chấm Phần 3 (Trả lời ngắn) — cùng quy tắc checkShortAnswer với luyện
+    // tập và thi thử. Điểm từng câu hiển thị 0.25đ/câu đúng; tổng Phần III
+    // quy về thang 1.5 chuẩn Bộ (đúng hết 6 câu = 1.5đ).
+    let totalSaScore = 0;
+    saQuestions.forEach((q) => {
+      const studentAns = answers.saAnswers?.[q.id] ?? "";
+      const isCorrect = checkShortAnswer(q.shortAnswer, studentAns);
+      if (isCorrect) totalCorrectSa++;
+
+      details.push({
+        questionId: q.id,
+        type: "short_answer",
+        studentAnswer: studentAns,
+        correctAnswer: q.shortAnswer,
+        isCorrect,
+        earnedScore: isCorrect ? 0.25 : 0,
+        maxScore: 0.25,
+      });
+    });
+    if (hasSa) {
+      totalSaScore = (totalCorrectSa / saQuestions.length) * 1.5;
+    }
+
     // Làm tròn thang điểm 10
-    const rawTotal = mcTotalScore + totalTfScore;
+    const rawTotal = mcTotalScore + totalTfScore + totalSaScore;
     const finalTotal = Math.min(10, Math.round(rawTotal * 100) / 100);
 
     return {
       mcScore: Math.round(mcTotalScore * 100) / 100,
       tfScore: Math.round(totalTfScore * 100) / 100,
+      saScore: Math.round(totalSaScore * 100) / 100,
       totalScore: finalTotal,
       totalCorrectMc,
       totalCorrectTfStatements,
+      totalCorrectSa,
       details,
     };
   };
@@ -843,9 +898,11 @@ export const StrictExamRunner: React.FC<StrictExamRunnerProps> = ({
       isAutoSubmitted: isAuto,
       mcScore: isDisqualified ? 0 : scores.mcScore,
       tfScore: isDisqualified ? 0 : scores.tfScore,
+      saScore: isDisqualified ? 0 : scores.saScore,
       totalScore: isDisqualified ? 0 : scores.totalScore,
       totalCorrectMc: scores.totalCorrectMc,
       totalCorrectTfStatements: scores.totalCorrectTfStatements,
+      totalCorrectSa: scores.totalCorrectSa,
       details: scores.details,
     };
 
@@ -899,12 +956,16 @@ export const StrictExamRunner: React.FC<StrictExamRunnerProps> = ({
     if (q.part === "mc" || q.type === "multiple_choice") {
       return !!answers.mcAnswers[q.id];
     }
+    if (q.part === "sa" || q.type === "short_answer") {
+      return !!((answers.saAnswers?.[q.id] || "").trim());
+    }
     const tf = answers.tfAnswers[q.id];
     return !!tf && Object.keys(tf).length > 0;
   };
 
   const answeredTotal = activeQuestions.filter((_, idx) => isQuestionAnswered(idx)).length;
   const isTrueFalse = currentQ?.part === "tf" || currentQ?.type === "true_false";
+  const isShortAnswer = currentQ?.part === "sa" || currentQ?.type === "short_answer";
 
   return (
     <div
@@ -1002,7 +1063,11 @@ export const StrictExamRunner: React.FC<StrictExamRunnerProps> = ({
                   Câu {currentIndex + 1}
                 </span>
                 <span className="text-xs font-bold text-slate-500 dark:text-slate-400">
-                  {currentQ.part === "mc" ? "Phần 1: Trắc nghiệm 4 lựa chọn" : "Phần 2: Đúng / Sai"}
+                  {currentQ.part === "mc"
+                    ? "Phần 1: Trắc nghiệm 4 lựa chọn"
+                    : currentQ.part === "sa"
+                      ? "Phần 3: Trả lời ngắn"
+                      : "Phần 2: Đúng / Sai"}
                 </span>
               </div>
 
@@ -1154,6 +1219,28 @@ export const StrictExamRunner: React.FC<StrictExamRunnerProps> = ({
                     </div>
                   );
                 })}
+              </div>
+            )}
+
+            {/* DẠNG 3: TRẢ LỜI NGẮN (PHẦN III) — mẫu ô nhập như ở luyện tập */}
+            {isShortAnswer && (
+              <div className="space-y-3 pt-2">
+                <p className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
+                  Nhập đáp án ngắn của bạn:
+                </p>
+                <div className="flex items-center gap-2 p-3.5 rounded-neu-sm bg-[#e6ecf5] dark:bg-[#202734] shadow-neu-flat-sm">
+                  <input
+                    type="text"
+                    value={answers.saAnswers?.[currentQ.id] ?? ""}
+                    onChange={(e) => handleSelectSa(currentQ.id, e.target.value)}
+                    placeholder="Nhập đáp án (vd: 2,67)"
+                    inputMode="decimal"
+                    className="flex-1 min-w-0 bg-transparent text-sm sm:text-base font-bold text-slate-800 dark:text-slate-100 placeholder:text-slate-400 placeholder:font-medium outline-none"
+                  />
+                </div>
+                <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                  Gõ số thập phân bằng dấu phẩy (,) hoặc dấu chấm (.) đều được — hệ thống tự đổi dấu phẩy thành dấu chấm khi chấm.
+                </p>
               </div>
             )}
           </div>

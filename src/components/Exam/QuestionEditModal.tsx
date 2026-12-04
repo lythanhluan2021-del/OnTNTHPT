@@ -51,7 +51,12 @@ export function QuestionEditModal({
     question.part === "tf" ||
     (Array.isArray(question.tfItems) && question.tfItems.length > 0) ||
     (Array.isArray(question.statements) && question.statements.length > 0);
-  const isMc = !isTf;
+  const isSa =
+    question.type === "short_answer" || question.part === "sa";
+  const isMc = !isTf && !isSa;
+
+  // Đáp án câu trả lời ngắn (Phần III)
+  const [shortAnswer, setShortAnswer] = useState(question.shortAnswer || "");
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -60,11 +65,12 @@ export function QuestionEditModal({
       content,
       difficulty,
       explanation,
-      part: isMc ? "mc" : "tf",
-      type: isMc ? "multiple_choice" : "true_false",
+      part: isSa ? "sa" : isMc ? "mc" : "tf",
+      type: isSa ? "short_answer" : isMc ? "multiple_choice" : "true_false",
       options: isMc ? options : undefined,
       correctOptionId: isMc ? correctOptionId : undefined,
       correctAnswer: isMc ? (correctOptionId as "A" | "B" | "C" | "D") : undefined,
+      shortAnswer: isSa ? shortAnswer : undefined,
       statements: isTf ? statements : undefined,
       tfItems: isTf
         ? statements.map((st) => ({
@@ -92,7 +98,7 @@ export function QuestionEditModal({
                 Rà Soát &amp; Biên Tập Câu Hỏi
               </h2>
               <p className="text-[11px] text-slate-500 font-medium">
-                {isMc ? "Phần I: 4 Lựa chọn" : "Phần II: Đúng / Sai"}
+                {isSa ? "Phần III: Trả lời ngắn" : isMc ? "Phần I: 4 Lựa chọn" : "Phần II: Đúng / Sai"}
               </p>
             </div>
           </div>
@@ -236,6 +242,23 @@ export function QuestionEditModal({
                   </div>
                 ))}
               </div>
+            </div>
+          )}
+
+          {/* Đáp án câu trả lời ngắn Phần III */}
+          {isSa && (
+            <div className="space-y-1">
+              <label className="font-bold text-slate-700">
+                Đáp án đúng (học sinh gõ số thập phân bằng dấu phẩy hoặc dấu chấm đều được chấm đúng):
+              </label>
+              <input
+                type="text"
+                value={shortAnswer}
+                onChange={(e) => setShortAnswer(e.target.value)}
+                placeholder="vd: 2,67"
+                className="w-full px-3 py-2 rounded-neu-sm bg-[#e6ecf5] shadow-neu-inset text-xs text-slate-800 outline-none font-bold"
+                required
+              />
             </div>
           )}
 

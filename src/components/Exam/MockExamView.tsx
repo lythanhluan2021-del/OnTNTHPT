@@ -79,7 +79,7 @@ export const MockExamView: React.FC<MockExamViewProps> = ({
 
   const [answers, setAnswers] = useState<ExamAnswerState>(() => {
     if (typeof window === "undefined" || initialReviewResult) {
-      return { mcAnswers: {}, tfAnswers: {}, flaggedQuestions: {} };
+      return { mcAnswers: {}, tfAnswers: {}, saAnswers: {}, flaggedQuestions: {} };
     }
     try {
       const saved = localStorage.getItem(answersStorageKey);
@@ -88,13 +88,14 @@ export const MockExamView: React.FC<MockExamViewProps> = ({
         return {
           mcAnswers: parsed.mcAnswers || {},
           tfAnswers: parsed.tfAnswers || {},
+          saAnswers: parsed.saAnswers || {},
           flaggedQuestions: parsed.flaggedQuestions || {},
         };
       }
     } catch {
       // Bỏ qua lỗi đọc storage
     }
-    return { mcAnswers: {}, tfAnswers: {}, flaggedQuestions: {} };
+    return { mcAnswers: {}, tfAnswers: {}, saAnswers: {}, flaggedQuestions: {} };
   });
   const [remainingSeconds, setRemainingSeconds] = useState(() => {
     if (initialReviewResult) return exam.durationMinutes * 60;
@@ -147,10 +148,13 @@ export const MockExamView: React.FC<MockExamViewProps> = ({
     if (initialReviewResult) {
       const mcMap: Record<string, "A" | "B" | "C" | "D" | null> = {};
       const tfMap: Record<string, Record<string, boolean | null>> = {};
+      const saMap: Record<string, string> = {};
 
       initialReviewResult.details.forEach((det) => {
         if (det.type === "multiple_choice") {
           mcMap[det.questionId] = det.studentAnswer;
+        } else if (det.type === "short_answer") {
+          saMap[det.questionId] = det.studentAnswer || "";
         } else {
           tfMap[det.questionId] = det.studentAnswer || {};
         }
@@ -159,6 +163,7 @@ export const MockExamView: React.FC<MockExamViewProps> = ({
       setAnswers({
         mcAnswers: mcMap,
         tfAnswers: tfMap,
+        saAnswers: saMap,
         flaggedQuestions: {},
       });
     }
@@ -301,6 +306,19 @@ export const MockExamView: React.FC<MockExamViewProps> = ({
     }));
   };
 
+  // Xử lý nhập đáp án trả lời ngắn (Phần 3) — gõ phím không phát tiếng
+  // (giống ô nhập ở luyện tập) để không khó chịu khi nhập số.
+  const handleSelectSA = (value: string) => {
+    if (isReviewMode || !currentQ) return;
+    setAnswers((prev) => ({
+      ...prev,
+      saAnswers: {
+        ...prev.saAnswers,
+        [currentQ.id]: value,
+      },
+    }));
+  };
+
   // Toggle gắn cờ câu hỏi
   const handleToggleFlag = (idx: number) => {
     const targetQ = exam.questions[idx];
@@ -321,6 +339,8 @@ export const MockExamView: React.FC<MockExamViewProps> = ({
     if (!q) return false;
     if (q.part === "mc") {
       return !!answers.mcAnswers[q.id];
+    } else if (q.part === "sa") {
+      return !!((answers.saAnswers?.[q.id] || "").trim());
     } else {
       const tfAns = answers.tfAnswers[q.id];
       return tfAns && Object.keys(tfAns).length > 0;
@@ -546,7 +566,7 @@ export const MockExamView: React.FC<MockExamViewProps> = ({
           isFlagged={!isReviewMode ? checkIsFlagged : undefined}
           isCorrect={isReviewMode ? checkIsCorrect : undefined}
           onToggleFlag={!isReviewMode ? handleToggleFlag : undefined}
-          partDividerIndex={24}
+          partDividerIndex={exam.questions.filter((q) => q.part === "mc").length}
         />
 
         {/* Nội dung câu hỏi đang chọn */}
@@ -563,7 +583,11 @@ export const MockExamView: React.FC<MockExamViewProps> = ({
                   Câu {currentQ.examIndex} / {exam.totalQuestions}
                 </span>
                 <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">
-                  {currentQ.part === "mc" ? "Phần 1 (0.25đ)" : "Phần 2 (Tối đa 1.0đ)"}
+                  {currentQ.part === "mc"
+                    ? "Phần 1 (0.25đ)"
+                    : currentQ.part === "sa"
+                      ? "Phần 3 (0.25đ)"
+                      : "Phần 2 (Tối đa 1.0đ)"}
                 </span>
               </div>
 
@@ -795,6 +819,40 @@ export const MockExamView: React.FC<MockExamViewProps> = ({
                     </div>
                   );
                 })}
+              </div>
+            )}
+
+            {/* Phần 3: Trả lời ngắn (mẫu ô nhập như ở luyện tập — QuestionCard DẠNG 3) */}
+            {currentQ.part === "sa" && (
+              <div className="space-y-3 pt-2">
+                <p className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
+                  Nhập đáp án ngắn của bạn:
+                </p>
+                <div className="flex items-center gap-2 p-3.5 rounded-neu-sm bg-[#e6ecf5] dark:bg-[#212730] shadow-neu-flat-sm">
+                  <input
+                    type="text"
+                    value={answers.saAnswers?.[currentQ.id] ?? ""}
+                    disabled={isReviewMode}
+                    onChange={(e) => handleSelectSA(e.target.value)}
+                    placeholder="Nhập đáp án (vd: 2,67)"
+                    inputMode="decimal"
+                    className="flex-1 min-w-0 bg-transparent text-sm sm:text-base font-bold text-slate-800 dark:text-slate-100 placeholder:text-slate-400 placeholder:font-medium outline-none"
+                  />
+                </div>
+                <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                  Gõ số thập phân bằng dấu phẩy (,) hoặc dấu chấm (.) đều được — hệ thống tự đổi dấu phẩy thành dấu chấm khi chấm.
+                </p>
+                {/* Hiển thị đáp án khi ở chế độ Review */}
+                {isReviewMode && currentDetail && (
+                  <div className="p-3 rounded-neu-sm bg-[#e6ecf5] dark:bg-[#212730] shadow-neu-flat-xs space-y-1 text-xs">
+                    <p className="text-slate-600 dark:text-slate-300">
+                      Bạn đã nhập: <strong>{currentDetail.studentAnswer || "(chưa nhập)"}</strong>
+                    </p>
+                    <p className="text-slate-600 dark:text-slate-300">
+                      Đáp án đúng: <strong className="text-emerald-600">{String(currentDetail.correctAnswer ?? "")}</strong>
+                    </p>
+                  </div>
+                )}
               </div>
             )}
 

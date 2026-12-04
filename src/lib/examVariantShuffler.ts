@@ -40,6 +40,10 @@ export function generateExamVariants(
         items.some((st: any) => typeof st.isCorrect !== "boolean" && typeof st.correctAnswer !== "boolean")
       );
     }
+    // Phần III: câu trả lời ngắn chỉ hợp lệ khi có đáp án ngắn rõ ràng.
+    if (q.part === "sa" || q.type === "short_answer") {
+      return !q.shortAnswer || String(q.shortAnswer).trim() === "";
+    }
     return false;
   });
   if (invalidQuestions.length > 0) {
@@ -53,6 +57,8 @@ export function generateExamVariants(
 
   const mcQuestions = validQuestions.filter((q) => q.part === "mc" || q.type === "multiple_choice");
   const tfQuestions = validQuestions.filter((q) => q.part === "tf" || q.type === "true_false");
+  // Phần III đi kèm mọi mã đề (không có phương án để đảo, chỉ đảo thứ tự câu).
+  const saQuestions = validQuestions.filter((q) => q.part === "sa" || q.type === "short_answer");
 
   return variantCodes.map((code, variantIdx) => {
     // Nếu là mã đề đầu tiên (101), giữ nguyên thứ tự gốc để làm đề tham chiếu
@@ -119,14 +125,19 @@ export function generateExamVariants(
     // 2. Xáo trộn câu hỏi Phần 2 (Giữ nguyên thứ tự các ý a, b, c, d vì tính logic ngữ cảnh)
     const shuffledTf = shouldShuffle ? shuffleArray(tfQuestions) : [...tfQuestions];
 
-    // Gộp cả 2 phần thành bộ đề của mã này
-    const variantQuestions = [...processedMc, ...shuffledTf];
+    // 3. Xáo trộn thứ tự câu hỏi Phần 3 (trả lời ngắn không có phương án để đảo)
+    const shuffledSa = shouldShuffle ? shuffleArray(saQuestions) : [...saQuestions];
+
+    // Gộp cả 3 phần thành bộ đề của mã này
+    const variantQuestions = [...processedMc, ...shuffledTf, ...shuffledSa];
 
     // Tạo bảng tra cứu đáp án đúng
     const answerKeyMap: Record<string, string | Record<string, boolean>> = {};
     variantQuestions.forEach((q) => {
       if (q.part === "mc" || q.type === "multiple_choice") {
         answerKeyMap[q.id] = q.correctOptionId || q.correctAnswer || "";
+      } else if (q.part === "sa" || q.type === "short_answer") {
+        answerKeyMap[q.id] = q.shortAnswer || "";
       } else if (q.statements || q.tfItems) {
         const stmtMap: Record<string, boolean> = {};
         const items: (MockExamStatement | TrueFalseItem)[] = q.statements || q.tfItems || [];

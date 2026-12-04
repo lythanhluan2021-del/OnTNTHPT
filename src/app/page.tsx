@@ -1758,7 +1758,7 @@ export default function AppHome() {
                   </p>
                 </div>
 
-                <div className="grid grid-cols-2 gap-2 text-xs">
+                <div className={`grid gap-2 text-xs ${strictExamResult.details.some((d) => d.type === "short_answer") ? "grid-cols-3" : "grid-cols-2"}`}>
                   <div className="p-2.5 rounded-neu-sm bg-[#e6ecf5] dark:bg-[#202734] shadow-neu-inset-sm">
                     <span className="text-[10px] text-slate-500 block">Phần 1 (Trắc nghiệm):</span>
                     <strong className="text-sm text-slate-800 dark:text-slate-100">{strictExamResult.mcScore}đ</strong>
@@ -1769,6 +1769,13 @@ export default function AppHome() {
                     <strong className="text-sm text-slate-800 dark:text-slate-100">{strictExamResult.tfScore}đ</strong>
                     <span className="text-[10px] text-slate-500 block">({strictExamResult.totalCorrectTfStatements} ý đúng)</span>
                   </div>
+                  {strictExamResult.details.some((d) => d.type === "short_answer") && (
+                    <div className="p-2.5 rounded-neu-sm bg-[#e6ecf5] dark:bg-[#202734] shadow-neu-inset-sm">
+                      <span className="text-[10px] text-slate-500 block">Phần 3 (Trả lời ngắn):</span>
+                      <strong className="text-sm text-slate-800 dark:text-slate-100">{strictExamResult.saScore ?? 0}đ</strong>
+                      <span className="text-[10px] text-slate-500 block">({strictExamResult.totalCorrectSa ?? 0} câu đúng)</span>
+                    </div>
+                  )}
                 </div>
 
                 <div className="p-2 rounded-full text-[11px] font-bold text-slate-600 dark:text-slate-400 bg-[#e6ecf5] dark:bg-[#202734] shadow-neu-flat-xs flex items-center justify-center gap-1.5">

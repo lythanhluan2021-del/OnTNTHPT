@@ -264,7 +264,9 @@ export type ThemeMode = "light" | "dark";
 
 export interface MockExamQuestion extends Question {
   examIndex: number;
-  part: "mc" | "tf";
+  // "sa" = Phần III trả lời ngắn (Toán/Lí/Hóa/Sinh). Môn không có câu trả lời
+  // ngắn trong ngân hàng (Tin/Anh) thì đề thi chỉ có "mc" + "tf" như trước.
+  part: "mc" | "tf" | "sa";
 }
 
 export interface MockExam {
@@ -280,6 +282,8 @@ export interface MockExam {
 export interface ExamAnswerState {
   mcAnswers: Record<string, "A" | "B" | "C" | "D" | null>;
   tfAnswers: Record<string, Record<string, boolean | null>>;
+  // Đáp án học sinh đã gõ cho câu trả lời ngắn (Phần III), key theo questionId.
+  saAnswers: Record<string, string>;
   flaggedQuestions: Record<string, boolean>;
 }
 
@@ -294,12 +298,16 @@ export interface ExamResult {
   tabSwitchCount: number;
   mcScore: number;
   tfScore: number;
+  // Điểm Phần III (0 khi đề không có câu trả lời ngắn). Môn có Phần III theo
+  // thang chuẩn Bộ: MC 18×0.25 + TF 4×1.0 + SA 6×0.25 = 4.5 + 4.0 + 1.5 = 10.0.
+  saScore: number;
   totalScore: number;
   totalCorrectMc: number;
   totalCorrectTfStatements: number;
+  totalCorrectSa: number;
   details: {
     questionId: string;
-    type: "multiple_choice" | "true_false";
+    type: "multiple_choice" | "true_false" | "short_answer";
     studentAnswer: any;
     correctAnswer: any;
     isCorrect: boolean;

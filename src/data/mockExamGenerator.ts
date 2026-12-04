@@ -4,6 +4,9 @@ import { shuffleQuestionOptions } from "@/lib/questionShuffler";
 /**
  * Sinh một đề thi thử Tốt nghiệp THPT chuẩn ma trận Bộ GD&ĐT
  * Cấu trúc: 24 câu MC (Phần 1) + 4 câu TF (Phần 2)
+ * (Hàm này chỉ dùng cho môn Tin học — subjectId ghi cứng "tin-hoc-12" — mà
+ * Tin không có câu trả lời ngắn trong ngân hàng nên Phần III không áp ở đây;
+ * đề thi thử theo môn có Phần III nằm ở generateMockExamForSubject.)
  */
 export function generateMockExam(
   allQuestions: Question[],
@@ -11,9 +14,8 @@ export function generateMockExam(
 ): MockExam {
   // Lọc riêng MC và TF (mọi câu TF từ 4 ý trở lên đều được vào đề thi thử —
   // trước đây chỉ lấy đúng 4 ý nên TF-017 (5 ý) và CD3 TF-154 (6 ý) không bao giờ vào đề).
-  // Câu trả lời ngắn (short_answer, Phần III) CHƯA vào đề thi thử: đề thi thử
-  // hiện chỉ có 2 phần MC + TF, câu trả lời ngắn cần khung chấm + hiển thị
-  // riêng trong đề thi nên loại ra ở đây (không ép thành MC).
+  // Câu trả lời ngắn (short_answer, Phần III) không vào hàm này vì hàm chỉ
+  // phục vụ môn Tin (không có câu trả lời ngắn) — xem generateMockExamForSubject.
   const mcPool = allQuestions.filter((q) => q.type !== "true_false" && q.type !== "short_answer");
   const tfPool = allQuestions.filter((q) => q.type === "true_false" && q.tfItems && q.tfItems.length >= 4);
 
@@ -122,6 +124,10 @@ export function checkShortAnswer(expected: string | undefined | null, given: str
 
 /**
  * Chấm điểm toàn diện bài thi thử THPT theo thang điểm 10.0
+ * - Môn không có Phần III: MC 24×0.25 + TF 4×1.0 = 6.0 + 4.0 = 10.0 (như trước).
+ * - Môn có Phần III (chuẩn Bộ): MC 18×0.25 + TF 4×1.0 + SA 6×0.25 = 4.5 + 4.0 + 1.5 = 10.0.
+ * Mỗi nhánh chấm theo đúng `part` của câu — câu trả lời ngắn KHÔNG BAO GIỜ
+ * rơi vào nhánh TF (nhánh TF chỉ chạy khi part === "tf").
  */
 export function gradeMockExam(
   exam: MockExam,
@@ -134,8 +140,10 @@ export function gradeMockExam(
 ): ExamResult {
   let mcScore = 0;
   let tfScore = 0;
+  let saScore = 0;
   let totalCorrectMc = 0;
   let totalCorrectTfStatements = 0;
+  let totalCorrectSa = 0;
 
   const details: ExamResult["details"] = [];
 
@@ -152,6 +160,24 @@ export function gradeMockExam(
         type: "multiple_choice",
         studentAnswer: studentAns,
         correctAnswer: q.correctAnswer,
+        isCorrect,
+        earnedScore: earned,
+        maxScore: 0.25,
+      });
+    } else if (q.part === "sa") {
+      // Phần 3: Trả lời ngắn — chấm bằng checkShortAnswer (cùng quy tắc với
+      // luyện tập: chuẩn hóa dấu phẩy/dấu chấm, số thì sai số ≤ 0.01).
+      const studentAns = answers.saAnswers?.[q.id] ?? "";
+      const isCorrect = checkShortAnswer(q.shortAnswer, studentAns);
+      const earned = isCorrect ? 0.25 : 0;
+      if (isCorrect) totalCorrectSa++;
+      saScore += earned;
+
+      details.push({
+        questionId: q.id,
+        type: "short_answer",
+        studentAnswer: studentAns,
+        correctAnswer: q.shortAnswer,
         isCorrect,
         earnedScore: earned,
         maxScore: 0.25,
@@ -184,7 +210,7 @@ export function gradeMockExam(
     }
   });
 
-  const rawTotal = mcScore + tfScore;
+  const rawTotal = mcScore + tfScore + saScore;
   const roundedTotal = Math.round(rawTotal * 100) / 100;
 
   return {
@@ -198,9 +224,11 @@ export function gradeMockExam(
     tabSwitchCount,
     mcScore: Math.round(mcScore * 100) / 100,
     tfScore: Math.round(tfScore * 100) / 100,
+    saScore: Math.round(saScore * 100) / 100,
     totalScore: roundedTotal,
     totalCorrectMc,
     totalCorrectTfStatements,
+    totalCorrectSa,
     details,
   };
 }

@@ -38,9 +38,11 @@ export function generateExamFromMatrix(
     (q.tfItems && q.tfItems.length > 0) ||
     (q.statements && q.statements.length > 0);
 
-  // Câu trả lời ngắn (short_answer, Phần III) CHƯA vào đề thi thử (đề thi thử
-  // hiện chỉ có 2 phần MC + TF) nên loại khỏi cả 2 pool ở đây; isValidMcQuestion
-  // cũng đã chặn (câu trả lời ngắn không có phương án), đây là lớp lọc rõ ràng.
+  // Câu trả lời ngắn (short_answer, Phần III) KHÔNG vào đề thi chính thức
+  // tạo từ ma trận: ExamMatrixConfig chưa có suất SA theo mức độ nên chưa
+  // bốc được (đề thi thử theo môn ở generateMockExamForSubject đã có Phần III).
+  // isValidMcQuestion cũng đã chặn (câu trả lời ngắn không có phương án),
+  // đây là lớp lọc rõ ràng.
   const mcPool = pool.filter((q) => !isTfQuestion(q) && q.type !== "short_answer");
   const tfPool = pool.filter((q) => isTfQuestion(q));
 
@@ -187,6 +189,7 @@ export function getTopicStatsMatrix(
     total: number;
     mc: Record<DifficultyLevel, number>;
     tf: Record<DifficultyLevel, number>;
+    sa: Record<DifficultyLevel, number>;
   }
 > {
   const result: Record<string, any> = {};
@@ -197,6 +200,7 @@ export function getTopicStatsMatrix(
       total: 0,
       mc: { NhanBiet: 0, ThongHieu: 0, VanDung: 0, VanDungCao: 0 },
       tf: { NhanBiet: 0, ThongHieu: 0, VanDung: 0, VanDungCao: 0 },
+      sa: { NhanBiet: 0, ThongHieu: 0, VanDung: 0, VanDungCao: 0 },
     };
   });
 
@@ -205,8 +209,13 @@ export function getTopicStatsMatrix(
     const diff = (q.difficulty as DifficultyLevel) || "ThongHieu";
     result[q.topicId].total++;
     const isTf = q.type === "true_false" || (q.tfItems && q.tfItems.length > 0) || (q.statements && q.statements.length > 0);
-    // Câu trả lời ngắn không tính vào MC hay TF (chưa vào đề thi thử); total vẫn đếm.
-    if (q.type === "short_answer") return;
+    // Câu trả lời ngắn tính riêng vào sa (đề thi chính thức tạo từ ma trận
+    // chưa có suất SA — xem generateExamFromMatrix — nhưng số lượng khả dụng
+    // vẫn cần hiển thị đúng để giáo viên biết).
+    if (q.type === "short_answer") {
+      result[q.topicId].sa[diff] = (result[q.topicId].sa[diff] || 0) + 1;
+      return;
+    }
     if (isTf) {
       result[q.topicId].tf[diff] = (result[q.topicId].tf[diff] || 0) + 1;
     } else {
@@ -224,7 +233,7 @@ export function getTopicStatsMatrix(
 export interface SubjectMockExamResult {
   exam: MockExam;
   warnings: string[];
-  topicBreakdown: { topicId: string; topicName: string; mc: number; tf: number }[];
+  topicBreakdown: { topicId: string; topicName: string; mc: number; tf: number; sa: number }[];
 }
 
 function isTfQuestionShape(q: Question): boolean {
@@ -253,6 +262,15 @@ function isValidTfQuestion(q: Question): boolean {
   const items = q.tfItems || q.statements || [];
   if (items.length < 4) return false;
   return items.every((it: any) => typeof it.correctAnswer === "boolean" || typeof it.isCorrect === "boolean");
+}
+
+/** Câu trả lời ngắn hợp lệ để đưa vào đề: đúng loại và có đáp án ngắn rõ ràng. */
+function isValidSaQuestion(q: Question): boolean {
+  return (
+    q.type === "short_answer" &&
+    typeof q.shortAnswer === "string" &&
+    q.shortAnswer.trim() !== ""
+  );
 }
 
 /**
@@ -287,10 +305,19 @@ function allocateProportionalQuotas(
 }
 
 /**
- * Sinh đề thi thử chuẩn Bộ (24 MC + 4 TF, 50 phút, thang 10 điểm) CHỈ từ câu hỏi
- * của đúng 1 môn, với số câu mỗi chuyên đề chia theo tỉ lệ số câu của chuyên đề
- * đó trong ngân hàng môn đó — chuyên đề lớn không lấn át, chuyên đề nhỏ vẫn có mặt.
+ * Sinh đề thi thử chuẩn Bộ (50 phút, thang 10 điểm) CHỈ từ câu hỏi của đúng
+ * 1 môn, với số câu mỗi chuyên đề chia theo tỉ lệ số câu của chuyên đề đó
+ * trong ngân hàng môn đó — chuyên đề lớn không lấn át, chuyên đề nhỏ vẫn có mặt.
  * Câu thiếu đáp án đúng bị loại khỏi pool (không bao giờ gán mặc định đáp án A).
+ *
+ * CẤU TRÚC ĐỀ THEO MÔN (thang 10 điểm luôn được giữ):
+ * - Môn KHÔNG có câu trả lời ngắn trong ngân hàng (Tin học, Tiếng Anh):
+ *   MC 24×0.25 + TF 4×1.0 = 6.0 + 4.0 = 10.0 — đúng như trước, không đổi.
+ * - Môn CÓ câu trả lời ngắn trong ngân hàng (Vật lí): theo đúng cấu trúc
+ *   chuẩn Bộ — MC 18×0.25 + TF 4×1.0 + SA 6×0.25 = 4.5 + 4.0 + 1.5 = 10.0.
+ *   (totalSa = "auto": tự nhận 6 khi môn có câu SA hợp lệ, 0 khi không có;
+ *   khi đó totalMc tự đổi 24 → 18 để tổng vẫn 10 điểm. Gọi hàm với số cụ thể
+ *   sẽ dùng đúng số đó thay vì tự nhận.)
  */
 export function generateMockExamForSubject(
   allQuestions: Question[],
@@ -299,31 +326,48 @@ export function generateMockExamForSubject(
   customTitle?: string,
   totalMc: number = 24,
   totalTf: number = 4,
-  durationMinutes: number = 50
+  durationMinutes: number = 50,
+  totalSa: number | "auto" = "auto"
 ): SubjectMockExamResult {
   const warnings: string[] = [];
 
   // 1. Chỉ lấy câu đúng môn + hợp lệ (có đáp án đúng rõ ràng)
   const subjectPool = allQuestions.filter((q) => q.subjectId === subjectId);
+  // Câu trả lời ngắn KHÔNG phải câu MC thiếu đáp án: loại ra khỏi danh sách
+  // "MC thiếu đáp án" (trước đây 6 câu SA của Vật lí bị tính nhầm vào đây
+  // và đề thi thử Vật lí luôn hiện cảnh báo oan).
   const invalidMc = subjectPool.filter(
-    (q) => !isTfQuestionShape(q) && !isValidMcQuestion(q)
+    (q) => !isTfQuestionShape(q) && q.type !== "short_answer" && !isValidMcQuestion(q)
   );
   const invalidTf = subjectPool.filter(
     (q) => isTfQuestionShape(q) && !isValidTfQuestion(q)
   );
-  if (invalidMc.length > 0 || invalidTf.length > 0) {
-    const badIds = [...invalidMc, ...invalidTf].map((q) => q.id).join(", ");
+  const invalidSa = subjectPool.filter(
+    (q) => q.type === "short_answer" && !isValidSaQuestion(q)
+  );
+  if (invalidMc.length > 0 || invalidTf.length > 0 || invalidSa.length > 0) {
+    const badIds = [...invalidMc, ...invalidTf, ...invalidSa].map((q) => q.id).join(", ");
     warnings.push(
-      `Đã loại ${invalidMc.length + invalidTf.length} câu thiếu đáp án đúng khỏi đề thi thử (${badIds}).`
+      `Đã loại ${invalidMc.length + invalidTf.length + invalidSa.length} câu thiếu đáp án đúng khỏi đề thi thử (${badIds}).`
     );
     console.warn(`[Thi thử ${subjectId}] Loại câu thiếu đáp án đúng: ${badIds}`);
   }
   const mcPool = subjectPool.filter((q) => isValidMcQuestion(q));
   const tfPool = subjectPool.filter((q) => isValidTfQuestion(q));
+  const saPool = subjectPool.filter((q) => isValidSaQuestion(q));
 
-  // 2. Chia suất theo tỉ lệ chuyên đề
+  // Cấu trúc đề: môn có câu trả lời ngắn thì dùng thang chuẩn Bộ
+  // (MC 18 + TF 4 + SA 6), môn không có thì giữ nguyên MC 24 + TF 4.
+  const hasSaPool = saPool.length > 0;
+  const effectiveTotalSa = totalSa === "auto" ? (hasSaPool ? 6 : 0) : totalSa;
+  const effectiveTotalMc = totalSa === "auto" && hasSaPool ? 18 : totalMc;
+  const effectiveTotalTf = totalTf;
+
+  // 2. Chia suất theo tỉ lệ chuyên đề (cả 3 phần dùng chung phương pháp
+  // phần dư lớn nhất; suất SA bị chặn bởi số câu SA có thật trong ngân hàng)
   const mcCounts: Record<string, number> = {};
   const tfCounts: Record<string, number> = {};
+  const saCounts: Record<string, number> = {};
   const topicNames: Record<string, string> = {};
   mcPool.forEach((q) => {
     mcCounts[q.topicId] = (mcCounts[q.topicId] || 0) + 1;
@@ -333,8 +377,13 @@ export function generateMockExamForSubject(
     tfCounts[q.topicId] = (tfCounts[q.topicId] || 0) + 1;
     topicNames[q.topicId] = q.topicName;
   });
-  const mcQuotas = allocateProportionalQuotas(mcCounts, totalMc);
-  const tfQuotas = allocateProportionalQuotas(tfCounts, totalTf);
+  saPool.forEach((q) => {
+    saCounts[q.topicId] = (saCounts[q.topicId] || 0) + 1;
+    topicNames[q.topicId] = q.topicName;
+  });
+  const mcQuotas = allocateProportionalQuotas(mcCounts, effectiveTotalMc);
+  const tfQuotas = allocateProportionalQuotas(tfCounts, effectiveTotalTf);
+  const saQuotas = allocateProportionalQuotas(saCounts, effectiveTotalSa);
 
   // 3. Bốc câu theo từng chuyên đề (xáo trộn trong chuyên đề rồi lấy đủ suất)
   const pickByTopic = (pool: Question[], quotas: Record<string, number>, total: number) => {
@@ -374,12 +423,14 @@ export function generateMockExamForSubject(
     return picked;
   };
 
-  const pickedMc = pickByTopic(mcPool, mcQuotas, totalMc);
-  const pickedTf = pickByTopic(tfPool, tfQuotas, totalTf);
+  const pickedMc = pickByTopic(mcPool, mcQuotas, effectiveTotalMc);
+  const pickedTf = pickByTopic(tfPool, tfQuotas, effectiveTotalTf);
+  const pickedSa = pickByTopic(saPool, saQuotas, effectiveTotalSa);
 
   // 4. Đảo thứ tự câu + phương án, gán số thứ tự và phần thi
   const finalMc = shuffleArray(pickedMc);
   const finalTf = shuffleArray(pickedTf);
+  const finalSa = shuffleArray(pickedSa);
   const examQuestions: MockExamQuestion[] = [];
   finalMc.forEach((q, idx) => {
     examQuestions.push({
@@ -396,6 +447,16 @@ export function generateMockExamForSubject(
       part: "tf",
     });
   });
+  const tfEndIndex = examQuestions.length;
+  // Phần III: câu trả lời ngắn không có phương án để đảo, chỉ đảo thứ tự câu.
+  finalSa.forEach((q, idx) => {
+    examQuestions.push({
+      ...q,
+      examIndex: tfEndIndex + idx + 1,
+      part: "sa",
+      type: "short_answer",
+    });
+  });
 
   const topicBreakdown = Object.keys(topicNames)
     .map((topicId) => ({
@@ -403,9 +464,10 @@ export function generateMockExamForSubject(
       topicName: topicNames[topicId],
       mc: examQuestions.filter((q) => q.topicId === topicId && q.part === "mc").length,
       tf: examQuestions.filter((q) => q.topicId === topicId && q.part === "tf").length,
+      sa: examQuestions.filter((q) => q.topicId === topicId && q.part === "sa").length,
     }))
-    .filter((row) => row.mc > 0 || row.tf > 0)
-    .sort((a, b) => b.mc + b.tf - (a.mc + a.tf));
+    .filter((row) => row.mc > 0 || row.tf > 0 || row.sa > 0)
+    .sort((a, b) => b.mc + b.tf + b.sa - (a.mc + a.tf + a.sa));
 
   const exam: MockExam = {
     id: "exam-" + Date.now() + "-" + Math.random().toString(36).slice(2, 6),

@@ -85,7 +85,7 @@ export interface ViolationEvent {
 
 export interface ExamSubmissionDetail {
   questionId: string;
-  type: "multiple_choice" | "true_false";
+  type: "multiple_choice" | "true_false" | "short_answer";
   studentAnswer: any;
   correctAnswer: any;
   isCorrect: boolean;
@@ -112,9 +112,13 @@ export interface ExamSubmission {
   isAutoSubmitted: boolean; // Nộp bài do hết giờ hoặc do vi phạm
   mcScore: number; // Điểm phần 1
   tfScore: number; // Điểm phần 2
+  // Điểm Phần III + số câu trả lời ngắn đúng (không có khi đề không có Phần III;
+  // để optional vì dữ liệu mẫu/bài nộp cũ không có 2 trường này).
+  saScore?: number;
   totalScore: number; // Thang điểm 10 chuẩn Bộ GD&ĐT
   totalCorrectMc: number;
   totalCorrectTfStatements: number;
+  totalCorrectSa?: number;
   details: ExamSubmissionDetail[];
 }
 

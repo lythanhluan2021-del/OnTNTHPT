@@ -57,6 +57,18 @@ export const ExamResultModal: React.FC<ExamResultModalProps> = ({
 
   const rank = getRankBadge(result.totalScore);
 
+  // Số câu từng phần lấy từ chi tiết bài làm (không ghi cứng 24/4 — đề môn có
+  // Phần III là MC 18 + TF 4 + SA 6, đề môn không có Phần III là MC 24 + TF 4).
+  const mcCount = result.details.filter((d) => d.type === "multiple_choice").length;
+  const tfCount = result.details.filter((d) => d.type === "true_false").length;
+  const saCount = result.details.filter((d) => d.type === "short_answer").length;
+  const totalTfItems = result.details
+    .filter((d) => d.type === "true_false")
+    .reduce(
+      (sum, d) => sum + Object.keys((d.correctAnswer as Record<string, boolean>) || {}).length,
+      0
+    );
+
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-900/60 backdrop-blur-sm animate-fade-in">
       <div className="w-full max-w-lg bg-[#e6ecf5] dark:bg-[#1a1f26] rounded-neu-lg p-5 sm:p-6 shadow-neu-flat dark:shadow-[8px_8px_20px_#101317,-8px_-8px_20px_#242b35] border border-white/80 dark:border-white/10 space-y-5 animate-scale-up max-h-[92vh] overflow-y-auto">
@@ -94,32 +106,47 @@ export const ExamResultModal: React.FC<ExamResultModalProps> = ({
         </div>
 
         {/* Bảng chi tiết điểm từng phần */}
-        <div className="grid grid-cols-2 gap-3">
+        <div className={`grid gap-3 ${saCount > 0 ? "grid-cols-3" : "grid-cols-2"}`}>
           {/* Phần 1 */}
           <div className="p-3 rounded-neu-sm bg-[#e6ecf5] dark:bg-[#212730] shadow-neu-flat-sm space-y-1 text-center">
             <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400">
-              Phần 1 (24 câu MC)
+              Phần 1 ({mcCount} câu MC)
             </span>
             <div className="text-lg font-black text-slate-800 dark:text-slate-200">
-              {result.mcScore.toFixed(2)} <span className="text-xs font-normal text-slate-400">/ 6.0 đ</span>
+              {result.mcScore.toFixed(2)} <span className="text-xs font-normal text-slate-400">/ {(mcCount * 0.25).toFixed(2)} đ</span>
             </div>
             <p className="text-[10px] text-emerald-600 dark:text-emerald-400 font-semibold">
-              Đúng {result.totalCorrectMc}/24 câu
+              Đúng {result.totalCorrectMc}/{mcCount} câu
             </p>
           </div>
 
           {/* Phần 2 */}
           <div className="p-3 rounded-neu-sm bg-[#e6ecf5] dark:bg-[#212730] shadow-neu-flat-sm space-y-1 text-center">
             <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400">
-              Phần 2 (4 câu Đ/S)
+              Phần 2 ({tfCount} câu Đ/S)
             </span>
             <div className="text-lg font-black text-slate-800 dark:text-slate-200">
-              {result.tfScore.toFixed(2)} <span className="text-xs font-normal text-slate-400">/ 4.0 đ</span>
+              {result.tfScore.toFixed(2)} <span className="text-xs font-normal text-slate-400">/ {(tfCount * 1.0).toFixed(2)} đ</span>
             </div>
             <p className="text-[10px] text-cyan-600 dark:text-cyan-400 font-semibold">
-              Đúng {result.totalCorrectTfStatements}/16 ý
+              Đúng {result.totalCorrectTfStatements}/{totalTfItems} ý
             </p>
           </div>
+
+          {/* Phần 3 (chỉ khi đề có câu trả lời ngắn) */}
+          {saCount > 0 && (
+            <div className="p-3 rounded-neu-sm bg-[#e6ecf5] dark:bg-[#212730] shadow-neu-flat-sm space-y-1 text-center">
+              <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400">
+                Phần 3 ({saCount} câu trả lời ngắn)
+              </span>
+              <div className="text-lg font-black text-slate-800 dark:text-slate-200">
+                {result.saScore.toFixed(2)} <span className="text-xs font-normal text-slate-400">/ {(saCount * 0.25).toFixed(2)} đ</span>
+              </div>
+              <p className="text-[10px] text-violet-600 dark:text-violet-400 font-semibold">
+                Đúng {result.totalCorrectSa}/{saCount} câu
+              </p>
+            </div>
+          )}
         </div>
 
         {/* Thống kê thời gian và gian lận */}
