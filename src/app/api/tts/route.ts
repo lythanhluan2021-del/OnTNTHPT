@@ -359,11 +359,27 @@ export async function POST(req: NextRequest) {
           );
           const gender = GEMINI_VOICE_GENDERS[geminiVoiceName] || "female";
           const edgeVoice = gender === "male" ? "vi-VN-NamMinhNeural" : "vi-VN-HoaiMyNeural";
-          try {
-            const edgeBuffer = await synthesizeEdgeTTS(text, {
-              voice: edgeVoice,
-              rate: typeof speed === "number" ? speed : 1.0,
-            });
+          // Edge TTS (WebSocket sang Microsoft) thỉnh thoảng bị chặn 403 từ
+          // IP máy chủ dùng chung của Vercel (kiểm chứng log live 04/12/2026:
+          // fallback Edge lỗi "Unexpected server response: 403" lúc 07:21:27,
+          // trong khi gọi Edge trực tiếp lúc 07:11 và 07:25 vẫn được) — thử
+          // lại 1 lần, rồi mới rơi xuống Google Translate để học sinh vẫn
+          // nghe được giọng máy chủ thay vì chỉ còn giọng trình duyệt.
+          let edgeBuffer: Buffer | null = null;
+          for (let attempt = 0; attempt < 2 && !edgeBuffer; attempt++) {
+            try {
+              edgeBuffer = await synthesizeEdgeTTS(text, {
+                voice: edgeVoice,
+                rate: typeof speed === "number" ? speed : 1.0,
+              });
+            } catch (edgeErr: any) {
+              console.warn(
+                `[TTS] Fallback Edge sau 429 lỗi (lần ${attempt + 1}):`,
+                edgeErr?.message
+              );
+            }
+          }
+          if (edgeBuffer) {
             if (serverAudioCache.size > 1000) {
               const firstKey = serverAudioCache.keys().next().value;
               if (firstKey) serverAudioCache.delete(firstKey);
@@ -383,8 +399,33 @@ export async function POST(req: NextRequest) {
                 "X-TTS-Notice": QUOTA_FALLBACK_NOTICE,
               },
             });
-          } catch (edgeErr: any) {
-            console.warn("[TTS] Fallback Edge sau 429 cũng lỗi:", edgeErr?.message);
+          }
+          try {
+            const gtBuffer = await fetchGoogleTranslateAudio(text);
+            if (serverAudioCache.size > 1000) {
+              const firstKey = serverAudioCache.keys().next().value;
+              if (firstKey) serverAudioCache.delete(firstKey);
+            }
+            serverAudioCache.set(cacheKey, {
+              buffer: gtBuffer,
+              mimeType: "audio/mpeg",
+              quotaFallback: true,
+            });
+            return new NextResponse(new Uint8Array(gtBuffer), {
+              headers: {
+                "Content-Type": "audio/mpeg",
+                "Cache-Control": "public, max-age=86400",
+                "X-TTS-Engine": "google-stream-quota-fallback",
+                "X-TTS-Voice": edgeVoice,
+                "X-TTS-Fallback": "edge-quota",
+                "X-TTS-Notice": QUOTA_FALLBACK_NOTICE,
+              },
+            });
+          } catch (gtErr: any) {
+            console.warn(
+              "[TTS] Fallback Google Translate sau 429 cũng lỗi:",
+              gtErr?.message
+            );
           }
         }
         return NextResponse.json(
