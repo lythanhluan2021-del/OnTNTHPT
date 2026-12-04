@@ -3,6 +3,7 @@ import { synthesizeEdgeTTS } from "@/lib/edgeTts";
 import { checkRateLimit } from "@/lib/rateLimit";
 import {
   GEMINI_VOICE_GENDERS,
+  convertWavToMp3,
   isGeminiQuotaError,
   resolveGeminiKeys,
   resolveGeminiVoiceName,
@@ -207,9 +208,12 @@ export async function POST(req: NextRequest) {
             typeof style === "string" ? style : ""
           );
           if (geminiBuffer) {
-            return new NextResponse(new Uint8Array(geminiBuffer), {
+            // Gemini trả WAV — nén thành MP3 như nhánh chính để tải nhanh
+            // trên mạng chậm (fallback này không qua cache).
+            const { buffer: mp3Buffer, mimeType } = convertWavToMp3(geminiBuffer);
+            return new NextResponse(new Uint8Array(mp3Buffer), {
               headers: {
-                "Content-Type": "audio/wav",
+                "Content-Type": mimeType,
                 "Cache-Control": "public, max-age=86400",
                 "X-TTS-Engine": "gemini-fallback",
               },
@@ -324,10 +328,14 @@ export async function POST(req: NextRequest) {
       const geminiVoiceName = resolveGeminiVoiceName(voice);
 
       try {
-        const audioBuffer = await synthesizeGeminiAudio(text, geminiVoiceName, keys, {
+        const wavBuffer = await synthesizeGeminiAudio(text, geminiVoiceName, keys, {
           style: typeof style === "string" ? style : "",
         });
-        const mimeType = "audio/wav";
+        // Nén WAV -> MP3 (~12 lần nhỏ hơn) TRƯỚC khi lưu cache + trả về:
+        // mạng chậm (~1,5 KB/s) tải MP3 ~8KB trong ~5 giây thay vì WAV ~88KB
+        // trong ~1 phút — lần đọc đầu kịp giọng Gemini thay vì rơi vào
+        // cầu chì giọng trình duyệt. Cache lưu MP3 (không lưu WAV).
+        const { buffer: audioBuffer, mimeType } = convertWavToMp3(wavBuffer);
 
         if (serverAudioCache.size > 1000) {
           const firstKey = serverAudioCache.keys().next().value;

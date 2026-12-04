@@ -9,6 +9,7 @@
     "lint": "next lint"
   },
   "dependencies": {
+    "@breezystack/lamejs": "^1.2.7",
     "@upstash/redis": "^1.39.0",
     "alasql": "^4.19.1",
     "clsx": "^2.1.1",

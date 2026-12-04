@@ -456,9 +456,12 @@ export function normalizeTextForSpeech(text: string): string {
   return cleaned;
 }
 
-// Cầu chì giọng đọc tức thì (xem speakQuestion): tối đa 2 giây chờ âm thanh
+// Cầu chì giọng đọc tức thì (xem speakQuestion): tối đa 6 giây chờ âm thanh
 // máy chủ, quá thì đọc ngay bằng giọng trình duyệt (không cần tải gì).
-const INSTANT_VOICE_FUSE_MS = 2000;
+// 6 giây (không phải 2 giây như trước) vì trên mạng chậm (~1,5 KB/s) file
+// MP3 Gemini ~8KB cần ~5 giây để tải xong — cầu chì 2 giây nổ trước khi
+// file về nên lần đọc đầu luôn là giọng trình duyệt (thầy báo 04/12/2026).
+const INSTANT_VOICE_FUSE_MS = 6000;
 // Nhịp giữ ấm hàm /api/tts trong lúc đang luyện tập (xem startKeepWarm):
 // đo thực tế hàm nguội lại sau ~4 phút không dùng.
 const KEEP_WARM_INTERVAL_MS = 4 * 60 * 1000;
@@ -1175,18 +1178,44 @@ class TTSManager {
   }
 
   /**
+   * Đợi lượt tải trước (prefetch) đang chạy cho cùng cacheKey xong, tối đa
+   * tới khi cầu chì nổ: trả { url } khi âm thanh đã vào cache, null khi
+   * cầu chì đã nổ (giọng trình duyệt đang đọc — lượt tải trước vẫn chạy
+   * nền để lưu cache cho lần nghe lại) hoặc lượt tải trước thất bại.
+   * Dừng đợi ngay khi người dùng chuyển câu / dừng đọc (stop() hủy cầu
+   * chì) để không giữ lần đọc cũ chạy sau câu mới.
+   */
+  private async waitForInFlightAudio(
+    cacheKey: string,
+    fuseTimer: ReturnType<typeof setTimeout>
+  ): Promise<{ url: string; quotaNotice: string | null } | null> {
+    for (;;) {
+      if (this.audioCache.has(cacheKey)) {
+        return { url: this.audioCache.get(cacheKey)!, quotaNotice: null };
+      }
+      // Cầu chì đã nổ hoặc lần đọc này đã bị hủy/chuyển câu.
+      if (this.instantVoiceFuseTimer !== fuseTimer) return null;
+      // Lượt tải trước đã xong mà không có cache (lỗi máy chủ): dừng đợi.
+      if (!this.inFlightCacheKeys.has(cacheKey)) return null;
+      await new Promise((r) => setTimeout(r, 100));
+    }
+  }
+
+  /**
    * Đọc câu hỏi thông minh — GIỌNG ĐỌC TỨC THÌ (thầy chốt 03/12/2026):
    * học sinh chọn chủ đề / chuyển câu là phải nghe đọc NGAY, không đợi gần
    * 1 phút như trước. Nguyên nhân cũ: phải đợi tải HẾT file âm thanh
    * (WAV Gemini ~75KB, MP3 Edge ~16KB) mới bắt đầu phát, mà mạng chậm
    * (0,39 KB/s trên điện thoại thầy) tải hết file mất hàng chục giây tới
    * hàng phút — cộng thêm cold start hàm serverless (~8 giây sau vài phút
-   * không dùng) và đợi kiểm tra key máy chủ (tối đa 3 giây).
+   * không dùng) và đợi kiểm tra key máy chủ (tối đa 3 giây). Từ 04/12/2026
+   * Gemini trả MP3 ~8KB nên tải nhanh hơn nhiều, cầu chì nới lên 6 giây.
    *
-   * Cách sửa: đua âm thanh máy chủ với "cầu chì" 2 giây —
-   * - Âm thanh máy chủ về kịp trong 2 giây (mạng nhanh, hàm ấm): phát giọng
+   * Cách sửa: đua âm thanh máy chủ với "cầu chì" 6 giây —
+   * - Âm thanh máy chủ về kịp trong 6 giây (mạng nhanh, hàm ấm, hoặc MP3
+   *   Gemini ~8KB tải xong trong ~5 giây trên mạng chậm): phát giọng
    *   Gemini/Edge đã chọn như cũ.
-   * - Quá 2 giây: đọc NGAY bằng giọng trình duyệt (speechSynthesis, không
+   * - Quá 6 giây: đọc NGAY bằng giọng trình duyệt (speechSynthesis, không
    *   cần tải gì nên bắt đầu trong tích tắc); request máy chủ vẫn chạy nền
    *   để lưu cache — bấm nghe lại thì phát giọng Gemini/Edge ngay.
    * - Âm thanh đã có trong cache phiên: phát ngay lập tức (0ms).
@@ -1288,9 +1317,8 @@ class TTSManager {
       return;
     }
 
-    // 3. Đua âm thanh máy chủ với cầu chì 2 giây (xem chú thích ở đầu hàm).
+    // 3. Đua âm thanh máy chủ với cầu chì 6 giây (xem chú thích ở đầu hàm).
     this.currentSpeechCacheKey = cacheKey;
-    this.inFlightCacheKeys.add(cacheKey);
     this.isLoadingState = true;
     this.notify();
 
@@ -1311,15 +1339,32 @@ class TTSManager {
     }, INSTANT_VOICE_FUSE_MS);
     this.instantVoiceFuseTimer = fuseTimer;
 
+    // addedByMe: chỉ lần đọc này mới được xóa cacheKey khỏi inFlightCacheKeys
+    // (xem waitForInFlightAudio) — lượt tải trước đang chạy KHÔNG được xóa
+    // sớm, kẻo 1 lượt tải trước khác cho cùng câu+giọng khởi động trùng.
+    let addedByMe = false;
     try {
-      const result = await this.fetchServerAudio(serverBody, controller, false);
+      // Nếu câu này đang được tải trước (prefetch) thì đợi lượt đó xong
+      // thay vì gửi thêm 1 request trùng cho cùng 1 câu+giọng: prefetch
+      // đã tốn quota, tải trùng vừa phí lượt vừa dễ 429.
+      let result: { url: string; quotaNotice: string | null } | null = null;
+      if (this.inFlightCacheKeys.has(cacheKey)) {
+        result = await this.waitForInFlightAudio(cacheKey, fuseTimer);
+      }
+      if (result === null && !instantStarted && !controller.signal.aborted) {
+        // Không có prefetch đang chạy, hoặc prefetch thất bại mà cầu chì
+        // chưa nổ: tải chính như cũ.
+        this.inFlightCacheKeys.add(cacheKey);
+        addedByMe = true;
+        result = await this.fetchServerAudio(serverBody, controller, false);
+      }
       // Chỉ xóa cầu chì khi nó vẫn là của lần đọc này (lần đọc mới hơn đã
       // thay timer khác thì không được động vào).
       if (this.instantVoiceFuseTimer === fuseTimer) {
         clearTimeout(fuseTimer);
         this.instantVoiceFuseTimer = null;
       }
-      this.inFlightCacheKeys.delete(cacheKey);
+      if (addedByMe) this.inFlightCacheKeys.delete(cacheKey);
       if (controller.signal.aborted) return;
 
       if (result) {
@@ -1357,7 +1402,7 @@ class TTSManager {
         clearTimeout(fuseTimer);
         this.instantVoiceFuseTimer = null;
       }
-      this.inFlightCacheKeys.delete(cacheKey);
+      if (addedByMe) this.inFlightCacheKeys.delete(cacheKey);
       if (err.name === "AbortError" || controller.signal.aborted) return;
       if (this.currentAbortController === controller) {
         this.currentAbortController = null;

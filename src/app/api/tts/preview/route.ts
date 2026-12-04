@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { checkRateLimit } from "@/lib/rateLimit";
 import {
+  convertWavToMp3,
   resolveGeminiKeys,
   resolveGeminiVoiceName,
   synthesizeGeminiAudio,
@@ -14,7 +15,8 @@ export const maxDuration = 60;
 // - voice: tên giọng Gemini (vd "Kore") hoặc id giọng client ("gemini_kore").
 // - style: chỉ thị phong cách (speechMetadata.style), vd giọng Bắc/đọc tin tức.
 // - text: câu mẫu tùy chọn (tối đa 300 ký tự); mặc định dùng câu mẫu SINO.
-// Trả về file audio/wav. Key máy chủ làm chính, key học sinh làm dự phòng.
+// Trả về file âm thanh (MP3 sau khi nén WAV, WAV gốc nếu nén lỗi).
+// Key máy chủ làm chính, key học sinh làm dự phòng.
 const TTS_PREVIEW_RATE_LIMIT = 30;
 const SAMPLE_TEXT =
   "Xin chào! Đây là giọng đọc mẫu của SINO. Chúc em ôn thi thật tốt và đạt kết quả cao trong kỳ thi tốt nghiệp trung học phổ thông.";
@@ -52,13 +54,15 @@ export async function POST(req: NextRequest) {
     const sample =
       typeof text === "string" && text.trim() ? text.trim().slice(0, 300) : SAMPLE_TEXT;
 
-    const audio = await synthesizeGeminiAudio(sample, voiceName, keys, {
+    const wav = await synthesizeGeminiAudio(sample, voiceName, keys, {
       style: typeof style === "string" ? style : "",
     });
+    // Nén WAV -> MP3 như /api/tts chính (nhỏ hơn ~12 lần, tải nhanh trên mạng chậm).
+    const { buffer: audio, mimeType } = convertWavToMp3(wav);
 
     return new NextResponse(new Uint8Array(audio), {
       headers: {
-        "Content-Type": "audio/wav",
+        "Content-Type": mimeType,
         "Cache-Control": "no-store",
         "X-TTS-Engine": "gemini-preview",
         "X-TTS-Voice": voiceName,

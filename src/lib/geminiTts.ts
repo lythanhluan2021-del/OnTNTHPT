@@ -13,6 +13,13 @@
 //   (KHÔNG còn prebuiltVoiceConfig.voiceName như API 2.5 cũ).
 // - Key: key máy chủ (biến môi trường) làm chính, key học sinh gửi lên làm dự phòng.
 
+// Nén WAV -> MP3: file WAV Gemini 24kHz 16-bit mono (~88KB/câu ngắn) tải
+// mất ~1 phút trên mạng chậm (~1,5 KB/s) nên lần đọc đầu luôn rơi vào cầu
+// chì giọng trình duyệt; MP3 32kbps chỉ ~8KB (nhỏ hơn ~12 lần, tải ~5 giây).
+// Dùng bản fork @breezystack/lamejs (ESM) — gói gốc `lamejs` bị lỗi
+// `MPEGMode is not defined` trên Node 24, KHÔNG dùng.
+import { Mp3Encoder } from "@breezystack/lamejs";
+
 export const GEMINI_TTS_MODELS = [
   "gemini-3.8-flash-lite-tts",
   "gemini-3.8-flash-tts",
@@ -292,6 +299,46 @@ function parseWav(buffer: Buffer): {
   }
   if (!data) return null;
   return { sampleRate, channels, bitsPerSample, data };
+}
+
+// Nén 1 file WAV Gemini (24kHz 16-bit mono) thành MP3 32kbps để tải nhanh
+// trên mạng chậm. Trả về { buffer, mimeType }: thành công thì MP3
+// ("audio/mpeg"), thất bại (không phải WAV / không phải 16-bit mono / lỗi
+// mã hóa) thì trả nguyên file WAV gốc để route vẫn phát được — không bao
+// giờ ném lỗi ra ngoài làm hỏng lượt đọc.
+export function convertWavToMp3(wavBuffer: Buffer): {
+  buffer: Buffer;
+  mimeType: "audio/mpeg" | "audio/wav";
+} {
+  try {
+    const parsed = parseWav(wavBuffer);
+    if (!parsed || parsed.channels !== 1 || parsed.bitsPerSample !== 16) {
+      return { buffer: wavBuffer, mimeType: "audio/wav" };
+    }
+    // PCM 16-bit little-endian -> Int16Array (cắt phần dư nếu data lẻ byte).
+    const pcm = parsed.data;
+    const sampleCount = Math.floor(pcm.length / 2);
+    const samples = new Int16Array(sampleCount);
+    for (let i = 0; i < sampleCount; i++) {
+      samples[i] = pcm.readInt16LE(i * 2);
+    }
+    const encoder = new Mp3Encoder(1, parsed.sampleRate, 32);
+    const chunks: Buffer[] = [];
+    const BLOCK = 1152; // 1 frame MP3
+    for (let i = 0; i < samples.length; i += BLOCK) {
+      const encoded = encoder.encodeBuffer(samples.subarray(i, i + BLOCK));
+      if (encoded.length > 0) chunks.push(Buffer.from(encoded));
+    }
+    const tail = encoder.flush();
+    if (tail.length > 0) chunks.push(Buffer.from(tail));
+    const mp3 = Buffer.concat(chunks);
+    // Mã hóa thất bại (vd ra 0 byte) thì giữ WAV gốc.
+    if (mp3.length === 0) return { buffer: wavBuffer, mimeType: "audio/wav" };
+    return { buffer: mp3, mimeType: "audio/mpeg" };
+  } catch (err) {
+    console.warn("[Gemini TTS] Nén WAV -> MP3 lỗi, giữ WAV gốc:", (err as Error)?.message);
+    return { buffer: wavBuffer, mimeType: "audio/wav" };
+  }
 }
 
 // Ghép nhiều file WAV (24kHz 16-bit mono) thành 1 file WAV duy nhất:

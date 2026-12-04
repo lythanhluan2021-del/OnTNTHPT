@@ -182,16 +182,22 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
         ttsManager.speakQuestion(buildQuestionSpeechText(question));
       }, 25);
 
-      // TẢI TRƯỚC: sau 60ms, tải ngầm câu tiếp theo (N + 1) để khi học sinh
-      // bấm chuyển câu, âm thanh ĐÃ CÓ SẴN trong RAM -> phát ngay lập tức.
-      // Chỉ tải N+1 (không tải N+2 nữa) để giảm 1/3 số request TTS — tránh
-      // chạm giới hạn 15 req/phút của Gemini miễn phí và bị Edge chặn.
+      // TẢI TRƯỚC: sau 60ms, tải ngầm câu HIỆN TẠI (để khi học sinh đọc xong
+      // đề rồi bấm nghe, âm thanh ĐÃ CÓ SẴN trong RAM -> phát ngay giọng
+      // Gemini thay vì đợi tải) + câu tiếp theo (N + 1) để khi chuyển câu,
+      // âm thanh cũng đã sẵn. prefetchQuestion tự bỏ qua khi câu đã trong
+      // cache hoặc đang được đọc chính (xem inFlightCacheKeys /
+      // currentSpeechCacheKey) nên không tải trùng với lượt đọc tự động ở
+      // trên; nếu câu hiện tại đang tải thì N+1 tự hoãn lại (pendingPrefetch).
+      // Chỉ tải N+1 (không tải N+2 nữa) để giảm số request TTS — tránh chạm
+      // giới hạn 15 req/phút của Gemini miễn phí và bị Edge chặn.
       let prefetchTimer: NodeJS.Timeout | null = null;
-      if (nextQuestionContent) {
-        prefetchTimer = setTimeout(() => {
+      prefetchTimer = setTimeout(() => {
+        ttsManager.prefetchQuestion(buildQuestionSpeechText(question));
+        if (nextQuestionContent) {
           ttsManager.prefetchQuestion(nextQuestionContent);
-        }, 60);
-      }
+        }
+      }, 60);
 
       return () => {
         clearTimeout(timer);
