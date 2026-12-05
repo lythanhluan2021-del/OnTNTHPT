@@ -9,7 +9,6 @@ import {
   RefreshCw,
   UploadCloud,
   DownloadCloud,
-  Copy,
   ExternalLink,
   ShieldCheck,
   X,
@@ -46,40 +45,6 @@ export const DriveStorageSyncModal: React.FC<DriveStorageSyncModalProps> = ({
   const [isLoading, setIsLoading] = useState(false);
   const [actionInProgress, setActionInProgress] = useState<string | null>(null);
   const [message, setMessage] = useState<{ type: "success" | "error"; text: string } | null>(null);
-  const [copiedKey, setCopiedKey] = useState(false);
-  const [saKeyJson, setSaKeyJson] = useState("");
-  const [showKeyInput, setShowKeyInput] = useState(false);
-
-  // Nạp key từ localStorage hoặc lấy từ server
-  useEffect(() => {
-    try {
-      const saved = localStorage.getItem("thpt_sa_key");
-      if (saved) {
-        setSaKeyJson(saved);
-        // Tự động kích hoạt lên server runtime cache
-        try {
-          const parsed = JSON.parse(saved);
-          fetch("/api/admin/drive-storage", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ action: "set_runtime_key", serviceAccount: parsed }),
-          }).catch(() => {});
-        } catch {}
-      } else {
-        // Thử lấy key từ server (nếu server có file local onthithpt-*.json)
-        fetch("/api/admin/drive-storage?action=get_key")
-          .then((r) => r.json())
-          .then((d) => {
-            if (d.success && d.key) {
-              const str = JSON.stringify(d.key, null, 2);
-              setSaKeyJson(str);
-              localStorage.setItem("thpt_sa_key", str);
-            }
-          })
-          .catch(() => {});
-      }
-    } catch {}
-  }, []);
 
   const checkStatus = async () => {
     setIsLoading(true);
@@ -122,19 +87,11 @@ export const DriveStorageSyncModal: React.FC<DriveStorageSyncModalProps> = ({
     setActionInProgress(action);
     setMessage(null);
 
-    let parsedSa = undefined;
-    const storedSa = saKeyJson || localStorage.getItem("thpt_sa_key");
-    if (storedSa) {
-      try {
-        parsedSa = JSON.parse(storedSa);
-      } catch {}
-    }
-
     try {
       const res = await fetch("/api/admin/drive-storage", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ action, serviceAccount: parsedSa }),
+        body: JSON.stringify({ action }),
       });
       const data = await res.json();
       if (data.success) {
@@ -151,43 +108,6 @@ export const DriveStorageSyncModal: React.FC<DriveStorageSyncModalProps> = ({
       setMessage({ type: "error", text: "Lỗi kết nối: " + e.message });
     } finally {
       setActionInProgress(null);
-    }
-  };
-
-  const handleCopyKey = () => {
-    soundManager.playClick();
-    const keyToCopy = saKeyJson || localStorage.getItem("thpt_sa_key") || "";
-    if (keyToCopy) {
-      navigator.clipboard.writeText(keyToCopy);
-      setCopiedKey(true);
-      setTimeout(() => setCopiedKey(false), 3000);
-    } else {
-      alert("Chưa có nội dung khóa Service Account để sao chép. Vui lòng dán khóa vào ô bên dưới.");
-    }
-  };
-
-  const handleSaveSaKey = () => {
-    soundManager.playClick();
-    if (!saKeyJson.trim()) {
-      alert("Vui lòng dán nội dung tệp JSON của Service Account.");
-      return;
-    }
-    try {
-      const parsed = JSON.parse(saKeyJson);
-      if (!parsed.client_email || !parsed.private_key) {
-        throw new Error("Tệp JSON thiếu trường client_email hoặc private_key.");
-      }
-      localStorage.setItem("thpt_sa_key", JSON.stringify(parsed));
-      fetch("/api/admin/drive-storage", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ action: "set_runtime_key", serviceAccount: parsed }),
-      }).catch(() => {});
-      alert("Đã lưu và kích hoạt khóa Service Account thành công!");
-      setShowKeyInput(false);
-      checkStatus();
-    } catch (e: any) {
-      alert("Định dạng JSON không hợp lệ: " + e.message);
     }
   };
 
@@ -402,20 +322,17 @@ export const DriveStorageSyncModal: React.FC<DriveStorageSyncModalProps> = ({
           </div>
         </div>
 
-        {/* Hướng dẫn cài đặt vĩnh viễn trên Vercel */}
+        {/* Ghi chú cấu hình khóa Drive */}
         <div className="p-3.5 rounded-neu-sm bg-amber-50/70 border border-amber-200/80 space-y-2 text-xs text-amber-950">
           <div className="flex items-center gap-2 font-bold text-amber-900">
             <Key className="w-4 h-4 text-amber-700 flex-shrink-0" />
-            <span>Mẹo giữ kết nối vĩnh viễn sau mỗi lần Deploy trên Vercel:</span>
+            <span>Khóa Drive được cấu hình trên máy chủ:</span>
           </div>
           <p className="text-[11px] text-amber-800 leading-relaxed">
-            Trên máy chủ Vercel Serverless, file JSON cục bộ sẽ không được commit vào Git (vì bảo mật). Để Vercel luôn kết nối Google Drive mà không mất dữ liệu:
+            Khóa Service Account kết nối Google Drive được cấu hình qua biến môi trường trên Vercel
+            (Settings → Environment Variables → <code>GOOGLE_SERVICE_ACCOUNT_KEY</code>), không nhập
+            hay dán khóa trong ứng dụng này.
           </p>
-          <ol className="list-decimal pl-5 text-[11px] text-amber-800 space-y-1">
-            <li>Mở dự án trên <strong>vercel.com</strong> $\rightarrow$ Chọn <strong>Settings</strong> $\rightarrow$ <strong>Environment Variables</strong>.</li>
-            <li>Thêm biến <code>GOOGLE_SERVICE_ACCOUNT_KEY</code> với giá trị là nội dung tệp <code>onthithpt-509307-4cde4b6fcaea.json</code>.</li>
-            <li>Bấm <strong>Save</strong> $\rightarrow$ <strong>Redeploy</strong> dự án.</li>
-          </ol>
         </div>
 
         {/* Footer */}

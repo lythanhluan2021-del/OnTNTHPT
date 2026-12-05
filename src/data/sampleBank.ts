@@ -32,8 +32,8 @@ export const INITIAL_SUBJECTS: Subject[] = [
         "name": "Bài 3: Một số thiết bị Mạng thông dụng",
         "subjectId": "tin-hoc-12",
         "chapter": "Chủ đề 2: Mạng máy tính và Internet (Tuần 8 – 10)",
-        "totalQuestions": 270,
-        "mcCount": 222,
+        "totalQuestions": 269,
+        "mcCount": 221,
         "tfCount": 48,
         "hasTheory": true
       },

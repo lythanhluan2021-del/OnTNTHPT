@@ -1,69 +1,33 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import { soundManager } from "@/lib/audioEffects";
-import { Mail, User, School, X, Sparkles, AlertCircle, CheckCircle2, ArrowRight } from "lucide-react";
+import { X, AlertCircle } from "lucide-react";
 
 interface GoogleSignInModalProps {
   isOpen: boolean;
   onClose: () => void;
+  /**
+   * Giữ lại để các nơi gọi (StudentLoginGate, LoginModal) không phải đổi
+   * chữ ký — nhưng KHÔNG bao giờ được gọi khi Google login đang tắt.
+   * Khi nào có GOOGLE_CLIENT_ID và triển khai đường FULL thì modal này
+   * mới gọi lại onSuccess với ID token đã xác thực.
+   */
   onSuccess: (data: { email: string; fullName: string; className: string }) => Promise<{ success: boolean; message: string }>;
 }
 
-const COMMON_CLASSES = ["12A1", "12A2", "12A3", "12A4", "12A5", "12A6", "12A7", "Lớp Tự Do"];
-
+/**
+ * Đăng nhập Google — TẠM THỜI TẮT (GĐ1 an ninh).
+ * Chưa có Google OAuth Client ID nên không thể xác thực tài khoản Google
+ * thật; form nhập email thủ công cũ đã bị gỡ vì nó cho phép giả mạo bất kỳ
+ * email nào (kể cả email admin) để chiếm tài khoản. Modal chỉ còn thông
+ * báo tạm tắt + hướng dẫn dùng tài khoản do thầy cấp.
+ */
 export const GoogleSignInModal: React.FC<GoogleSignInModalProps> = ({
   isOpen,
   onClose,
-  onSuccess,
 }) => {
-  const [email, setEmail] = useState("");
-  const [fullName, setFullName] = useState("");
-  const [className, setClassName] = useState("12A1");
-  const [customClass, setCustomClass] = useState("");
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-
   if (!isOpen) return null;
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    soundManager.playClick();
-
-    const cleanEmail = email.trim().toLowerCase();
-    if (!cleanEmail || !cleanEmail.includes("@")) {
-      soundManager.playError();
-      setError("Vui lòng nhập địa chỉ Email Google (Gmail) hợp lệ.");
-      return;
-    }
-
-    const cleanName = fullName.trim() || cleanEmail.split("@")[0];
-    const finalClass = className === "other" ? (customClass.trim() || "12A1") : className;
-
-    setIsSubmitting(true);
-    setError(null);
-
-    try {
-      const res = await onSuccess({
-        email: cleanEmail,
-        fullName: cleanName,
-        className: finalClass,
-      });
-
-      if (res.success) {
-        soundManager.playSuccess();
-        onClose();
-      } else {
-        soundManager.playError();
-        setError(res.message || "Đăng nhập Google thất bại.");
-      }
-    } catch (err: any) {
-      soundManager.playError();
-      setError(err.message || "Lỗi kết nối máy chủ khi đăng nhập.");
-    } finally {
-      setIsSubmitting(false);
-    }
-  };
 
   return (
     <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm animate-in fade-in duration-200">
@@ -108,142 +72,27 @@ export const GoogleSignInModal: React.FC<GoogleSignInModalProps> = ({
           <h2 className="text-base sm:text-lg font-black text-slate-800 tracking-tight">
             Đăng Nhập Bằng Google
           </h2>
-          <p className="text-[11px] text-slate-500 font-medium max-w-xs mx-auto">
-            Hệ thống tự động liên kết tài khoản để Thầy ghi nhận điểm số và lưu tiến trình lên Google Drive.
-          </p>
         </div>
 
-        {/* Thông báo lỗi */}
-        {error && (
-          <div className="p-3 rounded-neu-sm bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold flex items-start gap-2 shadow-neu-flat-xs animate-in slide-in-from-top-1">
-            <AlertCircle className="w-4 h-4 flex-shrink-0 mt-0.5 text-rose-600" />
-            <span>{error}</span>
-          </div>
-        )}
+        {/* Thông báo tạm tắt */}
+        <div className="p-3.5 rounded-neu-sm bg-amber-50 border border-amber-200 text-amber-800 text-xs font-semibold flex items-start gap-2 shadow-neu-flat-xs">
+          <AlertCircle className="w-4 h-4 flex-shrink-0 mt-0.5 text-amber-600" />
+          <span>
+            Đăng nhập Google tạm thời không dùng được — vui lòng dùng tài khoản
+            do thầy cấp.
+          </span>
+        </div>
 
-        {/* Form nhập thông tin Google */}
-        <form onSubmit={handleSubmit} className="space-y-3.5">
-          {/* Email */}
-          <div className="space-y-1">
-            <label className="text-xs font-bold text-slate-700 flex items-center gap-1.5 px-1">
-              <Mail className="w-3.5 h-3.5 text-blue-600" />
-              <span>Địa chỉ Email Google (Gmail):</span>
-            </label>
-            <input
-              type="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder="ví dụ: nguyenvana@gmail.com"
-              required
-              autoFocus
-              className="w-full px-3.5 py-2.5 rounded-neu-sm bg-[#e6ecf5] shadow-neu-inset text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/40"
-            />
-          </div>
-
-          {/* Họ và tên */}
-          <div className="space-y-1">
-            <label className="text-xs font-bold text-slate-700 flex items-center gap-1.5 px-1">
-              <User className="w-3.5 h-3.5 text-blue-600" />
-              <span>Họ và Tên của bạn:</span>
-            </label>
-            <input
-              type="text"
-              value={fullName}
-              onChange={(e) => setFullName(e.target.value)}
-              placeholder="ví dụ: Nguyễn Văn An"
-              required
-              className="w-full px-3.5 py-2.5 rounded-neu-sm bg-[#e6ecf5] shadow-neu-inset text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/40"
-            />
-            <span className="text-[10px] text-slate-500 px-1">
-              * Tên này sẽ xuất hiện trong Bảng Xếp Hạng & Báo Cáo của Thầy.
-            </span>
-          </div>
-
-          {/* Chọn Lớp học */}
-          <div className="space-y-1">
-            <label className="text-xs font-bold text-slate-700 flex items-center gap-1.5 px-1">
-              <School className="w-3.5 h-3.5 text-blue-600" />
-              <span>Lớp học:</span>
-            </label>
-            <div className="grid grid-cols-4 gap-1.5">
-              {COMMON_CLASSES.map((cls) => (
-                <button
-                  key={cls}
-                  type="button"
-                  onClick={() => {
-                    soundManager.playClick();
-                    setClassName(cls);
-                  }}
-                  className={`py-1.5 px-2 rounded-neu-sm text-xs font-bold transition ${
-                    className === cls
-                      ? "bg-blue-600 text-white shadow-neu-blue"
-                      : "bg-[#e6ecf5] text-slate-700 shadow-neu-flat-xs hover:shadow-neu-inset"
-                  }`}
-                >
-                  {cls}
-                </button>
-              ))}
-              <button
-                type="button"
-                onClick={() => {
-                  soundManager.playClick();
-                  setClassName("other");
-                }}
-                className={`py-1.5 px-2 rounded-neu-sm text-xs font-bold transition ${
-                  className === "other"
-                    ? "bg-blue-600 text-white shadow-neu-blue"
-                    : "bg-[#e6ecf5] text-slate-700 shadow-neu-flat-xs hover:shadow-neu-inset"
-                }`}
-              >
-                Khác...
-              </button>
-            </div>
-            {className === "other" && (
-              <input
-                type="text"
-                value={customClass}
-                onChange={(e) => setCustomClass(e.target.value)}
-                placeholder="Nhập tên lớp của bạn (ví dụ: 12A8, 12B1)..."
-                className="w-full mt-2 px-3.5 py-2 rounded-neu-sm bg-[#e6ecf5] shadow-neu-inset text-xs text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/40"
-              />
-            )}
-          </div>
-
-          {/* Ghi chú bảo mật */}
-          <div className="p-2.5 rounded-neu-sm bg-blue-50/70 border border-blue-200/50 text-[10px] text-blue-900 leading-normal flex items-start gap-1.5">
-            <CheckCircle2 className="w-3.5 h-3.5 text-blue-600 flex-shrink-0 mt-0.5" />
-            <span>
-              Tài khoản được cấp quyền ôn luyện toàn bộ 35 tuần, có Trợ lý Sino AI gợi ý và tự động đồng bộ kết quả lên Google Drive.
-            </span>
-          </div>
-
-          {/* Nút Submit */}
-          <div className="pt-1 flex items-center gap-2">
-            <button
-              type="button"
-              onClick={() => {
-                soundManager.playClick();
-                onClose();
-              }}
-              disabled={isSubmitting}
-              className="w-1/3 py-2.5 rounded-neu-sm font-bold text-xs text-slate-600 bg-[#e6ecf5] shadow-neu-flat-xs hover:shadow-neu-inset transition"
-            >
-              Hủy Bỏ
-            </button>
-            <button
-              type="submit"
-              disabled={isSubmitting}
-              className="w-2/3 py-2.5 rounded-neu-sm font-bold text-xs text-white bg-blue-600 hover:bg-blue-700 shadow-neu-blue active:shadow-neu-blue-pressed transition flex items-center justify-center gap-2 disabled:opacity-60 cursor-pointer"
-            >
-              {isSubmitting ? (
-                <span className="inline-block animate-spin w-4 h-4 border-2 border-white border-t-transparent rounded-full" />
-              ) : (
-                <ArrowRight className="w-4 h-4" />
-              )}
-              <span>{isSubmitting ? "Đang kết nối..." : "Vào Học Bằng Google"}</span>
-            </button>
-          </div>
-        </form>
+        <button
+          type="button"
+          onClick={() => {
+            soundManager.playClick();
+            onClose();
+          }}
+          className="w-full py-2.5 rounded-neu-sm font-bold text-xs text-slate-600 bg-[#e6ecf5] shadow-neu-flat-xs hover:shadow-neu-inset transition"
+        >
+          Đã hiểu
+        </button>
       </div>
     </div>
   );

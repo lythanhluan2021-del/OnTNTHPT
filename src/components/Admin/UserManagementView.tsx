@@ -39,6 +39,31 @@ interface UserManagementViewProps {
   classesList?: string[];
 }
 
+/**
+ * GĐ1: sinh mật khẩu ngẫu nhiên 12 ký tự (chữ hoa + chữ thường + số +
+ * ký tự đặc biệt) phía client. Mật khẩu chỉ hiện một lần để admin báo
+ * cho học sinh; không còn mật khẩu mặc định chung nào trong giao diện.
+ */
+function generateRandomPassword(): string {
+  const upper = "ABCDEFGHJKLMNPQRSTUVWXYZ";
+  const lower = "abcdefghijkmnpqrstuvwxyz";
+  const digits = "23456789";
+  const symbols = "!@#$%&*?";
+  const all = upper + lower + digits + symbols;
+  const bytes = new Uint32Array(12);
+  crypto.getRandomValues(bytes);
+  const pick = (set: string, i: number) => set[bytes[i] % set.length];
+  // Bảo đảm mỗi nhóm ký tự xuất hiện ít nhất một lần.
+  const chars = [pick(upper, 0), pick(lower, 1), pick(digits, 2), pick(symbols, 3)];
+  for (let i = 4; i < 12; i++) chars.push(all[bytes[i] % all.length]);
+  // Xáo trộn thứ tự để 4 ký tự bắt buộc không nằm cố định ở đầu.
+  for (let i = chars.length - 1; i > 0; i--) {
+    const j = bytes[i] % (i + 1);
+    [chars[i], chars[j]] = [chars[j], chars[i]];
+  }
+  return chars.join("");
+}
+
 export function UserManagementView({
   users,
   students,
@@ -75,10 +100,10 @@ export function UserManagementView({
     fullName: "",
     role: "student" as UserRole,
     className: "12A1",
-    password: "123",
+    password: "",
   });
   const [bulkInputText, setBulkInputText] = useState(
-    `hs12a1_06\tHoàng Văn Thái\t12A1\t123\nhs12a1_07\tNguyễn Thị Mai Lan\t12A1\t123\nhs12a2_03\tVũ Đức Hùng\t12A2\t123`
+    `hs12a1_06\tHoàng Văn Thái\t12A1\nhs12a1_07\tNguyễn Thị Mai Lan\t12A1\nhs12a2_03\tVũ Đức Hùng\t12A2`
   );
 
   // Edit User Form State
@@ -94,7 +119,7 @@ export function UserManagementView({
   });
 
   // Reset Password State
-  const [resetPasswordValue, setResetPasswordValue] = useState("123");
+  const [resetPasswordValue, setResetPasswordValue] = useState("");
 
   // Danh sách các lớp khả dụng (kết hợp các lớp thực tế + chuẩn 12A1 đến 12A12)
   const allClasses = useMemo(() => {
@@ -245,7 +270,7 @@ export function UserManagementView({
   const handleOpenResetPassword = (user: User) => {
     soundManager.playClick();
     setSelectedUser(user);
-    setResetPasswordValue("123");
+    setResetPasswordValue("");
     setActionNotification(null);
     setIsResetPasswordModalOpen(true);
   };
@@ -381,7 +406,7 @@ export function UserManagementView({
         fullName: "",
         role: "student",
         className: newUserData.className,
-        password: "123",
+        password: "",
       });
       setIsAddModalOpen(false);
       await onRefresh();
@@ -443,7 +468,9 @@ export function UserManagementView({
         const username = parts[0].trim().toLowerCase();
         const fullName = parts[1].trim();
         const className = parts[2] ? parts[2].trim() : "12A1";
-        const password = parts[3] ? parts[3].trim() : "123";
+        // Cột mật khẩu (thứ 4) là tùy chọn: để trống nghĩa là không đặt
+        // mật khẩu ở đây — admin cấp lại sau bằng nút "Tạo ngẫu nhiên".
+        const password = parts[3] ? parts[3].trim() : undefined;
 
         if (username && fullName) {
           valid.push({ username, fullName, className, password, role: "student" });
@@ -791,7 +818,7 @@ export function UserManagementView({
             </span>
           </div>
           <div className="text-[11px] text-slate-500 font-medium hidden sm:block">
-            Mật khẩu mặc định: <strong className="font-mono text-slate-700">123</strong>
+            Tài khoản mới bắt buộc đổi mật khẩu ở lần đăng nhập đầu.
           </div>
         </div>
 
@@ -1159,16 +1186,31 @@ export function UserManagementView({
                   <label className="text-xs font-bold text-slate-700 px-1">
                     Mật khẩu ban đầu:
                   </label>
-                  <input
-                    type="text"
-                    value={newUserData.password}
-                    onChange={(e) =>
-                      setNewUserData({ ...newUserData, password: e.target.value })
-                    }
-                    placeholder="123"
-                    className="w-full px-3.5 py-2.5 rounded-neu-sm bg-[#e6ecf5] shadow-neu-inset text-xs text-slate-800 focus:outline-none"
-                    required
-                  />
+                  <div className="flex gap-2">
+                    <input
+                      type="text"
+                      value={newUserData.password}
+                      onChange={(e) =>
+                        setNewUserData({ ...newUserData, password: e.target.value })
+                      }
+                      placeholder="Nhập mật khẩu hoặc tạo ngẫu nhiên"
+                      className="w-full px-3.5 py-2.5 rounded-neu-sm bg-[#e6ecf5] shadow-neu-inset text-xs text-slate-800 focus:outline-none"
+                      required
+                    />
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setNewUserData({ ...newUserData, password: generateRandomPassword() })
+                      }
+                      className="shrink-0 px-3 py-2.5 rounded-neu-sm bg-[#e6ecf5] shadow-neu-flat-xs active:shadow-neu-inset text-xs font-bold text-indigo-700 hover:text-indigo-900 transition cursor-pointer whitespace-nowrap"
+                      title="Sinh mật khẩu ngẫu nhiên 12 ký tự — nhớ báo cho học sinh trước khi đóng cửa sổ này"
+                    >
+                      Tạo ngẫu nhiên
+                    </button>
+                  </div>
+                  <p className="text-[10px] text-slate-500 px-1">
+                    Học sinh phải đổi mật khẩu này ở lần đăng nhập đầu tiên.
+                  </p>
                 </div>
 
                 <button
@@ -1454,26 +1496,27 @@ export function UserManagementView({
 
             <div className="space-y-1.5">
               <label className="text-xs font-bold text-slate-700">Mật khẩu mới:</label>
-              <input
-                type="text"
-                value={resetPasswordValue}
-                onChange={(e) => setResetPasswordValue(e.target.value)}
-                placeholder="123"
-                className="w-full px-3.5 py-2.5 rounded-neu-sm bg-[#e6ecf5] shadow-neu-inset font-mono text-sm text-slate-800 focus:outline-none font-bold"
-                required
-              />
-              <div className="flex gap-1.5 pt-1">
-                {["123", "thptnss2026", "123456"].map((p) => (
-                  <button
-                    key={p}
-                    type="button"
-                    onClick={() => setResetPasswordValue(p)}
-                    className="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 hover:bg-slate-300 text-slate-700 cursor-pointer"
-                  >
-                    {p}
-                  </button>
-                ))}
+              <div className="flex gap-2">
+                <input
+                  type="text"
+                  value={resetPasswordValue}
+                  onChange={(e) => setResetPasswordValue(e.target.value)}
+                  placeholder="Nhập mật khẩu mới hoặc tạo ngẫu nhiên"
+                  className="w-full px-3.5 py-2.5 rounded-neu-sm bg-[#e6ecf5] shadow-neu-inset font-mono text-sm text-slate-800 focus:outline-none font-bold"
+                  required
+                />
+                <button
+                  type="button"
+                  onClick={() => setResetPasswordValue(generateRandomPassword())}
+                  className="shrink-0 px-3 py-2.5 rounded-neu-sm bg-[#e6ecf5] shadow-neu-flat-xs active:shadow-neu-inset text-xs font-bold text-indigo-700 hover:text-indigo-900 transition cursor-pointer whitespace-nowrap"
+                  title="Sinh mật khẩu ngẫu nhiên 12 ký tự — nhớ báo cho học sinh trước khi đóng cửa sổ này"
+                >
+                  Tạo ngẫu nhiên
+                </button>
               </div>
+              <p className="text-[10px] text-slate-500">
+                Học sinh phải đổi mật khẩu này ở lần đăng nhập tiếp theo.
+              </p>
             </div>
 
             <div className="flex items-center justify-end gap-2 pt-2">
@@ -1555,7 +1598,7 @@ export function UserManagementView({
                     </div>
                     <div>
                       <div className="text-[9px] text-slate-500 font-bold uppercase">Mật Khẩu Gốc:</div>
-                      <div className="font-mono font-bold text-indigo-700 text-xs">123</div>
+                      <div className="font-bold text-indigo-700 text-[11px] leading-tight">Đổi ở lần đăng nhập đầu</div>
                     </div>
                   </div>
                   <div className="text-[9px] text-slate-400 text-center pt-0.5">

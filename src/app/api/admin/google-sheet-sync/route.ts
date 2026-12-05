@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { requireAdmin } from "@/lib/serverAuth";
 import { StorageAdapter } from "@/lib/db/storageAdapter";
 import { GoogleSheetsSync } from "@/lib/db/googleSheetsSync";
 import { GoogleDriveStorage } from "@/lib/db/googleDriveStorage";
@@ -6,6 +7,8 @@ import { GoogleDriveStorage } from "@/lib/db/googleDriveStorage";
 export const dynamic = "force-dynamic";
 
 export async function GET(req: NextRequest) {
+  const auth = await requireAdmin(req);
+  if (!auth.ok) return NextResponse.json({ success: false, message: auth.message }, { status: auth.status });
   try {
     const { searchParams } = new URL(req.url);
     const action = searchParams.get("action");
@@ -88,6 +91,8 @@ export async function GET(req: NextRequest) {
 }
 
 export async function POST(req: NextRequest) {
+  const auth = await requireAdmin(req);
+  if (!auth.ok) return NextResponse.json({ success: false, message: auth.message }, { status: auth.status });
   try {
     const users = await StorageAdapter.getUsers();
     const attempts = await StorageAdapter.getAttempts();

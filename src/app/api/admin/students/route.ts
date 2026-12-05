@@ -1,10 +1,13 @@
 import { NextRequest, NextResponse } from "next/server";
+import { requireAdmin } from "@/lib/serverAuth";
 import { StorageAdapter } from "@/lib/db/storageAdapter";
 import { User } from "@/types";
 
 export const dynamic = "force-dynamic";
 
 export async function GET(req: NextRequest) {
+  const auth = await requireAdmin(req);
+  if (!auth.ok) return NextResponse.json({ success: false, message: auth.message }, { status: auth.status });
   try {
     const { searchParams } = new URL(req.url);
     const className = searchParams.get("class");
@@ -39,6 +42,8 @@ export async function GET(req: NextRequest) {
 }
 
 export async function POST(req: NextRequest) {
+  const auth = await requireAdmin(req);
+  if (!auth.ok) return NextResponse.json({ success: false, message: auth.message }, { status: auth.status });
   try {
     const body = await req.json();
 
@@ -65,7 +70,7 @@ export async function POST(req: NextRequest) {
           role: userRole,
           className: item.className ? item.className.trim() : (userRole === "student" ? "12A1" : "Tổ Tin"),
           schoolYear: item.schoolYear || "2026-2027",
-          password: item.password ? item.password.trim() : "123",
+          password: item.password ? item.password.trim() : "",
           isActive: item.isActive !== undefined ? item.isActive : true,
           accountType: candidateAccountType,
         });
@@ -101,13 +106,21 @@ export async function POST(req: NextRequest) {
     const singleAccountType =
       accountType || (className && className.toLowerCase().includes("tự do") ? "free" : "official");
 
+    // GĐ1: tài khoản mới BẮT BUỘC có mật khẩu — không còn mật khẩu mặc định "123".
+    if (!password || !password.trim()) {
+      return NextResponse.json(
+        { success: false, message: "Vui lòng nhập mật khẩu cho tài khoản mới." },
+        { status: 400 }
+      );
+    }
+
     const newUser = await StorageAdapter.createUser({
       username: username.trim().toLowerCase(),
       fullName: fullName.trim(),
       role: userRole,
       className: className ? className.trim() : (userRole === "student" ? "12A1" : "Tổ Tin"),
       schoolYear: "2026-2027",
-      password: password ? password.trim() : "123",
+      password: password.trim(),
       isActive: true,
       accountType: singleAccountType,
     });

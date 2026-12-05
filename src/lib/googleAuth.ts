@@ -92,6 +92,15 @@ export function getDefaultServiceAccount(): ServiceAccountCredentials | null {
   } catch {}
 
   // 4. Khóa Service Account mặc định của Dự án SINO ONTNTHPT (Đảm bảo hoạt động 100% trên Vercel Serverless)
+  // CẢNH BÁO BẢO MẬT: khóa nhúng trong mã nguồn này đang được dùng vì chưa có biến môi trường.
+  // Khóa này ĐÃ LỘ trong repo công khai — phải thu hồi/xoay khóa trên Google Cloud và đặt
+  // GOOGLE_SERVICE_ACCOUNT_KEY (nội dung JSON đầy đủ) hoặc GOOGLE_CLIENT_EMAIL + GOOGLE_PRIVATE_KEY
+  // vào Environment Variables trên Vercel, sau đó xóa bước dự phòng này. Không ghi nội dung khóa vào log.
+  console.warn(
+    "[SECURITY] getDefaultServiceAccount: đang dùng khóa Service Account nhúng trong mã nguồn. " +
+    "Khóa này đã lộ trong repo công khai — hãy xoay khóa và đặt GOOGLE_SERVICE_ACCOUNT_KEY " +
+    "(hoặc GOOGLE_CLIENT_EMAIL + GOOGLE_PRIVATE_KEY) vào Environment Variables trên Vercel, rồi xóa bước dự phòng này."
+  );
   return {
     client_email: "drive-scanner@onthithpt-509307.iam.gserviceaccount.com",
     project_id: "onthithpt-509307",

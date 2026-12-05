@@ -46,3 +46,7 @@ Email-connect*.txt
 json-connec*.png
 /scripts/
 
+
+# GĐ1: dữ liệu người dùng chứa hash mật khẩu — không commit
+src/data/db/users.json
+ontn_users.json

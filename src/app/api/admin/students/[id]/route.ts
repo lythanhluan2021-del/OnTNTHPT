@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { requireAdmin } from "@/lib/serverAuth";
 import { StorageAdapter } from "@/lib/db/storageAdapter";
 
 export const dynamic = "force-dynamic";
@@ -7,6 +8,8 @@ export async function PUT(
   req: NextRequest,
   { params }: { params: { id: string } }
 ) {
+  const auth = await requireAdmin(req);
+  if (!auth.ok) return NextResponse.json({ success: false, message: auth.message }, { status: auth.status });
   try {
     const { id } = params;
     const body = await req.json();
@@ -47,6 +50,8 @@ export async function DELETE(
   req: NextRequest,
   { params }: { params: { id: string } }
 ) {
+  const auth = await requireAdmin(req);
+  if (!auth.ok) return NextResponse.json({ success: false, message: auth.message }, { status: auth.status });
   try {
     const { id } = params;
     const ok = await StorageAdapter.deleteUser(id);

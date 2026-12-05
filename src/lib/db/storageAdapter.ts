@@ -2,6 +2,8 @@ import fs from "fs";
 import path from "path";
 import os from "os";
 import { Redis } from "@upstash/redis";
+import { hashSync } from "bcryptjs";
+import { isHashedPassword } from "@/lib/passwords";
 import {
   User,
   StudentAttempt,
@@ -173,7 +175,10 @@ const INITIAL_USERS: User[] = [
     fullName: "Quản trị viên hệ thống",
     role: "admin",
     isActive: true,
-    password: "admin", // Hoặc thptnss2026
+    // GĐ1: mật khẩu admin "admin" chỉ lưu dưới dạng bcrypt hash; giá trị
+    // không đổi cho tới khi admin tự đổi — bắt buộc đổi ở lần đăng nhập sau.
+    password: hashSync("admin", 10),
+    mustChangePassword: true,
     createdAt: 1726000000000,
     lastLoginAt: Date.now(),
   },
@@ -271,7 +276,7 @@ export class StorageAdapter {
   static syncUsersWithLocalExcel(
     currentUsers: User[],
     deletedSet: Set<string>
-  ): { users: User[]; addedCount: number } {
+  ): { users: User[]; addedCount: number; skippedNoPasswordCount?: number } {
     try {
       const excelCandidates = [
         path.join(process.cwd(), "TKHS.xlsx"),
@@ -301,6 +306,7 @@ export class StorageAdapter {
       const sheet = wb.Sheets[wb.SheetNames[0]];
       const rawRows: any[] = xlsx.utils.sheet_to_json(sheet);
       let added = 0;
+      let skippedNoPassword = 0;
       const list = [...currentUsers];
 
       for (const row of rawRows) {
@@ -313,9 +319,16 @@ export class StorageAdapter {
           row["Tên"] || row["Họ và tên"] || row["Họ tên"] || row["fullName"] || ""
         ).trim();
         const className = String(row["Lớp"] || row["className"] || "12A1").trim();
-        const password = String(row["Mật khẩu"] || row["password"] || "123").trim();
+        // GĐ1: không còn mật khẩu mặc định "123" — hàng Excel thiếu cột
+        // mật khẩu sẽ bị bỏ qua (xem skippedNoPassword) thay vì tạo tài
+        // khoản với mật khẩu ai cũng đoán được.
+        const password = String(row["Mật khẩu"] || row["password"] || "").trim();
 
         if (!username || !fullName) continue;
+        if (!password) {
+          skippedNoPassword++;
+          continue;
+        }
 
         // Nếu tài khoản đã bị gạch tên vĩnh viễn (Tombstone) thì không hồi sinh lại
         if (deletedSet.has(username)) continue;
@@ -332,7 +345,10 @@ export class StorageAdapter {
             username,
             fullName,
             className: className || "12A1",
-            password: password || "123",
+            // GĐ1: mật khẩu từ Excel không bao giờ lưu plaintext; tài khoản
+            // mới bắt buộc đổi mật khẩu ở lần đăng nhập đầu.
+            password: hashSync(password, 10),
+            mustChangePassword: true,
             role: "student",
             schoolYear: "2026-2027",
             accountType: isFreeCls ? "free" : "official",
@@ -344,7 +360,12 @@ export class StorageAdapter {
         }
       }
 
-      return { users: list, addedCount: added };
+      if (skippedNoPassword > 0) {
+        console.warn(
+          `[StorageAdapter] Bỏ qua ${skippedNoPassword} hàng Excel thiếu cột mật khẩu (không tạo tài khoản với mật khẩu mặc định).`
+        );
+      }
+      return { users: list, addedCount: added, skippedNoPasswordCount: skippedNoPassword };
     } catch (e: any) {
       console.warn("[StorageAdapter] Lỗi quét file TKHS.xlsx:", e.message);
       return { users: currentUsers, addedCount: 0 };
@@ -548,8 +569,23 @@ export class StorageAdapter {
       throw new Error(`Tên đăng nhập "${user.username}" đã tồn tại trên hệ thống.`);
     }
 
+    // GĐ1: hash mật khẩu trước khi lưu; tài khoản mới có mật khẩu
+    // credentials thì bắt buộc đổi ở lần đăng nhập đầu (trừ khi caller
+    // đã chỉ định rõ mustChangePassword, vd. tài khoản Google-only
+    // không có mật khẩu thì không ép đổi).
+    const storedPassword = user.password
+      ? isHashedPassword(user.password)
+        ? user.password
+        : hashSync(user.password, 10)
+      : user.password;
     const newUser: User = {
       ...user,
+      password: storedPassword,
+      mustChangePassword: storedPassword
+        ? user.mustChangePassword !== undefined
+          ? user.mustChangePassword
+          : true
+        : user.mustChangePassword,
       id: `usr-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`,
       createdAt: Date.now(),
       isActive: user.isActive !== undefined ? user.isActive : true,
@@ -575,21 +611,49 @@ export class StorageAdapter {
       if (existingIdx !== -1) {
         // Cập nhật tài khoản đã tồn tại
         const oldUser = users[existingIdx];
+        // GĐ1: mật khẩu mới từ import phải được hash; cấp lại mật khẩu
+        // qua import thì bắt buộc đổi ở lần đăng nhập sau.
+        const incomingPassword = item.password ? item.password.trim() : "";
         const updatedUser: User = {
           ...oldUser,
           fullName: item.fullName.trim(),
           className: item.className ? item.className.trim() : oldUser.className,
           role: item.role || oldUser.role,
-          password: item.password ? item.password.trim() : oldUser.password,
+          password: incomingPassword
+            ? isHashedPassword(incomingPassword)
+              ? incomingPassword
+              : hashSync(incomingPassword, 10)
+            : oldUser.password,
+          mustChangePassword: incomingPassword ? true : oldUser.mustChangePassword,
           isActive: item.isActive !== undefined ? item.isActive : oldUser.isActive,
         };
         users[existingIdx] = updatedUser;
         updated.push(updatedUser);
       } else {
         // Tạo tài khoản mới
+        const incomingPassword = item.password ? item.password.trim() : "";
+        // GĐ1: không tạo tài khoản mới nếu thiếu mật khẩu (không còn
+        // mật khẩu mặc định "123"); hàng import cập nhật thì vẫn cho qua
+        // vì nhánh cập nhật giữ nguyên mật khẩu cũ khi không có mật khẩu mới.
+        if (!incomingPassword) {
+          errors.push(`Bỏ qua ${cleanUsername}: thiếu mật khẩu — tài khoản mới phải có mật khẩu.`);
+          continue;
+        }
         const newUser: User = {
           ...item,
           username: cleanUsername,
+          // GĐ1: hash mật khẩu trước khi lưu; tài khoản mới bắt buộc
+          // đổi mật khẩu ở lần đăng nhập đầu.
+          password: incomingPassword
+            ? isHashedPassword(incomingPassword)
+              ? incomingPassword
+              : hashSync(incomingPassword, 10)
+            : item.password,
+          mustChangePassword: incomingPassword
+            ? item.mustChangePassword !== undefined
+              ? item.mustChangePassword
+              : true
+            : item.mustChangePassword,
           id: `usr-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`,
           createdAt: Date.now(),
           isActive: item.isActive !== undefined ? item.isActive : true,
@@ -624,7 +688,23 @@ export class StorageAdapter {
     }
 
     const oldUser = users[idx];
-    const updated = { ...oldUser, ...updates };
+
+    // GĐ1: mật khẩu trong patch phải được hash trước khi lưu. Nếu patch
+    // đổi mật khẩu mà không chỉ định rõ mustChangePassword thì mặc định
+    // ép đổi ở lần đăng nhập sau (admin reset mật khẩu). Nếu patch chỉ
+    // định rõ mustChangePassword (vd. route đổi mật khẩu tự xóa cờ, hoặc
+    // migration đăng nhập giữ nguyên cờ) thì tôn trọng giá trị đó.
+    const patch: Partial<User> = { ...updates };
+    if (patch.password !== undefined && patch.password) {
+      patch.password = isHashedPassword(patch.password)
+        ? patch.password
+        : hashSync(patch.password, 10);
+      if (!("mustChangePassword" in updates)) {
+        patch.mustChangePassword = true;
+      }
+    }
+
+    const updated = { ...oldUser, ...patch };
     users[idx] = updated;
     await this.saveUsers(users);
 

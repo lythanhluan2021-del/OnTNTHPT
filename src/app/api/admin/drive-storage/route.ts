@@ -1,28 +1,23 @@
 import { NextRequest, NextResponse } from "next/server";
+import { requireAdmin } from "@/lib/serverAuth";
 import { GoogleDriveStorage } from "@/lib/db/googleDriveStorage";
 import { StorageAdapter } from "@/lib/db/storageAdapter";
-import { setRuntimeServiceAccount, getDefaultServiceAccount } from "@/lib/googleAuth";
 
 export const dynamic = "force-dynamic";
 
 export async function GET(req: NextRequest) {
+  const auth = await requireAdmin(req);
+  if (!auth.ok) return NextResponse.json({ success: false, message: auth.message }, { status: auth.status });
   try {
     const { searchParams } = new URL(req.url);
     const action = searchParams.get("action");
 
-    // Lấy thông tin Service Account Key từ server (nếu có ở local/env)
-    if (action === "get_key") {
-      const sa = getDefaultServiceAccount();
-      if (sa && sa.client_email && sa.private_key) {
-        return NextResponse.json({ success: true, key: sa });
-      }
-      return NextResponse.json({ success: false, message: "Server chưa có khóa Service Account." });
-    }
-
     // Nếu người dùng yêu cầu tải dữ liệu CSDL về máy để kéo thả lên Drive
     if (action === "download_users") {
       const users = await StorageAdapter.getUsers();
-      return new NextResponse(JSON.stringify(users, null, 2), {
+      // Không bao giờ xuất mật khẩu (kể cả hash) ra file tải về
+      const safeUsers = users.map(({ password: _, ...u }) => u);
+      return new NextResponse(JSON.stringify(safeUsers, null, 2), {
         headers: {
           "Content-Type": "application/json",
           "Content-Disposition": 'attachment; filename="ontn_users.json"',
@@ -62,29 +57,21 @@ export async function GET(req: NextRequest) {
 }
 
 export async function POST(req: NextRequest) {
+  const auth = await requireAdmin(req);
+  if (!auth.ok) return NextResponse.json({ success: false, message: auth.message }, { status: auth.status });
   try {
     const body = await req.json().catch(() => ({}));
-    const action = body.action || "sync_all"; // "backup_to_drive" | "restore_from_drive" | "sync_all" | "set_runtime_key"
-
-    const serviceAccount = body.serviceAccount || undefined;
-    if (serviceAccount && serviceAccount.client_email && serviceAccount.private_key) {
-      setRuntimeServiceAccount(serviceAccount);
-    }
-
-    if (action === "set_runtime_key") {
-      return NextResponse.json({
-        success: true,
-        message: "Đã kích hoạt khóa Service Account vào bộ nhớ hệ thống thành công!",
-      });
-    }
+    const action = body.action || "sync_all"; // "backup_to_drive" | "restore_from_drive" | "sync_all"
+    // Lưu ý: không nhận khóa Service Account từ request body nữa.
+    // Mọi thao tác dùng Service Account mặc định phía máy chủ (biến môi trường Vercel).
 
     // 1. Sao lưu dữ liệu hiện tại lên Google Drive (Backup)
     if (action === "backup_to_drive") {
       const users = await StorageAdapter.getUsers();
       const attempts = await StorageAdapter.getAttempts();
 
-      const userOk = await GoogleDriveStorage.syncUsers(users, serviceAccount);
-      const attemptOk = await GoogleDriveStorage.syncAttempts(attempts, serviceAccount);
+      const userOk = await GoogleDriveStorage.syncUsers(users);
+      const attemptOk = await GoogleDriveStorage.syncAttempts(attempts);
 
       if (!userOk && !attemptOk) {
         return NextResponse.json(
@@ -106,8 +93,8 @@ export async function POST(req: NextRequest) {
 
     // 2. Khôi phục dữ liệu từ Google Drive về hệ thống (Restore)
     if (action === "restore_from_drive") {
-      const driveUsers = await GoogleDriveStorage.loadUsers(serviceAccount);
-      const driveAttempts = await GoogleDriveStorage.loadAttempts(serviceAccount);
+      const driveUsers = await GoogleDriveStorage.loadUsers();
+      const driveAttempts = await GoogleDriveStorage.loadAttempts();
 
       let restoredUsers = 0;
       let restoredAttempts = 0;
@@ -134,21 +121,21 @@ export async function POST(req: NextRequest) {
     const users = await StorageAdapter.getUsers();
     const attempts = await StorageAdapter.getAttempts();
 
-    const driveUsers = await GoogleDriveStorage.loadUsers(serviceAccount);
+    const driveUsers = await GoogleDriveStorage.loadUsers();
     if (!driveUsers || driveUsers.length === 0) {
       // Đẩy dữ liệu hiện tại lên Drive
-      await GoogleDriveStorage.syncUsers(users, serviceAccount);
-      await GoogleDriveStorage.syncAttempts(attempts, serviceAccount);
+      await GoogleDriveStorage.syncUsers(users);
+      await GoogleDriveStorage.syncAttempts(attempts);
     } else if (users.length <= 1 && driveUsers.length > 1) {
       // Khôi phục từ Drive về
       await StorageAdapter.saveUsers(driveUsers);
     } else {
       // Cập nhật bản mới nhất lên Drive
-      await GoogleDriveStorage.syncUsers(users, serviceAccount);
-      await GoogleDriveStorage.syncAttempts(attempts, serviceAccount);
+      await GoogleDriveStorage.syncUsers(users);
+      await GoogleDriveStorage.syncAttempts(attempts);
     }
 
-    const updatedStatus = await GoogleDriveStorage.checkStatus(serviceAccount);
+    const updatedStatus = await GoogleDriveStorage.checkStatus();
 
     return NextResponse.json({
       success: true,

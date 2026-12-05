@@ -75,6 +75,16 @@ import { StudentProgressReportView } from "@/components/Admin/StudentProgressRep
 import { StudentProgressItem } from "@/lib/db/googleSheetsSync";
 import { getTopicDisplayName } from "@/lib/topicMap";
 
+/** Yêu cầu cấp tài khoản — khớp type trong src/lib/db/accountRequests.ts */
+interface AccountRequestItem {
+  id: string;
+  fullName: string;
+  className: string;
+  email?: string;
+  requestedAt: number;
+  status: "pending" | "approved" | "rejected";
+}
+
 export default function AdminDashboardPage() {
   const { user, isLoggedIn, isAdmin, login, logout } = useAuth();
 
@@ -84,6 +94,11 @@ export default function AdminDashboardPage() {
   const [detailAttempts, setDetailAttempts] = useState<StudentAttempt[]>([]);
   const [isDetailLoading, setIsDetailLoading] = useState(false);
   const [allUserAccounts, setAllUserAccounts] = useState<User[]>([]);
+  // Yêu cầu cấp tài khoản (học sinh gửi từ trang đăng nhập, thầy duyệt ở tab Tài khoản)
+  const [accountRequests, setAccountRequests] = useState<AccountRequestItem[]>([]);
+  const [isAccountRequestsLoading, setIsAccountRequestsLoading] = useState(false);
+  const [accountRequestsError, setAccountRequestsError] = useState<string | null>(null);
+  const [accountRequestActionId, setAccountRequestActionId] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [isRefreshing, setIsRefreshing] = useState(false);
   const [lastUpdatedAt, setLastUpdatedAt] = useState<number | null>(null);
@@ -132,16 +147,16 @@ export default function AdminDashboardPage() {
     username: "",
     fullName: "",
     className: "12A1",
-    password: "123",
+    password: "",
   });
   const [bulkInputText, setBulkInputText] = useState(
-    `hs12a1_06, Hoàng Văn Thái, 12A1, 123\nhs12a1_07, Nguyễn Thị Mai Lan, 12A1, 123\nhs12a2_03, Vũ Đức Hùng, 12A2, 123`
+    `hs12a1_06, Hoàng Văn Thái, 12A1\nhs12a1_07, Nguyễn Thị Mai Lan, 12A1\nhs12a2_03, Vũ Đức Hùng, 12A2`
   );
   const [formSubmitting, setFormSubmitting] = useState(false);
   const [formNotification, setFormNotification] = useState<{ type: "success" | "error"; message: string } | null>(null);
 
   // 5. Form State for Reset Password & Reset Mock Data
-  const [newPasswordVal, setNewPasswordVal] = useState("123");
+  const [newPasswordVal, setNewPasswordVal] = useState("");
   const [isResetting, setIsResetting] = useState(false);
 
   // 6. Weekly Plan & Matrix States
@@ -230,6 +245,65 @@ export default function AdminDashboardPage() {
       }
     } catch (err) {
       console.error("Lỗi nạp danh sách tài khoản:", err);
+    }
+  };
+
+  // Lấy danh sách yêu cầu cấp tài khoản (chỉ admin).
+  const fetchAccountRequests = async () => {
+    setIsAccountRequestsLoading(true);
+    setAccountRequestsError(null);
+    try {
+      const res = await fetch("/api/account-requests");
+      const data = await res.json();
+      if (data.success && Array.isArray(data.requests)) {
+        setAccountRequests(data.requests);
+      } else {
+        setAccountRequestsError(data.message || "Không tải được danh sách yêu cầu.");
+      }
+    } catch (err) {
+      setAccountRequestsError("Không tải được danh sách yêu cầu cấp tài khoản.");
+    } finally {
+      setIsAccountRequestsLoading(false);
+    }
+  };
+
+  // Duyệt/từ chối 1 yêu cầu. Duyệt CHỈ đổi trạng thái + mở sẵn form tạo học
+  // sinh với họ tên/lớp của yêu cầu — thầy vẫn tự điền tên đăng nhập +
+  // mật khẩu rồi bấm tạo (không tự tạo tài khoản kèm mật khẩu tại đây).
+  const handleAccountRequestDecision = async (
+    req: AccountRequestItem,
+    status: "approved" | "rejected"
+  ) => {
+    setAccountRequestActionId(req.id);
+    try {
+      const res = await fetch("/api/account-requests", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ id: req.id, status }),
+      });
+      const data = await res.json();
+      if (!data.success) {
+        setAccountRequestsError(data.message || "Không cập nhật được yêu cầu.");
+        return;
+      }
+      setAccountRequests((prev) =>
+        prev.map((r) => (r.id === req.id ? { ...r, status } : r))
+      );
+      if (status === "approved") {
+        soundManager.playSuccess();
+        setNewStudentForm({
+          username: "",
+          fullName: req.fullName,
+          className: req.className,
+          password: "",
+        });
+        setCreateMode("single");
+        setIsAddModalOpen(true);
+      }
+    } catch {
+      setAccountRequestsError("Không cập nhật được yêu cầu, vui lòng thử lại.");
+    } finally {
+      setAccountRequestActionId(null);
     }
   };
 
@@ -376,6 +450,7 @@ export default function AdminDashboardPage() {
         fetchMatrixData(selectedClass);
       } else if (activeTab === "users") {
         void fetchUsers(true);
+        void fetchAccountRequests();
       }
     } else {
       setIsLoading(false);
@@ -592,7 +667,7 @@ export default function AdminDashboardPage() {
 
       soundManager.playSuccess();
       setFormNotification({ type: "success", message: data.message });
-      setNewStudentForm({ username: "", fullName: "", className: newStudentForm.className, password: "123" });
+      setNewStudentForm({ username: "", fullName: "", className: newStudentForm.className, password: "" });
       fetchData(selectedClass);
     } catch (err: any) {
       soundManager.playError();
@@ -670,7 +745,7 @@ export default function AdminDashboardPage() {
       let fullName = "";
       let username = "";
       let className = "12A1";
-      let password = "123";
+      let password = "";
 
       if (nameCol !== -1 && userCol !== -1) {
         fullName = String(row[nameCol] || "").trim();
@@ -760,11 +835,11 @@ export default function AdminDashboardPage() {
     soundManager.playClick();
     const sampleData = [
       ["STT", "Tên", "TK đăng nhập", "Lớp", "Mật khẩu"],
-      [1, "Nguyễn Tấn Đạt", "ntdat12a1", "12A1", "123"],
-      [2, "Đinh Đức Tiến", "ddtien12a1", "12A1", "123"],
-      [3, "Lê Công Định", "lcdinh12a1", "12A1", "123"],
-      [4, "Nguyễn Hoàng Huy", "nhhuy12a4", "12A4", "123"],
-      [5, "Hồ Minh Kha", "hmkha12a4", "12A4", "123"],
+      [1, "Nguyễn Tấn Đạt", "ntdat12a1", "12A1", ""],
+      [2, "Đinh Đức Tiến", "ddtien12a1", "12A1", ""],
+      [3, "Lê Công Định", "lcdinh12a1", "12A1", ""],
+      [4, "Nguyễn Hoàng Huy", "nhhuy12a4", "12A4", ""],
+      [5, "Hồ Minh Kha", "hmkha12a4", "12A4", ""],
     ];
     const ws = XLSX.utils.aoa_to_sheet(sampleData);
     const wb = XLSX.utils.book_new();
@@ -2436,7 +2511,7 @@ export default function AdminDashboardPage() {
                               onClick={() => {
                                 soundManager.playClick();
                                 setActiveStudent(st);
-                                setNewPasswordVal("123");
+                                setNewPasswordVal("");
                                 setIsResetPasswordModalOpen(true);
                               }}
                               className="p-1.5 rounded-neu-sm bg-[#e6ecf5] shadow-neu-flat-xs active:shadow-neu-inset text-amber-600 hover:text-amber-800 transition"
@@ -2487,17 +2562,117 @@ export default function AdminDashboardPage() {
       {/* TAB: QUẢN LÝ NGƯỜI DÙNG & PHÂN QUYỀN (FULL USER MANAGEMENT) */}
       {/* ======================================================== */}
       {activeTab === "users" && (
-        <UserManagementView
-          users={allUserAccounts}
-          students={students}
-          currentUserId={user?.id}
-          onRefresh={() => fetchData(selectedClass)}
-          onViewStudentDetail={(studentId) => {
-            const found = students.find((s) => s.studentId === studentId);
-            if (found) void openStudentDetail(found);
-          }}
-          classesList={overview?.classes || []}
-        />
+        <>
+          {/* Yêu cầu cấp tài khoản (học sinh gửi từ trang đăng nhập) */}
+          <div className="bg-[#e6ecf5] p-4 rounded-neu shadow-neu-flat border border-white/60 space-y-3 mb-6">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <div className="flex items-center gap-2">
+                  <UserCheck className="w-5 h-5 text-blue-600" />
+                  <h2 className="text-sm font-black text-slate-800 uppercase tracking-wide">
+                    Yêu cầu cấp tài khoản
+                    {accountRequests.filter((r) => r.status === "pending").length > 0 && (
+                      <span className="ml-2 px-2 py-0.5 rounded-full bg-amber-500 text-white text-[11px] font-black">
+                        {accountRequests.filter((r) => r.status === "pending").length} chờ duyệt
+                      </span>
+                    )}
+                  </h2>
+                </div>
+                <p className="text-xs text-slate-500 font-medium mt-0.5">
+                  Học sinh gửi từ form &quot;Nhận tài khoản mới&quot; trên trang đăng nhập. Bấm &quot;Duyệt&quot; để mở sẵn form tạo học sinh với họ tên/lớp đã điền — thầy vẫn tự nhập tên đăng nhập và mật khẩu rồi mới tạo tài khoản.
+                </p>
+              </div>
+              <button
+                onClick={() => void fetchAccountRequests()}
+                disabled={isAccountRequestsLoading}
+                className="px-3 py-1.5 rounded-neu-sm bg-[#e6ecf5] shadow-neu-flat-xs active:shadow-neu-inset text-xs font-bold text-slate-700 hover:text-slate-900 transition flex items-center gap-1.5 cursor-pointer disabled:opacity-60 self-start sm:self-center"
+              >
+                <RefreshCw className={`w-3.5 h-3.5 ${isAccountRequestsLoading ? "animate-spin" : ""}`} />
+                Làm mới
+              </button>
+            </div>
+
+            {accountRequestsError && (
+              <div className="p-3 rounded-neu-sm bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold flex items-start gap-2">
+                <AlertCircle className="w-4 h-4 flex-shrink-0 mt-0.5" />
+                <span>{accountRequestsError}</span>
+              </div>
+            )}
+
+            {isAccountRequestsLoading && accountRequests.length === 0 ? (
+              <p className="text-xs text-slate-500 font-medium">Đang tải danh sách yêu cầu...</p>
+            ) : accountRequests.length === 0 ? (
+              <p className="text-xs text-slate-500 font-medium">Chưa có yêu cầu cấp tài khoản nào.</p>
+            ) : (
+              <div className="space-y-2 max-h-80 overflow-y-auto pr-1">
+                {accountRequests.map((req) => (
+                  <div
+                    key={req.id}
+                    className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3 rounded-neu-sm bg-white/60 border border-white/70 shadow-neu-flat-xs"
+                  >
+                    <div className="min-w-0">
+                      <div className="flex items-center gap-2 flex-wrap">
+                        <span className="text-sm font-black text-slate-800">{req.fullName}</span>
+                        <span className="text-xs font-bold text-blue-700 bg-blue-100 px-2 py-0.5 rounded-full">
+                          {req.className}
+                        </span>
+                        {req.status === "pending" && (
+                          <span className="text-[11px] font-bold text-amber-700 bg-amber-100 px-2 py-0.5 rounded-full flex items-center gap-1">
+                            <Clock className="w-3 h-3" /> Chờ duyệt
+                          </span>
+                        )}
+                        {req.status === "approved" && (
+                          <span className="text-[11px] font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-full flex items-center gap-1">
+                            <CheckCircle2 className="w-3 h-3" /> Đã duyệt
+                          </span>
+                        )}
+                        {req.status === "rejected" && (
+                          <span className="text-[11px] font-bold text-rose-700 bg-rose-100 px-2 py-0.5 rounded-full flex items-center gap-1">
+                            <XCircle className="w-3 h-3" /> Đã từ chối
+                          </span>
+                        )}
+                      </div>
+                      <p className="text-[11px] text-slate-500 font-medium mt-1">
+                        {req.email ? `${req.email} • ` : ""}
+                        Gửi lúc {new Date(req.requestedAt).toLocaleString("vi-VN")}
+                      </p>
+                    </div>
+                    {req.status === "pending" && (
+                      <div className="flex items-center gap-2 flex-shrink-0">
+                        <button
+                          onClick={() => void handleAccountRequestDecision(req, "approved")}
+                          disabled={accountRequestActionId === req.id}
+                          className="px-3 py-1.5 rounded-neu-sm bg-emerald-600 text-white text-xs font-bold shadow-neu-flat-xs hover:bg-emerald-700 transition flex items-center gap-1 cursor-pointer disabled:opacity-60"
+                        >
+                          <Check className="w-3.5 h-3.5" /> Duyệt & tạo tài khoản
+                        </button>
+                        <button
+                          onClick={() => void handleAccountRequestDecision(req, "rejected")}
+                          disabled={accountRequestActionId === req.id}
+                          className="px-3 py-1.5 rounded-neu-sm bg-white text-rose-600 border border-rose-200 text-xs font-bold shadow-neu-flat-xs hover:bg-rose-50 transition flex items-center gap-1 cursor-pointer disabled:opacity-60"
+                        >
+                          <X className="w-3.5 h-3.5" /> Từ chối
+                        </button>
+                      </div>
+                    )}
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+
+          <UserManagementView
+            users={allUserAccounts}
+            students={students}
+            currentUserId={user?.id}
+            onRefresh={() => fetchData(selectedClass)}
+            onViewStudentDetail={(studentId) => {
+              const found = students.find((s) => s.studentId === studentId);
+              if (found) void openStudentDetail(found);
+            }}
+            classesList={overview?.classes || []}
+          />
+        </>
       )}
 
       {/* ======================================================== */}
@@ -3189,7 +3364,7 @@ export default function AdminDashboardPage() {
                     onChange={(e) =>
                       setNewStudentForm({ ...newStudentForm, password: e.target.value })
                     }
-                    placeholder="123"
+                    placeholder="Nhập mật khẩu mới"
                     className="w-full px-3.5 py-2.5 rounded-neu-sm bg-[#e6ecf5] shadow-neu-inset text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500/40"
                     required
                   />
@@ -3681,7 +3856,7 @@ export default function AdminDashboardPage() {
                 type="text"
                 value={newPasswordVal}
                 onChange={(e) => setNewPasswordVal(e.target.value)}
-                placeholder="123"
+                placeholder="Nhập mật khẩu mới"
                 className="w-full px-3.5 py-2.5 rounded-neu-sm bg-[#e6ecf5] shadow-neu-inset text-xs font-mono text-slate-800 focus:outline-none focus:ring-2 focus:ring-amber-500/40"
               />
             </div>

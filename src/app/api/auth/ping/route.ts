@@ -1,28 +1,35 @@
 import { NextRequest, NextResponse } from "next/server";
 import { StorageAdapter } from "@/lib/db/storageAdapter";
+import { requireAuth } from "@/lib/serverAuth";
 
 export const dynamic = "force-dynamic";
 
 /**
  * POST /api/auth/ping — ghi nhận một lần mở app của học sinh đã đăng nhập.
- * Client khôi phục phiên từ localStorage (không gọi lại /api/auth/login) nên
- * lần mở app sau lần đăng nhập đầu không được ghi lastLoginAt; ping này lấp
- * khoảng trống đó để trang Quản trị thấy ai vừa vào lớp theo thời gian thực.
- * Chỉ cập nhật đúng trường lastLoginAt, không đổi gì khác; userId không tồn
- * tại thì trả 404. Không yêu cầu mật khẩu (chỉ chạm tới mốc thời gian).
+ * Chỉ cập nhật đúng trường lastLoginAt, không đổi gì khác.
+ * userId lấy từ TOKEN phiên (cookie), KHÔNG lấy từ body nữa: client không
+ * còn được tự khai mình là ai để chạm mốc thời gian của người khác.
+ * Tài khoản không tồn tại hoặc bị khóa → 401.
  */
 export async function POST(req: NextRequest) {
   try {
-    const body = await req.json();
-    const userId = typeof body?.userId === "string" ? body.userId.trim() : "";
-    if (!userId) {
+    const auth = await requireAuth(req);
+    if (!auth.ok) {
       return NextResponse.json(
-        { success: false, message: "Thiếu userId." },
-        { status: 400 }
+        { success: false, message: auth.message },
+        { status: auth.status }
       );
     }
 
-    const updated = await StorageAdapter.updateUser(userId, {
+    const user = await StorageAdapter.getUserById(auth.user.id);
+    if (!user || !user.isActive) {
+      return NextResponse.json(
+        { success: false, message: "Phiên đăng nhập hết hạn hoặc bị khóa" },
+        { status: 401 }
+      );
+    }
+
+    const updated = await StorageAdapter.updateUser(user.id, {
       lastLoginAt: Date.now(),
     });
     return NextResponse.json({
@@ -30,8 +37,9 @@ export async function POST(req: NextRequest) {
       lastLoginAt: updated.lastLoginAt,
     });
   } catch (error: any) {
-    const message = error?.message || "Lỗi máy chủ nội bộ.";
-    const status = message.includes("Không tìm thấy") ? 404 : 500;
-    return NextResponse.json({ success: false, message }, { status });
+    return NextResponse.json(
+      { success: false, message: error.message || "Lỗi máy chủ nội bộ." },
+      { status: 500 }
+    );
   }
 }

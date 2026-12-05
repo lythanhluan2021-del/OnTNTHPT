@@ -3,6 +3,14 @@
 import React, { createContext, useContext, useState, useEffect } from "react";
 import { User } from "@/types";
 
+interface LoginResult {
+  success: boolean;
+  message: string;
+  /** Tài khoản phải đổi mật khẩu trước khi được cấp phiên (UI hiện form đổi). */
+  mustChangePassword?: boolean;
+  userId?: string;
+}
+
 interface AuthContextType {
   user: User | null;
   isLoggedIn: boolean;
@@ -11,14 +19,19 @@ interface AuthContextType {
   isLoginModalOpen: boolean;
   openLoginModal: () => void;
   closeLoginModal: () => void;
-  login: (username: string, password: string, rememberMe?: boolean) => Promise<{ success: boolean; message: string }>;
+  login: (username: string, password: string, rememberMe?: boolean) => Promise<LoginResult>;
   loginWithGoogle: (data: {
     email: string;
     fullName?: string;
     avatarUrl?: string;
     className?: string;
   }) => Promise<{ success: boolean; message: string }>;
-  logout: () => void;
+  changePassword: (
+    userId: string,
+    currentPassword: string,
+    newPassword: string
+  ) => Promise<{ success: boolean; message: string }>;
+  logout: () => Promise<void>;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
@@ -28,45 +41,57 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [isAuthLoading, setIsAuthLoading] = useState(true);
   const [isLoginModalOpen, setIsLoginModalOpen] = useState(false);
 
-  // Khôi phục phiên đăng nhập từ localStorage (ghi nhớ) hoặc sessionStorage (phiên tạm)
+  // Khôi phục phiên đăng nhập từ cookie httpOnly qua GET /api/auth/me.
+  // KHÔNG còn đọc/ghi localStorage/sessionStorage: user không còn được tin
+  // khi tự khai mình là ai; máy chủ xác thực bằng token trong cookie.
   useEffect(() => {
-    try {
-      const savedUser =
-        localStorage.getItem("thpt_current_user") ||
-        sessionStorage.getItem("thpt_current_user");
-      if (savedUser) {
-        const parsed: User = JSON.parse(savedUser);
-        setUser(parsed);
-        // Ghi nhận lần mở app này như một lần đăng nhập (chỉ khi lần ghi trước
-        // đã quá 5 phút): phiên khôi phục không gọi /api/auth/login nên nếu
-        // không ping, trang Quản trị mãi chỉ thấy mốc đăng nhập đầu tiên của
-        // học sinh dù em vẫn vào học mỗi ngày.
-        try {
-          const lastSeen = parsed.lastLoginAt || 0;
-          if (parsed.id && Date.now() - lastSeen > 5 * 60 * 1000) {
-            fetch("/api/auth/ping", {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({ userId: parsed.id }),
-            }).catch(() => {});
+    let cancelled = false;
+    (async () => {
+      try {
+        const res = await fetch("/api/auth/me", { credentials: "same-origin" });
+        if (cancelled) return;
+        if (res.ok) {
+          const data = await res.json();
+          if (data?.success && data.user) {
+            setUser(data.user);
+            // Ghi nhận lần mở app này như một lần đăng nhập (chỉ khi lần ghi
+            // trước đã quá 5 phút): phiên khôi phục không gọi /api/auth/login
+            // nên nếu không ping, trang Quản trị mãi chỉ thấy mốc đăng nhập
+            // đầu tiên của học sinh dù em vẫn vào học mỗi ngày.
+            try {
+              const lastSeen = data.user.lastLoginAt || 0;
+              if (Date.now() - lastSeen > 5 * 60 * 1000) {
+                fetch("/api/auth/ping", { method: "POST", credentials: "same-origin" }).catch(
+                  () => {}
+                );
+              }
+            } catch {
+              // Bỏ qua lặng lẽ: ping chỉ để cập nhật mốc thời gian, không chặn học sinh
+            }
           }
-        } catch {
-          // Bỏ qua lặng lẽ: ping chỉ để cập nhật mốc thời gian, không chặn học sinh
         }
+      } catch {
+        // Chưa đăng nhập hoặc mất mạng: ở trạng thái khách, không chặn học sinh
+      } finally {
+        if (!cancelled) setIsAuthLoading(false);
       }
-    } catch (e) {
-      console.error("Lỗi khôi phục phiên đăng nhập:", e);
-    } finally {
-      setIsAuthLoading(false);
-    }
+    })();
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
-  const login = async (username: string, password: string, rememberMe: boolean = true): Promise<{ success: boolean; message: string }> => {
+  const login = async (
+    username: string,
+    password: string,
+    rememberMe: boolean = true
+  ): Promise<LoginResult> => {
     try {
       const res = await fetch("/api/auth/login", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ username, password }),
+        credentials: "same-origin",
+        body: JSON.stringify({ username, password, rememberMe }),
       });
 
       const data = await res.json();
@@ -74,20 +99,18 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         return { success: false, message: data.message || "Đăng nhập thất bại." };
       }
 
-      setUser(data.user);
-      // Ghi nhớ đăng nhập: lưu lâu dài (localStorage) hoặc chỉ trong phiên (sessionStorage)
-      try {
-        localStorage.removeItem("thpt_current_user");
-        sessionStorage.removeItem("thpt_current_user");
-        const store = rememberMe ? localStorage : sessionStorage;
-        store.setItem("thpt_current_user", JSON.stringify(data.user));
-      } catch {
-        try {
-          localStorage.setItem("thpt_current_user", JSON.stringify(data.user));
-        } catch {
-          // Ignored
-        }
+      // Tài khoản bắt buộc đổi mật khẩu: chưa có phiên, KHÔNG set user —
+      // UI dùng userId để hiện form đổi mật khẩu.
+      if (data.mustChangePassword) {
+        return {
+          success: false,
+          mustChangePassword: true,
+          userId: data.userId,
+          message: data.message || "Vui lòng đổi mật khẩu trước khi tiếp tục.",
+        };
       }
+
+      setUser(data.user);
       setIsLoginModalOpen(false);
       return { success: true, message: data.message || "Đăng nhập thành công!" };
     } catch (error: any) {
@@ -105,6 +128,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       const res = await fetch("/api/auth/google", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
+        credentials: "same-origin",
         body: JSON.stringify(data),
       });
 
@@ -113,8 +137,9 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         return { success: false, message: resData.message || "Đăng nhập Google thất bại." };
       }
 
+      // Phiên Google do route /api/auth/google cấp bằng cookie httpOnly;
+      // client chỉ nhận user từ response, không lưu gì vào storage.
       setUser(resData.user);
-      localStorage.setItem("thpt_current_user", JSON.stringify(resData.user));
       setIsLoginModalOpen(false);
       return { success: true, message: resData.message || "Đăng nhập thành công!" };
     } catch (error: any) {
@@ -122,10 +147,40 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
   };
 
-  const logout = () => {
-    setUser(null);
-    localStorage.removeItem("thpt_current_user");
-    sessionStorage.removeItem("thpt_current_user");
+  const changePassword = async (
+    userId: string,
+    currentPassword: string,
+    newPassword: string
+  ): Promise<{ success: boolean; message: string }> => {
+    try {
+      const res = await fetch("/api/auth/change-password", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        credentials: "same-origin",
+        body: JSON.stringify({ userId, currentPassword, newPassword }),
+      });
+
+      const data = await res.json();
+      if (!res.ok || !data.success) {
+        return { success: false, message: data.message || "Đổi mật khẩu thất bại." };
+      }
+
+      // Route đổi mật khẩu cấp phiên mới bằng cookie; client chỉ cập nhật user.
+      if (data.user) setUser(data.user);
+      return { success: true, message: data.message || "Đổi mật khẩu thành công!" };
+    } catch (error: any) {
+      return { success: false, message: "Lỗi kết nối máy chủ: " + error.message };
+    }
+  };
+
+  const logout = async () => {
+    try {
+      await fetch("/api/auth/logout", { method: "POST", credentials: "same-origin" });
+    } catch {
+      // Mất mạng vẫn đăng xuất ở phía client: cookie sẽ hết hạn theo máy chủ.
+    } finally {
+      setUser(null);
+    }
   };
 
   const openLoginModal = () => setIsLoginModalOpen(true);
@@ -146,6 +201,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         closeLoginModal,
         login,
         loginWithGoogle,
+        changePassword,
         logout,
       }}
     >

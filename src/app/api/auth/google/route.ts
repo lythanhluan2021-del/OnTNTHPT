@@ -1,93 +1,30 @@
-import { NextRequest, NextResponse } from "next/server";
-import { StorageAdapter } from "@/lib/db/storageAdapter";
-import { User } from "@/types";
+import { NextResponse } from "next/server";
 
+/**
+ * Đăng nhập Google — TẠM THỜI TẮT (GĐ1 an ninh, worker 4).
+ *
+ * Lý do: repo chưa có Google OAuth Client ID (không có GOOGLE_CLIENT_ID,
+ * không có Google Identity Services, không có client id dạng
+ * *.apps.googleusercontent.com ở bất kỳ đâu trong src/, .env.example hay
+ * docs). Không có client ID thì không thể xác thực ID token của Google,
+ * nên mọi request tới route này đều bị từ chối — kể cả request giả mạo
+ * chỉ gửi email (lỗ hổng cũ: route cũ tin email thô và tự tạo/match
+ * tài khoản, chiếm được cả tài khoản admin).
+ *
+ * Để bật lại: thầy tạo OAuth Client ID (Google Cloud Console →
+ * APIs & Services → Credentials → OAuth client ID, loại Web application),
+ * rồi đặt GOOGLE_CLIENT_ID trên Vercel; sau đó triển khai đường FULL
+ * (verifyIdToken bằng google-auth-library, chỉ match theo googleId
+ * hoặc email đã xác thực, role luôn "student").
+ */
 export const dynamic = "force-dynamic";
 
-export async function POST(req: NextRequest) {
-  try {
-    const body = await req.json();
-    const { email, fullName, avatarUrl, className } = body;
+const DISABLED_MESSAGE =
+  "Đăng nhập Google tạm thời không dùng được — vui lòng dùng tài khoản do thầy cấp.";
 
-    if (!email || typeof email !== "string" || !email.includes("@")) {
-      return NextResponse.json(
-        { success: false, message: "Email Google không hợp lệ." },
-        { status: 400 }
-      );
-    }
-
-    const cleanEmail = email.trim().toLowerCase();
-    const cleanName = fullName?.trim() || cleanEmail.split("@")[0];
-    const generatedUsername = cleanEmail.split("@")[0].replace(/[^a-z0-9_]/gi, "_").toLowerCase();
-
-    // Lấy toàn bộ danh sách người dùng hiện tại
-    const users = await StorageAdapter.getUsers();
-
-    // Tìm kiếm xem người dùng đã tồn tại chưa (qua email hoặc username trùng khớp)
-    let user = users.find(
-      (u) =>
-        (u.email && u.email.toLowerCase() === cleanEmail) ||
-        u.username.toLowerCase() === generatedUsername
-    );
-
-    if (user) {
-      // Cập nhật thông tin phiên đăng nhập mới
-      const updatedUser: User = {
-        ...user,
-        email: cleanEmail,
-        fullName: user.fullName || cleanName,
-        avatarUrl: avatarUrl || user.avatarUrl,
-        authProvider: "google",
-        lastLoginAt: Date.now(),
-        className: user.className || className || "Lớp Tự Do",
-        accountType: user.accountType || "free",
-      };
-
-      const updatedUsers = users.map((u) => (u.id === user!.id ? updatedUser : u));
-      await StorageAdapter.saveUsers(updatedUsers);
-
-      const { password: _, ...safeUser } = updatedUser;
-      return NextResponse.json({
-        success: true,
-        message: `Chào mừng ${safeUser.fullName} đã đăng nhập thành công bằng tài khoản Google!`,
-        user: safeUser,
-        isNewUser: false,
-      });
-    } else {
-      // Tạo tài khoản mới cho học sinh đăng nhập lần đầu bằng Google
-      const newUser: User = {
-        id: `usr-gg-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`,
-        username: generatedUsername,
-        fullName: cleanName,
-        email: cleanEmail,
-        role: "student",
-        className: className || "Lớp Tự Do",
-        schoolYear: "2026 - 2027",
-        isActive: true,
-        createdAt: Date.now(),
-        lastLoginAt: Date.now(),
-        authProvider: "google",
-        accountType: "free",
-        avatarUrl: avatarUrl || undefined,
-      };
-
-      const updatedUsers = [...users, newUser];
-      // Tự động lưu và đồng bộ lên Google Drive (ontn_users.json)
-      await StorageAdapter.saveUsers(updatedUsers);
-
-      const { password: _, ...safeUser } = newUser;
-      return NextResponse.json({
-        success: true,
-        message: `Chào mừng học sinh mới ${safeUser.fullName}! Tài khoản đã được liên kết và đồng bộ lên Google Drive.`,
-        user: safeUser,
-        isNewUser: true,
-      });
-    }
-  } catch (error: any) {
-    console.error("Lỗi xác thực Google Sign-In:", error);
-    return NextResponse.json(
-      { success: false, message: error.message || "Lỗi máy chủ khi đăng nhập Google." },
-      { status: 500 }
-    );
-  }
+export async function POST() {
+  return NextResponse.json(
+    { success: false, message: DISABLED_MESSAGE },
+    { status: 503 }
+  );
 }

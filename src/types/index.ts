@@ -135,6 +135,8 @@ export interface User {
   createdAt: number;
   lastLoginAt?: number;
   password?: string; // Lưu ý chỉ dùng nội bộ server
+  mustChangePassword?: boolean; // true = bắt buộc đổi mật khẩu trước khi cấp phiên (GĐ1)
+  googleId?: string; // Google sub (định danh ổn định cho đăng nhập Google, GĐ1)
   authProvider?: "credentials" | "google";
   email?: string;
   avatarUrl?: string;

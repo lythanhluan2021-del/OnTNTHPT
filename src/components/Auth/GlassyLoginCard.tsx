@@ -21,14 +21,22 @@ import { soundManager } from "@/lib/audioEffects";
  * Thẻ đăng nhập phong cách "Glassy Login" (nền tối, kính mờ, neon cyan):
  * mặt trước là Đăng nhập, lật sang mặt sau là Nhận tài khoản mới.
  *
- * Chỉ đổi giao diện — logic đăng nhập vẫn gọi đúng hàm login() /
- * loginWithGoogle() của AuthContext, tài khoản vẫn do giáo viên cấp.
+ * Chỉ đổi giao diện — logic đăng nhập vẫn gọi đúng hàm login() của
+ * AuthContext, tài khoản vẫn do giáo viên cấp. Đăng nhập Google TẠM THỜI
+ * TẮT (GĐ1 an ninh, chưa có Google OAuth Client ID): nút Google ở trạng
+ * thái vô hiệu kèm ghi chú; form "Nhận tài khoản mới" gửi yêu cầu lên máy
+ * chủ (/api/account-requests) để thầy duyệt trong trang Quản trị.
  */
 
 interface GlassyLoginCardProps {
   isLoading: boolean;
   errorMessage: string;
   onLogin: (username: string, password: string, rememberMe: boolean) => void;
+  /**
+   * Giữ lại để StudentLoginGate không phải đổi chữ ký — hiện không còn
+   * được gọi vì nút Google đang vô hiệu (chưa có Google OAuth Client ID).
+   * Khi nào triển khai đường Google FULL thì nối lại vào nút Google.
+   */
   onGoogleClick: () => void;
 }
 
@@ -60,6 +68,8 @@ export const GlassyLoginCard: React.FC<GlassyLoginCardProps> = ({
   const [className, setClassName] = useState("");
   const [email, setEmail] = useState("");
   const [requestSent, setRequestSent] = useState(false);
+  const [requestError, setRequestError] = useState<string | null>(null);
+  const [isRequesting, setIsRequesting] = useState(false);
 
   const handleSignIn = (e: React.FormEvent) => {
     e.preventDefault();
@@ -71,24 +81,36 @@ export const GlassyLoginCard: React.FC<GlassyLoginCardProps> = ({
     onLogin(username.trim(), password.trim(), rememberMe);
   };
 
-  const handleRequestAccount = (e: React.FormEvent) => {
+  // Gửi yêu cầu cấp tài khoản lên máy chủ để thầy duyệt trong trang Quản trị.
+  // Không lưu vào localStorage nữa: yêu cầu chỉ nằm trên máy học sinh thì
+  // thầy không bao giờ thấy được.
+  const handleRequestAccount = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!fullName.trim() || !className.trim()) return;
+    if (!fullName.trim() || !className.trim() || isRequesting) return;
+    setIsRequesting(true);
+    setRequestError(null);
     try {
-      const raw = localStorage.getItem("thpt_account_requests");
-      const list = raw ? JSON.parse(raw) : [];
-      list.unshift({
-        fullName: fullName.trim(),
-        className: className.trim(),
-        email: email.trim(),
-        requestedAt: Date.now(),
+      const res = await fetch("/api/account-requests", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          fullName: fullName.trim(),
+          className: className.trim(),
+          email: email.trim() || undefined,
+        }),
       });
-      localStorage.setItem("thpt_account_requests", JSON.stringify(list.slice(0, 100)));
+      const data = await res.json().catch(() => null);
+      if (!res.ok || !data?.success) {
+        throw new Error(data?.message || "Không gửi được yêu cầu.");
+      }
+      soundManager.playSuccess();
+      setRequestSent(true);
     } catch {
-      // Không lưu được cũng vẫn hiện xác nhận cho học sinh
+      soundManager.playError();
+      setRequestError("Không gửi được, vui lòng thử lại hoặc liên hệ thầy");
+    } finally {
+      setIsRequesting(false);
     }
-    soundManager.playSuccess();
-    setRequestSent(true);
   };
 
   const switchMode = (next: CardMode) => {
@@ -242,14 +264,15 @@ export const GlassyLoginCard: React.FC<GlassyLoginCardProps> = ({
                 </span>
               </div>
 
+              {/* Đăng nhập Google TẠM THỜI TẮT (GĐ1 an ninh): chưa có Google
+                  OAuth Client ID nên không xác thực được tài khoản Google thật.
+                  Nút để ở trạng thái vô hiệu + ghi chú để học sinh dùng tài
+                  khoản do thầy cấp thay vì bấm vào rồi thất bại. */}
               <button
                 type="button"
-                onClick={() => {
-                  soundManager.playClick();
-                  onGoogleClick();
-                }}
-                disabled={isLoading}
-                className="w-full py-2.5 px-3 rounded-xl font-bold text-xs text-slate-800 bg-white hover:bg-slate-100 active:scale-[0.99] transition flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
+                disabled
+                aria-disabled="true"
+                className="w-full py-2.5 px-3 rounded-xl font-bold text-xs text-slate-500 bg-white/40 active:scale-[0.99] transition flex items-center justify-center gap-2 cursor-not-allowed opacity-60"
               >
                 <svg className="w-4 h-4" viewBox="0 0 24 24">
                   <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z" />
@@ -259,6 +282,10 @@ export const GlassyLoginCard: React.FC<GlassyLoginCardProps> = ({
                 </svg>
                 <span>Đăng nhập bằng Google</span>
               </button>
+              <p className="text-center text-[11px] leading-relaxed text-amber-200/90">
+                Đăng nhập Google tạm thời không dùng được — vui lòng dùng tài
+                khoản do thầy cấp.
+              </p>
 
               <p className="text-center text-xs text-slate-300">
                 Chưa có tài khoản?{" "}
@@ -352,13 +379,24 @@ export const GlassyLoginCard: React.FC<GlassyLoginCardProps> = ({
                     </div>
                   </div>
 
+                  {requestError && (
+                    <div className="p-3 rounded-xl bg-rose-500/15 border border-rose-400/30 text-rose-200 text-xs font-semibold flex items-start gap-2">
+                      <AlertCircle className="w-4 h-4 flex-shrink-0 mt-0.5" />
+                      <span>{requestError}</span>
+                    </div>
+                  )}
+
                   <button
                     type="submit"
-                    disabled={!fullName.trim() || !className.trim()}
+                    disabled={!fullName.trim() || !className.trim() || isRequesting}
                     className="w-full py-3 rounded-xl font-bold text-sm text-white bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 shadow-[0_8px_30px_rgba(34,211,238,0.35)] active:scale-[0.99] transition flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
                   >
-                    <Send className="w-4 h-4" />
-                    <span>Gửi yêu cầu nhận tài khoản</span>
+                    {isRequesting ? (
+                      <span className="inline-block animate-spin w-4 h-4 border-2 border-white border-t-transparent rounded-full" />
+                    ) : (
+                      <Send className="w-4 h-4" />
+                    )}
+                    <span>{isRequesting ? "Đang gửi..." : "Gửi yêu cầu nhận tài khoản"}</span>
                   </button>
                 </form>
               )}

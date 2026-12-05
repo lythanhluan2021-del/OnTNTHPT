@@ -10,11 +10,15 @@
   },
   "dependencies": {
     "@breezystack/lamejs": "^1.2.7",
+    "@upstash/ratelimit": "^2.2.4",
     "@upstash/redis": "^1.39.0",
     "alasql": "^4.19.1",
+    "bcryptjs": "^3.0.3",
     "clsx": "^2.1.1",
     "edge-tts-universal": "^1.4.0",
     "framer-motion": "^14.14.0",
+    "google-auth-library": "^11.3.4",
+    "jose": "^6.2.19",
     "katex": "^0.16.11",
     "lucide-react": "^0.453.0",
     "mammoth": "^1.12.3",
@@ -26,6 +30,7 @@
     "xlsx": "^0.18.5"
   },
   "devDependencies": {
+    "@types/bcryptjs": "^2.4.6",
     "@types/katex": "^0.16.7",
     "@types/node": "^20.17.0",
     "@types/react": "^18.3.11",
