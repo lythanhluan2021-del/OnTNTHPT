@@ -19,7 +19,6 @@ import { buildQuestionSpeechText } from "@/lib/questionSpeech";
 import {
   BookOpen,
   ListOrdered,
-  LayoutList,
   CheckCheck,
   PenLine,
   Terminal,
@@ -1094,6 +1093,7 @@ export default function AppHome() {
           subjectTitle={currentSubject?.name || "Môn học"}
           topicTitle={currentTopic?.name || "Chủ đề"}
           onOpenSubjectModal={() => setIsSubjectModalOpen(true)}
+          onOpenSidebar={() => setIsSidebarOpen(true)}
           isPythonTopic={isPythonTopic}
           isWebTopic={isWebTopic}
           isSqlTopic={isSqlTopic}
@@ -1624,24 +1624,6 @@ export default function AppHome() {
               ? `Chưa đồng bộ (${syncQueue.pending}) — kiểm tra mạng, hệ thống sẽ tự gửi lại`
               : `Chưa đồng bộ (${syncQueue.pending}) — sẽ tự gửi lại`}
         </div>
-      )}
-
-      {/* Nút nổi mở cây bài học khi đang làm bài — lúc này BottomNav bị ẩn nên
-          không còn nút nào mở được sidebar (hamburger ở header đã bỏ theo yêu cầu
-          của thầy 05/12). Chỉ hiện trên điện thoại, ẩn khi sidebar đã mở. */}
-      {activeTab === "practice" && currentQuestion && !isSidebarOpen && (
-        <button
-          type="button"
-          onClick={() => {
-            soundManager.playClick();
-            setIsSidebarOpen(true);
-          }}
-          className="fixed bottom-20 right-3 z-40 flex items-center gap-1.5 rounded-full bg-blue-600 px-3.5 py-2.5 text-xs font-bold text-white shadow-lg transition active:scale-95 md:hidden"
-          aria-label="Mở cây bài học"
-        >
-          <LayoutList className="h-4 w-4" />
-          Bài học
-        </button>
       )}
 
       {/* Thanh điều hướng dưới chân — chỉ trên điện thoại, ẩn khi đang làm bài (thanh Kiểm Tra Đáp Án hiện thay) */}

@@ -33,6 +33,7 @@ interface HeaderProps {
   subjectTitle: string;
   topicTitle: string;
   onOpenSubjectModal: () => void;
+  onOpenSidebar: () => void;
   isPythonTopic?: boolean;
   isWebTopic?: boolean;
   isSqlTopic?: boolean;
@@ -45,6 +46,7 @@ export const Header: React.FC<HeaderProps> = ({
   subjectTitle,
   topicTitle,
   onOpenSubjectModal,
+  onOpenSidebar,
   isPythonTopic = false,
   isWebTopic = false,
   isSqlTopic = false,
@@ -76,9 +78,18 @@ export const Header: React.FC<HeaderProps> = ({
   return (
     <header className="sticky top-0 z-30 bg-[#e6ecf5] dark:bg-[#1a1f26] px-3 sm:px-4 py-2.5 border-b border-slate-300/60 dark:border-slate-800 shadow-neu-flat-sm">
       <div className="max-w-4xl mx-auto flex items-center justify-between gap-1.5 sm:gap-2">
-        {/* Left: SINO brand (nút 3 gạch đã bỏ 05/12 — mở cây bài học bằng nút "Bài học" ở thanh dưới) */}
+        {/* Left: logo SINO — bấm vào mở cây bài học (thầy quyết 05/12 17:01, thay cho nút nổi) */}
         <div className="flex items-center gap-1.5 sm:gap-2 flex-shrink-0">
-          <div className="flex items-center gap-1.5 pl-0.5">
+          <button
+            type="button"
+            onClick={() => {
+              soundManager.playClick();
+              onOpenSidebar();
+            }}
+            className="flex items-center gap-1.5 pl-0.5 cursor-pointer transition active:scale-95"
+            aria-label="Mở cây bài học"
+            title="Mở cây bài học"
+          >
             <div className="w-7 h-7 rounded-neu-xs bg-[#e6ecf5] dark:bg-[#202734] shadow-neu-flat-xs p-0.5 border border-white/60 dark:border-slate-700/60 flex items-center justify-center overflow-hidden">
               <Image
                 src="/sino_logo.png"
@@ -92,7 +103,7 @@ export const Header: React.FC<HeaderProps> = ({
             <span className="font-black text-xs tracking-tight text-slate-800 dark:text-slate-200">
               SINO
             </span>
-          </div>
+          </button>
         </div>
 
         {/* Center: Subject & Topic name with clickable subject switcher */}
