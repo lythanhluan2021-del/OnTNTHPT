@@ -1774,6 +1774,583 @@ export const ENGLISH_12_QUESTIONS: Question[] = [
   "sourceDocTitle": "Tiết 1,2.docx (Tổ Tiếng Anh - THPT Nguyễn Sinh Sắc)"
 },
   {
+    "id": "Q-ENG-T01-51",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-01-tu-loai",
+    "topicName": "Tuần 1: Dạng câu hỏi về Từ loại (Word Form)",
+    "chapterName": "Chủ đề 1: Dạng bài đục lỗ 1 (Form bài quảng cáo) (Tuần 1 – 5)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "Read the following passage and mark the letter A, B, C, or D to indicate the correct option that best fits blank (1):\n\nAre you ready to take your learning to the next level? Education is the key to (1) _______, and we are here to help you unlock your full potential! Our (2) _______ programs offer interactive lessons, expert guidance, and a supportive learning (3) _______. Whether you're looking to improve your skills, prepare for exams, or (4) _______ new knowledge, we have the perfect courses for you. Join thousands of students who have (5) _______ their futures with us. Enroll today and start your journey towards success!",
+    "options": [
+      {
+        "id": "A",
+        "content": "success"
+      },
+      {
+        "id": "B",
+        "content": "successful"
+      },
+      {
+        "id": "C",
+        "content": "successfully"
+      },
+      {
+        "id": "D",
+        "content": "succeed"
+      }
+    ],
+    "correctAnswer": "A",
+    "hints": {
+      "level1_concept": "Sau giới từ 'to' cần một danh từ làm tân ngữ.",
+      "level2_formula": "Cấu trúc: the key to + danh từ (chìa khóa dẫn đến...).",
+      "level3_steps": "Sau 'the key to' cần một danh từ. Trong các từ 'success', 'successful', 'successfully', 'succeed': 'successful' là tính từ, 'successfully' là trạng từ, 'succeed' là động từ — từ nào là danh từ chỉ 'sự thành công'?"
+    },
+    "explanation": "Đáp án A ('success'): sau giới từ 'to' cần danh từ, 'success' là danh từ chỉ sự thành công. 'Successful' là tính từ, 'successfully' là trạng từ, 'succeed' là động từ.",
+    "sourceDocTitle": "Nguồn: week-14.docx (PART 1 — Đục lỗ tổng hợp)"
+  },
+  {
+    "id": "Q-ENG-T01-52",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-01-tu-loai",
+    "topicName": "Tuần 1: Dạng câu hỏi về Từ loại (Word Form)",
+    "chapterName": "Chủ đề 1: Dạng bài đục lỗ 1 (Form bài quảng cáo) (Tuần 1 – 5)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "Read the following passage and mark the letter A, B, C, or D to indicate the correct option that best fits blank (2):\n\nAre you ready to take your learning to the next level? Education is the key to (1) _______, and we are here to help you unlock your full potential! Our (2) _______ programs offer interactive lessons, expert guidance, and a supportive learning (3) _______. Whether you're looking to improve your skills, prepare for exams, or (4) _______ new knowledge, we have the perfect courses for you. Join thousands of students who have (5) _______ their futures with us. Enroll today and start your journey towards success!",
+    "options": [
+      {
+        "id": "A",
+        "content": "innovate"
+      },
+      {
+        "id": "B",
+        "content": "innovation"
+      },
+      {
+        "id": "C",
+        "content": "innovator"
+      },
+      {
+        "id": "D",
+        "content": "innovative"
+      }
+    ],
+    "correctAnswer": "D",
+    "hints": {
+      "level1_concept": "Trước danh từ 'programs' cần một tính từ để bổ nghĩa.",
+      "level2_formula": "Cấu trúc: tính từ + danh từ (chương trình đổi mới).",
+      "level3_steps": "Chỗ trống đứng trước danh từ 'programs' nên cần một tính từ. Trong các từ 'innovate', 'innovation', 'innovator', 'innovative': 'innovate' là động từ, 'innovation' là danh từ, 'innovator' là danh từ chỉ người — từ nào là tính từ có nghĩa 'đổi mới, sáng tạo'?"
+    },
+    "explanation": "Đáp án D ('innovative'): tính từ bổ nghĩa cho danh từ 'programs'. 'Innovate' là động từ, 'innovation' là danh từ, 'innovator' là danh từ chỉ người.",
+    "sourceDocTitle": "Nguồn: week-14.docx (PART 1 — Đục lỗ tổng hợp)"
+  },
+  {
+    "id": "Q-ENG-T01-53",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-01-tu-loai",
+    "topicName": "Tuần 1: Dạng câu hỏi về Từ loại (Word Form)",
+    "chapterName": "Chủ đề 1: Dạng bài đục lỗ 1 (Form bài quảng cáo) (Tuần 1 – 5)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "Read the following passage and mark the letter A, B, C, or D to indicate the correct option that best fits blank (3):\n\nAre you ready to take your learning to the next level? Education is the key to (1) _______, and we are here to help you unlock your full potential! Our (2) _______ programs offer interactive lessons, expert guidance, and a supportive learning (3) _______. Whether you're looking to improve your skills, prepare for exams, or (4) _______ new knowledge, we have the perfect courses for you. Join thousands of students who have (5) _______ their futures with us. Enroll today and start your journey towards success!",
+    "options": [
+      {
+        "id": "A",
+        "content": "environmental"
+      },
+      {
+        "id": "B",
+        "content": "environment"
+      },
+      {
+        "id": "C",
+        "content": "environmentally"
+      },
+      {
+        "id": "D",
+        "content": "environmentalist"
+      }
+    ],
+    "correctAnswer": "B",
+    "hints": {
+      "level1_concept": "Sau tính từ 'learning' (học tập) cần một danh từ để tạo thành cụm danh từ.",
+      "level2_formula": "Cấu trúc: tính từ + danh từ; 'learning environment' là cụm danh từ quen thuộc (môi trường học tập).",
+      "level3_steps": "Chỗ trống đứng sau tính từ 'learning' và cuối cụm nên cần một danh từ. Trong các từ 'environmental', 'environment', 'environmentally', 'environmentalist': 'environmental' là tính từ, 'environmentally' là trạng từ, 'environmentalist' là danh từ chỉ người — từ nào là danh từ chỉ 'môi trường'?"
+    },
+    "explanation": "Đáp án B ('environment'): 'learning environment' là cụm danh từ chỉ môi trường học tập. 'Environmental' là tính từ, 'environmentally' là trạng từ, 'environmentalist' là danh từ chỉ người bảo vệ môi trường.",
+    "sourceDocTitle": "Nguồn: week-14.docx (PART 1 — Đục lỗ tổng hợp)"
+  },
+  {
+    "id": "Q-ENG-T01-54",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-01-tu-loai",
+    "topicName": "Tuần 1: Dạng câu hỏi về Từ loại (Word Form)",
+    "chapterName": "Chủ đề 1: Dạng bài đục lỗ 1 (Form bài quảng cáo) (Tuần 1 – 5)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "Read the following passage and mark the letter A, B, C, or D to indicate the correct option that best fits blank (4):\n\nAre you ready to take your learning to the next level? Education is the key to (1) _______, and we are here to help you unlock your full potential! Our (2) _______ programs offer interactive lessons, expert guidance, and a supportive learning (3) _______. Whether you're looking to improve your skills, prepare for exams, or (4) _______ new knowledge, we have the perfect courses for you. Join thousands of students who have (5) _______ their futures with us. Enroll today and start your journey towards success!",
+    "options": [
+      {
+        "id": "A",
+        "content": "explorer"
+      },
+      {
+        "id": "B",
+        "content": "exploration"
+      },
+      {
+        "id": "C",
+        "content": "explore"
+      },
+      {
+        "id": "D",
+        "content": "exploratory"
+      }
+    ],
+    "correctAnswer": "C",
+    "hints": {
+      "level1_concept": "Sau 'or' nối với động từ 'improve' cần một động từ nguyên mẫu để song song.",
+      "level2_formula": "Cấu trúc song song: to improve... or (to) explore... — các động từ cùng dạng nguyên mẫu.",
+      "level3_steps": "Chỗ trống nối với động từ 'improve' bằng 'or' nên cần một động từ nguyên mẫu đứng trước danh từ 'new knowledge'. Trong các từ 'explorer', 'exploration', 'explore', 'exploratory': 'explorer' là danh từ chỉ người, 'exploration' là danh từ, 'exploratory' là tính từ — từ nào là động từ nguyên mẫu có nghĩa 'khám phá'?"
+    },
+    "explanation": "Đáp án C ('explore'): động từ nguyên mẫu song song với 'improve'. 'Explorer' là danh từ chỉ người, 'exploration' là danh từ, 'exploratory' là tính từ.",
+    "sourceDocTitle": "Nguồn: week-14.docx (PART 1 — Đục lỗ tổng hợp)"
+  },
+  {
+    "id": "Q-ENG-T01-55",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-01-tu-loai",
+    "topicName": "Tuần 1: Dạng câu hỏi về Từ loại (Word Form)",
+    "chapterName": "Chủ đề 1: Dạng bài đục lỗ 1 (Form bài quảng cáo) (Tuần 1 – 5)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "Read the following passage and mark the letter A, B, C, or D to indicate the correct option that best fits blank (5):\n\nAre you ready to take your learning to the next level? Education is the key to (1) _______, and we are here to help you unlock your full potential! Our (2) _______ programs offer interactive lessons, expert guidance, and a supportive learning (3) _______. Whether you're looking to improve your skills, prepare for exams, or (4) _______ new knowledge, we have the perfect courses for you. Join thousands of students who have (5) _______ their futures with us. Enroll today and start your journey towards success!",
+    "options": [
+      {
+        "id": "A",
+        "content": "transformed"
+      },
+      {
+        "id": "B",
+        "content": "transformation"
+      },
+      {
+        "id": "C",
+        "content": "transformative"
+      },
+      {
+        "id": "D",
+        "content": "transform"
+      }
+    ],
+    "correctAnswer": "A",
+    "hints": {
+      "level1_concept": "Sau trợ động từ 'have' trong thì hiện tại hoàn thành cần một quá khứ phân từ (V-ed/V3).",
+      "level2_formula": "Cấu trúc: have/has + V-ed/V3 (thì hiện tại hoàn thành).",
+      "level3_steps": "Chỗ trống đứng sau 'have' nên cần dạng quá khứ phân từ của động từ. Trong các từ 'transformed', 'transformation', 'transformative', 'transform': 'transformation' là danh từ, 'transformative' là tính từ, 'transform' là động từ nguyên mẫu — từ nào là dạng quá khứ phân từ của 'transform'?"
+    },
+    "explanation": "Đáp án A ('transformed'): quá khứ phân từ đi sau 'have' trong thì hiện tại hoàn thành. 'Transformation' là danh từ, 'transformative' là tính từ, 'transform' là động từ nguyên mẫu.",
+    "sourceDocTitle": "Nguồn: week-14.docx (PART 1 — Đục lỗ tổng hợp)"
+  },
+  {
+    "id": "Q-ENG-T01-56",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-01-tu-loai",
+    "topicName": "Tuần 1: Dạng câu hỏi về Từ loại (Word Form)",
+    "chapterName": "Chủ đề 1: Dạng bài đục lỗ 1 (Form bài quảng cáo) (Tuần 1 – 5)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "Read the following passage and mark the letter A, B, C, or D to indicate the correct option that best fits blank (6):\n\nAre you feeling tired and stressed from your daily routine? It's time to make a change! Maintaining a healthy lifestyle is not only (6) _______ but also rewarding.",
+    "options": [
+      {
+        "id": "A",
+        "content": "excite"
+      },
+      {
+        "id": "B",
+        "content": "excited"
+      },
+      {
+        "id": "C",
+        "content": "exciting"
+      },
+      {
+        "id": "D",
+        "content": "excitement"
+      }
+    ],
+    "correctAnswer": "C",
+    "hints": {
+      "level1_concept": "Tính từ đuôi -ing miêu tả tính chất gây ra cảm xúc của sự vật, còn đuôi -ed miêu tả cảm xúc của người.",
+      "level2_formula": "Cấu trúc: be + tính từ; 'exciting' (thú vị, gây hứng thú) dùng cho sự vật như 'lifestyle'.",
+      "level3_steps": "Chỗ trống sau 'is not only' cần một tính từ miêu tả 'lifestyle' (lối sống). Trong các từ 'excite', 'excited', 'exciting', 'excitement': 'excite' là động từ, 'excitement' là danh từ — hai tính từ 'excited' và 'exciting' khác nhau thế nào khi miêu tả một lối sống gây hứng thú?"
+    },
+    "explanation": "Đáp án C ('exciting'): tính từ đuôi -ing miêu tả lối sống gây hứng thú. 'Excited' miêu tả cảm xúc của người, 'excite' là động từ, 'excitement' là danh từ.",
+    "sourceDocTitle": "Nguồn: week-14.docx (PART 1 — Đục lỗ tổng hợp)"
+  },
+  {
+    "id": "Q-ENG-T01-57",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-01-tu-loai",
+    "topicName": "Tuần 1: Dạng câu hỏi về Từ loại (Word Form)",
+    "chapterName": "Chủ đề 1: Dạng bài đục lỗ 1 (Form bài quảng cáo) (Tuần 1 – 5)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "Read the following passage and mark the letter A, B, C, or D to indicate the correct option that best fits blank (7):\n\n🥗 Eat a Balanced Diet – Enjoy nutritious meals rich in vitamins and minerals to keep your body (7) _______.",
+    "options": [
+      {
+        "id": "A",
+        "content": "strong"
+      },
+      {
+        "id": "B",
+        "content": "strength"
+      },
+      {
+        "id": "C",
+        "content": "strengthen"
+      },
+      {
+        "id": "D",
+        "content": "strongly"
+      }
+    ],
+    "correctAnswer": "A",
+    "hints": {
+      "level1_concept": "Sau động từ 'keep' + tân ngữ cần một tính từ làm bổ ngữ cho tân ngữ.",
+      "level2_formula": "Cấu trúc: keep + tân ngữ + tính từ (giữ cho cái gì ở trạng thái nào).",
+      "level3_steps": "Chỗ trống đứng sau tân ngữ 'your body' nên cần một tính từ. Trong các từ 'strong', 'strength', 'strengthen', 'strongly': 'strength' là danh từ, 'strengthen' là động từ, 'strongly' là trạng từ — từ nào là tính từ có nghĩa 'khỏe mạnh'?"
+    },
+    "explanation": "Đáp án A ('strong'): tính từ làm bổ ngữ cho 'your body' sau 'keep'. 'Strength' là danh từ, 'strengthen' là động từ, 'strongly' là trạng từ.",
+    "sourceDocTitle": "Nguồn: week-14.docx (PART 1 — Đục lỗ tổng hợp)"
+  },
+  {
+    "id": "Q-ENG-T01-58",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-01-tu-loai",
+    "topicName": "Tuần 1: Dạng câu hỏi về Từ loại (Word Form)",
+    "chapterName": "Chủ đề 1: Dạng bài đục lỗ 1 (Form bài quảng cáo) (Tuần 1 – 5)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "Read the following passage and mark the letter A, B, C, or D to indicate the correct option that best fits blank (8):\n\n🥗 Stay Active – Engage in energizing exercises like yoga, running, or dancing to feel refreshed and (8) _______.",
+    "options": [
+      {
+        "id": "A",
+        "content": "motivate"
+      },
+      {
+        "id": "B",
+        "content": "motivation"
+      },
+      {
+        "id": "C",
+        "content": "motivating"
+      },
+      {
+        "id": "D",
+        "content": "motivated"
+      }
+    ],
+    "correctAnswer": "D",
+    "hints": {
+      "level1_concept": "Sau động từ nối 'feel' cần một tính từ; tính từ đuôi -ed miêu tả cảm xúc của con người.",
+      "level2_formula": "Cấu trúc: feel + tính từ; 'refreshed and motivated' là hai tính từ đuôi -ed song song miêu tả cảm giác của người tập.",
+      "level3_steps": "Chỗ trống song song với tính từ 'refreshed' sau 'feel' nên cần một tính từ đuôi -ed miêu tả cảm xúc của người. Trong các từ 'motivate', 'motivation', 'motivating', 'motivated': 'motivate' là động từ, 'motivation' là danh từ, 'motivating' là tính từ đuôi -ing — từ nào là tính từ đuôi -ed chỉ cảm giác 'có động lực' của người?"
+    },
+    "explanation": "Đáp án D ('motivated'): tính từ đuôi -ed miêu tả cảm xúc của người, song song với 'refreshed'. 'Motivate' là động từ, 'motivation' là danh từ, 'motivating' là tính từ đuôi -ing dùng cho sự vật gây cảm hứng.",
+    "sourceDocTitle": "Nguồn: week-14.docx (PART 1 — Đục lỗ tổng hợp)"
+  },
+  {
+    "id": "Q-ENG-T01-59",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-01-tu-loai",
+    "topicName": "Tuần 1: Dạng câu hỏi về Từ loại (Word Form)",
+    "chapterName": "Chủ đề 1: Dạng bài đục lỗ 1 (Form bài quảng cáo) (Tuần 1 – 5)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "Read the following passage and mark the letter A, B, C, or D to indicate the correct option that best fits blank (9):\n\n🥗 Get Enough Sleep – A well-rested mind is a focused and (9) _______ mind!",
+    "options": [
+      {
+        "id": "A",
+        "content": "production"
+      },
+      {
+        "id": "B",
+        "content": "productive"
+      },
+      {
+        "id": "C",
+        "content": "productively"
+      },
+      {
+        "id": "D",
+        "content": "produce"
+      }
+    ],
+    "correctAnswer": "B",
+    "hints": {
+      "level1_concept": "Trước danh từ 'mind' cần một tính từ để bổ nghĩa.",
+      "level2_formula": "Cấu trúc: tính từ + danh từ; 'a focused and productive mind' (một tâm trí tập trung và hiệu quả).",
+      "level3_steps": "Chỗ trống song song với tính từ 'focused' và đứng trước danh từ 'mind' nên cần một tính từ. Trong các từ 'production', 'productive', 'productively', 'produce': 'production' là danh từ, 'productively' là trạng từ, 'produce' là động từ — từ nào là tính từ có nghĩa 'năng suất, hiệu quả'?"
+    },
+    "explanation": "Đáp án B ('productive'): tính từ bổ nghĩa cho danh từ 'mind', song song với 'focused'. 'Production' là danh từ, 'productively' là trạng từ, 'produce' là động từ.",
+    "sourceDocTitle": "Nguồn: week-14.docx (PART 1 — Đục lỗ tổng hợp)"
+  },
+  {
+    "id": "Q-ENG-T01-60",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-01-tu-loai",
+    "topicName": "Tuần 1: Dạng câu hỏi về Từ loại (Word Form)",
+    "chapterName": "Chủ đề 1: Dạng bài đục lỗ 1 (Form bài quảng cáo) (Tuần 1 – 5)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "Read the following passage and mark the letter A, B, C, or D to indicate the correct option that best fits blank (10):\n\n🥗 Reduce Stress – Try (10) _______ activities like meditation or listening to music to feel calm and relieved.",
+    "options": [
+      {
+        "id": "A",
+        "content": "relax"
+      },
+      {
+        "id": "B",
+        "content": "relaxation"
+      },
+      {
+        "id": "C",
+        "content": "relaxing"
+      },
+      {
+        "id": "D",
+        "content": "relaxed"
+      }
+    ],
+    "correctAnswer": "C",
+    "hints": {
+      "level1_concept": "Trước danh từ 'activities' cần một tính từ; tính từ đuôi -ing miêu tả tính chất gây ra cảm giác của sự vật.",
+      "level2_formula": "Cấu trúc: tính từ + danh từ; 'relaxing activities' là các hoạt động mang tính thư giãn.",
+      "level3_steps": "Chỗ trống đứng trước danh từ 'activities' nên cần một tính từ miêu tả tính chất của hoạt động. Trong các từ 'relax', 'relaxation', 'relaxing', 'relaxed': 'relax' là động từ, 'relaxation' là danh từ, 'relaxed' là tính từ đuôi -ed miêu tả cảm giác của người — từ nào là tính từ đuôi -ing miêu tả hoạt động gây thư giãn?"
+    },
+    "explanation": "Đáp án C ('relaxing'): tính từ đuôi -ing miêu tả hoạt động gây thư giãn. 'Relax' là động từ, 'relaxation' là danh từ, 'relaxed' là tính từ đuôi -ed miêu tả cảm giác của người.",
+    "sourceDocTitle": "Nguồn: week-14.docx (PART 1 — Đục lỗ tổng hợp)"
+  },
+  {
+    "id": "Q-ENG-T01-61",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-01-tu-loai",
+    "topicName": "Tuần 1: Dạng câu hỏi về Từ loại (Word Form)",
+    "chapterName": "Chủ đề 1: Dạng bài đục lỗ 1 (Form bài quảng cáo) (Tuần 1 – 5)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "Read the following passage and mark the letter A, B, C, or D to indicate the correct option that best fits blank (11):\n\nStart your healthy journey today and enjoy a life that is both fulfilling and (11) _______!\n🌟 Your health is your greatest wealth!",
+    "options": [
+      {
+        "id": "A",
+        "content": "inspiring"
+      },
+      {
+        "id": "B",
+        "content": "inspire"
+      },
+      {
+        "id": "C",
+        "content": "inspired"
+      },
+      {
+        "id": "D",
+        "content": "inspiration"
+      }
+    ],
+    "correctAnswer": "A",
+    "hints": {
+      "level1_concept": "Sau động từ nối 'is' cần một tính từ; tính từ đuôi -ing miêu tả tính chất gây cảm hứng của sự vật.",
+      "level2_formula": "Cấu trúc: be + tính từ; 'fulfilling and inspiring' là hai tính từ đuôi -ing song song miêu tả cuộc sống.",
+      "level3_steps": "Chỗ trống song song với tính từ 'fulfilling' sau 'is' nên cần một tính từ đuôi -ing miêu tả tính chất của cuộc sống. Trong các từ 'inspiring', 'inspire', 'inspired', 'inspiration': 'inspire' là động từ, 'inspiration' là danh từ, 'inspired' là tính từ đuôi -ed miêu tả cảm giác của người — từ nào là tính từ đuôi -ing có nghĩa 'truyền cảm hứng'?"
+    },
+    "explanation": "Đáp án A ('inspiring'): tính từ đuôi -ing miêu tả cuộc sống truyền cảm hứng, song song với 'fulfilling'. 'Inspire' là động từ, 'inspired' là tính từ đuôi -ed miêu tả cảm giác của người, 'inspiration' là danh từ.",
+    "sourceDocTitle": "Nguồn: week-14.docx (PART 1 — Đục lỗ tổng hợp)"
+  },
+  {
+    "id": "Q-ENG-T01-62",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-01-tu-loai",
+    "topicName": "Tuần 1: Dạng câu hỏi về Từ loại (Word Form)",
+    "chapterName": "Chủ đề 1: Dạng bài đục lỗ 1 (Form bài quảng cáo) (Tuần 1 – 5)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "● Be taught by experienced chefs who will guide you through the intricacies of Korean (8)________.\n\nMark the letter A, B, C, or D to indicate the correct answer:",
+    "options": [
+      {
+        "id": "A",
+        "content": "culinary"
+      },
+      {
+        "id": "B",
+        "content": "culinarily"
+      },
+      {
+        "id": "C",
+        "content": "culinarian"
+      },
+      {
+        "id": "D",
+        "content": "cuisine"
+      }
+    ],
+    "correctAnswer": "D",
+    "hints": {
+      "level1_concept": "Từ loại: sau tính từ 'Korean' cần một danh từ để làm tân ngữ của giới từ 'of'.",
+      "level2_formula": "Cấu trúc: tính từ + danh từ (Korean + danh từ chỉ ẩm thực). 'Cuisine' là danh từ chỉ ẩm thực, món ăn của một nước/vùng.",
+      "level3_steps": "Sau tính từ 'Korean' cần một từ loại nào để hoàn thành cụm 'the intricacies of Korean ...'? Trong các từ 'culinary', 'culinarily', 'culinarian', 'cuisine': 'culinary' là tính từ, 'culinarily' là trạng từ, 'culinarian' là danh từ chỉ người làm nghề ẩm thực — từ nào là danh từ chỉ món ăn/ẩm thực nói chung?"
+    },
+    "explanation": "Đáp án D ('cuisine'): 'cuisine' là danh từ chỉ ẩm thực, hợp nghĩa 'những nét tinh tế của ẩm thực Hàn Quốc'. 'Culinary' là tính từ nên không đứng sau tính từ 'Korean'; 'culinarily' là trạng từ; 'culinarian' là danh từ chỉ người (đầu bếp chuyên nghiệp), không hợp nghĩa.",
+    "sourceDocTitle": "Nguồn: tiet-7-8.docx (PRACTICE — Tiết 7, 8)"
+  },
+  {
+    "id": "Q-ENG-T01-63",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-01-tu-loai",
+    "topicName": "Tuần 1: Dạng câu hỏi về Từ loại (Word Form)",
+    "chapterName": "Chủ đề 1: Dạng bài đục lỗ 1 (Form bài quảng cáo) (Tuần 1 – 5)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "Start a (25) ______ journey without leaving your city!\n\nMark the letter A, B, C, or D to indicate the correct answer:",
+    "options": [
+      {
+        "id": "A",
+        "content": "globalize"
+      },
+      {
+        "id": "B",
+        "content": "globally"
+      },
+      {
+        "id": "C",
+        "content": "global"
+      },
+      {
+        "id": "D",
+        "content": "globe"
+      }
+    ],
+    "correctAnswer": "C",
+    "hints": {
+      "level1_concept": "Từ loại: trước danh từ 'journey' cần một tính từ để bổ nghĩa cho nó.",
+      "level2_formula": "Cấu trúc: tính từ + danh từ (a + tính từ + journey). 'Global' là tính từ, nghĩa là toàn cầu.",
+      "level3_steps": "Trước danh từ 'journey' cần một từ loại nào? Trong các từ 'globalize', 'globally', 'global', 'globe': 'globalize' là động từ, 'globally' là trạng từ, 'globe' là danh từ chỉ quả địa cầu — từ nào là tính từ có nghĩa 'toàn cầu' để bổ nghĩa cho 'journey'?"
+    },
+    "explanation": "Đáp án C ('global'): 'global' là tính từ, tạo thành cụm 'a global journey' (một hành trình toàn cầu). 'Globalize' là động từ, 'globally' là trạng từ, 'globe' là danh từ — đều không đứng trước danh từ để bổ nghĩa cho nó.",
+    "sourceDocTitle": "Nguồn: tiet-7-8.docx (PRACTICE — Tiết 7, 8)"
+  },
+  {
+    "id": "Q-ENG-T01-64",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-01-tu-loai",
+    "topicName": "Tuần 1: Dạng câu hỏi về Từ loại (Word Form)",
+    "chapterName": "Chủ đề 1: Dạng bài đục lỗ 1 (Form bài quảng cáo) (Tuần 1 – 5)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "Do you have a passion for (30) ____?\n\nMark the letter A, B, C, or D to indicate the correct answer:",
+    "options": [
+      {
+        "id": "A",
+        "content": "storyteller"
+      },
+      {
+        "id": "B",
+        "content": "telling story"
+      },
+      {
+        "id": "C",
+        "content": "storytelling"
+      },
+      {
+        "id": "D",
+        "content": "teller of a story"
+      }
+    ],
+    "correctAnswer": "C",
+    "hints": {
+      "level1_concept": "Từ loại: sau giới từ 'for' cần một danh từ hoặc danh động từ (V-ing) làm tân ngữ.",
+      "level2_formula": "Cấu trúc: giới từ + V-ing (passion for + V-ing). 'Storytelling' là danh động từ, nghĩa là nghệ thuật kể chuyện.",
+      "level3_steps": "Sau giới từ 'for' cần một danh từ hoặc danh động từ làm tân ngữ. Trong các từ 'storyteller', 'telling story', 'storytelling', 'teller of a story': 'storyteller' và 'teller of a story' đều chỉ người kể chuyện, 'telling story' không phải một danh từ hoàn chỉnh — từ nào là danh động từ chỉ hoạt động kể chuyện?"
+    },
+    "explanation": "Đáp án C ('storytelling'): 'storytelling' là danh động từ chỉ hoạt động kể chuyện, hợp nghĩa 'bạn có đam mê kể chuyện không?'. 'Storyteller' và 'teller of a story' chỉ người kể chuyện; 'telling story' không phải dạng danh từ đúng.",
+    "sourceDocTitle": "Nguồn: tiet-7-8.docx (PRACTICE — Tiết 7, 8)"
+  },
+  {
+    "id": "Q-ENG-T01-65",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-01-tu-loai",
+    "topicName": "Tuần 1: Dạng câu hỏi về Từ loại (Word Form)",
+    "chapterName": "Chủ đề 1: Dạng bài đục lỗ 1 (Form bài quảng cáo) (Tuần 1 – 5)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "• Meet and learn from (33) ____ authors.\n\nMark the letter A, B, C, or D to indicate the correct answer:",
+    "options": [
+      {
+        "id": "A",
+        "content": "renownedly"
+      },
+      {
+        "id": "B",
+        "content": "renown"
+      },
+      {
+        "id": "C",
+        "content": "renowned"
+      },
+      {
+        "id": "D",
+        "content": "renowning"
+      }
+    ],
+    "correctAnswer": "C",
+    "hints": {
+      "level1_concept": "Từ loại: trước danh từ 'authors' cần một tính từ để bổ nghĩa cho nó.",
+      "level2_formula": "Cấu trúc: tính từ + danh từ (renowned + authors). 'Renowned' là tính từ, nghĩa là nổi tiếng, có danh tiếng.",
+      "level3_steps": "Trước danh từ 'authors' cần một từ loại nào? Trong các từ 'renownedly', 'renown', 'renowned', 'renowning': 'renownedly' là trạng từ, 'renown' là danh từ chỉ danh tiếng, 'renowning' không phải dạng từ đúng — từ nào là tính từ có nghĩa 'nổi tiếng' để bổ nghĩa cho 'authors'?"
+    },
+    "explanation": "Đáp án C ('renowned'): 'renowned' là tính từ, tạo thành cụm 'renowned authors' (các tác giả nổi tiếng). 'Renownedly' là trạng từ, 'renown' là danh từ, 'renowning' không phải dạng từ đúng.",
+    "sourceDocTitle": "Nguồn: tiet-7-8.docx (PRACTICE — Tiết 7, 8)"
+  },
+  {
+    "id": "Q-ENG-T01-66",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-01-tu-loai",
+    "topicName": "Tuần 1: Dạng câu hỏi về Từ loại (Word Form)",
+    "chapterName": "Chủ đề 1: Dạng bài đục lỗ 1 (Form bài quảng cáo) (Tuần 1 – 5)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "Our courses are perfect for learners of all levels, whether you’re a beginner or more (42) _______.\n\nMark the letter A, B, C, or D to indicate the correct answer:",
+    "options": [
+      {
+        "id": "A",
+        "content": "advanced"
+      },
+      {
+        "id": "B",
+        "content": "advancement"
+      },
+      {
+        "id": "C",
+        "content": "advancing"
+      },
+      {
+        "id": "D",
+        "content": "advance"
+      }
+    ],
+    "correctAnswer": "A",
+    "hints": {
+      "level1_concept": "Từ loại: sau 'more' trong cấu trúc so sánh hơn cần một tính từ.",
+      "level2_formula": "Cấu trúc: more + tính từ (more advanced — trình độ cao hơn). 'Advanced' là tính từ, nghĩa là nâng cao, trình độ cao.",
+      "level3_steps": "Câu đối chiếu 'a beginner' (người mới bắt đầu) với người ở trình độ cao hơn, nên sau 'more' cần một từ loại nào? Trong các từ 'advanced', 'advancement', 'advancing', 'advance': 'advancement' là danh từ chỉ sự tiến bộ, 'advancing' là dạng V-ing, 'advance' là động từ/danh từ — từ nào là tính từ có nghĩa 'nâng cao'?"
+    },
+    "explanation": "Đáp án A ('advanced'): 'advanced' là tính từ, tạo thành cụm 'more advanced' (trình độ cao hơn), đối lập với 'a beginner'. 'Advancement' là danh từ, 'advancing' là dạng V-ing, 'advance' là động từ/danh từ — đều không đứng sau 'more' trong cấu trúc so sánh này.",
+    "sourceDocTitle": "Nguồn: tiet-7-8.docx (PRACTICE — Tiết 7, 8)"
+  },
+
+  {
     id: "Q-ENG-T02-02",
     subjectId: "tieng-anh-12",
     topicId: "anh-tuan-02-trat-tu-tu",
@@ -3062,6 +3639,439 @@ export const ENGLISH_12_QUESTIONS: Question[] = [
   "explanation": "Trật tự logic của hội thoại giao tiếp:\n1. (b) Nam bắt đầu bằng lời chào lịch sự và hỏi vị trí sách: 'Excuse me, could you show me...'\n2. (a) Thủ thư nhiệt tình chỉ dẫn: 'Go straight ahead, then turn left...'\n3. (c) Nam cảm ơn người chỉ dẫn: 'Thank you very much...'\n=> Trật tự chuẩn: b - a - c (Đáp án A).",
   "sourceDocTitle": "TIẾT 3,4.docx (Tổ Tiếng Anh - THPT Nguyễn Sinh Sắc)"
 },
+  {
+    "id": "Q-ENG-T02-51",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-02-trat-tu-tu",
+    "topicName": "Tuần 2: Trật tự từ và Cụm tính từ",
+    "chapterName": "Chủ đề 1: Dạng bài đục lỗ 1 (Form bài quảng cáo) (Tuần 1 – 5)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "Read the following passage and mark the letter A, B, C, or D to indicate the correct option that best fits blank (1):\n\nIn today’s competitive job market, having (1) ________ is just as important as technical expertise. Employers often look for candidates who demonstrate (2) ________ and a commitment to professional growth. During the (3) ________, candidates need to showcase not only their qualifications but also their problem-solving abilities and communication skills. A (4) ________ can open many doors, but success ultimately depends on how well one navigates their (5) ________. It’s crucial to adapt to new trends, continuously learn, and build connections to achieve long-term success.",
+    "options": [
+      {
+        "id": "A",
+        "content": "strong soft skills"
+      },
+      {
+        "id": "B",
+        "content": "strong skills soft"
+      },
+      {
+        "id": "C",
+        "content": "soft strong skills"
+      },
+      {
+        "id": "D",
+        "content": "soft skills strong"
+      }
+    ],
+    "correctAnswer": "A",
+    "hints": {
+      "level1_concept": "Trật tự tính từ trong tiếng Anh: tính từ chỉ ý kiến/đánh giá đứng trước tính từ chỉ loại/phân loại, rồi mới đến danh từ.",
+      "level2_formula": "Cấu trúc: tính từ chỉ ý kiến (strong) + tính từ phân loại (soft) + danh từ (skills).",
+      "level3_steps": "Cụm này gồm tính từ chỉ ý kiến 'strong', tính từ phân loại 'soft' và danh từ 'skills'. Trong các cách sắp xếp 'strong soft skills', 'strong skills soft', 'soft strong skills', 'soft skills strong': tính từ nào đứng trước danh từ, và tính từ chỉ ý kiến đứng trước hay sau tính từ phân loại?"
+    },
+    "explanation": "Đáp án A ('strong soft skills'): tính từ chỉ ý kiến 'strong' đứng trước tính từ phân loại 'soft', cả hai đứng trước danh từ 'skills'. Các phương án còn lại đặt danh từ hoặc tính từ sai vị trí.",
+    "sourceDocTitle": "Nguồn: week-14.docx (PART 2 — Đục lỗ tổng hợp)"
+  },
+  {
+    "id": "Q-ENG-T02-52",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-02-trat-tu-tu",
+    "topicName": "Tuần 2: Trật tự từ và Cụm tính từ",
+    "chapterName": "Chủ đề 1: Dạng bài đục lỗ 1 (Form bài quảng cáo) (Tuần 1 – 5)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "Read the following passage and mark the letter A, B, C, or D to indicate the correct option that best fits blank (2):\n\nIn today’s competitive job market, having (1) ________ is just as important as technical expertise. Employers often look for candidates who demonstrate (2) ________ and a commitment to professional growth. During the (3) ________, candidates need to showcase not only their qualifications but also their problem-solving abilities and communication skills. A (4) ________ can open many doors, but success ultimately depends on how well one navigates their (5) ________. It’s crucial to adapt to new trends, continuously learn, and build connections to achieve long-term success.",
+    "options": [
+      {
+        "id": "A",
+        "content": "career clear goals"
+      },
+      {
+        "id": "B",
+        "content": "clear goals career"
+      },
+      {
+        "id": "C",
+        "content": "clear career goals"
+      },
+      {
+        "id": "D",
+        "content": "career goals clear"
+      }
+    ],
+    "correctAnswer": "C",
+    "hints": {
+      "level1_concept": "Trật tự tính từ: tính từ chỉ ý kiến đứng trước danh từ dùng làm tính từ chỉ loại, rồi mới đến danh từ chính.",
+      "level2_formula": "Cấu trúc: tính từ chỉ ý kiến (clear) + danh từ bổ nghĩa (career) + danh từ chính (goals).",
+      "level3_steps": "Cụm này gồm tính từ chỉ ý kiến 'clear', danh từ bổ nghĩa 'career' và danh từ chính 'goals'. Trong các cách sắp xếp 'career clear goals', 'clear goals career', 'clear career goals', 'career goals clear': thành phần nào đứng ngay trước danh từ chính 'goals' và tính từ chỉ ý kiến đứng ở đâu?"
+    },
+    "explanation": "Đáp án C ('clear career goals'): 'clear' (ý kiến) đứng trước 'career' (bổ nghĩa), cả hai đứng trước danh từ chính 'goals'. Các phương án còn lại sắp xếp sai thứ tự.",
+    "sourceDocTitle": "Nguồn: week-14.docx (PART 2 — Đục lỗ tổng hợp)"
+  },
+  {
+    "id": "Q-ENG-T02-53",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-02-trat-tu-tu",
+    "topicName": "Tuần 2: Trật tự từ và Cụm tính từ",
+    "chapterName": "Chủ đề 1: Dạng bài đục lỗ 1 (Form bài quảng cáo) (Tuần 1 – 5)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "Read the following passage and mark the letter A, B, C, or D to indicate the correct option that best fits blank (3):\n\nIn today’s competitive job market, having (1) ________ is just as important as technical expertise. Employers often look for candidates who demonstrate (2) ________ and a commitment to professional growth. During the (3) ________, candidates need to showcase not only their qualifications but also their problem-solving abilities and communication skills. A (4) ________ can open many doors, but success ultimately depends on how well one navigates their (5) ________. It’s crucial to adapt to new trends, continuously learn, and build connections to achieve long-term success.",
+    "options": [
+      {
+        "id": "A",
+        "content": "challenging process application"
+      },
+      {
+        "id": "B",
+        "content": "challenging application process"
+      },
+      {
+        "id": "C",
+        "content": "application process challenging"
+      },
+      {
+        "id": "D",
+        "content": "application challenging process"
+      }
+    ],
+    "correctAnswer": "B",
+    "hints": {
+      "level1_concept": "Trật tự tính từ: tính từ chỉ ý kiến đứng trước danh từ dùng làm tính từ chỉ loại, rồi mới đến danh từ chính.",
+      "level2_formula": "Cấu trúc: tính từ chỉ ý kiến (challenging) + danh từ bổ nghĩa (application) + danh từ chính (process).",
+      "level3_steps": "Cụm này gồm tính từ chỉ ý kiến 'challenging', danh từ bổ nghĩa 'application' và danh từ chính 'process'. Trong các cách sắp xếp 'challenging process application', 'challenging application process', 'application process challenging', 'application challenging process': thành phần nào đứng ngay trước danh từ chính 'process' và tính từ chỉ ý kiến đứng ở đâu?"
+    },
+    "explanation": "Đáp án B ('challenging application process'): 'challenging' (ý kiến) đứng trước 'application' (bổ nghĩa), cả hai đứng trước danh từ chính 'process'. Các phương án còn lại sắp xếp sai thứ tự.",
+    "sourceDocTitle": "Nguồn: week-14.docx (PART 2 — Đục lỗ tổng hợp)"
+  },
+  {
+    "id": "Q-ENG-T02-54",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-02-trat-tu-tu",
+    "topicName": "Tuần 2: Trật tự từ và Cụm tính từ",
+    "chapterName": "Chủ đề 1: Dạng bài đục lỗ 1 (Form bài quảng cáo) (Tuần 1 – 5)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "Read the following passage and mark the letter A, B, C, or D to indicate the correct option that best fits blank (4):\n\nIn today’s competitive job market, having (1) ________ is just as important as technical expertise. Employers often look for candidates who demonstrate (2) ________ and a commitment to professional growth. During the (3) ________, candidates need to showcase not only their qualifications but also their problem-solving abilities and communication skills. A (4) ________ can open many doors, but success ultimately depends on how well one navigates their (5) ________. It’s crucial to adapt to new trends, continuously learn, and build connections to achieve long-term success.",
+    "options": [
+      {
+        "id": "A",
+        "content": "university valuable degree"
+      },
+      {
+        "id": "B",
+        "content": "valuable degree university"
+      },
+      {
+        "id": "C",
+        "content": "degree valuable university"
+      },
+      {
+        "id": "D",
+        "content": "valuable university degree"
+      }
+    ],
+    "correctAnswer": "D",
+    "hints": {
+      "level1_concept": "Trật tự tính từ: tính từ chỉ ý kiến đứng trước danh từ dùng làm tính từ chỉ loại, rồi mới đến danh từ chính.",
+      "level2_formula": "Cấu trúc: tính từ chỉ ý kiến (valuable) + danh từ bổ nghĩa (university) + danh từ chính (degree).",
+      "level3_steps": "Cụm này gồm tính từ chỉ ý kiến 'valuable', danh từ bổ nghĩa 'university' và danh từ chính 'degree'. Trong các cách sắp xếp 'university valuable degree', 'valuable degree university', 'degree valuable university', 'valuable university degree': thành phần nào đứng ngay trước danh từ chính 'degree' và tính từ chỉ ý kiến đứng ở đâu?"
+    },
+    "explanation": "Đáp án D ('valuable university degree'): 'valuable' (ý kiến) đứng trước 'university' (bổ nghĩa), cả hai đứng trước danh từ chính 'degree'. Các phương án còn lại sắp xếp sai thứ tự.",
+    "sourceDocTitle": "Nguồn: week-14.docx (PART 2 — Đục lỗ tổng hợp)"
+  },
+  {
+    "id": "Q-ENG-T02-55",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-02-trat-tu-tu",
+    "topicName": "Tuần 2: Trật tự từ và Cụm tính từ",
+    "chapterName": "Chủ đề 1: Dạng bài đục lỗ 1 (Form bài quảng cáo) (Tuần 1 – 5)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "Read the following passage and mark the letter A, B, C, or D to indicate the correct option that best fits blank (5):\n\nIn today’s competitive job market, having (1) ________ is just as important as technical expertise. Employers often look for candidates who demonstrate (2) ________ and a commitment to professional growth. During the (3) ________, candidates need to showcase not only their qualifications but also their problem-solving abilities and communication skills. A (4) ________ can open many doors, but success ultimately depends on how well one navigates their (5) ________. It’s crucial to adapt to new trends, continuously learn, and build connections to achieve long-term success.",
+    "options": [
+      {
+        "id": "A",
+        "content": "career dynamic path"
+      },
+      {
+        "id": "B",
+        "content": "dynamic career path"
+      },
+      {
+        "id": "C",
+        "content": "career path dynamic"
+      },
+      {
+        "id": "D",
+        "content": "dynamic path career"
+      }
+    ],
+    "correctAnswer": "B",
+    "hints": {
+      "level1_concept": "Trật tự tính từ: tính từ chỉ ý kiến đứng trước danh từ dùng làm tính từ chỉ loại, rồi mới đến danh từ chính.",
+      "level2_formula": "Cấu trúc: tính từ chỉ ý kiến (dynamic) + danh từ bổ nghĩa (career) + danh từ chính (path).",
+      "level3_steps": "Cụm này gồm tính từ chỉ ý kiến 'dynamic', danh từ bổ nghĩa 'career' và danh từ chính 'path'. Trong các cách sắp xếp 'career dynamic path', 'dynamic career path', 'career path dynamic', 'dynamic path career': thành phần nào đứng ngay trước danh từ chính 'path' và tính từ chỉ ý kiến đứng ở đâu?"
+    },
+    "explanation": "Đáp án B ('dynamic career path'): 'dynamic' (ý kiến) đứng trước 'career' (bổ nghĩa), cả hai đứng trước danh từ chính 'path'. Các phương án còn lại sắp xếp sai thứ tự.",
+    "sourceDocTitle": "Nguồn: week-14.docx (PART 2 — Đục lỗ tổng hợp)"
+  },
+  {
+    "id": "Q-ENG-T02-56",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-02-trat-tu-tu",
+    "topicName": "Tuần 2: Trật tự từ và Cụm tính từ",
+    "chapterName": "Chủ đề 1: Dạng bài đục lỗ 1 (Form bài quảng cáo) (Tuần 1 – 5)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "Read the following passage and mark the letter A, B, C, or D to indicate the correct option that best fits blank (6):\n\nCulture is an essential part of every society, shaping people’s beliefs, values, and traditions. A (6) ________ allows individuals to connect with their ancestors and appreciate their historical background. In many countries, traditional festivals play a (7) ________, bringing families and communities together. For example, the Lunar New Year in several Asian countries is a (8) ________ where people exchange gifts and share festive meals. Moreover, different cultures influence each other through globalization, leading to a fascinating mix of traditions. However, preserving cultural identity in a modern world can be challenging. Younger generations often adopt (9) ________, sometimes forgetting their authentic cultural roots. Therefore, it is crucial to promote cultural awareness through education, media, and public events. A (10) ________ helps people develop respect for others and fosters a more inclusive society.",
+    "options": [
+      {
+        "id": "A",
+        "content": "cultural rich heritage"
+      },
+      {
+        "id": "B",
+        "content": "rich heritage cultural"
+      },
+      {
+        "id": "C",
+        "content": "rich cultural heritage"
+      },
+      {
+        "id": "D",
+        "content": "heritage rich cultural"
+      }
+    ],
+    "correctAnswer": "C",
+    "hints": {
+      "level1_concept": "Trật tự tính từ: tính từ chỉ ý kiến đứng trước tính từ chỉ nguồn gốc/loại hình, rồi mới đến danh từ.",
+      "level2_formula": "Cấu trúc: tính từ chỉ ý kiến (rich) + tính từ chỉ loại (cultural) + danh từ (heritage).",
+      "level3_steps": "Cụm này gồm tính từ chỉ ý kiến 'rich', tính từ chỉ loại 'cultural' và danh từ 'heritage'. Trong các cách sắp xếp 'cultural rich heritage', 'rich heritage cultural', 'rich cultural heritage', 'heritage rich cultural': tính từ nào đứng ngay trước danh từ 'heritage' và tính từ chỉ ý kiến đứng ở đâu?"
+    },
+    "explanation": "Đáp án C ('rich cultural heritage'): 'rich' (ý kiến) đứng trước 'cultural' (loại), cả hai đứng trước danh từ 'heritage'. Các phương án còn lại sắp xếp sai thứ tự.",
+    "sourceDocTitle": "Nguồn: week-14.docx (PART 2 — Đục lỗ tổng hợp)"
+  },
+  {
+    "id": "Q-ENG-T02-57",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-02-trat-tu-tu",
+    "topicName": "Tuần 2: Trật tự từ và Cụm tính từ",
+    "chapterName": "Chủ đề 1: Dạng bài đục lỗ 1 (Form bài quảng cáo) (Tuần 1 – 5)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "Read the following passage and mark the letter A, B, C, or D to indicate the correct option that best fits blank (7):\n\nCulture is an essential part of every society, shaping people’s beliefs, values, and traditions. A (6) ________ allows individuals to connect with their ancestors and appreciate their historical background. In many countries, traditional festivals play a (7) ________, bringing families and communities together. For example, the Lunar New Year in several Asian countries is a (8) ________ where people exchange gifts and share festive meals. Moreover, different cultures influence each other through globalization, leading to a fascinating mix of traditions. However, preserving cultural identity in a modern world can be challenging. Younger generations often adopt (9) ________, sometimes forgetting their authentic cultural roots. Therefore, it is crucial to promote cultural awareness through education, media, and public events. A (10) ________ helps people develop respect for others and fosters a more inclusive society.",
+    "options": [
+      {
+        "id": "A",
+        "content": "significant social role"
+      },
+      {
+        "id": "B",
+        "content": "social significant role"
+      },
+      {
+        "id": "C",
+        "content": "role significant social"
+      },
+      {
+        "id": "D",
+        "content": "significant role social"
+      }
+    ],
+    "correctAnswer": "A",
+    "hints": {
+      "level1_concept": "Trật tự tính từ: tính từ chỉ ý kiến đứng trước tính từ chỉ loại hình, rồi mới đến danh từ.",
+      "level2_formula": "Cấu trúc: tính từ chỉ ý kiến (significant) + tính từ chỉ loại (social) + danh từ (role).",
+      "level3_steps": "Cụm này gồm tính từ chỉ ý kiến 'significant', tính từ chỉ loại 'social' và danh từ 'role'. Trong các cách sắp xếp 'significant social role', 'social significant role', 'role significant social', 'significant role social': tính từ nào đứng ngay trước danh từ 'role' và tính từ chỉ ý kiến đứng ở đâu?"
+    },
+    "explanation": "Đáp án A ('significant social role'): 'significant' (ý kiến) đứng trước 'social' (loại), cả hai đứng trước danh từ 'role'. Các phương án còn lại sắp xếp sai thứ tự.",
+    "sourceDocTitle": "Nguồn: week-14.docx (PART 2 — Đục lỗ tổng hợp)"
+  },
+  {
+    "id": "Q-ENG-T02-58",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-02-trat-tu-tu",
+    "topicName": "Tuần 2: Trật tự từ và Cụm tính từ",
+    "chapterName": "Chủ đề 1: Dạng bài đục lỗ 1 (Form bài quảng cáo) (Tuần 1 – 5)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "Read the following passage and mark the letter A, B, C, or D to indicate the correct option that best fits blank (8):\n\nCulture is an essential part of every society, shaping people’s beliefs, values, and traditions. A (6) ________ allows individuals to connect with their ancestors and appreciate their historical background. In many countries, traditional festivals play a (7) ________, bringing families and communities together. For example, the Lunar New Year in several Asian countries is a (8) ________ where people exchange gifts and share festive meals. Moreover, different cultures influence each other through globalization, leading to a fascinating mix of traditions. However, preserving cultural identity in a modern world can be challenging. Younger generations often adopt (9) ________, sometimes forgetting their authentic cultural roots. Therefore, it is crucial to promote cultural awareness through education, media, and public events. A (10) ________ helps people develop respect for others and fosters a more inclusive society.",
+    "options": [
+      {
+        "id": "A",
+        "content": "family joyful occasion"
+      },
+      {
+        "id": "B",
+        "content": "joyful family occasion"
+      },
+      {
+        "id": "C",
+        "content": "occasion joyful family"
+      },
+      {
+        "id": "D",
+        "content": "joyful occasion family"
+      }
+    ],
+    "correctAnswer": "B",
+    "hints": {
+      "level1_concept": "Trật tự tính từ: tính từ chỉ ý kiến đứng trước danh từ dùng làm tính từ chỉ loại, rồi mới đến danh từ chính.",
+      "level2_formula": "Cấu trúc: tính từ chỉ ý kiến (joyful) + danh từ bổ nghĩa (family) + danh từ chính (occasion).",
+      "level3_steps": "Cụm này gồm tính từ chỉ ý kiến 'joyful', danh từ bổ nghĩa 'family' và danh từ chính 'occasion'. Trong các cách sắp xếp 'family joyful occasion', 'joyful family occasion', 'occasion joyful family', 'joyful occasion family': thành phần nào đứng ngay trước danh từ chính 'occasion' và tính từ chỉ ý kiến đứng ở đâu?"
+    },
+    "explanation": "Đáp án B ('joyful family occasion'): 'joyful' (ý kiến) đứng trước 'family' (bổ nghĩa), cả hai đứng trước danh từ chính 'occasion'. Các phương án còn lại sắp xếp sai thứ tự.",
+    "sourceDocTitle": "Nguồn: week-14.docx (PART 2 — Đục lỗ tổng hợp)"
+  },
+  {
+    "id": "Q-ENG-T02-59",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-02-trat-tu-tu",
+    "topicName": "Tuần 2: Trật tự từ và Cụm tính từ",
+    "chapterName": "Chủ đề 1: Dạng bài đục lỗ 1 (Form bài quảng cáo) (Tuần 1 – 5)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "Read the following passage and mark the letter A, B, C, or D to indicate the correct option that best fits blank (9):\n\nCulture is an essential part of every society, shaping people’s beliefs, values, and traditions. A (6) ________ allows individuals to connect with their ancestors and appreciate their historical background. In many countries, traditional festivals play a (7) ________, bringing families and communities together. For example, the Lunar New Year in several Asian countries is a (8) ________ where people exchange gifts and share festive meals. Moreover, different cultures influence each other through globalization, leading to a fascinating mix of traditions. However, preserving cultural identity in a modern world can be challenging. Younger generations often adopt (9) ________, sometimes forgetting their authentic cultural roots. Therefore, it is crucial to promote cultural awareness through education, media, and public events. A (10) ________ helps people develop respect for others and fosters a more inclusive society.",
+    "options": [
+      {
+        "id": "A",
+        "content": "lifestyle trends foreign"
+      },
+      {
+        "id": "B",
+        "content": "foreign trends lifestyle"
+      },
+      {
+        "id": "C",
+        "content": "lifestyle foreign trends"
+      },
+      {
+        "id": "D",
+        "content": "foreign lifestyle trends"
+      }
+    ],
+    "correctAnswer": "D",
+    "hints": {
+      "level1_concept": "Trật tự tính từ: tính từ chỉ nguồn gốc đứng trước danh từ dùng làm tính từ chỉ loại, rồi mới đến danh từ chính.",
+      "level2_formula": "Cấu trúc: tính từ chỉ nguồn gốc (foreign) + danh từ bổ nghĩa (lifestyle) + danh từ chính (trends).",
+      "level3_steps": "Cụm này gồm tính từ chỉ nguồn gốc 'foreign', danh từ bổ nghĩa 'lifestyle' và danh từ chính 'trends'. Trong các cách sắp xếp 'lifestyle trends foreign', 'foreign trends lifestyle', 'lifestyle foreign trends', 'foreign lifestyle trends': thành phần nào đứng ngay trước danh từ chính 'trends' và tính từ chỉ nguồn gốc đứng ở đâu?"
+    },
+    "explanation": "Đáp án D ('foreign lifestyle trends'): 'foreign' (nguồn gốc) đứng trước 'lifestyle' (bổ nghĩa), cả hai đứng trước danh từ chính 'trends'. Các phương án còn lại sắp xếp sai thứ tự.",
+    "sourceDocTitle": "Nguồn: week-14.docx (PART 2 — Đục lỗ tổng hợp)"
+  },
+  {
+    "id": "Q-ENG-T02-60",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-02-trat-tu-tu",
+    "topicName": "Tuần 2: Trật tự từ và Cụm tính từ",
+    "chapterName": "Chủ đề 1: Dạng bài đục lỗ 1 (Form bài quảng cáo) (Tuần 1 – 5)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "Read the following passage and mark the letter A, B, C, or D to indicate the correct option that best fits blank (10):\n\nCulture is an essential part of every society, shaping people’s beliefs, values, and traditions. A (6) ________ allows individuals to connect with their ancestors and appreciate their historical background. In many countries, traditional festivals play a (7) ________, bringing families and communities together. For example, the Lunar New Year in several Asian countries is a (8) ________ where people exchange gifts and share festive meals. Moreover, different cultures influence each other through globalization, leading to a fascinating mix of traditions. However, preserving cultural identity in a modern world can be challenging. Younger generations often adopt (9) ________, sometimes forgetting their authentic cultural roots. Therefore, it is crucial to promote cultural awareness through education, media, and public events. A (10) ________ helps people develop respect for others and fosters a more inclusive society.",
+    "options": [
+      {
+        "id": "A",
+        "content": "diverse cultural environment"
+      },
+      {
+        "id": "B",
+        "content": "cultural diverse environment"
+      },
+      {
+        "id": "C",
+        "content": "diverse environment cultural"
+      },
+      {
+        "id": "D",
+        "content": "cultural environment diverse"
+      }
+    ],
+    "correctAnswer": "A",
+    "hints": {
+      "level1_concept": "Trật tự tính từ: tính từ chỉ ý kiến đứng trước tính từ chỉ loại hình, rồi mới đến danh từ.",
+      "level2_formula": "Cấu trúc: tính từ chỉ ý kiến (diverse) + tính từ chỉ loại (cultural) + danh từ (environment).",
+      "level3_steps": "Cụm này gồm tính từ chỉ ý kiến 'diverse', tính từ chỉ loại 'cultural' và danh từ 'environment'. Trong các cách sắp xếp 'diverse cultural environment', 'cultural diverse environment', 'diverse environment cultural', 'cultural environment diverse': tính từ nào đứng ngay trước danh từ 'environment' và tính từ chỉ ý kiến đứng ở đâu?"
+    },
+    "explanation": "Đáp án A ('diverse cultural environment'): 'diverse' (ý kiến) đứng trước 'cultural' (loại), cả hai đứng trước danh từ 'environment'. Các phương án còn lại sắp xếp sai thứ tự.",
+    "sourceDocTitle": "Nguồn: week-14.docx (PART 2 — Đục lỗ tổng hợp)"
+  },
+  {
+    "id": "Q-ENG-T02-61",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-02-trat-tu-tu",
+    "topicName": "Tuần 2: Trật tự từ và Cụm tính từ",
+    "chapterName": "Chủ đề 1: Dạng bài đục lỗ 1 (Form bài quảng cáo) (Tuần 1 – 5)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "Join our (31) ____.\n\nMark the letter A, B, C, or D to indicate the correct answer:",
+    "options": [
+      {
+        "id": "A",
+        "content": "Creative Writing Workshop"
+      },
+      {
+        "id": "B",
+        "content": "Writing Creative Workshop"
+      },
+      {
+        "id": "C",
+        "content": "Workshop Creative Writing"
+      },
+      {
+        "id": "D",
+        "content": "Workshop Writing Creative"
+      }
+    ],
+    "correctAnswer": "A",
+    "hints": {
+      "level1_concept": "Trật tự từ: trong cụm danh từ, tính từ đứng trước danh từ bổ nghĩa, danh từ chính đứng cuối cùng.",
+      "level2_formula": "Cấu trúc: tính từ + danh động từ bổ nghĩa + danh từ chính (Creative + Writing + Workshop: hội thảo viết sáng tạo).",
+      "level3_steps": "Cụm này gồm tính từ 'Creative', danh động từ 'Writing' và danh từ chính 'Workshop'. Trong các cụm 'Creative Writing Workshop', 'Writing Creative Workshop', 'Workshop Creative Writing', 'Workshop Writing Creative': cụm nào đặt tính từ trước danh động từ bổ nghĩa và danh từ chính ở cuối?"
+    },
+    "explanation": "Đáp án A ('Creative Writing Workshop'): đúng trật tự tính từ + danh động từ bổ nghĩa + danh từ chính. Các phương án còn lại đặt 'Workshop' hoặc 'Writing' sai vị trí nên không đúng trật tự từ trong tiếng Anh.",
+    "sourceDocTitle": "Nguồn: tiet-7-8.docx (PRACTICE — Tiết 7, 8)"
+  },
+  {
+    "id": "Q-ENG-T02-62",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-02-trat-tu-tu",
+    "topicName": "Tuần 2: Trật tự từ và Cụm tính từ",
+    "chapterName": "Chủ đề 1: Dạng bài đục lỗ 1 (Form bài quảng cáo) (Tuần 1 – 5)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "Study with our (43) _______, who have years of experience teaching English to international students.\n\nMark the letter A, B, C, or D to indicate the correct answer:",
+    "options": [
+      {
+        "id": "A",
+        "content": "skilled highly teachers"
+      },
+      {
+        "id": "B",
+        "content": "teachers highly skilled"
+      },
+      {
+        "id": "C",
+        "content": "highly skilled teachers"
+      },
+      {
+        "id": "D",
+        "content": "highly teachers skilled"
+      }
+    ],
+    "correctAnswer": "C",
+    "hints": {
+      "level1_concept": "Trật tự từ: trong cụm danh từ, trạng từ bổ nghĩa cho tính từ đứng trước tính từ, và tính từ đứng trước danh từ chính.",
+      "level2_formula": "Cấu trúc: trạng từ + tính từ + danh từ (highly + skilled + teachers: những giáo viên có tay nghề cao).",
+      "level3_steps": "Cụm này gồm trạng từ 'highly', tính từ 'skilled' và danh từ 'teachers'. Trong các cụm 'skilled highly teachers', 'teachers highly skilled', 'highly skilled teachers', 'highly teachers skilled': cụm nào đặt trạng từ trước tính từ và tính từ trước danh từ chính?"
+    },
+    "explanation": "Đáp án C ('highly skilled teachers'): đúng trật tự trạng từ + tính từ + danh từ. Các phương án còn lại đặt 'teachers', 'highly' hoặc 'skilled' sai vị trí nên không đúng trật tự từ trong tiếng Anh.",
+    "sourceDocTitle": "Nguồn: tiet-7-8.docx (PRACTICE — Tiết 7, 8)"
+  },
+
   {
     id: "Q-ENG-T03-02",
     subjectId: "tieng-anh-12",
@@ -4483,6 +5493,79 @@ export const ENGLISH_12_QUESTIONS: Question[] = [
     "explanation": "Đáp án D ('the capital of France'): đây là cụm danh từ đồng vị giải thích cho 'Paris'. Các lựa chọn còn lại thêm động từ 'is'/'was' làm câu thừa vị ngữ, hoặc sai cấu trúc.",
     "sourceDocTitle": "Nguồn: tiet-5-6.docx (Tuần 3 — Mệnh đề quan hệ)"
   },
+  {
+    "id": "Q-ENG-T03-47",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-03-menh-de-quan-he",
+    "topicName": "Tuần 3: Đại từ quan hệ & Rút gọn mệnh đề quan hệ",
+    "chapterName": "Chủ đề 1: Dạng bài đục lỗ 1 (Form bài quảng cáo) (Tuần 1 – 5)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "You’ll get to find great literature, meet fellow scribblers and build a writing habit, (35) ____ your writing journey to the next level.\n\nMark the letter A, B, C, or D to indicate the correct answer:",
+    "options": [
+      {
+        "id": "A",
+        "content": "that take"
+      },
+      {
+        "id": "B",
+        "content": "that takes"
+      },
+      {
+        "id": "C",
+        "content": "which takes"
+      },
+      {
+        "id": "D",
+        "content": "which take"
+      }
+    ],
+    "correctAnswer": "C",
+    "hints": {
+      "level1_concept": "Mệnh đề quan hệ không xác định: sau dấu phẩy phải dùng 'which' (không dùng 'that'), và động từ trong mệnh đề phải hòa hợp với chủ ngữ số ít.",
+      "level2_formula": "Cấu trúc: dấu phẩy + which + động từ số ít (which takes...). 'Which' thay cho cả ý trước đó, và 'takes' hòa hợp với chủ ngữ số ít.",
+      "level3_steps": "Chỗ trống đứng sau dấu phẩy nên cần một đại từ quan hệ không xác định, và động từ phải chia số ít. Trong các cụm 'that take', 'that takes', 'which takes', 'which take': 'that take' và 'which take' dùng động từ số nhiều, còn 'that' và 'which' thì từ nào được dùng sau dấu phẩy trong mệnh đề quan hệ không xác định?"
+    },
+    "explanation": "Đáp án C ('which takes'): mệnh đề quan hệ không xác định sau dấu phẩy dùng 'which', không dùng 'that', và động từ 'takes' chia số ít. 'That take' và 'that takes' sai vì 'that' không dùng sau dấu phẩy; 'which take' sai vì động từ số nhiều không hòa hợp.",
+    "sourceDocTitle": "Nguồn: tiet-7-8.docx (PRACTICE — Tiết 7, 8)"
+  },
+  {
+    "id": "Q-ENG-T03-48",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-03-menh-de-quan-he",
+    "topicName": "Tuần 3: Đại từ quan hệ & Rút gọn mệnh đề quan hệ",
+    "chapterName": "Chủ đề 1: Dạng bài đục lỗ 1 (Form bài quảng cáo) (Tuần 1 – 5)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "Our flexible classes, (44) _______ online and in person, allow you to learn at your own pace.\n\nMark the letter A, B, C, or D to indicate the correct answer:",
+    "options": [
+      {
+        "id": "A",
+        "content": "which offered"
+      },
+      {
+        "id": "B",
+        "content": "are offered"
+      },
+      {
+        "id": "C",
+        "content": "offering"
+      },
+      {
+        "id": "D",
+        "content": "offered"
+      }
+    ],
+    "correctAnswer": "D",
+    "hints": {
+      "level1_concept": "Rút gọn mệnh đề quan hệ bị động: mệnh đề 'which are offered' có thể rút gọn thành phân từ quá khứ (V-ed) đứng sau danh từ.",
+      "level2_formula": "Cấu trúc: danh từ + phân từ quá khứ (classes, offered online and in person — các lớp học được tổ chức trực tuyến và trực tiếp). Dạng bị động vì lớp học 'được tổ chức', không tự tổ chức.",
+      "level3_steps": "Chỗ trống đứng sau dấu phẩy, bổ nghĩa cho 'classes', và các lớp học 'được tổ chức' nên cần dạng bị động rút gọn. Trong các cụm 'which offered', 'are offered', 'offering', 'offered': 'which offered' thiếu trợ động từ, 'are offered' là động từ đầy đủ không đứng sau dấu phẩy trong cấu trúc này, 'offering' là dạng chủ động — dạng nào là phân từ quá khứ diễn tả nghĩa bị động?"
+    },
+    "explanation": "Đáp án D ('offered'): dạng rút gọn bị động của 'which are offered', nghĩa là 'các lớp học được tổ chức trực tuyến và trực tiếp'. 'Which offered' thiếu trợ động từ; 'are offered' không dùng được sau dấu phẩy ở vị trí bổ nghĩa; 'offering' là dạng chủ động, sai nghĩa.",
+    "sourceDocTitle": "Nguồn: tiet-7-8.docx (PRACTICE — Tiết 7, 8)"
+  },
+
 
   {
     id: "Q-ENG-T04-02",
@@ -5300,6 +6383,79 @@ export const ENGLISH_12_QUESTIONS: Question[] = [
   "explanation": "Cấu trúc bị động đặc biệt với Need:\n- Khi chủ ngữ là danh từ chỉ vật (keyboards and monitors), động từ 'need' đi với V-ing để biểu đạt ý nghĩa bị động:\n  S (vật) + need + V-ing = S + need + to be + V3/ed.\n- Do đó, 'need replacing' = 'need to be replaced'.\n=> Đáp án đúng là B (replacing).",
   "sourceDocTitle": "Kế hoạch Ôn thi TN THPT - Tổ Tiếng Anh THPT Nguyễn Sinh Sắc"
 },
+  {
+    "id": "Q-ENG-T04-31",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-04-dong-tu-nguyen-mau-danh-dong-tu",
+    "topicName": "Tuần 4: Động từ nguyên mẫu (Vo/To Vo) & Danh động từ (V-ing)",
+    "chapterName": "Chủ đề 1: Dạng bài đục lỗ 1 (Form bài quảng cáo) (Tuần 1 – 5)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "Don’t delay (46) _______ your English learning journey today and begin (47) _______ fluently like a native speaker.\n\nMark the letter A, B, C, or D to indicate the correct answer:",
+    "options": [
+      {
+        "id": "A",
+        "content": "making"
+      },
+      {
+        "id": "B",
+        "content": "planning"
+      },
+      {
+        "id": "C",
+        "content": "starting"
+      },
+      {
+        "id": "D",
+        "content": "taking"
+      }
+    ],
+    "correctAnswer": "C",
+    "hints": {
+      "level1_concept": "Danh động từ: động từ 'delay' (trì hoãn) đi với danh động từ (V-ing), không đi với động từ nguyên mẫu.",
+      "level2_formula": "Cấu trúc: delay + V-ing (delay starting... — đừng trì hoãn việc bắt đầu...). Trong ngữ cảnh này, động từ đi sau 'delay' phải mang nghĩa 'bắt đầu hành trình'.",
+      "level3_steps": "Động từ 'delay' đi với danh động từ, và chỗ trống đứng trước 'your English learning journey'. Trong các từ 'making', 'planning', 'starting', 'taking': 'making' nghĩa là tạo ra, 'planning' nghĩa là lên kế hoạch, 'taking' nghĩa là thực hiện/mang đi — từ nào kết hợp với 'journey' thành cụm có nghĩa 'bắt đầu hành trình'?"
+    },
+    "explanation": "Đáp án C ('starting'): 'delay starting your English learning journey' (đừng trì hoãn việc bắt đầu hành trình học tiếng Anh) — 'delay' đi với V-ing và 'starting' hợp nghĩa với 'journey'. 'Making', 'planning' và 'taking' tuy đều là V-ing nhưng không kết hợp tự nhiên với 'journey' trong nghĩa 'bắt đầu hành trình'.",
+    "sourceDocTitle": "Nguồn: tiet-7-8.docx (PRACTICE — Tiết 7, 8)"
+  },
+  {
+    "id": "Q-ENG-T04-32",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-04-dong-tu-nguyen-mau-danh-dong-tu",
+    "topicName": "Tuần 4: Động từ nguyên mẫu (Vo/To Vo) & Danh động từ (V-ing)",
+    "chapterName": "Chủ đề 1: Dạng bài đục lỗ 1 (Form bài quảng cáo) (Tuần 1 – 5)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "Don’t delay (46) _______ your English learning journey today and begin (47) _______ fluently like a native speaker.\n\nMark the letter A, B, C, or D to indicate the correct answer:",
+    "options": [
+      {
+        "id": "A",
+        "content": "to speaking"
+      },
+      {
+        "id": "B",
+        "content": "speak"
+      },
+      {
+        "id": "C",
+        "content": "speaking"
+      },
+      {
+        "id": "D",
+        "content": "spoke"
+      }
+    ],
+    "correctAnswer": "C",
+    "hints": {
+      "level1_concept": "Danh động từ: động từ 'begin' (bắt đầu) đi với danh động từ (V-ing) hoặc động từ nguyên mẫu có 'to'.",
+      "level2_formula": "Cấu trúc: begin + V-ing (begin speaking fluently — bắt đầu nói lưu loát). Sau 'begin' không dùng động từ nguyên mẫu không 'to' hay dạng quá khứ.",
+      "level3_steps": "Động từ 'begin' đi với danh động từ hoặc 'to + động từ nguyên mẫu'. Trong các cụm 'to speaking', 'speak', 'speaking', 'spoke': 'to speaking' sai vì sau 'to' không dùng V-ing, 'speak' là nguyên mẫu không 'to', 'spoke' là dạng quá khứ — dạng nào là danh động từ hợp lệ sau 'begin'?"
+    },
+    "explanation": "Đáp án C ('speaking'): 'begin speaking' (bắt đầu nói) là cấu trúc đúng vì 'begin' đi với V-ing. 'To speaking' sai vì sau 'to' phải là động từ nguyên mẫu; 'speak' sai vì 'begin' không đi với nguyên mẫu không 'to'; 'spoke' là dạng quá khứ, không dùng được sau 'begin'.",
+    "sourceDocTitle": "Nguồn: tiet-7-8.docx (PRACTICE — Tiết 7, 8)"
+  },
+
 
   // ==========================================
   // TUẦN 5: ÔN TẬP DẠNG BÀI ĐỤC LỖ QUẢNG CÁO (30 CÂU)
@@ -9015,6 +10171,115 @@ export const ENGLISH_12_QUESTIONS: Question[] = [
     "explanation": "Đáp án A ('absorbed in'): 'are absorbed in the digital world' (mê mải trong thế giới số). 'Worried about' là lo lắng, 'credited with' là được ghi công, 'situated in' là tọa lạc.",
     "sourceDocTitle": "Nguồn: week-13.docx (Giới từ & Cụm động từ)"
   },
+  {
+    "id": "Q-ENG-T06-74",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-06-gioi-tu",
+    "topicName": "Tuần 6: Giới từ theo sau tính từ và động từ",
+    "chapterName": "Chủ đề 2: Giới từ, Cụm từ cố định & Dạng bài đục lỗ (Tuần 6 – 8)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "Experience the richness (28) ______ different traditions and broaden your horizons!\n\nMark the letter A, B, C, or D to indicate the correct answer:",
+    "options": [
+      {
+        "id": "A",
+        "content": "at"
+      },
+      {
+        "id": "B",
+        "content": "in"
+      },
+      {
+        "id": "C",
+        "content": "of"
+      },
+      {
+        "id": "D",
+        "content": "on"
+      }
+    ],
+    "correctAnswer": "C",
+    "hints": {
+      "level1_concept": "Giới từ: danh từ 'richness' (sự phong phú) thường đi với giới từ 'of' để chỉ cái mà sự phong phú đó thuộc về.",
+      "level2_formula": "Cấu trúc: the richness of + danh từ (the richness of different traditions — sự phong phú của các truyền thống khác nhau).",
+      "level3_steps": "Sau danh từ 'richness' cần một giới từ trước 'different traditions'. Trong các giới từ 'at', 'in', 'of', 'on': 'at' chỉ địa điểm/thời điểm, 'in' chỉ ở trong, 'on' chỉ ở trên — giới từ nào đi với 'richness' để diễn tả 'sự phong phú của...'?"
+    },
+    "explanation": "Đáp án C ('of'): cụm cố định 'the richness of different traditions' (sự phong phú của các truyền thống khác nhau). 'At', 'in' và 'on' không kết hợp với 'richness' trong nghĩa này.",
+    "sourceDocTitle": "Nguồn: tiet-7-8.docx (PRACTICE — Tiết 7, 8)"
+  },
+  {
+    "id": "Q-ENG-T06-75",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-06-gioi-tu",
+    "topicName": "Tuần 6: Giới từ theo sau tính từ và động từ",
+    "chapterName": "Chủ đề 2: Giới từ, Cụm từ cố định & Dạng bài đục lỗ (Tuần 6 – 8)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "Register now (34) ____ information.\n\nMark the letter A, B, C, or D to indicate the correct answer:",
+    "options": [
+      {
+        "id": "A",
+        "content": "or more"
+      },
+      {
+        "id": "B",
+        "content": "no more"
+      },
+      {
+        "id": "C",
+        "content": "for more"
+      },
+      {
+        "id": "D",
+        "content": "with more"
+      }
+    ],
+    "correctAnswer": "C",
+    "hints": {
+      "level1_concept": "Cụm từ cố định: 'for more information' là cụm cố định, nghĩa là 'để biết thêm thông tin'.",
+      "level2_formula": "Cấu trúc: for more + danh từ (for more information — để biết thêm thông tin). Giới từ 'for' diễn tả mục đích trong cụm này.",
+      "level3_steps": "Câu này mời người đọc đăng ký để biết thêm thông tin. Trong các cụm 'or more', 'no more', 'for more', 'with more': 'or more' nghĩa là 'hoặc hơn', 'no more' nghĩa là 'không còn nữa', 'with more' nghĩa là 'cùng với nhiều hơn' — cụm nào có nghĩa 'để biết thêm' khi đứng trước 'information'?"
+    },
+    "explanation": "Đáp án C ('for more'): cụm cố định 'for more information' (để biết thêm thông tin). 'Or more' nghĩa là 'hoặc hơn', 'no more' nghĩa là 'không còn nữa', 'with more' không tạo thành cụm có nghĩa này.",
+    "sourceDocTitle": "Nguồn: tiet-7-8.docx (PRACTICE — Tiết 7, 8)"
+  },
+  {
+    "id": "Q-ENG-T06-76",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-06-gioi-tu",
+    "topicName": "Tuần 6: Giới từ theo sau tính từ và động từ",
+    "chapterName": "Chủ đề 2: Giới từ, Cụm từ cố định & Dạng bài đục lỗ (Tuần 6 – 8)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "You can join us (45) _______ any of our convenient locations or attend virtual sessions from the comfort of your home.\n\nMark the letter A, B, C, or D to indicate the correct answer:",
+    "options": [
+      {
+        "id": "A",
+        "content": "at"
+      },
+      {
+        "id": "B",
+        "content": "of"
+      },
+      {
+        "id": "C",
+        "content": "on"
+      },
+      {
+        "id": "D",
+        "content": "by"
+      }
+    ],
+    "correctAnswer": "A",
+    "hints": {
+      "level1_concept": "Giới từ chỉ địa điểm: 'at' dùng trước một địa điểm cụ thể nơi diễn ra hoạt động.",
+      "level2_formula": "Cấu trúc: join us at + địa điểm (join us at any of our convenient locations — hãy tham gia cùng chúng tôi tại bất kỳ địa điểm thuận tiện nào của chúng tôi).",
+      "level3_steps": "Sau 'join us' cần một giới từ trước 'any of our convenient locations'. Trong các giới từ 'at', 'of', 'on', 'by': 'of' chỉ sở hữu, 'on' chỉ ở trên bề mặt, 'by' chỉ phương tiện/cách thức — giới từ nào dùng trước một địa điểm cụ thể để chỉ 'tại'?"
+    },
+    "explanation": "Đáp án A ('at'): 'at' dùng trước địa điểm cụ thể trong cụm 'join us at any of our convenient locations'. 'Of' chỉ sở hữu, 'on' chỉ vị trí trên bề mặt, 'by' chỉ phương tiện — đều không hợp nghĩa trong ngữ cảnh này.",
+    "sourceDocTitle": "Nguồn: tiet-7-8.docx (PRACTICE — Tiết 7, 8)"
+  },
+
   // ==========================================
   // TUẦN 9: LƯỢNG TỪ & LIÊN TỪ (35 CÂU)
   // Trích từ WEEK 15.docx - Tổ Tiếng Anh
@@ -10279,6 +11544,583 @@ export const ENGLISH_12_QUESTIONS: Question[] = [
     "explanation": "Đáp án A ('wealth'): 'a wealth of fun and excitement' (niềm vui và sự hào hứng dồi dào). 'Abundance' cần 'an abundance of', 'host'/'myriad' thường đi với danh từ đếm được số nhiều.",
     "sourceDocTitle": "Nguồn: week-15.docx (Lượng từ)"
   },
+  {
+    "id": "Q-ENG-T09-36",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-09-luong-tu-lien-tu",
+    "topicName": "Tuần 9: Lượng từ (another, some...) & Liên từ",
+    "chapterName": "Chủ đề 3: Dạng bài đục lỗ 2 (Form tờ rơi) (Tuần 9 – 12)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "Read the following passage and mark the letter A, B, C, or D to indicate the correct option that best fits blank (1):\n\nIn today’s society, social problems are becoming more severe, affecting individuals and communities alike. Among the most pressing issues are poverty, unemployment, and environmental pollution. (1) ______ economic struggles, people also face discrimination and lack of access to proper education.",
+    "options": [
+      {
+        "id": "A",
+        "content": "In addition"
+      },
+      {
+        "id": "B",
+        "content": "In addition to"
+      },
+      {
+        "id": "C",
+        "content": "Moreover"
+      },
+      {
+        "id": "D",
+        "content": "Furthermore"
+      }
+    ],
+    "correctAnswer": "B",
+    "hints": {
+      "level1_concept": "Cụm 'in addition to' (ngoài ra, thêm vào đó) là giới từ, đi với một cụm danh từ.",
+      "level2_formula": "Cấu trúc: In addition to + danh từ/cụm danh từ, + mệnh đề; còn 'In addition', 'Moreover', 'Furthermore' là trạng từ nối, đứng trước một mệnh đề đầy đủ.",
+      "level3_steps": "Sau chỗ trống là cụm danh từ 'economic struggles', không phải một mệnh đề đầy đủ. Trong các cụm 'In addition', 'In addition to', 'Moreover', 'Furthermore': cụm nào là giới từ đi với danh từ, còn các cụm nào là trạng từ nối đứng trước mệnh đề?"
+    },
+    "explanation": "Đáp án B ('In addition to'): giới từ đi với cụm danh từ 'economic struggles'. 'In addition', 'Moreover' và 'Furthermore' là trạng từ nối, cần đứng trước một mệnh đề đầy đủ, không đi trực tiếp với danh từ.",
+    "sourceDocTitle": "Nguồn: week-14.docx (PART 3 — Đục lỗ tổng hợp)"
+  },
+  {
+    "id": "Q-ENG-T09-37",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-09-luong-tu-lien-tu",
+    "topicName": "Tuần 9: Lượng từ (another, some...) & Liên từ",
+    "chapterName": "Chủ đề 3: Dạng bài đục lỗ 2 (Form tờ rơi) (Tuần 9 – 12)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "Read the following passage and mark the letter A, B, C, or D to indicate the correct option that best fits blank (2):\n\nFirst and foremost, poverty remains a significant challenge. (2) ______ financial instability, many families struggle to afford basic necessities. (3) ______, children from low-income backgrounds often lack educational opportunities, which further deepens the cycle of poverty. (4) ______, unemployment continues to rise, leaving many people without stable incomes. In consequence, crime rates tend to increase as people become desperate for survival.",
+    "options": [
+      {
+        "id": "A",
+        "content": "Because"
+      },
+      {
+        "id": "B",
+        "content": "In spite of"
+      },
+      {
+        "id": "C",
+        "content": "Due to"
+      },
+      {
+        "id": "D",
+        "content": "Although"
+      }
+    ],
+    "correctAnswer": "C",
+    "hints": {
+      "level1_concept": "Cụm 'due to' (do, bởi vì) là giới từ chỉ nguyên nhân, đi với một cụm danh từ.",
+      "level2_formula": "Cấu trúc: Due to + danh từ/cụm danh từ, + mệnh đề (chỉ nguyên nhân).",
+      "level3_steps": "Sau chỗ trống là cụm danh từ 'financial instability' và câu diễn tả nguyên nhân khiến nhiều gia đình gặp khó khăn. Trong các từ 'Because', 'In spite of', 'Due to', 'Although': 'Because' và 'Although' đi với mệnh đề, 'In spite of' chỉ sự nhượng bộ — cụm nào là giới từ chỉ nguyên nhân đi với danh từ?"
+    },
+    "explanation": "Đáp án C ('Due to'): giới từ chỉ nguyên nhân đi với cụm danh từ 'financial instability'. 'Because' và 'Although' đi với mệnh đề, 'In spite of' diễn tả sự nhượng bộ (mặc dù), không hợp nghĩa nguyên nhân.",
+    "sourceDocTitle": "Nguồn: week-14.docx (PART 3 — Đục lỗ tổng hợp)"
+  },
+  {
+    "id": "Q-ENG-T09-38",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-09-luong-tu-lien-tu",
+    "topicName": "Tuần 9: Lượng từ (another, some...) & Liên từ",
+    "chapterName": "Chủ đề 3: Dạng bài đục lỗ 2 (Form tờ rơi) (Tuần 9 – 12)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "Read the following passage and mark the letter A, B, C, or D to indicate the correct option that best fits blank (3):\n\nFirst and foremost, poverty remains a significant challenge. (2) ______ financial instability, many families struggle to afford basic necessities. (3) ______, children from low-income backgrounds often lack educational opportunities, which further deepens the cycle of poverty. (4) ______, unemployment continues to rise, leaving many people without stable incomes. In consequence, crime rates tend to increase as people become desperate for survival.",
+    "options": [
+      {
+        "id": "A",
+        "content": "As a result"
+      },
+      {
+        "id": "B",
+        "content": "In contrast"
+      },
+      {
+        "id": "C",
+        "content": "In case"
+      },
+      {
+        "id": "D",
+        "content": "Thanks to"
+      }
+    ],
+    "correctAnswer": "A",
+    "hints": {
+      "level1_concept": "Cụm 'as a result' (kết quả là) là trạng từ nối chỉ kết quả của điều vừa nêu.",
+      "level2_formula": "Cấu trúc: As a result, + mệnh đề (diễn tả hệ quả của ý trước đó).",
+      "level3_steps": "Chỗ trống mở đầu một câu diễn tả hệ quả của nghèo đói: trẻ em thiếu cơ hội học tập. Trong các cụm 'As a result', 'In contrast', 'In case', 'Thanks to': 'In contrast' chỉ đối lập, 'In case' chỉ điều kiện phòng ngừa, 'Thanks to' chỉ nguyên nhân tích cực đi với danh từ — cụm nào diễn tả 'kết quả là'?"
+    },
+    "explanation": "Đáp án A ('As a result'): diễn tả hệ quả của nghèo đói. 'In contrast' chỉ sự đối lập, 'In case' chỉ điều kiện phòng ngừa, 'Thanks to' là giới từ chỉ nguyên nhân tích cực đi với danh từ.",
+    "sourceDocTitle": "Nguồn: week-14.docx (PART 3 — Đục lỗ tổng hợp)"
+  },
+  {
+    "id": "Q-ENG-T09-39",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-09-luong-tu-lien-tu",
+    "topicName": "Tuần 9: Lượng từ (another, some...) & Liên từ",
+    "chapterName": "Chủ đề 3: Dạng bài đục lỗ 2 (Form tờ rơi) (Tuần 9 – 12)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "Read the following passage and mark the letter A, B, C, or D to indicate the correct option that best fits blank (4):\n\nFirst and foremost, poverty remains a significant challenge. (2) ______ financial instability, many families struggle to afford basic necessities. (3) ______, children from low-income backgrounds often lack educational opportunities, which further deepens the cycle of poverty. (4) ______, unemployment continues to rise, leaving many people without stable incomes. In consequence, crime rates tend to increase as people become desperate for survival.",
+    "options": [
+      {
+        "id": "A",
+        "content": "However"
+      },
+      {
+        "id": "B",
+        "content": "Therefore"
+      },
+      {
+        "id": "C",
+        "content": "Nonetheless"
+      },
+      {
+        "id": "D",
+        "content": "Furthermore"
+      }
+    ],
+    "correctAnswer": "D",
+    "hints": {
+      "level1_concept": "Trạng từ 'furthermore' (hơn nữa) dùng để bổ sung thêm một ý cùng chiều với ý trước.",
+      "level2_formula": "Cấu trúc: Furthermore, + mệnh đề (thêm một luận điểm cùng hướng).",
+      "level3_steps": "Chỗ trống mở đầu một câu bổ sung thêm một vấn đề xã hội nữa (thất nghiệp gia tăng) cùng chiều với ý trước. Trong các từ 'However', 'Therefore', 'Nonetheless', 'Furthermore': 'However' và 'Nonetheless' chỉ đối lập, 'Therefore' chỉ kết quả — từ nào dùng để bổ sung thêm ý cùng chiều?"
+    },
+    "explanation": "Đáp án D ('Furthermore'): bổ sung thêm một vấn đề cùng chiều (thất nghiệp gia tăng). 'However' và 'Nonetheless' chỉ sự đối lập, 'Therefore' chỉ kết quả suy ra.",
+    "sourceDocTitle": "Nguồn: week-14.docx (PART 3 — Đục lỗ tổng hợp)"
+  },
+  {
+    "id": "Q-ENG-T09-40",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-09-luong-tu-lien-tu",
+    "topicName": "Tuần 9: Lượng từ (another, some...) & Liên từ",
+    "chapterName": "Chủ đề 3: Dạng bài đục lỗ 2 (Form tờ rơi) (Tuần 9 – 12)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "Read the following passage and mark the letter A, B, C, or D to indicate the correct option that best fits blank (5):\n\n(5) ______ economic issues, environmental pollution is another alarming concern. For example, plastic waste and air pollution are destroying natural ecosystems, threatening both wildlife (6) ______ human health.\n(7) ______ various efforts to reduce pollution, industrial activities and deforestation continue to harm the planet.",
+    "options": [
+      {
+        "id": "A",
+        "content": "Apart from"
+      },
+      {
+        "id": "B",
+        "content": "Instead of"
+      },
+      {
+        "id": "C",
+        "content": "Owing to"
+      },
+      {
+        "id": "D",
+        "content": "Because of"
+      }
+    ],
+    "correctAnswer": "A",
+    "hints": {
+      "level1_concept": "Cụm 'apart from' (ngoài... ra, bên cạnh...) là giới từ, đi với một cụm danh từ để bổ sung thêm một vấn đề.",
+      "level2_formula": "Cấu trúc: Apart from + danh từ/cụm danh từ, + mệnh đề.",
+      "level3_steps": "Sau chỗ trống là cụm danh từ 'economic issues' và câu chuyển sang một vấn đề khác (ô nhiễm môi trường). Trong các cụm 'Apart from', 'Instead of', 'Owing to', 'Because of': 'Instead of' chỉ thay thế, 'Owing to' và 'Because of' chỉ nguyên nhân — cụm nào có nghĩa 'ngoài... ra' để bổ sung thêm vấn đề?"
+    },
+    "explanation": "Đáp án A ('Apart from'): giới từ có nghĩa 'ngoài các vấn đề kinh tế ra', đi với cụm danh từ 'economic issues'. 'Instead of' chỉ sự thay thế, 'Owing to' và 'Because of' chỉ nguyên nhân.",
+    "sourceDocTitle": "Nguồn: week-14.docx (PART 3 — Đục lỗ tổng hợp)"
+  },
+  {
+    "id": "Q-ENG-T09-41",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-09-luong-tu-lien-tu",
+    "topicName": "Tuần 9: Lượng từ (another, some...) & Liên từ",
+    "chapterName": "Chủ đề 3: Dạng bài đục lỗ 2 (Form tờ rơi) (Tuần 9 – 12)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "Read the following passage and mark the letter A, B, C, or D to indicate the correct option that best fits blank (6):\n\n(5) ______ economic issues, environmental pollution is another alarming concern. For example, plastic waste and air pollution are destroying natural ecosystems, threatening both wildlife (6) ______ human health.\n(7) ______ various efforts to reduce pollution, industrial activities and deforestation continue to harm the planet.",
+    "options": [
+      {
+        "id": "A",
+        "content": "but"
+      },
+      {
+        "id": "B",
+        "content": "or"
+      },
+      {
+        "id": "C",
+        "content": "and"
+      },
+      {
+        "id": "D",
+        "content": "nor"
+      }
+    ],
+    "correctAnswer": "C",
+    "hints": {
+      "level1_concept": "Cấu trúc song song 'both... and...' (cả... và...) nối hai thành phần tương đương.",
+      "level2_formula": "Cấu trúc: both + A + and + B, trong đó A và B cùng loại (ở đây là hai danh từ).",
+      "level3_steps": "Chỗ trống đứng sau 'both wildlife' nên cần liên từ hoàn thành cấu trúc 'both... ...'. Trong các từ 'but', 'or', 'and', 'nor': 'but' chỉ đối lập, 'or' chỉ lựa chọn, 'nor' đi với 'neither' — từ nào kết hợp với 'both' thành cặp cố định?"
+    },
+    "explanation": "Đáp án C ('and'): cặp cố định 'both wildlife and human health' (cả động vật hoang dã và sức khỏe con người). 'But' chỉ đối lập, 'or' chỉ lựa chọn, 'nor' đi với 'neither'.",
+    "sourceDocTitle": "Nguồn: week-14.docx (PART 3 — Đục lỗ tổng hợp)"
+  },
+  {
+    "id": "Q-ENG-T09-42",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-09-luong-tu-lien-tu",
+    "topicName": "Tuần 9: Lượng từ (another, some...) & Liên từ",
+    "chapterName": "Chủ đề 3: Dạng bài đục lỗ 2 (Form tờ rơi) (Tuần 9 – 12)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "Read the following passage and mark the letter A, B, C, or D to indicate the correct option that best fits blank (7):\n\n(5) ______ economic issues, environmental pollution is another alarming concern. For example, plastic waste and air pollution are destroying natural ecosystems, threatening both wildlife (6) ______ human health.\n(7) ______ various efforts to reduce pollution, industrial activities and deforestation continue to harm the planet.",
+    "options": [
+      {
+        "id": "A",
+        "content": "Since"
+      },
+      {
+        "id": "B",
+        "content": "Despite"
+      },
+      {
+        "id": "C",
+        "content": "Though"
+      },
+      {
+        "id": "D",
+        "content": "Thus"
+      }
+    ],
+    "correctAnswer": "B",
+    "hints": {
+      "level1_concept": "Giới từ 'despite' (mặc dù) chỉ sự nhượng bộ, đi với một cụm danh từ.",
+      "level2_formula": "Cấu trúc: Despite + danh từ/cụm danh từ, + mệnh đề (diễn tả sự đối lập).",
+      "level3_steps": "Sau chỗ trống là cụm danh từ 'various efforts' và mệnh đề sau diễn tả điều trái ngược (ô nhiễm vẫn tiếp diễn). Trong các từ 'Since', 'Despite', 'Though', 'Thus': 'Since' chỉ nguyên nhân/thời gian đi với mệnh đề, 'Though' là liên từ đi với mệnh đề, 'Thus' chỉ kết quả — từ nào là giới từ chỉ nhượng bộ đi với danh từ?"
+    },
+    "explanation": "Đáp án B ('Despite'): giới từ chỉ nhượng bộ đi với cụm danh từ 'various efforts'. 'Since' và 'Though' đi với mệnh đề, 'Thus' chỉ kết quả.",
+    "sourceDocTitle": "Nguồn: week-14.docx (PART 3 — Đục lỗ tổng hợp)"
+  },
+  {
+    "id": "Q-ENG-T09-43",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-09-luong-tu-lien-tu",
+    "topicName": "Tuần 9: Lượng từ (another, some...) & Liên từ",
+    "chapterName": "Chủ đề 3: Dạng bài đục lỗ 2 (Form tờ rơi) (Tuần 9 – 12)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "Read the following passage and mark the letter A, B, C, or D to indicate the correct option that best fits blank (8):\n\nTo solve these problems, governments and individuals must take action. (8) ______ creating more job opportunities, governments should implement stricter environmental policies. Likewise, individuals can contribute by supporting charities, recycling, and raising awareness.",
+    "options": [
+      {
+        "id": "A",
+        "content": "Besides"
+      },
+      {
+        "id": "B",
+        "content": "Moreover"
+      },
+      {
+        "id": "C",
+        "content": "Furthermore"
+      },
+      {
+        "id": "D",
+        "content": "All are correct"
+      }
+    ],
+    "correctAnswer": "A",
+    "hints": {
+      "level1_concept": "Giới từ 'besides' (bên cạnh việc...) đi với động từ dạng V-ing để bổ sung thêm một hành động.",
+      "level2_formula": "Cấu trúc: Besides + V-ing, + mệnh đề (bổ sung thêm một việc cần làm).",
+      "level3_steps": "Sau chỗ trống là động từ dạng V-ing 'creating more job opportunities' và câu bổ sung thêm một biện pháp của chính phủ. Trong các từ 'Besides', 'Moreover', 'Furthermore', 'All are correct': 'Moreover' và 'Furthermore' là trạng từ nối đứng trước mệnh đề đầy đủ — từ nào là giới từ đi với V-ing để bổ sung thêm?"
+    },
+    "explanation": "Đáp án A ('Besides'): giới từ đi với V-ing 'creating more job opportunities' để bổ sung thêm biện pháp. 'Moreover' và 'Furthermore' là trạng từ nối đứng trước mệnh đề đầy đủ, không đi với V-ing; vì vậy 'All are correct' không đúng.",
+    "sourceDocTitle": "Nguồn: week-14.docx (PART 3 — Đục lỗ tổng hợp)"
+  },
+  {
+    "id": "Q-ENG-T09-44",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-09-luong-tu-lien-tu",
+    "topicName": "Tuần 9: Lượng từ (another, some...) & Liên từ",
+    "chapterName": "Chủ đề 3: Dạng bài đục lỗ 2 (Form tờ rơi) (Tuần 9 – 12)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "Read the following passage and mark the letter A, B, C, or D to indicate the correct option that best fits blank (9):\n\nIn conclusion, social problems are complex (9) ______ not impossible to overcome. By working together, we can build a fairer and more sustainable society for future generations. Now is the time to act!",
+    "options": [
+      {
+        "id": "A",
+        "content": "or"
+      },
+      {
+        "id": "B",
+        "content": "but"
+      },
+      {
+        "id": "C",
+        "content": "so"
+      },
+      {
+        "id": "D",
+        "content": "and"
+      }
+    ],
+    "correctAnswer": "B",
+    "hints": {
+      "level1_concept": "Liên từ 'but' (nhưng) nối hai ý đối lập trong cùng một câu.",
+      "level2_formula": "Cấu trúc: tính từ + but + not + tính từ (phức tạp nhưng không phải là không thể).",
+      "level3_steps": "Chỗ trống nối 'complex' (phức tạp) với 'not impossible' (không phải không thể) — hai ý đối lập nhau. Trong các từ 'or', 'but', 'so', 'and': 'or' chỉ lựa chọn, 'so' chỉ kết quả, 'and' chỉ bổ sung cùng chiều — liên từ nào nối hai ý đối lập?"
+    },
+    "explanation": "Đáp án B ('but'): nối hai ý đối lập 'complex' và 'not impossible'. 'Or' chỉ lựa chọn, 'so' chỉ kết quả, 'and' chỉ bổ sung cùng chiều.",
+    "sourceDocTitle": "Nguồn: week-14.docx (PART 3 — Đục lỗ tổng hợp)"
+  },
+  {
+    "id": "Q-ENG-T09-45",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-09-luong-tu-lien-tu",
+    "topicName": "Tuần 9: Lượng từ (another, some...) & Liên từ",
+    "chapterName": "Chủ đề 3: Dạng bài đục lỗ 2 (Form tờ rơi) (Tuần 9 – 12)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "Read the following passage and mark the letter A, B, C, or D to indicate the correct option that best fits blank (10):\n\n(10) ______ climate change and deforestation are threatening our environment, we must take immediate action to conserve natural resources. (11) ______, we are launching a Green Earth Initiative to promote tree planting and waste reduction.",
+    "options": [
+      {
+        "id": "A",
+        "content": "After"
+      },
+      {
+        "id": "B",
+        "content": "Before"
+      },
+      {
+        "id": "C",
+        "content": "Since"
+      },
+      {
+        "id": "D",
+        "content": "When"
+      }
+    ],
+    "correctAnswer": "C",
+    "hints": {
+      "level1_concept": "Liên từ 'since' (bởi vì, vì) chỉ nguyên nhân, đi với một mệnh đề đầy đủ.",
+      "level2_formula": "Cấu trúc: Since + mệnh đề (nguyên nhân), + mệnh đề (kết quả).",
+      "level3_steps": "Sau chỗ trống là một mệnh đề đầy đủ 'climate change and deforestation are threatening our environment' diễn tả nguyên nhân của hành động cần làm. Trong các từ 'After', 'Before', 'Since', 'When': 'After' và 'Before' chỉ thời gian trước/sau, 'When' chỉ thời điểm — từ nào vừa chỉ nguyên nhân vừa đi với mệnh đề?"
+    },
+    "explanation": "Đáp án C ('Since'): liên từ chỉ nguyên nhân đi với mệnh đề. 'After' và 'Before' chỉ quan hệ thời gian, 'When' chỉ thời điểm xảy ra hành động.",
+    "sourceDocTitle": "Nguồn: week-14.docx (PART 3 — Đục lỗ tổng hợp)"
+  },
+  {
+    "id": "Q-ENG-T09-46",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-09-luong-tu-lien-tu",
+    "topicName": "Tuần 9: Lượng từ (another, some...) & Liên từ",
+    "chapterName": "Chủ đề 3: Dạng bài đục lỗ 2 (Form tờ rơi) (Tuần 9 – 12)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "Read the following passage and mark the letter A, B, C, or D to indicate the correct option that best fits blank (11):\n\n(10) ______ climate change and deforestation are threatening our environment, we must take immediate action to conserve natural resources. (11) ______, we are launching a Green Earth Initiative to promote tree planting and waste reduction.",
+    "options": [
+      {
+        "id": "A",
+        "content": "However"
+      },
+      {
+        "id": "B",
+        "content": "Therefore"
+      },
+      {
+        "id": "C",
+        "content": "Moreover"
+      },
+      {
+        "id": "D",
+        "content": "Whereas"
+      }
+    ],
+    "correctAnswer": "B",
+    "hints": {
+      "level1_concept": "Trạng từ 'therefore' (do đó, vì vậy) chỉ kết quả suy ra từ ý trước.",
+      "level2_formula": "Cấu trúc: Therefore, + mệnh đề (diễn tả kết quả/hành động suy ra từ nguyên nhân đã nêu).",
+      "level3_steps": "Chỗ trống mở đầu câu diễn tả hành động được đưa ra vì môi trường đang bị đe dọa (ý trước). Trong các từ 'However', 'Therefore', 'Moreover', 'Whereas': 'However' chỉ đối lập, 'Moreover' chỉ bổ sung, 'Whereas' là liên từ đối lập đi với mệnh đề — từ nào diễn tả 'do đó, vì vậy'?"
+    },
+    "explanation": "Đáp án B ('Therefore'): diễn tả hành động suy ra từ tình trạng môi trường bị đe dọa. 'However' chỉ sự đối lập, 'Moreover' chỉ bổ sung thêm ý, 'Whereas' là liên từ đối lập đi với mệnh đề.",
+    "sourceDocTitle": "Nguồn: week-14.docx (PART 3 — Đục lỗ tổng hợp)"
+  },
+  {
+    "id": "Q-ENG-T09-47",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-09-luong-tu-lien-tu",
+    "topicName": "Tuần 9: Lượng từ (another, some...) & Liên từ",
+    "chapterName": "Chủ đề 3: Dạng bài đục lỗ 2 (Form tờ rơi) (Tuần 9 – 12)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "Read the following passage and mark the letter A, B, C, or D to indicate the correct option that best fits blank (12):\n\nAs soon as this program starts, volunteers will plant trees in urban areas (12) ______ we can improve air quality. (13) ______, workshops on recycling and sustainable living will be held in order that people understand how to minimize waste.",
+    "options": [
+      {
+        "id": "A",
+        "content": "so that"
+      },
+      {
+        "id": "B",
+        "content": "in case"
+      },
+      {
+        "id": "C",
+        "content": "even though"
+      },
+      {
+        "id": "D",
+        "content": "even if"
+      }
+    ],
+    "correctAnswer": "A",
+    "hints": {
+      "level1_concept": "Cụm 'so that' (để mà) mở đầu mệnh đề chỉ mục đích.",
+      "level2_formula": "Cấu trúc: mệnh đề chính + so that + mệnh đề (mục đích, thường có can/could/will).",
+      "level3_steps": "Chỗ trống nối hành động trồng cây với mục đích 'we can improve air quality'. Trong các cụm 'so that', 'in case', 'even though', 'even if': 'in case' chỉ phòng ngừa, 'even though' và 'even if' chỉ nhượng bộ — cụm nào mở đầu mệnh đề chỉ mục đích?"
+    },
+    "explanation": "Đáp án A ('so that'): mở đầu mệnh đề chỉ mục đích 'we can improve air quality'. 'In case' chỉ sự phòng ngừa, 'even though' và 'even if' chỉ sự nhượng bộ.",
+    "sourceDocTitle": "Nguồn: week-14.docx (PART 3 — Đục lỗ tổng hợp)"
+  },
+  {
+    "id": "Q-ENG-T09-48",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-09-luong-tu-lien-tu",
+    "topicName": "Tuần 9: Lượng từ (another, some...) & Liên từ",
+    "chapterName": "Chủ đề 3: Dạng bài đục lỗ 2 (Form tờ rơi) (Tuần 9 – 12)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "Read the following passage and mark the letter A, B, C, or D to indicate the correct option that best fits blank (13):\n\nAs soon as this program starts, volunteers will plant trees in urban areas (12) ______ we can improve air quality. (13) ______, workshops on recycling and sustainable living will be held in order that people understand how to minimize waste.",
+    "options": [
+      {
+        "id": "A",
+        "content": "In other words"
+      },
+      {
+        "id": "B",
+        "content": "On the contrary"
+      },
+      {
+        "id": "C",
+        "content": "In contrast"
+      },
+      {
+        "id": "D",
+        "content": "In addition"
+      }
+    ],
+    "correctAnswer": "D",
+    "hints": {
+      "level1_concept": "Cụm 'in addition' (thêm vào đó) là trạng từ nối dùng để bổ sung thêm một ý cùng chiều.",
+      "level2_formula": "Cấu trúc: In addition, + mệnh đề (bổ sung thêm một hoạt động/ý nữa).",
+      "level3_steps": "Chỗ trống mở đầu câu bổ sung thêm một hoạt động nữa (tổ chức hội thảo) cùng chiều với việc trồng cây. Trong các cụm 'In other words', 'On the contrary', 'In contrast', 'In addition': 'In other words' diễn đạt lại ý trước, 'On the contrary' và 'In contrast' chỉ đối lập — cụm nào dùng để bổ sung thêm ý?"
+    },
+    "explanation": "Đáp án D ('In addition'): bổ sung thêm hoạt động hội thảo cùng chiều với việc trồng cây. 'In other words' diễn đạt lại ý trước bằng lời khác, 'On the contrary' và 'In contrast' chỉ sự đối lập.",
+    "sourceDocTitle": "Nguồn: week-14.docx (PART 3 — Đục lỗ tổng hợp)"
+  },
+  {
+    "id": "Q-ENG-T09-49",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-09-luong-tu-lien-tu",
+    "topicName": "Tuần 9: Lượng từ (another, some...) & Liên từ",
+    "chapterName": "Chủ đề 3: Dạng bài đục lỗ 2 (Form tờ rơi) (Tuần 9 – 12)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "Read the following passage and mark the letter A, B, C, or D to indicate the correct option that best fits blank (14):\n\n(14) ______ some may find conservation efforts challenging, the benefits are undeniable. On the other hand, ignoring these issues will lead to irreversible damage. Thus, we encourage everyone to participate.",
+    "options": [
+      {
+        "id": "A",
+        "content": "If"
+      },
+      {
+        "id": "B",
+        "content": "Unless"
+      },
+      {
+        "id": "C",
+        "content": "Though"
+      },
+      {
+        "id": "D",
+        "content": "Hence"
+      }
+    ],
+    "correctAnswer": "C",
+    "hints": {
+      "level1_concept": "Liên từ 'though' (mặc dù) chỉ sự nhượng bộ, đi với một mệnh đề đầy đủ.",
+      "level2_formula": "Cấu trúc: Though + mệnh đề (nhượng bộ), + mệnh đề chính (ý đối lập).",
+      "level3_steps": "Sau chỗ trống là mệnh đề đầy đủ 'some may find conservation efforts challenging' và mệnh đề chính diễn tả ý đối lập (lợi ích không thể phủ nhận). Trong các từ 'If', 'Unless', 'Though', 'Hence': 'If' và 'Unless' chỉ điều kiện, 'Hence' là trạng từ chỉ kết quả — từ nào là liên từ nhượng bộ đi với mệnh đề?"
+    },
+    "explanation": "Đáp án C ('Though'): liên từ nhượng bộ đi với mệnh đề 'some may find conservation efforts challenging'. 'If' và 'Unless' chỉ điều kiện, 'Hence' là trạng từ chỉ kết quả.",
+    "sourceDocTitle": "Nguồn: week-14.docx (PART 3 — Đục lỗ tổng hợp)"
+  },
+  {
+    "id": "Q-ENG-T09-50",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-09-luong-tu-lien-tu",
+    "topicName": "Tuần 9: Lượng từ (another, some...) & Liên từ",
+    "chapterName": "Chủ đề 3: Dạng bài đục lỗ 2 (Form tờ rơi) (Tuần 9 – 12)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "Read the following passage and mark the letter A, B, C, or D to indicate the correct option that best fits blank (15):\n\nIf you care about the planet, join us! (15) ______, future generations will suffer the consequences.",
+    "options": [
+      {
+        "id": "A",
+        "content": "Nevertheless"
+      },
+      {
+        "id": "B",
+        "content": "Otherwise"
+      },
+      {
+        "id": "C",
+        "content": "While"
+      },
+      {
+        "id": "D",
+        "content": "Until"
+      }
+    ],
+    "correctAnswer": "B",
+    "hints": {
+      "level1_concept": "Trạng từ 'otherwise' (nếu không thì) diễn tả hậu quả sẽ xảy ra nếu không làm điều vừa nêu.",
+      "level2_formula": "Cấu trúc: câu kêu gọi hành động. Otherwise, + mệnh đề (hậu quả nếu không hành động).",
+      "level3_steps": "Chỗ trống mở đầu câu diễn tả hậu quả sẽ xảy ra nếu chúng ta không tham gia bảo vệ hành tinh. Trong các từ 'Nevertheless', 'Otherwise', 'While', 'Until': 'Nevertheless' chỉ đối lập, 'While' là liên từ chỉ thời gian/đối lập đi với mệnh đề, 'Until' chỉ thời gian — từ nào có nghĩa 'nếu không thì'?"
+    },
+    "explanation": "Đáp án B ('Otherwise'): diễn tả hậu quả nếu không tham gia ('nếu không, các thế hệ tương lai sẽ gánh chịu hậu quả'). 'Nevertheless' chỉ sự đối lập, 'While' chỉ thời gian hoặc đối lập, 'Until' chỉ mốc thời gian.",
+    "sourceDocTitle": "Nguồn: week-14.docx (PART 3 — Đục lỗ tổng hợp)"
+  },
+  {
+    "id": "Q-ENG-T09-51",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-09-luong-tu-lien-tu",
+    "topicName": "Tuần 9: Lượng từ (another, some...) & Liên từ",
+    "chapterName": "Chủ đề 3: Dạng bài đục lỗ 2 (Form tờ rơi) (Tuần 9 – 12)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "• (32) ____ experience required\n\nMark the letter A, B, C, or D to indicate the correct answer:",
+    "options": [
+      {
+        "id": "A",
+        "content": "Never"
+      },
+      {
+        "id": "B",
+        "content": "Not"
+      },
+      {
+        "id": "C",
+        "content": "Neither"
+      },
+      {
+        "id": "D",
+        "content": "No"
+      }
+    ],
+    "correctAnswer": "D",
+    "hints": {
+      "level1_concept": "Lượng từ phủ định: 'No' đứng trước danh từ để diễn tả 'không cần/không có' cái gì.",
+      "level2_formula": "Cấu trúc: No + danh từ (No experience required — không yêu cầu kinh nghiệm). 'No' là từ hạn định phủ định đứng trực tiếp trước danh từ.",
+      "level3_steps": "Chỗ trống đứng ngay trước danh từ 'experience' trong câu '... experience required'. Trong các từ 'Never', 'Not', 'Neither', 'No': 'Never' là trạng từ chỉ tần suất, 'Not' dùng để phủ định động từ/tính từ, 'Neither' dùng với 'nor' để chỉ 'cả hai đều không' — từ nào đứng trực tiếp trước một danh từ để phủ định nó?"
+    },
+    "explanation": "Đáp án D ('No'): 'No experience required' (không yêu cầu kinh nghiệm) là cách diễn đạt đúng. 'Never' là trạng từ không đứng trước danh từ; 'Not' không đứng trực tiếp trước danh từ trong cấu trúc này; 'Neither' dùng để chỉ 'không cái nào trong hai cái'.",
+    "sourceDocTitle": "Nguồn: tiet-7-8.docx (PRACTICE — Tiết 7, 8)"
+  },
+
   // ==========================================
   // TUẦN 10: CỤM ĐỘNG TỪ (PHRASAL VERBS) (1 CÂU)
   // Trích từ WEEK 13.docx - Tổ Tiếng Anh
@@ -10318,6 +12160,1343 @@ export const ENGLISH_12_QUESTIONS: Question[] = [
     },
     "explanation": "Đáp án D ('All are correct'): 'comply with', 'adhere to' và 'abide by' đều nghĩa là tuân thủ quy tắc an toàn số, nên cả ba lựa chọn đều đúng.",
     "sourceDocTitle": "Nguồn: week-13.docx (Giới từ & Cụm động từ)"
+  },
+  {
+    "id": "Q-ENG-T10-02",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-10-cum-dong-tu",
+    "topicName": "Tuần 10: Cụm động từ (Phrasal Verbs)",
+    "chapterName": "Chủ đề 3: Dạng bài đục lỗ 2 (Form tờ rơi) (Tuần 9 – 12)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "Sign (9)________ for our Korean cooking course for foreigners today!\n\nMark the letter A, B, C, or D to indicate the correct answer:",
+    "options": [
+      {
+        "id": "A",
+        "content": "up"
+      },
+      {
+        "id": "B",
+        "content": "in"
+      },
+      {
+        "id": "C",
+        "content": "at"
+      },
+      {
+        "id": "D",
+        "content": "on"
+      }
+    ],
+    "correctAnswer": "A",
+    "hints": {
+      "level1_concept": "Cụm động từ: 'sign up' là cụm động từ cố định, nghĩa là đăng ký tham gia.",
+      "level2_formula": "Cấu trúc: sign up (for sth) — đăng ký (tham gia khóa học, hoạt động...). Giới từ đi kèm 'sign' trong nghĩa này là 'up'.",
+      "level3_steps": "Câu này mời người đọc đăng ký khóa học nấu ăn. Trong các giới từ 'up', 'in', 'at', 'on': 'in' thường chỉ ở trong, 'at' chỉ địa điểm/thời điểm, 'on' chỉ ở trên — giới từ nào kết hợp với 'sign' thành cụm động từ có nghĩa 'đăng ký'?"
+    },
+    "explanation": "Đáp án A ('up'): cụm cố định 'sign up (for our Korean cooking course)' nghĩa là đăng ký tham gia khóa học. 'Sign in' nghĩa là đăng nhập, 'sign at' và 'sign on' không tạo thành cụm có nghĩa đăng ký trong ngữ cảnh này.",
+    "sourceDocTitle": "Nguồn: tiet-7-8.docx (PRACTICE — Tiết 7, 8)"
+  },
+
+  // ==========================================
+  // TUẦN 16: ÔN TẬP KIẾN THỨC TỔNG HỢP HK1 (36 CÂU)
+  // Trích từ WEEK 16.docx - Tổ Tiếng Anh
+  // ==========================================
+  {
+    "id": "Q-ENG-T16-01",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-16-on-tap-tong-hop-hk1",
+    "topicName": "Tuần 16: Ôn tập kiến thức tổng hợp HK1 (Revision)",
+    "chapterName": "Chủ đề 4: Cấu trúc câu & Kỹ năng sắp xếp văn bản (Tuần 13 – 20)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "Read the following passage and mark the letter A, B, C, or D to indicate the correct option that best fits blank (1):\n\nTourism is getting more and more important, becoming one of the fastest-growing (1) ________ in Vietnam. The reason for the rapid development of tourism is an increasing (2) ________ of foreign visitors coming to Vietnam every year. However, the services for tourism in Vietnam are quite limited. Therefore, great efforts have been made to improve tourism. There are several steps that you should take to ensure the success of your company.",
+    "options": [
+      {
+        "id": "A",
+        "content": "companies"
+      },
+      {
+        "id": "B",
+        "content": "industries"
+      },
+      {
+        "id": "C",
+        "content": "factories"
+      },
+      {
+        "id": "D",
+        "content": "retailers"
+      }
+    ],
+    "correctAnswer": "B",
+    "hints": {
+      "level1_concept": "Cần một danh từ chỉ ngành/lĩnh vực kinh tế mà du lịch đang trở thành một trong những lĩnh vực phát triển nhanh nhất ở Việt Nam.",
+      "level2_formula": "Xét nghĩa từng từ trong ngữ cảnh: 'industries' (các ngành công nghiệp/dịch vụ), 'companies' (các công ty), 'factories' (các nhà máy), 'retailers' (các nhà bán lẻ).",
+      "level3_steps": "Đoạn văn nói du lịch đang trở thành một trong những lĩnh vực phát triển nhanh nhất ở Việt Nam. Trong các từ 'companies', 'industries', 'factories', 'retailers': từ nào chỉ chung một ngành kinh tế lớn chứ không phải một đơn vị cụ thể?"
+    },
+    "explanation": "Đáp án B ('industries'): du lịch là một ngành (industry), không phải một công ty hay nhà máy cụ thể. 'Companies'/'factories'/'retailers' chỉ đơn vị cụ thể, không hợp ngữ cảnh 'một trong những ... phát triển nhanh nhất'.",
+    "sourceDocTitle": "Nguồn: week-16.docx (Exercise 1 — Đục lỗ tổng hợp)"
+  },
+  {
+    "id": "Q-ENG-T16-02",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-16-on-tap-tong-hop-hk1",
+    "topicName": "Tuần 16: Ôn tập kiến thức tổng hợp HK1 (Revision)",
+    "chapterName": "Chủ đề 4: Cấu trúc câu & Kỹ năng sắp xếp văn bản (Tuần 13 – 20)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "Read the following passage and mark the letter A, B, C, or D to indicate the correct option that best fits blank (2):\n\nTourism is getting more and more important, becoming one of the fastest-growing (1) ________ in Vietnam. The reason for the rapid development of tourism is an increasing (2) ________ of foreign visitors coming to Vietnam every year. However, the services for tourism in Vietnam are quite limited. Therefore, great efforts have been made to improve tourism. There are several steps that you should take to ensure the success of your company.",
+    "options": [
+      {
+        "id": "A",
+        "content": "amount"
+      },
+      {
+        "id": "B",
+        "content": "level"
+      },
+      {
+        "id": "C",
+        "content": "quality"
+      },
+      {
+        "id": "D",
+        "content": "number"
+      }
+    ],
+    "correctAnswer": "D",
+    "hints": {
+      "level1_concept": "Lượng từ: 'number' dùng với danh từ đếm được số nhiều, 'amount' dùng với danh từ không đếm được.",
+      "level2_formula": "Cấu trúc: an increasing number of + danh từ đếm được số nhiều; an increasing amount of + danh từ không đếm được.",
+      "level3_steps": "Câu nói về số lượng du khách nước ngoài (foreign visitors) ngày càng tăng. Trong các từ 'amount', 'level', 'quality', 'number': từ nào đi với danh từ đếm được số nhiều 'visitors' để chỉ số lượng tăng lên?"
+    },
+    "explanation": "Đáp án D ('number'): 'an increasing number of foreign visitors' (số lượng du khách nước ngoài ngày càng tăng) vì 'visitors' đếm được. 'Amount' chỉ dùng với danh từ không đếm được; 'level'/'quality' không hợp nghĩa số lượng tăng.",
+    "sourceDocTitle": "Nguồn: week-16.docx (Exercise 1 — Đục lỗ tổng hợp)"
+  },
+  {
+    "id": "Q-ENG-T16-03",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-16-on-tap-tong-hop-hk1",
+    "topicName": "Tuần 16: Ôn tập kiến thức tổng hợp HK1 (Revision)",
+    "chapterName": "Chủ đề 4: Cấu trúc câu & Kỹ năng sắp xếp văn bản (Tuần 13 – 20)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "Read the following passage and mark the letter A, B, C, or D to indicate the correct option that best fits blank (3):\n\n• Then, you need to make a list of the (3) ________ and write interesting descriptions of these places to attract the customers.",
+    "options": [
+      {
+        "id": "A",
+        "content": "locations"
+      },
+      {
+        "id": "B",
+        "content": "stations"
+      },
+      {
+        "id": "C",
+        "content": "conditions"
+      },
+      {
+        "id": "D",
+        "content": "directions"
+      }
+    ],
+    "correctAnswer": "A",
+    "hints": {
+      "level1_concept": "Cần một danh từ chỉ các địa điểm du lịch để lập danh sách và viết mô tả hấp dẫn thu hút khách hàng.",
+      "level2_formula": "Xét nghĩa từng từ trong ngữ cảnh du lịch: 'locations' (các địa điểm), 'stations' (các nhà ga/trạm), 'conditions' (các điều kiện), 'directions' (các hướng đi/chỉ dẫn).",
+      "level3_steps": "Câu nói cần lập danh sách các (3) rồi viết mô tả hấp dẫn về những nơi này để thu hút khách hàng. Trong các từ 'locations', 'stations', 'conditions', 'directions': từ nào chỉ các điểm đến du lịch cần giới thiệu?"
+    },
+    "explanation": "Đáp án A ('locations'): cần liệt kê các địa điểm du lịch rồi mô tả chúng. 'Stations' chỉ nhà ga/trạm, 'conditions' chỉ điều kiện, 'directions' chỉ hướng đi — đều không phải thứ cần mô tả để thu hút khách du lịch.",
+    "sourceDocTitle": "Nguồn: week-16.docx (Exercise 1 — Đục lỗ tổng hợp)"
+  },
+  {
+    "id": "Q-ENG-T16-04",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-16-on-tap-tong-hop-hk1",
+    "topicName": "Tuần 16: Ôn tập kiến thức tổng hợp HK1 (Revision)",
+    "chapterName": "Chủ đề 4: Cấu trúc câu & Kỹ năng sắp xếp văn bản (Tuần 13 – 20)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "Read the following passage and mark the letter A, B, C, or D to indicate the correct option that best fits blank (4):\n\n• After that, you need to arrange the activities to create a perfect (4) ________ for your tourists.",
+    "options": [
+      {
+        "id": "A",
+        "content": "timetable"
+      },
+      {
+        "id": "B",
+        "content": "routine"
+      },
+      {
+        "id": "C",
+        "content": "schedule"
+      },
+      {
+        "id": "D",
+        "content": "process"
+      }
+    ],
+    "correctAnswer": "C",
+    "hints": {
+      "level1_concept": "Cụm từ cố định chỉ lịch trình chuyến đi: 'schedule' là lịch trình các hoạt động được sắp xếp cho khách du lịch.",
+      "level2_formula": "Xét nghĩa từng từ: 'timetable' (thời gian biểu, thường cho tàu xe/lớp học), 'routine' (thói quen hằng ngày), 'schedule' (lịch trình), 'process' (quá trình).",
+      "level3_steps": "Câu nói cần sắp xếp các hoạt động để tạo ra một (4) hoàn hảo cho khách du lịch. Trong các từ 'timetable', 'routine', 'schedule', 'process': từ nào chỉ lịch trình các hoạt động của một chuyến đi?"
+    },
+    "explanation": "Đáp án C ('schedule'): 'a perfect schedule' là lịch trình hoàn hảo cho chuyến đi. 'Timetable' thường dùng cho tàu xe/lớp học, 'routine' là thói quen lặp lại hằng ngày, 'process' là quá trình — đều không chỉ lịch trình chuyến du lịch.",
+    "sourceDocTitle": "Nguồn: week-16.docx (Exercise 1 — Đục lỗ tổng hợp)"
+  },
+  {
+    "id": "Q-ENG-T16-05",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-16-on-tap-tong-hop-hk1",
+    "topicName": "Tuần 16: Ôn tập kiến thức tổng hợp HK1 (Revision)",
+    "chapterName": "Chủ đề 4: Cấu trúc câu & Kỹ năng sắp xếp văn bản (Tuần 13 – 20)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "Read the following passage and mark the letter A, B, C, or D to indicate the correct option that best fits blank (6):\n\nThere're lots of things you must do to set up and run a travel agency properly in Vietnam. However, if your company (6) ________, it will not only bring benefits to you but also help to boost Vietnamese tourism.",
+    "options": [
+      {
+        "id": "A",
+        "content": "succeeds"
+      },
+      {
+        "id": "B",
+        "content": "bankrupts"
+      },
+      {
+        "id": "C",
+        "content": "withdraws"
+      },
+      {
+        "id": "D",
+        "content": "vanishes"
+      }
+    ],
+    "correctAnswer": "A",
+    "hints": {
+      "level1_concept": "Cần một động từ chỉ công ty thành công thì mới mang lại lợi ích và thúc đẩy du lịch Việt Nam.",
+      "level2_formula": "Xét nghĩa từng động từ: 'succeeds' (thành công), 'bankrupts' (phá sản), 'withdraws' (rút lui), 'vanishes' (biến mất).",
+      "level3_steps": "Câu nói nếu công ty của bạn (6) thì sẽ mang lại lợi ích cho bạn và giúp thúc đẩy du lịch Việt Nam. Trong các từ 'succeeds', 'bankrupts', 'withdraws', 'vanishes': từ nào mang nghĩa tích cực, phù hợp với việc mang lại lợi ích?"
+    },
+    "explanation": "Đáp án A ('succeeds'): chỉ khi công ty thành công mới mang lại lợi ích và thúc đẩy du lịch. 'Bankrupts' (phá sản), 'withdraws' (rút lui), 'vanishes' (biến mất) đều mang nghĩa tiêu cực, trái với 'bring benefits'.",
+    "sourceDocTitle": "Nguồn: week-16.docx (Exercise 1 — Đục lỗ tổng hợp)"
+  },
+  {
+    "id": "Q-ENG-T16-06",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-16-on-tap-tong-hop-hk1",
+    "topicName": "Tuần 16: Ôn tập kiến thức tổng hợp HK1 (Revision)",
+    "chapterName": "Chủ đề 4: Cấu trúc câu & Kỹ năng sắp xếp văn bản (Tuần 13 – 20)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "Read the following passage and mark the letter A, B, C, or D to indicate the correct option that best fits blank (1):\n\nDo you know any secrets to living longer? We talked to health (1) ________ to find out.",
+    "options": [
+      {
+        "id": "A",
+        "content": "patients"
+      },
+      {
+        "id": "B",
+        "content": "dentists"
+      },
+      {
+        "id": "C",
+        "content": "experts"
+      },
+      {
+        "id": "D",
+        "content": "services"
+      }
+    ],
+    "correctAnswer": "C",
+    "hints": {
+      "level1_concept": "Cần một danh từ chỉ người có chuyên môn để hỏi bí quyết sống lâu.",
+      "level2_formula": "Xét nghĩa từng từ: 'patients' (bệnh nhân), 'dentists' (nha sĩ), 'experts' (chuyên gia), 'services' (dịch vụ).",
+      "level3_steps": "Câu nói chúng ta đã nói chuyện với các (1) về sức khỏe để tìm hiểu bí quyết sống lâu. Trong các từ 'patients', 'dentists', 'experts', 'services': từ nào chỉ những người có chuyên môn về sức khỏe nói chung?"
+    },
+    "explanation": "Đáp án C ('experts'): 'health experts' là các chuyên gia sức khỏe, đúng đối tượng để hỏi bí quyết sống lâu. 'Patients' là bệnh nhân, 'dentists' chỉ chuyên về răng, 'services' là dịch vụ (không phải người).",
+    "sourceDocTitle": "Nguồn: week-16.docx (Exercise 2 — Đục lỗ tổng hợp)"
+  },
+  {
+    "id": "Q-ENG-T16-07",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-16-on-tap-tong-hop-hk1",
+    "topicName": "Tuần 16: Ôn tập kiến thức tổng hợp HK1 (Revision)",
+    "chapterName": "Chủ đề 4: Cấu trúc câu & Kỹ năng sắp xếp văn bản (Tuần 13 – 20)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "Read the following passage and mark the letter A, B, C, or D to indicate the correct option that best fits blank (2):\n\nBeing overweight causes health problems when you're older. According to a 2007 study on rats, limiting the (2) ________ you eat by 20–30% can extend your life. However, not eating enough can also have negative health effects.",
+    "options": [
+      {
+        "id": "A",
+        "content": "level"
+      },
+      {
+        "id": "B",
+        "content": "variety"
+      },
+      {
+        "id": "C",
+        "content": "quality"
+      },
+      {
+        "id": "D",
+        "content": "amount"
+      }
+    ],
+    "correctAnswer": "D",
+    "hints": {
+      "level1_concept": "Lượng từ: 'amount' dùng với danh từ không đếm được, 'number' dùng với danh từ đếm được số nhiều.",
+      "level2_formula": "Cấu trúc: limiting the amount of + danh từ không đếm được (thức ăn nói chung); the number of + danh từ đếm được số nhiều.",
+      "level3_steps": "Câu nói hạn chế (2) thức ăn bạn ăn đi 20–30% có thể kéo dài tuổi thọ. Trong các từ 'level', 'variety', 'quality', 'amount': từ nào chỉ lượng thức ăn (không đếm được) bị cắt giảm?"
+    },
+    "explanation": "Đáp án D ('amount'): 'the amount you eat' là lượng thức ăn bạn ăn, thức ăn nói chung không đếm được. 'Level' chỉ mức độ, 'variety' chỉ sự đa dạng, 'quality' chỉ chất lượng — đều không chỉ lượng ăn vào.",
+    "sourceDocTitle": "Nguồn: week-16.docx (Exercise 2 — Đục lỗ tổng hợp)"
+  },
+  {
+    "id": "Q-ENG-T16-08",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-16-on-tap-tong-hop-hk1",
+    "topicName": "Tuần 16: Ôn tập kiến thức tổng hợp HK1 (Revision)",
+    "chapterName": "Chủ đề 4: Cấu trúc câu & Kỹ năng sắp xếp văn bản (Tuần 13 – 20)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "Read the following passage and mark the letter A, B, C, or D to indicate the correct option that best fits blank (3):\n\none or two alcoholic drinks at a time may not have heart disease. However, (3) ________ alcohol is best.",
+    "options": [
+      {
+        "id": "A",
+        "content": "avoiding"
+      },
+      {
+        "id": "B",
+        "content": "adopting"
+      },
+      {
+        "id": "C",
+        "content": "agreeing"
+      },
+      {
+        "id": "D",
+        "content": "accepting"
+      }
+    ],
+    "correctAnswer": "A",
+    "hints": {
+      "level1_concept": "Danh động từ (gerund) làm chủ ngữ: V-ing đứng đầu câu mang nghĩa 'việc ... thì tốt nhất'.",
+      "level2_formula": "Cấu trúc: V-ing + ... is best (việc ... là tốt nhất); sau đó là mệnh đề nhận xét về thói quen uống rượu.",
+      "level3_steps": "Câu nói một hai ly rượu mỗi lần có thể không gây bệnh tim, tuy nhiên (3) rượu là tốt nhất. Trong các từ 'avoiding', 'adopting', 'agreeing', 'accepting': từ nào ở dạng V-ing chỉ việc tránh rượu, phù hợp với ý 'tốt nhất là không uống'?"
+    },
+    "explanation": "Đáp án A ('avoiding'): 'avoiding alcohol is best' (tránh rượu là tốt nhất). 'Adopting' (áp dụng), 'agreeing' (đồng ý), 'accepting' (chấp nhận) đều không hợp nghĩa tránh rượu.",
+    "sourceDocTitle": "Nguồn: week-16.docx (Exercise 2 — Đục lỗ tổng hợp)"
+  },
+  {
+    "id": "Q-ENG-T16-09",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-16-on-tap-tong-hop-hk1",
+    "topicName": "Tuần 16: Ôn tập kiến thức tổng hợp HK1 (Revision)",
+    "chapterName": "Chủ đề 4: Cấu trúc câu & Kỹ năng sắp xếp văn bản (Tuần 13 – 20)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "Read the following passage and mark the letter A, B, C, or D to indicate the correct option that best fits blank (4):\n\nSleep is one of the most important (4) ________ of your mental and physical health.",
+    "options": [
+      {
+        "id": "A",
+        "content": "features"
+      },
+      {
+        "id": "B",
+        "content": "aspects"
+      },
+      {
+        "id": "C",
+        "content": "subjects"
+      },
+      {
+        "id": "D",
+        "content": "areas"
+      }
+    ],
+    "correctAnswer": "B",
+    "hints": {
+      "level1_concept": "Cụm từ cố định: 'aspect of' chỉ một khía cạnh/mặt của sức khỏe tinh thần và thể chất.",
+      "level2_formula": "Xét nghĩa từng từ: 'features' (đặc điểm nổi bật), 'aspects' (khía cạnh), 'subjects' (môn học/chủ đề), 'areas' (lĩnh vực/khu vực).",
+      "level3_steps": "Câu nói giấc ngủ là một trong những (4) quan trọng nhất của sức khỏe tinh thần và thể chất. Trong các từ 'features', 'aspects', 'subjects', 'areas': từ nào chỉ một mặt/khía cạnh của sức khỏe?"
+    },
+    "explanation": "Đáp án B ('aspects'): 'one of the most important aspects of your health' (một trong những khía cạnh quan trọng nhất của sức khỏe). 'Features' chỉ đặc điểm bề ngoài, 'subjects' chỉ môn học, 'areas' chỉ khu vực — đều không hợp ngữ cảnh này.",
+    "sourceDocTitle": "Nguồn: week-16.docx (Exercise 2 — Đục lỗ tổng hợp)"
+  },
+  {
+    "id": "Q-ENG-T16-10",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-16-on-tap-tong-hop-hk1",
+    "topicName": "Tuần 16: Ôn tập kiến thức tổng hợp HK1 (Revision)",
+    "chapterName": "Chủ đề 4: Cấu trúc câu & Kỹ năng sắp xếp văn bản (Tuần 13 – 20)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "Read the following passage and mark the letter A, B, C, or D to indicate the correct option that best fits blank (5):\n\nSitting all day is bad for your (5) ________ and physical health.",
+    "options": [
+      {
+        "id": "A",
+        "content": "emotional"
+      },
+      {
+        "id": "B",
+        "content": "facial"
+      },
+      {
+        "id": "C",
+        "content": "oral"
+      },
+      {
+        "id": "D",
+        "content": "mental"
+      }
+    ],
+    "correctAnswer": "D",
+    "hints": {
+      "level1_concept": "Cần một tính từ đi với 'physical health' để tạo cặp đối lập sức khỏe tinh thần – thể chất.",
+      "level2_formula": "Xét nghĩa từng tính từ: 'emotional' (thuộc cảm xúc), 'facial' (thuộc khuôn mặt), 'oral' (thuộc miệng/lời nói), 'mental' (thuộc tinh thần/trí tuệ).",
+      "level3_steps": "Câu nói ngồi cả ngày có hại cho sức khỏe (5) và thể chất của bạn, và câu trước đã nhắc đến 'mental and physical health'. Trong các từ 'emotional', 'facial', 'oral', 'mental': từ nào tạo thành cặp quen thuộc với 'physical health'?"
+    },
+    "explanation": "Đáp án D ('mental'): 'mental and physical health' là cặp cố định chỉ sức khỏe tinh thần và thể chất. 'Emotional' chỉ cảm xúc, 'facial' chỉ khuôn mặt, 'oral' chỉ miệng — đều không tạo cặp với 'physical health' trong ngữ cảnh này.",
+    "sourceDocTitle": "Nguồn: week-16.docx (Exercise 2 — Đục lỗ tổng hợp)"
+  },
+  {
+    "id": "Q-ENG-T16-11",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-16-on-tap-tong-hop-hk1",
+    "topicName": "Tuần 16: Ôn tập kiến thức tổng hợp HK1 (Revision)",
+    "chapterName": "Chủ đề 4: Cấu trúc câu & Kỹ năng sắp xếp văn bản (Tuần 13 – 20)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "Read the following passage and mark the letter A, B, C, or D to indicate the correct option that best fits blank (6):\n\nThere you have it! Start (6) ________ these tips from today to live longer and healthier!",
+    "options": [
+      {
+        "id": "A",
+        "content": "pursuing"
+      },
+      {
+        "id": "B",
+        "content": "capturing"
+      },
+      {
+        "id": "C",
+        "content": "following"
+      },
+      {
+        "id": "D",
+        "content": "obeying"
+      }
+    ],
+    "correctAnswer": "C",
+    "hints": {
+      "level1_concept": "Động từ 'start' đi với V-ing khi chỉ bắt đầu thực hiện một hoạt động.",
+      "level2_formula": "Cấu trúc: start + V-ing (bắt đầu làm việc gì); 'follow' (làm theo) là động từ chỉ thực hiện theo các lời khuyên.",
+      "level3_steps": "Câu kết luận kêu gọi bắt đầu (6) những lời khuyên này từ hôm nay để sống lâu và khỏe mạnh hơn. Trong các từ 'pursuing', 'capturing', 'following', 'obeying': từ nào ở dạng V-ing sau 'start' và có nghĩa là làm theo các lời khuyên?"
+    },
+    "explanation": "Đáp án C ('following'): 'start following these tips' (bắt đầu làm theo những lời khuyên này). 'Pursuing' (theo đuổi), 'capturing' (bắt giữ), 'obeying' (tuân lệnh) đều không hợp nghĩa làm theo lời khuyên sức khỏe.",
+    "sourceDocTitle": "Nguồn: week-16.docx (Exercise 2 — Đục lỗ tổng hợp)"
+  },
+  {
+    "id": "Q-ENG-T16-12",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-16-on-tap-tong-hop-hk1",
+    "topicName": "Tuần 16: Ôn tập kiến thức tổng hợp HK1 (Revision)",
+    "chapterName": "Chủ đề 4: Cấu trúc câu & Kỹ năng sắp xếp văn bản (Tuần 13 – 20)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "Read the following passage and mark the letter A, B, C, or D to indicate the correct option that best fits blank (4):\n\n• Plant trees.\nPlants and trees are nature’s lungs. They (4) ______ the oxygen we breathe. They also can shade your home, thus making it cooler so you don’t need to run your air conditioners as much.",
+    "options": [
+      {
+        "id": "A",
+        "content": "absorb"
+      },
+      {
+        "id": "B",
+        "content": "capture"
+      },
+      {
+        "id": "C",
+        "content": "explore"
+      },
+      {
+        "id": "D",
+        "content": "produce"
+      }
+    ],
+    "correctAnswer": "D",
+    "hints": {
+      "level1_concept": "Cần một động từ chỉ cây cối tạo ra khí ô-xi mà chúng ta hít thở.",
+      "level2_formula": "Xét nghĩa từng động từ: 'absorb' (hấp thụ), 'capture' (bắt giữ), 'explore' (khám phá), 'produce' (sản xuất/tạo ra).",
+      "level3_steps": "Câu nói cây cối là lá phổi của thiên nhiên, chúng (4) khí ô-xi mà chúng ta hít thở. Trong các từ 'absorb', 'capture', 'explore', 'produce': động từ nào chỉ cây tạo ra ô-xi?"
+    },
+    "explanation": "Đáp án D ('produce'): cây cối sản xuất (tạo ra) ô-xi qua quang hợp. 'Absorb' (hấp thụ) thì ngược nghĩa — cây hấp thụ CO2 chứ không hấp thụ ô-xi để cho ta thở; 'capture' (bắt giữ) và 'explore' (khám phá) không hợp nghĩa.",
+    "sourceDocTitle": "Nguồn: week-16.docx (Exercise 3 — Đục lỗ tổng hợp)"
+  },
+  {
+    "id": "Q-ENG-T16-13",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-16-on-tap-tong-hop-hk1",
+    "topicName": "Tuần 16: Ôn tập kiến thức tổng hợp HK1 (Revision)",
+    "chapterName": "Chủ đề 4: Cấu trúc câu & Kỹ năng sắp xếp văn bản (Tuần 13 – 20)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "Read the following passage and mark the letter A, B, C, or D to indicate the correct option that best fits blank (1):\n\nOne personal (1) ______ goal that many people set for themselves is \"I want to learn a new language.\" The problem with this is that learning a language can be a lifelong task. Phrased this way, the goal is too (2) ______ and too long-term, plus it does not define how you will know that you have achieved the goal.",
+    "options": [
+      {
+        "id": "A",
+        "content": "information"
+      },
+      {
+        "id": "B",
+        "content": "relationship"
+      },
+      {
+        "id": "C",
+        "content": "experience"
+      },
+      {
+        "id": "D",
+        "content": "development"
+      }
+    ],
+    "correctAnswer": "D",
+    "hints": {
+      "level1_concept": "Cụm từ cố định: 'personal development goal' (mục tiêu phát triển bản thân).",
+      "level2_formula": "Xét nghĩa từng danh từ đi với 'goal': 'information' (thông tin), 'relationship' (mối quan hệ), 'experience' (kinh nghiệm), 'development' (sự phát triển).",
+      "level3_steps": "Câu nói một mục tiêu (1) cá nhân mà nhiều người đặt ra là 'Tôi muốn học một ngôn ngữ mới'. Trong các từ 'information', 'relationship', 'experience', 'development': từ nào kết hợp với 'personal ... goal' để chỉ mục tiêu phát triển bản thân?"
+    },
+    "explanation": "Đáp án D ('development'): 'personal development goal' là mục tiêu phát triển bản thân, đúng chủ đề cả đoạn văn về đặt mục tiêu học ngôn ngữ. 'Information'/'relationship'/'experience' không tạo cụm quen thuộc với 'personal ... goal'.",
+    "sourceDocTitle": "Nguồn: week-16.docx (Exercise 4 — Đục lỗ tổng hợp)"
+  },
+  {
+    "id": "Q-ENG-T16-14",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-16-on-tap-tong-hop-hk1",
+    "topicName": "Tuần 16: Ôn tập kiến thức tổng hợp HK1 (Revision)",
+    "chapterName": "Chủ đề 4: Cấu trúc câu & Kỹ năng sắp xếp văn bản (Tuần 13 – 20)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "Read the following passage and mark the letter A, B, C, or D to indicate the correct option that best fits blank (2):\n\nOne personal (1) ______ goal that many people set for themselves is \"I want to learn a new language.\" The problem with this is that learning a language can be a lifelong task. Phrased this way, the goal is too (2) ______ and too long-term, plus it does not define how you will know that you have achieved the goal.",
+    "options": [
+      {
+        "id": "A",
+        "content": "broad"
+      },
+      {
+        "id": "B",
+        "content": "wide"
+      },
+      {
+        "id": "C",
+        "content": "deep"
+      },
+      {
+        "id": "D",
+        "content": "high"
+      }
+    ],
+    "correctAnswer": "A",
+    "hints": {
+      "level1_concept": "Cần một tính từ chỉ mục tiêu quá chung chung, không xác định rõ, đối lập với mục tiêu cụ thể ở đoạn sau.",
+      "level2_formula": "Xét nghĩa từng tính từ: 'broad' (rộng/chung chung), 'wide' (rộng về bề ngang), 'deep' (sâu), 'high' (cao).",
+      "level3_steps": "Câu nói mục tiêu 'học một ngôn ngữ mới' thì quá (2) và quá dài hạn, lại không xác định được khi nào đạt được. Trong các từ 'broad', 'wide', 'deep', 'high': tính từ nào chỉ mục tiêu quá chung chung, không cụ thể?"
+    },
+    "explanation": "Đáp án A ('broad'): 'too broad' (quá chung chung) đúng với mục tiêu không xác định rõ, đối lập với 'specific goal' ở đoạn sau. 'Wide' chỉ rộng về kích thước, 'deep' chỉ sâu, 'high' chỉ cao — đều không chỉ tính chung chung của mục tiêu.",
+    "sourceDocTitle": "Nguồn: week-16.docx (Exercise 4 — Đục lỗ tổng hợp)"
+  },
+  {
+    "id": "Q-ENG-T16-15",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-16-on-tap-tong-hop-hk1",
+    "topicName": "Tuần 16: Ôn tập kiến thức tổng hợp HK1 (Revision)",
+    "chapterName": "Chủ đề 4: Cấu trúc câu & Kỹ năng sắp xếp văn bản (Tuần 13 – 20)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "Read the following passage and mark the letter A, B, C, or D to indicate the correct option that best fits blank (3):\n\nTo start with, choose a (3) ______ short-term goal, for example, \"I want to take a basic Spanish class\" or \"My English is quite good, but I want to be able to tell jokes in English.\"",
+    "options": [
+      {
+        "id": "A",
+        "content": "general"
+      },
+      {
+        "id": "B",
+        "content": "specific"
+      },
+      {
+        "id": "C",
+        "content": "confusing"
+      },
+      {
+        "id": "D",
+        "content": "popular"
+      }
+    ],
+    "correctAnswer": "B",
+    "hints": {
+      "level1_concept": "Cần một tính từ chỉ mục tiêu ngắn hạn rõ ràng, cụ thể, đối lập với mục tiêu 'too broad' ở trên.",
+      "level2_formula": "Xét nghĩa từng tính từ: 'general' (chung chung), 'specific' (cụ thể), 'confusing' (gây nhầm lẫn), 'popular' (phổ biến).",
+      "level3_steps": "Câu khuyên nên chọn một mục tiêu ngắn hạn (3), ví dụ 'Tôi muốn học một lớp tiếng Tây Ban Nha cơ bản'. Trong các từ 'general', 'specific', 'confusing', 'popular': tính từ nào chỉ mục tiêu rõ ràng, cụ thể, trái nghĩa với 'broad'?"
+    },
+    "explanation": "Đáp án B ('specific'): mục tiêu phải cụ thể ('specific short-term goal') mới biết được khi nào đạt được. 'General' đồng nghĩa với 'broad' (chung chung), 'confusing' (gây nhầm lẫn) và 'popular' (phổ biến) không hợp ngữ cảnh.",
+    "sourceDocTitle": "Nguồn: week-16.docx (Exercise 4 — Đục lỗ tổng hợp)"
+  },
+  {
+    "id": "Q-ENG-T16-16",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-16-on-tap-tong-hop-hk1",
+    "topicName": "Tuần 16: Ôn tập kiến thức tổng hợp HK1 (Revision)",
+    "chapterName": "Chủ đề 4: Cấu trúc câu & Kỹ năng sắp xếp văn bản (Tuần 13 – 20)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "Read the following passage and mark the letter A, B, C, or D to indicate the correct option that best fits blank (4):\n\nWill you join a class or (4) ______ on an online course? Will you teach yourself at home? Will you listen to English comedians on YouTube?",
+    "options": [
+      {
+        "id": "A",
+        "content": "attend"
+      },
+      {
+        "id": "B",
+        "content": "apply"
+      },
+      {
+        "id": "C",
+        "content": "enroll"
+      },
+      {
+        "id": "D",
+        "content": "register"
+      }
+    ],
+    "correctAnswer": "C",
+    "hints": {
+      "level1_concept": "Cụm động từ cố định: 'enroll on a course' (đăng ký tham gia một khóa học).",
+      "level2_formula": "Xét động từ đi với giới từ 'on' trước 'an online course': 'attend' (tham dự, không đi với 'on'), 'apply' (nộp đơn, đi với 'for'), 'enroll' (đăng ký, đi với 'on/in'), 'register' (đăng ký, đi với 'for').",
+      "level3_steps": "Câu hỏi bạn sẽ tham gia lớp học hay (4) một khóa học trực tuyến, và ngay sau chỗ trống là giới từ 'on'. Trong các từ 'attend', 'apply', 'enroll', 'register': động từ nào kết hợp với 'on' thành cụm 'đăng ký tham gia khóa học'?"
+    },
+    "explanation": "Đáp án C ('enroll'): 'enroll on an online course' (đăng ký tham gia một khóa học trực tuyến). 'Attend' không đi với 'on', 'apply'/'register' đi với 'for' chứ không đi với 'on' trong nghĩa này.",
+    "sourceDocTitle": "Nguồn: week-16.docx (Exercise 4 — Đục lỗ tổng hợp)"
+  },
+  {
+    "id": "Q-ENG-T16-17",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-16-on-tap-tong-hop-hk1",
+    "topicName": "Tuần 16: Ôn tập kiến thức tổng hợp HK1 (Revision)",
+    "chapterName": "Chủ đề 4: Cấu trúc câu & Kỹ năng sắp xếp văn bản (Tuần 13 – 20)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "Read the following passage and mark the letter A, B, C, or D to indicate the correct option that best fits blank (5):\n\nYou need to know that you have achieved your first, small goal before moving on to setting the next goal. How will you do this? Will you know that you have succeeded when you pass a test or complete a course, or manage to make somebody laugh when you tell a joke? Define what your (5) ______ for success will be before you set out to achieve that goal.",
+    "options": [
+      {
+        "id": "A",
+        "content": "evidence"
+      },
+      {
+        "id": "B",
+        "content": "proof"
+      },
+      {
+        "id": "C",
+        "content": "document"
+      },
+      {
+        "id": "D",
+        "content": "testament"
+      }
+    ],
+    "correctAnswer": "A",
+    "hints": {
+      "level1_concept": "Cần một danh từ chỉ bằng chứng/dấu hiệu cho thấy bạn đã đạt được thành công.",
+      "level2_formula": "Xét nghĩa từng từ: 'evidence' (bằng chứng/dấu hiệu), 'proof' (chứng cứ xác thực), 'document' (tài liệu), 'testament' (di chúc/bằng chứng long trọng).",
+      "level3_steps": "Câu nói hãy xác định (5) cho thành công của bạn sẽ là gì trước khi bắt tay thực hiện mục tiêu, ví dụ vượt qua bài kiểm tra hay khiến ai đó cười. Trong các từ 'evidence', 'proof', 'document', 'testament': từ nào chỉ dấu hiệu cho thấy bạn đã thành công?"
+    },
+    "explanation": "Đáp án A ('evidence'): 'evidence for success' là bằng chứng/dấu hiệu cho thấy đã thành công (như vượt qua bài kiểm tra). 'Proof' là chứng cứ mang tính xác thực tuyệt đối, 'document' là tài liệu giấy tờ, 'testament' là di chúc — đều không hợp ngữ cảnh dấu hiệu đạt mục tiêu.",
+    "sourceDocTitle": "Nguồn: week-16.docx (Exercise 4 — Đục lỗ tổng hợp)"
+  },
+  {
+    "id": "Q-ENG-T16-18",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-16-on-tap-tong-hop-hk1",
+    "topicName": "Tuần 16: Ôn tập kiến thức tổng hợp HK1 (Revision)",
+    "chapterName": "Chủ đề 4: Cấu trúc câu & Kỹ năng sắp xếp văn bản (Tuần 13 – 20)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "Read the following passage and mark the letter A, B, C, or D to indicate the correct option that best fits blank (6):\n\nFollow and repeat Steps 1 to 3 as often as needed until you achieve your big goal. This way you program yourself for success instead of (6) ______!",
+    "options": [
+      {
+        "id": "A",
+        "content": "progress"
+      },
+      {
+        "id": "B",
+        "content": "failure"
+      },
+      {
+        "id": "C",
+        "content": "improvement"
+      },
+      {
+        "id": "D",
+        "content": "victory"
+      }
+    ],
+    "correctAnswer": "B",
+    "hints": {
+      "level1_concept": "Cần một danh từ đối lập với 'success' (thành công): lập trình bản thân để thành công thay vì ...",
+      "level2_formula": "Xét nghĩa từng từ: 'progress' (tiến bộ), 'failure' (thất bại), 'improvement' (sự cải thiện), 'victory' (chiến thắng).",
+      "level3_steps": "Câu nói lặp lại các bước cho đến khi đạt mục tiêu lớn, như vậy bạn lập trình bản thân để thành công thay vì (6). Trong các từ 'progress', 'failure', 'improvement', 'victory': từ nào là trái nghĩa với 'success'?"
+    },
+    "explanation": "Đáp án B ('failure'): 'instead of failure' (thay vì thất bại) là trái nghĩa trực tiếp với 'success'. 'Progress' (tiến bộ), 'improvement' (cải thiện) và 'victory' (chiến thắng) đều mang nghĩa tích cực, không đối lập với thành công.",
+    "sourceDocTitle": "Nguồn: week-16.docx (Exercise 4 — Đục lỗ tổng hợp)"
+  },
+  {
+    "id": "Q-ENG-T16-19",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-16-on-tap-tong-hop-hk1",
+    "topicName": "Tuần 16: Ôn tập kiến thức tổng hợp HK1 (Revision)",
+    "chapterName": "Chủ đề 4: Cấu trúc câu & Kỹ năng sắp xếp văn bản (Tuần 13 – 20)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "Read the following passage and mark the letter A, B, C, or D to indicate the correct option that best fits blank (1):\n\nYour history of surfing the Internet can matter to companies because they want to send you (1) ______ for things they want you to buy. But apart from businesses, there are other (2) ______ why your digital footprint should",
+    "options": [
+      {
+        "id": "A",
+        "content": "letters"
+      },
+      {
+        "id": "B",
+        "content": "adverts"
+      },
+      {
+        "id": "C",
+        "content": "packages"
+      },
+      {
+        "id": "D",
+        "content": "vouchers"
+      }
+    ],
+    "correctAnswer": "B",
+    "hints": {
+      "level1_concept": "Cần một danh từ chỉ quảng cáo mà các công ty gửi cho bạn về những thứ họ muốn bạn mua.",
+      "level2_formula": "Xét nghĩa từng từ: 'letters' (thư), 'adverts' (quảng cáo), 'packages' (gói hàng), 'vouchers' (phiếu giảm giá).",
+      "level3_steps": "Câu nói các công ty muốn gửi cho bạn (1) về những thứ họ muốn bạn mua. Trong các từ 'letters', 'adverts', 'packages', 'vouchers': từ nào chỉ quảng cáo giới thiệu sản phẩm để bạn mua?"
+    },
+    "explanation": "Đáp án B ('adverts'): công ty gửi quảng cáo (adverts) để giới thiệu thứ họ muốn bạn mua. 'Letters' là thư nói chung, 'packages' là gói hàng, 'vouchers' là phiếu giảm giá — đều không phải quảng cáo giới thiệu sản phẩm.",
+    "sourceDocTitle": "Nguồn: week-16.docx (Exercise 5 — Đục lỗ tổng hợp)"
+  },
+  {
+    "id": "Q-ENG-T16-20",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-16-on-tap-tong-hop-hk1",
+    "topicName": "Tuần 16: Ôn tập kiến thức tổng hợp HK1 (Revision)",
+    "chapterName": "Chủ đề 4: Cấu trúc câu & Kỹ năng sắp xếp văn bản (Tuần 13 – 20)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "Read the following passage and mark the letter A, B, C, or D to indicate the correct option that best fits blank (2):\n\nYour history of surfing the Internet can matter to companies because they want to send you (1) ______ for things they want you to buy. But apart from businesses, there are other (2) ______ why your digital footprint should",
+    "options": [
+      {
+        "id": "A",
+        "content": "excuses"
+      },
+      {
+        "id": "B",
+        "content": "motives"
+      },
+      {
+        "id": "C",
+        "content": "pretexts"
+      },
+      {
+        "id": "D",
+        "content": "reasons"
+      }
+    ],
+    "correctAnswer": "D",
+    "hints": {
+      "level1_concept": "Cụm từ cố định: 'reasons why ...' (những lý do vì sao ...).",
+      "level2_formula": "Xét nghĩa từng từ sau 'other': 'excuses' (lời bào chữa), 'motives' (động cơ), 'pretexts' (cớ), 'reasons' (lý do).",
+      "level3_steps": "Câu nói ngoài các công ty, còn có những (2) khác vì sao dấu chân số của bạn cần được quan tâm. Trong các từ 'excuses', 'motives', 'pretexts', 'reasons': từ nào kết hợp với 'why' thành cụm chỉ lý do?"
+    },
+    "explanation": "Đáp án D ('reasons'): 'other reasons why ...' (những lý do khác vì sao ...) là cụm cố định. 'Excuses' (bào chữa), 'motives' (động cơ), 'pretexts' (cái cớ) đều không đi với 'why' trong ngữ cảnh này.",
+    "sourceDocTitle": "Nguồn: week-16.docx (Exercise 5 — Đục lỗ tổng hợp)"
+  },
+  {
+    "id": "Q-ENG-T16-21",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-16-on-tap-tong-hop-hk1",
+    "topicName": "Tuần 16: Ôn tập kiến thức tổng hợp HK1 (Revision)",
+    "chapterName": "Chủ đề 4: Cấu trúc câu & Kỹ năng sắp xếp văn bản (Tuần 13 – 20)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "Read the following passage and mark the letter A, B, C, or D to indicate the correct option that best fits blank (3):\n\nIf people get information about you, they might pick bits and then (3) ______ you are good - or bad. For example, one day you write something silly online. Years later, it's found by the university you're applying to, and they don't think it's funny. Consequently, they may decide you're not the 'right' kind of person for them.",
+    "options": [
+      {
+        "id": "A",
+        "content": "pretend"
+      },
+      {
+        "id": "B",
+        "content": "assure"
+      },
+      {
+        "id": "C",
+        "content": "assume"
+      },
+      {
+        "id": "D",
+        "content": "relate"
+      }
+    ],
+    "correctAnswer": "C",
+    "hints": {
+      "level1_concept": "Cần một động từ chỉ người khác suy đoán/cho rằng bạn tốt hay xấu dựa trên vài mẩu thông tin về bạn.",
+      "level2_formula": "Xét nghĩa từng động từ: 'pretend' (giả vờ), 'assure' (đảm bảo), 'assume' (cho rằng/giả định), 'relate' (liên hệ/kể lại).",
+      "level3_steps": "Câu nói người ta có thể lấy vài mẩu thông tin rồi (3) bạn tốt hay xấu, ví dụ trường đại học đọc được điều bạn viết ngớ ngẩn và đánh giá bạn. Trong các từ 'pretend', 'assure', 'assume', 'relate': động từ nào chỉ việc suy đoán về một người từ ít thông tin?"
+    },
+    "explanation": "Đáp án C ('assume'): 'assume you are good – or bad' (cho rằng bạn tốt hay xấu) đúng với việc suy đoán từ vài mẩu thông tin. 'Pretend' (giả vờ), 'assure' (đảm bảo), 'relate' (liên hệ) đều không chỉ hành động suy đoán.",
+    "sourceDocTitle": "Nguồn: week-16.docx (Exercise 5 — Đục lỗ tổng hợp)"
+  },
+  {
+    "id": "Q-ENG-T16-22",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-16-on-tap-tong-hop-hk1",
+    "topicName": "Tuần 16: Ôn tập kiến thức tổng hợp HK1 (Revision)",
+    "chapterName": "Chủ đề 4: Cấu trúc câu & Kỹ năng sắp xếp văn bản (Tuần 13 – 20)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "Read the following passage and mark the letter A, B, C, or D to indicate the correct option that best fits blank (4):\n\nEveryone has information about themselves that they don't want everyone to know, but the Internet doesn't make the same (4) ______ that you would.",
+    "options": [
+      {
+        "id": "A",
+        "content": "decisions"
+      },
+      {
+        "id": "B",
+        "content": "efforts"
+      },
+      {
+        "id": "C",
+        "content": "mistakes"
+      },
+      {
+        "id": "D",
+        "content": "profits"
+      }
+    ],
+    "correctAnswer": "A",
+    "hints": {
+      "level1_concept": "Cụm từ cố định: 'make decisions' (đưa ra quyết định).",
+      "level2_formula": "Xét nghĩa từng từ sau 'the same': 'decisions' (quyết định), 'efforts' (nỗ lực), 'mistakes' (lỗi lầm), 'profits' (lợi nhuận).",
+      "level3_steps": "Câu nói Internet không đưa ra (4) giống như bạn sẽ đưa ra về thông tin nào nên giữ riêng. Trong các từ 'decisions', 'efforts', 'mistakes', 'profits': từ nào kết hợp với động từ 'make' thành cụm 'đưa ra quyết định'?"
+    },
+    "explanation": "Đáp án A ('decisions'): 'make the same decisions' (đưa ra những quyết định giống nhau) về việc giữ thông tin riêng tư. 'Efforts' (nỗ lực), 'mistakes' (lỗi lầm), 'profits' (lợi nhuận) không tạo cụm với 'make' trong ngữ cảnh quyết định giữ gì riêng tư.",
+    "sourceDocTitle": "Nguồn: week-16.docx (Exercise 5 — Đục lỗ tổng hợp)"
+  },
+  {
+    "id": "Q-ENG-T16-23",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-16-on-tap-tong-hop-hk1",
+    "topicName": "Tuần 16: Ôn tập kiến thức tổng hợp HK1 (Revision)",
+    "chapterName": "Chủ đề 4: Cấu trúc câu & Kỹ năng sắp xếp văn bản (Tuần 13 – 20)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "Read the following passage and mark the letter A, B, C, or D to indicate the correct option that best fits blank (5):\n\nThere are plenty of people looking at information about you. Some of them want to (5) ______ from you, but the less information you put out, the harder it is for them. Bank (6) ______, card numbers, passwords, ... none of them should be written in emails or text messages.",
+    "options": [
+      {
+        "id": "A",
+        "content": "rob"
+      },
+      {
+        "id": "B",
+        "content": "steal"
+      },
+      {
+        "id": "C",
+        "content": "mug"
+      },
+      {
+        "id": "D",
+        "content": "snatch"
+      }
+    ],
+    "correctAnswer": "B",
+    "hints": {
+      "level1_concept": "Cụm động từ: 'steal from somebody' (ăn cắp của ai đó); 'rob' đi trực tiếp với tân ngữ người, không dùng 'from'.",
+      "level2_formula": "Xét nghĩa và cấu trúc từng động từ với 'from you': 'rob' (cướp, rob somebody), 'steal' (ăn cắp, steal from somebody), 'mug' (trấn lột ngoài đường), 'snatch' (giật lấy).",
+      "level3_steps": "Câu nói có người muốn (5) của bạn, và ngay sau chỗ trống là giới từ 'from you'. Trong các từ 'rob', 'steal', 'mug', 'snatch': động từ nào kết hợp với 'from' để chỉ lấy cắp tiền/tài sản của ai đó?"
+    },
+    "explanation": "Đáp án B ('steal'): 'steal from you' (ăn cắp của bạn) là cụm đúng. 'Rob' đi trực tiếp với người bị cướp ('rob you', không dùng 'from'), 'mug' chỉ trấn lột ngoài đường, 'snatch' chỉ giật lấy đồ vật — đều không đi với 'from you' trong nghĩa này.",
+    "sourceDocTitle": "Nguồn: week-16.docx (Exercise 5 — Đục lỗ tổng hợp)"
+  },
+  {
+    "id": "Q-ENG-T16-24",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-16-on-tap-tong-hop-hk1",
+    "topicName": "Tuần 16: Ôn tập kiến thức tổng hợp HK1 (Revision)",
+    "chapterName": "Chủ đề 4: Cấu trúc câu & Kỹ năng sắp xếp văn bản (Tuần 13 – 20)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "Read the following passage and mark the letter A, B, C, or D to indicate the correct option that best fits blank (6):\n\nThere are plenty of people looking at information about you. Some of them want to (5) ______ from you, but the less information you put out, the harder it is for them. Bank (6) ______, card numbers, passwords, ... none of them should be written in emails or text messages.",
+    "options": [
+      {
+        "id": "A",
+        "content": "accounts"
+      },
+      {
+        "id": "B",
+        "content": "receipts"
+      },
+      {
+        "id": "C",
+        "content": "details"
+      },
+      {
+        "id": "D",
+        "content": "assets"
+      }
+    ],
+    "correctAnswer": "C",
+    "hints": {
+      "level1_concept": "Cụm từ cố định: 'bank details' (thông tin tài khoản ngân hàng).",
+      "level2_formula": "Xét nghĩa từng từ đi với 'Bank': 'accounts' (tài khoản), 'receipts' (biên lai), 'details' (thông tin chi tiết), 'assets' (tài sản).",
+      "level3_steps": "Câu liệt kê những thứ không nên viết trong email hay tin nhắn: số tài khoản ngân hàng (6), số thẻ, mật khẩu. Trong các từ 'accounts', 'receipts', 'details', 'assets': từ nào kết hợp với 'Bank' thành cụm chỉ thông tin tài khoản ngân hàng?"
+    },
+    "explanation": "Đáp án C ('details'): 'bank details' là cụm cố định chỉ thông tin tài khoản ngân hàng (số tài khoản, mã...). 'Accounts' thì cụm sẽ là 'bank accounts' nhưng câu đã có 'card numbers' liệt kê riêng; 'receipts' (biên lai) và 'assets' (tài sản) không hợp ngữ cảnh thông tin không nên chia sẻ.",
+    "sourceDocTitle": "Nguồn: week-16.docx (Exercise 5 — Đục lỗ tổng hợp)"
+  },
+  {
+    "id": "Q-ENG-T16-25",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-16-on-tap-tong-hop-hk1",
+    "topicName": "Tuần 16: Ôn tập kiến thức tổng hợp HK1 (Revision)",
+    "chapterName": "Chủ đề 4: Cấu trúc câu & Kỹ năng sắp xếp văn bản (Tuần 13 – 20)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "Read the following passage and mark the letter A, B, C, or D to indicate the correct option that best fits blank (1):\n\nWhenever you face a stressful situation, your brain sends alarm (1) ______ to your body and causes your heart to beat faster and your muscles to tense in (2) ______ for immediate action. However, this reaction can often prevent us from thinking clearly about the best thing to do.",
+    "options": [
+      {
+        "id": "A",
+        "content": "symptoms"
+      },
+      {
+        "id": "B",
+        "content": "signals"
+      },
+      {
+        "id": "C",
+        "content": "symbols"
+      },
+      {
+        "id": "D",
+        "content": "gestures"
+      }
+    ],
+    "correctAnswer": "B",
+    "hints": {
+      "level1_concept": "Cụm từ cố định: 'alarm signals' (tín hiệu báo động) mà não gửi đến cơ thể khi căng thẳng.",
+      "level2_formula": "Xét nghĩa từng từ: 'symptoms' (triệu chứng bệnh), 'signals' (tín hiệu), 'symbols' (biểu tượng), 'gestures' (cử chỉ).",
+      "level3_steps": "Câu nói khi căng thẳng, não gửi (1) báo động đến cơ thể khiến tim đập nhanh và cơ bắp căng lên. Trong các từ 'symptoms', 'signals', 'symbols', 'gestures': từ nào chỉ tín hiệu mà não truyền đi trong cơ thể?"
+    },
+    "explanation": "Đáp án B ('signals'): 'alarm signals' là tín hiệu báo động não gửi đến cơ thể. 'Symptoms' là triệu chứng bệnh, 'symbols' là biểu tượng, 'gestures' là cử chỉ tay — đều không phải tín hiệu thần kinh.",
+    "sourceDocTitle": "Nguồn: week-16.docx (Exercise 6 — Đục lỗ tổng hợp)"
+  },
+  {
+    "id": "Q-ENG-T16-26",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-16-on-tap-tong-hop-hk1",
+    "topicName": "Tuần 16: Ôn tập kiến thức tổng hợp HK1 (Revision)",
+    "chapterName": "Chủ đề 4: Cấu trúc câu & Kỹ năng sắp xếp văn bản (Tuần 13 – 20)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "Read the following passage and mark the letter A, B, C, or D to indicate the correct option that best fits blank (2):\n\nWhenever you face a stressful situation, your brain sends alarm (1) ______ to your body and causes your heart to beat faster and your muscles to tense in (2) ______ for immediate action. However, this reaction can often prevent us from thinking clearly about the best thing to do.",
+    "options": [
+      {
+        "id": "A",
+        "content": "preparation"
+      },
+      {
+        "id": "B",
+        "content": "agreement"
+      },
+      {
+        "id": "C",
+        "content": "prediction"
+      },
+      {
+        "id": "D",
+        "content": "achievement"
+      }
+    ],
+    "correctAnswer": "A",
+    "hints": {
+      "level1_concept": "Cụm giới từ cố định: 'in preparation for' (để chuẩn bị cho ...).",
+      "level2_formula": "Xét nghĩa từng từ sau 'in': 'preparation' (sự chuẩn bị), 'agreement' (sự đồng ý), 'prediction' (sự dự đoán), 'achievement' (thành tựu).",
+      "level3_steps": "Câu nói cơ bắp căng lên (2) hành động ngay lập tức, và sau chỗ trống là 'for immediate action'. Trong các từ 'preparation', 'agreement', 'prediction', 'achievement': từ nào kết hợp với 'in ... for' thành cụm chỉ sự chuẩn bị?"
+    },
+    "explanation": "Đáp án A ('preparation'): 'in preparation for immediate action' (để chuẩn bị cho hành động ngay lập tức) là cụm cố định. 'Agreement' (đồng ý), 'prediction' (dự đoán), 'achievement' (thành tựu) không tạo cụm 'in ... for immediate action'.",
+    "sourceDocTitle": "Nguồn: week-16.docx (Exercise 6 — Đục lỗ tổng hợp)"
+  },
+  {
+    "id": "Q-ENG-T16-27",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-16-on-tap-tong-hop-hk1",
+    "topicName": "Tuần 16: Ôn tập kiến thức tổng hợp HK1 (Revision)",
+    "chapterName": "Chủ đề 4: Cấu trúc câu & Kỹ năng sắp xếp văn bản (Tuần 13 – 20)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "Read the following passage and mark the letter A, B, C, or D to indicate the correct option that best fits blank (3):\n\nA good skill you can develop is the (3) ______ to react calmly in a crisis. By being aware of your body's stress response and training yourself to ignore that initial flood of emotions, you can make decisions based on clear-headed analysis.",
+    "options": [
+      {
+        "id": "A",
+        "content": "likelihood"
+      },
+      {
+        "id": "B",
+        "content": "possibility"
+      },
+      {
+        "id": "C",
+        "content": "probability"
+      },
+      {
+        "id": "D",
+        "content": "ability"
+      }
+    ],
+    "correctAnswer": "D",
+    "hints": {
+      "level1_concept": "Cụm từ cố định: 'the ability to do something' (khả năng làm việc gì).",
+      "level2_formula": "Xét nghĩa từng từ: 'likelihood' (khả năng xảy ra), 'possibility' (khả năng có thể), 'probability' (xác suất), 'ability' (khả năng/năng lực của con người).",
+      "level3_steps": "Câu nói một kỹ năng tốt bạn có thể rèn luyện là (3) phản ứng bình tĩnh trong khủng hoảng. Trong các từ 'likelihood', 'possibility', 'probability', 'ability': từ nào chỉ năng lực của con người có thể rèn luyện được?"
+    },
+    "explanation": "Đáp án D ('ability'): 'the ability to react calmly' (khả năng phản ứng bình tĩnh) là năng lực con người có thể rèn luyện. 'Likelihood'/'possibility'/'probability' chỉ khả năng một sự việc xảy ra, không phải năng lực rèn luyện được.",
+    "sourceDocTitle": "Nguồn: week-16.docx (Exercise 6 — Đục lỗ tổng hợp)"
+  },
+  {
+    "id": "Q-ENG-T16-28",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-16-on-tap-tong-hop-hk1",
+    "topicName": "Tuần 16: Ôn tập kiến thức tổng hợp HK1 (Revision)",
+    "chapterName": "Chủ đề 4: Cấu trúc câu & Kỹ năng sắp xếp văn bản (Tuần 13 – 20)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "Read the following passage and mark the letter A, B, C, or D to indicate the correct option that best fits blank (4):\n\n• Remember to breathe – this is easy to forget when you are (4) ______ or enraged. And breathe deeply! A calmer body helps create a calmer mind.",
+    "options": [
+      {
+        "id": "A",
+        "content": "relaxed"
+      },
+      {
+        "id": "B",
+        "content": "relieved"
+      },
+      {
+        "id": "C",
+        "content": "alarmed"
+      },
+      {
+        "id": "D",
+        "content": "amused"
+      }
+    ],
+    "correctAnswer": "C",
+    "hints": {
+      "level1_concept": "Cần một tính từ chỉ trạng thái cảm xúc tiêu cực song song với 'enraged' (giận dữ) khiến ta quên thở.",
+      "level2_formula": "Xét nghĩa từng tính từ: 'relaxed' (thư giãn), 'relieved' (nhẹ nhõm), 'alarmed' (hốt hoảng), 'amused' (thích thú).",
+      "level3_steps": "Câu nhắc hãy nhớ thở vì điều này dễ quên khi bạn (4) hoặc giận dữ. Trong các từ 'relaxed', 'relieved', 'alarmed', 'amused': tính từ nào chỉ trạng thái căng thẳng, hốt hoảng, hợp với 'enraged'?"
+    },
+    "explanation": "Đáp án C ('alarmed'): 'alarmed or enraged' (hốt hoảng hoặc giận dữ) đều là trạng thái căng thẳng khiến ta quên thở. 'Relaxed' (thư giãn) và 'relieved' (nhẹ nhõm) trái nghĩa, 'amused' (thích thú) là cảm xúc tích cực — đều không hợp.",
+    "sourceDocTitle": "Nguồn: week-16.docx (Exercise 6 — Đục lỗ tổng hợp)"
+  },
+  {
+    "id": "Q-ENG-T16-29",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-16-on-tap-tong-hop-hk1",
+    "topicName": "Tuần 16: Ôn tập kiến thức tổng hợp HK1 (Revision)",
+    "chapterName": "Chủ đề 4: Cấu trúc câu & Kỹ năng sắp xếp văn bản (Tuần 13 – 20)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "Read the following passage and mark the letter A, B, C, or D to indicate the correct option that best fits blank (5):\n\n• Focus on the (5) ______ – don't think about what should have been done differently. Concentrate on solving the immediate problem.",
+    "options": [
+      {
+        "id": "A",
+        "content": "location"
+      },
+      {
+        "id": "B",
+        "content": "period"
+      },
+      {
+        "id": "C",
+        "content": "moment"
+      },
+      {
+        "id": "D",
+        "content": "result"
+      }
+    ],
+    "correctAnswer": "C",
+    "hints": {
+      "level1_concept": "Cụm từ cố định: 'focus on the moment' (tập trung vào hiện tại/khoảnh khắc hiện tại).",
+      "level2_formula": "Xét nghĩa từng từ: 'location' (địa điểm), 'period' (giai đoạn), 'moment' (khoảnh khắc/hiện tại), 'result' (kết quả).",
+      "level3_steps": "Câu khuyên hãy tập trung vào (5), đừng nghĩ về những gì lẽ ra nên làm khác đi, mà tập trung giải quyết vấn đề trước mắt. Trong các từ 'location', 'period', 'moment', 'result': từ nào chỉ khoảnh khắc hiện tại cần tập trung vào?"
+    },
+    "explanation": "Đáp án C ('moment'): 'focus on the moment' (tập trung vào hiện tại) đúng với lời khuyên không nghĩ về quá khứ. 'Location' (địa điểm), 'period' (giai đoạn), 'result' (kết quả) đều không hợp ý tập trung vào hiện tại.",
+    "sourceDocTitle": "Nguồn: week-16.docx (Exercise 6 — Đục lỗ tổng hợp)"
+  },
+  {
+    "id": "Q-ENG-T16-30",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-16-on-tap-tong-hop-hk1",
+    "topicName": "Tuần 16: Ôn tập kiến thức tổng hợp HK1 (Revision)",
+    "chapterName": "Chủ đề 4: Cấu trúc câu & Kỹ năng sắp xếp văn bản (Tuần 13 – 20)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "Read the following passage and mark the letter A, B, C, or D to indicate the correct option that best fits blank (6):\n\n• Think positively – positive self-talk in a crisis is often helpful. For example, telling yourself how brave you are can help you (6) ______ your fear.",
+    "options": [
+      {
+        "id": "A",
+        "content": "overuse"
+      },
+      {
+        "id": "B",
+        "content": "overcome"
+      },
+      {
+        "id": "C",
+        "content": "overwhelm"
+      },
+      {
+        "id": "D",
+        "content": "overtake"
+      }
+    ],
+    "correctAnswer": "B",
+    "hints": {
+      "level1_concept": "Cụm động từ: 'overcome fear' (vượt qua nỗi sợ).",
+      "level2_formula": "Xét nghĩa từng động từ với 'your fear': 'overuse' (lạm dụng), 'overcome' (vượt qua), 'overwhelm' (áp đảo), 'overtake' (vượt qua về tốc độ/vượt mặt).",
+      "level3_steps": "Câu nói tự nhủ mình dũng cảm có thể giúp bạn (6) nỗi sợ của mình. Trong các từ 'overuse', 'overcome', 'overwhelm', 'overtake': động từ nào chỉ vượt qua/chiến thắng nỗi sợ?"
+    },
+    "explanation": "Đáp án B ('overcome'): 'overcome your fear' (vượt qua nỗi sợ của bạn) là cụm cố định. 'Overuse' (lạm dụng), 'overwhelm' (áp đảo, thường nỗi sợ áp đảo bạn chứ không phải bạn áp đảo nỗi sợ), 'overtake' (vượt mặt) đều không hợp nghĩa.",
+    "sourceDocTitle": "Nguồn: week-16.docx (Exercise 6 — Đục lỗ tổng hợp)"
+  },
+  {
+    "id": "Q-ENG-T16-31",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-16-on-tap-tong-hop-hk1",
+    "topicName": "Tuần 16: Ôn tập kiến thức tổng hợp HK1 (Revision)",
+    "chapterName": "Chủ đề 4: Cấu trúc câu & Kỹ năng sắp xếp văn bản (Tuần 13 – 20)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "Read the following passage and mark the letter A, B, C, or D to indicate the correct option that best fits blank (1):\n\nYou will need to learn (1) ______ skills. Your parents won’t be there to cook for you or wash your clothes. No one will fix the broken light for you. You’ll need to learn how to do all these things.",
+    "options": [
+      {
+        "id": "A",
+        "content": "protective"
+      },
+      {
+        "id": "B",
+        "content": "internal"
+      },
+      {
+        "id": "C",
+        "content": "domestic"
+      },
+      {
+        "id": "D",
+        "content": "industrial"
+      }
+    ],
+    "correctAnswer": "C",
+    "hints": {
+      "level1_concept": "Cần một tính từ chỉ kỹ năng việc nhà (nấu ăn, giặt giũ, sửa đèn) mà cha mẹ không còn ở bên làm giúp.",
+      "level2_formula": "Xét nghĩa từng tính từ: 'protective' (bảo vệ), 'internal' (bên trong/nội bộ), 'domestic' (thuộc gia đình/việc nhà), 'industrial' (thuộc công nghiệp).",
+      "level3_steps": "Câu nói bạn cần học các kỹ năng (1), vì cha mẹ không ở đó nấu ăn hay giặt giũ cho bạn, không ai sửa bóng đèn hỏng giúp bạn. Trong các từ 'protective', 'internal', 'domestic', 'industrial': tính từ nào chỉ kỹ năng việc nhà?"
+    },
+    "explanation": "Đáp án C ('domestic'): 'domestic skills' là kỹ năng việc nhà (nấu ăn, giặt giũ, sửa chữa lặt vặt). 'Protective' (bảo vệ), 'internal' (bên trong), 'industrial' (công nghiệp) đều không chỉ việc nhà.",
+    "sourceDocTitle": "Nguồn: week-16.docx (Exercise 7 — Đục lỗ tổng hợp)"
+  },
+  {
+    "id": "Q-ENG-T16-32",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-16-on-tap-tong-hop-hk1",
+    "topicName": "Tuần 16: Ôn tập kiến thức tổng hợp HK1 (Revision)",
+    "chapterName": "Chủ đề 4: Cấu trúc câu & Kỹ năng sắp xếp văn bản (Tuần 13 – 20)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "Read the following passage and mark the letter A, B, C, or D to indicate the correct option that best fits blank (2):\n\n• At university, you’ll probably have (2) ______ to complete your essays and assignments so time management is also important. Plan ahead and (3) ______ yourself about tasks that need to be finished.",
+    "options": [
+      {
+        "id": "A",
+        "content": "deadlines"
+      },
+      {
+        "id": "B",
+        "content": "reports"
+      },
+      {
+        "id": "C",
+        "content": "events"
+      },
+      {
+        "id": "D",
+        "content": "schedules"
+      }
+    ],
+    "correctAnswer": "A",
+    "hints": {
+      "level1_concept": "Cần một danh từ chỉ hạn chót nộp bài luận và bài tập ở đại học, liên quan đến quản lý thời gian.",
+      "level2_formula": "Xét nghĩa từng từ: 'deadlines' (hạn chót), 'reports' (báo cáo), 'events' (sự kiện), 'schedules' (lịch trình).",
+      "level3_steps": "Câu nói ở đại học bạn có thể sẽ có (2) để hoàn thành bài luận và bài tập nên quản lý thời gian rất quan trọng. Trong các từ 'deadlines', 'reports', 'events', 'schedules': từ nào chỉ hạn chót phải nộp bài?"
+    },
+    "explanation": "Đáp án A ('deadlines'): 'have deadlines to complete your essays' (có hạn chót để hoàn thành bài luận) đúng ngữ cảnh quản lý thời gian. 'Reports' (báo cáo), 'events' (sự kiện), 'schedules' (lịch trình) không phải thứ 'để hoàn thành bài luận'.",
+    "sourceDocTitle": "Nguồn: week-16.docx (Exercise 7 — Đục lỗ tổng hợp)"
+  },
+  {
+    "id": "Q-ENG-T16-33",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-16-on-tap-tong-hop-hk1",
+    "topicName": "Tuần 16: Ôn tập kiến thức tổng hợp HK1 (Revision)",
+    "chapterName": "Chủ đề 4: Cấu trúc câu & Kỹ năng sắp xếp văn bản (Tuần 13 – 20)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "Read the following passage and mark the letter A, B, C, or D to indicate the correct option that best fits blank (3):\n\n• At university, you’ll probably have (2) ______ to complete your essays and assignments so time management is also important. Plan ahead and (3) ______ yourself about tasks that need to be finished.",
+    "options": [
+      {
+        "id": "A",
+        "content": "reminisce"
+      },
+      {
+        "id": "B",
+        "content": "remember"
+      },
+      {
+        "id": "C",
+        "content": "evoke"
+      },
+      {
+        "id": "D",
+        "content": "remind"
+      }
+    ],
+    "correctAnswer": "D",
+    "hints": {
+      "level1_concept": "Cấu trúc 'remind somebody about/of something' (nhắc ai về việc gì); 'remember' không đi với tân ngữ phản thân + 'about' trong nghĩa này.",
+      "level2_formula": "Xét nghĩa và cấu trúc từng động từ với 'yourself about tasks': 'reminisce' (hồi tưởng, đi với 'about' nhưng không có tân ngữ), 'remember' (nhớ, nhớ cái gì chứ không 'nhớ bản thân về...'), 'evoke' (gợi lên), 'remind' (nhắc nhở ai, remind somebody about something).",
+      "level3_steps": "Câu khuyên hãy lên kế hoạch trước và (3) bản thân về các nhiệm vụ cần hoàn thành, và sau chỗ trống là 'yourself about tasks'. Trong các từ 'reminisce', 'remember', 'evoke', 'remind': động từ nào đi với cấu trúc '... yourself about ...' để chỉ tự nhắc mình?"
+    },
+    "explanation": "Đáp án D ('remind'): 'remind yourself about tasks' (tự nhắc mình về các nhiệm vụ) đúng cấu trúc 'remind somebody about something'. 'Remember yourself about' sai cấu trúc; 'reminisce' (hồi tưởng) không có tân ngữ; 'evoke' (gợi lên) không hợp nghĩa nhắc nhở.",
+    "sourceDocTitle": "Nguồn: week-16.docx (Exercise 7 — Đục lỗ tổng hợp)"
+  },
+  {
+    "id": "Q-ENG-T16-34",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-16-on-tap-tong-hop-hk1",
+    "topicName": "Tuần 16: Ôn tập kiến thức tổng hợp HK1 (Revision)",
+    "chapterName": "Chủ đề 4: Cấu trúc câu & Kỹ năng sắp xếp văn bản (Tuần 13 – 20)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "Read the following passage and mark the letter A, B, C, or D to indicate the correct option that best fits blank (4):\n\n• Another skill students need to learn is (4) ______ to make sure to have enough money to pay for important things like food and study books. Think carefully before you buy anything and try to save money.",
+    "options": [
+      {
+        "id": "A",
+        "content": "marketing"
+      },
+      {
+        "id": "B",
+        "content": "budgeting"
+      },
+      {
+        "id": "C",
+        "content": "computing"
+      },
+      {
+        "id": "D",
+        "content": "accounting"
+      }
+    ],
+    "correctAnswer": "B",
+    "hints": {
+      "level1_concept": "Cần một danh từ (dạng V-ing) chỉ kỹ năng quản lý tiền để đủ trả những thứ quan trọng như thức ăn và sách học.",
+      "level2_formula": "Xét nghĩa từng từ: 'marketing' (tiếp thị), 'budgeting' (lập ngân sách/quản lý chi tiêu), 'computing' (tin học), 'accounting' (kế toán).",
+      "level3_steps": "Câu nói một kỹ năng khác sinh viên cần học là (4) để chắc chắn có đủ tiền trả những thứ quan trọng như thức ăn và sách học, hãy cân nhắc trước khi mua và cố tiết kiệm. Trong các từ 'marketing', 'budgeting', 'computing', 'accounting': từ nào chỉ việc lập kế hoạch chi tiêu?"
+    },
+    "explanation": "Đáp án B ('budgeting'): 'budgeting' là lập ngân sách/quản lý chi tiêu, đúng với việc cân nhắc trước khi mua và tiết kiệm. 'Marketing' (tiếp thị), 'computing' (tin học), 'accounting' (kế toán chuyên nghiệp) đều không phải kỹ năng chi tiêu cá nhân hằng ngày.",
+    "sourceDocTitle": "Nguồn: week-16.docx (Exercise 7 — Đục lỗ tổng hợp)"
+  },
+  {
+    "id": "Q-ENG-T16-35",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-16-on-tap-tong-hop-hk1",
+    "topicName": "Tuần 16: Ôn tập kiến thức tổng hợp HK1 (Revision)",
+    "chapterName": "Chủ đề 4: Cấu trúc câu & Kỹ năng sắp xếp văn bản (Tuần 13 – 20)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "Read the following passage and mark the letter A, B, C, or D to indicate the correct option that best fits blank (5):\n\n• At university, you’ll meet lots of new people and building (5) ______ is another important life skill. Joining a society where you can share an (6) ______ such as sport or drama with other students can help you make friends easier.",
+    "options": [
+      {
+        "id": "A",
+        "content": "relatives"
+      },
+      {
+        "id": "B",
+        "content": "siblings"
+      },
+      {
+        "id": "C",
+        "content": "acquaintances"
+      },
+      {
+        "id": "D",
+        "content": "relationships"
+      }
+    ],
+    "correctAnswer": "D",
+    "hints": {
+      "level1_concept": "Cụm từ cố định: 'building relationships' (xây dựng các mối quan hệ).",
+      "level2_formula": "Xét nghĩa từng từ sau 'building': 'relatives' (họ hàng), 'siblings' (anh chị em ruột), 'acquaintances' (người quen), 'relationships' (mối quan hệ).",
+      "level3_steps": "Câu nói ở đại học bạn sẽ gặp nhiều người mới và xây dựng (5) là một kỹ năng sống quan trọng khác. Trong các từ 'relatives', 'siblings', 'acquaintances', 'relationships': từ nào kết hợp với 'building' thành cụm chỉ xây dựng mối quan hệ?"
+    },
+    "explanation": "Đáp án D ('relationships'): 'building relationships' (xây dựng các mối quan hệ) là cụm cố định, đúng với việc gặp gỡ người mới ở đại học. 'Relatives' (họ hàng) và 'siblings' (anh chị em ruột) là quan hệ huyết thống có sẵn, không phải thứ 'xây dựng' với người mới gặp; 'acquaintances' chỉ người quen, không tạo cụm với 'building'.",
+    "sourceDocTitle": "Nguồn: week-16.docx (Exercise 7 — Đục lỗ tổng hợp)"
+  },
+  {
+    "id": "Q-ENG-T16-36",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-16-on-tap-tong-hop-hk1",
+    "topicName": "Tuần 16: Ôn tập kiến thức tổng hợp HK1 (Revision)",
+    "chapterName": "Chủ đề 4: Cấu trúc câu & Kỹ năng sắp xếp văn bản (Tuần 13 – 20)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "Read the following passage and mark the letter A, B, C, or D to indicate the correct option that best fits blank (6):\n\n• At university, you’ll meet lots of new people and building (5) ______ is another important life skill. Joining a society where you can share an (6) ______ such as sport or drama with other students can help you make friends easier.",
+    "options": [
+      {
+        "id": "A",
+        "content": "interest"
+      },
+      {
+        "id": "B",
+        "content": "excitement"
+      },
+      {
+        "id": "C",
+        "content": "approval"
+      },
+      {
+        "id": "D",
+        "content": "opinion"
+      }
+    ],
+    "correctAnswer": "A",
+    "hints": {
+      "level1_concept": "Cụm từ cố định: 'share an interest' (có chung một sở thích).",
+      "level2_formula": "Xét nghĩa từng từ: 'interest' (sở thích), 'excitement' (sự hào hứng), 'approval' (sự chấp thuận), 'opinion' (ý kiến).",
+      "level3_steps": "Câu nói tham gia một câu lạc bộ nơi bạn có thể chia sẻ (6) như thể thao hay kịch với các sinh viên khác sẽ giúp kết bạn dễ hơn. Trong các từ 'interest', 'excitement', 'approval', 'opinion': từ nào kết hợp với 'share an ...' và ví dụ 'sport or drama' để chỉ sở thích chung?"
+    },
+    "explanation": "Đáp án A ('interest'): 'share an interest such as sport or drama' (có chung sở thích như thể thao hay kịch) là cụm cố định. 'Excitement' (hào hứng), 'approval' (chấp thuận), 'opinion' (ý kiến) không tạo cụm 'share an ...' với ví dụ thể thao/kịch.",
+    "sourceDocTitle": "Nguồn: week-16.docx (Exercise 7 — Đục lỗ tổng hợp)"
   },
 
 ];

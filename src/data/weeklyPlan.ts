@@ -244,7 +244,7 @@ export const WEEKLY_PLAN: WeekPlanItem[] = [
     topicIds: ["anh-tuan-01-tu-loai"],
     subjectId: "tieng-anh-12",
     semester: 1,
-    totalTargetQuestions: 50,
+    totalTargetQuestions: 66,
   },
   {
     id: "anh-plan-tuan-02",
@@ -257,7 +257,7 @@ export const WEEKLY_PLAN: WeekPlanItem[] = [
     topicIds: ["anh-tuan-02-trat-tu-tu"],
     subjectId: "tieng-anh-12",
     semester: 1,
-    totalTargetQuestions: 50,
+    totalTargetQuestions: 62,
   },
   {
     id: "anh-plan-tuan-03",
@@ -270,7 +270,7 @@ export const WEEKLY_PLAN: WeekPlanItem[] = [
     topicIds: ["anh-tuan-03-menh-de-quan-he"],
     subjectId: "tieng-anh-12",
     semester: 1,
-    totalTargetQuestions: 46,
+    totalTargetQuestions: 48,
   },
   {
     id: "anh-plan-tuan-04",
@@ -283,7 +283,7 @@ export const WEEKLY_PLAN: WeekPlanItem[] = [
     topicIds: ["anh-tuan-04-dong-tu-nguyen-mau-danh-dong-tu"],
     subjectId: "tieng-anh-12",
     semester: 1,
-    totalTargetQuestions: 30,
+    totalTargetQuestions: 32,
   },
   {
     id: "anh-plan-tuan-05",
@@ -311,7 +311,7 @@ export const WEEKLY_PLAN: WeekPlanItem[] = [
     topicIds: ["anh-tuan-06-gioi-tu"],
     subjectId: "tieng-anh-12",
     semester: 1,
-    totalTargetQuestions: 73,
+    totalTargetQuestions: 76,
   },
   {
     id: "anh-plan-tuan-07",
@@ -352,7 +352,7 @@ export const WEEKLY_PLAN: WeekPlanItem[] = [
     topicIds: ["anh-tuan-09-luong-tu-lien-tu"],
     subjectId: "tieng-anh-12",
     semester: 1,
-    totalTargetQuestions: 35,
+    totalTargetQuestions: 51,
   },
   {
     id: "anh-plan-tuan-10",
@@ -365,7 +365,7 @@ export const WEEKLY_PLAN: WeekPlanItem[] = [
     topicIds: ["anh-tuan-10-cum-dong-tu"],
     subjectId: "tieng-anh-12",
     semester: 1,
-    totalTargetQuestions: 1,
+    totalTargetQuestions: 2,
   },
   {
     id: "anh-plan-tuan-11",
@@ -445,7 +445,7 @@ export const WEEKLY_PLAN: WeekPlanItem[] = [
     topicIds: ["anh-tuan-16-on-tap-tong-hop-hk1"],
     subjectId: "tieng-anh-12",
     semester: 1,
-    totalTargetQuestions: 20,
+    totalTargetQuestions: 36,
   },
   {
     id: "anh-plan-tuan-18",
