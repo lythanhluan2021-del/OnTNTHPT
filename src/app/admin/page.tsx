@@ -86,7 +86,7 @@ interface AccountRequestItem {
 }
 
 export default function AdminDashboardPage() {
-  const { user, isLoggedIn, isAdmin, login, logout } = useAuth();
+  const { user, isLoggedIn, isAdmin, login, logout, changePassword } = useAuth();
 
   // 1. Data States
   const [overview, setOverview] = useState<AdminDashboardOverview | null>(null);
@@ -208,6 +208,13 @@ export default function AdminDashboardPage() {
   const [adminPasswordInput, setAdminPasswordInput] = useState("");
   const [adminLoginError, setAdminLoginError] = useState("");
   const [isAdminLoggingIn, setIsAdminLoggingIn] = useState(false);
+  // GĐ1: tài khoản admin bị ép đổi mật khẩu thì hiện form đổi ngay tại trang quản trị.
+  const [pendingAdminChange, setPendingAdminChange] = useState<{
+    userId: string;
+    currentPassword: string;
+  } | null>(null);
+  const [adminNewPassword, setAdminNewPassword] = useState("");
+  const [adminConfirmPassword, setAdminConfirmPassword] = useState("");
 
   // Nạp dữ liệu học sinh & tổng quan từ cache để tránh nhấp nháy khi chuyển trang
   useEffect(() => {
@@ -602,13 +609,59 @@ export default function AdminDashboardPage() {
     setIsAdminLoggingIn(true);
     setAdminLoginError("");
 
-    const res = await login(adminUsernameInput, adminPasswordInput);
+    // Cắt khoảng trắng 2 đầu: bàn phím điện thoại hay tự thêm dấu cách sau mật khẩu.
+    const res = await login(adminUsernameInput.trim(), adminPasswordInput.trim());
     setIsAdminLoggingIn(false);
-    if (!res.success) {
+    if (res.success) {
+      soundManager.playSuccess();
+    } else if (res.mustChangePassword && res.userId) {
+      // Mật khẩu cũ đúng nhưng bắt buộc phải đổi trước khi được cấp phiên.
+      setPendingAdminChange({
+        userId: res.userId,
+        currentPassword: adminPasswordInput.trim(),
+      });
+      setAdminNewPassword("");
+      setAdminConfirmPassword("");
+      setAdminLoginError("");
+    } else {
       soundManager.playError();
       setAdminLoginError(res.message);
-    } else {
+    }
+  };
+
+  const handleAdminChangePassword = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!pendingAdminChange) return;
+    if (adminNewPassword.length < 8) {
+      soundManager.playError();
+      setAdminLoginError("Mật khẩu mới phải có ít nhất 8 ký tự.");
+      return;
+    }
+    if (adminNewPassword !== adminConfirmPassword) {
+      soundManager.playError();
+      setAdminLoginError("Mật khẩu xác nhận chưa khớp với mật khẩu mới.");
+      return;
+    }
+    if (adminNewPassword === pendingAdminChange.currentPassword) {
+      soundManager.playError();
+      setAdminLoginError("Mật khẩu mới phải khác mật khẩu hiện tại.");
+      return;
+    }
+    setIsAdminLoggingIn(true);
+    setAdminLoginError("");
+    const res = await changePassword(
+      pendingAdminChange.userId,
+      pendingAdminChange.currentPassword,
+      adminNewPassword
+    );
+    setIsAdminLoggingIn(false);
+    if (res.success) {
       soundManager.playSuccess();
+      // changePassword() đã setUser + cấp phiên mới bằng cookie -> isAdmin=true, tự vào dashboard.
+      setPendingAdminChange(null);
+    } else {
+      soundManager.playError();
+      setAdminLoginError(res.message);
     }
   };
 
@@ -1469,6 +1522,53 @@ export default function AdminDashboardPage() {
             </div>
           )}
 
+          {pendingAdminChange ? (
+            <form onSubmit={handleAdminChangePassword} className="space-y-4">
+              <div className="p-3 rounded-neu-sm bg-amber-50 border border-amber-200 text-amber-800 text-xs font-semibold leading-relaxed shadow-neu-flat-xs">
+                Tài khoản quản trị bắt buộc đổi mật khẩu trước khi tiếp tục. Mật khẩu mới phải có ít nhất 8 ký tự và khác mật khẩu hiện tại.
+              </div>
+              <div className="space-y-1">
+                <label className="text-xs font-bold text-slate-700 px-1">
+                  Mật khẩu mới:
+                </label>
+                <input
+                  type="password"
+                  value={adminNewPassword}
+                  onChange={(e) => setAdminNewPassword(e.target.value)}
+                  autoCapitalize="off"
+                  autoCorrect="off"
+                  autoComplete="new-password"
+                  className="w-full px-3.5 py-2.5 rounded-neu-sm bg-[#e6ecf5] shadow-neu-inset text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500/40"
+                  placeholder="Nhập mật khẩu mới (≥ 8 ký tự)..."
+                />
+              </div>
+
+              <div className="space-y-1">
+                <label className="text-xs font-bold text-slate-700 px-1">
+                  Xác nhận mật khẩu mới:
+                </label>
+                <input
+                  type="password"
+                  value={adminConfirmPassword}
+                  onChange={(e) => setAdminConfirmPassword(e.target.value)}
+                  autoCapitalize="off"
+                  autoCorrect="off"
+                  autoComplete="new-password"
+                  className="w-full px-3.5 py-2.5 rounded-neu-sm bg-[#e6ecf5] shadow-neu-inset text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500/40"
+                  placeholder="Nhập lại mật khẩu mới..."
+                />
+              </div>
+
+              <button
+                type="submit"
+                disabled={isAdminLoggingIn}
+                className="w-full py-3 rounded-neu font-bold text-sm text-white bg-indigo-600 hover:bg-indigo-700 shadow-neu-flat active:shadow-neu-inset transition flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+              >
+                <KeyRound className="w-4 h-4" />
+                <span>{isAdminLoggingIn ? "Đang đổi mật khẩu..." : "Đổi Mật Khẩu & Vào Quản Trị"}</span>
+              </button>
+            </form>
+          ) : (
           <form onSubmit={handleAdminLogin} className="space-y-4">
             <div className="space-y-1">
               <label className="text-xs font-bold text-slate-700 px-1">
@@ -1478,6 +1578,9 @@ export default function AdminDashboardPage() {
                 type="text"
                 value={adminUsernameInput}
                 onChange={(e) => setAdminUsernameInput(e.target.value)}
+                autoCapitalize="off"
+                autoCorrect="off"
+                autoComplete="username"
                 className="w-full px-3.5 py-2.5 rounded-neu-sm bg-[#e6ecf5] shadow-neu-inset text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500/40"
                 placeholder="Nhập tài khoản quản trị..."
               />
@@ -1491,6 +1594,9 @@ export default function AdminDashboardPage() {
                 type="password"
                 value={adminPasswordInput}
                 onChange={(e) => setAdminPasswordInput(e.target.value)}
+                autoCapitalize="off"
+                autoCorrect="off"
+                autoComplete="current-password"
                 className="w-full px-3.5 py-2.5 rounded-neu-sm bg-[#e6ecf5] shadow-neu-inset text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500/40"
                 placeholder="••••••••"
               />
@@ -1505,6 +1611,7 @@ export default function AdminDashboardPage() {
               <span>{isAdminLoggingIn ? "Đang xác thực..." : "Xác Thực Quản Trị"}</span>
             </button>
           </form>
+          )}
 
           <div className="pt-2 border-t border-slate-300/60 flex items-center justify-between text-xs">
             <Link
