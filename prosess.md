@@ -1312,6 +1312,8 @@ Nếu phiên sau thấy `main` lệch remote: `git fetch` + `git log HEAD..origi
 - Hệ quả còn mở: chủ đề T13/T14/T15 trong sidebar vẫn 0 câu thật (4 file week-13..16 không lấp được); file kế hoạch ghi 2026–2027 nhưng nội dung ghi "NĂM HỌC 2025–2026" — thầy kiểm tra lại khi rảnh.
 - Bản live hiện tại: buildId Z12vFm95-3qb8EMiuRuj2, 419 mã Q-ENG, HS đăng nhập bình thường.
 - LỖI SIDEBAR TRÊN ĐIỆN THOẠI (thầy báo 16:50, kèm ảnh màn hình luyện tập 10F): khi đang mở 1 câu hỏi thì KHÔNG còn nút nào mở được sidebar — do 2 việc cộng lại: (1) nút hamburger ở header đã bỏ theo yêu cầu thầy 13:27; (2) BottomNav (có nút "Bài học") bị ẩn khi đang làm bài (page.tsx: chỉ render khi !(practice && currentQuestion)). Sidebar lúc đóng thì trượt khỏi màn hình, nút mở/đóng nằm bên trong sidebar nên không bấm được.
+- CÁCH MỞ TẠM TRƯỚC KHI SỬA: bấm "Lý thuyết" ở hàng nút trên cùng → BottomNav hiện lại → bấm "Bài học" ở dưới cùng.
+- ĐÃ SỬA + LÊN WEB (commit d28670e, buildId eEV9kVkmgJ0pirAhRq-OJ ổn định; kiểm chứng live chunk app/page-cbbc87d6b8df30f9.js: có nút nổi "bottom-20 right-3" + chữ "Bài học"/"Mở cây bài học"): thêm nút nổi "Bài học" màu xanh ở góc phải, phía trên nút "Câu Tiếp Theo", chỉ hiện trên điện thoại khi đang làm bài và sidebar đang đóng; bấm vào mở cây bài học. HS đăng nhập 123 → 200, stats 22 tài khoản / 16.824 bài làm.
 
 ## 05/12/2026 — GĐ2 M3: LỜI GIẢI PYTHON (47 CÂU)
 - Kiểm chứng trước: bank có 48 mã PY (PY-01, 02, 04–20, 22–39, 41, 43–51, 54 — các số 03, 21, 40, 42, 52, 53 không tồn tại); đúng 47 câu có explanation placeholder "Câu hỏi trích xuất từ tài liệu ôn thi THPT Chuyên đề 10F - Lập trình cơ bản." (trừ PY-01 đã có lời giải thật). Đã viết lời giải thật cho đúng 47 câu đó.
