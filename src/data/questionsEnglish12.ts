@@ -1925,20 +1925,20 @@ export const ENGLISH_12_QUESTIONS: Question[] = [
     chapterName: "Ch\u1ee7 \u0111\u1ec1 1: D\u1ea1ng b\u00e0i \u0111\u1ee5c l\u1ed7 1 (Form b\u00e0i qu\u1ea3ng c\u00e1o) (Tu\u1ea7n 1 \u2013 5)",
     difficulty: "ThongHieu",
     type: "multiple_choice",
-    content: "Students were (8) __________ by various performances, from singing to traditional dancing.\n\nMark the letter A, B, C, or D to indicate the correct option that best fits blank (8):",
+    content: "It’s a (8) _________ experience where students learn teamwork and celebrate the holiday.\n\nMark the letter A, B, C, or D to indicate the correct option that best fits blank (8):",
     options: [
       { id: "A", content: "fascinate" },
       { id: "B", content: "fascination" },
       { id: "C", content: "fascinating" },
       { id: "D", content: "fascinated" },
     ],
-    correctAnswer: "D",
+    correctAnswer: "C",
     hints: {
-      level1_concept: "C\u1ea5u tr\u00fac b\u1ecb \u0111\u1ed9ng / t\u00ednh t\u1eeb ch\u1ec9 c\u1ea3m x\u00fac: be fascinated by something (b\u1ecb cu\u1ed1n h\u00fat, m\u00ea ho\u1eb7c b\u1edfi c\u00e1i g\u00ec).",
-      level2_formula: "X\u00e1c \u0111\u1ecbnh t\u1eeb lo\u1ea1i v\u00e0 tr\u1eadt t\u1ef1 t\u1eeb: Tr\u1eadt t\u1ef1 t\u00ednh t\u1eeb OSASCOMP (Opinion -> Size -> Colour -> Origin -> Material) + Noun.",
-      level3_steps: "Ch\u1ee7 ng\u1eef l\u00e0 h\u1ecdc sinh 'Students', \u0111i v\u1edbi 'were ... by' ch\u1ec9 c\u1ea3m x\u00fac b\u1ecb l\u00f4i cu\u1ed1n b\u1edfi c\u00e1c ti\u1ebft m\u1ee5c bi\u1ec3u di\u1ec5n n\u00ean d\u00f9ng qu\u00e1 kh\u1ee9 ph\u00e2n t\u1eeb/t\u00ednh t\u1eeb 'fascinated'. Do \u0111\u00f3 \u0111\u00e1p \u00e1n \u0111\u00fang l\u00e0 D.",
+      level1_concept: "Tính từ đuôi -ing miêu tả sự vật gây ra cảm xúc; tính từ đuôi -ed miêu tả cảm xúc của người.",
+      level2_formula: "Danh từ 'experience' là sự vật gây ra cảm giác → dùng tính từ -ing (fascinating = đầy hấp dẫn, lôi cuốn).",
+      level3_steps: "Từ cần điền bổ nghĩa cho danh từ 'experience' — một trải nghiệm gây cảm giác thích thú. Trong 4 dạng fascinate / fascination / fascinating / fascinated, dạng nào là tính từ miêu tả sự vật gây ra cảm xúc?",
     },
-    explanation: "Ch\u1ee7 ng\u1eef l\u00e0 h\u1ecdc sinh 'Students', \u0111i v\u1edbi 'were ... by' ch\u1ec9 c\u1ea3m x\u00fac b\u1ecb l\u00f4i cu\u1ed1n b\u1edfi c\u00e1c ti\u1ebft m\u1ee5c bi\u1ec3u di\u1ec5n n\u00ean d\u00f9ng qu\u00e1 kh\u1ee9 ph\u00e2n t\u1eeb/t\u00ednh t\u1eeb 'fascinated'. Do \u0111\u00f3 \u0111\u00e1p \u00e1n \u0111\u00fang l\u00e0 D.",
+    explanation: "'Experience' là sự vật gây ra cảm xúc nên dùng tính từ -ing 'fascinating' (đầy hấp dẫn, lôi cuốn). 'Fascinated' chỉ dùng cho người cảm thấy bị cuốn hút. Đáp án C.",
     sourceDocTitle: "TI\u1ebeT 3,4.docx (T\u1ed5 Ti\u1ebfng Anh - THPT Nguy\u1ec5n Sinh S\u1eafc)",
   },
   {
@@ -6068,7 +6068,7 @@ export const ENGLISH_12_QUESTIONS: Question[] = [
     "chapterName": "Chủ đề 1: Dạng bài đục lỗ 1 (Form bài quảng cáo) (Tuần 1 – 5)",
     "difficulty": "ThongHieu",
     "type": "multiple_choice",
-    "content": "Read the following advertisement and mark the letter A, B, C, or D to indicate the correct option that best fits blank (4):\n\nCustomers are welcome **(4)** _______ our specialty treats before placing any large order.",
+    "content": "Read the following advertisement and mark the letter A, B, C, or D to indicate the correct option that best fits blank (4):\n\nThey are prepared so perfectly that you simply can’t resist **(4)** _______ them.",
     "options": [
       {
         "id": "A",
@@ -6087,13 +6087,13 @@ export const ENGLISH_12_QUESTIONS: Question[] = [
         "content": "taste"
       }
     ],
-    "correctAnswer": "C",
+    "correctAnswer": "B",
     "hints": {
-      "level1_concept": "Cấu trúc 'be welcome to V' (được chào đón/hoan nghênh làm gì).",
-      "level2_formula": "be welcome + to-infinitive (to V).",
-      "level3_steps": "Sau 'are welcome' đi với động từ nguyên mẫu có to -> 'to taste'."
+      "level1_concept": "Sau 'can't resist' (không thể cưỡng lại) động từ ở dạng V-ing.",
+      "level2_formula": "can't resist + V-ing (không thể cưỡng lại việc làm gì).",
+      "level3_steps": "Cụm 'can't resist' luôn đi với dạng nào của động từ? Trong 4 phương án to tasting / tasting / to taste / taste, dạng nào đứng sau 'can't resist'?"
     },
-    "explanation": "Cấu trúc: 'be welcome + to V' (được mời/hoan nghênh làm gì). Vì vậy chọn 'to taste'.",
+    "explanation": "'Can't resist' (không thể cưỡng lại) luôn đi với V-ing. Vì vậy đáp án đúng là B 'tasting'.",
     "sourceDocTitle": "Kế hoạch Ôn thi TN THPT - Tổ Tiếng Anh THPT Nguyễn Sinh Sắc"
   },
   {
@@ -6104,7 +6104,7 @@ export const ENGLISH_12_QUESTIONS: Question[] = [
     "chapterName": "Chủ đề 1: Dạng bài đục lỗ 1 (Form bài quảng cáo) (Tuần 1 – 5)",
     "difficulty": "ThongHieu",
     "type": "multiple_choice",
-    "content": "Read the following advertisement and mark the letter A, B, C, or D to indicate the correct option that best fits blank (5):\n\nCall our hotline early to **(5)** _______ a reservation for your family feast and secure special discounts.",
+    "content": "Read the following advertisement and mark the letter A, B, C, or D to indicate the correct option that best fits blank (5):\n\nDon’t let a messy house **(5)** _______ people the wrong impression that you don’t care about your home or the holiday spirit.",
     "options": [
       {
         "id": "A",
@@ -6123,13 +6123,13 @@ export const ENGLISH_12_QUESTIONS: Question[] = [
         "content": "put"
       }
     ],
-    "correctAnswer": "A",
+    "correctAnswer": "C",
     "hints": {
-      "level1_concept": "Cụm từ cố định (Collocation) đi với danh từ 'reservation'.",
-      "level2_formula": "make a reservation = book a table/place (đặt chỗ trước).",
-      "level3_steps": "Đi với 'a reservation' luôn là động từ 'make'."
+      "level1_concept": "Cụm từ cố định 'give someone the wrong impression' (tạo ấn tượng sai cho ai).",
+      "level2_formula": "give + somebody + the impression (tạo ấn tượng cho ai đó).",
+      "level3_steps": "Câu nói về ngôi nhà bừa bộn tạo ấn tượng sai cho khách đến chơi. Trong 4 động từ make / create / give / put, động từ nào kết hợp với 'people the wrong impression'?"
     },
-    "explanation": "Cụm từ cố định: 'make a reservation' có nghĩa là đặt chỗ trước. Các từ khác không kết hợp với 'reservation'.",
+    "explanation": "Cụm cố định là 'give someone the wrong impression' (gây ấn tượng sai cho ai). Đáp án đúng là C 'give'.",
     "sourceDocTitle": "Kế hoạch Ôn thi TN THPT - Tổ Tiếng Anh THPT Nguyễn Sinh Sắc"
   },
   {
@@ -6140,7 +6140,7 @@ export const ENGLISH_12_QUESTIONS: Question[] = [
     "chapterName": "Chủ đề 1: Dạng bài đục lỗ 1 (Form bài quảng cáo) (Tuần 1 – 5)",
     "difficulty": "NhanBiet",
     "type": "multiple_choice",
-    "content": "Read the following advertisement and mark the letter A, B, C, or D to indicate the correct option that best fits blank (6):\n\nFor more details, don't hesitate to get in touch **(6)** _______ our friendly consulting team via hotline.",
+    "content": "Read the following advertisement and mark the letter A, B, C, or D to indicate the correct option that best fits blank (6):\n\nWe’ll also provide decorations that differ **(6)** _______ style and theme, bringing a unique and festive vibe to your home for a memorable Tet celebration.",
     "options": [
       {
         "id": "A",
@@ -6159,13 +6159,13 @@ export const ENGLISH_12_QUESTIONS: Question[] = [
         "content": "about"
       }
     ],
-    "correctAnswer": "C",
+    "correctAnswer": "A",
     "hints": {
-      "level1_concept": "Cụm thành ngữ liên lạc với ai đó.",
-      "level2_formula": "get in touch with somebody = contact somebody.",
-      "level3_steps": "Thành ngữ 'get in touch' luôn đi với giới từ 'with'."
+      "level1_concept": "Cụm từ 'differ in' (khác nhau về mặt nào đó).",
+      "level2_formula": "differ + in + danh từ (khác nhau về...).",
+      "level3_steps": "Câu nói về đồ trang trí khác nhau về phong cách và chủ đề. Trong 4 giới từ in / from / with / about, giới từ nào đi sau 'differ' khi nói khác nhau về một khía cạnh?"
     },
-    "explanation": "Cụm thành ngữ cố định: 'get in touch with someone' có nghĩa là liên lạc, kết nối với ai.",
+    "explanation": "'Differ in something' có nghĩa là khác nhau về mặt nào đó (ở đây là về style and theme). Đáp án đúng là A 'in'.",
     "sourceDocTitle": "Kế hoạch Ôn thi TN THPT - Tổ Tiếng Anh THPT Nguyễn Sinh Sắc"
   },
   {
@@ -6356,7 +6356,7 @@ export const ENGLISH_12_QUESTIONS: Question[] = [
     "chapterName": "Chủ đề 1: Dạng bài đục lỗ 1 (Form bài quảng cáo) (Tuần 1 – 5)",
     "difficulty": "ThongHieu",
     "type": "multiple_choice",
-    "content": "Read the following technology product advertisement and mark the letter A, B, C, or D to indicate the correct option that best fits blank (20):\n\nInteractive study challenges help keep learners constantly **(20)** _______ throughout their exam preparation journey.",
+    "content": "Read the following technology product advertisement and mark the letter A, B, C, or D to indicate the correct option that best fits blank (20):\n\nMany people also enjoy the feature that allows them **(19)** ________ their progress daily, which can be very **(20)** ________.",
     "options": [
       {
         "id": "A",
@@ -6375,13 +6375,13 @@ export const ENGLISH_12_QUESTIONS: Question[] = [
         "content": "motivate"
       }
     ],
-    "correctAnswer": "A",
+    "correctAnswer": "B",
     "hints": {
-      "level1_concept": "Cấu trúc 'keep someone + adjective' chỉ trạng thái cảm xúc của con người.",
-      "level2_formula": "keep + O (learners) + Adj: người học cảm thấy có động lực -> dùng tính từ phân từ bị động 'motivated'.",
-      "level3_steps": "Học sinh được thúc đẩy, cảm thấy tràn đầy động lực -> 'motivated'."
+      "level1_concept": "Tính từ đuôi -ing miêu tả sự vật gây ra cảm xúc; tính từ đuôi -ed miêu tả cảm xúc của người.",
+      "level2_formula": "Mệnh đề 'which can be very (20) ___' miêu tả 'the feature' (tính năng — sự vật) → dùng tính từ -ing.",
+      "level3_steps": "Chỗ trống (20) miêu tả 'the feature' — một tính năng gây cảm hứng cho người dùng. Trong 4 dạng motivated / motivating / motivatingly / motivate, dạng nào là tính từ miêu tả sự vật gây ra cảm xúc?"
     },
-    "explanation": "Cấu trúc: 'keep + O + Adj'. 'Learners' là tân ngữ chỉ người, miêu tả cảm xúc được truyền cảm hứng và động lực nên dùng tính từ phân từ hai 'motivated'.",
+    "explanation": "Mệnh đề 'which can be very (20) ___' miêu tả 'the feature' (tính năng — sự vật gây cảm hứng) nên dùng tính từ -ing 'motivating'. 'Motivated' chỉ dùng cho người cảm thấy có động lực. Đáp án đúng là B.",
     "sourceDocTitle": "Kế hoạch Ôn thi TN THPT - Tổ Tiếng Anh THPT Nguyễn Sinh Sắc"
   },
 
