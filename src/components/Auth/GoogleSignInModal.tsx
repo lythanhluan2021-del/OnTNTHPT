@@ -2,30 +2,31 @@
 
 import React from "react";
 import { soundManager } from "@/lib/audioEffects";
-import { X, AlertCircle } from "lucide-react";
+import { X } from "lucide-react";
+import { GoogleSignInButton } from "./GoogleSignInButton";
 
 interface GoogleSignInModalProps {
   isOpen: boolean;
   onClose: () => void;
   /**
-   * Giữ lại để các nơi gọi (StudentLoginGate, LoginModal) không phải đổi
-   * chữ ký — nhưng KHÔNG bao giờ được gọi khi Google login đang tắt.
-   * Khi nào có GOOGLE_CLIENT_ID và triển khai đường FULL thì modal này
-   * mới gọi lại onSuccess với ID token đã xác thực.
+   * Nhận Google ID token (credential) đã lấy từ nút Google thật, gửi về
+   * /api/auth/google để xác thực. Nơi gọi thường nối thẳng vào
+   * AuthContext.loginWithGoogle({ credential }).
    */
-  onSuccess: (data: { email: string; fullName: string; className: string }) => Promise<{ success: boolean; message: string }>;
+  onSuccess: (data: { credential: string }) => Promise<{ success: boolean; message: string }>;
 }
 
 /**
- * Đăng nhập Google — TẠM THỜI TẮT (GĐ1 an ninh).
- * Chưa có Google OAuth Client ID nên không thể xác thực tài khoản Google
- * thật; form nhập email thủ công cũ đã bị gỡ vì nó cho phép giả mạo bất kỳ
- * email nào (kể cả email admin) để chiếm tài khoản. Modal chỉ còn thông
- * báo tạm tắt + hướng dẫn dùng tài khoản do thầy cấp.
+ * Đăng nhập Google — BẬT LẠI 05/12/2026 (đường FULL).
+ * Modal render nút Google thật (Google Identity Services); Google trả ID
+ * token về, máy chủ verify rồi match/link/tự tạo tài khoản học sinh
+ * (chính sách 05/12/2026 13:07: Google cũ hay mới đều đăng nhập được).
+ * Không còn form nhập email thủ công (đã gỡ ở GĐ1 vì cho phép giả mạo).
  */
 export const GoogleSignInModal: React.FC<GoogleSignInModalProps> = ({
   isOpen,
   onClose,
+  onSuccess,
 }) => {
   if (!isOpen) return null;
 
@@ -72,16 +73,17 @@ export const GoogleSignInModal: React.FC<GoogleSignInModalProps> = ({
           <h2 className="text-base sm:text-lg font-black text-slate-800 tracking-tight">
             Đăng Nhập Bằng Google
           </h2>
+          <p className="text-[11px] leading-relaxed text-slate-500">
+            Học sinh dùng tài khoản Google của mình để vào học. Tài khoản
+            Google chưa có trong hệ thống sẽ được tạo tự động.
+          </p>
         </div>
 
-        {/* Thông báo tạm tắt */}
-        <div className="p-3.5 rounded-neu-sm bg-amber-50 border border-amber-200 text-amber-800 text-xs font-semibold flex items-start gap-2 shadow-neu-flat-xs">
-          <AlertCircle className="w-4 h-4 flex-shrink-0 mt-0.5 text-amber-600" />
-          <span>
-            Đăng nhập Google tạm thời không dùng được — vui lòng dùng tài khoản
-            do thầy cấp.
-          </span>
-        </div>
+        {/* Nút Google thật (Google Identity Services) */}
+        <GoogleSignInButton
+          onCredential={async (credential) => onSuccess({ credential })}
+          onSuccess={onClose}
+        />
 
         <button
           type="button"
@@ -91,7 +93,7 @@ export const GoogleSignInModal: React.FC<GoogleSignInModalProps> = ({
           }}
           className="w-full py-2.5 rounded-neu-sm font-bold text-xs text-slate-600 bg-[#e6ecf5] shadow-neu-flat-xs hover:shadow-neu-inset transition"
         >
-          Đã hiểu
+          Hủy
         </button>
       </div>
     </div>

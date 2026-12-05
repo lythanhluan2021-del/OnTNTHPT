@@ -3,7 +3,6 @@
 import React, { useState } from "react";
 import { useAuth } from "@/contexts/AuthContext";
 import { soundManager } from "@/lib/audioEffects";
-import { GoogleSignInModal } from "./GoogleSignInModal";
 import { GlassyLoginCard } from "./GlassyLoginCard";
 import { PublicStatsPanel } from "./PublicStatsPanel";
 import { AlertCircle, KeyRound, Lock } from "lucide-react";
@@ -17,10 +16,9 @@ import { AlertCircle, KeyRound, Lock } from "lucide-react";
  * đổi mật khẩu bắt buộc; đổi xong mới vào học.
  */
 export const StudentLoginGate: React.FC = () => {
-  const { login, loginWithGoogle, changePassword } = useAuth();
+  const { login, changePassword } = useAuth();
   const [isLoading, setIsLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
-  const [isGoogleModalOpen, setIsGoogleModalOpen] = useState(false);
   // Đang ở bước đổi mật khẩu bắt buộc (sau khi đăng nhập đúng mật khẩu cũ).
   const [pendingChange, setPendingChange] = useState<{
     userId: string;
@@ -172,7 +170,6 @@ export const StudentLoginGate: React.FC = () => {
             isLoading={isLoading}
             errorMessage={errorMessage}
             onLogin={handleLogin}
-            onGoogleClick={() => setIsGoogleModalOpen(true)}
           />
         )}
 
@@ -185,15 +182,6 @@ export const StudentLoginGate: React.FC = () => {
           hàng, thanh toán hay CCCD.
         </p>
       </div>
-
-      {/* Modal Đăng nhập Google */}
-      <GoogleSignInModal
-        isOpen={isGoogleModalOpen}
-        onClose={() => setIsGoogleModalOpen(false)}
-        onSuccess={async (data) => {
-          return await loginWithGoogle(data);
-        }}
-      />
 
       {/* Footer nhỏ nhẹ */}
       <footer className="relative z-10 mt-6 text-center text-[11px] text-slate-500 font-medium">

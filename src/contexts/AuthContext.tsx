@@ -20,12 +20,11 @@ interface AuthContextType {
   openLoginModal: () => void;
   closeLoginModal: () => void;
   login: (username: string, password: string, rememberMe?: boolean) => Promise<LoginResult>;
-  loginWithGoogle: (data: {
-    email: string;
-    fullName?: string;
-    avatarUrl?: string;
-    className?: string;
-  }) => Promise<{ success: boolean; message: string }>;
+  /** Đăng nhập Google bằng ID token (credential) từ Google Identity Services. */
+  loginWithGoogle: (data: { credential: string }) => Promise<{
+    success: boolean;
+    message: string;
+  }>;
   changePassword: (
     userId: string,
     currentPassword: string,
@@ -118,18 +117,18 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
   };
 
-  const loginWithGoogle = async (data: {
-    email: string;
-    fullName?: string;
-    avatarUrl?: string;
-    className?: string;
-  }): Promise<{ success: boolean; message: string }> => {
+  // Đăng nhập Google: chỉ gửi ID token (credential) về máy chủ để verify.
+  // KHÔNG gửi email/họ tên thô do client tự khai (lỗ hổng cũ ở GĐ1).
+  const loginWithGoogle = async (data: { credential: string }): Promise<{
+    success: boolean;
+    message: string;
+  }> => {
     try {
       const res = await fetch("/api/auth/google", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         credentials: "same-origin",
-        body: JSON.stringify(data),
+        body: JSON.stringify({ credential: data.credential }),
       });
 
       const resData = await res.json();
