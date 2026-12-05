@@ -1088,7 +1088,6 @@ export default function AppHome() {
       >
         {/* Header cho mobile & desktop */}
         <Header
-          onToggleSidebar={() => setIsSidebarOpen((prev) => !prev)}
           activeTab={activeTab}
           onChangeTab={setActiveTab}
           subjectTitle={currentSubject?.name || "Môn học"}
