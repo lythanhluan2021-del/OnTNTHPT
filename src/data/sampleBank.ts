@@ -2544,7 +2544,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       },
       {
         "id": "c",
-        "content": "Nếu điểm số của học sinh là 7.5, câu lệnh if có thể kiểm tra và phân loại là \"Khá\" bằng cách sử dụng cấu trúc:\nif diem = 8.0:\nprint(\"Giỏi\")\nelif diem = 6.5:\nprint(\"Khá\")",
+        "content": "Nếu điểm số của học sinh là 7.5, câu lệnh if có thể kiểm tra và phân loại là \"Khá\" bằng cách sử dụng cấu trúc:\nif diem >= 8.0:\n    print(\"Giỏi\")\nelif diem >= 6.5:\n    print(\"Khá\")",
         "correctAnswer": true
       },
       {
@@ -2558,7 +2558,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Kiểm tra tính chính xác của cú pháp, kiểu dữ liệu ép kiểu và logic thuật toán của từng phát biểu.",
       "level3_steps": "Quy tắc chấm điểm thi tốt nghiệp THPT: Đúng 1 ý: 0.1đ; Đúng 2 ý: 0.25đ; Đúng 3 ý: 0.5đ; Đúng cả 4 ý: 1.0đ."
     },
-    "explanation": "Đáp án chi tiết từng mệnh đề:\n- Ý a) : Đúng (Câu lệnh if kiểm tra điều kiện điểm >= 8.0 rồi mới phân loại \"Giỏi\" là cách dùng đúng của rẽ nhánh.)\n- Ý b) : Sai (elif không phải cách duy nhất để kiểm tra nhiều điều kiện; có thể dùng nhiều câu lệnh if riêng hoặc if lồng nhau.)\n- Ý c) : Đúng (Cấu trúc if/elif cho phép xét lần lượt từng mức điểm để phân loại học sinh thành Giỏi, Khá...; nhánh kiểm tra mức Khá được xét sau nhánh Giỏi.)\n- Ý d) : Đúng (Nếu chỉ cần kiểm tra một điều kiện duy nhất thì chỉ cần if, không bắt buộc phải có else.)\nNguồn: tài liệu Chuyên đề 10F.",
+    "explanation": "Đáp án chi tiết từng mệnh đề:\n- Ý a) : Đúng (Câu lệnh if kiểm tra điều kiện điểm >= 8.0 rồi mới phân loại \"Giỏi\" là cách dùng đúng của rẽ nhánh.)\n- Ý b) : Sai (elif không phải cách duy nhất để kiểm tra nhiều điều kiện; có thể dùng nhiều câu lệnh if riêng hoặc if lồng nhau.)\n- Ý c) : Đúng (Với điểm 7.5: nhánh if diem >= 8.0 sai nên bỏ qua, nhánh elif diem >= 6.5 đúng nên in ra \"Khá\" — đã chạy kiểm chứng bằng Python.)\n- Ý d) : Đúng (Nếu chỉ cần kiểm tra một điều kiện duy nhất thì chỉ cần if, không bắt buộc phải có else.)\nNguồn: tài liệu Chuyên đề 10F.",
     "sourceDocTitle": "Chuyên đề 10F. Lập trình cơ bản (Google Drive)"
   },
   {
