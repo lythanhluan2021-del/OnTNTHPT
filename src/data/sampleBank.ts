@@ -2500,7 +2500,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Kiểm tra tính chính xác của cú pháp, kiểu dữ liệu ép kiểu và logic thuật toán của từng phát biểu.",
       "level3_steps": "Quy tắc chấm điểm thi tốt nghiệp THPT: Đúng 1 ý: 0.1đ; Đúng 2 ý: 0.25đ; Đúng 3 ý: 0.5đ; Đúng cả 4 ý: 1.0đ."
     },
-    "explanation": "Câu hỏi trắc nghiệm Đúng / Sai theo cấu trúc đề thi tốt nghiệp THPT từ tài liệu Chuyên đề 10F.",
+    "explanation": "Đáp án chi tiết từng mệnh đề:\n- Ý a) : Sai (Hàm input() luôn trả về chuỗi kí tự, không tự nhận diện kiểu số; phải chuyển đổi bằng int() hoặc float() mới tính toán được.)\n- Ý b) : Đúng (Sau khi đổi cả hai giá trị sang float thì phép nhân so_gio_lam * luong_theo_gio cho ra tổng tiền lương đúng.)\n- Ý c) : Sai (int(\"mười\") không trả về 0 mà báo lỗi ValueError vì chuỗi không phải dạng số (đã chạy kiểm chứng bằng Python).)\n- Ý d) : Đúng (Khối try/except bắt lỗi nhập sai (ví dụ ValueError) để chương trình thông báo và nhập lại thay vì dừng đột ngột.)\nNguồn: tài liệu Chuyên đề 10F.",
     "sourceDocTitle": "Chuyên đề 10F. Lập trình cơ bản (Google Drive)"
   },
   {
@@ -2558,7 +2558,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Kiểm tra tính chính xác của cú pháp, kiểu dữ liệu ép kiểu và logic thuật toán của từng phát biểu.",
       "level3_steps": "Quy tắc chấm điểm thi tốt nghiệp THPT: Đúng 1 ý: 0.1đ; Đúng 2 ý: 0.25đ; Đúng 3 ý: 0.5đ; Đúng cả 4 ý: 1.0đ."
     },
-    "explanation": "Câu hỏi trắc nghiệm Đúng / Sai theo cấu trúc đề thi tốt nghiệp THPT từ tài liệu Chuyên đề 10F.",
+    "explanation": "Đáp án chi tiết từng mệnh đề:\n- Ý a) : Đúng (Câu lệnh if kiểm tra điều kiện điểm >= 8.0 rồi mới phân loại \"Giỏi\" là cách dùng đúng của rẽ nhánh.)\n- Ý b) : Sai (elif không phải cách duy nhất để kiểm tra nhiều điều kiện; có thể dùng nhiều câu lệnh if riêng hoặc if lồng nhau.)\n- Ý c) : Đúng (Cấu trúc if/elif cho phép xét lần lượt từng mức điểm để phân loại học sinh thành Giỏi, Khá...; nhánh kiểm tra mức Khá được xét sau nhánh Giỏi.)\n- Ý d) : Đúng (Nếu chỉ cần kiểm tra một điều kiện duy nhất thì chỉ cần if, không bắt buộc phải có else.)\nNguồn: tài liệu Chuyên đề 10F.",
     "sourceDocTitle": "Chuyên đề 10F. Lập trình cơ bản (Google Drive)"
   },
   {
@@ -2616,7 +2616,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Kiểm tra tính chính xác của cú pháp, kiểu dữ liệu ép kiểu và logic thuật toán của từng phát biểu.",
       "level3_steps": "Quy tắc chấm điểm thi tốt nghiệp THPT: Đúng 1 ý: 0.1đ; Đúng 2 ý: 0.25đ; Đúng 3 ý: 0.5đ; Đúng cả 4 ý: 1.0đ."
     },
-    "explanation": "Câu hỏi trắc nghiệm Đúng / Sai theo cấu trúc đề thi tốt nghiệp THPT từ tài liệu Chuyên đề 10F.",
+    "explanation": "Đáp án chi tiết từng mệnh đề:\n- Ý a) : Đúng (Số lượng món ăn đã biết trước trong thực đơn nên vòng lặp for duyệt đúng số lần cần tổng hợp là phù hợp.)\n- Ý b) : Đúng (Tổng doanh thu = 10.000 + 15.000 + 20.000 + 25.000 + 30.000 + 5.000 = 105.000 (đã tính kiểm chứng).)\n- Ý c) : Đúng (Vòng lặp while phù hợp khi chưa biết trước số lần lặp, nhưng phải có điều kiện dừng rõ ràng để tránh lặp vô hạn.)\n- Ý d) : Đúng (Khi tổng doanh thu bằng 0 thì thông báo \"Không có doanh thu nào được ghi nhận\" và gợi ý xem lại chất lượng món ăn là xử lí hợp lí, giúp đầu bếp phát hiện vấn đề.)\nNguồn: tài liệu Chuyên đề 10F.",
     "sourceDocTitle": "Chuyên đề 10F. Lập trình cơ bản (Google Drive)"
   },
   {
@@ -2674,7 +2674,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Kiểm tra tính chính xác của cú pháp, kiểu dữ liệu ép kiểu và logic thuật toán của từng phát biểu.",
       "level3_steps": "Quy tắc chấm điểm thi tốt nghiệp THPT: Đúng 1 ý: 0.1đ; Đúng 2 ý: 0.25đ; Đúng 3 ý: 0.5đ; Đúng cả 4 ý: 1.0đ."
     },
-    "explanation": "Câu hỏi trắc nghiệm Đúng / Sai theo cấu trúc đề thi tốt nghiệp THPT từ tài liệu Chuyên đề 10F.",
+    "explanation": "Đáp án chi tiết từng mệnh đề:\n- Ý a) : Đúng (Mỗi hàm đảm nhận một chức năng riêng (nhập điểm, tính tổng, tính trung bình, đếm số học sinh trên trung bình) nên chương trình rõ ràng, dễ bảo trì.)\n- Ý b) : Sai (Python không yêu cầu khai báo kiểu dữ liệu cho tham số khi định nghĩa hàm; chỉ cần đặt tên tham số là đủ.)\n- Ý c) : Đúng (Thư viện statistics cung cấp sẵn hàm mean để tính trung bình và stdev để tính độ lệch chuẩn của danh sách điểm (đã chạy kiểm chứng bằng Python).)\n- Ý d) : Đúng (Một hàm có thể trả về nhiều giá trị cùng lúc bằng cách đóng gói chúng trong tuple hoặc danh sách.)\nNguồn: tài liệu Chuyên đề 10F.",
     "sourceDocTitle": "Chuyên đề 10F. Lập trình cơ bản (Google Drive)"
   },
   {
@@ -2732,7 +2732,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Kiểm tra tính chính xác của cú pháp, kiểu dữ liệu ép kiểu và logic thuật toán của từng phát biểu.",
       "level3_steps": "Quy tắc chấm điểm thi tốt nghiệp THPT: Đúng 1 ý: 0.1đ; Đúng 2 ý: 0.25đ; Đúng 3 ý: 0.5đ; Đúng cả 4 ý: 1.0đ."
     },
-    "explanation": "Câu hỏi trắc nghiệm Đúng / Sai theo cấu trúc đề thi tốt nghiệp THPT từ tài liệu Chuyên đề 10F.",
+    "explanation": "Đáp án chi tiết từng mệnh đề:\n- Ý a) : Đúng (Phương thức split(';') tách xâu \"HS001;Nguyễn Văn A;8.0\" thành 3 phần theo dấu chấm phẩy.)\n- Ý b) : Đúng (Sau khi tách, phần tử ở chỉ số 1 là tên học sinh vì chỉ số trong Python bắt đầu từ 0.)\n- Ý c) : Đúng (Phương thức find('Trần') trả về vị trí xuất hiện của \"Trần\" trong xâu (đã chạy kiểm chứng bằng Python), nên dùng để kiểm tra tên có chứa \"Trần\" hay không.)\n- Ý d) : Đúng (Sau khi đổi điểm số sang float thì so sánh với 8.0 sẽ cho biết học sinh có đủ điều kiện nhận học bổng hay không (đã chạy kiểm chứng bằng Python).)\nNguồn: tài liệu Chuyên đề 10F.",
     "sourceDocTitle": "Chuyên đề 10F. Lập trình cơ bản (Google Drive)"
   },
   {
@@ -27230,7 +27230,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Đánh giá từng mệnh đề độc lập: xét tính chính xác về mặt kĩ thuật và chuẩn SGK Tin học 12.",
       "level3_steps": "Kiểm tra từng ý a, b, c, d: đối chiếu vai trò của switch/router/access point, cơ chế truyền tin TCP/IP và hệ thống DNS."
     },
-    "explanation": "Kết luận: a) Đúng; b) Sai; c) Đúng; d) Đúng. Bóc tách từ Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive) theo phần gạch chân.",
+    "explanation": "Kết luận: a) Đúng; b) Sai; c) Đúng; d) Đúng. Bóc tách từ Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive) theo phần gạch chân.\nĐáp án chi tiết từng mệnh đề:\n- Ý a) : Đúng (Mạng máy tính kết nối các thiết bị bằng cả cáp mạng (có dây) và sóng vô tuyến (không dây như Wi-Fi).)\n- Ý b) : Sai (Cáp quang truyền tín hiệu bằng xung ánh sáng qua sợi thủy tinh, không dùng dây kim loại và tín hiệu điện.)\n- Ý c) : Đúng (Thiết bị đầu cuối là thiết bị người dùng trực tiếp sử dụng hoặc thu thập dữ liệu, gồm máy tính, điện thoại, máy in và cảm biến.)\n- Ý d) : Đúng (Địa chỉ MAC dài 48 bit, tức 12 ký tự hệ thập lục phân, gắn với mỗi thiết bị mạng.)",
     "sourceDocId": "1Yo6Xv10GDg34dMR4tNP13L_nTCn0Je9Q",
     "sourceDocTitle": "Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive)"
   },
@@ -27270,7 +27270,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Đánh giá từng mệnh đề độc lập: xét tính chính xác về mặt kĩ thuật và chuẩn SGK Tin học 12.",
       "level3_steps": "Kiểm tra từng ý a, b, c, d: đối chiếu vai trò của switch/router/access point, cơ chế truyền tin TCP/IP và hệ thống DNS."
     },
-    "explanation": "Kết luận: a) Đúng; b) Sai; c) Đúng; d) Đúng. Bóc tách từ Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive) theo phần gạch chân.",
+    "explanation": "Kết luận: a) Đúng; b) Sai; c) Đúng; d) Đúng. Bóc tách từ Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive) theo phần gạch chân.\nĐáp án chi tiết từng mệnh đề:\n- Ý a) : Đúng (Mạng LAN kết nối các thiết bị trong phạm vi hẹp như một tòa nhà, văn phòng hay phòng máy.)\n- Ý b) : Sai (Switch dùng bảng địa chỉ MAC để chọn cổng chuyển tiếp khung dữ liệu, không dùng bảng địa chỉ IP.)\n- Ý c) : Đúng (WLAN là mạng cục bộ không dây, phổ biến nhất dùng công nghệ Wi-Fi.)\n- Ý d) : Đúng (Router nối các mạng với nhau và chọn đường đi tối ưu cho gói tin trong mạng WAN/Internet.)",
     "sourceDocId": "1Yo6Xv10GDg34dMR4tNP13L_nTCn0Je9Q",
     "sourceDocTitle": "Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive)"
   },
@@ -27310,7 +27310,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Đánh giá từng mệnh đề độc lập: xét tính chính xác về mặt kĩ thuật và chuẩn SGK Tin học 12.",
       "level3_steps": "Kiểm tra từng ý a, b, c, d: đối chiếu vai trò của switch/router/access point, cơ chế truyền tin TCP/IP và hệ thống DNS."
     },
-    "explanation": "Kết luận: a) Đúng; b) Sai; c) Sai; d) Đúng. Bóc tách từ Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive) theo phần gạch chân.",
+    "explanation": "Kết luận: a) Đúng; b) Sai; c) Sai; d) Đúng. Bóc tách từ Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive) theo phần gạch chân.\nĐáp án chi tiết từng mệnh đề:\n- Ý a) : Đúng (Giao thức mạng là tập hợp các quy tắc chung để các thiết bị truyền thông và trao đổi dữ liệu với nhau.)\n- Ý b) : Sai (Giao thức mạng không chỉ quy định định dạng dữ liệu mà còn quy định cách thiết lập kết nối, đánh địa chỉ, kiểm soát lỗi và bảo mật.)\n- Ý c) : Sai (Giao thức mạng có liên quan trực tiếp đến bảo mật và độ tin cậy, ví dụ TCP đảm bảo dữ liệu truyền đầy đủ, đúng thứ tự.)\n- Ý d) : Đúng (Giao thức mạng còn quy định cách tích hợp các dịch vụ và ứng dụng trên mạng, như HTTP cho web hay SMTP cho thư điện tử.)",
     "sourceDocId": "1Yo6Xv10GDg34dMR4tNP13L_nTCn0Je9Q",
     "sourceDocTitle": "Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive)"
   },
@@ -27350,7 +27350,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Đánh giá từng mệnh đề độc lập: xét tính chính xác về mặt kĩ thuật và chuẩn SGK Tin học 12.",
       "level3_steps": "Kiểm tra từng ý a, b, c, d: đối chiếu vai trò của switch/router/access point, cơ chế truyền tin TCP/IP và hệ thống DNS."
     },
-    "explanation": "Kết luận: a) Đúng; b) Đúng; c) Sai; d) Sai. Bóc tách từ Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive) theo phần gạch chân.",
+    "explanation": "Kết luận: a) Đúng; b) Đúng; c) Sai; d) Sai. Bóc tách từ Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive) theo phần gạch chân.\nĐáp án chi tiết từng mệnh đề:\n- Ý a) : Đúng (Giao thức IP đánh địa chỉ cho các thiết bị và định tuyến gói tin trên mạng.)\n- Ý b) : Đúng (Mỗi thiết bị trong mạng được gán một địa chỉ IP riêng để định danh khi truyền dữ liệu.)\n- Ý c) : Sai (DNS không chỉ chuyển tên miền thành địa chỉ IP mà còn làm tra cứu ngược và cân bằng tải cho các máy chủ.)\n- Ý d) : Sai (Tên miền cấp ba không nhất thiết bắt đầu bằng \"www\", ví dụ mail.example.com hay drive.google.com.)",
     "sourceDocId": "1Yo6Xv10GDg34dMR4tNP13L_nTCn0Je9Q",
     "sourceDocTitle": "Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive)"
   },
@@ -27390,7 +27390,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Đánh giá từng mệnh đề độc lập: xét tính chính xác về mặt kĩ thuật và chuẩn SGK Tin học 12.",
       "level3_steps": "Kiểm tra từng ý a, b, c, d: đối chiếu vai trò của switch/router/access point, cơ chế truyền tin TCP/IP và hệ thống DNS."
     },
-    "explanation": "Kết luận: a) Đúng; b) Sai; c) Đúng; d) Đúng. Bóc tách từ Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive) theo phần gạch chân.",
+    "explanation": "Kết luận: a) Đúng; b) Sai; c) Đúng; d) Đúng. Bóc tách từ Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive) theo phần gạch chân.\nĐáp án chi tiết từng mệnh đề:\n- Ý a) : Đúng (Cáp mạng đầu RJ45 là cáp chuẩn để nối máy tính với cổng mạng của Switch.)\n- Ý b) : Sai (Cổng USB không phải cổng mạng; phải cắm cáp mạng vào cổng mạng (LAN/Ethernet) trên máy tính và Switch.)\n- Ý c) : Đúng (Đèn báo trên cổng mạng sáng hoặc nhấp nháy cho biết kết nối vật lí đã thông.)\n- Ý d) : Đúng (Mở trình duyệt và truy cập một trang web là cách kiểm tra nhanh máy tính đã có kết nối mạng hay chưa.)",
     "sourceDocId": "1Yo6Xv10GDg34dMR4tNP13L_nTCn0Je9Q",
     "sourceDocTitle": "Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive)"
   },
@@ -27430,7 +27430,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Đánh giá từng mệnh đề độc lập: xét tính chính xác về mặt kĩ thuật và chuẩn SGK Tin học 12.",
       "level3_steps": "Kiểm tra từng ý a, b, c, d: đối chiếu vai trò của switch/router/access point, cơ chế truyền tin TCP/IP và hệ thống DNS."
     },
-    "explanation": "Kết luận: a) Đúng; b) Đúng; c) Đúng; d) Sai. Bóc tách từ Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive) theo phần gạch chân.",
+    "explanation": "Kết luận: a) Đúng; b) Đúng; c) Đúng; d) Sai. Bóc tách từ Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive) theo phần gạch chân.\nĐáp án chi tiết từng mệnh đề:\n- Ý a) : Đúng (Bước đầu tiên là chọn ổ đĩa chứa dữ liệu rồi mở Properties.)\n- Ý b) : Đúng (Trong cửa sổ Properties, tab Sharing có nút Advanced Sharing để chia sẻ.)\n- Ý c) : Đúng (Tích \"Share this folder\" rồi bấm Permissions để đặt quyền truy cập cho thư mục chia sẻ.)\n- Ý d) : Sai (Quy trình chia sẻ theo bài chỉ gồm chọn ổ đĩa, mở Advanced Sharing, tích Share this folder và đặt quyền; không yêu cầu bước đặt tên chia sẻ riêng cho ổ cứng.)",
     "sourceDocId": "1Yo6Xv10GDg34dMR4tNP13L_nTCn0Je9Q",
     "sourceDocTitle": "Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive)"
   },
@@ -27470,7 +27470,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Đánh giá từng mệnh đề độc lập: xét tính chính xác về mặt kĩ thuật và chuẩn SGK Tin học 12.",
       "level3_steps": "Kiểm tra từng ý a, b, c, d: đối chiếu vai trò của switch/router/access point, cơ chế truyền tin TCP/IP và hệ thống DNS."
     },
-    "explanation": "Kết luận: a) Đúng; b) Sai; c) Đúng; d) Đúng. Bóc tách từ Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive) theo phần gạch chân.",
+    "explanation": "Kết luận: a) Đúng; b) Sai; c) Đúng; d) Đúng. Bóc tách từ Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive) theo phần gạch chân.\nĐáp án chi tiết từng mệnh đề:\n- Ý a) : Đúng (Wi-Fi là viết tắt của Wireless Fidelity, tên gọi công nghệ mạng không dây.)\n- Ý b) : Sai (Hầu hết máy tính để bàn không có sẵn bộ thu Wi-Fi mà phải gắn thêm card mạng không dây hoặc USB Wi-Fi, khác với laptop và điện thoại.)\n- Ý c) : Đúng (Máy trong LAN muốn truy cập Internet phải được nối ra ngoài qua modem/router bằng cáp mạng.)\n- Ý d) : Đúng (Trạm thu phát Wi-Fi có bảo mật thì thiết bị muốn kết nối phải nhập đúng mật khẩu của trạm đó.)",
     "sourceDocId": "1Yo6Xv10GDg34dMR4tNP13L_nTCn0Je9Q",
     "sourceDocTitle": "Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive)"
   },
@@ -27510,7 +27510,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Đánh giá từng mệnh đề độc lập: xét tính chính xác về mặt kĩ thuật và chuẩn SGK Tin học 12.",
       "level3_steps": "Kiểm tra từng ý a, b, c, d: đối chiếu vai trò của switch/router/access point, cơ chế truyền tin TCP/IP và hệ thống DNS."
     },
-    "explanation": "Kết luận: a) Đúng; b) Sai; c) Đúng; d) Sai. Bóc tách từ Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive) theo phần gạch chân.",
+    "explanation": "Kết luận: a) Đúng; b) Sai; c) Đúng; d) Sai. Bóc tách từ Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive) theo phần gạch chân.\nĐáp án chi tiết từng mệnh đề:\n- Ý a) : Đúng (Máy tính nối với Hub bằng cáp mạng qua cổng mạng có dây.)\n- Ý b) : Sai (Switch đắt hơn Hub nên thay Hub bằng Switch tốn chi phí hơn, dù Switch hiệu quả hơn.)\n- Ý c) : Đúng (Mỗi máy nối riêng về Hub trung tâm nên cấu trúc mạng trong phòng là hình sao.)\n- Ý d) : Sai (Các phòng nối với nhau qua Switch trung tâm nên máy ở phòng này vẫn chia sẻ thư mục với máy ở phòng khác được.)",
     "sourceDocId": "1Yo6Xv10GDg34dMR4tNP13L_nTCn0Je9Q",
     "sourceDocTitle": "Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive)"
   },
@@ -27550,7 +27550,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Đánh giá từng mệnh đề độc lập: xét tính chính xác về mặt kĩ thuật và chuẩn SGK Tin học 12.",
       "level3_steps": "Kiểm tra từng ý a, b, c, d: đối chiếu vai trò của switch/router/access point, cơ chế truyền tin TCP/IP và hệ thống DNS."
     },
-    "explanation": "Kết luận: a) Đúng; b) Đúng; c) Sai; d) Sai. Bóc tách từ Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive) theo phần gạch chân.",
+    "explanation": "Kết luận: a) Đúng; b) Đúng; c) Sai; d) Sai. Bóc tách từ Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive) theo phần gạch chân.\nĐáp án chi tiết từng mệnh đề:\n- Ý a) : Đúng (Quyền \"Read\" chỉ cho phép xem, không cho chỉnh sửa, đúng với hiện tượng các bạn chỉ xem được tài liệu.)\n- Ý b) : Đúng (Muốn các bạn chỉnh sửa được thì phải cấp quyền \"Read/Write\" (đọc và ghi) cho tài liệu.)\n- Ý c) : Sai (Không chỉnh sửa được là do quyền truy cập đặt ở mức chỉ đọc, không phải do mạng LAN bị lỗi.)\n- Ý d) : Sai (Không cần gửi qua email; chỉ cần đổi quyền chia sẻ thành Read/Write là các bạn chỉnh sửa được ngay trên mạng LAN.)",
     "sourceDocId": "1Yo6Xv10GDg34dMR4tNP13L_nTCn0Je9Q",
     "sourceDocTitle": "Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive)"
   },
@@ -27590,7 +27590,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Đánh giá từng mệnh đề độc lập: xét tính chính xác về mặt kĩ thuật và chuẩn SGK Tin học 12.",
       "level3_steps": "Kiểm tra từng ý a, b, c, d: đối chiếu vai trò của switch/router/access point, cơ chế truyền tin TCP/IP và hệ thống DNS."
     },
-    "explanation": "Kết luận: a) Đúng; b) Đúng; c) Sai; d) Sai. Bóc tách từ Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive) theo phần gạch chân.",
+    "explanation": "Kết luận: a) Đúng; b) Đúng; c) Sai; d) Sai. Bóc tách từ Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive) theo phần gạch chân.\nĐáp án chi tiết từng mệnh đề:\n- Ý a) : Đúng (Mạng LAN cho phép các máy tính trong mạng chia sẻ dữ liệu và tài nguyên với nhau.)\n- Ý b) : Đúng (Để tạo mạng LAN cần dây mạng, Switch và vỉ mạng (card mạng) trên mỗi máy.)\n- Ý c) : Sai (Mạng LAN không giới hạn ở 14 máy tính; số máy tối đa phụ thuộc vào thiết bị và dải địa chỉ, có thể lên tới hàng trăm máy.)\n- Ý d) : Sai (Kết nối mạng LAN chỉ giúp chia sẻ dữ liệu nội bộ, không làm tốc độ truy cập Internet nhanh hơn.)",
     "sourceDocId": "1Yo6Xv10GDg34dMR4tNP13L_nTCn0Je9Q",
     "sourceDocTitle": "Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive)"
   },
@@ -27630,7 +27630,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Đánh giá từng mệnh đề độc lập: xét tính chính xác về mặt kĩ thuật và chuẩn SGK Tin học 12.",
       "level3_steps": "Kiểm tra từng ý a, b, c, d: đối chiếu vai trò của switch/router/access point, cơ chế truyền tin TCP/IP và hệ thống DNS."
     },
-    "explanation": "Kết luận: a) Đúng; b) Sai; c) Sai; d) Sai. Bóc tách từ Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive) theo phần gạch chân.",
+    "explanation": "Kết luận: a) Đúng; b) Sai; c) Sai; d) Sai. Bóc tách từ Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive) theo phần gạch chân.\nĐáp án chi tiết từng mệnh đề:\n- Ý a) : Đúng (IP tĩnh là địa chỉ được gán cố định cho một thiết bị và không tự thay đổi.)\n- Ý b) : Sai (IP tĩnh không thay đổi theo thời gian, khác với IP động do DHCP cấp phát.)\n- Ý c) : Sai (Người dùng có thể tự đổi địa chỉ IP tĩnh trong phần cài đặt mạng của máy, không cần liên hệ nhà cung cấp dịch vụ.)\n- Ý d) : Sai (Địa chỉ IP tĩnh có thể là bất kì địa chỉ hợp lệ nào, không nhất thiết có dạng 192.168.2 (hơn nữa địa chỉ IP phải đủ 4 cụm số).)",
     "sourceDocId": "1Yo6Xv10GDg34dMR4tNP13L_nTCn0Je9Q",
     "sourceDocTitle": "Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive)"
   },
@@ -27670,7 +27670,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Đánh giá từng mệnh đề độc lập: xét tính chính xác về mặt kĩ thuật và chuẩn SGK Tin học 12.",
       "level3_steps": "Kiểm tra từng ý a, b, c, d: đối chiếu vai trò của switch/router/access point, cơ chế truyền tin TCP/IP và hệ thống DNS."
     },
-    "explanation": "Kết luận: a) Sai; b) Sai; c) Sai; d) Đúng. Bóc tách từ Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive) theo phần gạch chân.",
+    "explanation": "Kết luận: a) Sai; b) Sai; c) Sai; d) Đúng. Bóc tách từ Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive) theo phần gạch chân.\nĐáp án chi tiết từng mệnh đề:\n- Ý a) : Sai (Địa chỉ IP là địa chỉ logic do mạng gán, còn địa chỉ MAC là địa chỉ vật lí do nhà sản xuất gán; hai loại địa chỉ khác nhau.)\n- Ý b) : Sai (Địa chỉ IPv4 là một số 32 bit, không phải 4 bit.)\n- Ý c) : Sai (TCP đảm bảo dữ liệu được chuyển tới đúng ứng dụng trên đúng máy đích (nhờ số cổng và số thứ tự gói tin), không chỉ chuyển từ mạng này sang mạng kia.)\n- Ý d) : Đúng (Tách dữ liệu thành nhiều gói cho phép nhiều phiên truyền xen kẽ nhau trên cùng một đường truyền vật lí, tận dụng tốt đường truyền.)",
     "sourceDocId": "1Yo6Xv10GDg34dMR4tNP13L_nTCn0Je9Q",
     "sourceDocTitle": "Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive)"
   },
@@ -27710,7 +27710,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Đánh giá từng mệnh đề độc lập: xét tính chính xác về mặt kĩ thuật và chuẩn SGK Tin học 12.",
       "level3_steps": "Kiểm tra từng ý a, b, c, d: đối chiếu vai trò của switch/router/access point, cơ chế truyền tin TCP/IP và hệ thống DNS."
     },
-    "explanation": "Kết luận: a) Đúng; b) Sai; c) Đúng; d) Sai. Bóc tách từ Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive) theo phần gạch chân.",
+    "explanation": "Kết luận: a) Đúng; b) Sai; c) Đúng; d) Sai. Bóc tách từ Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive) theo phần gạch chân.\nĐáp án chi tiết từng mệnh đề:\n- Ý a) : Đúng (Giao thức mạng còn được gọi là giao thức truyền thông vì nó quy định cách các thiết bị giao tiếp với nhau.)\n- Ý b) : Sai (DNS là hệ thống phân giải tên miền, còn giao thức truyền tải siêu văn bản là HTTP.)\n- Ý c) : Đúng (Mỗi gói tin trên Internet đều mang địa chỉ IP của máy gửi và máy nhận để định tuyến và trả lời.)\n- Ý d) : Sai (Việc thiết lập địa chỉ và dẫn đường cho gói tin là nhiệm vụ của giao thức IP, không phải TCP.)",
     "sourceDocId": "1Yo6Xv10GDg34dMR4tNP13L_nTCn0Je9Q",
     "sourceDocTitle": "Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive)"
   },
@@ -27750,7 +27750,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Đánh giá từng mệnh đề độc lập: xét tính chính xác về mặt kĩ thuật và chuẩn SGK Tin học 12.",
       "level3_steps": "Kiểm tra từng ý a, b, c, d: đối chiếu vai trò của switch/router/access point, cơ chế truyền tin TCP/IP và hệ thống DNS."
     },
-    "explanation": "Kết luận: a) Đúng; b) Đúng; c) Sai; d) Sai. Lưu ý: ý d đã sửa khóa Đúng→Sai — cáp xoắn UTP không có vỏ bọc nên vẫn bị nhiễu điện từ, đáp án gốc trong đề là sai khóa. Bóc tách từ Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive) theo phần gạch chân.",
+    "explanation": "Kết luận: a) Đúng; b) Đúng; c) Sai; d) Sai. Lưu ý: ý d đã sửa khóa Đúng→Sai — cáp xoắn UTP không có vỏ bọc nên vẫn bị nhiễu điện từ, đáp án gốc trong đề là sai khóa. Bóc tách từ Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive) theo phần gạch chân.\nĐáp án chi tiết từng mệnh đề:\n- Ý a) : Đúng (Ethernet là công nghệ mạng có dây, truyền dữ liệu qua cáp mạng.)\n- Ý b) : Đúng (Wi-Fi truyền qua sóng vô tuyến nên thường có độ trễ cao hơn Ethernet có dây.)\n- Ý c) : Sai (Wi-Fi truyền dữ liệu bằng sóng vô tuyến, không dùng cáp UTP.)\n- Ý d) : Sai (Cáp xoắn UTP không có vỏ bọc chống nhiễu nên Ethernet vẫn có thể bị nhiễu điện từ.)",
     "sourceDocId": "1Yo6Xv10GDg34dMR4tNP13L_nTCn0Je9Q",
     "sourceDocTitle": "Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive)"
   },
@@ -27790,7 +27790,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Đánh giá từng mệnh đề độc lập: xét tính chính xác về mặt kĩ thuật và chuẩn SGK Tin học 12.",
       "level3_steps": "Kiểm tra từng ý a, b, c, d: đối chiếu vai trò của switch/router/access point, cơ chế truyền tin TCP/IP và hệ thống DNS."
     },
-    "explanation": "Kết luận: a) Đúng; b) Đúng; c) Sai; d) Đúng. Bóc tách từ Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive) theo phần gạch chân.",
+    "explanation": "Kết luận: a) Đúng; b) Đúng; c) Sai; d) Đúng. Bóc tách từ Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive) theo phần gạch chân.\nĐáp án chi tiết từng mệnh đề:\n- Ý a) : Đúng (Mỗi thiết bị mạng đều có một địa chỉ MAC riêng để định danh trong mạng.)\n- Ý b) : Đúng (Địa chỉ MAC có thể thay đổi bằng phần mềm (giả mạo MAC), dù giá trị gốc do nhà sản xuất gán.)\n- Ý c) : Sai (MAC là địa chỉ vật lí 48 bit của thiết bị, còn IP là địa chỉ logic do mạng gán; hai địa chỉ khác nhau.)\n- Ý d) : Đúng (Địa chỉ MAC có độ dài 48 bit, tương đương 12 ký tự hệ thập lục phân.)",
     "sourceDocId": "1Yo6Xv10GDg34dMR4tNP13L_nTCn0Je9Q",
     "sourceDocTitle": "Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive)"
   },
@@ -27830,7 +27830,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Đánh giá từng mệnh đề độc lập: xét tính chính xác về mặt kĩ thuật và chuẩn SGK Tin học 12.",
       "level3_steps": "Kiểm tra từng ý a, b, c, d: đối chiếu vai trò của switch/router/access point, cơ chế truyền tin TCP/IP và hệ thống DNS."
     },
-    "explanation": "Kết luận: a) Sai; b) Đúng; c) Đúng; d) Sai. Bóc tách từ Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive) theo phần gạch chân.",
+    "explanation": "Kết luận: a) Sai; b) Đúng; c) Đúng; d) Sai. Bóc tách từ Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive) theo phần gạch chân.\nĐáp án chi tiết từng mệnh đề:\n- Ý a) : Sai (Router hoạt động ở tầng mạng (tầng 3), định tuyến gói tin giữa các mạng, không hoạt động ở tầng ứng dụng.)\n- Ý b) : Đúng (Nhiều Router gia đình tích hợp sẵn chức năng phát Wi-Fi (Access Point).)\n- Ý c) : Đúng (Router thường tích hợp máy chủ DHCP để cấp phát địa chỉ IP cho các thiết bị trong mạng.)\n- Ý d) : Sai (Router thường được nối với modem để đưa mạng LAN ra Internet.)",
     "sourceDocId": "1Yo6Xv10GDg34dMR4tNP13L_nTCn0Je9Q",
     "sourceDocTitle": "Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive)"
   },
@@ -27870,7 +27870,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Đánh giá từng mệnh đề độc lập: xét tính chính xác về mặt kĩ thuật và chuẩn SGK Tin học 12.",
       "level3_steps": "Kiểm tra từng ý a, b, c, d: đối chiếu vai trò của switch/router/access point, cơ chế truyền tin TCP/IP và hệ thống DNS."
     },
-    "explanation": "Kết luận: a) Đúng; b) Sai; c) Đúng; d) Đúng. Bóc tách từ Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive) theo phần gạch chân.",
+    "explanation": "Kết luận: a) Đúng; b) Sai; c) Đúng; d) Đúng. Bóc tách từ Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive) theo phần gạch chân.\nĐáp án chi tiết từng mệnh đề:\n- Ý a) : Đúng (Các gói tin IP có thể đi theo nhiều đường khác nhau giúp chọn đường đi tối ưu tới đích.)\n- Ý b) : Sai (Các gói tin không bắt buộc đi đúng một đường cố định; mỗi gói có thể đi một đường khác nhau.)\n- Ý c) : Đúng (Vì đi theo các đường khác nhau nên mỗi gói tin có thể đến đích vào thời điểm khác nhau.)\n- Ý d) : Đúng (TCP dùng số thứ tự của gói tin để sắp xếp lại đúng thứ tự dữ liệu ở máy nhận.)",
     "sourceDocId": "1Yo6Xv10GDg34dMR4tNP13L_nTCn0Je9Q",
     "sourceDocTitle": "Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive)"
   },
@@ -27910,7 +27910,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Đánh giá từng mệnh đề độc lập: xét tính chính xác về mặt kĩ thuật và chuẩn SGK Tin học 12.",
       "level3_steps": "Kiểm tra từng ý a, b, c, d: đối chiếu vai trò của switch/router/access point, cơ chế truyền tin TCP/IP và hệ thống DNS."
     },
-    "explanation": "Kết luận: a) Đúng; b) Sai; c) Đúng; d) Đúng. Bóc tách từ Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive) theo phần gạch chân.",
+    "explanation": "Kết luận: a) Đúng; b) Sai; c) Đúng; d) Đúng. Bóc tách từ Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive) theo phần gạch chân.\nĐáp án chi tiết từng mệnh đề:\n- Ý a) : Đúng (DNS hoạt động như sổ danh bạ của Internet, tra tên miền để lấy địa chỉ IP tương ứng.)\n- Ý b) : Sai (DNS phân giải được cả tên miền quốc tế (tên miền có kí tự không phải tiếng Anh).)\n- Ý c) : Đúng (Khi DNS lỗi, máy tính không tra được địa chỉ IP từ tên miền nên không truy cập được trang web bằng tên miền.)\n- Ý d) : Đúng (Máy chủ DNS thường được cấu hình một địa chỉ IP cố định trong mạng để các máy luôn tìm được.)",
     "sourceDocId": "1Yo6Xv10GDg34dMR4tNP13L_nTCn0Je9Q",
     "sourceDocTitle": "Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive)"
   },
@@ -27950,7 +27950,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Đánh giá từng mệnh đề độc lập: xét tính chính xác về mặt kĩ thuật và chuẩn SGK Tin học 12.",
       "level3_steps": "Kiểm tra từng ý a, b, c, d: đối chiếu vai trò của switch/router/access point, cơ chế truyền tin TCP/IP và hệ thống DNS."
     },
-    "explanation": "Kết luận: a) Đúng; b) Đúng; c) Sai; d) Sai. Lưu ý: ý a đã sửa khóa Sai→Đúng — IPv4 có độ dài 32 bit, đáp án gốc trong đề là sai khóa. Bóc tách từ Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive) theo phần gạch chân.",
+    "explanation": "Kết luận: a) Đúng; b) Đúng; c) Sai; d) Sai. Lưu ý: ý a đã sửa khóa Sai→Đúng — IPv4 có độ dài 32 bit, đáp án gốc trong đề là sai khóa. Bóc tách từ Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive) theo phần gạch chân.\nĐáp án chi tiết từng mệnh đề:\n- Ý a) : Đúng (Địa chỉ IPv4 có độ dài 32 bit (4 byte).)\n- Ý b) : Đúng (IPv6 ra đời vì kho địa chỉ IPv4 32 bit (khoảng 4,3 tỉ) đã cạn kiệt khi số thiết bị nối mạng tăng nhanh.)\n- Ý c) : Sai (IPv6 biểu diễn bằng các nhóm số hệ thập lục phân cách nhau bằng dấu hai chấm, không dùng cụm số thập phân như IPv4.)\n- Ý d) : Sai (IPv6 dài 128 bit nên không gian địa chỉ lớn hơn IPv4 rất nhiều, không nhỏ hơn.)",
     "sourceDocId": "1Yo6Xv10GDg34dMR4tNP13L_nTCn0Je9Q",
     "sourceDocTitle": "Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive)"
   },
@@ -27990,7 +27990,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Đánh giá từng mệnh đề độc lập: xét tính chính xác về mặt kĩ thuật và chuẩn SGK Tin học 12.",
       "level3_steps": "Kiểm tra từng ý a, b, c, d: đối chiếu vai trò của switch/router/access point, cơ chế truyền tin TCP/IP và hệ thống DNS."
     },
-    "explanation": "Kết luận: a) Đúng; b) Sai; c) Sai; d) Đúng. Bóc tách từ Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive) theo phần gạch chân.",
+    "explanation": "Kết luận: a) Đúng; b) Sai; c) Sai; d) Đúng. Bóc tách từ Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive) theo phần gạch chân.\nĐáp án chi tiết từng mệnh đề:\n- Ý a) : Đúng (DNS chuyển đổi tên miền thành địa chỉ IP tương ứng để máy tính kết nối được tới máy chủ web.)\n- Ý b) : Sai (Nhờ có DNS, người dùng chỉ cần nhớ tên miền, không bắt buộc phải nhớ địa chỉ IP của website.)\n- Ý c) : Sai (DNS chỉ phân giải tên miền thành địa chỉ IP, không nén dữ liệu để làm Internet nhanh hơn.)\n- Ý d) : Đúng (Internet là mạng diện rộng (WAN) kết nối rất nhiều mạng LAN trên toàn thế giới.)",
     "sourceDocId": "1Yo6Xv10GDg34dMR4tNP13L_nTCn0Je9Q",
     "sourceDocTitle": "Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive)"
   },
@@ -28030,7 +28030,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Đánh giá từng mệnh đề độc lập: xét tính chính xác về mặt kĩ thuật và chuẩn SGK Tin học 12.",
       "level3_steps": "Kiểm tra từng ý a, b, c, d: đối chiếu vai trò của switch/router/access point, cơ chế truyền tin TCP/IP và hệ thống DNS."
     },
-    "explanation": "Kết luận: a) Đúng; b) Sai; c) Đúng; d) Sai. Bóc tách từ Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive) theo phần gạch chân.",
+    "explanation": "Kết luận: a) Đúng; b) Sai; c) Đúng; d) Sai. Bóc tách từ Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive) theo phần gạch chân.\nĐáp án chi tiết từng mệnh đề:\n- Ý a) : Đúng (TCP đảm bảo dữ liệu được truyền đầy đủ và đúng thứ tự nhờ số thứ tự gói tin và cơ chế xác nhận, truyền lại.)\n- Ý b) : Sai (UDP không có cơ chế xác nhận và truyền lại nên độ tin cậy thấp hơn TCP.)\n- Ý c) : Đúng (HTTP là giao thức truyền tải siêu văn bản, dùng để truyền tải các trang web.)\n- Ý d) : Sai (FTP dùng để truyền tệp tin, còn gửi và nhận thư điện tử dùng SMTP, POP3 hoặc IMAP.)",
     "sourceDocId": "1Yo6Xv10GDg34dMR4tNP13L_nTCn0Je9Q",
     "sourceDocTitle": "Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive)"
   },
@@ -28070,7 +28070,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Đánh giá từng mệnh đề độc lập: xét tính chính xác về mặt kĩ thuật và chuẩn SGK Tin học 12.",
       "level3_steps": "Kiểm tra từng ý a, b, c, d: đối chiếu vai trò của switch/router/access point, cơ chế truyền tin TCP/IP và hệ thống DNS."
     },
-    "explanation": "Kết luận: a) Đúng; b) Sai; c) Đúng; d) Sai. Bóc tách từ Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive) theo phần gạch chân.",
+    "explanation": "Kết luận: a) Đúng; b) Sai; c) Đúng; d) Sai. Bóc tách từ Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive) theo phần gạch chân.\nĐáp án chi tiết từng mệnh đề:\n- Ý a) : Đúng (Mạng LAN có thể dùng cả kết nối có dây (cáp mạng) và không dây (Wi-Fi).)\n- Ý b) : Sai (Mạng WLAN không bắt buộc phải có Router; các thiết bị có thể nối với nhau qua Access Point hoặc kết nối trực tiếp ad-hoc.)\n- Ý c) : Đúng (LAN hoạt động trong phạm vi hẹp (tòa nhà, trường học), nhỏ hơn WAN bao phủ phạm vi rộng.)\n- Ý d) : Sai (WLAN phục vụ nhiều thiết bị trong vùng phủ sóng của Access Point, không chỉ một thiết bị duy nhất.)",
     "sourceDocId": "1Yo6Xv10GDg34dMR4tNP13L_nTCn0Je9Q",
     "sourceDocTitle": "Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive)"
   },
@@ -28110,7 +28110,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Đánh giá từng mệnh đề độc lập: xét tính chính xác về mặt kĩ thuật và chuẩn SGK Tin học 12.",
       "level3_steps": "Kiểm tra từng ý a, b, c, d: đối chiếu vai trò của switch/router/access point, cơ chế truyền tin TCP/IP và hệ thống DNS."
     },
-    "explanation": "Kết luận: a) Đúng; b) Sai; c) Đúng; d) Sai. Lưu ý: ý a đã sửa khóa Sai→Đúng — địa chỉ MAC do nhà sản xuất gán cho thiết bị mạng (xem thêm MC-056 cùng file: MAC dài 48 bit và thường được gán bởi nhà sản xuất), đáp án gốc trong đề là sai khóa. Bóc tách từ Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive) theo phần gạch chân.",
+    "explanation": "Kết luận: a) Đúng; b) Sai; c) Đúng; d) Sai. Lưu ý: ý a đã sửa khóa Sai→Đúng — địa chỉ MAC do nhà sản xuất gán cho thiết bị mạng (xem thêm MC-056 cùng file: MAC dài 48 bit và thường được gán bởi nhà sản xuất), đáp án gốc trong đề là sai khóa. Bóc tách từ Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive) theo phần gạch chân.\nĐáp án chi tiết từng mệnh đề:\n- Ý a) : Đúng (Địa chỉ MAC được nhà sản xuất gán cho thiết bị mạng ngay từ khi sản xuất.)\n- Ý b) : Sai (Địa chỉ IP không duy nhất tuyệt đối vì địa chỉ IP riêng (như 192.168.x.x) có thể trùng nhau ở các mạng LAN khác nhau.)\n- Ý c) : Đúng (Switch dùng bảng địa chỉ MAC để chuyển tiếp khung dữ liệu tới đúng cổng trong mạng LAN.)\n- Ý d) : Sai (Địa chỉ MAC chỉ dùng để chuyển tiếp trong mạng LAN, còn định tuyến dữ liệu trên Internet dùng địa chỉ IP.)",
     "sourceDocId": "1Yo6Xv10GDg34dMR4tNP13L_nTCn0Je9Q",
     "sourceDocTitle": "Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive)"
   },
@@ -28150,7 +28150,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Đánh giá từng mệnh đề độc lập: xét tính chính xác về mặt kĩ thuật và chuẩn SGK Tin học 12.",
       "level3_steps": "Kiểm tra từng ý a, b, c, d: đối chiếu vai trò của switch/router/access point, cơ chế truyền tin TCP/IP và hệ thống DNS."
     },
-    "explanation": "Kết luận: a) Đúng; b) Sai; c) Đúng; d) Sai. Bóc tách từ Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive) theo phần gạch chân.",
+    "explanation": "Kết luận: a) Đúng; b) Sai; c) Đúng; d) Sai. Bóc tách từ Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive) theo phần gạch chân.\nĐáp án chi tiết từng mệnh đề:\n- Ý a) : Đúng (Router nối các mạng khác nhau và chuyển tiếp gói tin giữa chúng.)\n- Ý b) : Sai (Switch hoạt động ở tầng liên kết dữ liệu (tầng 2), không phải tầng vật lí.)\n- Ý c) : Đúng (Các thiết bị trong cùng một mạng LAN giao tiếp trực tiếp với nhau qua Switch, không cần Router.)\n- Ý d) : Sai (Router có thể cấp phát địa chỉ IP cho các thiết bị trong mạng nhờ dịch vụ DHCP tích hợp.)",
     "sourceDocId": "1Yo6Xv10GDg34dMR4tNP13L_nTCn0Je9Q",
     "sourceDocTitle": "Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive)"
   },
@@ -28190,7 +28190,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Đánh giá từng mệnh đề độc lập: xét tính chính xác về mặt kĩ thuật và chuẩn SGK Tin học 12.",
       "level3_steps": "Kiểm tra từng ý a, b, c, d: đối chiếu vai trò của switch/router/access point, cơ chế truyền tin TCP/IP và hệ thống DNS."
     },
-    "explanation": "Kết luận: a) Đúng; b) Đúng; c) Sai; d) Sai. Lưu ý: ý a đã sửa khóa Sai→Đúng — theo tình huống đề cho, 40 máy tính để bàn (không hỗ trợ kết nối không dây) và bộ thu phát Wi-Fi đều nối cáp vào Switch, đáp án gốc trong đề là sai khóa. Bóc tách từ Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive) theo phần gạch chân.",
+    "explanation": "Kết luận: a) Đúng; b) Đúng; c) Sai; d) Sai. Lưu ý: ý a đã sửa khóa Sai→Đúng — theo tình huống đề cho, 40 máy tính để bàn (không hỗ trợ kết nối không dây) và bộ thu phát Wi-Fi đều nối cáp vào Switch, đáp án gốc trong đề là sai khóa. Bóc tách từ Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive) theo phần gạch chân.\nĐáp án chi tiết từng mệnh đề:\n- Ý a) : Đúng (Theo tình huống đề cho, 40 máy tính để bàn không hỗ trợ không dây và bộ thu phát Wi-Fi đều nối bằng dây cáp mạng vào Switch.)\n- Ý b) : Đúng (Mạng nối các máy trong phòng máy với nhau, chưa ra Internet, chính là một mạng LAN.)\n- Ý c) : Sai (Switch hiệu quả hơn Hub vì chỉ chuyển dữ liệu tới đúng cổng đích, còn Hub gửi tới mọi cổng gây lãng phí băng thông.)\n- Ý d) : Sai (Dây cáp Internet phải nối vào Router/modem rồi mới vào Switch; bộ thu phát Wi-Fi nối vào Switch để phát sóng, không phải nơi nhận dây Internet.)",
     "sourceDocId": "1Yo6Xv10GDg34dMR4tNP13L_nTCn0Je9Q",
     "sourceDocTitle": "Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive)"
   },
@@ -28230,7 +28230,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Đánh giá từng mệnh đề độc lập: xét tính chính xác về mặt kĩ thuật và chuẩn SGK Tin học 12.",
       "level3_steps": "Kiểm tra từng ý a, b, c, d: đối chiếu vai trò của switch/router/access point, cơ chế truyền tin TCP/IP và hệ thống DNS."
     },
-    "explanation": "Kết luận: a) Sai; b) Sai; c) Đúng; d) Sai. Bóc tách từ Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive) theo phần gạch chân.",
+    "explanation": "Kết luận: a) Sai; b) Sai; c) Đúng; d) Sai. Bóc tách từ Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive) theo phần gạch chân.\nĐáp án chi tiết từng mệnh đề:\n- Ý a) : Sai (Máy tính thường nối với Hub bằng cáp xoắn đôi qua cổng mạng RJ45, không dùng cáp quang (máy tính thông thường không có cổng quang).)\n- Ý b) : Sai (Switch đắt hơn Hub nên thay Hub bằng Switch tốn chi phí hơn, không tiết kiệm chi phí hơn.)\n- Ý c) : Đúng (Mỗi máy và máy in nối riêng về Hub trung tâm nên cấu trúc mạng trong phòng là hình sao.)\n- Ý d) : Sai (Các Hub nối với nhau qua Switch trung tâm nên máy ở phòng này vẫn chia sẻ thư mục với máy ở phòng khác được.)",
     "sourceDocId": "1Yo6Xv10GDg34dMR4tNP13L_nTCn0Je9Q",
     "sourceDocTitle": "Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive)"
   },
@@ -28270,7 +28270,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Đánh giá từng mệnh đề độc lập: xét tính chính xác về mặt kĩ thuật và chuẩn SGK Tin học 12.",
       "level3_steps": "Kiểm tra từng ý a, b, c, d: đối chiếu vai trò của switch/router/access point, cơ chế truyền tin TCP/IP và hệ thống DNS."
     },
-    "explanation": "Kết luận: a) Đúng; b) Đúng; c) Sai; d) Sai. Bóc tách từ Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive) theo phần gạch chân.",
+    "explanation": "Kết luận: a) Đúng; b) Đúng; c) Sai; d) Sai. Bóc tách từ Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive) theo phần gạch chân.\nĐáp án chi tiết từng mệnh đề:\n- Ý a) : Đúng (Cáp xoắn đôi là loại cáp phổ biến để nối các máy tính thành mạng LAN trong nhà.)\n- Ý b) : Đúng (Access Point phát sóng Wi-Fi cho phép điện thoại và các thiết bị không dây truy cập Internet.)\n- Ý c) : Sai (Khi chia sẻ tệp trong mạng nội bộ, kết nối có dây bằng cáp xoắn đôi thường nhanh và ổn định hơn mạng không dây.)\n- Ý d) : Sai (Switch chỉ nối các máy tính trong mạng LAN với nhau; muốn ra Internet vẫn cần thêm Router/modem, nên chỉ dùng Switch là chưa đủ.)",
     "sourceDocId": "1Yo6Xv10GDg34dMR4tNP13L_nTCn0Je9Q",
     "sourceDocTitle": "Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive)"
   },
@@ -28310,7 +28310,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Đánh giá từng mệnh đề độc lập: xét tính chính xác về mặt kĩ thuật và chuẩn SGK Tin học 12.",
       "level3_steps": "Kiểm tra từng ý a, b, c, d: đối chiếu vai trò của switch/router/access point, cơ chế truyền tin TCP/IP và hệ thống DNS."
     },
-    "explanation": "Kết luận: a) Đúng; b) Đúng; c) Sai; d) Sai. Bóc tách từ Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive) theo phần gạch chân.",
+    "explanation": "Kết luận: a) Đúng; b) Đúng; c) Sai; d) Sai. Bóc tách từ Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive) theo phần gạch chân.\nĐáp án chi tiết từng mệnh đề:\n- Ý a) : Đúng (Cáp xoắn đôi là loại cáp phổ biến để nối các máy tính thành mạng LAN trong văn phòng.)\n- Ý b) : Đúng (Server nối vào mạng LAN nên có thể truyền dữ liệu tới các máy tính trong văn phòng qua mạng này.)\n- Ý c) : Sai (Truyền dữ liệu bằng cáp xoắn đôi thường nhanh và ổn định hơn Wi-Fi.)\n- Ý d) : Sai (Tường và sàn nhà cản sóng vô tuyến nên làm giảm tốc độ truyền dữ liệu của Wi-Fi.)",
     "sourceDocId": "1Yo6Xv10GDg34dMR4tNP13L_nTCn0Je9Q",
     "sourceDocTitle": "Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive)"
   },
@@ -28350,7 +28350,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Đánh giá từng mệnh đề độc lập: xét tính chính xác về mặt kĩ thuật và chuẩn SGK Tin học 12.",
       "level3_steps": "Kiểm tra từng ý a, b, c, d: đối chiếu vai trò của switch/router/access point, cơ chế truyền tin TCP/IP và hệ thống DNS."
     },
-    "explanation": "Kết luận: a) Đúng; b) Sai; c) Sai; d) Sai. Bóc tách từ Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive) theo phần gạch chân.",
+    "explanation": "Kết luận: a) Đúng; b) Sai; c) Sai; d) Sai. Bóc tách từ Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive) theo phần gạch chân.\nĐáp án chi tiết từng mệnh đề:\n- Ý a) : Đúng (Các máy trong cùng một phòng nối với nhau qua Switch tạo thành mạng LAN.)\n- Ý b) : Sai (Cáp quang truyền dữ liệu đi xa tốt hơn cáp xoắn đôi vì suy hao thấp và tốc độ cao.)\n- Ý c) : Sai (Các mạng LAN trong các phòng của cùng một trường có thể nối với nhau bằng Switch; Router dùng để nối các mạng khác nhau (ví dụ LAN với Internet).)\n- Ý d) : Sai (Vùng phủ sóng Wi-Fi phụ thuộc vào công suất phát của Access Point và vật cản, không phụ thuộc vào kích thước phòng lắp đặt thiết bị.)",
     "sourceDocId": "1Yo6Xv10GDg34dMR4tNP13L_nTCn0Je9Q",
     "sourceDocTitle": "Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive)"
   },
@@ -28390,7 +28390,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Đánh giá từng mệnh đề độc lập: xét tính chính xác về mặt kĩ thuật và chuẩn SGK Tin học 12.",
       "level3_steps": "Kiểm tra từng ý a, b, c, d: đối chiếu vai trò của switch/router/access point, cơ chế truyền tin TCP/IP và hệ thống DNS."
     },
-    "explanation": "Kết luận: a) Sai; b) Đúng; c) Sai; d) Sai. Bóc tách từ Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive) theo phần gạch chân.",
+    "explanation": "Kết luận: a) Sai; b) Đúng; c) Sai; d) Sai. Bóc tách từ Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive) theo phần gạch chân.\nĐáp án chi tiết từng mệnh đề:\n- Ý a) : Sai (Máy in chia sẻ qua mạng LAN thì các máy trong mạng đều in được, không phải là không thể chia sẻ.)\n- Ý b) : Đúng (Máy in có Wi-Fi hoặc nối vào máy tính trong mạng Wi-Fi đều có thể chia sẻ cho các máy khác qua mạng không dây.)\n- Ý c) : Sai (Lệnh in được xếp hàng chờ theo thứ tự gửi tới, không ưu tiên theo số thứ tự của máy trong phòng.)\n- Ý d) : Sai (Máy in được chia sẻ qua máy giáo viên nên khi máy giáo viên tắt, các máy khác mất đường kết nối tới máy in và không in được.)",
     "sourceDocId": "1Yo6Xv10GDg34dMR4tNP13L_nTCn0Je9Q",
     "sourceDocTitle": "Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive)"
   },
@@ -28436,7 +28436,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Đánh giá từng mệnh đề độc lập: xét tính chính xác về mặt kĩ thuật và chuẩn SGK Tin học 12.",
       "level3_steps": "Kiểm tra từng ý a, b, c, d: đối chiếu vai trò của switch/router/access point, cơ chế truyền tin TCP/IP và hệ thống DNS."
     },
-    "explanation": "Kết luận: a) Đúng; b) Đúng; c) Đúng; d) Sai. Bóc tách từ Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive) theo phần gạch chân.",
+    "explanation": "Kết luận: a) Đúng; b) Đúng; c) Đúng; d) Sai. Bóc tách từ Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive) theo phần gạch chân.\nĐáp án chi tiết từng mệnh đề:\n- Ý a) : Đúng (Các phòng máy nối với nhau và nối ra ngoài qua hệ thống mạng của trường nên máy tính truy cập được Internet.)\n- Ý b) : Đúng (Các máy trong mỗi phòng máy nối với nhau qua Switch tạo thành một mạng LAN.)\n- Ý c) : Đúng (Các phòng máy nối với nhau trong cùng hệ thống mạng của trường nên máy ở phòng khác nhau chia sẻ tệp với nhau qua mạng LAN được.)\n- Ý d) : Sai (Hub gửi dữ liệu tới mọi cổng nên hiệu quả thấp hơn Switch; thay Switch bằng Hub không đạt hiệu quả kết nối tương đương.)",
     "sourceDocId": "1Yo6Xv10GDg34dMR4tNP13L_nTCn0Je9Q",
     "sourceDocTitle": "Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive)"
   },
@@ -28476,7 +28476,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Đánh giá từng mệnh đề độc lập: xét tính chính xác về mặt kĩ thuật và chuẩn SGK Tin học 12.",
       "level3_steps": "Kiểm tra từng ý a, b, c, d: đối chiếu vai trò của switch/router/access point, cơ chế truyền tin TCP/IP và hệ thống DNS."
     },
-    "explanation": "Kết luận: a) Đúng; b) Sai; c) Đúng; d) Đúng. Bóc tách từ Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive) theo phần gạch chân.",
+    "explanation": "Kết luận: a) Đúng; b) Sai; c) Đúng; d) Đúng. Bóc tách từ Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive) theo phần gạch chân.\nĐáp án chi tiết từng mệnh đề:\n- Ý a) : Đúng (Access Point phát sóng Wi-Fi, cung cấp kết nối mạng không dây cho các thiết bị trong mỗi phòng ban.)\n- Ý b) : Sai (Càng nhiều thiết bị cùng truy cập thì băng thông phải chia sẻ càng nhiều, tốc độ mạng của mỗi thiết bị càng giảm.)\n- Ý c) : Đúng (Nối Switch các phòng với Router tạo thành một mạng thống nhất nên các máy ở phòng ban khác nhau chia sẻ thư mục với nhau qua mạng LAN được.)\n- Ý d) : Đúng (Sóng Wi-Fi suy yếu theo khoảng cách nên thiết bị càng xa Access Point thì tốc độ truy cập Internet càng giảm.)",
     "sourceDocId": "1Yo6Xv10GDg34dMR4tNP13L_nTCn0Je9Q",
     "sourceDocTitle": "Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive)"
   },
@@ -28522,7 +28522,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Đánh giá từng mệnh đề độc lập: xét tính chính xác về mặt kĩ thuật và chuẩn SGK Tin học 12.",
       "level3_steps": "Kiểm tra từng ý a, b, c, d: đối chiếu vai trò của switch/router/access point, cơ chế truyền tin TCP/IP và hệ thống DNS."
     },
-    "explanation": "Kết luận: a) Đúng; b) Đúng; c) Sai; d) Sai. Bóc tách từ Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive) theo phần gạch chân.",
+    "explanation": "Kết luận: a) Đúng; b) Đúng; c) Sai; d) Sai. Bóc tách từ Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive) theo phần gạch chân.\nĐáp án chi tiết từng mệnh đề:\n- Ý a) : Đúng (Một điện thoại thông minh tại một thời điểm chỉ kết nối với một Access Point (khi chuyển vùng phải ngắt AP cũ rồi mới nối AP mới).)\n- Ý b) : Đúng (Các máy tính nối mạng với Server thư viện nên truy cập được dữ liệu tra cứu trên Server.)\n- Ý c) : Sai (Theo sơ đồ, Access Point phục vụ Internet không dây còn các máy tính nối với Server qua Switch riêng, không nối chung một Switch.)\n- Ý d) : Sai (Server và các máy tính không nối Internet; Access Point chỉ phục vụ truy cập Internet không dây nên không phải là đường truy cập dữ liệu từ Server.)",
     "sourceDocId": "1Yo6Xv10GDg34dMR4tNP13L_nTCn0Je9Q",
     "sourceDocTitle": "Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive)"
   },
@@ -28568,7 +28568,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Đánh giá từng mệnh đề độc lập: xét tính chính xác về mặt kĩ thuật và chuẩn SGK Tin học 12.",
       "level3_steps": "Kiểm tra từng ý a, b, c, d: đối chiếu vai trò của switch/router/access point, cơ chế truyền tin TCP/IP và hệ thống DNS."
     },
-    "explanation": "Kết luận: a) Đúng; b) Sai; c) Sai; d) Sai. Bóc tách từ Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive) theo phần gạch chân.",
+    "explanation": "Kết luận: a) Đúng; b) Sai; c) Sai; d) Sai. Bóc tách từ Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive) theo phần gạch chân.\nĐáp án chi tiết từng mệnh đề:\n- Ý a) : Đúng (Các máy tính trong căn hộ nối qua Router ra Internet nên đều truy cập được Internet.)\n- Ý b) : Sai (Máy in được nối vào mạng chung nên máy tính 2 vẫn sử dụng được máy in qua mạng.)\n- Ý c) : Sai (Switch hiệu quả hơn Hub vì chỉ chuyển dữ liệu tới đúng cổng đích; dù mạng ít thiết bị thì Hub vẫn không phù hợp hơn Switch.)\n- Ý d) : Sai (Chia sẻ thư mục trong mạng LAN chỉ cần Switch; ngắt kết nối giữa Switch và Router chỉ làm mất Internet, máy 1 và máy 2 vẫn chia sẻ được với nhau.)",
     "sourceDocId": "1Yo6Xv10GDg34dMR4tNP13L_nTCn0Je9Q",
     "sourceDocTitle": "Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive)"
   },
@@ -28608,7 +28608,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Đánh giá từng mệnh đề độc lập: xét tính chính xác về mặt kĩ thuật và chuẩn SGK Tin học 12.",
       "level3_steps": "Kiểm tra từng ý a, b, c, d: đối chiếu vai trò của switch/router/access point, cơ chế truyền tin TCP/IP và hệ thống DNS."
     },
-    "explanation": "Kết luận: a) Đúng; b) Sai; c) Đúng; d) Sai. Bóc tách từ Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive) theo phần gạch chân.",
+    "explanation": "Kết luận: a) Đúng; b) Sai; c) Đúng; d) Sai. Bóc tách từ Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive) theo phần gạch chân.\nĐáp án chi tiết từng mệnh đề:\n- Ý a) : Đúng (Access Point là thiết bị cung cấp kết nối không dây trong mạng cục bộ.)\n- Ý b) : Sai (Switch tra bảng địa chỉ MAC và chỉ chuyển khung dữ liệu tới đúng cổng đích, không gửi tới tất cả các cổng còn lại như Hub.)\n- Ý c) : Đúng (Router có các cổng LAN để kết nối trực tiếp với mạng cục bộ.)\n- Ý d) : Sai (Modem quay số (dial-up) là công nghệ kết nối Internet tốc độ thấp, không phải tốc độ cao.)",
     "sourceDocId": "1Yo6Xv10GDg34dMR4tNP13L_nTCn0Je9Q",
     "sourceDocTitle": "Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive)"
   },
@@ -28648,7 +28648,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Đánh giá từng mệnh đề độc lập: xét tính chính xác về mặt kĩ thuật và chuẩn SGK Tin học 12.",
       "level3_steps": "Kiểm tra từng ý a, b, c, d: đối chiếu vai trò của switch/router/access point, cơ chế truyền tin TCP/IP và hệ thống DNS."
     },
-    "explanation": "Kết luận: a) Đúng; b) Sai; c) Đúng; d) Đúng. Bóc tách từ Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive) theo phần gạch chân.",
+    "explanation": "Kết luận: a) Đúng; b) Sai; c) Đúng; d) Đúng. Bóc tách từ Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive) theo phần gạch chân.\nĐáp án chi tiết từng mệnh đề:\n- Ý a) : Đúng (TCP/IP là một bộ quy tắc và chuẩn mực để truyền dữ liệu qua mạng.)\n- Ý b) : Sai (TCP/IP là bộ giao thức gồm nhiều giao thức (TCP, IP, HTTP, FTP, DNS...), không chỉ có HTTP.)\n- Ý c) : Đúng (TCP kiểm soát việc truyền tải, dùng cơ chế xác nhận và truyền lại để dữ liệu không bị thất lạc hay hỏng.)\n- Ý d) : Đúng (TCP gán số thứ tự cho các gói tin và dùng bộ đệm tạm thời để sắp xếp lại đúng thứ tự ở máy nhận.)",
     "sourceDocId": "1Yo6Xv10GDg34dMR4tNP13L_nTCn0Je9Q",
     "sourceDocTitle": "Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive)"
   },
@@ -28688,7 +28688,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Đánh giá từng mệnh đề độc lập: xét tính chính xác về mặt kĩ thuật và chuẩn SGK Tin học 12.",
       "level3_steps": "Kiểm tra từng ý a, b, c, d: đối chiếu vai trò của switch/router/access point, cơ chế truyền tin TCP/IP và hệ thống DNS."
     },
-    "explanation": "Kết luận: a) Đúng; b) Đúng; c) Đúng; d) Sai. Bóc tách từ Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive) theo phần gạch chân.",
+    "explanation": "Kết luận: a) Đúng; b) Đúng; c) Đúng; d) Sai. Bóc tách từ Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive) theo phần gạch chân.\nĐáp án chi tiết từng mệnh đề:\n- Ý a) : Đúng (Modem là thiết bị bắt buộc để chuyển đổi tín hiệu và nối mạng nội bộ ra Internet.)\n- Ý b) : Đúng (Hệ thống cho điện thoại, laptop của giáo viên và học sinh truy cập Internet không dây tức là có thiết bị chia sẻ mạng Wi-Fi (Access Point).)\n- Ý c) : Đúng (Các máy tính trong phòng thực hành nối với nhau qua bộ chuyển mạch (Switch).)\n- Ý d) : Sai (Máy tính phòng thực hành không gửi bài ra bên ngoài được (không có đường ra Internet) nên không thể dùng để tổ chức thi Olympic qua Internet.)",
     "sourceDocId": "1Yo6Xv10GDg34dMR4tNP13L_nTCn0Je9Q",
     "sourceDocTitle": "Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive)"
   },
@@ -28728,7 +28728,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Đánh giá từng mệnh đề độc lập: xét tính chính xác về mặt kĩ thuật và chuẩn SGK Tin học 12.",
       "level3_steps": "Kiểm tra từng ý a, b, c, d: đối chiếu vai trò của switch/router/access point, cơ chế truyền tin TCP/IP và hệ thống DNS."
     },
-    "explanation": "Kết luận: a) Đúng; b) Sai; c) Sai; d) Sai. Bóc tách từ Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive) theo phần gạch chân.",
+    "explanation": "Kết luận: a) Đúng; b) Sai; c) Sai; d) Sai. Bóc tách từ Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive) theo phần gạch chân.\nĐáp án chi tiết từng mệnh đề:\n- Ý a) : Đúng (Hai máy tính muốn trao đổi dữ liệu phải tuân theo cùng một giao thức mạng, nếu không sẽ không \"hiểu\" nhau.)\n- Ý b) : Sai (TCP/IP là tên của một bộ giao thức gồm nhiều giao thức (TCP, IP và các giao thức khác), không phải một giao thức duy nhất.)\n- Ý c) : Sai (Tìm tuyến đường tốt nhất cho gói tin là nhiệm vụ của giao thức IP (định tuyến), không phải TCP.)\n- Ý d) : Sai (IP quy định cách đánh địa chỉ và dẫn đường cho gói tin; việc trao đổi dữ liệu đầu-cuối giữa hai thiết bị là vai trò của TCP.)",
     "sourceDocId": "1Yo6Xv10GDg34dMR4tNP13L_nTCn0Je9Q",
     "sourceDocTitle": "Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive)"
   },
@@ -28768,7 +28768,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Đánh giá từng mệnh đề độc lập: xét tính chính xác về mặt kĩ thuật và chuẩn SGK Tin học 12.",
       "level3_steps": "Kiểm tra từng ý a, b, c, d: đối chiếu vai trò của switch/router/access point, cơ chế truyền tin TCP/IP và hệ thống DNS."
     },
-    "explanation": "Kết luận: a) Sai; b) Đúng; c) Sai; d) Đúng. Bóc tách từ Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive) theo phần gạch chân.",
+    "explanation": "Kết luận: a) Sai; b) Đúng; c) Sai; d) Đúng. Bóc tách từ Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive) theo phần gạch chân.\nĐáp án chi tiết từng mệnh đề:\n- Ý a) : Sai (IPv4 dài 32 bit (4 byte), còn IPv6 dài 128 bit (16 byte), không phải 6 byte.)\n- Ý b) : Đúng (Kho địa chỉ IPv4 chỉ có 2^32 địa chỉ (khoảng 4,3 tỉ) và đã cạn kiệt, đó là lí do IPv6 ra đời.)\n- Ý c) : Sai (Địa chỉ IP được cấp cho thiết bị mạng, không cấp cho từng người sử dụng Internet.)\n- Ý d) : Đúng (Trong một mạng LAN, mỗi thiết bị phải có địa chỉ IP riêng nên địa chỉ IP của máy trạm không thể trùng với địa chỉ IP của router.)",
     "sourceDocId": "1Yo6Xv10GDg34dMR4tNP13L_nTCn0Je9Q",
     "sourceDocTitle": "Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive)"
   },
