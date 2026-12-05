@@ -23306,6 +23306,12 @@ export const INITIAL_QUESTIONS: Question[] = [
     "difficulty": "ThongHieu",
     "type": "true_false",
     "content": "Sơ đồ cách bố trí máy tính và thiết bị mạng trong một trường học như sau. Trường có 6 phòng, mỗi phòng được lắp đặt 2 máy tính để bàn và 1 máy in được kết nối với 1 cổng Hub. Các Hub này được kết nối với nhau thông qua Switch trung tâm. Một nhóm học sinh khi quan sát sơ đồ này thì có nhận xét.",
+    "images": [
+      {
+        "src": "/images/bai3/tf-008-so-do-6-phong-may.png",
+        "alt": "Sơ đồ bố trí máy tính và thiết bị mạng: Switch trung tâm nối 6 Hub, mỗi Hub nối 2 máy tính và 1 máy in"
+      }
+    ],
     "tfItems": [
       {
         "id": "a",
@@ -27483,6 +27489,12 @@ export const INITIAL_QUESTIONS: Question[] = [
     "difficulty": "ThongHieu",
     "type": "true_false",
     "content": "Câu 8. Sơ đồ cách bố trí máy tính và thiết bị mạng trong một trường học như sau. Trường có 6 phòng, mỗi phòng được lắp đặt 2 máy tính để bàn và 1 máy in được kết nối với 1 cổng Hub. Các Hub này được kết nối với nhau thông qua Switch trung tâm. Một nhóm học sinh khi quan sát sơ đồ này thì có nhận xét.",
+    "images": [
+      {
+        "src": "/images/bai3/tf-008-so-do-6-phong-may.png",
+        "alt": "Sơ đồ bố trí máy tính và thiết bị mạng: Switch trung tâm nối 6 Hub, mỗi Hub nối 2 máy tính và 1 máy in"
+      }
+    ],
     "tfItems": [
       {
         "id": "a",
@@ -39048,6 +39060,12 @@ export const INITIAL_QUESTIONS: Question[] = [
     "difficulty": "ThongHieu",
     "type": "true_false",
     "content": "Hùng muốn chia sẻ một tài liệu cho các bạn trong nhóm học tập qua mạng LAN. Sau khi thực hiện các bước chia sẻ, Hùng thấy rằng các bạn chỉ có thể xem tài liệu mà không thể chính sửa.",
+    "images": [
+      {
+        "src": "/images/bai3/tf-008-so-do-6-phong-may.png",
+        "alt": "Sơ đồ bố trí máy tính và thiết bị mạng: Switch trung tâm nối 6 Hub, mỗi Hub nối 2 máy tính và 1 máy in"
+      }
+    ],
     "tfItems": [
       {
         "id": "a",
