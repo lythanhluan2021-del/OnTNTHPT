@@ -270,7 +270,7 @@ export const WEEKLY_PLAN: WeekPlanItem[] = [
     topicIds: ["anh-tuan-03-menh-de-quan-he"],
     subjectId: "tieng-anh-12",
     semester: 1,
-    totalTargetQuestions: 30,
+    totalTargetQuestions: 46,
   },
   {
     id: "anh-plan-tuan-04",
@@ -311,7 +311,7 @@ export const WEEKLY_PLAN: WeekPlanItem[] = [
     topicIds: ["anh-tuan-06-gioi-tu"],
     subjectId: "tieng-anh-12",
     semester: 1,
-    totalTargetQuestions: 30,
+    totalTargetQuestions: 73,
   },
   {
     id: "anh-plan-tuan-07",
@@ -352,7 +352,7 @@ export const WEEKLY_PLAN: WeekPlanItem[] = [
     topicIds: ["anh-tuan-09-luong-tu-lien-tu"],
     subjectId: "tieng-anh-12",
     semester: 1,
-    totalTargetQuestions: 10,
+    totalTargetQuestions: 35,
   },
   {
     id: "anh-plan-tuan-10",
@@ -365,7 +365,7 @@ export const WEEKLY_PLAN: WeekPlanItem[] = [
     topicIds: ["anh-tuan-10-cum-dong-tu"],
     subjectId: "tieng-anh-12",
     semester: 1,
-    totalTargetQuestions: 10,
+    totalTargetQuestions: 1,
   },
   {
     id: "anh-plan-tuan-11",

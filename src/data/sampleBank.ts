@@ -441,8 +441,8 @@ export const INITIAL_SUBJECTS: Subject[] = [
         "name": "Tuần 3: Đại từ quan hệ & Rút gọn mệnh đề quan hệ",
         "subjectId": "tieng-anh-12",
         "chapter": "Chủ đề 1: Dạng bài đục lỗ 1 (Form bài quảng cáo) (Tuần 1 – 5)",
-        "totalQuestions": 30,
-        "mcCount": 30,
+        "totalQuestions": 46,
+        "mcCount": 46,
         "hasTheory": true
       },
       {
@@ -468,8 +468,8 @@ export const INITIAL_SUBJECTS: Subject[] = [
         "name": "Tuần 6: Giới từ theo sau tính từ và động từ",
         "subjectId": "tieng-anh-12",
         "chapter": "Chủ đề 2: Giới từ, Cụm từ cố định & Dạng bài đục lỗ (Tuần 6 – 8)",
-        "totalQuestions": 30,
-        "mcCount": 30,
+        "totalQuestions": 73,
+        "mcCount": 73,
         "hasTheory": true
       },
       {
@@ -495,8 +495,8 @@ export const INITIAL_SUBJECTS: Subject[] = [
         "name": "Tuần 9: Lượng từ (another, some...) & Liên từ",
         "subjectId": "tieng-anh-12",
         "chapter": "Chủ đề 3: Dạng bài đục lỗ 2 (Form tờ rơi) (Tuần 9 – 12)",
-        "totalQuestions": 10,
-        "mcCount": 10,
+        "totalQuestions": 35,
+        "mcCount": 35,
         "hasTheory": true
       },
       {
@@ -504,8 +504,8 @@ export const INITIAL_SUBJECTS: Subject[] = [
         "name": "Tuần 10: Cụm động từ (Phrasal Verbs)",
         "subjectId": "tieng-anh-12",
         "chapter": "Chủ đề 3: Dạng bài đục lỗ 2 (Form tờ rơi) (Tuần 9 – 12)",
-        "totalQuestions": 10,
-        "mcCount": 10,
+        "totalQuestions": 1,
+        "mcCount": 1,
         "hasTheory": true
       },
       {

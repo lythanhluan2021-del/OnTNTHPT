@@ -226,7 +226,7 @@ export const ENGLISH_12_QUESTIONS: Question[] = [
     hints: {
       level1_concept: "Phản hồi lịch sự trước lời cảm ơn trong tiếng Anh giao tiếp.",
       level2_formula: "Khi ai đó nói 'Thank you', các phản hồi phù hợp gồm: 'You're welcome', 'My pleasure', 'Don't mention it', 'No problem'.",
-      level3_steps: "Phương án A thể hiện đúng phép lịch sự chuẩn mực: 'You're welcome. It was my pleasure.'",
+      level3_steps: "Khi ai đó nói lời cảm ơn, người nghe thường đáp lại bằng một câu chấp nhận lời cảm ơn một cách lịch sự và vui vẻ, chứ không phải bằng một lời chúc mừng, một lời đồng ý lời mời hay một câu tỏ vẻ thờ ơ. Nhìn vào hoàn cảnh Peter cảm ơn Mary vì đã giúp chuẩn bị bài thuyết trình, em nghĩ câu đáp nào trong 4 phương án vừa phù hợp với lời cảm ơn vừa thể hiện sự sẵn lòng giúp đỡ?",
     },
     explanation: "Đáp lại lời cảm ơn 'Thank you very much...':\n- 'You're welcome. It was my pleasure.' (Không có chi. Rất hân hạnh được giúp bạn) là câu trả lời chuẩn mực và tự nhiên nhất.\n=> Đáp án đúng là A.",
     sourceDocTitle: "Đề minh họa Tốt nghiệp THPT 2025 - Chức năng giao tiếp",
@@ -402,7 +402,7 @@ export const ENGLISH_12_QUESTIONS: Question[] = [
     hints: {
       level1_concept: "Xác định tiêu đề / ý chính của toàn đoạn văn (Main Idea / Best Title).",
       level2_formula: "Tiêu đề phải bao quát cả bài: AI hỗ trợ giáo dục (tutoring, chatbot) nhưng đóng vai trò bạn đồng hành, bổ trợ cho giáo viên.",
-      level3_steps: "Phương án B phản ánh đầy đủ và khách quan nhất: 'AI in Education: A Supportive Partner' (AI trong giáo dục: Đối tác hỗ trợ).",
+      level3_steps: "Một tiêu đề hay phải bao quát toàn bộ bài: bài này nói về AI hỗ trợ học tập qua gia sư thông minh và chatbot, đồng thời nhấn mạnh AI chỉ bổ trợ chứ không thay thế giáo viên. Vậy trong 4 tiêu đề, em nghĩ tiêu đề nào vừa nhắc đến AI trong giáo dục vừa thể hiện đúng vai trò hỗ trợ, đồng hành của nó, thay vì chỉ nói về một chi tiết hay một mặt tiêu cực?",
     },
     explanation: "Bài đọc nêu lên các ứng dụng hữu ích của AI trong học tập (gia sư thông minh, chatbot trợ giúp 24/7) và kết luận AI đóng vai trò bổ trợ (complement) chứ không thay thế con người.\n=> Tiêu đề chuẩn xác và toàn diện nhất là: 'Artificial Intelligence in Education: A Supportive Partner' (Phương án B).",
     sourceDocTitle: "Kỹ năng làm bài đọc hiểu Tiếng Anh 12",
@@ -1284,7 +1284,7 @@ export const ENGLISH_12_QUESTIONS: Question[] = [
     chapterName: "Ch\u1ee7 \u0111\u1ec1 1: D\u1ea1ng b\u00e0i \u0111\u1ee5c l\u1ed7 1 (Form b\u00e0i qu\u1ea3ng c\u00e1o) (Tu\u1ea7n 1 \u2013 5)",
     difficulty: "NhanBiet",
     type: "multiple_choice",
-    content: "Emergency shelters have been set up, and food, water, and medical (13) ______ are available.",
+    content: "Emergency shelters have been set up at designated locations, and food, water, and medical (13) ______ are available.",
     options: [
       { id: "A", content: "assist" },
       { id: "B", content: "assisted" },
@@ -1408,7 +1408,7 @@ export const ENGLISH_12_QUESTIONS: Question[] = [
   "hints": {
     "level1_concept": "Vị trí của trạng từ chỉ thể cách (Adverb of manner): đứng sau tân ngữ để bổ nghĩa cho động từ hành động trước đó.",
     "level2_formula": "Cấu trúc: S + V + O + Adv. Động từ 'renovate' đi kèm tân ngữ 'the historic city museum', theo sau cần một trạng từ.",
-    "level3_steps": "Xét 4 phương án: beautiful (Adj), beautifully (Adv), beauty (Noun), beautify (Verb). Chọn trạng từ 'beautifully'. Đáp án B."
+    "level3_steps": "Xét từ loại của 4 phương án: beautiful (tính từ), beautifully (trạng từ), beauty (danh từ), beautify (động từ). Vị trí trống đứng sau động từ 'renovate' và bổ nghĩa cho hành động tân trang bảo tàng — em nghĩ vị trí này cần từ loại nào trong 4 từ trên?"
   },
   "explanation": "Quy tắc vị trí từ loại:\n- 'renovate' là ngoại động từ đã có tân ngữ là 'the historic city museum'.\n- Để bổ nghĩa cho hành động 'renovate' (trùng tu một cách đẹp đẽ), ta cần một trạng từ chỉ thể cách (Adv) kết thúc bằng đuôi '-ly'.\n=> Đáp án đúng là B (beautifully).",
   "sourceDocTitle": "Tiết 1,2.docx (Tổ Tiếng Anh - THPT Nguyễn Sinh Sắc)"
@@ -1444,7 +1444,7 @@ export const ENGLISH_12_QUESTIONS: Question[] = [
   "hints": {
     "level1_concept": "Từ loại đứng sau giới từ (without) và lượng từ (any).",
     "level2_formula": "Giới từ + (lượng từ) + Danh từ (Noun): 'without any + Noun'.",
-    "level3_steps": "Xét 4 phương án: difficulty (Noun), difficult (Adj). Danh từ tương ứng là 'difficulty'. Đáp án A."
+    "level3_steps": "Xét từ loại của 4 phương án: difficulty (danh từ), difficult (tính từ), difficultly (trạng từ), difficulte (không phải từ tiếng Anh đúng chính tả). Sau giới từ 'without' và lượng từ 'any' cần một từ loại nào, và trong 4 từ trên từ nào thuộc từ loại đó?"
   },
   "explanation": "Quy tắc từ loại sau giới từ:\n- Sau giới từ 'without' và từ hạn định 'any', ta cần một danh từ (Noun).\n- 'difficulty' (Noun: sự khó khăn) có đuôi danh từ '-ty'.\n- Cụm từ: without any difficulty = một cách dễ dàng, không gặp khó khăn nào.\n=> Đáp án đúng là A (difficulty).",
   "sourceDocTitle": "Tiết 1,2.docx (Tổ Tiếng Anh - THPT Nguyễn Sinh Sắc)"
@@ -1480,7 +1480,7 @@ export const ENGLISH_12_QUESTIONS: Question[] = [
   "hints": {
     "level1_concept": "Từ loại đứng sau động từ nối chỉ tri giác (Linking verbs: taste, smell, look, feel, sound, seem).",
     "level2_formula": "Cấu trúc: S + Linking Verb (taste/smell/look) + Adjective (không dùng trạng từ).",
-    "level3_steps": "'taste' là động từ nối -> sau nó cần tính từ (Adj). 'wonderful' có đuôi tính từ '-ful'. Đáp án C."
+    "level3_steps": "Động từ 'taste' là động từ nối chỉ tri giác, sau nó không dùng trạng từ mà dùng tính từ để miêu tả chủ ngữ. Xét 4 phương án: wonder (danh từ/động từ), wonderfully (trạng từ), wonderful (tính từ), wondered (quá khứ phân từ) — em nghĩ vị trí sau 'tastes' cần từ loại nào để miêu tả vị của trà sen?"
   },
   "explanation": "Quy tắc từ loại sau động từ nối (Linking Verbs):\n- 'taste' (có vị) là động từ nối, theo sau bắt buộc là một Tính từ (Adjective) để mô tả tính chất của chủ ngữ 'lotus tea'.\n- 'wonderful' (tuyệt vời) là tính từ có hậu tố '-ful'.\n=> Đáp án đúng là C (wonderful).",
   "sourceDocTitle": "Tiết 1,2.docx (Tổ Tiếng Anh - THPT Nguyễn Sinh Sắc)"
@@ -1516,7 +1516,7 @@ export const ENGLISH_12_QUESTIONS: Question[] = [
   "hints": {
     "level1_concept": "Cấu trúc giả định: It + to be + (Adv) + Adj + to Vo. Lưu ý tiền tố phủ định 'il-'.",
     "level2_formula": "It is strictly + Adjective + to Vo. Săn bắn thú quý hiếm trong rừng cấm là hành vi 'bất hợp pháp'.",
-    "level3_steps": "Cần tính từ mang nghĩa tiêu cực/bất hợp pháp: 'illegal' (legal = hợp pháp, illegal = bất hợp pháp). Đáp án B."
+    "level3_steps": "Cấu trúc 'It is strictly ___ to hunt...' cần một tính từ đứng sau 'is', và tiền tố phủ định 'il-' biến nghĩa 'hợp pháp' thành nghĩa ngược lại. Xét 4 phương án: legal (hợp pháp), illegal (bất hợp pháp), legally và illegally (trạng từ) — săn bắn thú quý hiếm trong khu bảo tồn là hành vi như thế nào, và từ loại nào mới đứng được sau 'is'?"
   },
   "explanation": "Quy tắc kết hợp từ loại và tiền tố trái nghĩa:\n- Cấu trúc: 'It is + Adv + Adj + to do sth' -> cần một tính từ.\n- Xét ngữ cảnh: săn bắt động vật quý hiếm trong khu bảo tồn là hành vi phạm pháp, do đó dùng tính từ có tiền tố 'il-' phủ định là 'illegal' (bất hợp pháp).\n=> Đáp án đúng là B (illegal).",
   "sourceDocTitle": "Tiết 1,2.docx (Tổ Tiếng Anh - THPT Nguyễn Sinh Sắc)"
@@ -1552,7 +1552,7 @@ export const ENGLISH_12_QUESTIONS: Question[] = [
   "hints": {
     "level1_concept": "Cấu trúc song hành với liên từ 'and': Tính từ + and + Tính từ + Danh từ.",
     "level2_formula": "Từ đứng trước là tính từ 'clean' -> từ nối sau 'and' bổ nghĩa cho 'energy sources' cũng phải là Tính từ (Adj).",
-    "level3_steps": "Đuôi '-able' là hậu tố tính từ: 'reliable' (đáng tin cậy, ổn định). Đáp án B."
+    "level3_steps": "Trước chỗ trống là tính từ 'clean' nối bằng 'and', nên từ cần điền cũng phải là tính từ bổ nghĩa cho 'energy sources' và cùng mang nghĩa tích cực. Xét 4 phương án: rely (động từ), reliable (tính từ đuôi -able), reliance (danh từ), reliably (trạng từ) — em nghĩ từ nào vừa là tính từ vừa hợp nghĩa với nguồn năng lượng gió và mặt trời?"
   },
   "explanation": "Cấu trúc song hành và vị trí tính từ:\n- Trước danh từ 'energy sources', ta có liên từ 'and' nối tính từ 'clean' với chỗ trống -> từ cần điền phải là một tính từ (Adjective).\n- 'reliable' (đáng tin cậy) là tính từ có hậu tố '-able'.\n=> Đáp án đúng là B (reliable).",
   "sourceDocTitle": "Tiết 1,2.docx (Tổ Tiếng Anh - THPT Nguyễn Sinh Sắc)"
@@ -1588,7 +1588,7 @@ export const ENGLISH_12_QUESTIONS: Question[] = [
   "hints": {
     "level1_concept": "Phân biệt danh từ chỉ người và danh từ chỉ sự vật/hành động.",
     "level2_formula": "attract + thousands of + [Tính từ] + [Danh từ số nhiều chỉ người]: visitors (du khách).",
-    "level3_steps": "Chợ nổi thu hút hàng nghìn 'khách du lịch nước ngoài' -> Danh từ số nhiều chỉ người có đuôi '-or': 'visitors'. Đáp án B."
+    "level3_steps": "Sau 'thousands of foreign' cần một danh từ số nhiều chỉ người, vì chợ nổi thu hút hàng nghìn du khách. Xét 4 phương án: visit (động từ), visitors (danh từ số nhiều chỉ người), visitations (danh từ chỉ sự thăm viếng), visiting (danh động từ) — em nghĩ từ nào chỉ những người đến tham quan?"
   },
   "explanation": "Quy tắc từ loại danh từ chỉ người:\n- Cụm 'thousands of foreign...' cần một danh từ đếm được số nhiều đóng vai trò tân ngữ cho 'attracts'.\n- Đuôi '-or' là hậu tố danh từ chỉ người (visitor: du khách). Dạng số nhiều là 'visitors'.\n=> Đáp án đúng là B (visitors).",
   "sourceDocTitle": "Tiết 1,2.docx (Tổ Tiếng Anh - THPT Nguyễn Sinh Sắc)"
@@ -1624,7 +1624,7 @@ export const ENGLISH_12_QUESTIONS: Question[] = [
   "hints": {
     "level1_concept": "Vị trí của trạng từ chỉ mức độ (Adverb of degree): đứng trước tính từ để bổ nghĩa cho tính từ đó.",
     "level2_formula": "Cấu trúc: to be + Adv + Adj. Chỗ trống đứng trước tính từ 'convenient'.",
-    "level3_steps": "Bổ nghĩa cho tính từ 'convenient' là trạng từ có đuôi '-ly': 'extremely'. Đáp án B."
+    "level3_steps": "Chỗ trống đứng ngay trước tính từ 'convenient' để bổ nghĩa cho nó, nên cần một trạng từ chỉ mức độ. Xét 4 phương án: extreme (tính từ), extremely (trạng từ đuôi -ly), extremity và extremeness (danh từ) — em nghĩ từ loại nào đứng trước tính từ để tăng mức độ cho nó?"
   },
   "explanation": "Quy tắc trạng từ bổ nghĩa cho tính từ:\n- 'convenient' là tính từ. Để chỉ mức độ 'vô cùng tiện lợi', ta dùng trạng từ chỉ mức độ đứng ngay trước tính từ.\n- 'extremely' (cực kỳ, vô cùng) là trạng từ có đuôi '-ly'.\n=> Đáp án đúng là B (extremely).",
   "sourceDocTitle": "Tiết 1,2.docx (Tổ Tiếng Anh - THPT Nguyễn Sinh Sắc)"
@@ -1660,7 +1660,7 @@ export const ENGLISH_12_QUESTIONS: Question[] = [
   "hints": {
     "level1_concept": "Vị trí tính từ đứng trước cụm danh từ để bổ nghĩa: Adj + Noun phrase.",
     "level2_formula": "Cụm danh từ: practical + [Tính từ đuôi -al] + training courses (các khóa đào tạo nghề nghiệp thực tiễn).",
-    "level3_steps": "'vocational' (thuộc về hướng nghiệp/nghề nghiệp) là tính từ có hậu tố '-al'. Đáp án B."
+    "level3_steps": "Chỗ trống nằm giữa tính từ 'practical' và cụm 'training courses', nên cần một tính từ nữa để cùng bổ nghĩa cho 'training courses'. Xét 4 phương án: vocation (danh từ), vocational (tính từ đuôi -al), vocationally (trạng từ), vocations (danh từ số nhiều) — em nghĩ từ nào là tính từ chỉ thuộc về nghề nghiệp?"
   },
   "explanation": "Quy tắc cấu tạo tính từ từ danh từ:\n- 'vocation' (nghề nghiệp) -> thêm hậu tố '-al' tạo thành tính từ 'vocational' (thuộc về nghề nghiệp).\n- Cụm 'vocational training courses' = các khóa học đào tạo nghề.\n=> Đáp án đúng là B (vocational).",
   "sourceDocTitle": "Tiết 1,2.docx (Tổ Tiếng Anh - THPT Nguyễn Sinh Sắc)"
@@ -1696,7 +1696,7 @@ export const ENGLISH_12_QUESTIONS: Question[] = [
   "hints": {
     "level1_concept": "Vị trí động từ sau cấu trúc 'help (to) Vo'. Hậu tố tạo động từ '-en'.",
     "level2_formula": "Cấu trúc: help + Vo (hoặc help to Vo). Từ cần điền là Động từ nguyên mẫu.",
-    "level3_steps": "broad (Adj: rộng) -> broaden (Verb: mở rộng). Đuôi '-en' là hậu tố động từ. Đáp án B."
+    "level3_steps": "Sau cấu trúc 'help' cần một động từ nguyên mẫu, vì thói quen đọc sách giúp làm một hành động nào đó với vốn từ vựng. Xét 4 phương án: broad (tính từ), broaden (động từ đuôi -en), broadly (trạng từ), breadth (danh từ) — em nghĩ từ nào là động từ nguyên mẫu mang nghĩa 'mở rộng'?"
   },
   "explanation": "Quy tắc cấu tạo động từ với hậu tố '-en':\n- Sau 'helps' ta cần một động từ nguyên mẫu không to (Vo).\n- Tính từ 'broad' (rộng lớn) khi kết hợp hậu tố '-en' trở thành động từ 'broaden' (mở rộng, nâng cao).\n=> Đáp án đúng là B (broaden).",
   "sourceDocTitle": "Tiết 1,2.docx (Tổ Tiếng Anh - THPT Nguyễn Sinh Sắc)"
@@ -1732,7 +1732,7 @@ export const ENGLISH_12_QUESTIONS: Question[] = [
   "hints": {
     "level1_concept": "Cấu trúc bài đục lỗ quảng cáo: xác định từ loại đi kèm liên từ 'and' trước danh từ.",
     "level2_formula": "a clean (Adj) and [Tính từ đuôi -able] educational environment (Noun phrase).",
-    "level3_steps": "sustainable (Adj: bền vững) có hậu tố '-able' tương thích cấu trúc song hành với 'clean'. Đáp án B."
+    "level3_steps": "Trước chỗ trống là tính từ 'clean' nối bằng 'and', nên từ cần điền cũng là tính từ bổ nghĩa cho 'educational environment'. Xét 4 phương án: sustainability (danh từ), sustainable (tính từ đuôi -able), sustainably (trạng từ), sustain (động từ) — em nghĩ từ nào là tính từ hợp với ý nghĩa môi trường bền vững cho thế hệ tương lai?"
   },
   "explanation": "Dạng bài đục lỗ quảng cáo (Word Form):\n- Trước chỗ trống có tính từ 'clean' và liên từ đẳng lập 'and' -> chỗ trống bắt buộc là một Tính từ (Adjective) cùng bổ nghĩa cho cụm danh từ 'educational environment'.\n- 'sustainable' (bền vững, thân thiện môi trường) là tính từ mang hậu tố '-able'.\n=> Phương án B là đáp án chính xác.",
   "sourceDocTitle": "Tiết 1,2.docx (Tổ Tiếng Anh - THPT Nguyễn Sinh Sắc)"
@@ -1768,7 +1768,7 @@ export const ENGLISH_12_QUESTIONS: Question[] = [
   "hints": {
     "level1_concept": "Dạng bài đục lỗ tờ rơi: Cụm danh từ ghép 'high English + Noun'.",
     "level2_formula": "high (Adj) + English (Noun/Adj) + [Danh từ chỉ năng lực/trình độ].",
-    "level3_steps": "Hậu tố danh từ '-cy': 'proficiency' (sự thành thạo, năng lực). Cụm từ: English proficiency (trình độ tiếng Anh). Đáp án B."
+    "level3_steps": "Sau tính từ 'high' và danh từ 'English' cần một danh từ chỉ trình độ, năng lực để hoàn thiện cụm danh từ. Xét 4 phương án: proficient (tính từ), proficiency (danh từ đuôi -cy), proficiently (trạng từ), proficience (không phải từ đúng chính tả) — em nghĩ từ nào là danh từ chỉ mức độ thành thạo tiếng Anh?"
   },
   "explanation": "Dạng bài đục lỗ tờ rơi (Word Form):\n- Chỗ trống đứng sau tính từ 'high' và từ bổ nghĩa 'English', đóng vai trò là danh từ chính của cụm danh từ làm tân ngữ sau giới từ 'with'.\n- 'proficiency' (sự thông thạo, trình độ giỏi) là danh từ có đuôi '-cy'. Cụm 'English proficiency' là collocations chuẩn chỉ năng lực tiếng Anh.\n=> Đáp án đúng là B (proficiency).",
   "sourceDocTitle": "Tiết 1,2.docx (Tổ Tiếng Anh - THPT Nguyễn Sinh Sắc)"
@@ -2704,7 +2704,7 @@ export const ENGLISH_12_QUESTIONS: Question[] = [
     hints: {
       level1_concept: "Tr\u00ecnh t\u1ef1 th\u00f4ng b\u00e1o s\u1ef1 ki\u1ec7n: Gi\u1edbi thi\u1ec7u th\u1eddi gian s\u1ef1 ki\u1ec7n (d) -> Th\u1eddi gian b\u1eaft \u0111\u1ea7u (c: First) -> C\u00e1c ho\u1ea1t \u0111\u1ed9ng ti\u1ebfp theo (a: After that) -> L\u1eddi d\u1eb7n d\u00f2 chu\u1ea9n b\u1ecb (b: Before joining).",
       level2_formula: "X\u00e1c \u0111\u1ecbnh t\u1eeb lo\u1ea1i v\u00e0 tr\u1eadt t\u1ef1 t\u1eeb: Tr\u1eadt t\u1ef1 t\u00ednh t\u1eeb OSASCOMP (Opinion -> Size -> Colour -> Origin -> Material) + Noun.",
-      level3_steps: "Tr\u1eadt t\u1ef1 m\u1ea1ch l\u1ea1c chu\u1ea9n x\u00e1c c\u1ee7a th\u00f4ng b\u00e1o:\n1. (d) Th\u00f4ng b\u00e1o ng\u00e0y t\u1ed5 ch\u1ee9c: 'Our annual School Sports Day is scheduled for next Friday.'\n2. (c) M\u1ed1c m\u1edf \u0111\u1ea7u v\u1edbi t\u1eeb n\u1ed1i: 'First, the event will start at 8:00 AM on the school field.'\n3. (a) Ho\u1ea1t \u0111\u1ed9ng ti\u1ebfp n\u1ed1i: 'After that, there will be various activities...'\n4. (b) L\u01b0u \u00fd k\u1ebft th\u00fac: 'Before joining, please remember to bring your sportswear...'\n=> Tr\u1eadt t\u1ef1 \u0111\u00fang l\u00e0: d - c - a - b (\u0110\u00e1p \u00e1n B).",
+      level3_steps: "Một thông báo mạch lạc gồm câu giới thiệu sự kiện, câu nêu giờ bắt đầu với từ nối 'First', câu kể hoạt động tiếp theo với 'After that', và câu dặn dò chuẩn bị trước khi tham gia. Em hãy xác định câu nào là lời dặn dò kết thúc, câu nào giới thiệu ngày tổ chức, rồi tự sắp xếp các câu còn lại theo trình tự thời gian của sự kiện?",
     },
     explanation: "Tr\u1eadt t\u1ef1 m\u1ea1ch l\u1ea1c chu\u1ea9n x\u00e1c c\u1ee7a th\u00f4ng b\u00e1o:\n1. (d) Th\u00f4ng b\u00e1o ng\u00e0y t\u1ed5 ch\u1ee9c: 'Our annual School Sports Day is scheduled for next Friday.'\n2. (c) M\u1ed1c m\u1edf \u0111\u1ea7u v\u1edbi t\u1eeb n\u1ed1i: 'First, the event will start at 8:00 AM on the school field.'\n3. (a) Ho\u1ea1t \u0111\u1ed9ng ti\u1ebfp n\u1ed1i: 'After that, there will be various activities...'\n4. (b) L\u01b0u \u00fd k\u1ebft th\u00fac: 'Before joining, please remember to bring your sportswear...'\n=> Tr\u1eadt t\u1ef1 \u0111\u00fang l\u00e0: d - c - a - b (\u0110\u00e1p \u00e1n B).",
     sourceDocTitle: "TI\u1ebeT 3,4.docx (T\u1ed5 Ti\u1ebfng Anh - THPT Nguy\u1ec5n Sinh S\u1eafc)",
@@ -2728,7 +2728,7 @@ export const ENGLISH_12_QUESTIONS: Question[] = [
     hints: {
       level1_concept: "C\u1ea5u tr\u00fac \u0111o\u1ea1n v\u0103n tu\u1ea7n t\u1ef1: C\u00e2u m\u1edf \u0111o\u1ea1n ch\u1ee7 \u0111\u1ec1 (Topic sentence: d) -> B\u01b0\u1edbc 1 (a: First) -> B\u01b0\u1edbc b\u1ed5 sung (b: Additionally) -> B\u01b0\u1edbc k\u1ebft th\u00fac (c: Finally).",
       level2_formula: "X\u00e1c \u0111\u1ecbnh t\u1eeb lo\u1ea1i v\u00e0 tr\u1eadt t\u1ef1 t\u1eeb: Tr\u1eadt t\u1ef1 t\u00ednh t\u1eeb OSASCOMP (Opinion -> Size -> Colour -> Origin -> Material) + Noun.",
-      level3_steps: "Tr\u00ecnh t\u1ef1 tri\u1ec3n khai \u0111o\u1ea1n v\u0103n logic:\n- (d) C\u00e2u ch\u1ee7 \u0111\u1ec1: 'Studying effectively requires planning and consistent effort.'\n- (a) B\u01b0\u1edbc \u0111\u1ea7u ti\u00ean ('First'): 'First, create a study schedule...'\n- (b) B\u01b0\u1edbc b\u1ed5 sung ('Additionally'): 'Additionally, find a quiet place...'\n- (c) B\u01b0\u1edbc k\u1ebft lu\u1eadn ('Finally'): 'Finally, review your notes regularly...'\n=> Tr\u1eadt t\u1ef1 logic \u0111\u00fang l\u00e0: d - a - b - c (\u0110\u00e1p \u00e1n B).",
+      level3_steps: "Một đoạn văn về cách học hiệu quả thường mở đầu bằng câu chủ đề nêu ý chính, sau đó triển khai các bước bằng các từ nối chỉ thứ tự và bổ sung. Trong 4 câu, em thấy câu nào là câu chủ đề, câu nào mang từ nối kết thúc 'Finally', và các câu còn lại nên đứng ở vị trí nào trong trình tự các bước?",
     },
     explanation: "Tr\u00ecnh t\u1ef1 tri\u1ec3n khai \u0111o\u1ea1n v\u0103n logic:\n- (d) C\u00e2u ch\u1ee7 \u0111\u1ec1: 'Studying effectively requires planning and consistent effort.'\n- (a) B\u01b0\u1edbc \u0111\u1ea7u ti\u00ean ('First'): 'First, create a study schedule...'\n- (b) B\u01b0\u1edbc b\u1ed5 sung ('Additionally'): 'Additionally, find a quiet place...'\n- (c) B\u01b0\u1edbc k\u1ebft lu\u1eadn ('Finally'): 'Finally, review your notes regularly...'\n=> Tr\u1eadt t\u1ef1 logic \u0111\u00fang l\u00e0: d - a - b - c (\u0110\u00e1p \u00e1n B).",
     sourceDocTitle: "TI\u1ebeT 3,4.docx (T\u1ed5 Ti\u1ebfng Anh - THPT Nguy\u1ec5n Sinh S\u1eafc)",
@@ -2752,7 +2752,7 @@ export const ENGLISH_12_QUESTIONS: Question[] = [
     hints: {
       level1_concept: "C\u1ea5u tr\u00fac th\u01b0 th\u00e2n m\u1eadt: C\u1ea3m \u01a1n th\u01b0 (a) -> B\u00e0y t\u1ecf ni\u1ec1m vui khi nh\u1eadn tin (c) -> Chia s\u1ebb tin t\u1ee9c m\u1edbi (d) -> Chi ti\u1ebft v\u1ec1 tin t\u1ee9c (e) -> \u0110\u1ec1 xu\u1ea5t g\u1eb7p g\u1ee1 k\u1ebft th\u01b0 (b).",
       level2_formula: "X\u00e1c \u0111\u1ecbnh t\u1eeb lo\u1ea1i v\u00e0 tr\u1eadt t\u1ef1 t\u1eeb: Tr\u1eadt t\u1ef1 t\u00ednh t\u1eeb OSASCOMP (Opinion -> Size -> Colour -> Origin -> Material) + Noun.",
-      level3_steps: "Tr\u1eadt t\u1ef1 t\u1ef1 nhi\u00ean c\u1ee7a b\u1ee9c th\u01b0:\n- (a) L\u1eddi c\u1ea3m \u01a1n: 'Thanks for your email!'\n- (c) B\u00e0y t\u1ecf c\u1ea3m x\u00fac: 'It\u2019s great to hear from you.'\n- (d) Chia s\u1ebb s\u1edf th\u00edch m\u1edbi: 'By the way, I\u2019ve started a new hobby - painting!'\n- (e) Chi ti\u1ebft b\u1ed5 tr\u1ee3: 'I\u2019d love to show you my work sometime.'\n- (b) L\u1eddi h\u1eb9n k\u1ebft th\u01b0: 'Let me know if you\u2019d like to meet up this weekend.'\n=> Tr\u1eadt t\u1ef1 \u0111\u00fang l\u00e0: a - c - d - e - b (\u0110\u00e1p \u00e1n A).",
+      level3_steps: "Một email thân mật thường bắt đầu bằng lời cảm ơn và bày tỏ niềm vui khi nhận được thư, sau đó mới chia sẻ tin tức mới cùng chi tiết bổ sung, và kết lại bằng lời hẹn gặp. Em hãy xác định câu nào là lời hẹn gặp kết thư, câu nào là chi tiết về sở thích mới, rồi tự sắp xếp phần mở đầu và phần chia sẻ tin tức cho mạch lạc?",
     },
     explanation: "Tr\u1eadt t\u1ef1 t\u1ef1 nhi\u00ean c\u1ee7a b\u1ee9c th\u01b0:\n- (a) L\u1eddi c\u1ea3m \u01a1n: 'Thanks for your email!'\n- (c) B\u00e0y t\u1ecf c\u1ea3m x\u00fac: 'It\u2019s great to hear from you.'\n- (d) Chia s\u1ebb s\u1edf th\u00edch m\u1edbi: 'By the way, I\u2019ve started a new hobby - painting!'\n- (e) Chi ti\u1ebft b\u1ed5 tr\u1ee3: 'I\u2019d love to show you my work sometime.'\n- (b) L\u1eddi h\u1eb9n k\u1ebft th\u01b0: 'Let me know if you\u2019d like to meet up this weekend.'\n=> Tr\u1eadt t\u1ef1 \u0111\u00fang l\u00e0: a - c - d - e - b (\u0110\u00e1p \u00e1n A).",
     sourceDocTitle: "TI\u1ebeT 3,4.docx (T\u1ed5 Ti\u1ebfng Anh - THPT Nguy\u1ec5n Sinh S\u1eafc)",
@@ -2776,7 +2776,7 @@ export const ENGLISH_12_QUESTIONS: Question[] = [
     hints: {
       level1_concept: "Tr\u1eadt t\u1ef1 h\u1ed9i tho\u1ea1i giao ti\u1ebfp: L\u1eddi ch\u00e0o + L\u1eddi nh\u1edd gi\u00fap \u0111\u1ee1 (b) -> L\u1eddi nh\u1eadn l\u1eddi s\u1eb5n s\u00e0ng gi\u00fap (a) -> L\u1eddi c\u1ea3m \u01a1n (c).",
       level2_formula: "X\u00e1c \u0111\u1ecbnh t\u1eeb lo\u1ea1i v\u00e0 tr\u1eadt t\u1ef1 t\u1eeb: Tr\u1eadt t\u1ef1 t\u00ednh t\u1eeb OSASCOMP (Opinion -> Size -> Colour -> Origin -> Material) + Noun.",
-      level3_steps: "Tr\u00ecnh t\u1ef1 h\u1ed9i tho\u1ea1i chu\u1ea9n m\u1ef1c:\n1. (b) John ch\u00e0o v\u00e0 nh\u1edd v\u1ea3: 'Hi, Mary! Can you help me with this math problem?'\n2. (a) Mary s\u1eb5n l\u00f2ng \u0111\u1ed3ng \u00fd: 'Of course! Let me show you how to do it.'\n3. (c) John b\u00e0y t\u1ecf l\u00f2ng bi\u1ebft \u01a1n: 'Thanks a lot, Mary! You're the best!'\n=> Tr\u1eadt t\u1ef1 \u0111\u00fang l\u00e0: b - a - c (\u0110\u00e1p \u00e1n D).",
+      level3_steps: "Trong 3 câu thoại có một lời cảm ơn, một lời chào kèm lời nhờ giúp đỡ và một câu nhận lời sẵn sàng giúp. Em nghĩ câu nào nên đứng cuối đoạn hội thoại, câu nào mở đầu cuộc trò chuyện, và câu còn lại đóng vai trò gì ở giữa?",
     },
     explanation: "Tr\u00ecnh t\u1ef1 h\u1ed9i tho\u1ea1i chu\u1ea9n m\u1ef1c:\n1. (b) John ch\u00e0o v\u00e0 nh\u1edd v\u1ea3: 'Hi, Mary! Can you help me with this math problem?'\n2. (a) Mary s\u1eb5n l\u00f2ng \u0111\u1ed3ng \u00fd: 'Of course! Let me show you how to do it.'\n3. (c) John b\u00e0y t\u1ecf l\u00f2ng bi\u1ebft \u01a1n: 'Thanks a lot, Mary! You're the best!'\n=> Tr\u1eadt t\u1ef1 \u0111\u00fang l\u00e0: b - a - c (\u0110\u00e1p \u00e1n D).",
     sourceDocTitle: "TI\u1ebeT 3,4.docx (T\u1ed5 Ti\u1ebfng Anh - THPT Nguy\u1ec5n Sinh S\u1eafc)",
@@ -2841,7 +2841,7 @@ export const ENGLISH_12_QUESTIONS: Question[] = [
   "hints": {
     "level1_concept": "Quy tắc trật tự tính từ trước danh từ OSASCOMP.",
     "level2_formula": "Opinion (beautiful) -> Origin/Style (traditional) -> Material (silk) + Noun (dress).",
-    "level3_steps": "beautiful (quan điểm) đứng đầu -> traditional (phong cách/nguồn gốc) đứng tiếp -> silk (chất liệu lụa) đứng sát danh từ. Đáp án C."
+    "level3_steps": "Theo quy tắc OSASCOMP, tính từ chỉ quan điểm đứng trước tính từ chỉ nguồn gốc/phong cách, và tính từ chỉ chất liệu đứng sát danh từ nhất. Xét 3 tính từ beautiful (quan điểm), traditional (phong cách/nguồn gốc), silk (chất liệu) — em nghĩ tính từ nào nên đứng sát danh từ 'dress' nhất, và tính từ nào đứng đầu tiên?"
   },
   "explanation": "Quy tắc sắp xếp trật tự tính từ OSASCOMP:\n- beautiful: tính từ chỉ quan điểm/nhận xét (Opinion) -> đứng đầu.\n- traditional: tính từ chỉ phong cách/nguồn gốc (Origin/Style) -> đứng giữa.\n- silk: danh từ chỉ chất liệu (Material) làm tính từ bổ nghĩa -> đứng sát danh từ 'dress'.\n=> Trật tự chuẩn: beautiful traditional silk dress. Đáp án đúng là C.",
   "sourceDocTitle": "TIẾT 3,4.docx (Tổ Tiếng Anh - THPT Nguyễn Sinh Sắc)"
@@ -2877,7 +2877,7 @@ export const ENGLISH_12_QUESTIONS: Question[] = [
   "hints": {
     "level1_concept": "Quy tắc OSASCOMP: Opinion -> Origin -> Material.",
     "level2_formula": "luxurious (Opinion: sang trọng) -> French (Origin: gốc Pháp) -> wooden (Material: bằng gỗ) + Noun (villa).",
-    "level3_steps": "luxurious đứng đầu -> French đứng thứ hai -> wooden đứng sát danh từ villa. Đáp án A."
+    "level3_steps": "Theo quy tắc OSASCOMP, thứ tự là quan điểm rồi đến nguồn gốc, cuối cùng là chất liệu đứng sát danh từ. Xét 3 tính từ luxurious (quan điểm), French (nguồn gốc), wooden (chất liệu) — em nghĩ tính từ nào đứng sát danh từ 'villa' nhất, và tính từ nào mở đầu cụm?"
   },
   "explanation": "Quy tắc trật tự tính từ OSASCOMP:\n- luxurious: Opinion (đánh giá, quan điểm) -> đứng đầu.\n- French: Origin (nguồn gốc xuất xứ) -> đứng thứ hai.\n- wooden: Material (chất liệu) -> đứng cuối cùng ngay trước danh từ 'villa'.\n=> Trật tự chuẩn: luxurious French wooden villa. Đáp án đúng là A.",
   "sourceDocTitle": "TIẾT 3,4.docx (Tổ Tiếng Anh - THPT Nguyễn Sinh Sắc)"
@@ -2913,7 +2913,7 @@ export const ENGLISH_12_QUESTIONS: Question[] = [
   "hints": {
     "level1_concept": "Phân biệt tính từ đuôi -ing (bản chất sự vật) và tính từ đuôi -ed (cảm xúc con người).",
     "level2_formula": "Chủ ngữ là sự vật/sự việc 'The nature documentary' -> Dùng tính từ đuôi -ing mang nghĩa 'có tính chất lôi cuốn'.",
-    "level3_steps": "documentary là vật có bản chất cuốn hút -> Dùng 'fascinating'. Đáp án B."
+    "level3_steps": "Chủ ngữ 'The nature documentary' là sự vật, nên tính từ miêu tả nó phải mang nghĩa 'có tính chất gây ra cảm xúc' chứ không phải cảm xúc của con người. Xét 4 phương án: fascinated (cảm thấy bị cuốn hút), fascinating (có tính cuốn hút), fascination (danh từ), fascinate (động từ) — em nghĩ bộ phim tài liệu này mang bản chất như thế nào, và từ loại nào diễn tả được bản chất đó?"
   },
   "explanation": "Quy tắc phân biệt tính từ đuôi -ing và -ed (trích giáo án Tiết 3, 4):\n- Tính từ đuôi -ing: diễn tả bản chất, đặc điểm của đối tượng (sự vật/hiện tượng).\n- Tính từ đuôi -ed: diễn tả cảm xúc, tâm trạng do tác động từ bên ngoài (con người).\n- Chủ ngữ 'The nature documentary' (bộ phim tài liệu) là sự vật, có đặc tính hấp dẫn -> chọn 'fascinating'.\n=> Đáp án đúng là B.",
   "sourceDocTitle": "TIẾT 3,4.docx (Tổ Tiếng Anh - THPT Nguyễn Sinh Sắc)"
@@ -2949,7 +2949,7 @@ export const ENGLISH_12_QUESTIONS: Question[] = [
   "hints": {
     "level1_concept": "Trật tự cụm danh từ ghép (Compound Noun): Noun + Noun.",
     "level2_formula": "Cụm danh từ ghép cố định: 'air conditioning system' (hệ thống điều hòa không khí).",
-    "level3_steps": "'air' bổ nghĩa cho 'conditioning' tạo thành danh từ ghép 'air conditioning'. Đáp án B."
+    "level3_steps": "Cụm danh từ ghép chỉ hệ thống điều hòa có hai danh từ, trong đó danh từ thứ nhất bổ nghĩa cho danh từ thứ hai. Xét 4 phương án: conditioning air, air conditioning, air conditioned, conditioned air — em nghĩ danh từ nào đứng trước để bổ nghĩa, và cụm nào là tên gọi cố định của hệ thống làm mát không khí?"
   },
   "explanation": "Quy tắc danh từ ghép (Compound Nouns - Tiết 3, 4):\n- Danh từ ghép cố định trong tiếng Anh: 'air conditioning' (máy lạnh / điều hòa không khí).\n- Khi kết hợp với 'system' tạo thành cụm danh từ: 'air conditioning system' (hệ thống điều hòa).\n=> Đáp án đúng là B (air conditioning).",
   "sourceDocTitle": "TIẾT 3,4.docx (Tổ Tiếng Anh - THPT Nguyễn Sinh Sắc)"
@@ -2985,7 +2985,7 @@ export const ENGLISH_12_QUESTIONS: Question[] = [
   "hints": {
     "level1_concept": "Trật tự cụm: Trạng từ chỉ mức độ (Adv) + Tính từ (Adj) + Danh từ (Noun).",
     "level2_formula": "Cấu trúc chuẩn: a/an + Adv (highly) + Adj (dedicated) + Noun (educator).",
-    "level3_steps": "highly (Adv) đứng trước tính từ dedicated để bổ nghĩa cho tính từ đó. Đáp án B."
+    "level3_steps": "Trước danh từ 'educator' cần một tính từ, và trước tính từ đó có thể có một trạng từ chỉ mức độ để bổ nghĩa. Xét 4 phương án: dedicated highly, highly dedicated, dedicated high, high dedication — em nghĩ cụm nào có đúng trật tự trạng từ mức độ + tính từ + danh từ?"
   },
   "explanation": "Trật tự từ trong cụm tính từ - danh từ (Tiết 3, 4):\n- Trạng từ chỉ mức độ (Adv) đứng ngay trước tính từ (Adj) mà nó bổ nghĩa, sau đó tới danh từ (Noun).\n- Cấu trúc: a + highly (Adv) + dedicated (Adj) + educator (Noun) = một nhà giáo vô cùng tận tụy.\n=> Đáp án đúng là B (highly dedicated).",
   "sourceDocTitle": "TIẾT 3,4.docx (Tổ Tiếng Anh - THPT Nguyễn Sinh Sắc)"
@@ -3021,7 +3021,7 @@ export const ENGLISH_12_QUESTIONS: Question[] = [
   "hints": {
     "level1_concept": "Trình tự mạch lạc của một thông báo sự kiện học đường: Giới thiệu sự kiện -> Lời mời tham gia -> Hướng dẫn bước nộp bài -> Lịch trưng bày kết thúc.",
     "level2_formula": "Mở đầu: (b) Thông báo sự kiện -> (d) Mời học sinh -> (a) Hướng dẫn bước 1 ('First') -> (c) Kết quả/bước cuối ('Finally').",
-    "level3_steps": "Trật tự logic: b - d - a - c. Đáp án A."
+    "level3_steps": "Trong 4 câu có một câu nêu lịch trưng bày kết thúc với từ nối 'Finally', một câu giới thiệu sự kiện triển lãm, một câu hướng dẫn nộp bài mở đầu bằng 'First', và một lời mời học sinh tham gia. Em nghĩ câu nào nên đứng đầu thông báo, câu nào là lời mời, và hai câu còn lại sắp xếp thế nào theo trình tự thời gian?"
   },
   "explanation": "Trình tự sắp xếp văn bản thông báo (dạng bài sắp xếp câu chuẩn 2025):\n- (b) Câu mở đầu nêu mục đích thông báo: 'The Youth Club is pleased to announce...'\n- (d) Lời kêu gọi học sinh tham gia: 'All students are warmly invited...'\n- (a) Mốc thời gian nộp bài đầu tiên ('First'): 'First, all entries must be submitted...'\n- (c) Mốc kết thúc trưng bày ('Finally'): 'Finally, selected photographs will be displayed...'\n=> Trật tự đúng là: b - d - a - c (Đáp án A).",
   "sourceDocTitle": "TIẾT 3,4.docx (Tổ Tiếng Anh - THPT Nguyễn Sinh Sắc)"
@@ -3057,7 +3057,7 @@ export const ENGLISH_12_QUESTIONS: Question[] = [
   "hints": {
     "level1_concept": "Trật tự hội thoại giao tiếp lịch sự: Hỏi thông tin lịch sự -> Chỉ dẫn -> Cảm ơn.",
     "level2_formula": "(b) Excuse me (hỏi) -> (a) Chỉ đường -> (c) Thank you (cảm ơn).",
-    "level3_steps": "Trật tự tự nhiên của đoạn hội thoại: b - a - c. Đáp án A."
+    "level3_steps": "Trong 3 câu thoại ở thư viện có một câu hỏi lịch sự xin chỉ đường, một câu chỉ dẫn cụ thể và một lời cảm ơn. Em nghĩ câu nào nên đứng cuối cuộc trò chuyện, câu nào mở đầu bằng lời hỏi lịch sự, và câu còn lại đóng vai trò gì ở giữa?"
   },
   "explanation": "Trật tự logic của hội thoại giao tiếp:\n1. (b) Nam bắt đầu bằng lời chào lịch sự và hỏi vị trí sách: 'Excuse me, could you show me...'\n2. (a) Thủ thư nhiệt tình chỉ dẫn: 'Go straight ahead, then turn left...'\n3. (c) Nam cảm ơn người chỉ dẫn: 'Thank you very much...'\n=> Trật tự chuẩn: b - a - c (Đáp án A).",
   "sourceDocTitle": "TIẾT 3,4.docx (Tổ Tiếng Anh - THPT Nguyễn Sinh Sắc)"
@@ -3578,7 +3578,7 @@ export const ENGLISH_12_QUESTIONS: Question[] = [
   "hints": {
     "level1_concept": "Giới từ đi kèm đại từ quan hệ: Trong văn cảnh trang trọng, khi danh từ chỉ sự kiện/hội thảo (workshop), ta dùng giới từ 'in' + 'which' để chỉ 'trong buổi hội thảo đó'.",
     "level2_formula": "Preposition + which/whom: workshop là danh từ chỉ vật -> dùng 'in which' (= where/during which). Đại từ 'that' tuyệt đối không đứng sau giới từ.",
-    "level3_steps": "Ta có: 'participants will learn... in the workshop'. Khi thay thế cho 'the workshop', cụm giới từ chuyển thành 'in which'. Phương án A là đáp án chính xác."
+    "level3_steps": "Khi thay thế cho danh từ chỉ sự kiện 'workshop', giới từ 'in' đi kèm đại từ quan hệ phải đứng trước đại từ đó, và đại từ 'that' tuyệt đối không đứng sau giới từ. Xét 4 phương án: in which, which, that, where which — em nghĩ cụm nào vừa giữ được giới từ 'in' vừa dùng đúng đại từ quan hệ cho danh từ chỉ vật?"
   },
   "explanation": "Cấu trúc giới từ đi với đại từ quan hệ:\n- 'participate in / learn in a workshop' -> khi đưa ra làm mệnh đề quan hệ, giới từ 'in' đứng trước đại từ 'which' (in which = nơi mà / trong đó).\n- 'that' không bao giờ đi sau giới từ.\n=> Đáp án đúng là A (in which).",
   "sourceDocTitle": "Kế hoạch Ôn thi TN THPT - Tổ Tiếng Anh THPT Nguyễn Sinh Sắc"
@@ -3614,7 +3614,7 @@ export const ENGLISH_12_QUESTIONS: Question[] = [
   "hints": {
     "level1_concept": "Rút gọn mệnh đề quan hệ ở thể chủ động bằng hiện tại phân từ (V-ing).",
     "level2_formula": "Mệnh đề gốc: 'tourists who visit national parks...' -> Rút gọn: Bỏ đại từ quan hệ và trợ động từ/to be, chuyển V thành V-ing.",
-    "level3_steps": "Hành động khách du lịch 'đến thăm' mang tính chủ động (active voice) -> Dùng 'visiting'. Đáp án B."
+    "level3_steps": "Chủ ngữ 'tourists' thực hiện hành động 'đến thăm' một cách chủ động, nên mệnh đề quan hệ rút gọn dùng hiện tại phân từ. Xét 4 phương án: visited, visiting, to visit, who visited — em nghĩ dạng nào vừa là phân từ hiện tại vừa diễn tả hành động chủ động của du khách?"
   },
   "explanation": "Quy tắc rút gọn mệnh đề quan hệ thể chủ động:\n- Mệnh đề đầy đủ: 'tourists who visit national parks'\n- Khi rút gọn: bỏ đại từ quan hệ 'who', đổi động từ chủ động sang dạng V-ing -> 'visiting'.\n=> Đáp án đúng là B.",
   "sourceDocTitle": "Kế hoạch Ôn thi TN THPT - Tổ Tiếng Anh THPT Nguyễn Sinh Sắc"
@@ -3650,7 +3650,7 @@ export const ENGLISH_12_QUESTIONS: Question[] = [
   "hints": {
     "level1_concept": "Rút gọn mệnh đề quan hệ ở thể bị động bằng quá khứ phân từ (V-ed / V3).",
     "level2_formula": "Mệnh đề gốc: 'jars which are produced by...' -> Rút gọn bỏ 'which are', giữ lại phân từ 2 'produced'.",
-    "level3_steps": "Chủ ngữ là 'honey jars' (hũ mật ong) được sản xuất bởi người nuôi ong (bị động) -> Chọn dạng V-ed/V3: 'produced'. Đáp án B."
+    "level3_steps": "Chủ ngữ 'honey jars' không tự sản xuất mà được người nuôi ong sản xuất, nên mệnh đề quan hệ rút gọn dùng quá khứ phân từ. Xét 4 phương án: producing, produced, are produced, which produced — em nghĩ dạng nào diễn tả được ý bị động 'được sản xuất' mà vẫn rút gọn đúng mệnh đề?"
   },
   "explanation": "Rút gọn mệnh đề quan hệ dạng bị động:\n- Câu gốc: 'All organic honey jars which are produced by local beekeepers... are certified...'\n- Vì động từ chính của câu là 'are certified', phần mệnh đề quan hệ được rút gọn ở dạng bị động: lược bỏ 'which are', chỉ còn quá khứ phân từ 'produced'.\n=> Đáp án đúng là B.",
   "sourceDocTitle": "Kế hoạch Ôn thi TN THPT - Tổ Tiếng Anh THPT Nguyễn Sinh Sắc"
@@ -3686,7 +3686,7 @@ export const ENGLISH_12_QUESTIONS: Question[] = [
   "hints": {
     "level1_concept": "Rút gọn mệnh đề quan hệ bằng động từ nguyên mẫu có 'to' (to-infinitive).",
     "level2_formula": "Khi danh từ đứng trước có các từ hạn định chỉ số thứ tự (the first, the second, the last), the only, hoặc so sánh nhất (the most/the best) -> rút gọn bằng 'to + Vo'.",
-    "level3_steps": "Trước chỗ trống có cụm 'the first Vietnamese researcher' -> Rút gọn thành 'to win'. Đáp án C."
+    "level3_steps": "Trước chỗ trống có cụm 'the first Vietnamese researcher' — số thứ tự 'the first' là dấu hiệu của một dạng rút gọn đặc biệt. Xét 4 phương án: winning, won, to win, who win — em nghĩ sau 'the first' thì mệnh đề quan hệ rút gọn bằng dạng động từ nào?"
   },
   "explanation": "Quy tắc rút gọn mệnh đề quan hệ bằng to-infinitive:\n- Khi danh từ trước mệnh đề quan hệ đi cùng các từ chỉ thứ tự (the first, the second,... the last), 'the only', hoặc cấp so sánh nhất, mệnh đề quan hệ rút gọn về 'to + Vo' (hoặc 'to be V3' nếu bị động).\n- Ở đây là hành động chủ động 'win' -> 'to win'.\n=> Đáp án đúng là C.",
   "sourceDocTitle": "Kế hoạch Ôn thi TN THPT - Tổ Tiếng Anh THPT Nguyễn Sinh Sắc"
@@ -3722,7 +3722,7 @@ export const ENGLISH_12_QUESTIONS: Question[] = [
   "hints": {
     "level1_concept": "Đại từ quan hệ chỉ sở hữu 'whose' dùng thay thế cho tính từ sở hữu hoặc sở hữu cách.",
     "level2_formula": "Cấu trúc: N (người/vật) + whose + N (vật thuộc sở hữu) + V.",
-    "level3_steps": "Phía trước là 'Students', phía sau là danh từ 'science projects' (các dự án khoa học của những học sinh đó) -> Dùng đại từ chỉ sở hữu 'whose'. Đáp án B."
+    "level3_steps": "Chỗ trống đứng giữa danh từ 'Students' và danh từ 'science projects', tức là cần một đại từ nối hai danh từ này bằng quan hệ sở hữu. Xét 4 phương án: whom (tân ngữ chỉ người), whose (sở hữu), which (chỉ vật), that (chủ ngữ/tân ngữ) — em nghĩ đại từ nào thể hiện được rằng các dự án khoa học thuộc về những học sinh đó?"
   },
   "explanation": "Đại từ quan hệ sở hữu 'whose':\n- Dùng để chỉ sự sở hữu: 'their science projects' -> 'whose science projects'.\n- Cấu trúc: Danh từ + whose + Danh từ + Động từ.\n=> Đáp án đúng là B (whose).",
   "sourceDocTitle": "Kế hoạch Ôn thi TN THPT - Tổ Tiếng Anh THPT Nguyễn Sinh Sắc"
@@ -3758,7 +3758,7 @@ export const ENGLISH_12_QUESTIONS: Question[] = [
   "hints": {
     "level1_concept": "Mệnh đề quan hệ không xác định có dấu phẩy đứng trước và thay thế cho toàn bộ mệnh đề phía trước.",
     "level2_formula": "Mệnh đề độc lập, + which + V: 'which' thay thế cho toàn bộ sự việc ở mệnh đề trước. 'that' tuyệt đối không đứng sau dấu phẩy.",
-    "level3_steps": "Dấu phẩy ngăn cách và ý nghĩa thay cho cả việc 'nhà trường lắp hệ thống điện mặt trời' -> Bắt buộc dùng đại từ 'which'. Đáp án B."
+    "level3_steps": "Dấu phẩy đứng trước chỗ trống cho thấy đây là mệnh đề quan hệ không xác định, thay thế cho toàn bộ sự việc ở mệnh đề trước, và một đại từ quan hệ quen thuộc tuyệt đối không đứng sau dấu phẩy. Xét 4 phương án: that, which, what, this — em nghĩ đại từ nào có thể thay thế cho cả sự việc 'nhà trường lắp hệ thống điện mặt trời'?"
   },
   "explanation": "Đại từ 'which' thay thế cho cả mệnh đề:\n- Trong mệnh đề quan hệ không xác định (có dấu phẩy), 'which' có thể thay thế cho cả ý của mệnh đề đứng trước nó.\n- Chú ý: 'that' không bao giờ được dùng sau dấu phẩy trong mệnh đề quan hệ.\n=> Đáp án đúng là B (which).",
   "sourceDocTitle": "Kế hoạch Ôn thi TN THPT - Tổ Tiếng Anh THPT Nguyễn Sinh Sắc"
@@ -3794,7 +3794,7 @@ export const ENGLISH_12_QUESTIONS: Question[] = [
   "hints": {
     "level1_concept": "Trạng từ quan hệ 'where' thay thế cho từ/cụm từ chỉ nơi chốn (in/at which).",
     "level2_formula": "N (place) + where + S + V: 'where' đóng vai trò trạng ngữ nơi chốn trong mệnh đề quan hệ.",
-    "level3_steps": "'The school digital library' là danh từ chỉ địa điểm/nơi chốn, vế sau có đủ chủ vị 'students can access...' (tại thư viện đó) -> Dùng 'where'. Đáp án A."
+    "level3_steps": "'The school digital library' là danh từ chỉ nơi chốn, và vế sau 'students can access...' đã đủ chủ ngữ và vị ngữ, nên chỗ trống cần một trạng từ quan hệ chỉ nơi chốn. Xét 4 phương án: where, when, which, why — em nghĩ từ nào thay thế cho cụm 'tại thư viện đó'?"
   },
   "explanation": "Trạng từ quan hệ chỉ nơi chốn:\n- 'where' thay thế cho địa điểm nơi chốn (in the library), sau 'where' là một mệnh đề hoàn chỉnh (S + V + O: students can access thousands of free e-books).\n=> Đáp án đúng là A (where).",
   "sourceDocTitle": "Kế hoạch Ôn thi TN THPT - Tổ Tiếng Anh THPT Nguyễn Sinh Sắc"
@@ -3830,7 +3830,7 @@ export const ENGLISH_12_QUESTIONS: Question[] = [
   "hints": {
     "level1_concept": "Trạng từ quan hệ 'when' thay thế cho danh từ chỉ thời gian (on/at/in which).",
     "level2_formula": "N (time) + when + S + V: 'when' làm trạng ngữ thời gian trong mệnh đề quan hệ.",
-    "level3_steps": "'months' là danh từ chỉ thời gian, sau đó là mệnh đề hoàn chỉnh diễn tả sự việc xảy ra trong khoảng thời gian đó -> Chọn 'when'. Đáp án B."
+    "level3_steps": "'months' là danh từ chỉ thời gian, và vế sau là mệnh đề hoàn chỉnh diễn tả sự việc xảy ra trong khoảng thời gian đó, nên chỗ trống cần một trạng từ quan hệ chỉ thời gian. Xét 4 phương án: which, when, where, whose — em nghĩ từ nào thay thế cho cụm 'vào những tháng đó'?"
   },
   "explanation": "Trạng từ quan hệ chỉ thời gian:\n- 'the stressful months' chỉ mốc thời gian -> dùng trạng từ quan hệ 'when' (= in which) để liên kết.\n=> Đáp án đúng là B (when).",
   "sourceDocTitle": "Kế hoạch Ôn thi TN THPT - Tổ Tiếng Anh THPT Nguyễn Sinh Sắc"
@@ -3866,7 +3866,7 @@ export const ENGLISH_12_QUESTIONS: Question[] = [
   "hints": {
     "level1_concept": "Đại từ quan hệ làm chủ ngữ thay thế cho danh từ chỉ sự vật/công nghệ.",
     "level2_formula": "N (thing) + which/that + V: 'technologies' là danh từ số nhiều chỉ đồ vật -> dùng 'that' hoặc 'which'.",
-    "level3_steps": "Xét 4 phương án: who/whom thay thế cho người, whose chỉ sở hữu. Chỉ có 'that' thay thế hợp lệ cho danh từ chỉ vật 'technologies'. Đáp án B."
+    "level3_steps": "Chỗ trống làm chủ ngữ của động từ 'reduce', thay thế cho danh từ số nhiều chỉ vật 'technologies'. Xét 4 phương án: who và whom thay thế cho người, whose chỉ sở hữu, that thay thế cho cả người lẫn vật làm chủ ngữ — em nghĩ trong 4 từ trên, từ nào vừa làm được chủ ngữ vừa thay thế được cho danh từ chỉ vật?"
   },
   "explanation": "Trong dạng bài đục lỗ quảng cáo:\n- 'smart home technologies' là danh từ chỉ vật làm tiền từ.\n- Vị trí (1) đóng vai trò chủ ngữ của động từ 'reduce' -> Cần đại từ quan hệ chỉ vật 'that' hoặc 'which'.\n=> Phương án B (that) là đáp án đúng.",
   "sourceDocTitle": "Kế hoạch Ôn thi TN THPT - Tổ Tiếng Anh THPT Nguyễn Sinh Sắc"
@@ -3902,11 +3902,588 @@ export const ENGLISH_12_QUESTIONS: Question[] = [
   "hints": {
     "level1_concept": "Rút gọn mệnh đề quan hệ dạng quá khứ phân từ trong câu có sẵn vị ngữ chính.",
     "level2_formula": "Câu đã có động từ chính là 'must not exceed'. Vì vậy động từ bổ nghĩa cho 'video entries' phải ở dạng phân từ rút gọn bị động.",
-    "level3_steps": "Bài dự thi video 'được nộp' bởi thí sinh (bị động) -> Rút gọn từ 'which are submitted' thành 'submitted'. Đáp án A."
+    "level3_steps": "Câu đã có động từ chính là 'must not exceed', nên cụm bổ nghĩa cho 'video entries' phải ở dạng phân từ rút gọn, và các bài dự thi 'được nộp' bởi thí sinh chứ không tự nộp. Xét 4 phương án: submitted, submitting, were submitted, to submit — em nghĩ dạng nào vừa là phân từ rút gọn vừa diễn tả ý bị động?"
   },
   "explanation": "Phân tích cấu trúc câu thông báo:\n- Chủ ngữ chính: 'All video entries'\n- Vị ngữ chính: 'must not exceed 3 minutes'\n- Chỗ trống là mệnh đề quan hệ rút gọn bổ nghĩa cho 'entries'. Vì bài dự thi được nộp bởi thí sinh (bị động: which are submitted by...), ta rút gọn thành quá khứ phân từ 'submitted'.\n=> Đáp án đúng là A.",
   "sourceDocTitle": "Kế hoạch Ôn thi TN THPT - Tổ Tiếng Anh THPT Nguyễn Sinh Sắc"
 },
+  {
+    "id": "Q-ENG-T03-31",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-03-menh-de-quan-he",
+    "topicName": "Tuần 3: Đại từ quan hệ & Rút gọn mệnh đề quan hệ",
+    "chapterName": "Chủ đề 1: Dạng bài đục lỗ 1 (Form bài quảng cáo) (Tuần 1 – 5)",
+    "difficulty": "NhanBiet",
+    "type": "multiple_choice",
+    "content": "The company ______ products are eco-friendly has gained a lot of customers.\n\nMark the letter A, B, C, or D to indicate the correct answer:",
+    "options": [
+      {
+        "id": "A",
+        "content": "that"
+      },
+      {
+        "id": "B",
+        "content": "which"
+      },
+      {
+        "id": "C",
+        "content": "whose"
+      },
+      {
+        "id": "D",
+        "content": "where"
+      }
+    ],
+    "correctAnswer": "C",
+    "hints": {
+      "level1_concept": "Đại từ quan hệ 'whose' diễn tả quan hệ sở hữu: danh từ đứng sau nó thuộc về danh từ đứng trước.",
+      "level2_formula": "Cấu trúc: danh từ chỉ người/vật + whose + danh từ (của...). Sau 'whose' phải là một danh từ, không phải động từ.",
+      "level3_steps": "Sau chỗ trống là danh từ 'products' (sản phẩm của công ty). Trong các từ 'that', 'which', 'whose', 'where': 'that' và 'which' thay cho danh từ làm chủ ngữ hoặc tân ngữ, 'where' chỉ nơi chốn, còn từ nào đứng trước một danh từ để diễn tả 'của...'?"
+    },
+    "explanation": "Đáp án C ('whose'): 'products' là danh từ chỉ vật sở hữu của 'The company', nên cần 'whose'. 'Which'/'that' không đi trước danh từ, 'where' chỉ nơi chốn.",
+    "sourceDocTitle": "Nguồn: tiet-5-6.docx (Tuần 3 — Mệnh đề quan hệ)"
+  },
+  {
+    "id": "Q-ENG-T03-32",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-03-menh-de-quan-he",
+    "topicName": "Tuần 3: Đại từ quan hệ & Rút gọn mệnh đề quan hệ",
+    "chapterName": "Chủ đề 1: Dạng bài đục lỗ 1 (Form bài quảng cáo) (Tuần 1 – 5)",
+    "difficulty": "NhanBiet",
+    "type": "multiple_choice",
+    "content": "The car ______ was stolen last night was found abandoned in a parking lot.\n\nMark the letter A, B, C, or D to indicate the correct answer:",
+    "options": [
+      {
+        "id": "A",
+        "content": "which"
+      },
+      {
+        "id": "B",
+        "content": "whom"
+      },
+      {
+        "id": "C",
+        "content": "who"
+      },
+      {
+        "id": "D",
+        "content": "whose"
+      }
+    ],
+    "correctAnswer": "A",
+    "hints": {
+      "level1_concept": "Đại từ quan hệ 'which' thay cho danh từ chỉ vật và có thể làm chủ ngữ của mệnh đề quan hệ.",
+      "level2_formula": "Khi sau chỗ trống là một động từ (mệnh đề thiếu chủ ngữ) và danh từ đứng trước chỉ vật, dùng 'which' (hoặc 'that').",
+      "level3_steps": "Danh từ đứng trước là 'car' (vật), sau chỗ trống là động từ 'was stolen' — vị trí này cần một chủ ngữ. Trong các từ 'which', 'whom', 'who', 'whose': 'whom' làm tân ngữ chỉ người, 'who' làm chủ ngữ chỉ người, 'whose' chỉ sở hữu — từ nào vừa chỉ vật vừa làm chủ ngữ?"
+    },
+    "explanation": "Đáp án A ('which'): 'car' là vật, mệnh đề 'was stolen' thiếu chủ ngữ nên cần 'which'. 'Who'/'whom' chỉ dùng cho người, 'whose' chỉ sở hữu.",
+    "sourceDocTitle": "Nguồn: tiet-5-6.docx (Tuần 3 — Mệnh đề quan hệ)"
+  },
+  {
+    "id": "Q-ENG-T03-33",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-03-menh-de-quan-he",
+    "topicName": "Tuần 3: Đại từ quan hệ & Rút gọn mệnh đề quan hệ",
+    "chapterName": "Chủ đề 1: Dạng bài đục lỗ 1 (Form bài quảng cáo) (Tuần 1 – 5)",
+    "difficulty": "NhanBiet",
+    "type": "multiple_choice",
+    "content": "The athlete ______ broke the world record had trained for years before achieving success.\n\nMark the letter A, B, C, or D to indicate the correct answer:",
+    "options": [
+      {
+        "id": "A",
+        "content": "whom"
+      },
+      {
+        "id": "B",
+        "content": "who"
+      },
+      {
+        "id": "C",
+        "content": "which"
+      },
+      {
+        "id": "D",
+        "content": "whose"
+      }
+    ],
+    "correctAnswer": "B",
+    "hints": {
+      "level1_concept": "'Who' là đại từ quan hệ chỉ người, làm chủ ngữ hoặc tân ngữ trong mệnh đề quan hệ.",
+      "level2_formula": "Khi danh từ đứng trước chỉ người và sau chỗ trống là động từ (mệnh đề thiếu chủ ngữ), dùng 'who'.",
+      "level3_steps": "Danh từ đứng trước là 'athlete' (người), sau chỗ trống là động từ 'broke' — vị trí này cần chủ ngữ chỉ người. Trong các từ 'whom', 'who', 'which', 'whose': 'whom' làm tân ngữ chỉ người, 'which' chỉ vật, 'whose' chỉ sở hữu — từ nào làm chủ ngữ chỉ người?"
+    },
+    "explanation": "Đáp án B ('who'): 'athlete' là người và mệnh đề thiếu chủ ngữ ('broke the world record') nên dùng 'who'. 'Which' chỉ vật, 'whom' làm tân ngữ, 'whose' chỉ sở hữu.",
+    "sourceDocTitle": "Nguồn: tiet-5-6.docx (Tuần 3 — Mệnh đề quan hệ)"
+  },
+  {
+    "id": "Q-ENG-T03-34",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-03-menh-de-quan-he",
+    "topicName": "Tuần 3: Đại từ quan hệ & Rút gọn mệnh đề quan hệ",
+    "chapterName": "Chủ đề 1: Dạng bài đục lỗ 1 (Form bài quảng cáo) (Tuần 1 – 5)",
+    "difficulty": "NhanBiet",
+    "type": "multiple_choice",
+    "content": "The movie ______ won the Oscar last year is based on a true story.\n\nMark the letter A, B, C, or D to indicate the correct answer:",
+    "options": [
+      {
+        "id": "A",
+        "content": "where"
+      },
+      {
+        "id": "B",
+        "content": "when"
+      },
+      {
+        "id": "C",
+        "content": "who"
+      },
+      {
+        "id": "D",
+        "content": "that"
+      }
+    ],
+    "correctAnswer": "D",
+    "hints": {
+      "level1_concept": "'That' có thể thay cho danh từ chỉ người hoặc vật, làm chủ ngữ hoặc tân ngữ trong mệnh đề quan hệ xác định.",
+      "level2_formula": "Sau 'that' làm chủ ngữ là một động từ; 'that' thường dùng khi mệnh đề quan hệ là thành phần bắt buộc của câu.",
+      "level3_steps": "Danh từ đứng trước là 'movie' (vật), sau chỗ trống là động từ 'won' — vị trí này cần chủ ngữ chỉ vật. Trong các từ 'where', 'when', 'who', 'that': 'where' chỉ nơi chốn, 'when' chỉ thời gian, 'who' chỉ người — từ nào thay cho vật làm chủ ngữ?"
+    },
+    "explanation": "Đáp án D ('that'): 'movie' là vật, mệnh đề thiếu chủ ngữ ('won the Oscar') nên dùng 'that' (cũng có thể dùng 'which'). 'Where'/'when' chỉ nơi chốn/thời gian, 'who' chỉ người.",
+    "sourceDocTitle": "Nguồn: tiet-5-6.docx (Tuần 3 — Mệnh đề quan hệ)"
+  },
+  {
+    "id": "Q-ENG-T03-35",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-03-menh-de-quan-he",
+    "topicName": "Tuần 3: Đại từ quan hệ & Rút gọn mệnh đề quan hệ",
+    "chapterName": "Chủ đề 1: Dạng bài đục lỗ 1 (Form bài quảng cáo) (Tuần 1 – 5)",
+    "difficulty": "NhanBiet",
+    "type": "multiple_choice",
+    "content": "The restaurant ______ we had dinner last night serves amazing seafood.\n\nMark the letter A, B, C, or D to indicate the correct answer:",
+    "options": [
+      {
+        "id": "A",
+        "content": "which"
+      },
+      {
+        "id": "B",
+        "content": "where"
+      },
+      {
+        "id": "C",
+        "content": "that"
+      },
+      {
+        "id": "D",
+        "content": "All are correct"
+      }
+    ],
+    "correctAnswer": "B",
+    "hints": {
+      "level1_concept": "'Where' là trạng từ quan hệ chỉ nơi chốn, thay cho cụm 'at/in + danh từ chỉ nơi chốn'.",
+      "level2_formula": "Khi trong mệnh đề quan hệ đã có đủ chủ ngữ và động từ, chỉ thiếu trạng ngữ chỉ nơi chốn (không có giới từ 'at'/'in' đi kèm), dùng 'where'.",
+      "level3_steps": "Danh từ đứng trước là 'restaurant' (nơi chốn); trong mệnh đề đã có chủ ngữ 'we' và động từ 'had dinner', không có giới từ 'at' — nghĩa là 'ăn tối tại nhà hàng đó'. Trong các từ 'which', 'where', 'that', 'All are correct': 'which' và 'that' cần làm chủ ngữ hoặc tân ngữ, mà ở đây chủ ngữ và tân ngữ đã đủ — từ nào thay cho cả cụm trạng ngữ chỉ nơi chốn?"
+    },
+    "explanation": "Đáp án B ('where'): mệnh đề đã đủ chủ ngữ 'we' và tân ngữ, chỉ thiếu trạng ngữ nơi chốn nên dùng 'where' (= at which). 'Which'/'that' không làm trạng ngữ chỉ nơi chốn khi không có giới từ đi kèm.",
+    "sourceDocTitle": "Nguồn: tiet-5-6.docx (Tuần 3 — Mệnh đề quan hệ)"
+  },
+  {
+    "id": "Q-ENG-T03-36",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-03-menh-de-quan-he",
+    "topicName": "Tuần 3: Đại từ quan hệ & Rút gọn mệnh đề quan hệ",
+    "chapterName": "Chủ đề 1: Dạng bài đục lỗ 1 (Form bài quảng cáo) (Tuần 1 – 5)",
+    "difficulty": "NhanBiet",
+    "type": "multiple_choice",
+    "content": "The restaurant ______ we had dinner at last night serves amazing seafood.\n\nMark the letter A, B, C, or D to indicate the correct answer:",
+    "options": [
+      {
+        "id": "A",
+        "content": "which"
+      },
+      {
+        "id": "B",
+        "content": "where"
+      },
+      {
+        "id": "C",
+        "content": "whose"
+      },
+      {
+        "id": "D",
+        "content": "when"
+      }
+    ],
+    "correctAnswer": "A",
+    "hints": {
+      "level1_concept": "Khi giới từ bị đẩy xuống cuối mệnh đề quan hệ ('... at'), đại từ quan hệ đứng trước phải là 'which' (vật) hoặc 'whom' (người).",
+      "level2_formula": "Cấu trúc: danh từ chỉ nơi chốn/vật + which + S + V + giới từ (at/in/on...) ở cuối mệnh đề.",
+      "level3_steps": "Danh từ đứng trước là 'restaurant', trong mệnh đề có chủ ngữ 'we', động từ 'had dinner' và giới từ 'at' ở cuối — chỗ trống là tân ngữ của giới từ 'at'. Trong các từ 'which', 'where', 'whose', 'when': 'where' không đi với giới từ 'at' ở cuối, 'whose' chỉ sở hữu, 'when' chỉ thời gian — từ nào làm tân ngữ của 'at' và chỉ vật/nơi chốn?"
+    },
+    "explanation": "Đáp án A ('which'): giới từ 'at' ở cuối mệnh đề cần tân ngữ là 'which' (the restaurant at which we had dinner). 'Where' không dùng khi đã có 'at', 'whose' chỉ sở hữu, 'when' chỉ thời gian.",
+    "sourceDocTitle": "Nguồn: tiet-5-6.docx (Tuần 3 — Mệnh đề quan hệ)"
+  },
+  {
+    "id": "Q-ENG-T03-37",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-03-menh-de-quan-he",
+    "topicName": "Tuần 3: Đại từ quan hệ & Rút gọn mệnh đề quan hệ",
+    "chapterName": "Chủ đề 1: Dạng bài đục lỗ 1 (Form bài quảng cáo) (Tuần 1 – 5)",
+    "difficulty": "NhanBiet",
+    "type": "multiple_choice",
+    "content": "The restaurant ______ serves amazing seafood is always fully booked on weekends.\n\nMark the letter A, B, C, or D to indicate the correct answer:",
+    "options": [
+      {
+        "id": "A",
+        "content": "where"
+      },
+      {
+        "id": "B",
+        "content": "which"
+      },
+      {
+        "id": "C",
+        "content": "that"
+      },
+      {
+        "id": "D",
+        "content": "Both B and C are correct"
+      }
+    ],
+    "correctAnswer": "D",
+    "hints": {
+      "level1_concept": "'Which' và 'that' đều có thể thay cho danh từ chỉ vật làm chủ ngữ trong mệnh đề quan hệ xác định.",
+      "level2_formula": "Khi danh từ đứng trước chỉ vật và sau chỗ trống là động từ (mệnh đề thiếu chủ ngữ), cả 'which' và 'that' đều đúng.",
+      "level3_steps": "Danh từ đứng trước là 'restaurant' (vật), sau chỗ trống là động từ 'serves' — vị trí này cần chủ ngữ chỉ vật. Trong các từ 'where', 'which', 'that', 'Both B and C are correct': 'where' chỉ nơi chốn, còn 'which' và 'that' đều thay được cho vật làm chủ ngữ — lựa chọn nào ghi nhận cả hai đều đúng?"
+    },
+    "explanation": "Đáp án D ('Both B and C are correct'): 'restaurant' là vật, mệnh đề thiếu chủ ngữ nên cả 'which' và 'that' đều đúng. 'Where' chỉ nơi chốn, không làm chủ ngữ.",
+    "sourceDocTitle": "Nguồn: tiet-5-6.docx (Tuần 3 — Mệnh đề quan hệ)"
+  },
+  {
+    "id": "Q-ENG-T03-38",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-03-menh-de-quan-he",
+    "topicName": "Tuần 3: Đại từ quan hệ & Rút gọn mệnh đề quan hệ",
+    "chapterName": "Chủ đề 1: Dạng bài đục lỗ 1 (Form bài quảng cáo) (Tuần 1 – 5)",
+    "difficulty": "NhanBiet",
+    "type": "multiple_choice",
+    "content": "The book ______ was so interesting that I couldn’t put it down.\n\nMark the letter A, B, C, or D to indicate the correct answer:",
+    "options": [
+      {
+        "id": "A",
+        "content": "that I borrowed from the library"
+      },
+      {
+        "id": "B",
+        "content": "from that I borrowed the library"
+      },
+      {
+        "id": "C",
+        "content": "from which I borrowed the library"
+      },
+      {
+        "id": "D",
+        "content": "which I borrowed the library"
+      }
+    ],
+    "correctAnswer": "A",
+    "hints": {
+      "level1_concept": "Mệnh đề quan hệ có thể có đủ chủ ngữ và động từ riêng; khi đó đại từ quan hệ làm tân ngữ và có thể là 'that', 'which' (vật) hoặc 'whom'/'who' (người).",
+      "level2_formula": "Sau danh từ 'book' cần một mệnh đề quan hệ đầy đủ: đại từ + chủ ngữ 'I' + động từ 'borrowed' + 'from the library'.",
+      "level3_steps": "Chỗ trống nằm giữa danh từ 'book' và mệnh đề 'I borrowed...' — cần một đại từ quan hệ làm tân ngữ, đi với cụm 'from the library'. Trong các lựa chọn: 'that I borrowed from the library' (đầy đủ chủ ngữ + động từ + giới từ), 'from that I borrowed the library' (thừa giới từ 'from' ở đầu, thiếu tân ngữ), 'from which I borrowed the library' và 'which I borrowed the library' (đều thiếu giới từ 'from' trước 'the library') — lựa chọn nào có đủ chủ ngữ, động từ và giới từ đúng chỗ?"
+    },
+    "explanation": "Đáp án A ('that I borrowed from the library'): mệnh đề quan hệ đầy đủ 'that I borrowed from the library' bổ nghĩa cho 'book'. Các lựa chọn còn lại đặt sai giới từ 'from' hoặc thiếu nó trước 'the library'.",
+    "sourceDocTitle": "Nguồn: tiet-5-6.docx (Tuần 3 — Mệnh đề quan hệ)"
+  },
+  {
+    "id": "Q-ENG-T03-39",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-03-menh-de-quan-he",
+    "topicName": "Tuần 3: Đại từ quan hệ & Rút gọn mệnh đề quan hệ",
+    "chapterName": "Chủ đề 1: Dạng bài đục lỗ 1 (Form bài quảng cáo) (Tuần 1 – 5)",
+    "difficulty": "NhanBiet",
+    "type": "multiple_choice",
+    "content": "The woman ______ we met at the conference is an expert in artificial intelligence.\n\nMark the letter A, B, C, or D to indicate the correct answer:",
+    "options": [
+      {
+        "id": "A",
+        "content": "whose"
+      },
+      {
+        "id": "B",
+        "content": "whom"
+      },
+      {
+        "id": "C",
+        "content": "that"
+      },
+      {
+        "id": "D",
+        "content": "Both B and C are correct"
+      }
+    ],
+    "correctAnswer": "D",
+    "hints": {
+      "level1_concept": "'Whom' và 'that' đều có thể làm tân ngữ chỉ người trong mệnh đề quan hệ xác định.",
+      "level2_formula": "Khi danh từ đứng trước chỉ người và trong mệnh đề đã có chủ ngữ ('we') + động từ ('met'), chỗ trống là tân ngữ — dùng 'whom' hoặc 'that'.",
+      "level3_steps": "Danh từ đứng trước là 'woman' (người); trong mệnh đề đã có chủ ngữ 'we' và động từ 'met' nên chỗ trống là tân ngữ chỉ người. Trong các từ 'whose', 'whom', 'that', 'Both B and C are correct': 'whose' chỉ sở hữu, còn 'whom' và 'that' đều làm được tân ngữ chỉ người — lựa chọn nào ghi nhận cả hai đều đúng?"
+    },
+    "explanation": "Đáp án D ('Both B and C are correct'): 'woman' là người, mệnh đề đã đủ chủ ngữ và động từ nên 'whom' và 'that' đều làm tân ngữ được. 'Whose' chỉ sở hữu.",
+    "sourceDocTitle": "Nguồn: tiet-5-6.docx (Tuần 3 — Mệnh đề quan hệ)"
+  },
+  {
+    "id": "Q-ENG-T03-40",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-03-menh-de-quan-he",
+    "topicName": "Tuần 3: Đại từ quan hệ & Rút gọn mệnh đề quan hệ",
+    "chapterName": "Chủ đề 1: Dạng bài đục lỗ 1 (Form bài quảng cáo) (Tuần 1 – 5)",
+    "difficulty": "NhanBiet",
+    "type": "multiple_choice",
+    "content": "I will never forget the day ______ I received my university acceptance letter.\n\nMark the letter A, B, C, or D to indicate the correct answer:",
+    "options": [
+      {
+        "id": "A",
+        "content": "where"
+      },
+      {
+        "id": "B",
+        "content": "when"
+      },
+      {
+        "id": "C",
+        "content": "which"
+      },
+      {
+        "id": "D",
+        "content": "that"
+      }
+    ],
+    "correctAnswer": "B",
+    "hints": {
+      "level1_concept": "'When' là trạng từ quan hệ chỉ thời gian, thay cho cụm 'on/in + danh từ chỉ thời gian'.",
+      "level2_formula": "Sau các danh từ chỉ thời gian như 'day', 'time', 'moment' thường dùng 'when' để mở mệnh đề quan hệ.",
+      "level3_steps": "Danh từ đứng trước là 'day' (thời gian); trong mệnh đề đã có chủ ngữ 'I' và động từ 'received'. Trong các từ 'where', 'when', 'which', 'that': 'where' chỉ nơi chốn, 'which'/'that' cần làm chủ ngữ hoặc tân ngữ mà ở đây đã đủ — từ nào chỉ thời gian và thay cho cụm 'on that day'?"
+    },
+    "explanation": "Đáp án B ('when'): 'the day' là danh từ chỉ thời gian, mệnh đề đã đủ chủ ngữ và động từ nên dùng 'when'. 'Where' chỉ nơi chốn, 'which'/'that' không làm trạng ngữ thời gian.",
+    "sourceDocTitle": "Nguồn: tiet-5-6.docx (Tuần 3 — Mệnh đề quan hệ)"
+  },
+  {
+    "id": "Q-ENG-T03-41",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-03-menh-de-quan-he",
+    "topicName": "Tuần 3: Đại từ quan hệ & Rút gọn mệnh đề quan hệ",
+    "chapterName": "Chủ đề 1: Dạng bài đục lỗ 1 (Form bài quảng cáo) (Tuần 1 – 5)",
+    "difficulty": "NhanBiet",
+    "type": "multiple_choice",
+    "content": "I don’t understand the reason ______ he ignored my messages yesterday.\n\nMark the letter A, B, C, or D to indicate the correct answer:",
+    "options": [
+      {
+        "id": "A",
+        "content": "why"
+      },
+      {
+        "id": "B",
+        "content": "where"
+      },
+      {
+        "id": "C",
+        "content": "which"
+      },
+      {
+        "id": "D",
+        "content": "whose"
+      }
+    ],
+    "correctAnswer": "A",
+    "hints": {
+      "level1_concept": "'Why' là trạng từ quan hệ chỉ lý do, dùng sau danh từ 'reason'.",
+      "level2_formula": "Cấu trúc cố định: the reason + why + S + V (lý do mà...).",
+      "level3_steps": "Danh từ đứng trước là 'reason' (lý do); trong mệnh đề đã có chủ ngữ 'he' và động từ 'ignored'. Trong các từ 'why', 'where', 'which', 'whose': 'where' chỉ nơi chốn, 'which' thay cho vật làm chủ ngữ/tân ngữ, 'whose' chỉ sở hữu — từ nào đi sau 'reason' để hỏi lý do?"
+    },
+    "explanation": "Đáp án A ('why'): cụm cố định 'the reason why' (lý do mà...). 'Where' chỉ nơi chốn, 'which' chỉ vật, 'whose' chỉ sở hữu.",
+    "sourceDocTitle": "Nguồn: tiet-5-6.docx (Tuần 3 — Mệnh đề quan hệ)"
+  },
+  {
+    "id": "Q-ENG-T03-42",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-03-menh-de-quan-he",
+    "topicName": "Tuần 3: Đại từ quan hệ & Rút gọn mệnh đề quan hệ",
+    "chapterName": "Chủ đề 1: Dạng bài đục lỗ 1 (Form bài quảng cáo) (Tuần 1 – 5)",
+    "difficulty": "NhanBiet",
+    "type": "multiple_choice",
+    "content": "The museum ______ we visited last weekend had an amazing collection of ancient artifacts.\n\nMark the letter A, B, C, or D to indicate the correct answer:",
+    "options": [
+      {
+        "id": "A",
+        "content": "where"
+      },
+      {
+        "id": "B",
+        "content": "in which"
+      },
+      {
+        "id": "C",
+        "content": "which"
+      },
+      {
+        "id": "D",
+        "content": "in where"
+      }
+    ],
+    "correctAnswer": "C",
+    "hints": {
+      "level1_concept": "'Which' thay cho danh từ chỉ vật/nơi chốn làm tân ngữ khi trong mệnh đề đã có chủ ngữ và động từ.",
+      "level2_formula": "Khi động từ trong mệnh đề ('visited') còn thiếu tân ngữ, chỗ trống là tân ngữ — dùng 'which' (vật), không dùng 'where'.",
+      "level3_steps": "Danh từ đứng trước là 'museum'; trong mệnh đề có chủ ngữ 'we' và động từ 'visited' — động từ 'visit' cần tân ngữ (thăm cái gì). Trong các từ 'where', 'in which', 'which', 'in where': 'where' và 'in where' làm trạng ngữ nơi chốn, 'in which' cần đi với động từ không cần tân ngữ trực tiếp — từ nào làm tân ngữ trực tiếp của 'visited'?"
+    },
+    "explanation": "Đáp án C ('which'): 'visited' là ngoại động từ cần tân ngữ nên dùng 'which' làm tân ngữ. 'Where' chỉ nơi chốn, 'in which' thừa giới từ 'in', 'in where' sai ngữ pháp.",
+    "sourceDocTitle": "Nguồn: tiet-5-6.docx (Tuần 3 — Mệnh đề quan hệ)"
+  },
+  {
+    "id": "Q-ENG-T03-43",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-03-menh-de-quan-he",
+    "topicName": "Tuần 3: Đại từ quan hệ & Rút gọn mệnh đề quan hệ",
+    "chapterName": "Chủ đề 1: Dạng bài đục lỗ 1 (Form bài quảng cáo) (Tuần 1 – 5)",
+    "difficulty": "NhanBiet",
+    "type": "multiple_choice",
+    "content": "The actor with ______ I had a chance to take a photo is incredibly talented.\n\nMark the letter A, B, C, or D to indicate the correct answer:",
+    "options": [
+      {
+        "id": "A",
+        "content": "which"
+      },
+      {
+        "id": "B",
+        "content": "whose"
+      },
+      {
+        "id": "C",
+        "content": "who"
+      },
+      {
+        "id": "D",
+        "content": "whom"
+      }
+    ],
+    "correctAnswer": "D",
+    "hints": {
+      "level1_concept": "Sau giới từ (with, to, for, about...) trong mệnh đề quan hệ phải dùng đại từ tân ngữ: 'whom' (người) hoặc 'which' (vật).",
+      "level2_formula": "Cấu trúc: giới từ + whom/which + S + V. Không dùng 'who' sau giới từ trong văn phong chuẩn.",
+      "level3_steps": "Ngay trước chỗ trống là giới từ 'with' — sau giới từ cần một đại từ làm tân ngữ. Danh từ chỉ người là 'actor'. Trong các từ 'which', 'whose', 'who', 'whom': 'which' chỉ vật, 'whose' chỉ sở hữu, 'who' làm chủ ngữ — từ nào là dạng tân ngữ chỉ người và đứng được sau giới từ?"
+    },
+    "explanation": "Đáp án D ('whom'): sau giới từ 'with' phải dùng dạng tân ngữ 'whom' (người). 'Which' chỉ vật, 'whose' chỉ sở hữu, 'who' là dạng chủ ngữ.",
+    "sourceDocTitle": "Nguồn: tiet-5-6.docx (Tuần 3 — Mệnh đề quan hệ)"
+  },
+  {
+    "id": "Q-ENG-T03-44",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-03-menh-de-quan-he",
+    "topicName": "Tuần 3: Đại từ quan hệ & Rút gọn mệnh đề quan hệ",
+    "chapterName": "Chủ đề 1: Dạng bài đục lỗ 1 (Form bài quảng cáo) (Tuần 1 – 5)",
+    "difficulty": "NhanBiet",
+    "type": "multiple_choice",
+    "content": "The novel ______ the movie is based was written over 50 years ago.\n\nMark the letter A, B, C, or D to indicate the correct answer:",
+    "options": [
+      {
+        "id": "A",
+        "content": "which"
+      },
+      {
+        "id": "B",
+        "content": "on which"
+      },
+      {
+        "id": "C",
+        "content": "from which"
+      },
+      {
+        "id": "D",
+        "content": "that"
+      }
+    ],
+    "correctAnswer": "B",
+    "hints": {
+      "level1_concept": "Cụm 'be based on' (dựa trên) khi đưa vào mệnh đề quan hệ sẽ thành 'on which' (giới từ + which).",
+      "level2_formula": "Cấu trúc: danh từ + on which + S + V (khi động từ trong mệnh đề đi với giới từ 'on').",
+      "level3_steps": "Động từ 'based' luôn đi với giới từ 'on' ('be based on' = dựa trên). Trong mệnh đề, chủ ngữ là 'the movie' và động từ là 'is based'. Trong các từ 'which', 'on which', 'from which', 'that': từ nào giữ được giới từ 'on' đi với 'based' và thay cho danh từ 'novel'?"
+    },
+    "explanation": "Đáp án B ('on which'): 'the movie is based on the novel' → mệnh đề quan hệ dùng 'on which' để giữ giới từ 'on' của 'based on'. 'Which'/'that' thiếu giới từ, 'from which' sai giới từ.",
+    "sourceDocTitle": "Nguồn: tiet-5-6.docx (Tuần 3 — Mệnh đề quan hệ)"
+  },
+  {
+    "id": "Q-ENG-T03-45",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-03-menh-de-quan-he",
+    "topicName": "Tuần 3: Đại từ quan hệ & Rút gọn mệnh đề quan hệ",
+    "chapterName": "Chủ đề 1: Dạng bài đục lỗ 1 (Form bài quảng cáo) (Tuần 1 – 5)",
+    "difficulty": "NhanBiet",
+    "type": "multiple_choice",
+    "content": "Taylor Swift, ______ millions of fans adore, has won multiple Grammy Awards.\n\nMark the letter A, B, C, or D to indicate the correct answer:",
+    "options": [
+      {
+        "id": "A",
+        "content": "that"
+      },
+      {
+        "id": "B",
+        "content": "whose"
+      },
+      {
+        "id": "C",
+        "content": "whom"
+      },
+      {
+        "id": "D",
+        "content": "which"
+      }
+    ],
+    "correctAnswer": "C",
+    "hints": {
+      "level1_concept": "Trong mệnh đề quan hệ không xác định (sau dấu phẩy), không dùng 'that'; tân ngữ chỉ người dùng 'whom'.",
+      "level2_formula": "Khi mệnh đề đã có chủ ngữ ('millions of fans') và động từ ('adore'), chỗ trống là tân ngữ chỉ người — dùng 'whom'.",
+      "level3_steps": "Trước chỗ trống có dấu phẩy (mệnh đề không xác định), danh từ là 'Taylor Swift' (người); trong mệnh đề đã có chủ ngữ 'millions of fans' và động từ 'adore'. Trong các từ 'that', 'whose', 'whom', 'which': 'that' không dùng sau dấu phẩy, 'whose' chỉ sở hữu, 'which' chỉ vật — từ nào làm tân ngữ chỉ người?"
+    },
+    "explanation": "Đáp án C ('whom'): mệnh đề không xác định nên không dùng 'that'; 'adore' cần tân ngữ chỉ người nên dùng 'whom'. 'Whose' chỉ sở hữu, 'which' chỉ vật.",
+    "sourceDocTitle": "Nguồn: tiet-5-6.docx (Tuần 3 — Mệnh đề quan hệ)"
+  },
+  {
+    "id": "Q-ENG-T03-46",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-03-menh-de-quan-he",
+    "topicName": "Tuần 3: Đại từ quan hệ & Rút gọn mệnh đề quan hệ",
+    "chapterName": "Chủ đề 1: Dạng bài đục lỗ 1 (Form bài quảng cáo) (Tuần 1 – 5)",
+    "difficulty": "NhanBiet",
+    "type": "multiple_choice",
+    "content": "Paris, ______, is one of the most visited cities in the world.\n\nMark the letter A, B, C, or D to indicate the correct answer:",
+    "options": [
+      {
+        "id": "A",
+        "content": "is the capital of France"
+      },
+      {
+        "id": "B",
+        "content": "which was the capital of France"
+      },
+      {
+        "id": "C",
+        "content": "where is the capital of France"
+      },
+      {
+        "id": "D",
+        "content": "the capital of France"
+      }
+    ],
+    "correctAnswer": "D",
+    "hints": {
+      "level1_concept": "Cụm danh từ đồng vị (appositive) đứng giữa hai dấu phẩy để giải thích thêm cho danh từ đứng trước, không có động từ riêng.",
+      "level2_formula": "Sau 'Paris,' cần một cụm danh từ ('the capital of France'), không phải mệnh đề có động từ chia thì — vì câu đã có động từ chính 'is'.",
+      "level3_steps": "Câu đã có chủ ngữ 'Paris' và động từ chính 'is' ở cuối; giữa hai dấu phẩy chỉ cần một cụm giải thích 'Paris là gì'. Trong các lựa chọn: 'is the capital of France' (thừa động từ 'is'), 'which was the capital of France' (mệnh đề nhưng dùng 'was' — Paris vẫn là thủ đô), 'where is the capital of France' (sai cấu trúc), 'the capital of France' (cụm danh từ) — lựa chọn nào chỉ là cụm danh từ, không thêm động từ?"
+    },
+    "explanation": "Đáp án D ('the capital of France'): đây là cụm danh từ đồng vị giải thích cho 'Paris'. Các lựa chọn còn lại thêm động từ 'is'/'was' làm câu thừa vị ngữ, hoặc sai cấu trúc.",
+    "sourceDocTitle": "Nguồn: tiet-5-6.docx (Tuần 3 — Mệnh đề quan hệ)"
+  },
+
   {
     id: "Q-ENG-T04-02",
     subjectId: "tieng-anh-12",
@@ -4394,7 +4971,7 @@ export const ENGLISH_12_QUESTIONS: Question[] = [
   "hints": {
     "level1_concept": "Động từ 'afford' (có đủ khả năng tài chính/thời gian) luôn đi với động từ nguyên mẫu có 'to'.",
     "level2_formula": "Cấu trúc: afford + to-infinitive (afford to do something).",
-    "level3_steps": "Sau 'cannot afford' ta điền 'to buy'. Đáp án B."
+    "level3_steps": "Động từ 'afford' luôn đi với một dạng động từ nhất định phía sau. Xét 4 phương án: buying, to buy, buy, bought — em nghĩ sau 'cannot afford' cần dạng động từ nào, và dạng đó có 'to' hay không?"
   },
   "explanation": "Cấu trúc động từ nguyên mẫu có 'to':\n- 'afford + to Vo': có đủ tiền/khả năng để làm gì.\n- Ví dụ: We cannot afford to buy a new car.\n=> Đáp án đúng là B (to buy).",
   "sourceDocTitle": "Kế hoạch Ôn thi TN THPT - Tổ Tiếng Anh THPT Nguyễn Sinh Sắc"
@@ -4430,7 +5007,7 @@ export const ENGLISH_12_QUESTIONS: Question[] = [
   "hints": {
     "level1_concept": "Động từ 'avoid' (tránh) bắt buộc đi kèm danh động từ (V-ing).",
     "level2_formula": "Cấu trúc: avoid + V-ing.",
-    "level3_steps": "Sau 'avoid' dùng dạng V-ing: 'using'. Đáp án A."
+    "level3_steps": "Động từ 'avoid' bắt buộc đi với một dạng động từ nhất định phía sau. Xét 4 phương án: using, to use, use, to using — em nghĩ sau 'avoid' cần dạng V-ing hay to-infinitive?"
   },
   "explanation": "Quy tắc động từ đi với danh động từ (Gerund):\n- 'avoid + V-ing': tránh làm việc gì.\n- Các từ tương tự: mind, practice, consider, enjoy, postpone + V-ing.\n=> Đáp án đúng là A (using).",
   "sourceDocTitle": "Kế hoạch Ôn thi TN THPT - Tổ Tiếng Anh THPT Nguyễn Sinh Sắc"
@@ -4466,7 +5043,7 @@ export const ENGLISH_12_QUESTIONS: Question[] = [
   "hints": {
     "level1_concept": "Động từ chỉ giác quan (see, hear, watch, notice) đi với tân ngữ và động từ nguyên mẫu không 'to' (Vo) khi chứng kiến toàn bộ sự việc.",
     "level2_formula": "Cấu trúc: see/hear/watch + O + Vo (chứng kiến toàn bộ quá trình hành động từ đầu đến cuối).",
-    "level3_steps": "Giáo viên chứng kiến toàn bộ quá trình học sinh sơ tán an toàn -> Dùng động từ nguyên thể không to: 'evacuate'. Đáp án A."
+    "level3_steps": "Động từ chỉ giác quan 'saw' đi với tân ngữ và một dạng động từ khi người nói chứng kiến toàn bộ hành động từ đầu đến cuối. Xét 4 phương án: evacuate, to evacuate, evacuated, to evacuating — em nghĩ giáo viên chứng kiến toàn bộ quá trình sơ tán thì sau 'saw' dùng dạng động từ nào?"
   },
   "explanation": "Động từ giác quan (Verbs of Perception):\n- 'see/watch/hear + O + Vo': chứng kiến toàn bộ hành động diễn ra và kết thúc.\n- 'see/watch/hear + O + V-ing': chứng kiến một phần hành động đang diễn ra.\n- Ở đây là cuộc diễn tập kết thúc an toàn -> dùng bare infinitive 'evacuate'.\n=> Đáp án đúng là A.",
   "sourceDocTitle": "Kế hoạch Ôn thi TN THPT - Tổ Tiếng Anh THPT Nguyễn Sinh Sắc"
@@ -4502,7 +5079,7 @@ export const ENGLISH_12_QUESTIONS: Question[] = [
   "hints": {
     "level1_concept": "Phân biệt 'remember to Vo' (nhớ phải làm gì trong tương lai) và 'remember V-ing' (nhớ đã làm gì trong quá khứ).",
     "level2_formula": "remember + to Vo = không quên bổn phận/nhiệm vụ cần thực hiện.",
-    "level3_steps": "Lời dặn học sinh trước khi rời phòng thí nghiệm phải nhớ khóa van gas và tắt điện (nhiệm vụ cần làm) -> Dùng 'to turn off'. Đáp án B."
+    "level3_steps": "Trước khi rời phòng thí nghiệm, học sinh phải nhớ một nhiệm vụ cần làm trong tương lai chứ không phải nhớ lại việc đã làm. Xét 4 phương án: turning off, to turn off, turn off, turned off — em nghĩ 'remember' đi với dạng nào khi diễn tả việc cần nhớ phải làm?"
   },
   "explanation": "Phân biệt remember to Vo và remember V-ing:\n- 'remember + to Vo': nhớ để làm gì (việc chưa làm, mang tính chất bổn phận, dặn dò).\n- 'remember + V-ing': nhớ là đã làm gì trong quá khứ.\n- Ngữ cảnh: dặn dò trước khi ra về phải nhớ tắt thiết bị -> 'to turn off'.\n=> Đáp án đúng là B.",
   "sourceDocTitle": "Kế hoạch Ôn thi TN THPT - Tổ Tiếng Anh THPT Nguyễn Sinh Sắc"
@@ -4538,7 +5115,7 @@ export const ENGLISH_12_QUESTIONS: Question[] = [
   "hints": {
     "level1_concept": "Phân biệt 'stop to Vo' (dừng lại để làm việc gì khác) và 'stop V-ing' (dừng hẳn hành động đang làm).",
     "level2_formula": "stop + to Vo: dừng một hành động lại nhằm mục đích làm một việc khác.",
-    "level3_steps": "Lan đang trên đường đến thư viện, dừng lại với mục đích để mua trà -> Dùng 'to buy'. Đáp án B."
+    "level3_steps": "Lan đang trên đường đến thư viện thì dừng lại, và việc dừng này nhằm mục đích thực hiện một hành động khác. Xét 4 phương án: buying, to buy, buy, bought — em nghĩ 'stop' đi với dạng nào khi diễn tả dừng lại để làm một việc khác?"
   },
   "explanation": "Phân biệt stop to Vo và stop V-ing:\n- 'stop + to Vo': dừng lại để làm gì (chỉ mục đích của việc dừng lại).\n- 'stop + V-ing': từ bỏ hoặc ngừng hẳn một thói quen/hành động đang làm.\n- Lan dừng bước trên đường đi để mua một ly trà xanh -> 'to buy'.\n=> Đáp án đúng là B.",
   "sourceDocTitle": "Kế hoạch Ôn thi TN THPT - Tổ Tiếng Anh THPT Nguyễn Sinh Sắc"
@@ -4574,7 +5151,7 @@ export const ENGLISH_12_QUESTIONS: Question[] = [
   "hints": {
     "level1_concept": "Phân biệt 'try to Vo' (nỗ lực, cố gắng vượt qua khó khăn) và 'try V-ing' (thử làm một phương pháp/thí nghiệm mới xem hiệu quả ra sao).",
     "level2_formula": "try + V-ing = thử làm gì xem kết quả thế nào ('to see whether...').",
-    "level3_steps": "Vế sau có cụm 'to see whether...' (để xem liệu có tăng sản lượng điện không) chỉ rõ đây là một thử nghiệm -> Chọn 'coating'. Đáp án A."
+    "level3_steps": "Vế sau có cụm 'to see whether...' cho thấy các nhà khoa học đang thử một phương pháp mới để xem kết quả ra sao, chứ không phải cố gắng vượt qua khó khăn. Xét 4 phương án: coating, to coat, coat, coated — em nghĩ 'try' đi với dạng nào khi diễn tả thử làm một việc để xem hiệu quả?"
   },
   "explanation": "Phân biệt try to Vo và try V-ing:\n- 'try + V-ing': thử làm điều gì (mang tính chất thí nghiệm, thử giải pháp mới để xem kết quả).\n- 'try + to Vo': cố gắng, nỗ lực hết sức để làm gì.\n- Do câu có 'to see whether it would boost electric output' (để xem liệu có tăng sản lượng hay không) -> thử nghiệm phương pháp mới -> dùng 'coating'.\n=> Đáp án đúng là A.",
   "sourceDocTitle": "Kế hoạch Ôn thi TN THPT - Tổ Tiếng Anh THPT Nguyễn Sinh Sắc"
@@ -4610,7 +5187,7 @@ export const ENGLISH_12_QUESTIONS: Question[] = [
   "hints": {
     "level1_concept": "Cấu trúc 'spend time/money doing something'.",
     "level2_formula": "spend + time/money + V-ing (dành thời gian/tiền bạc vào việc gì).",
-    "level3_steps": "Sau 'spend too much time' ta điền danh động từ 'watching'. Đáp án C."
+    "level3_steps": "Cấu trúc 'spend time' đi với một dạng động từ nhất định phía sau. Xét 4 phương án: watch, to watch, watching, watched — em nghĩ sau 'spend too much time' cần dạng động từ nào?"
   },
   "explanation": "Cấu trúc với Spend:\n- 'spend + time + V-ing': tiêu tốn/dành thời gian làm việc gì.\n- Tương tự: 'waste + time + V-ing'.\n=> Đáp án đúng là C (watching).",
   "sourceDocTitle": "Kế hoạch Ôn thi TN THPT - Tổ Tiếng Anh THPT Nguyễn Sinh Sắc"
@@ -4646,7 +5223,7 @@ export const ENGLISH_12_QUESTIONS: Question[] = [
   "hints": {
     "level1_concept": "Cụm thành ngữ 'look forward to' đi kèm danh động từ (trong cụm này 'to' là giới từ chứ không phải to-infinitive).",
     "level2_formula": "look forward to + V-ing / Noun (rất mong đợi điều gì).",
-    "level3_steps": "Sau 'look forward to' bắt buộc phải dùng dạng V-ing: 'taking'. Đáp án B."
+    "level3_steps": "Trong cụm 'look forward to', từ 'to' là giới từ chứ không phải dấu hiệu của to-infinitive, nên dạng động từ theo sau nó cũng tuân theo quy tắc của giới từ. Xét 4 phương án: take, taking, to take, taken — em nghĩ sau một giới từ thì động từ phải ở dạng nào?"
   },
   "explanation": "Cụm từ cố định với giới từ 'to':\n- 'look forward to + V-ing': mong đợi, trông ngóng làm gì.\n- Các cụm tương tự: 'be/get used to + V-ing', 'object to + V-ing', 'with a view to + V-ing'.\n=> Đáp án đúng là B (taking).",
   "sourceDocTitle": "Kế hoạch Ôn thi TN THPT - Tổ Tiếng Anh THPT Nguyễn Sinh Sắc"
@@ -4682,7 +5259,7 @@ export const ENGLISH_12_QUESTIONS: Question[] = [
   "hints": {
     "level1_concept": "Cấu trúc động từ theo sau bởi tân ngữ và động từ nguyên mẫu có 'to'.",
     "level2_formula": "encourage + someone + to Vo: khuyến khích / cổ vũ ai làm điều gì.",
-    "level3_steps": "Sau 'encourage young volunteers' ta cần dạng 'to Vo': 'to participate'. Đáp án B."
+    "level3_steps": "Cấu trúc 'encourage someone' đi với một dạng động từ nhất định để diễn tả việc được khuyến khích làm. Xét 4 phương án: participate, to participate, participating, participated — em nghĩ sau 'encourage young volunteers' cần dạng động từ nào?"
   },
   "explanation": "Dạng bài đục lỗ quảng cáo:\n- Cấu trúc: 'encourage + sb + to Vo' (khuyến khích ai làm gì).\n- Các động từ tương tự: invite, remind, warn, permit, allow, enable + O + to Vo.\n=> Đáp án đúng là B (to participate).",
   "sourceDocTitle": "Kế hoạch Ôn thi TN THPT - Tổ Tiếng Anh THPT Nguyễn Sinh Sắc"
@@ -4718,7 +5295,7 @@ export const ENGLISH_12_QUESTIONS: Question[] = [
   "hints": {
     "level1_concept": "Cấu trúc đặc biệt của 'need': mang nghĩa bị động khi chủ ngữ là đồ vật.",
     "level2_formula": "Chủ ngữ chỉ vật + need + V-ing (= need to be V3/ed).",
-    "level3_steps": "Chủ ngữ là 'broken keyboards and monitors' (bàn phím và màn hình hỏng) cần được thay thế -> Dùng 'replacing' (= to be replaced). Đáp án B."
+    "level3_steps": "Chủ ngữ 'broken keyboards and monitors' là đồ vật cần được thay thế, và sau 'need' với chủ ngữ chỉ vật có một cấu trúc đặc biệt mang nghĩa bị động. Xét 4 phương án: to replace, replacing, replace, being replaced — em nghĩ dạng nào vừa diễn tả ý 'cần được thay thế' vừa đứng đúng sau 'need'?"
   },
   "explanation": "Cấu trúc bị động đặc biệt với Need:\n- Khi chủ ngữ là danh từ chỉ vật (keyboards and monitors), động từ 'need' đi với V-ing để biểu đạt ý nghĩa bị động:\n  S (vật) + need + V-ing = S + need + to be + V3/ed.\n- Do đó, 'need replacing' = 'need to be replaced'.\n=> Đáp án đúng là B (replacing).",
   "sourceDocTitle": "Kế hoạch Ôn thi TN THPT - Tổ Tiếng Anh THPT Nguyễn Sinh Sắc"
@@ -5095,7 +5672,7 @@ export const ENGLISH_12_QUESTIONS: Question[] = [
     "chapterName": "Chủ đề 1: Dạng bài đục lỗ 1 (Form bài quảng cáo) (Tuần 1 – 5)",
     "difficulty": "NhanBiet",
     "type": "multiple_choice",
-    "content": "Read the following emergency notice and mark the letter A, B, C, or D to indicate the correct option that best fits blank (41):\n\n**📢 Emergency Announcement: Severe Flood Warning**\nDear Residents, We regret to inform you **(41)** _______ a severe flood is expected to hit our area due to continuous heavy rainfall.",
+    "content": "Read the following emergency notice and mark the letter A, B, C, or D to indicate the correct option that best fits blank (41):\n\nDear Residents, We regret to inform you **(41)** _______ a severe flood is expected to hit our area due to continuous heavy rainfall.",
     "options": [
       {
         "id": "A",
@@ -6890,5 +7467,2857 @@ export const ENGLISH_12_QUESTIONS: Question[] = [
     },
     "explanation": "Cấu trúc: 'contribute to + N/V-ing' có nghĩa là góp phần vào việc gì. Giới từ đúng là 'to'. Đáp án A.",
     "sourceDocTitle": "Kế hoạch Ôn thi TN THPT - Tổ Tiếng Anh THPT Nguyễn Sinh Sắc"
+  },  {
+    "id": "Q-ENG-T06-31",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-06-gioi-tu",
+    "topicName": "Tuần 6: Giới từ theo sau tính từ và động từ",
+    "chapterName": "Chủ đề 2: Giới từ, Cụm từ cố định & Dạng bài đục lỗ (Tuần 6 – 8)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "Read the following passage and mark the letter A, B, C, or D to indicate the correct option that best fits blank (1):\n\n\"How can I fully immerse myself (1) _____ a new culture? Will I feel (2) _____ an advantage or struggle to adapt?\" These are common concerns, but now you have the perfect solution! Introducing Culture Exchange Hub, a platform (3) _____ to travelers, students, and cultural enthusiasts. Whether you are (4) _____ about history, art, or traditions, we provide resources that help you assimilate into new environments effortlessly. Our program is (5) _____ of immersive experiences, including live discussions with locals, virtual city tours, and interactive language workshops. You can explore activities (6) _____ to all ages and backgrounds.\n(7) _____ the end of the program, you will be (8) _____ with global customs and traditions. This initiative is beneficial (9) _____ anyone eager to broaden their cultural knowledge. We believe culture should be accessible to everyone, which is why our materials are free (10) _____ unnecessary barriers like language limitations.",
+    "options": [
+      {
+        "id": "A",
+        "content": "with"
+      },
+      {
+        "id": "B",
+        "content": "by"
+      },
+      {
+        "id": "C",
+        "content": "for"
+      },
+      {
+        "id": "D",
+        "content": "in"
+      }
+    ],
+    "correctAnswer": "D",
+    "hints": {
+      "level1_concept": "Động từ 'immerse' (đắm mình) luôn đi với giới từ 'in' (immerse oneself in sth).",
+      "level2_formula": "Cấu trúc: immerse (oneself) in + danh từ (nền văn hóa, ngôn ngữ...).",
+      "level3_steps": "Sau 'immerse myself' cần một giới từ trước 'a new culture'. Trong các giới từ 'with', 'by', 'for', 'in': 'with' chỉ cùng với, 'by' chỉ cách thức, 'for' chỉ mục đích — giới từ nào đi với 'immerse' để chỉ 'đắm mình trong'?"
+    },
+    "explanation": "Đáp án D ('in'): cụm cố định 'immerse oneself in a new culture' (đắm mình trong nền văn hóa mới). 'With'/'by'/'for' không kết hợp với 'immerse'.",
+    "sourceDocTitle": "Nguồn: week-13.docx (Giới từ & Cụm động từ)"
   },
+  {
+    "id": "Q-ENG-T06-32",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-06-gioi-tu",
+    "topicName": "Tuần 6: Giới từ theo sau tính từ và động từ",
+    "chapterName": "Chủ đề 2: Giới từ, Cụm từ cố định & Dạng bài đục lỗ (Tuần 6 – 8)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "Read the following passage and mark the letter A, B, C, or D to indicate the correct option that best fits blank (2):\n\n\"How can I fully immerse myself (1) _____ a new culture? Will I feel (2) _____ an advantage or struggle to adapt?\" These are common concerns, but now you have the perfect solution! Introducing Culture Exchange Hub, a platform (3) _____ to travelers, students, and cultural enthusiasts. Whether you are (4) _____ about history, art, or traditions, we provide resources that help you assimilate into new environments effortlessly. Our program is (5) _____ of immersive experiences, including live discussions with locals, virtual city tours, and interactive language workshops. You can explore activities (6) _____ to all ages and backgrounds.\n(7) _____ the end of the program, you will be (8) _____ with global customs and traditions. This initiative is beneficial (9) _____ anyone eager to broaden their cultural knowledge. We believe culture should be accessible to everyone, which is why our materials are free (10) _____ unnecessary barriers like language limitations.",
+    "options": [
+      {
+        "id": "A",
+        "content": "on"
+      },
+      {
+        "id": "B",
+        "content": "at"
+      },
+      {
+        "id": "C",
+        "content": "in"
+      },
+      {
+        "id": "D",
+        "content": "to"
+      }
+    ],
+    "correctAnswer": "B",
+    "hints": {
+      "level1_concept": "Cụm cố định 'at an advantage' (ở thế thuận lợi) và 'at a disadvantage' (ở thế bất lợi).",
+      "level2_formula": "Sau 'feel' cần giới từ 'at' để tạo cụm 'feel at an advantage' (cảm thấy mình có lợi thế).",
+      "level3_steps": "Sau 'feel' là cụm 'an advantage' — cần một giới từ tạo thành cụm chỉ 'ở thế thuận lợi'. Trong các giới từ 'on', 'at', 'in', 'to': 'on' chỉ trên bề mặt, 'in' chỉ trong, 'to' chỉ hướng tới — giới từ nào tạo thành cụm '... an advantage'?"
+    },
+    "explanation": "Đáp án B ('at'): cụm cố định 'at an advantage' (ở thế thuận lợi). 'On'/'in'/'to' không tạo thành cụm này.",
+    "sourceDocTitle": "Nguồn: week-13.docx (Giới từ & Cụm động từ)"
+  },
+  {
+    "id": "Q-ENG-T06-33",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-06-gioi-tu",
+    "topicName": "Tuần 6: Giới từ theo sau tính từ và động từ",
+    "chapterName": "Chủ đề 2: Giới từ, Cụm từ cố định & Dạng bài đục lỗ (Tuần 6 – 8)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "Read the following passage and mark the letter A, B, C, or D to indicate the correct option that best fits blank (3):\n\n\"How can I fully immerse myself (1) _____ a new culture? Will I feel (2) _____ an advantage or struggle to adapt?\" These are common concerns, but now you have the perfect solution! Introducing Culture Exchange Hub, a platform (3) _____ to travelers, students, and cultural enthusiasts. Whether you are (4) _____ about history, art, or traditions, we provide resources that help you assimilate into new environments effortlessly. Our program is (5) _____ of immersive experiences, including live discussions with locals, virtual city tours, and interactive language workshops. You can explore activities (6) _____ to all ages and backgrounds.\n(7) _____ the end of the program, you will be (8) _____ with global customs and traditions. This initiative is beneficial (9) _____ anyone eager to broaden their cultural knowledge. We believe culture should be accessible to everyone, which is why our materials are free (10) _____ unnecessary barriers like language limitations.",
+    "options": [
+      {
+        "id": "A",
+        "content": "sensitive"
+      },
+      {
+        "id": "B",
+        "content": "relevant"
+      },
+      {
+        "id": "C",
+        "content": "available"
+      },
+      {
+        "id": "D",
+        "content": "harmful"
+      }
+    ],
+    "correctAnswer": "C",
+    "hints": {
+      "level1_concept": "Tính từ 'available' (có sẵn, sẵn có) đi với giới từ 'to' khi nói cái gì sẵn có cho ai (available to sb).",
+      "level2_formula": "Cấu trúc: be available to + người/nhóm người.",
+      "level3_steps": "Chỗ trống đứng sau 'a platform' và trước 'to travelers...' — cần một tính từ chỉ 'sẵn có cho' du khách, sinh viên. Trong các tính từ 'sensitive', 'relevant', 'available', 'harmful': 'sensitive' đi với 'to' nhưng nghĩa là 'nhạy cảm', 'relevant' đi với 'to' nghĩa là 'liên quan', 'harmful' đi với 'to' nghĩa là 'có hại' — tính từ nào chỉ 'sẵn có, sẵn sàng phục vụ'?"
+    },
+    "explanation": "Đáp án C ('available'): 'a platform available to travelers' (nền tảng sẵn có cho du khách). 'Sensitive'/'relevant'/'harmful' không hợp nghĩa trong ngữ cảnh này.",
+    "sourceDocTitle": "Nguồn: week-13.docx (Giới từ & Cụm động từ)"
+  },
+  {
+    "id": "Q-ENG-T06-34",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-06-gioi-tu",
+    "topicName": "Tuần 6: Giới từ theo sau tính từ và động từ",
+    "chapterName": "Chủ đề 2: Giới từ, Cụm từ cố định & Dạng bài đục lỗ (Tuần 6 – 8)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "Read the following passage and mark the letter A, B, C, or D to indicate the correct option that best fits blank (4):\n\n\"How can I fully immerse myself (1) _____ a new culture? Will I feel (2) _____ an advantage or struggle to adapt?\" These are common concerns, but now you have the perfect solution! Introducing Culture Exchange Hub, a platform (3) _____ to travelers, students, and cultural enthusiasts. Whether you are (4) _____ about history, art, or traditions, we provide resources that help you assimilate into new environments effortlessly. Our program is (5) _____ of immersive experiences, including live discussions with locals, virtual city tours, and interactive language workshops. You can explore activities (6) _____ to all ages and backgrounds.\n(7) _____ the end of the program, you will be (8) _____ with global customs and traditions. This initiative is beneficial (9) _____ anyone eager to broaden their cultural knowledge. We believe culture should be accessible to everyone, which is why our materials are free (10) _____ unnecessary barriers like language limitations.",
+    "options": [
+      {
+        "id": "A",
+        "content": "enthusiastic"
+      },
+      {
+        "id": "B",
+        "content": "selfish"
+      },
+      {
+        "id": "C",
+        "content": "regretful"
+      },
+      {
+        "id": "D",
+        "content": "pessimistic"
+      }
+    ],
+    "correctAnswer": "A",
+    "hints": {
+      "level1_concept": "Tính từ 'enthusiastic' (hào hứng) đi với giới từ 'about' (enthusiastic about sth).",
+      "level2_formula": "Cấu trúc: be enthusiastic about + danh từ/V-ing (hào hứng về điều gì).",
+      "level3_steps": "Chỗ trống đứng sau 'are' và trước 'about history, art, or traditions' — cần một tính từ chỉ cảm xúc hào hứng. Trong các tính từ 'enthusiastic', 'selfish', 'regretful', 'pessimistic': 'selfish' nghĩa là ích kỷ, 'regretful' là hối tiếc, 'pessimistic' là bi quan — tính từ nào diễn tả sự hào hứng về lịch sử, nghệ thuật?"
+    },
+    "explanation": "Đáp án A ('enthusiastic'): 'enthusiastic about history, art, or traditions' (hào hứng về lịch sử, nghệ thuật). Các tính từ còn lại mang nghĩa tiêu cực, không hợp ngữ cảnh.",
+    "sourceDocTitle": "Nguồn: week-13.docx (Giới từ & Cụm động từ)"
+  },
+  {
+    "id": "Q-ENG-T06-35",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-06-gioi-tu",
+    "topicName": "Tuần 6: Giới từ theo sau tính từ và động từ",
+    "chapterName": "Chủ đề 2: Giới từ, Cụm từ cố định & Dạng bài đục lỗ (Tuần 6 – 8)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "Read the following passage and mark the letter A, B, C, or D to indicate the correct option that best fits blank (5):\n\n\"How can I fully immerse myself (1) _____ a new culture? Will I feel (2) _____ an advantage or struggle to adapt?\" These are common concerns, but now you have the perfect solution! Introducing Culture Exchange Hub, a platform (3) _____ to travelers, students, and cultural enthusiasts. Whether you are (4) _____ about history, art, or traditions, we provide resources that help you assimilate into new environments effortlessly. Our program is (5) _____ of immersive experiences, including live discussions with locals, virtual city tours, and interactive language workshops. You can explore activities (6) _____ to all ages and backgrounds.\n(7) _____ the end of the program, you will be (8) _____ with global customs and traditions. This initiative is beneficial (9) _____ anyone eager to broaden their cultural knowledge. We believe culture should be accessible to everyone, which is why our materials are free (10) _____ unnecessary barriers like language limitations.",
+    "options": [
+      {
+        "id": "A",
+        "content": "terrified"
+      },
+      {
+        "id": "B",
+        "content": "composed"
+      },
+      {
+        "id": "C",
+        "content": "frightened"
+      },
+      {
+        "id": "D",
+        "content": "ashamed"
+      }
+    ],
+    "correctAnswer": "B",
+    "hints": {
+      "level1_concept": "Cụm 'be composed of' (được tạo thành từ, bao gồm) dùng để liệt kê thành phần.",
+      "level2_formula": "Cấu trúc: be composed of + danh từ (các thành phần).",
+      "level3_steps": "Chỗ trống đứng sau 'is' và trước 'of immersive experiences' — cần một từ chỉ 'được tạo thành từ' nhiều trải nghiệm. Trong các từ 'terrified', 'composed', 'frightened', 'ashamed': 'terrified' và 'frightened' nghĩa là sợ hãi, 'ashamed' là xấu hổ — từ nào kết hợp với 'of' để chỉ 'bao gồm'?"
+    },
+    "explanation": "Đáp án B ('composed'): 'be composed of immersive experiences' (bao gồm nhiều trải nghiệm). 'Terrified'/'frightened'/'ashamed' chỉ cảm xúc sợ hãi/xấu hổ, không hợp nghĩa.",
+    "sourceDocTitle": "Nguồn: week-13.docx (Giới từ & Cụm động từ)"
+  },
+  {
+    "id": "Q-ENG-T06-36",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-06-gioi-tu",
+    "topicName": "Tuần 6: Giới từ theo sau tính từ và động từ",
+    "chapterName": "Chủ đề 2: Giới từ, Cụm từ cố định & Dạng bài đục lỗ (Tuần 6 – 8)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "Read the following passage and mark the letter A, B, C, or D to indicate the correct option that best fits blank (6):\n\n\"How can I fully immerse myself (1) _____ a new culture? Will I feel (2) _____ an advantage or struggle to adapt?\" These are common concerns, but now you have the perfect solution! Introducing Culture Exchange Hub, a platform (3) _____ to travelers, students, and cultural enthusiasts. Whether you are (4) _____ about history, art, or traditions, we provide resources that help you assimilate into new environments effortlessly. Our program is (5) _____ of immersive experiences, including live discussions with locals, virtual city tours, and interactive language workshops. You can explore activities (6) _____ to all ages and backgrounds.\n(7) _____ the end of the program, you will be (8) _____ with global customs and traditions. This initiative is beneficial (9) _____ anyone eager to broaden their cultural knowledge. We believe culture should be accessible to everyone, which is why our materials are free (10) _____ unnecessary barriers like language limitations.",
+    "options": [
+      {
+        "id": "A",
+        "content": "referring"
+      },
+      {
+        "id": "B",
+        "content": "subscribing"
+      },
+      {
+        "id": "C",
+        "content": "appealing"
+      },
+      {
+        "id": "D",
+        "content": "replying"
+      }
+    ],
+    "correctAnswer": "C",
+    "hints": {
+      "level1_concept": "Tính từ 'appealing' (hấp dẫn) đi với giới từ 'to' khi nói hấp dẫn đối với ai (appealing to sb).",
+      "level2_formula": "Cấu trúc: be appealing to + người (hấp dẫn đối với ai).",
+      "level3_steps": "Chỗ trống đứng sau 'activities' và trước 'to all ages and backgrounds' — cần một từ chỉ 'hấp dẫn đối với' mọi lứa tuổi. Trong các từ 'referring', 'subscribing', 'appealing', 'replying': 'referring' đi với 'to' nghĩa là đề cập đến, 'subscribing' đi với 'to' nghĩa là đăng ký, 'replying' đi với 'to' nghĩa là trả lời — từ nào diễn tả sự hấp dẫn?"
+    },
+    "explanation": "Đáp án C ('appealing'): 'activities appealing to all ages' (hoạt động hấp dẫn với mọi lứa tuổi). 'Referring'/'subscribing'/'replying' không hợp nghĩa.",
+    "sourceDocTitle": "Nguồn: week-13.docx (Giới từ & Cụm động từ)"
+  },
+  {
+    "id": "Q-ENG-T06-37",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-06-gioi-tu",
+    "topicName": "Tuần 6: Giới từ theo sau tính từ và động từ",
+    "chapterName": "Chủ đề 2: Giới từ, Cụm từ cố định & Dạng bài đục lỗ (Tuần 6 – 8)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "Read the following passage and mark the letter A, B, C, or D to indicate the correct option that best fits blank (7):\n\n\"How can I fully immerse myself (1) _____ a new culture? Will I feel (2) _____ an advantage or struggle to adapt?\" These are common concerns, but now you have the perfect solution! Introducing Culture Exchange Hub, a platform (3) _____ to travelers, students, and cultural enthusiasts. Whether you are (4) _____ about history, art, or traditions, we provide resources that help you assimilate into new environments effortlessly. Our program is (5) _____ of immersive experiences, including live discussions with locals, virtual city tours, and interactive language workshops. You can explore activities (6) _____ to all ages and backgrounds.\n(7) _____ the end of the program, you will be (8) _____ with global customs and traditions. This initiative is beneficial (9) _____ anyone eager to broaden their cultural knowledge. We believe culture should be accessible to everyone, which is why our materials are free (10) _____ unnecessary barriers like language limitations.",
+    "options": [
+      {
+        "id": "A",
+        "content": "By"
+      },
+      {
+        "id": "B",
+        "content": "On"
+      },
+      {
+        "id": "C",
+        "content": "In"
+      },
+      {
+        "id": "D",
+        "content": "Up"
+      }
+    ],
+    "correctAnswer": "A",
+    "hints": {
+      "level1_concept": "Cụm 'by the end of...' (vào cuối...) chỉ thời điểm hoàn thành; 'in the end' (cuối cùng) chỉ kết quả.",
+      "level2_formula": "Trước 'the end of the program' cần giới từ 'by' (vào cuối chương trình, bạn sẽ...).",
+      "level3_steps": "Chỗ trống đứng đầu câu, trước 'the end of the program' — cần một giới từ chỉ 'vào cuối chương trình'. Trong các từ 'By', 'On', 'In', 'Up': 'On' chỉ trên bề mặt hoặc vào ngày cụ thể, 'In' chỉ trong khoảng thời gian, 'Up' không đi với 'the end' — từ nào tạo thành cụm '... the end of...' chỉ thời điểm cuối?"
+    },
+    "explanation": "Đáp án A ('By'): cụm 'by the end of the program' (vào cuối chương trình). 'On'/'in'/'up' không tạo thành cụm chỉ thời điểm này.",
+    "sourceDocTitle": "Nguồn: week-13.docx (Giới từ & Cụm động từ)"
+  },
+  {
+    "id": "Q-ENG-T06-38",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-06-gioi-tu",
+    "topicName": "Tuần 6: Giới từ theo sau tính từ và động từ",
+    "chapterName": "Chủ đề 2: Giới từ, Cụm từ cố định & Dạng bài đục lỗ (Tuần 6 – 8)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "Read the following passage and mark the letter A, B, C, or D to indicate the correct option that best fits blank (8):\n\n\"How can I fully immerse myself (1) _____ a new culture? Will I feel (2) _____ an advantage or struggle to adapt?\" These are common concerns, but now you have the perfect solution! Introducing Culture Exchange Hub, a platform (3) _____ to travelers, students, and cultural enthusiasts. Whether you are (4) _____ about history, art, or traditions, we provide resources that help you assimilate into new environments effortlessly. Our program is (5) _____ of immersive experiences, including live discussions with locals, virtual city tours, and interactive language workshops. You can explore activities (6) _____ to all ages and backgrounds.\n(7) _____ the end of the program, you will be (8) _____ with global customs and traditions. This initiative is beneficial (9) _____ anyone eager to broaden their cultural knowledge. We believe culture should be accessible to everyone, which is why our materials are free (10) _____ unnecessary barriers like language limitations.",
+    "options": [
+      {
+        "id": "A",
+        "content": "familiar"
+      },
+      {
+        "id": "B",
+        "content": "awash"
+      },
+      {
+        "id": "C",
+        "content": "careful"
+      },
+      {
+        "id": "D",
+        "content": "busy"
+      }
+    ],
+    "correctAnswer": "A",
+    "hints": {
+      "level1_concept": "Tính từ 'familiar' (quen thuộc, am hiểu) đi với giới từ 'with' (familiar with sth).",
+      "level2_formula": "Cấu trúc: be familiar with + danh từ (quen thuộc/am hiểu về điều gì).",
+      "level3_steps": "Chỗ trống đứng sau 'be' và trước 'with global customs and traditions' — cần một tính từ chỉ 'quen thuộc, am hiểu'. Trong các tính từ 'familiar', 'awash', 'careful', 'busy': 'awash' đi với 'with' nghĩa là tràn ngập, 'careful' đi với 'with' nghĩa là cẩn thận, 'busy' đi với 'with' nghĩa là bận rộn — tính từ nào chỉ sự quen thuộc, am hiểu về phong tục?"
+    },
+    "explanation": "Đáp án A ('familiar'): 'be familiar with global customs' (quen thuộc với phong tục toàn cầu). 'Awash'/'careful'/'busy' không hợp nghĩa.",
+    "sourceDocTitle": "Nguồn: week-13.docx (Giới từ & Cụm động từ)"
+  },
+  {
+    "id": "Q-ENG-T06-39",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-06-gioi-tu",
+    "topicName": "Tuần 6: Giới từ theo sau tính từ và động từ",
+    "chapterName": "Chủ đề 2: Giới từ, Cụm từ cố định & Dạng bài đục lỗ (Tuần 6 – 8)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "Read the following passage and mark the letter A, B, C, or D to indicate the correct option that best fits blank (9):\n\n\"How can I fully immerse myself (1) _____ a new culture? Will I feel (2) _____ an advantage or struggle to adapt?\" These are common concerns, but now you have the perfect solution! Introducing Culture Exchange Hub, a platform (3) _____ to travelers, students, and cultural enthusiasts. Whether you are (4) _____ about history, art, or traditions, we provide resources that help you assimilate into new environments effortlessly. Our program is (5) _____ of immersive experiences, including live discussions with locals, virtual city tours, and interactive language workshops. You can explore activities (6) _____ to all ages and backgrounds.\n(7) _____ the end of the program, you will be (8) _____ with global customs and traditions. This initiative is beneficial (9) _____ anyone eager to broaden their cultural knowledge. We believe culture should be accessible to everyone, which is why our materials are free (10) _____ unnecessary barriers like language limitations.",
+    "options": [
+      {
+        "id": "A",
+        "content": "in"
+      },
+      {
+        "id": "B",
+        "content": "with"
+      },
+      {
+        "id": "C",
+        "content": "to"
+      },
+      {
+        "id": "D",
+        "content": "off"
+      }
+    ],
+    "correctAnswer": "C",
+    "hints": {
+      "level1_concept": "Tính từ 'beneficial' (có lợi) đi với giới từ 'to' (beneficial to sb/sth).",
+      "level2_formula": "Cấu trúc: be beneficial to + người/vật (có lợi cho ai/cái gì).",
+      "level3_steps": "Chỗ trống đứng sau 'beneficial' và trước 'anyone eager...' — cần giới từ chỉ 'có lợi cho' mọi người. Trong các giới từ 'in', 'with', 'to', 'off': 'in' chỉ trong, 'with' chỉ cùng với, 'off' chỉ rời khỏi — giới từ nào đi với 'beneficial' để chỉ 'có lợi cho'?"
+    },
+    "explanation": "Đáp án C ('to'): cụm cố định 'beneficial to anyone' (có lợi cho bất kỳ ai). 'In'/'with'/'off' không kết hợp với 'beneficial'.",
+    "sourceDocTitle": "Nguồn: week-13.docx (Giới từ & Cụm động từ)"
+  },
+  {
+    "id": "Q-ENG-T06-40",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-06-gioi-tu",
+    "topicName": "Tuần 6: Giới từ theo sau tính từ và động từ",
+    "chapterName": "Chủ đề 2: Giới từ, Cụm từ cố định & Dạng bài đục lỗ (Tuần 6 – 8)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "Read the following passage and mark the letter A, B, C, or D to indicate the correct option that best fits blank (10):\n\n\"How can I fully immerse myself (1) _____ a new culture? Will I feel (2) _____ an advantage or struggle to adapt?\" These are common concerns, but now you have the perfect solution! Introducing Culture Exchange Hub, a platform (3) _____ to travelers, students, and cultural enthusiasts. Whether you are (4) _____ about history, art, or traditions, we provide resources that help you assimilate into new environments effortlessly. Our program is (5) _____ of immersive experiences, including live discussions with locals, virtual city tours, and interactive language workshops. You can explore activities (6) _____ to all ages and backgrounds.\n(7) _____ the end of the program, you will be (8) _____ with global customs and traditions. This initiative is beneficial (9) _____ anyone eager to broaden their cultural knowledge. We believe culture should be accessible to everyone, which is why our materials are free (10) _____ unnecessary barriers like language limitations.",
+    "options": [
+      {
+        "id": "A",
+        "content": "with"
+      },
+      {
+        "id": "B",
+        "content": "from"
+      },
+      {
+        "id": "C",
+        "content": "into"
+      },
+      {
+        "id": "D",
+        "content": "away"
+      }
+    ],
+    "correctAnswer": "B",
+    "hints": {
+      "level1_concept": "Tính từ 'free' đi với 'from' khi chỉ 'không còn, thoát khỏi' điều gì (free from sth).",
+      "level2_formula": "Cấu trúc: be free from + danh từ (không còn rào cản, gánh nặng...).",
+      "level3_steps": "Chỗ trống đứng sau 'free' và trước 'unnecessary barriers' — cần giới từ chỉ 'thoát khỏi' rào cản không cần thiết. Trong các giới từ 'with', 'from', 'into', 'away': 'with' chỉ cùng với, 'into' chỉ đi vào, 'away' không đi với 'free' theo cách này — giới từ nào đi với 'free' để chỉ 'không còn rào cản'?"
+    },
+    "explanation": "Đáp án B ('from'): cụm 'free from unnecessary barriers' (không còn rào cản không cần thiết). 'With'/'into'/'away' không kết hợp với 'free' theo nghĩa này.",
+    "sourceDocTitle": "Nguồn: week-13.docx (Giới từ & Cụm động từ)"
+  },
+  {
+    "id": "Q-ENG-T06-41",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-06-gioi-tu",
+    "topicName": "Tuần 6: Giới từ theo sau tính từ và động từ",
+    "chapterName": "Chủ đề 2: Giới từ, Cụm từ cố định & Dạng bài đục lỗ (Tuần 6 – 8)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "Read the following passage and mark the letter A, B, C, or D to indicate the correct option that best fits blank (11):\n\n\"How can I make a real difference in saving the planet? Is climate action (11) ______ to a sustainable future?\"\nIf these are your concerns, now is the time to take action! Join Eco Future, an organization (12) ______ to combating climate change through real-world initiatives. Our projects are advantageous to both the environment and communities affected by pollution. Volunteers will not only (13) ______ to conservation but also become aware (14) ______ global environmental challenges. Our efforts include tree-planting campaigns (15) ______ to individuals and corporate groups, as well as educational programs designed for schools and universities. Our research is (16) ______ on cutting-edge climate studies, ensuring effective solutions. With cities flooded with waste and air pollution associated (17) ______ urbanization, immediate action is necessary. We aim to create a world without harmful emissions and wasteful habits. Are you ready to be part of the change?",
+    "options": [
+      {
+        "id": "A",
+        "content": "familiar"
+      },
+      {
+        "id": "B",
+        "content": "attractive"
+      },
+      {
+        "id": "C",
+        "content": "essential"
+      },
+      {
+        "id": "D",
+        "content": "allergic"
+      }
+    ],
+    "correctAnswer": "C",
+    "hints": {
+      "level1_concept": "Tính từ 'essential' (thiết yếu) đi với giới từ 'to' hoặc 'for' (essential to/for sth).",
+      "level2_formula": "Cấu trúc: be essential to + danh từ (thiết yếu đối với điều gì).",
+      "level3_steps": "Chỗ trống đứng sau 'climate action' và trước 'to a sustainable future' — cần một tính từ chỉ 'thiết yếu đối với' tương lai bền vững. Trong các tính từ 'familiar', 'attractive', 'essential', 'allergic': 'familiar' đi với 'to' nghĩa là quen thuộc, 'attractive' đi với 'to' nghĩa là hấp dẫn, 'allergic' đi với 'to' nghĩa là dị ứng — tính từ nào diễn tả tầm quan trọng thiết yếu?"
+    },
+    "explanation": "Đáp án C ('essential'): 'climate action is essential to a sustainable future' (hành động vì khí hậu thiết yếu cho tương lai bền vững). Các tính từ còn lại không hợp nghĩa.",
+    "sourceDocTitle": "Nguồn: week-13.docx (Giới từ & Cụm động từ)"
+  },
+  {
+    "id": "Q-ENG-T06-42",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-06-gioi-tu",
+    "topicName": "Tuần 6: Giới từ theo sau tính từ và động từ",
+    "chapterName": "Chủ đề 2: Giới từ, Cụm từ cố định & Dạng bài đục lỗ (Tuần 6 – 8)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "Read the following passage and mark the letter A, B, C, or D to indicate the correct option that best fits blank (12):\n\n\"How can I make a real difference in saving the planet? Is climate action (11) ______ to a sustainable future?\"\nIf these are your concerns, now is the time to take action! Join Eco Future, an organization (12) ______ to combating climate change through real-world initiatives. Our projects are advantageous to both the environment and communities affected by pollution. Volunteers will not only (13) ______ to conservation but also become aware (14) ______ global environmental challenges. Our efforts include tree-planting campaigns (15) ______ to individuals and corporate groups, as well as educational programs designed for schools and universities. Our research is (16) ______ on cutting-edge climate studies, ensuring effective solutions. With cities flooded with waste and air pollution associated (17) ______ urbanization, immediate action is necessary. We aim to create a world without harmful emissions and wasteful habits. Are you ready to be part of the change?",
+    "options": [
+      {
+        "id": "A",
+        "content": "committed"
+      },
+      {
+        "id": "B",
+        "content": "addicted"
+      },
+      {
+        "id": "C",
+        "content": "communicated"
+      },
+      {
+        "id": "D",
+        "content": "restricted"
+      }
+    ],
+    "correctAnswer": "A",
+    "hints": {
+      "level1_concept": "Tính từ 'committed' (cam kết, tận tâm) đi với giới từ 'to' (committed to sth/V-ing).",
+      "level2_formula": "Cấu trúc: be committed to + danh từ/V-ing (cam kết với việc gì).",
+      "level3_steps": "Chỗ trống đứng sau 'an organization' và trước 'to combating climate change' — cần một từ chỉ 'cam kết chống biến đổi khí hậu'. Trong các từ 'committed', 'addicted', 'communicated', 'restricted': 'addicted' đi với 'to' nghĩa là nghiện, 'communicated' không đi với 'to' theo cách này, 'restricted' đi với 'to' nghĩa là bị hạn chế — từ nào diễn tả sự cam kết?"
+    },
+    "explanation": "Đáp án A ('committed'): 'an organization committed to combating climate change' (tổ chức cam kết chống biến đổi khí hậu). 'Addicted' nghĩa là nghiện, 'restricted' nghĩa là bị hạn chế.",
+    "sourceDocTitle": "Nguồn: week-13.docx (Giới từ & Cụm động từ)"
+  },
+  {
+    "id": "Q-ENG-T06-43",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-06-gioi-tu",
+    "topicName": "Tuần 6: Giới từ theo sau tính từ và động từ",
+    "chapterName": "Chủ đề 2: Giới từ, Cụm từ cố định & Dạng bài đục lỗ (Tuần 6 – 8)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "Read the following passage and mark the letter A, B, C, or D to indicate the correct option that best fits blank (13):\n\n\"How can I make a real difference in saving the planet? Is climate action (11) ______ to a sustainable future?\"\nIf these are your concerns, now is the time to take action! Join Eco Future, an organization (12) ______ to combating climate change through real-world initiatives. Our projects are advantageous to both the environment and communities affected by pollution. Volunteers will not only (13) ______ to conservation but also become aware (14) ______ global environmental challenges. Our efforts include tree-planting campaigns (15) ______ to individuals and corporate groups, as well as educational programs designed for schools and universities. Our research is (16) ______ on cutting-edge climate studies, ensuring effective solutions. With cities flooded with waste and air pollution associated (17) ______ urbanization, immediate action is necessary. We aim to create a world without harmful emissions and wasteful habits. Are you ready to be part of the change?",
+    "options": [
+      {
+        "id": "A",
+        "content": "contribute"
+      },
+      {
+        "id": "B",
+        "content": "glue"
+      },
+      {
+        "id": "C",
+        "content": "respond"
+      },
+      {
+        "id": "D",
+        "content": "adjust"
+      }
+    ],
+    "correctAnswer": "A",
+    "hints": {
+      "level1_concept": "Động từ 'contribute' (đóng góp) đi với giới từ 'to' (contribute to sth).",
+      "level2_formula": "Cấu trúc: contribute to + danh từ (đóng góp vào việc gì); sau 'not only' cần động từ nguyên mẫu.",
+      "level3_steps": "Chỗ trống đứng sau 'will not only' và trước 'to conservation' — cần một động từ chỉ 'đóng góp vào' bảo tồn. Trong các động từ 'contribute', 'glue', 'respond', 'adjust': 'glue' nghĩa là dán, 'respond' đi với 'to' nghĩa là phản hồi, 'adjust' đi với 'to' nghĩa là thích nghi — động từ nào diễn tả việc đóng góp?"
+    },
+    "explanation": "Đáp án A ('contribute'): 'contribute to conservation' (đóng góp cho bảo tồn). 'Glue' nghĩa là dán, 'respond' là phản hồi, 'adjust' là điều chỉnh/thích nghi.",
+    "sourceDocTitle": "Nguồn: week-13.docx (Giới từ & Cụm động từ)"
+  },
+  {
+    "id": "Q-ENG-T06-44",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-06-gioi-tu",
+    "topicName": "Tuần 6: Giới từ theo sau tính từ và động từ",
+    "chapterName": "Chủ đề 2: Giới từ, Cụm từ cố định & Dạng bài đục lỗ (Tuần 6 – 8)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "Read the following passage and mark the letter A, B, C, or D to indicate the correct option that best fits blank (14):\n\n\"How can I make a real difference in saving the planet? Is climate action (11) ______ to a sustainable future?\"\nIf these are your concerns, now is the time to take action! Join Eco Future, an organization (12) ______ to combating climate change through real-world initiatives. Our projects are advantageous to both the environment and communities affected by pollution. Volunteers will not only (13) ______ to conservation but also become aware (14) ______ global environmental challenges. Our efforts include tree-planting campaigns (15) ______ to individuals and corporate groups, as well as educational programs designed for schools and universities. Our research is (16) ______ on cutting-edge climate studies, ensuring effective solutions. With cities flooded with waste and air pollution associated (17) ______ urbanization, immediate action is necessary. We aim to create a world without harmful emissions and wasteful habits. Are you ready to be part of the change?",
+    "options": [
+      {
+        "id": "A",
+        "content": "with"
+      },
+      {
+        "id": "B",
+        "content": "of"
+      },
+      {
+        "id": "C",
+        "content": "about"
+      },
+      {
+        "id": "D",
+        "content": "to"
+      }
+    ],
+    "correctAnswer": "B",
+    "hints": {
+      "level1_concept": "Tính từ 'aware' (nhận thức được) đi với giới từ 'of' (aware of sth).",
+      "level2_formula": "Cấu trúc: be aware of + danh từ (nhận thức được điều gì).",
+      "level3_steps": "Chỗ trống đứng sau 'become aware' và trước 'global environmental challenges' — cần giới từ chỉ 'nhận thức về' thách thức môi trường. Trong các giới từ 'with', 'of', 'about', 'to': 'with' chỉ cùng với, 'about' chỉ về (chủ đề chung), 'to' chỉ hướng tới — giới từ nào đi với 'aware' để chỉ 'nhận thức được'?"
+    },
+    "explanation": "Đáp án B ('of'): cụm cố định 'aware of global challenges' (nhận thức được các thách thức toàn cầu). 'With'/'about'/'to' không kết hợp với 'aware'.",
+    "sourceDocTitle": "Nguồn: week-13.docx (Giới từ & Cụm động từ)"
+  },
+  {
+    "id": "Q-ENG-T06-45",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-06-gioi-tu",
+    "topicName": "Tuần 6: Giới từ theo sau tính từ và động từ",
+    "chapterName": "Chủ đề 2: Giới từ, Cụm từ cố định & Dạng bài đục lỗ (Tuần 6 – 8)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "Read the following passage and mark the letter A, B, C, or D to indicate the correct option that best fits blank (15):\n\n\"How can I make a real difference in saving the planet? Is climate action (11) ______ to a sustainable future?\"\nIf these are your concerns, now is the time to take action! Join Eco Future, an organization (12) ______ to combating climate change through real-world initiatives. Our projects are advantageous to both the environment and communities affected by pollution. Volunteers will not only (13) ______ to conservation but also become aware (14) ______ global environmental challenges. Our efforts include tree-planting campaigns (15) ______ to individuals and corporate groups, as well as educational programs designed for schools and universities. Our research is (16) ______ on cutting-edge climate studies, ensuring effective solutions. With cities flooded with waste and air pollution associated (17) ______ urbanization, immediate action is necessary. We aim to create a world without harmful emissions and wasteful habits. Are you ready to be part of the change?",
+    "options": [
+      {
+        "id": "A",
+        "content": "strange"
+      },
+      {
+        "id": "B",
+        "content": "close"
+      },
+      {
+        "id": "C",
+        "content": "home"
+      },
+      {
+        "id": "D",
+        "content": "open"
+      }
+    ],
+    "correctAnswer": "D",
+    "hints": {
+      "level1_concept": "Tính từ 'open' (mở, sẵn sàng đón nhận) đi với giới từ 'to' (open to sb/sth).",
+      "level2_formula": "Cấu trúc: be open to + người (mở cửa đón, sẵn sàng với ai).",
+      "level3_steps": "Chỗ trống đứng sau 'campaigns' và trước 'to individuals and corporate groups' — cần một từ chỉ 'mở cho' cá nhân và nhóm doanh nghiệp. Trong các từ 'strange', 'close', 'home', 'open': 'strange' đi với 'to' nghĩa là lạ lẫm, 'close' đi với 'to' nghĩa là gần gũi, 'home' không đi với 'to' theo cách này — từ nào diễn tả 'mở cửa đón' mọi người?"
+    },
+    "explanation": "Đáp án D ('open'): 'campaigns open to individuals' (chiến dịch mở cho cá nhân). 'Strange'/'close' không hợp nghĩa, 'home' không kết hợp với 'to'.",
+    "sourceDocTitle": "Nguồn: week-13.docx (Giới từ & Cụm động từ)"
+  },
+  {
+    "id": "Q-ENG-T06-46",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-06-gioi-tu",
+    "topicName": "Tuần 6: Giới từ theo sau tính từ và động từ",
+    "chapterName": "Chủ đề 2: Giới từ, Cụm từ cố định & Dạng bài đục lỗ (Tuần 6 – 8)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "Read the following passage and mark the letter A, B, C, or D to indicate the correct option that best fits blank (16):\n\n\"How can I make a real difference in saving the planet? Is climate action (11) ______ to a sustainable future?\"\nIf these are your concerns, now is the time to take action! Join Eco Future, an organization (12) ______ to combating climate change through real-world initiatives. Our projects are advantageous to both the environment and communities affected by pollution. Volunteers will not only (13) ______ to conservation but also become aware (14) ______ global environmental challenges. Our efforts include tree-planting campaigns (15) ______ to individuals and corporate groups, as well as educational programs designed for schools and universities. Our research is (16) ______ on cutting-edge climate studies, ensuring effective solutions. With cities flooded with waste and air pollution associated (17) ______ urbanization, immediate action is necessary. We aim to create a world without harmful emissions and wasteful habits. Are you ready to be part of the change?",
+    "options": [
+      {
+        "id": "A",
+        "content": "dependent"
+      },
+      {
+        "id": "B",
+        "content": "hooked"
+      },
+      {
+        "id": "C",
+        "content": "keen"
+      },
+      {
+        "id": "D",
+        "content": "based"
+      }
+    ],
+    "correctAnswer": "D",
+    "hints": {
+      "level1_concept": "Cụm 'be based on' (dựa trên) dùng để chỉ nền tảng, căn cứ của điều gì.",
+      "level2_formula": "Cấu trúc: be based on + danh từ (dựa trên nghiên cứu, dữ liệu...).",
+      "level3_steps": "Chỗ trống đứng sau 'is' và trước 'on cutting-edge climate studies' — cần một từ chỉ 'dựa trên' nghiên cứu khí hậu. Trong các từ 'dependent', 'hooked', 'keen', 'based': 'dependent' đi với 'on' nghĩa là phụ thuộc, 'hooked' đi với 'on' nghĩa là nghiện, 'keen' đi với 'on' nghĩa là ham thích — từ nào diễn tả 'dựa trên'?"
+    },
+    "explanation": "Đáp án D ('based'): 'research is based on climate studies' (nghiên cứu dựa trên các nghiên cứu khí hậu). 'Dependent' là phụ thuộc, 'hooked' là nghiện, 'keen' là ham thích.",
+    "sourceDocTitle": "Nguồn: week-13.docx (Giới từ & Cụm động từ)"
+  },
+  {
+    "id": "Q-ENG-T06-47",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-06-gioi-tu",
+    "topicName": "Tuần 6: Giới từ theo sau tính từ và động từ",
+    "chapterName": "Chủ đề 2: Giới từ, Cụm từ cố định & Dạng bài đục lỗ (Tuần 6 – 8)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "Read the following passage and mark the letter A, B, C, or D to indicate the correct option that best fits blank (17):\n\n\"How can I make a real difference in saving the planet? Is climate action (11) ______ to a sustainable future?\"\nIf these are your concerns, now is the time to take action! Join Eco Future, an organization (12) ______ to combating climate change through real-world initiatives. Our projects are advantageous to both the environment and communities affected by pollution. Volunteers will not only (13) ______ to conservation but also become aware (14) ______ global environmental challenges. Our efforts include tree-planting campaigns (15) ______ to individuals and corporate groups, as well as educational programs designed for schools and universities. Our research is (16) ______ on cutting-edge climate studies, ensuring effective solutions. With cities flooded with waste and air pollution associated (17) ______ urbanization, immediate action is necessary. We aim to create a world without harmful emissions and wasteful habits. Are you ready to be part of the change?",
+    "options": [
+      {
+        "id": "A",
+        "content": "about"
+      },
+      {
+        "id": "B",
+        "content": "with"
+      },
+      {
+        "id": "C",
+        "content": "from"
+      },
+      {
+        "id": "D",
+        "content": "down"
+      }
+    ],
+    "correctAnswer": "B",
+    "hints": {
+      "level1_concept": "Tính từ 'associated' (gắn liền) đi với giới từ 'with' (associated with sth).",
+      "level2_formula": "Cấu trúc: be associated with + danh từ (gắn liền với điều gì).",
+      "level3_steps": "Chỗ trống đứng sau 'air pollution associated' và trước 'urbanization' — cần giới từ chỉ ô nhiễm 'gắn liền với' đô thị hóa. Trong các giới từ 'about', 'with', 'from', 'down': 'about' chỉ về chủ đề, 'from' chỉ nguồn gốc, 'down' không đi với 'associated' — giới từ nào đi với 'associated'?"
+    },
+    "explanation": "Đáp án B ('with'): cụm 'associated with urbanization' (gắn liền với đô thị hóa). 'About'/'from'/'down' không kết hợp với 'associated'.",
+    "sourceDocTitle": "Nguồn: week-13.docx (Giới từ & Cụm động từ)"
+  },
+  {
+    "id": "Q-ENG-T06-48",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-06-gioi-tu",
+    "topicName": "Tuần 6: Giới từ theo sau tính từ và động từ",
+    "chapterName": "Chủ đề 2: Giới từ, Cụm từ cố định & Dạng bài đục lỗ (Tuần 6 – 8)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "Read the following passage and mark the letter A, B, C, or D to indicate the correct option that best fits blank (18):\n\nWe are excited about the upcoming TechWorld Conference 2025, where experts from around the world will discuss the role of Artificial Intelligence in shaping the future. AI is now (18) ______ with almost every aspect of life, from healthcare to transportation.",
+    "options": [
+      {
+        "id": "A",
+        "content": "connected"
+      },
+      {
+        "id": "B",
+        "content": "satisfied"
+      },
+      {
+        "id": "C",
+        "content": "filled"
+      },
+      {
+        "id": "D",
+        "content": "diagnosed"
+      }
+    ],
+    "correctAnswer": "A",
+    "hints": {
+      "level1_concept": "Tính từ 'connected' (gắn kết) đi với giới từ 'with' hoặc 'to' (connected with/to sth).",
+      "level2_formula": "Cấu trúc: be connected with + danh từ (gắn liền với mọi mặt của đời sống).",
+      "level3_steps": "Chỗ trống đứng sau 'is now' và trước 'with almost every aspect of life' — cần một từ chỉ AI 'gắn liền với' mọi mặt đời sống. Trong các từ 'connected', 'satisfied', 'filled', 'diagnosed': 'satisfied' đi với 'with' nghĩa là hài lòng, 'filled' đi với 'with' nghĩa là chứa đầy, 'diagnosed' đi với 'with' nghĩa là chẩn đoán — từ nào diễn tả sự gắn kết, liên hệ?"
+    },
+    "explanation": "Đáp án A ('connected'): 'AI is now connected with almost every aspect of life' (AI gắn liền với mọi mặt đời sống). 'Satisfied' là hài lòng, 'filled' là chứa đầy, 'diagnosed' là chẩn đoán.",
+    "sourceDocTitle": "Nguồn: week-13.docx (Giới từ & Cụm động từ)"
+  },
+  {
+    "id": "Q-ENG-T06-49",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-06-gioi-tu",
+    "topicName": "Tuần 6: Giới từ theo sau tính từ và động từ",
+    "chapterName": "Chủ đề 2: Giới từ, Cụm từ cố định & Dạng bài đục lỗ (Tuần 6 – 8)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "Read the following passage and mark the letter A, B, C, or D to indicate the correct option that best fits blank (19):\n\nThis event will be (19) ______ with professionals who are well-known (20) ______ their contributions to AI development. Attendees will also have the chance to explore cutting-edge innovations that are (21) ______ with the latest AI-driven technology.",
+    "options": [
+      {
+        "id": "A",
+        "content": "fitted"
+      },
+      {
+        "id": "B",
+        "content": "crowded"
+      },
+      {
+        "id": "C",
+        "content": "disappointed"
+      },
+      {
+        "id": "D",
+        "content": "enclosed"
+      }
+    ],
+    "correctAnswer": "B",
+    "hints": {
+      "level1_concept": "Tính từ 'crowded' (đông đúc) đi với giới từ 'with' (crowded with sb/sth).",
+      "level2_formula": "Cấu trúc: be crowded with + người (đông đúc, chật kín người).",
+      "level3_steps": "Chỗ trống đứng sau 'will be' và trước 'with professionals' — cần một từ chỉ sự kiện 'đông đúc' chuyên gia. Trong các từ 'fitted', 'crowded', 'disappointed', 'enclosed': 'fitted' đi với 'with' nghĩa là lắp đặt, 'disappointed' đi với 'with' nghĩa là thất vọng, 'enclosed' đi với 'with' nghĩa là bao quanh — từ nào diễn tả đông đúc người?"
+    },
+    "explanation": "Đáp án B ('crowded'): 'be crowded with professionals' (đông đúc chuyên gia). 'Fitted' là lắp đặt, 'disappointed' là thất vọng, 'enclosed' là bao quanh.",
+    "sourceDocTitle": "Nguồn: week-13.docx (Giới từ & Cụm động từ)"
+  },
+  {
+    "id": "Q-ENG-T06-50",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-06-gioi-tu",
+    "topicName": "Tuần 6: Giới từ theo sau tính từ và động từ",
+    "chapterName": "Chủ đề 2: Giới từ, Cụm từ cố định & Dạng bài đục lỗ (Tuần 6 – 8)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "Read the following passage and mark the letter A, B, C, or D to indicate the correct option that best fits blank (20):\n\nThis event will be (19) ______ with professionals who are well-known (20) ______ their contributions to AI development. Attendees will also have the chance to explore cutting-edge innovations that are (21) ______ with the latest AI-driven technology.",
+    "options": [
+      {
+        "id": "A",
+        "content": "to"
+      },
+      {
+        "id": "B",
+        "content": "of"
+      },
+      {
+        "id": "C",
+        "content": "for"
+      },
+      {
+        "id": "D",
+        "content": "in"
+      }
+    ],
+    "correctAnswer": "C",
+    "hints": {
+      "level1_concept": "Tính từ 'well-known' (nổi tiếng) đi với giới từ 'for' khi nói nổi tiếng về điều gì (well-known for sth).",
+      "level2_formula": "Cấu trúc: be well-known for + danh từ (nổi tiếng về đóng góp, thành tựu...).",
+      "level3_steps": "Chỗ trống đứng sau 'well-known' và trước 'their contributions to AI development' — cần giới từ chỉ 'nổi tiếng về' đóng góp. Trong các giới từ 'to', 'of', 'for', 'in': 'to' chỉ hướng tới, 'of' chỉ sở hữu, 'in' chỉ trong — giới từ nào đi với 'well-known' để chỉ 'nổi tiếng về'?"
+    },
+    "explanation": "Đáp án C ('for'): cụm 'well-known for their contributions' (nổi tiếng về đóng góp). 'To'/'of'/'in' không kết hợp với 'well-known' theo nghĩa này.",
+    "sourceDocTitle": "Nguồn: week-13.docx (Giới từ & Cụm động từ)"
+  },
+  {
+    "id": "Q-ENG-T06-51",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-06-gioi-tu",
+    "topicName": "Tuần 6: Giới từ theo sau tính từ và động từ",
+    "chapterName": "Chủ đề 2: Giới từ, Cụm từ cố định & Dạng bài đục lỗ (Tuần 6 – 8)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "Read the following passage and mark the letter A, B, C, or D to indicate the correct option that best fits blank (21):\n\nThis event will be (19) ______ with professionals who are well-known (20) ______ their contributions to AI development. Attendees will also have the chance to explore cutting-edge innovations that are (21) ______ with the latest AI-driven technology.",
+    "options": [
+      {
+        "id": "A",
+        "content": "mixed"
+      },
+      {
+        "id": "B",
+        "content": "pleased"
+      },
+      {
+        "id": "C",
+        "content": "bored"
+      },
+      {
+        "id": "D",
+        "content": "equipped"
+      }
+    ],
+    "correctAnswer": "D",
+    "hints": {
+      "level1_concept": "Tính từ 'equipped' (được trang bị) đi với giới từ 'with' (equipped with sth).",
+      "level2_formula": "Cấu trúc: be equipped with + danh từ (được trang bị công nghệ, thiết bị...).",
+      "level3_steps": "Chỗ trống đứng sau 'are' và trước 'with the latest AI-driven technology' — cần một từ chỉ 'được trang bị' công nghệ mới nhất. Trong các từ 'mixed', 'pleased', 'bored', 'equipped': 'mixed' đi với 'with' nghĩa là trộn lẫn, 'pleased' đi với 'with' nghĩa là hài lòng, 'bored' đi với 'with' nghĩa là chán — từ nào diễn tả được trang bị?"
+    },
+    "explanation": "Đáp án D ('equipped'): 'equipped with the latest technology' (được trang bị công nghệ mới nhất). 'Mixed' là trộn lẫn, 'pleased' là hài lòng, 'bored' là chán.",
+    "sourceDocTitle": "Nguồn: week-13.docx (Giới từ & Cụm động từ)"
+  },
+  {
+    "id": "Q-ENG-T06-52",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-06-gioi-tu",
+    "topicName": "Tuần 6: Giới từ theo sau tính từ và động từ",
+    "chapterName": "Chủ đề 2: Giới từ, Cụm từ cố định & Dạng bài đục lỗ (Tuần 6 – 8)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "Read the following passage and mark the letter A, B, C, or D to indicate the correct option that best fits blank (22):\n\nHowever, as AI evolves, we must also be (22) ______ of its challenges. Many industries are bombarded (23) ______ ethical concerns, and we should not be (24) ______ about how AI impacts privacy. Additionally, AI-driven automation is (25) ______ from traditional methods, making continuous learning essential.",
+    "options": [
+      {
+        "id": "A",
+        "content": "conscious"
+      },
+      {
+        "id": "B",
+        "content": "capable"
+      },
+      {
+        "id": "C",
+        "content": "independent"
+      },
+      {
+        "id": "D",
+        "content": "suspicious"
+      }
+    ],
+    "correctAnswer": "A",
+    "hints": {
+      "level1_concept": "Tính từ 'conscious' (nhận thức được) đi với giới từ 'of' (conscious of sth).",
+      "level2_formula": "Cấu trúc: be conscious of + danh từ (nhận thức được thách thức, rủi ro...).",
+      "level3_steps": "Chỗ trống đứng sau 'be' và trước 'of its challenges' — cần một tính từ chỉ 'nhận thức được' thách thức của AI. Trong các tính từ 'conscious', 'capable', 'independent', 'suspicious': 'capable' đi với 'of' nghĩa là có khả năng, 'independent' đi với 'of' nghĩa là độc lập, 'suspicious' đi với 'of' nghĩa là nghi ngờ — tính từ nào diễn tả sự nhận thức?"
+    },
+    "explanation": "Đáp án A ('conscious'): 'be conscious of its challenges' (nhận thức được thách thức của AI). 'Capable' là có khả năng, 'independent' là độc lập, 'suspicious' là nghi ngờ.",
+    "sourceDocTitle": "Nguồn: week-13.docx (Giới từ & Cụm động từ)"
+  },
+  {
+    "id": "Q-ENG-T06-53",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-06-gioi-tu",
+    "topicName": "Tuần 6: Giới từ theo sau tính từ và động từ",
+    "chapterName": "Chủ đề 2: Giới từ, Cụm từ cố định & Dạng bài đục lỗ (Tuần 6 – 8)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "Read the following passage and mark the letter A, B, C, or D to indicate the correct option that best fits blank (23):\n\nHowever, as AI evolves, we must also be (22) ______ of its challenges. Many industries are bombarded (23) ______ ethical concerns, and we should not be (24) ______ about how AI impacts privacy. Additionally, AI-driven automation is (25) ______ from traditional methods, making continuous learning essential.",
+    "options": [
+      {
+        "id": "A",
+        "content": "out"
+      },
+      {
+        "id": "B",
+        "content": "with"
+      },
+      {
+        "id": "C",
+        "content": "for"
+      },
+      {
+        "id": "D",
+        "content": "about"
+      }
+    ],
+    "correctAnswer": "B",
+    "hints": {
+      "level1_concept": "Động từ 'bombard' (dồn dập, tấn công) ở dạng bị động đi với giới từ 'with' (be bombarded with sth).",
+      "level2_formula": "Cấu trúc: be bombarded with + danh từ (bị dồn dập bởi câu hỏi, lo ngại...).",
+      "level3_steps": "Chỗ trống đứng sau 'are bombarded' và trước 'ethical concerns' — cần giới từ chỉ 'bị dồn dập bởi' lo ngại đạo đức. Trong các từ 'out', 'with', 'for', 'about': 'out' là tiểu từ chỉ ra ngoài, 'for' chỉ mục đích, 'about' chỉ về chủ đề — giới từ nào đi với 'bombarded' ở dạng bị động?"
+    },
+    "explanation": "Đáp án B ('with'): cụm 'bombarded with ethical concerns' (bị dồn dập bởi lo ngại đạo đức). 'Out'/'for'/'about' không kết hợp với 'bombarded'.",
+    "sourceDocTitle": "Nguồn: week-13.docx (Giới từ & Cụm động từ)"
+  },
+  {
+    "id": "Q-ENG-T06-54",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-06-gioi-tu",
+    "topicName": "Tuần 6: Giới từ theo sau tính từ và động từ",
+    "chapterName": "Chủ đề 2: Giới từ, Cụm từ cố định & Dạng bài đục lỗ (Tuần 6 – 8)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "Read the following passage and mark the letter A, B, C, or D to indicate the correct option that best fits blank (24):\n\nHowever, as AI evolves, we must also be (22) ______ of its challenges. Many industries are bombarded (23) ______ ethical concerns, and we should not be (24) ______ about how AI impacts privacy. Additionally, AI-driven automation is (25) ______ from traditional methods, making continuous learning essential.",
+    "options": [
+      {
+        "id": "A",
+        "content": "hopeful"
+      },
+      {
+        "id": "B",
+        "content": "optimistic"
+      },
+      {
+        "id": "C",
+        "content": "careless"
+      },
+      {
+        "id": "D",
+        "content": "special"
+      }
+    ],
+    "correctAnswer": "C",
+    "hints": {
+      "level1_concept": "Tính từ 'careless' (cẩu thả, bất cẩn) đi với giới từ 'about' (careless about sth).",
+      "level2_formula": "Cấu trúc: be careless about + danh từ (bất cẩn về điều gì).",
+      "level3_steps": "Chỗ trống đứng sau 'should not be' và trước 'about how AI impacts privacy' — cần một tính từ chỉ thái độ 'bất cẩn về' quyền riêng tư (điều không nên). Trong các tính từ 'hopeful', 'optimistic', 'careless', 'special': 'hopeful' và 'optimistic' đi với 'about' nhưng mang nghĩa tích cực (hy vọng, lạc quan), 'special' không đi với 'about' theo cách này — tính từ nào diễn tả sự bất cẩn mà câu đang cảnh báo?"
+    },
+    "explanation": "Đáp án C ('careless'): 'should not be careless about privacy' (không nên bất cẩn về quyền riêng tư). 'Hopeful'/'optimistic' mang nghĩa tích cực, trái ngữ cảnh cảnh báo.",
+    "sourceDocTitle": "Nguồn: week-13.docx (Giới từ & Cụm động từ)"
+  },
+  {
+    "id": "Q-ENG-T06-55",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-06-gioi-tu",
+    "topicName": "Tuần 6: Giới từ theo sau tính từ và động từ",
+    "chapterName": "Chủ đề 2: Giới từ, Cụm từ cố định & Dạng bài đục lỗ (Tuần 6 – 8)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "Read the following passage and mark the letter A, B, C, or D to indicate the correct option that best fits blank (25):\n\nHowever, as AI evolves, we must also be (22) ______ of its challenges. Many industries are bombarded (23) ______ ethical concerns, and we should not be (24) ______ about how AI impacts privacy. Additionally, AI-driven automation is (25) ______ from traditional methods, making continuous learning essential.",
+    "options": [
+      {
+        "id": "A",
+        "content": "different"
+      },
+      {
+        "id": "B",
+        "content": "absent"
+      },
+      {
+        "id": "C",
+        "content": "made"
+      },
+      {
+        "id": "D",
+        "content": "formed"
+      }
+    ],
+    "correctAnswer": "A",
+    "hints": {
+      "level1_concept": "Tính từ 'different' (khác biệt) đi với giới từ 'from' (different from sth) trong tiếng Anh chuẩn.",
+      "level2_formula": "Cấu trúc: be different from + danh từ (khác với phương pháp truyền thống).",
+      "level3_steps": "Chỗ trống đứng sau 'is' và trước 'from traditional methods' — cần một tính từ chỉ 'khác với' phương pháp truyền thống. Trong các từ 'different', 'absent', 'made', 'formed': 'absent' đi với 'from' nghĩa là vắng mặt, 'made' đi với 'from' nghĩa là làm từ, 'formed' đi với 'from' nghĩa là hình thành từ — tính từ nào diễn tả sự khác biệt?"
+    },
+    "explanation": "Đáp án A ('different'): 'different from traditional methods' (khác với phương pháp truyền thống). 'Absent' là vắng mặt, 'made' là làm từ, 'formed' là hình thành.",
+    "sourceDocTitle": "Nguồn: week-13.docx (Giới từ & Cụm động từ)"
+  },
+  {
+    "id": "Q-ENG-T06-56",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-06-gioi-tu",
+    "topicName": "Tuần 6: Giới từ theo sau tính từ và động từ",
+    "chapterName": "Chủ đề 2: Giới từ, Cụm từ cố định & Dạng bài đục lỗ (Tuần 6 – 8)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "Read the following passage and mark the letter A, B, C, or D to indicate the correct option that best fits blank (26):\n\nSeats are available (26) ______ early registrants, so don’t miss this opportunity to be part of the future!",
+    "options": [
+      {
+        "id": "A",
+        "content": "to"
+      },
+      {
+        "id": "B",
+        "content": "down"
+      },
+      {
+        "id": "C",
+        "content": "in"
+      },
+      {
+        "id": "D",
+        "content": "across"
+      }
+    ],
+    "correctAnswer": "A",
+    "hints": {
+      "level1_concept": "Tính từ 'available' (có sẵn) đi với giới từ 'to' khi nói sẵn có cho ai (available to sb).",
+      "level2_formula": "Cấu trúc: be available to + người (chỗ ngồi sẵn có cho người đăng ký sớm).",
+      "level3_steps": "Chỗ trống đứng sau 'Seats are available' và trước 'early registrants' — cần giới từ chỉ chỗ ngồi 'sẵn có cho' người đăng ký sớm. Trong các từ 'to', 'down', 'in', 'across': 'down' là tiểu từ chỉ xuống, 'in' chỉ trong, 'across' chỉ ngang qua — giới từ nào đi với 'available' để chỉ 'dành cho'?"
+    },
+    "explanation": "Đáp án A ('to'): cụm 'available to early registrants' (sẵn có cho người đăng ký sớm). 'Down'/'in'/'across' không kết hợp với 'available'.",
+    "sourceDocTitle": "Nguồn: week-13.docx (Giới từ & Cụm động từ)"
+  },
+  {
+    "id": "Q-ENG-T06-57",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-06-gioi-tu",
+    "topicName": "Tuần 6: Giới từ theo sau tính từ và động từ",
+    "chapterName": "Chủ đề 2: Giới từ, Cụm từ cố định & Dạng bài đục lỗ (Tuần 6 – 8)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "Read the following passage and mark the letter A, B, C, or D to indicate the correct option that best fits blank (27):\n\nCyberbullying is becoming (27) ______ for young people as more individuals are (28) ______ the digital world. The internet should be a vehicle (29) ______ education and positive connections, but it has also become a place where many are (30) ______ of online harassment.",
+    "options": [
+      {
+        "id": "A",
+        "content": "dangerous"
+      },
+      {
+        "id": "B",
+        "content": "compulsory"
+      },
+      {
+        "id": "C",
+        "content": "hungry"
+      },
+      {
+        "id": "D",
+        "content": "ready"
+      }
+    ],
+    "correctAnswer": "A",
+    "hints": {
+      "level1_concept": "Tính từ 'dangerous' (nguy hiểm) đi với giới từ 'for' khi nói nguy hiểm đối với ai (dangerous for sb).",
+      "level2_formula": "Cấu trúc: be dangerous for + người (nguy hiểm đối với giới trẻ).",
+      "level3_steps": "Chỗ trống đứng sau 'is becoming' và trước 'for young people' — cần một tính từ chỉ 'nguy hiểm đối với' giới trẻ. Trong các tính từ 'dangerous', 'compulsory', 'hungry', 'ready': 'compulsory' đi với 'for' nghĩa là bắt buộc, 'hungry' đi với 'for' nghĩa là thèm muốn, 'ready' đi với 'for' nghĩa là sẵn sàng — tính từ nào diễn tả mối nguy hiểm của bắt nạt mạng?"
+    },
+    "explanation": "Đáp án A ('dangerous'): 'dangerous for young people' (nguy hiểm đối với giới trẻ). 'Compulsory' là bắt buộc, 'hungry' là đói/thèm, 'ready' là sẵn sàng.",
+    "sourceDocTitle": "Nguồn: week-13.docx (Giới từ & Cụm động từ)"
+  },
+  {
+    "id": "Q-ENG-T06-58",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-06-gioi-tu",
+    "topicName": "Tuần 6: Giới từ theo sau tính từ và động từ",
+    "chapterName": "Chủ đề 2: Giới từ, Cụm từ cố định & Dạng bài đục lỗ (Tuần 6 – 8)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "Read the following passage and mark the letter A, B, C, or D to indicate the correct option that best fits blank (29):\n\nCyberbullying is becoming (27) ______ for young people as more individuals are (28) ______ the digital world. The internet should be a vehicle (29) ______ education and positive connections, but it has also become a place where many are (30) ______ of online harassment.",
+    "options": [
+      {
+        "id": "A",
+        "content": "with"
+      },
+      {
+        "id": "B",
+        "content": "up"
+      },
+      {
+        "id": "C",
+        "content": "for"
+      },
+      {
+        "id": "D",
+        "content": "on"
+      }
+    ],
+    "correctAnswer": "C",
+    "hints": {
+      "level1_concept": "Danh từ 'vehicle' (phương tiện) đi với giới từ 'for' khi nói phương tiện cho mục đích gì (a vehicle for sth).",
+      "level2_formula": "Cấu trúc: a vehicle for + danh từ (phương tiện cho giáo dục, kết nối...).",
+      "level3_steps": "Chỗ trống đứng sau 'a vehicle' và trước 'education and positive connections' — cần giới từ chỉ internet là 'phương tiện cho' giáo dục. Trong các giới từ 'with', 'up', 'for', 'on': 'with' chỉ cùng với, 'up' là tiểu từ chỉ lên, 'on' chỉ trên — giới từ nào đi với 'vehicle' để chỉ mục đích?"
+    },
+    "explanation": "Đáp án C ('for'): cụm 'a vehicle for education' (phương tiện cho giáo dục). 'With'/'up'/'on' không kết hợp với 'vehicle' theo nghĩa này.",
+    "sourceDocTitle": "Nguồn: week-13.docx (Giới từ & Cụm động từ)"
+  },
+  {
+    "id": "Q-ENG-T06-59",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-06-gioi-tu",
+    "topicName": "Tuần 6: Giới từ theo sau tính từ và động từ",
+    "chapterName": "Chủ đề 2: Giới từ, Cụm từ cố định & Dạng bài đục lỗ (Tuần 6 – 8)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "Read the following passage and mark the letter A, B, C, or D to indicate the correct option that best fits blank (30):\n\nCyberbullying is becoming (27) ______ for young people as more individuals are (28) ______ the digital world. The internet should be a vehicle (29) ______ education and positive connections, but it has also become a place where many are (30) ______ of online harassment.",
+    "options": [
+      {
+        "id": "A",
+        "content": "at risk"
+      },
+      {
+        "id": "B",
+        "content": "at least"
+      },
+      {
+        "id": "C",
+        "content": "at first"
+      },
+      {
+        "id": "D",
+        "content": "at most"
+      }
+    ],
+    "correctAnswer": "A",
+    "hints": {
+      "level1_concept": "Cụm cố định 'at risk of sth' (có nguy cơ, gặp rủi ro về điều gì).",
+      "level2_formula": "Cấu trúc: be at risk of + danh từ (có nguy cơ bị quấy rối trực tuyến).",
+      "level3_steps": "Chỗ trống đứng sau 'are' và trước 'of online harassment' — cần một cụm chỉ 'có nguy cơ' bị quấy rối. Trong các cụm 'at risk', 'at least', 'at first', 'at most': 'at least' nghĩa là ít nhất, 'at first' nghĩa là lúc đầu, 'at most' nghĩa là nhiều nhất — cụm nào kết hợp với 'of' để chỉ nguy cơ?"
+    },
+    "explanation": "Đáp án A ('at risk'): cụm 'at risk of online harassment' (có nguy cơ bị quấy rối trực tuyến). 'At least' là ít nhất, 'at first' là lúc đầu, 'at most' là nhiều nhất.",
+    "sourceDocTitle": "Nguồn: week-13.docx (Giới từ & Cụm động từ)"
+  },
+  {
+    "id": "Q-ENG-T06-60",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-06-gioi-tu",
+    "topicName": "Tuần 6: Giới từ theo sau tính từ và động từ",
+    "chapterName": "Chủ đề 2: Giới từ, Cụm từ cố định & Dạng bài đục lỗ (Tuần 6 – 8)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "Read the following passage and mark the letter A, B, C, or D to indicate the correct option that best fits blank (31):\n\nWe must agree (31) ______ the importance of building a safe online community, where respect and kindness are fundamental. This event is designed to help students and parents understand how to be (32) ______ to digital challenges and (33) ______ of ethical online behavior, ensuring they actively support and promote respectful and kind interactions in the digital space.",
+    "options": [
+      {
+        "id": "A",
+        "content": "on"
+      },
+      {
+        "id": "B",
+        "content": "to"
+      },
+      {
+        "id": "C",
+        "content": "for"
+      },
+      {
+        "id": "D",
+        "content": "at"
+      }
+    ],
+    "correctAnswer": "A",
+    "hints": {
+      "level1_concept": "Động từ 'agree' đi với 'on' khi nói đồng ý về một vấn đề (agree on sth).",
+      "level2_formula": "Cấu trúc: agree on + danh từ (đồng ý về tầm quan trọng của...); 'agree to' đi với động từ (đồng ý làm gì), 'agree with' đi với người/ý kiến.",
+      "level3_steps": "Chỗ trống đứng sau 'must agree' và trước 'the importance of building a safe online community' — cần giới từ chỉ 'đồng ý về' tầm quan trọng. Trong các giới từ 'on', 'to', 'for', 'at': 'to' đi với động từ (đồng ý làm gì), 'for' chỉ mục đích, 'at' chỉ nơi chốn — giới từ nào đi với 'agree' khi sau đó là một vấn đề?"
+    },
+    "explanation": "Đáp án A ('on'): cụm 'agree on the importance' (đồng ý về tầm quan trọng). 'Agree to' đi với động từ, 'agree with' đi với người, 'for'/'at' không kết hợp với 'agree' theo nghĩa này.",
+    "sourceDocTitle": "Nguồn: week-13.docx (Giới từ & Cụm động từ)"
+  },
+  {
+    "id": "Q-ENG-T06-61",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-06-gioi-tu",
+    "topicName": "Tuần 6: Giới từ theo sau tính từ và động từ",
+    "chapterName": "Chủ đề 2: Giới từ, Cụm từ cố định & Dạng bài đục lỗ (Tuần 6 – 8)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "Read the following passage and mark the letter A, B, C, or D to indicate the correct option that best fits blank (32):\n\nWe must agree (31) ______ the importance of building a safe online community, where respect and kindness are fundamental. This event is designed to help students and parents understand how to be (32) ______ to digital challenges and (33) ______ of ethical online behavior, ensuring they actively support and promote respectful and kind interactions in the digital space.",
+    "options": [
+      {
+        "id": "A",
+        "content": "related"
+      },
+      {
+        "id": "B",
+        "content": "adaptable"
+      },
+      {
+        "id": "C",
+        "content": "similar"
+      },
+      {
+        "id": "D",
+        "content": "grateful"
+      }
+    ],
+    "correctAnswer": "B",
+    "hints": {
+      "level1_concept": "Tính từ 'adaptable' (dễ thích nghi) đi với giới từ 'to' (adaptable to sth).",
+      "level2_formula": "Cấu trúc: be adaptable to + danh từ (thích nghi được với thách thức...).",
+      "level3_steps": "Chỗ trống đứng sau 'be' và trước 'to digital challenges' — cần một tính từ chỉ 'thích nghi được với' thách thức số. Trong các tính từ 'related', 'adaptable', 'similar', 'grateful': 'related' đi với 'to' nghĩa là liên quan, 'similar' đi với 'to' nghĩa là tương tự, 'grateful' đi với 'to' nghĩa là biết ơn — tính từ nào diễn tả khả năng thích nghi?"
+    },
+    "explanation": "Đáp án B ('adaptable'): 'be adaptable to digital challenges' (thích nghi được với thách thức số). 'Related' là liên quan, 'similar' là tương tự, 'grateful' là biết ơn.",
+    "sourceDocTitle": "Nguồn: week-13.docx (Giới từ & Cụm động từ)"
+  },
+  {
+    "id": "Q-ENG-T06-62",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-06-gioi-tu",
+    "topicName": "Tuần 6: Giới từ theo sau tính từ và động từ",
+    "chapterName": "Chủ đề 2: Giới từ, Cụm từ cố định & Dạng bài đục lỗ (Tuần 6 – 8)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "Read the following passage and mark the letter A, B, C, or D to indicate the correct option that best fits blank (33):\n\nWe must agree (31) ______ the importance of building a safe online community, where respect and kindness are fundamental. This event is designed to help students and parents understand how to be (32) ______ to digital challenges and (33) ______ of ethical online behavior, ensuring they actively support and promote respectful and kind interactions in the digital space.",
+    "options": [
+      {
+        "id": "A",
+        "content": "smell"
+      },
+      {
+        "id": "B",
+        "content": "approve"
+      },
+      {
+        "id": "C",
+        "content": "dream"
+      },
+      {
+        "id": "D",
+        "content": "beware"
+      }
+    ],
+    "correctAnswer": "B",
+    "hints": {
+      "level1_concept": "Động từ 'approve' (tán thành) đi với giới từ 'of' (approve of sth).",
+      "level2_formula": "Cấu trúc: approve of + danh từ (tán thành hành vi đạo đức trực tuyến).",
+      "level3_steps": "Chỗ trống đứng sau 'and' và trước 'of ethical online behavior' — cần một động từ chỉ 'tán thành' hành vi đạo đức. Trong các động từ 'smell', 'approve', 'dream', 'beware': 'smell' đi với 'of' nghĩa là có mùi, 'dream' đi với 'of' nghĩa là mơ về, 'beware' đi với 'of' nghĩa là coi chừng — động từ nào diễn tả sự tán thành, ủng hộ?"
+    },
+    "explanation": "Đáp án B ('approve'): 'approve of ethical online behavior' (tán thành hành vi đạo đức trực tuyến). 'Smell' là ngửi, 'dream' là mơ, 'beware' là coi chừng.",
+    "sourceDocTitle": "Nguồn: week-13.docx (Giới từ & Cụm động từ)"
+  },
+  {
+    "id": "Q-ENG-T06-63",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-06-gioi-tu",
+    "topicName": "Tuần 6: Giới từ theo sau tính từ và động từ",
+    "chapterName": "Chủ đề 2: Giới từ, Cụm từ cố định & Dạng bài đục lỗ (Tuần 6 – 8)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "Read the following passage and mark the letter A, B, C, or D to indicate the correct option that best fits blank (35):\n\nRemember, everyone has the right to feel (35) ______ to others in online spaces, and no one should feel isolated or afraid. Support is available for those experiencing online bullying, and together, we can create a safer digital world.",
+    "options": [
+      {
+        "id": "A",
+        "content": "resistant"
+      },
+      {
+        "id": "B",
+        "content": "equal"
+      },
+      {
+        "id": "C",
+        "content": "superior"
+      },
+      {
+        "id": "D",
+        "content": "thankful"
+      }
+    ],
+    "correctAnswer": "B",
+    "hints": {
+      "level1_concept": "Tính từ 'equal' (bình đẳng, ngang bằng) đi với giới từ 'to' (equal to sb/sth).",
+      "level2_formula": "Cấu trúc: feel equal to + người (cảm thấy bình đẳng với người khác).",
+      "level3_steps": "Chỗ trống đứng sau 'feel' và trước 'to others in online spaces' — cần một tính từ chỉ 'bình đẳng với' người khác. Trong các tính từ 'resistant', 'equal', 'superior', 'thankful': 'resistant' đi với 'to' nghĩa là kháng cự, 'superior' đi với 'to' nghĩa là vượt trội, 'thankful' đi với 'to' nghĩa là biết ơn — tính từ nào diễn tả sự bình đẳng?"
+    },
+    "explanation": "Đáp án B ('equal'): 'feel equal to others' (cảm thấy bình đẳng với người khác). 'Resistant' là kháng cự, 'superior' là vượt trội, 'thankful' là biết ơn.",
+    "sourceDocTitle": "Nguồn: week-13.docx (Giới từ & Cụm động từ)"
+  },
+  {
+    "id": "Q-ENG-T06-64",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-06-gioi-tu",
+    "topicName": "Tuần 6: Giới từ theo sau tính từ và động từ",
+    "chapterName": "Chủ đề 2: Giới từ, Cụm từ cố định & Dạng bài đục lỗ (Tuần 6 – 8)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "Read the following passage and mark the letter A, B, C, or D to indicate the correct option that best fits blank (36):\n\nLet’s take action (36) ______ of time to stop cyberbullying before it escalates!",
+    "options": [
+      {
+        "id": "A",
+        "content": "ahead"
+      },
+      {
+        "id": "B",
+        "content": "behind"
+      },
+      {
+        "id": "C",
+        "content": "in"
+      },
+      {
+        "id": "D",
+        "content": "on"
+      }
+    ],
+    "correctAnswer": "A",
+    "hints": {
+      "level1_concept": "Cụm cố định 'ahead of time' (trước thời hạn, sớm) chỉ hành động kịp thời.",
+      "level2_formula": "Cấu trúc: take action ahead of time (hành động sớm, trước khi quá muộn).",
+      "level3_steps": "Chỗ trống đứng sau 'take action' và trước 'of time to stop cyberbullying' — cần một từ tạo thành cụm chỉ 'hành động sớm, trước khi quá muộn'. Trong các từ 'ahead', 'behind', 'in', 'on': 'behind' nghĩa là phía sau, 'in' và 'on' không tạo thành cụm chỉ 'sớm' với 'of time' — từ nào kết hợp với 'of time' để chỉ 'trước thời hạn'?"
+    },
+    "explanation": "Đáp án A ('ahead'): cụm 'ahead of time' (trước thời hạn). 'Behind of time' không phải cụm cố định, 'in'/'on' không tạo thành cụm này.",
+    "sourceDocTitle": "Nguồn: week-13.docx (Giới từ & Cụm động từ)"
+  },
+  {
+    "id": "Q-ENG-T06-65",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-06-gioi-tu",
+    "topicName": "Tuần 6: Giới từ theo sau tính từ và động từ",
+    "chapterName": "Chủ đề 2: Giới từ, Cụm từ cố định & Dạng bài đục lỗ (Tuần 6 – 8)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "Read the following passage and mark the letter A, B, C, or D to indicate the correct option that best fits blank (37):\n\nHave you ever felt (37) ______ of failing? Meet David Carter, a passionate inventor in his twenties, who turned setbacks into success!",
+    "options": [
+      {
+        "id": "A",
+        "content": "afraid"
+      },
+      {
+        "id": "B",
+        "content": "full"
+      },
+      {
+        "id": "C",
+        "content": "proud"
+      },
+      {
+        "id": "D",
+        "content": "wary"
+      }
+    ],
+    "correctAnswer": "A",
+    "hints": {
+      "level1_concept": "Tính từ 'afraid' (sợ hãi) đi với giới từ 'of' (afraid of sth/V-ing).",
+      "level2_formula": "Cấu trúc: be afraid of + danh từ/V-ing (sợ thất bại).",
+      "level3_steps": "Chỗ trống đứng sau 'felt' và trước 'of failing' — cần một tính từ chỉ cảm giác sợ thất bại. Trong các tính từ 'afraid', 'full', 'proud', 'wary': 'full' đi với 'of' nghĩa là đầy, 'proud' đi với 'of' nghĩa là tự hào, 'wary' đi với 'of' nghĩa là thận trọng — tính từ nào diễn tả nỗi sợ?"
+    },
+    "explanation": "Đáp án A ('afraid'): 'afraid of failing' (sợ thất bại). 'Full' là đầy, 'proud' là tự hào, 'wary' là thận trọng.",
+    "sourceDocTitle": "Nguồn: week-13.docx (Giới từ & Cụm động từ)"
+  },
+  {
+    "id": "Q-ENG-T06-66",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-06-gioi-tu",
+    "topicName": "Tuần 6: Giới từ theo sau tính từ và động từ",
+    "chapterName": "Chủ đề 2: Giới từ, Cụm từ cố định & Dạng bài đục lỗ (Tuần 6 – 8)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "Read the following passage and mark the letter A, B, C, or D to indicate the correct option that best fits blank (38):\n\nDavid was once (38) ______ at engineering and fed up (39) ______ traditional learning methods. Instead of giving up, he (40) ______ to new techniques, worked at his own pace, and pursued his passion. His dedication led to the creation of an AI-powered assistant, originally intended for students struggling with online learning.",
+    "options": [
+      {
+        "id": "A",
+        "content": "quick"
+      },
+      {
+        "id": "B",
+        "content": "hopeless"
+      },
+      {
+        "id": "C",
+        "content": "good"
+      },
+      {
+        "id": "D",
+        "content": "impressed"
+      }
+    ],
+    "correctAnswer": "B",
+    "hints": {
+      "level1_concept": "Tính từ 'hopeless' (tệ, không có hy vọng) đi với giới từ 'at' khi nói kém về môn gì (hopeless at sth).",
+      "level2_formula": "Cấu trúc: be hopeless at + danh từ (kém, tệ về kỹ thuật).",
+      "level3_steps": "Chỗ trống đứng sau 'was once' và trước 'at engineering' — cần một tính từ chỉ David từng 'kém' về kỹ thuật (trước khi thành công). Trong các tính từ 'quick', 'hopeless', 'good', 'impressed': 'quick' và 'good' đi với 'at' nhưng mang nghĩa tích cực (nhanh nhạy, giỏi), 'impressed' thường đi với 'by' hoặc 'with' chứ không đi với 'at' — tính từ nào diễn tả sự kém cỏi về kỹ thuật, trái với 'good'?"
+    },
+    "explanation": "Đáp án B ('hopeless'): 'hopeless at engineering' (tệ về kỹ thuật). 'Quick' và 'good' mang nghĩa tích cực, trái ngữ cảnh, 'impressed' không đi với 'at'.",
+    "sourceDocTitle": "Nguồn: week-13.docx (Giới từ & Cụm động từ)"
+  },
+  {
+    "id": "Q-ENG-T06-67",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-06-gioi-tu",
+    "topicName": "Tuần 6: Giới từ theo sau tính từ và động từ",
+    "chapterName": "Chủ đề 2: Giới từ, Cụm từ cố định & Dạng bài đục lỗ (Tuần 6 – 8)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "Read the following passage and mark the letter A, B, C, or D to indicate the correct option that best fits blank (39):\n\nDavid was once (38) ______ at engineering and fed up (39) ______ traditional learning methods. Instead of giving up, he (40) ______ to new techniques, worked at his own pace, and pursued his passion. His dedication led to the creation of an AI-powered assistant, originally intended for students struggling with online learning.",
+    "options": [
+      {
+        "id": "A",
+        "content": "with"
+      },
+      {
+        "id": "B",
+        "content": "in"
+      },
+      {
+        "id": "C",
+        "content": "for"
+      },
+      {
+        "id": "D",
+        "content": "to"
+      }
+    ],
+    "correctAnswer": "A",
+    "hints": {
+      "level1_concept": "Cụm 'be fed up with' (chán ngấy, mệt mỏi vì điều gì) là cụm tính từ cố định.",
+      "level2_formula": "Cấu trúc: be fed up with + danh từ (chán phương pháp học truyền thống).",
+      "level3_steps": "Chỗ trống đứng sau 'fed up' và trước 'traditional learning methods' — cần giới từ đi với 'fed up' để chỉ 'chán ngấy' phương pháp học cũ. Trong các giới từ 'with', 'in', 'for', 'to': 'in' chỉ trong, 'for' chỉ mục đích, 'to' chỉ hướng tới — giới từ nào tạo thành cụm 'fed up...' chỉ sự chán ngấy?"
+    },
+    "explanation": "Đáp án A ('with'): cụm 'fed up with traditional methods' (chán ngấy phương pháp học truyền thống). 'In'/'for'/'to' không kết hợp với 'fed up'.",
+    "sourceDocTitle": "Nguồn: week-13.docx (Giới từ & Cụm động từ)"
+  },
+  {
+    "id": "Q-ENG-T06-68",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-06-gioi-tu",
+    "topicName": "Tuần 6: Giới từ theo sau tính từ và động từ",
+    "chapterName": "Chủ đề 2: Giới từ, Cụm từ cố định & Dạng bài đục lỗ (Tuần 6 – 8)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "Read the following passage and mark the letter A, B, C, or D to indicate the correct option that best fits blank (40):\n\nDavid was once (38) ______ at engineering and fed up (39) ______ traditional learning methods. Instead of giving up, he (40) ______ to new techniques, worked at his own pace, and pursued his passion. His dedication led to the creation of an AI-powered assistant, originally intended for students struggling with online learning.",
+    "options": [
+      {
+        "id": "A",
+        "content": "lied"
+      },
+      {
+        "id": "B",
+        "content": "belonged"
+      },
+      {
+        "id": "C",
+        "content": "glued"
+      },
+      {
+        "id": "D",
+        "content": "adapted"
+      }
+    ],
+    "correctAnswer": "D",
+    "hints": {
+      "level1_concept": "Động từ 'adapt' (thích nghi) đi với giới từ 'to' (adapt to sth).",
+      "level2_formula": "Cấu trúc: adapt to + danh từ (thích nghi với kỹ thuật mới); sau 'he' cần động từ quá khứ đơn.",
+      "level3_steps": "Chỗ trống đứng sau 'he' và trước 'to new techniques' — cần một động từ quá khứ chỉ 'thích nghi với' kỹ thuật mới. Trong các động từ 'lied', 'belonged', 'glued', 'adapted': 'lied' nghĩa là nói dối, 'belonged' đi với 'to' nghĩa là thuộc về, 'glued' đi với 'to' nghĩa là dán chặt — động từ nào diễn tả sự thích nghi?"
+    },
+    "explanation": "Đáp án D ('adapted'): 'adapted to new techniques' (thích nghi với kỹ thuật mới). 'Lied' là nói dối, 'belonged' là thuộc về, 'glued' là dán chặt.",
+    "sourceDocTitle": "Nguồn: week-13.docx (Giới từ & Cụm động từ)"
+  },
+  {
+    "id": "Q-ENG-T06-69",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-06-gioi-tu",
+    "topicName": "Tuần 6: Giới từ theo sau tính từ và động từ",
+    "chapterName": "Chủ đề 2: Giới từ, Cụm từ cố định & Dạng bài đục lỗ (Tuần 6 – 8)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "Read the following passage and mark the letter A, B, C, or D to indicate the correct option that best fits blank (41):\n\nThis groundbreaking invention quickly gained recognition and is now (41) ______ in over 50 countries! It has been added to major education platforms and is officially (42) ______ to schools and learners worldwide. Now, David is (43) ______ his own startup, committed to improving education through technology.",
+    "options": [
+      {
+        "id": "A",
+        "content": "in return"
+      },
+      {
+        "id": "B",
+        "content": "in person"
+      },
+      {
+        "id": "C",
+        "content": "in fact"
+      },
+      {
+        "id": "D",
+        "content": "in use"
+      }
+    ],
+    "correctAnswer": "D",
+    "hints": {
+      "level1_concept": "Cụm cố định 'in use' (đang được sử dụng) chỉ thứ gì đó đang hoạt động, đang dùng.",
+      "level2_formula": "Cấu trúc: be in use (đang được sử dụng ở nhiều nước).",
+      "level3_steps": "Chỗ trống đứng sau 'is now' và trước 'in over 50 countries' — cần một cụm chỉ phát minh 'đang được sử dụng' ở hơn 50 nước. Trong các cụm 'in return', 'in person', 'in fact', 'in use': 'in return' nghĩa là để đáp lại, 'in person' nghĩa là trực tiếp, 'in fact' nghĩa là thực tế — cụm nào diễn tả trạng thái đang được dùng?"
+    },
+    "explanation": "Đáp án D ('in use'): 'is now in use in over 50 countries' (đang được sử dụng ở hơn 50 nước). 'In return' là để đáp lại, 'in person' là trực tiếp, 'in fact' là thực tế.",
+    "sourceDocTitle": "Nguồn: week-13.docx (Giới từ & Cụm động từ)"
+  },
+  {
+    "id": "Q-ENG-T06-70",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-06-gioi-tu",
+    "topicName": "Tuần 6: Giới từ theo sau tính từ và động từ",
+    "chapterName": "Chủ đề 2: Giới từ, Cụm từ cố định & Dạng bài đục lỗ (Tuần 6 – 8)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "Read the following passage and mark the letter A, B, C, or D to indicate the correct option that best fits blank (42):\n\nThis groundbreaking invention quickly gained recognition and is now (41) ______ in over 50 countries! It has been added to major education platforms and is officially (42) ______ to schools and learners worldwide. Now, David is (43) ______ his own startup, committed to improving education through technology.",
+    "options": [
+      {
+        "id": "A",
+        "content": "in doubt"
+      },
+      {
+        "id": "B",
+        "content": "on end"
+      },
+      {
+        "id": "C",
+        "content": "for sale"
+      },
+      {
+        "id": "D",
+        "content": "under control"
+      }
+    ],
+    "correctAnswer": "C",
+    "hints": {
+      "level1_concept": "Cụm cố định 'for sale' (để bán, đang được bán) chỉ thứ gì đó được chào bán.",
+      "level2_formula": "Cấu trúc: be for sale (to sb) — được bán cho các trường học và người học.",
+      "level3_steps": "Chỗ trống đứng sau 'is officially' và trước 'to schools and learners worldwide' — cần một cụm chỉ phát minh 'được bán cho' trường học. Trong các cụm 'in doubt', 'on end', 'for sale', 'under control': 'in doubt' nghĩa là nghi ngờ, 'on end' nghĩa là liên tục, 'under control' nghĩa là được kiểm soát — cụm nào diễn tả việc đang được bán?"
+    },
+    "explanation": "Đáp án C ('for sale'): 'officially for sale to schools' (chính thức được bán cho các trường học). 'In doubt' là nghi ngờ, 'on end' là liên tục, 'under control' là được kiểm soát.",
+    "sourceDocTitle": "Nguồn: week-13.docx (Giới từ & Cụm động từ)"
+  },
+  {
+    "id": "Q-ENG-T06-71",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-06-gioi-tu",
+    "topicName": "Tuần 6: Giới từ theo sau tính từ và động từ",
+    "chapterName": "Chủ đề 2: Giới từ, Cụm từ cố định & Dạng bài đục lỗ (Tuần 6 – 8)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "Read the following passage and mark the letter A, B, C, or D to indicate the correct option that best fits blank (43):\n\nThis groundbreaking invention quickly gained recognition and is now (41) ______ in over 50 countries! It has been added to major education platforms and is officially (42) ______ to schools and learners worldwide. Now, David is (43) ______ his own startup, committed to improving education through technology.",
+    "options": [
+      {
+        "id": "A",
+        "content": "in charge of"
+      },
+      {
+        "id": "B",
+        "content": "in the middle of"
+      },
+      {
+        "id": "C",
+        "content": "in support of"
+      },
+      {
+        "id": "D",
+        "content": "in a queue"
+      }
+    ],
+    "correctAnswer": "A",
+    "hints": {
+      "level1_concept": "Cụm cố định 'in charge of' (phụ trách, quản lý) chỉ người chịu trách nhiệm về điều gì.",
+      "level2_formula": "Cấu trúc: be in charge of + danh từ (phụ trách công ty khởi nghiệp của mình).",
+      "level3_steps": "Chỗ trống đứng sau 'is' và trước 'his own startup' — cần một cụm chỉ David 'phụ trách' công ty khởi nghiệp của mình. Trong các cụm 'in charge of', 'in the middle of', 'in support of', 'in a queue': 'in the middle of' nghĩa là đang giữa chừng, 'in support of' nghĩa là ủng hộ, 'in a queue' nghĩa là đang xếp hàng — cụm nào diễn tả việc phụ trách, quản lý?"
+    },
+    "explanation": "Đáp án A ('in charge of'): 'in charge of his own startup' (phụ trách công ty khởi nghiệp của mình). 'In the middle of' là đang giữa chừng, 'in support of' là ủng hộ, 'in a queue' là xếp hàng.",
+    "sourceDocTitle": "Nguồn: week-13.docx (Giới từ & Cụm động từ)"
+  },
+  {
+    "id": "Q-ENG-T06-72",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-06-gioi-tu",
+    "topicName": "Tuần 6: Giới từ theo sau tính từ và động từ",
+    "chapterName": "Chủ đề 2: Giới từ, Cụm từ cố định & Dạng bài đục lỗ (Tuần 6 – 8)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "Read the following passage and mark the letter A, B, C, or D to indicate the correct option that best fits blank (44):\n\nHis journey proves that with persistence, anyone can achieve greatness. Be (44) ______ at his story and get inspired to chase your own dreams!",
+    "options": [
+      {
+        "id": "A",
+        "content": "skilled"
+      },
+      {
+        "id": "B",
+        "content": "amazed"
+      },
+      {
+        "id": "C",
+        "content": "terrible"
+      },
+      {
+        "id": "D",
+        "content": "angry"
+      }
+    ],
+    "correctAnswer": "B",
+    "hints": {
+      "level1_concept": "Tính từ 'amazed' (ngạc nhiên, kinh ngạc) đi với giới từ 'at' (amazed at sth).",
+      "level2_formula": "Cấu trúc: be amazed at + danh từ (ngạc nhiên trước câu chuyện của anh ấy).",
+      "level3_steps": "Chỗ trống đứng sau 'Be' và trước 'at his story' — cần một tính từ chỉ cảm giác ngạc nhiên trước câu chuyện. Trong các tính từ 'skilled', 'amazed', 'terrible', 'angry': 'skilled' đi với 'at' nghĩa là khéo léo, 'terrible' đi với 'at' nghĩa là tệ, 'angry' đi với 'at' nghĩa là tức giận — tính từ nào diễn tả sự ngạc nhiên, thán phục?"
+    },
+    "explanation": "Đáp án B ('amazed'): 'Be amazed at his story' (hãy ngạc nhiên trước câu chuyện của anh ấy). 'Skilled' là khéo léo, 'terrible' là tệ, 'angry' là tức giận.",
+    "sourceDocTitle": "Nguồn: week-13.docx (Giới từ & Cụm động từ)"
+  },
+  {
+    "id": "Q-ENG-T06-73",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-06-gioi-tu",
+    "topicName": "Tuần 6: Giới từ theo sau tính từ và động từ",
+    "chapterName": "Chủ đề 2: Giới từ, Cụm từ cố định & Dạng bài đục lỗ (Tuần 6 – 8)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "Read the following passage and mark the letter A, B, C, or D to indicate the correct option that best fits blank (28):\n\nCyberbullying is becoming (27) ______ for young people as more individuals are (28) ______ the digital world. The internet should be a vehicle (29) ______ education and positive connections, but it has also become a place where many are (30) ______ of online harassment.",
+    "options": [
+      {
+        "id": "A",
+        "content": "absorbed in"
+      },
+      {
+        "id": "B",
+        "content": "worried about"
+      },
+      {
+        "id": "C",
+        "content": "credited with"
+      },
+      {
+        "id": "D",
+        "content": "situated in"
+      }
+    ],
+    "correctAnswer": "A",
+    "hints": {
+      "level1_concept": "Cụm tính từ + giới từ 'be absorbed in sth' (mê mải, đắm chìm trong điều gì) diễn tả trạng thái hoàn toàn tập trung vào việc gì.",
+      "level2_formula": "Cấu trúc: be absorbed in + danh từ (mê mải trong thế giới số); các cụm tương tự là 'worried about', 'credited with', 'situated in'.",
+      "level3_steps": "Chỗ trống đứng sau 'are' và trước 'the digital world' — cần một cụm tính từ + giới từ chỉ 'mê mải trong' thế giới số. Trong các cụm 'absorbed in', 'worried about', 'credited with', 'situated in': 'worried about' nghĩa là lo lắng về, 'credited with' nghĩa là được ghi công về, 'situated in' nghĩa là tọa lạc ở — cụm nào diễn tả trạng thái đắm chìm, mê mải?"
+    },
+    "explanation": "Đáp án A ('absorbed in'): 'are absorbed in the digital world' (mê mải trong thế giới số). 'Worried about' là lo lắng, 'credited with' là được ghi công, 'situated in' là tọa lạc.",
+    "sourceDocTitle": "Nguồn: week-13.docx (Giới từ & Cụm động từ)"
+  },
+  // ==========================================
+  // TUẦN 9: LƯỢNG TỪ & LIÊN TỪ (35 CÂU)
+  // Trích từ WEEK 15.docx - Tổ Tiếng Anh
+  // ==========================================
+  {
+    "id": "Q-ENG-T09-01",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-09-luong-tu-lien-tu",
+    "topicName": "Tuần 9: Lượng từ (another, some...) & Liên từ",
+    "chapterName": "Chủ đề 3: Dạng bài đục lỗ 2 (Form tờ rơi) (Tuần 9 – 12)",
+    "difficulty": "NhanBiet",
+    "type": "multiple_choice",
+    "content": "A small _______ of children are educated at home.\n\nMark the letter A, B, C, or D to indicate the correct answer:",
+    "options": [
+      {
+        "id": "A",
+        "content": "deal"
+      },
+      {
+        "id": "B",
+        "content": "amount"
+      },
+      {
+        "id": "C",
+        "content": "many"
+      },
+      {
+        "id": "D",
+        "content": "number"
+      }
+    ],
+    "correctAnswer": "D",
+    "hints": {
+      "level1_concept": "'A number of' đi với danh từ đếm được số nhiều; 'an amount of' đi với danh từ không đếm được.",
+      "level2_formula": "Cấu trúc: a small number of + danh từ đếm được số nhiều. 'A small amount of' chỉ dùng với danh từ không đếm được.",
+      "level3_steps": "Sau chỗ trống là 'children' — danh từ đếm được số nhiều. Trong các từ 'deal', 'amount', 'many', 'number': 'deal' và 'amount' đi với danh từ không đếm được ('a great deal of', 'an amount of'), 'many' không đi sau 'a small' — cụm nào kết hợp với 'a small' và danh từ đếm được số nhiều?"
+    },
+    "explanation": "Đáp án D ('number'): 'children' đếm được nên dùng 'a small number of'. 'Amount'/'deal' dùng với danh từ không đếm được, 'many' không đi sau 'a small'.",
+    "sourceDocTitle": "Nguồn: week-15.docx (Lượng từ)"
+  },
+  {
+    "id": "Q-ENG-T09-02",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-09-luong-tu-lien-tu",
+    "topicName": "Tuần 9: Lượng từ (another, some...) & Liên từ",
+    "chapterName": "Chủ đề 3: Dạng bài đục lỗ 2 (Form tờ rơi) (Tuần 9 – 12)",
+    "difficulty": "NhanBiet",
+    "type": "multiple_choice",
+    "content": "I suppose you mix with _______ people in your job.\n\nMark the letter A, B, C, or D to indicate the correct answer:",
+    "options": [
+      {
+        "id": "A",
+        "content": "a wide variety of"
+      },
+      {
+        "id": "B",
+        "content": "a small amount of"
+      },
+      {
+        "id": "C",
+        "content": "a great deal of"
+      },
+      {
+        "id": "D",
+        "content": "a half of"
+      }
+    ],
+    "correctAnswer": "A",
+    "hints": {
+      "level1_concept": "'A wide variety of' (nhiều loại khác nhau) đi với danh từ đếm được số nhiều hoặc không đếm được.",
+      "level2_formula": "Sau 'mix with' cần một cụm chỉ nhiều loại người khác nhau; 'a small amount of' và 'a great deal of' chỉ dùng với danh từ không đếm được.",
+      "level3_steps": "Sau chỗ trống là 'people' — danh từ đếm được số nhiều, ngữ cảnh là gặp gỡ nhiều loại người khác nhau trong công việc. Trong các cụm 'a wide variety of', 'a small amount of', 'a great deal of', 'a half of': hai cụm giữa chỉ dùng với danh từ không đếm được, 'a half of' chỉ một nửa — cụm nào diễn tả 'nhiều loại' người?"
+    },
+    "explanation": "Đáp án A ('a wide variety of'): 'people' đếm được và ngữ cảnh cần ý 'nhiều loại khác nhau'. 'Amount'/'deal' dùng với danh từ không đếm được, 'a half of' chỉ một nửa.",
+    "sourceDocTitle": "Nguồn: week-15.docx (Lượng từ)"
+  },
+  {
+    "id": "Q-ENG-T09-03",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-09-luong-tu-lien-tu",
+    "topicName": "Tuần 9: Lượng từ (another, some...) & Liên từ",
+    "chapterName": "Chủ đề 3: Dạng bài đục lỗ 2 (Form tờ rơi) (Tuần 9 – 12)",
+    "difficulty": "NhanBiet",
+    "type": "multiple_choice",
+    "content": "_______ of people approve of the death sentence.\n\nMark the letter A, B, C, or D to indicate the correct answer:",
+    "options": [
+      {
+        "id": "A",
+        "content": "A great deal"
+      },
+      {
+        "id": "B",
+        "content": "A large majority"
+      },
+      {
+        "id": "C",
+        "content": "An amount"
+      },
+      {
+        "id": "D",
+        "content": "The number of"
+      }
+    ],
+    "correctAnswer": "B",
+    "hints": {
+      "level1_concept": "'A large majority of' (phần lớn) đi với danh từ đếm được số nhiều và động từ số nhiều.",
+      "level2_formula": "Cấu trúc: a large majority of + danh từ đếm được số nhiều. 'A great deal of' và 'an amount of' chỉ dùng với danh từ không đếm được.",
+      "level3_steps": "Chỗ trống đứng đầu câu, sau là 'of people' và động từ 'approve' — cần một cụm chỉ 'phần lớn mọi người'. Trong các cụm 'A great deal', 'A large majority', 'An amount', 'The number of': hai cụm giữa dùng với danh từ không đếm được, 'The number of' thường đi với động từ số ít — cụm nào chỉ phần lớn trong một nhóm người?"
+    },
+    "explanation": "Đáp án B ('A large majority'): 'people' đếm được, cần ý 'phần lớn' nên dùng 'a large majority of'. 'Deal'/'amount' dùng với danh từ không đếm được.",
+    "sourceDocTitle": "Nguồn: week-15.docx (Lượng từ)"
+  },
+  {
+    "id": "Q-ENG-T09-04",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-09-luong-tu-lien-tu",
+    "topicName": "Tuần 9: Lượng từ (another, some...) & Liên từ",
+    "chapterName": "Chủ đề 3: Dạng bài đục lỗ 2 (Form tờ rơi) (Tuần 9 – 12)",
+    "difficulty": "NhanBiet",
+    "type": "multiple_choice",
+    "content": "Oil is a very important substance because it has _______ industrial uses.\n\nMark the letter A, B, C, or D to indicate the correct answer:",
+    "options": [
+      {
+        "id": "A",
+        "content": "a small amount of"
+      },
+      {
+        "id": "B",
+        "content": "a wide range of"
+      },
+      {
+        "id": "C",
+        "content": "a minority of"
+      },
+      {
+        "id": "D",
+        "content": "a great deal of"
+      }
+    ],
+    "correctAnswer": "B",
+    "hints": {
+      "level1_concept": "'A wide range of' (nhiều loại, phạm vi rộng) đi với danh từ đếm được số nhiều.",
+      "level2_formula": "Cấu trúc: a wide range of + danh từ đếm được số nhiều. 'A great deal of' và 'a small amount of' chỉ dùng với danh từ không đếm được.",
+      "level3_steps": "Sau chỗ trống là 'industrial uses' — danh từ đếm được số nhiều, ngữ cảnh là dầu có nhiều công dụng công nghiệp khác nhau. Trong các cụm 'a small amount of', 'a wide range of', 'a minority of', 'a great deal of': hai cụm chỉ lượng không đếm được, 'a minority of' chỉ thiểu số — cụm nào diễn tả 'nhiều loại công dụng'?"
+    },
+    "explanation": "Đáp án B ('a wide range of'): 'uses' đếm được và cần ý 'phạm vi rộng, nhiều loại'. 'Amount'/'deal' dùng với danh từ không đếm được, 'minority' chỉ thiểu số.",
+    "sourceDocTitle": "Nguồn: week-15.docx (Lượng từ)"
+  },
+  {
+    "id": "Q-ENG-T09-05",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-09-luong-tu-lien-tu",
+    "topicName": "Tuần 9: Lượng từ (another, some...) & Liên từ",
+    "chapterName": "Chủ đề 3: Dạng bài đục lỗ 2 (Form tờ rơi) (Tuần 9 – 12)",
+    "difficulty": "NhanBiet",
+    "type": "multiple_choice",
+    "content": "_______ effort has gone into making the software reliable.\n\nMark the letter A, B, C, or D to indicate the correct answer:",
+    "options": [
+      {
+        "id": "A",
+        "content": "Many"
+      },
+      {
+        "id": "B",
+        "content": "A great many"
+      },
+      {
+        "id": "C",
+        "content": "A wide range of"
+      },
+      {
+        "id": "D",
+        "content": "A great deal of"
+      }
+    ],
+    "correctAnswer": "D",
+    "hints": {
+      "level1_concept": "'A great deal of' (rất nhiều) đi với danh từ không đếm được.",
+      "level2_formula": "Cấu trúc: a great deal of + danh từ không đếm được. 'Many' và 'a great many' chỉ dùng với danh từ đếm được.",
+      "level3_steps": "Sau chỗ trống là 'effort' — danh từ không đếm được, ngữ cảnh là đã bỏ rất nhiều công sức. Trong các từ 'Many', 'A great many', 'A wide range of', 'A great deal of': hai lựa chọn đầu dùng với danh từ đếm được, 'a wide range of' diễn tả nhiều loại chứ không phải số lượng lớn — cụm nào đi với danh từ không đếm được và chỉ số lượng lớn?"
+    },
+    "explanation": "Đáp án D ('A great deal of'): 'effort' không đếm được nên dùng 'a great deal of'. 'Many'/'a great many' chỉ dùng với danh từ đếm được.",
+    "sourceDocTitle": "Nguồn: week-15.docx (Lượng từ)"
+  },
+  {
+    "id": "Q-ENG-T09-06",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-09-luong-tu-lien-tu",
+    "topicName": "Tuần 9: Lượng từ (another, some...) & Liên từ",
+    "chapterName": "Chủ đề 3: Dạng bài đục lỗ 2 (Form tờ rơi) (Tuần 9 – 12)",
+    "difficulty": "NhanBiet",
+    "type": "multiple_choice",
+    "content": "You have _______ freedom to explore new techniques.\n\nMark the letter A, B, C, or D to indicate the correct answer:",
+    "options": [
+      {
+        "id": "A",
+        "content": "a wide range of"
+      },
+      {
+        "id": "B",
+        "content": "a large number of"
+      },
+      {
+        "id": "C",
+        "content": "a certain amount of"
+      },
+      {
+        "id": "D",
+        "content": "a great deal"
+      }
+    ],
+    "correctAnswer": "C",
+    "hints": {
+      "level1_concept": "'A certain amount of' (một lượng nhất định) đi với danh từ không đếm được.",
+      "level2_formula": "Cấu trúc: a certain amount of + danh từ không đếm được. 'A large number of' chỉ dùng với danh từ đếm được số nhiều; 'a great deal' thiếu 'of' nên không đứng trước danh từ.",
+      "level3_steps": "Sau chỗ trống là 'freedom' — danh từ không đếm được, ngữ cảnh là có một mức độ tự do nhất định. Trong các cụm 'a wide range of', 'a large number of', 'a certain amount of', 'a great deal': cụm chỉ số lượng đếm được và cụm chỉ nhiều loại không hợp với 'freedom', cụm cuối thiếu 'of' — cụm nào vừa đi với danh từ không đếm được vừa chỉ 'một lượng nhất định'?"
+    },
+    "explanation": "Đáp án C ('a certain amount of'): 'freedom' không đếm được nên dùng 'amount of'. 'Number of' chỉ dùng với danh từ đếm được, 'a great deal' thiếu 'of'.",
+    "sourceDocTitle": "Nguồn: week-15.docx (Lượng từ)"
+  },
+  {
+    "id": "Q-ENG-T09-07",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-09-luong-tu-lien-tu",
+    "topicName": "Tuần 9: Lượng từ (another, some...) & Liên từ",
+    "chapterName": "Chủ đề 3: Dạng bài đục lỗ 2 (Form tờ rơi) (Tuần 9 – 12)",
+    "difficulty": "NhanBiet",
+    "type": "multiple_choice",
+    "content": "You’ve met Linda, but I have _______ sister who you haven’t met, called Margaret.\n\nMark the letter A, B, C, or D to indicate the correct answer:",
+    "options": [
+      {
+        "id": "A",
+        "content": "another"
+      },
+      {
+        "id": "B",
+        "content": "other"
+      },
+      {
+        "id": "C",
+        "content": "others"
+      },
+      {
+        "id": "D",
+        "content": "the other"
+      }
+    ],
+    "correctAnswer": "A",
+    "hints": {
+      "level1_concept": "'Another' + danh từ đếm được số ít (một... khác nữa).",
+      "level2_formula": "Cấu trúc: another + danh từ số ít. 'Other' phải đi với danh từ số nhiều hoặc không đếm được; 'others' và 'the other' là đại từ, không đứng trước danh từ.",
+      "level3_steps": "Sau chỗ trống là danh từ số ít 'sister' — cần một từ chỉ 'một người chị/em gái khác'. Trong các từ 'another', 'other', 'others', 'the other': 'other' đi với danh từ số nhiều, 'others' là đại từ đứng một mình, 'the other' chỉ cái còn lại trong hai cái — từ nào đi trước danh từ số ít để chỉ thêm một người khác?"
+    },
+    "explanation": "Đáp án A ('another'): 'another + danh từ số ít' (một người chị/em khác). 'Other' đi với danh từ số nhiều, 'others' là đại từ, 'the other' chỉ cái còn lại trong hai cái.",
+    "sourceDocTitle": "Nguồn: week-15.docx (Lượng từ)"
+  },
+  {
+    "id": "Q-ENG-T09-08",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-09-luong-tu-lien-tu",
+    "topicName": "Tuần 9: Lượng từ (another, some...) & Liên từ",
+    "chapterName": "Chủ đề 3: Dạng bài đục lỗ 2 (Form tờ rơi) (Tuần 9 – 12)",
+    "difficulty": "NhanBiet",
+    "type": "multiple_choice",
+    "content": "Do you want to exchange this book for _______ or do you want your money back?\n\nMark the letter A, B, C, or D to indicate the correct answer:",
+    "options": [
+      {
+        "id": "A",
+        "content": "another"
+      },
+      {
+        "id": "B",
+        "content": "other"
+      },
+      {
+        "id": "C",
+        "content": "others"
+      },
+      {
+        "id": "D",
+        "content": "the other"
+      }
+    ],
+    "correctAnswer": "A",
+    "hints": {
+      "level1_concept": "'Another' còn dùng như đại từ, thay cho 'another + danh từ số ít' đã nhắc đến.",
+      "level2_formula": "Sau 'for' ở đây cần một đại từ chỉ 'một cuốn sách khác' (đổi lấy cuốn khác); 'other' không đứng một mình làm tân ngữ.",
+      "level3_steps": "Sau 'for' cần một từ đứng một mình làm tân ngữ, ý là 'đổi lấy một cuốn khác'. Trong các từ 'another', 'other', 'others', 'the other': 'other' phải đi kèm danh từ, 'others' chỉ số nhiều, 'the other' chỉ cái còn lại trong hai cái — từ nào vừa đứng một mình vừa chỉ một cuốn sách khác (không xác định)?"
+    },
+    "explanation": "Đáp án A ('another'): 'another' làm đại từ chỉ một cuốn sách khác. 'Other' cần danh từ đi kèm, 'others' chỉ số nhiều, 'the other' chỉ cái còn lại trong hai cái.",
+    "sourceDocTitle": "Nguồn: week-15.docx (Lượng từ)"
+  },
+  {
+    "id": "Q-ENG-T09-09",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-09-luong-tu-lien-tu",
+    "topicName": "Tuần 9: Lượng từ (another, some...) & Liên từ",
+    "chapterName": "Chủ đề 3: Dạng bài đục lỗ 2 (Form tờ rơi) (Tuần 9 – 12)",
+    "difficulty": "NhanBiet",
+    "type": "multiple_choice",
+    "content": "For _______ £50 you can buy the model with a touchscreen.\n\nMark the letter A, B, C, or D to indicate the correct answer:",
+    "options": [
+      {
+        "id": "A",
+        "content": "other"
+      },
+      {
+        "id": "B",
+        "content": "another"
+      },
+      {
+        "id": "C",
+        "content": "others"
+      },
+      {
+        "id": "D",
+        "content": "the other"
+      }
+    ],
+    "correctAnswer": "B",
+    "hints": {
+      "level1_concept": "'Another' + số đếm + danh từ số nhiều (thêm ... nữa).",
+      "level2_formula": "Cấu trúc: another + số từ (fifty, two...) + danh từ số nhiều — dùng khi nói thêm một số lượng nữa.",
+      "level3_steps": "Sau chỗ trống là số đếm '£50' — cần một từ chỉ 'thêm 50 bảng nữa'. Trong các từ 'other', 'another', 'others', 'the other': 'other' không đi với số đếm theo cách này, 'others' là đại từ số nhiều, 'the other' chỉ cái còn lại trong hai cái — từ nào đi trước số đếm + danh từ để chỉ thêm một lượng nữa?"
+    },
+    "explanation": "Đáp án B ('another'): 'another + £50' = thêm 50 bảng nữa. 'Other' không dùng với số đếm như vậy, 'others' là đại từ, 'the other' chỉ cái còn lại trong hai cái.",
+    "sourceDocTitle": "Nguồn: week-15.docx (Lượng từ)"
+  },
+  {
+    "id": "Q-ENG-T09-10",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-09-luong-tu-lien-tu",
+    "topicName": "Tuần 9: Lượng từ (another, some...) & Liên từ",
+    "chapterName": "Chủ đề 3: Dạng bài đục lỗ 2 (Form tờ rơi) (Tuần 9 – 12)",
+    "difficulty": "NhanBiet",
+    "type": "multiple_choice",
+    "content": "She's finished with that boyfriend and found herself _______.\n\nMark the letter A, B, C, or D to indicate the correct answer:",
+    "options": [
+      {
+        "id": "A",
+        "content": "other one"
+      },
+      {
+        "id": "B",
+        "content": "the other one"
+      },
+      {
+        "id": "C",
+        "content": "another one"
+      },
+      {
+        "id": "D",
+        "content": "the others one"
+      }
+    ],
+    "correctAnswer": "C",
+    "hints": {
+      "level1_concept": "'Another one' = một cái khác nữa (one thay cho danh từ số ít đã nhắc đến).",
+      "level2_formula": "Sau 'found herself' cần tân ngữ chỉ 'một người bạn trai khác'; 'one' thay cho 'boyfriend'.",
+      "level3_steps": "Chỗ trống là tân ngữ sau 'found herself', ý là 'tìm được một anh khác'. Trong các cụm 'other one', 'the other one', 'another one', 'the others one': 'other one' sai vì 'other' không đi với 'one' theo cách này, 'the other one' chỉ người còn lại trong hai người, 'the others one' sai ngữ pháp — cụm nào chỉ 'một người khác nữa' (không xác định)?"
+    },
+    "explanation": "Đáp án C ('another one'): 'another one' = một người khác nữa. 'The other one' chỉ người còn lại trong hai người, 'other one' và 'the others one' sai ngữ pháp.",
+    "sourceDocTitle": "Nguồn: week-15.docx (Lượng từ)"
+  },
+  {
+    "id": "Q-ENG-T09-11",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-09-luong-tu-lien-tu",
+    "topicName": "Tuần 9: Lượng từ (another, some...) & Liên từ",
+    "chapterName": "Chủ đề 3: Dạng bài đục lỗ 2 (Form tờ rơi) (Tuần 9 – 12)",
+    "difficulty": "NhanBiet",
+    "type": "multiple_choice",
+    "content": "The plan has been opposed by schools and _______ local organizations.\n\nMark the letter A, B, C, or D to indicate the correct answer:",
+    "options": [
+      {
+        "id": "A",
+        "content": "another"
+      },
+      {
+        "id": "B",
+        "content": "the other"
+      },
+      {
+        "id": "C",
+        "content": "other"
+      },
+      {
+        "id": "D",
+        "content": "others"
+      }
+    ],
+    "correctAnswer": "C",
+    "hints": {
+      "level1_concept": "'Other' + danh từ số nhiều (những... khác).",
+      "level2_formula": "Cấu trúc: other + danh từ số nhiều. 'Others' là đại từ nên không đứng trước danh từ; 'another' đi với danh từ số ít.",
+      "level3_steps": "Sau chỗ trống là danh từ số nhiều 'local organizations' — cần một từ chỉ 'các tổ chức khác'. Trong các từ 'another', 'the other', 'other', 'others': 'another' đi với danh từ số ít, 'the other' chỉ cái còn lại trong hai cái, 'others' là đại từ không đứng trước danh từ — từ nào đi trước danh từ số nhiều để chỉ 'khác'?"
+    },
+    "explanation": "Đáp án C ('other'): 'other + danh từ số nhiều' (các tổ chức khác). 'Another' đi với danh từ số ít, 'others' là đại từ, 'the other' chỉ cái còn lại trong hai cái.",
+    "sourceDocTitle": "Nguồn: week-15.docx (Lượng từ)"
+  },
+  {
+    "id": "Q-ENG-T09-12",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-09-luong-tu-lien-tu",
+    "topicName": "Tuần 9: Lượng từ (another, some...) & Liên từ",
+    "chapterName": "Chủ đề 3: Dạng bài đục lỗ 2 (Form tờ rơi) (Tuần 9 – 12)",
+    "difficulty": "NhanBiet",
+    "type": "multiple_choice",
+    "content": "There is no _______ work available at the moment.\n\nMark the letter A, B, C, or D to indicate the correct answer:",
+    "options": [
+      {
+        "id": "A",
+        "content": "another"
+      },
+      {
+        "id": "B",
+        "content": "the other"
+      },
+      {
+        "id": "C",
+        "content": "other"
+      },
+      {
+        "id": "D",
+        "content": "others"
+      }
+    ],
+    "correctAnswer": "C",
+    "hints": {
+      "level1_concept": "'Other' + danh từ không đếm được (công việc khác, thêm nữa).",
+      "level2_formula": "Sau 'no' cần 'other + work' (không còn công việc nào khác); 'another' chỉ đi với danh từ đếm được số ít.",
+      "level3_steps": "Sau chỗ trống là 'work' — danh từ không đếm được, trước đó có 'no'. Trong các từ 'another', 'the other', 'other', 'others': 'another' chỉ đi với danh từ đếm được số ít, 'the other' chỉ cái còn lại trong hai cái, 'others' là đại từ — từ nào đi với danh từ không đếm được để chỉ 'khác'?"
+    },
+    "explanation": "Đáp án C ('other'): 'other + danh từ không đếm được' (no other work = không còn công việc nào khác). 'Another' chỉ đi với danh từ đếm được số ít, 'others' là đại từ.",
+    "sourceDocTitle": "Nguồn: week-15.docx (Lượng từ)"
+  },
+  {
+    "id": "Q-ENG-T09-13",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-09-luong-tu-lien-tu",
+    "topicName": "Tuần 9: Lượng từ (another, some...) & Liên từ",
+    "chapterName": "Chủ đề 3: Dạng bài đục lỗ 2 (Form tờ rơi) (Tuần 9 – 12)",
+    "difficulty": "NhanBiet",
+    "type": "multiple_choice",
+    "content": "We don’t need those books, we need _______.\n\nMark the letter A, B, C, or D to indicate the correct answer:",
+    "options": [
+      {
+        "id": "A",
+        "content": "other ones"
+      },
+      {
+        "id": "B",
+        "content": "another one"
+      },
+      {
+        "id": "C",
+        "content": "the others one"
+      },
+      {
+        "id": "D",
+        "content": "the other ones"
+      }
+    ],
+    "correctAnswer": "A",
+    "hints": {
+      "level1_concept": "'Other ones' = những cái khác (ones thay cho danh từ số nhiều đã nhắc đến).",
+      "level2_formula": "Sau 'need' cần tân ngữ số nhiều chỉ 'những cuốn sách khác'; 'other' + 'ones' thay cho danh từ số nhiều.",
+      "level3_steps": "Chỗ trống là tân ngữ sau 'need', ý là 'cần những cuốn khác' (số nhiều). Trong các cụm 'other ones', 'another one', 'the others one', 'the other ones': 'another one' chỉ một cái, 'the others one' sai ngữ pháp, 'the other ones' chỉ những cái còn lại đã xác định — cụm nào chỉ 'những cái khác' (số nhiều, không xác định)?"
+    },
+    "explanation": "Đáp án A ('other ones'): 'other ones' = những cuốn khác (số nhiều, chưa xác định). 'Another one' chỉ một cái, 'the other ones' chỉ những cái còn lại đã xác định, 'the others one' sai ngữ pháp.",
+    "sourceDocTitle": "Nguồn: week-15.docx (Lượng từ)"
+  },
+  {
+    "id": "Q-ENG-T09-14",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-09-luong-tu-lien-tu",
+    "topicName": "Tuần 9: Lượng từ (another, some...) & Liên từ",
+    "chapterName": "Chủ đề 3: Dạng bài đục lỗ 2 (Form tờ rơi) (Tuần 9 – 12)",
+    "difficulty": "NhanBiet",
+    "type": "multiple_choice",
+    "content": "Some people prefer a vegetarian diet, while _______ prefer a meat-based diet.\n\nMark the letter A, B, C, or D to indicate the correct answer:",
+    "options": [
+      {
+        "id": "A",
+        "content": "another"
+      },
+      {
+        "id": "B",
+        "content": "other"
+      },
+      {
+        "id": "C",
+        "content": "others"
+      },
+      {
+        "id": "D",
+        "content": "the other"
+      }
+    ],
+    "correctAnswer": "C",
+    "hints": {
+      "level1_concept": "'Others' là đại từ số nhiều, đứng một mình làm chủ ngữ (những người khác).",
+      "level2_formula": "Sau 'while' cần chủ ngữ số nhiều chỉ 'những người khác'; 'other' không đứng một mình làm chủ ngữ, 'another' chỉ một người.",
+      "level3_steps": "Chỗ trống là chủ ngữ của 'prefer', ý là 'trong khi những người khác thích ăn thịt'. Trong các từ 'another', 'other', 'others', 'the other': 'another' chỉ một người, 'other' phải đi kèm danh từ, 'the other' chỉ người còn lại trong hai người — từ nào đứng một mình làm chủ ngữ số nhiều chỉ 'những người khác'?"
+    },
+    "explanation": "Đáp án C ('others'): 'others' là đại từ số nhiều làm chủ ngữ. 'Another' chỉ một người, 'other' cần danh từ đi kèm, 'the other' chỉ người còn lại trong hai người.",
+    "sourceDocTitle": "Nguồn: week-15.docx (Lượng từ)"
+  },
+  {
+    "id": "Q-ENG-T09-15",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-09-luong-tu-lien-tu",
+    "topicName": "Tuần 9: Lượng từ (another, some...) & Liên từ",
+    "chapterName": "Chủ đề 3: Dạng bài đục lỗ 2 (Form tờ rơi) (Tuần 9 – 12)",
+    "difficulty": "NhanBiet",
+    "type": "multiple_choice",
+    "content": "I don’t like these postcards. Let’s ask for _______.\n\nMark the letter A, B, C, or D to indicate the correct answer:",
+    "options": [
+      {
+        "id": "A",
+        "content": "another"
+      },
+      {
+        "id": "B",
+        "content": "other"
+      },
+      {
+        "id": "C",
+        "content": "others"
+      },
+      {
+        "id": "D",
+        "content": "the other"
+      }
+    ],
+    "correctAnswer": "C",
+    "hints": {
+      "level1_concept": "'Others' là đại từ, dùng khi không có danh từ đi kèm (những tấm khác).",
+      "level2_formula": "Sau 'ask for' cần tân ngữ là đại từ số nhiều chỉ 'những tấm bưu thiếp khác'.",
+      "level3_steps": "Chỗ trống là tân ngữ sau 'ask for', ý là 'xin những tấm khác' (số nhiều, không nhắc lại 'postcards'). Trong các từ 'another', 'other', 'others', 'the other': 'another' chỉ một cái, 'other' phải đi kèm danh từ, 'the other' chỉ cái còn lại trong hai cái — từ nào đứng một mình làm tân ngữ số nhiều?"
+    },
+    "explanation": "Đáp án C ('others'): 'others' là đại từ số nhiều (những tấm khác). 'Another' chỉ một cái, 'other' cần danh từ đi kèm, 'the other' chỉ cái còn lại trong hai cái.",
+    "sourceDocTitle": "Nguồn: week-15.docx (Lượng từ)"
+  },
+  {
+    "id": "Q-ENG-T09-16",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-09-luong-tu-lien-tu",
+    "topicName": "Tuần 9: Lượng từ (another, some...) & Liên từ",
+    "chapterName": "Chủ đề 3: Dạng bài đục lỗ 2 (Form tờ rơi) (Tuần 9 – 12)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "Read the following passage and mark the letter A, B, C, or D to indicate the correct option that best fits blank (1):\n\nAre you looking for a(n) (1) _____ of job opportunities in a dynamic and fast-growing company? We are hiring a large (2) _____ of passionate and talented individuals to join our team!",
+    "options": [
+      {
+        "id": "A",
+        "content": "many"
+      },
+      {
+        "id": "B",
+        "content": "much"
+      },
+      {
+        "id": "C",
+        "content": "number"
+      },
+      {
+        "id": "D",
+        "content": "amount"
+      }
+    ],
+    "correctAnswer": "C",
+    "hints": {
+      "level1_concept": "'A number of' đi với danh từ đếm được số nhiều (nhiều...).",
+      "level2_formula": "Cấu trúc: a(n) number of + danh từ đếm được số nhiều. 'Much' và 'amount' chỉ dùng với danh từ không đếm được.",
+      "level3_steps": "Sau chỗ trống là 'of job opportunities' — danh từ đếm được số nhiều, trước đó có 'a(n)'. Trong các từ 'many', 'much', 'number', 'amount': 'many' không đứng sau 'a(n)', 'much' và 'amount' đi với danh từ không đếm được — từ nào kết hợp với 'a(n)... of' và danh từ đếm được?"
+    },
+    "explanation": "Đáp án C ('number'): 'a number of job opportunities' (nhiều cơ hội việc làm). 'Much'/'amount' dùng với danh từ không đếm được, 'many' không đi sau mạo từ 'a(n)'.",
+    "sourceDocTitle": "Nguồn: week-15.docx (Lượng từ)"
+  },
+  {
+    "id": "Q-ENG-T09-17",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-09-luong-tu-lien-tu",
+    "topicName": "Tuần 9: Lượng từ (another, some...) & Liên từ",
+    "chapterName": "Chủ đề 3: Dạng bài đục lỗ 2 (Form tờ rơi) (Tuần 9 – 12)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "Read the following passage and mark the letter A, B, C, or D to indicate the correct option that best fits blank (2):\n\nAre you looking for a(n) (1) _____ of job opportunities in a dynamic and fast-growing company? We are hiring a large (2) _____ of passionate and talented individuals to join our team!",
+    "options": [
+      {
+        "id": "A",
+        "content": "plenty"
+      },
+      {
+        "id": "B",
+        "content": "deal"
+      },
+      {
+        "id": "C",
+        "content": "range"
+      },
+      {
+        "id": "D",
+        "content": "number"
+      }
+    ],
+    "correctAnswer": "D",
+    "hints": {
+      "level1_concept": "'A large number of' (một số lượng lớn) đi với danh từ đếm được số nhiều.",
+      "level2_formula": "Cấu trúc: a large number of + danh từ đếm được số nhiều. 'Plenty' thường đứng một mình hoặc với 'of' nhưng không đi sau 'a large'; 'deal' và 'range' không kết hợp với 'large' theo nghĩa này.",
+      "level3_steps": "Sau chỗ trống là 'of passionate and talented individuals' — danh từ đếm được số nhiều, trước đó có 'a large'. Trong các từ 'plenty', 'deal', 'range', 'number': 'plenty' không đi sau 'a large', 'a large deal of' không phải cụm cố định, 'a large range of' chỉ phạm vi rộng chứ không phải số lượng người — từ nào kết hợp với 'a large... of' để chỉ số lượng lớn người?"
+    },
+    "explanation": "Đáp án D ('number'): 'a large number of individuals' (một số lượng lớn cá nhân). 'Plenty' không đi sau 'a large', 'deal' không kết hợp với 'large', 'range' chỉ phạm vi.",
+    "sourceDocTitle": "Nguồn: week-15.docx (Lượng từ)"
+  },
+  {
+    "id": "Q-ENG-T09-18",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-09-luong-tu-lien-tu",
+    "topicName": "Tuần 9: Lượng từ (another, some...) & Liên từ",
+    "chapterName": "Chủ đề 3: Dạng bài đục lỗ 2 (Form tờ rơi) (Tuần 9 – 12)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "Read the following passage and mark the letter A, B, C, or D to indicate the correct option that best fits blank (3):\n\nWe offer a great (3) _____ of professional development, competitive salaries, and a vast (4) _____ of benefits, including health insurance and paid leave. Whether you have a considerable (5) _____ of experience or are just starting your career, we have a good (6) _____ positions waiting for you.",
+    "options": [
+      {
+        "id": "A",
+        "content": "host"
+      },
+      {
+        "id": "B",
+        "content": "array"
+      },
+      {
+        "id": "C",
+        "content": "myriad"
+      },
+      {
+        "id": "D",
+        "content": "wealth"
+      }
+    ],
+    "correctAnswer": "D",
+    "hints": {
+      "level1_concept": "'A great wealth of' (sự phong phú, dồi dào) đi với danh từ không đếm được hoặc trừu tượng.",
+      "level2_formula": "Cấu trúc: a great wealth of + danh từ trừu tượng. 'Host', 'array', 'myriad' thường đi với danh từ đếm được số nhiều.",
+      "level3_steps": "Sau chỗ trống là 'of professional development' — danh từ trừu tượng, trước đó có 'a great'. Trong các từ 'host', 'array', 'myriad', 'wealth': 'host' và 'array' thường đi với danh từ đếm được số nhiều, 'myriad' cũng vậy — từ nào kết hợp với 'a great... of' để chỉ sự dồi dào về phát triển chuyên môn?"
+    },
+    "explanation": "Đáp án D ('wealth'): 'a great wealth of professional development' (sự phát triển chuyên môn phong phú). 'Host'/'array'/'myriad' thường đi với danh từ đếm được số nhiều.",
+    "sourceDocTitle": "Nguồn: week-15.docx (Lượng từ)"
+  },
+  {
+    "id": "Q-ENG-T09-19",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-09-luong-tu-lien-tu",
+    "topicName": "Tuần 9: Lượng từ (another, some...) & Liên từ",
+    "chapterName": "Chủ đề 3: Dạng bài đục lỗ 2 (Form tờ rơi) (Tuần 9 – 12)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "Read the following passage and mark the letter A, B, C, or D to indicate the correct option that best fits blank (4):\n\nWe offer a great (3) _____ of professional development, competitive salaries, and a vast (4) _____ of benefits, including health insurance and paid leave. Whether you have a considerable (5) _____ of experience or are just starting your career, we have a good (6) _____ positions waiting for you.",
+    "options": [
+      {
+        "id": "A",
+        "content": "number"
+      },
+      {
+        "id": "B",
+        "content": "multitude"
+      },
+      {
+        "id": "C",
+        "content": "lot"
+      },
+      {
+        "id": "D",
+        "content": "volume"
+      }
+    ],
+    "correctAnswer": "A",
+    "hints": {
+      "level1_concept": "'A vast number of' (số lượng rất lớn) đi với danh từ đếm được số nhiều.",
+      "level2_formula": "Cấu trúc: a vast number of + danh từ đếm được số nhiều. 'Multitude' đi với 'a multitude of', 'lot' đi với 'a lot of', 'volume' chỉ khối lượng.",
+      "level3_steps": "Sau chỗ trống là 'of benefits' — danh từ đếm được số nhiều, trước đó có 'a vast'. Trong các từ 'number', 'multitude', 'lot', 'volume': 'multitude' thường đi với 'a multitude of' (không có 'vast'), 'lot' cần 'a lot of', 'volume' chỉ khối lượng — từ nào kết hợp với 'a vast... of' để chỉ số lượng lớn?"
+    },
+    "explanation": "Đáp án A ('number'): 'a vast number of benefits' (rất nhiều phúc lợi). 'Multitude' đi với 'a multitude of', 'lot' đi với 'a lot of', 'volume' chỉ khối lượng.",
+    "sourceDocTitle": "Nguồn: week-15.docx (Lượng từ)"
+  },
+  {
+    "id": "Q-ENG-T09-20",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-09-luong-tu-lien-tu",
+    "topicName": "Tuần 9: Lượng từ (another, some...) & Liên từ",
+    "chapterName": "Chủ đề 3: Dạng bài đục lỗ 2 (Form tờ rơi) (Tuần 9 – 12)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "Read the following passage and mark the letter A, B, C, or D to indicate the correct option that best fits blank (5):\n\nWe offer a great (3) _____ of professional development, competitive salaries, and a vast (4) _____ of benefits, including health insurance and paid leave. Whether you have a considerable (5) _____ of experience or are just starting your career, we have a good (6) _____ positions waiting for you.",
+    "options": [
+      {
+        "id": "A",
+        "content": "much"
+      },
+      {
+        "id": "B",
+        "content": "amount"
+      },
+      {
+        "id": "C",
+        "content": "abundance"
+      },
+      {
+        "id": "D",
+        "content": "majority"
+      }
+    ],
+    "correctAnswer": "B",
+    "hints": {
+      "level1_concept": "'A considerable amount of' (một lượng đáng kể) đi với danh từ không đếm được.",
+      "level2_formula": "Cấu trúc: a considerable amount of + danh từ không đếm được. 'Much' không đứng sau 'a considerable'; 'abundance' đi với 'an abundance of', 'majority' chỉ phần lớn trong một nhóm.",
+      "level3_steps": "Sau chỗ trống là 'of experience' — danh từ không đếm được, trước đó có 'a considerable'. Trong các từ 'much', 'amount', 'abundance', 'majority': 'much' không đi sau 'a considerable', 'abundance' đi với 'an abundance of', 'majority' chỉ phần lớn trong một nhóm — từ nào kết hợp với 'a considerable... of' và danh từ không đếm được?"
+    },
+    "explanation": "Đáp án B ('amount'): 'a considerable amount of experience' (lượng kinh nghiệm đáng kể). 'Much' không đi sau 'a considerable', 'abundance' đi với 'an abundance of', 'majority' chỉ phần lớn.",
+    "sourceDocTitle": "Nguồn: week-15.docx (Lượng từ)"
+  },
+  {
+    "id": "Q-ENG-T09-21",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-09-luong-tu-lien-tu",
+    "topicName": "Tuần 9: Lượng từ (another, some...) & Liên từ",
+    "chapterName": "Chủ đề 3: Dạng bài đục lỗ 2 (Form tờ rơi) (Tuần 9 – 12)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "Read the following passage and mark the letter A, B, C, or D to indicate the correct option that best fits blank (6):\n\nWe offer a great (3) _____ of professional development, competitive salaries, and a vast (4) _____ of benefits, including health insurance and paid leave. Whether you have a considerable (5) _____ of experience or are just starting your career, we have a good (6) _____ positions waiting for you.",
+    "options": [
+      {
+        "id": "A",
+        "content": "many"
+      },
+      {
+        "id": "B",
+        "content": "much"
+      },
+      {
+        "id": "C",
+        "content": "few"
+      },
+      {
+        "id": "D",
+        "content": "little"
+      }
+    ],
+    "correctAnswer": "A",
+    "hints": {
+      "level1_concept": "'A good many' (khá nhiều) đi với danh từ đếm được số nhiều.",
+      "level2_formula": "Cấu trúc: a good many + danh từ đếm được số nhiều. 'Much' và 'little' đi với danh từ không đếm được, 'few' chỉ số lượng ít.",
+      "level3_steps": "Sau chỗ trống là 'positions' — danh từ đếm được số nhiều, trước đó có 'a good'. Trong các từ 'many', 'much', 'few', 'little': 'much' và 'little' đi với danh từ không đếm được, 'few' chỉ số lượng ít — từ nào kết hợp với 'a good...' để chỉ khá nhiều vị trí đang chờ?"
+    },
+    "explanation": "Đáp án A ('many'): 'a good many positions' (khá nhiều vị trí). 'Much'/'little' dùng với danh từ không đếm được, 'few' chỉ số lượng ít.",
+    "sourceDocTitle": "Nguồn: week-15.docx (Lượng từ)"
+  },
+  {
+    "id": "Q-ENG-T09-22",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-09-luong-tu-lien-tu",
+    "topicName": "Tuần 9: Lượng từ (another, some...) & Liên từ",
+    "chapterName": "Chủ đề 3: Dạng bài đục lỗ 2 (Form tờ rơi) (Tuần 9 – 12)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "Read the following passage and mark the letter A, B, C, or D to indicate the correct option that best fits blank (7):\n\nLooking for fun? There are quite (7) _____ entertainment choices for everyone!",
+    "options": [
+      {
+        "id": "A",
+        "content": "a bit"
+      },
+      {
+        "id": "B",
+        "content": "a few"
+      },
+      {
+        "id": "C",
+        "content": "a lot"
+      },
+      {
+        "id": "D",
+        "content": "host"
+      }
+    ],
+    "correctAnswer": "B",
+    "hints": {
+      "level1_concept": "'Quite a few' (khá nhiều) đi với danh từ đếm được số nhiều; 'a few' = một vài, 'few' = rất ít (mang nghĩa phủ định).",
+      "level2_formula": "Cấu trúc: quite a few + danh từ đếm được số nhiều. 'A bit' đi với danh từ không đếm được, 'a lot' không đi sau 'quite' theo cách này, 'host' cần 'a host of'.",
+      "level3_steps": "Sau chỗ trống là 'entertainment choices' — danh từ đếm được số nhiều, trước đó có 'quite'. Trong các cụm 'a bit', 'a few', 'a lot', 'host': 'a bit' đi với danh từ không đếm được, 'a lot' thường không đi sau 'quite', 'host' cần 'a host of' — cụm nào kết hợp với 'quite' và danh từ đếm được để chỉ khá nhiều lựa chọn?"
+    },
+    "explanation": "Đáp án B ('a few'): 'quite a few entertainment choices' (khá nhiều lựa chọn giải trí). 'A bit' dùng với danh từ không đếm được, 'a lot' không đi sau 'quite', 'host' cần 'a host of'.",
+    "sourceDocTitle": "Nguồn: week-15.docx (Lượng từ)"
+  },
+  {
+    "id": "Q-ENG-T09-23",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-09-luong-tu-lien-tu",
+    "topicName": "Tuần 9: Lượng từ (another, some...) & Liên từ",
+    "chapterName": "Chủ đề 3: Dạng bài đục lỗ 2 (Form tờ rơi) (Tuần 9 – 12)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "Read the following passage and mark the letter A, B, C, or D to indicate the correct option that best fits blank (8):\n\n🎬 Cinemas & Theaters: Enjoy the latest movies or live performances. (8) _____ cinemas offer discounts on weekdays!\n🎤 Live Music & Clubs: Dance the night away or enjoy acoustic sessions. If you need (9) _____ reason to go out, special events happen every weekend!\n🎨 Museums & Art Galleries: Discover creativity! Few places offer free entry, but (10) _____ have student discounts.\n🌄 Outdoor Adventures: Theme parks and escape rooms bring excitement! (11) _____ experience is unique.",
+    "options": [
+      {
+        "id": "A",
+        "content": "Some"
+      },
+      {
+        "id": "B",
+        "content": "Every"
+      },
+      {
+        "id": "C",
+        "content": "Few"
+      },
+      {
+        "id": "D",
+        "content": "Much"
+      }
+    ],
+    "correctAnswer": "A",
+    "hints": {
+      "level1_concept": "'Some' dùng trong câu khẳng định với danh từ đếm được số nhiều (một số).",
+      "level2_formula": "Cấu trúc: some + danh từ số nhiều. 'Every' cần danh từ số ít, 'few' mang nghĩa phủ định (rất ít), 'much' dùng với danh từ không đếm được.",
+      "level3_steps": "Chỗ trống đứng đầu câu, sau là 'cinemas' — danh từ đếm được số nhiều, câu khẳng định nói một số rạp chiếu phim giảm giá. Trong các từ 'Some', 'Every', 'Few', 'Much': 'Every' đi với danh từ số ít, 'Few' mang nghĩa 'rất ít, hầu như không', 'Much' đi với danh từ không đếm được — từ nào chỉ 'một số' trong câu khẳng định?"
+    },
+    "explanation": "Đáp án A ('Some'): 'Some cinemas offer discounts' (một số rạp chiếu phim giảm giá). 'Every' đi với danh từ số ít, 'few' mang nghĩa phủ định, 'much' dùng với danh từ không đếm được.",
+    "sourceDocTitle": "Nguồn: week-15.docx (Lượng từ)"
+  },
+  {
+    "id": "Q-ENG-T09-24",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-09-luong-tu-lien-tu",
+    "topicName": "Tuần 9: Lượng từ (another, some...) & Liên từ",
+    "chapterName": "Chủ đề 3: Dạng bài đục lỗ 2 (Form tờ rơi) (Tuần 9 – 12)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "Read the following passage and mark the letter A, B, C, or D to indicate the correct option that best fits blank (9):\n\n🎬 Cinemas & Theaters: Enjoy the latest movies or live performances. (8) _____ cinemas offer discounts on weekdays!\n🎤 Live Music & Clubs: Dance the night away or enjoy acoustic sessions. If you need (9) _____ reason to go out, special events happen every weekend!\n🎨 Museums & Art Galleries: Discover creativity! Few places offer free entry, but (10) _____ have student discounts.\n🌄 Outdoor Adventures: Theme parks and escape rooms bring excitement! (11) _____ experience is unique.",
+    "options": [
+      {
+        "id": "A",
+        "content": "other"
+      },
+      {
+        "id": "B",
+        "content": "others"
+      },
+      {
+        "id": "C",
+        "content": "another"
+      },
+      {
+        "id": "D",
+        "content": "the other"
+      }
+    ],
+    "correctAnswer": "C",
+    "hints": {
+      "level1_concept": "'Another' + danh từ đếm được số ít (một... khác nữa).",
+      "level2_formula": "Cấu trúc: another + danh từ số ít. 'Other' đi với danh từ số nhiều, 'others' là đại từ, 'the other' chỉ cái còn lại trong hai cái.",
+      "level3_steps": "Sau chỗ trống là danh từ số ít 'reason' — cần một từ chỉ 'một lý do khác'. Trong các từ 'other', 'others', 'another', 'the other': 'other' đi với danh từ số nhiều hoặc không đếm được, 'others' là đại từ đứng một mình, 'the other' chỉ cái còn lại trong hai cái — từ nào đi trước danh từ số ít?"
+    },
+    "explanation": "Đáp án C ('another'): 'another reason' (một lý do khác). 'Other' đi với danh từ số nhiều, 'others' là đại từ, 'the other' chỉ cái còn lại trong hai cái.",
+    "sourceDocTitle": "Nguồn: week-15.docx (Lượng từ)"
+  },
+  {
+    "id": "Q-ENG-T09-25",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-09-luong-tu-lien-tu",
+    "topicName": "Tuần 9: Lượng từ (another, some...) & Liên từ",
+    "chapterName": "Chủ đề 3: Dạng bài đục lỗ 2 (Form tờ rơi) (Tuần 9 – 12)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "Read the following passage and mark the letter A, B, C, or D to indicate the correct option that best fits blank (10):\n\n🎬 Cinemas & Theaters: Enjoy the latest movies or live performances. (8) _____ cinemas offer discounts on weekdays!\n🎤 Live Music & Clubs: Dance the night away or enjoy acoustic sessions. If you need (9) _____ reason to go out, special events happen every weekend!\n🎨 Museums & Art Galleries: Discover creativity! Few places offer free entry, but (10) _____ have student discounts.\n🌄 Outdoor Adventures: Theme parks and escape rooms bring excitement! (11) _____ experience is unique.",
+    "options": [
+      {
+        "id": "A",
+        "content": "others"
+      },
+      {
+        "id": "B",
+        "content": "the others"
+      },
+      {
+        "id": "C",
+        "content": "another"
+      },
+      {
+        "id": "D",
+        "content": "other"
+      }
+    ],
+    "correctAnswer": "A",
+    "hints": {
+      "level1_concept": "'Others' là đại từ số nhiều (những nơi khác), đứng một mình làm chủ ngữ.",
+      "level2_formula": "Chỗ trống là chủ ngữ của 'have'; 'the others' chỉ những cái còn lại đã xác định, 'another' chỉ một cái, 'other' cần danh từ đi kèm.",
+      "level3_steps": "Chỗ trống là chủ ngữ của 'have student discounts', ý là 'những nơi khác (không phải số ít nơi miễn phí) cũng giảm giá cho sinh viên'. Trong các từ 'others', 'the others', 'another', 'other': 'another' chỉ một cái, 'other' phải đi kèm danh từ, 'the others' chỉ những cái còn lại đã xác định trong một nhóm kín — từ nào chỉ 'những nơi khác' nói chung?"
+    },
+    "explanation": "Đáp án A ('others'): 'others have student discounts' (những nơi khác cũng giảm giá). 'The others' chỉ nhóm còn lại đã xác định, 'another' chỉ một cái, 'other' cần danh từ đi kèm.",
+    "sourceDocTitle": "Nguồn: week-15.docx (Lượng từ)"
+  },
+  {
+    "id": "Q-ENG-T09-26",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-09-luong-tu-lien-tu",
+    "topicName": "Tuần 9: Lượng từ (another, some...) & Liên từ",
+    "chapterName": "Chủ đề 3: Dạng bài đục lỗ 2 (Form tờ rơi) (Tuần 9 – 12)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "Read the following passage and mark the letter A, B, C, or D to indicate the correct option that best fits blank (11):\n\n🎬 Cinemas & Theaters: Enjoy the latest movies or live performances. (8) _____ cinemas offer discounts on weekdays!\n🎤 Live Music & Clubs: Dance the night away or enjoy acoustic sessions. If you need (9) _____ reason to go out, special events happen every weekend!\n🎨 Museums & Art Galleries: Discover creativity! Few places offer free entry, but (10) _____ have student discounts.\n🌄 Outdoor Adventures: Theme parks and escape rooms bring excitement! (11) _____ experience is unique.",
+    "options": [
+      {
+        "id": "A",
+        "content": "Much"
+      },
+      {
+        "id": "B",
+        "content": "All"
+      },
+      {
+        "id": "C",
+        "content": "Many"
+      },
+      {
+        "id": "D",
+        "content": "Each"
+      }
+    ],
+    "correctAnswer": "D",
+    "hints": {
+      "level1_concept": "'Each' + danh từ đếm được số ít (mỗi), nhấn mạnh từng cái riêng lẻ.",
+      "level2_formula": "Cấu trúc: each + danh từ số ít. 'Much' đi với danh từ không đếm được, 'all' và 'many' đi với danh từ số nhiều.",
+      "level3_steps": "Sau chỗ trống là 'experience' — danh từ đếm được số ít, ngữ cảnh là mỗi trải nghiệm đều độc đáo. Trong các từ 'Much', 'All', 'Many', 'Each': 'Much' đi với danh từ không đếm được, 'All' và 'Many' đi với danh từ số nhiều — từ nào đi với danh từ số ít để chỉ 'mỗi'?"
+    },
+    "explanation": "Đáp án D ('Each'): 'Each experience is unique' (mỗi trải nghiệm đều độc đáo). 'Much' dùng với danh từ không đếm được, 'all'/'many' đi với danh từ số nhiều.",
+    "sourceDocTitle": "Nguồn: week-15.docx (Lượng từ)"
+  },
+  {
+    "id": "Q-ENG-T09-27",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-09-luong-tu-lien-tu",
+    "topicName": "Tuần 9: Lượng từ (another, some...) & Liên từ",
+    "chapterName": "Chủ đề 3: Dạng bài đục lỗ 2 (Form tờ rơi) (Tuần 9 – 12)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "Read the following passage and mark the letter A, B, C, or D to indicate the correct option that best fits blank (12):\n\nNo matter what you enjoy, there’s (12) _____ chance of getting bored. (13) _____ indoor and outdoor activities ensure all tastes are covered. Don’t wait—try something new today!",
+    "options": [
+      {
+        "id": "A",
+        "content": "few"
+      },
+      {
+        "id": "B",
+        "content": "a few"
+      },
+      {
+        "id": "C",
+        "content": "little"
+      },
+      {
+        "id": "D",
+        "content": "a little"
+      }
+    ],
+    "correctAnswer": "C",
+    "hints": {
+      "level1_concept": "'Little' + danh từ không đếm được, mang nghĩa 'rất ít, hầu như không' — dùng khi muốn nói hầu như không có khả năng xảy ra.",
+      "level2_formula": "Cấu trúc: little + danh từ không đếm được. 'Few'/'a few' đi với danh từ đếm được, 'a little' mang nghĩa khẳng định 'một chút' (vẫn có khả năng).",
+      "level3_steps": "Sau chỗ trống là 'chance' — danh từ không đếm được, ngữ cảnh là 'dù thích gì thì hầu như không có khả năng chán'. Trong các từ 'few', 'a few', 'little', 'a little': 'few' và 'a few' đi với danh từ đếm được, 'a little' nghĩa là 'một chút' (vẫn có) — từ nào vừa đi với danh từ không đếm được vừa diễn tả 'hầu như không có'?"
+    },
+    "explanation": "Đáp án C ('little'): \"there's little chance of getting bored\" (hầu như không có khả năng chán). 'Few'/'a few' dùng với danh từ đếm được, 'a little' mang nghĩa khẳng định 'một chút'.",
+    "sourceDocTitle": "Nguồn: week-15.docx (Lượng từ)"
+  },
+  {
+    "id": "Q-ENG-T09-28",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-09-luong-tu-lien-tu",
+    "topicName": "Tuần 9: Lượng từ (another, some...) & Liên từ",
+    "chapterName": "Chủ đề 3: Dạng bài đục lỗ 2 (Form tờ rơi) (Tuần 9 – 12)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "Read the following passage and mark the letter A, B, C, or D to indicate the correct option that best fits blank (13):\n\nNo matter what you enjoy, there’s (12) _____ chance of getting bored. (13) _____ indoor and outdoor activities ensure all tastes are covered. Don’t wait—try something new today!",
+    "options": [
+      {
+        "id": "A",
+        "content": "All"
+      },
+      {
+        "id": "B",
+        "content": "Both"
+      },
+      {
+        "id": "C",
+        "content": "Neither"
+      },
+      {
+        "id": "D",
+        "content": "None"
+      }
+    ],
+    "correctAnswer": "B",
+    "hints": {
+      "level1_concept": "'Both' + danh từ số nhiều khi nói về hai thứ/người (cả hai).",
+      "level2_formula": "Ở đây có hai loại hoạt động: 'indoor and outdoor activities'; 'all' chỉ tất cả (nhiều hơn hai), 'neither'/'none' mang nghĩa phủ định.",
+      "level3_steps": "Sau chỗ trống là 'indoor and outdoor activities' — hai nhóm hoạt động, động từ 'ensure' số nhiều. Trong các từ 'All', 'Both', 'Neither', 'None': 'All' chỉ tất cả nói chung, 'Neither' và 'None' mang nghĩa phủ định — từ nào chỉ đúng 'cả hai' nhóm hoạt động?"
+    },
+    "explanation": "Đáp án B ('Both'): 'Both indoor and outdoor activities' (cả hoạt động trong nhà lẫn ngoài trời). 'All' chỉ tất cả, 'neither'/'none' mang nghĩa phủ định.",
+    "sourceDocTitle": "Nguồn: week-15.docx (Lượng từ)"
+  },
+  {
+    "id": "Q-ENG-T09-29",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-09-luong-tu-lien-tu",
+    "topicName": "Tuần 9: Lượng từ (another, some...) & Liên từ",
+    "chapterName": "Chủ đề 3: Dạng bài đục lỗ 2 (Form tờ rơi) (Tuần 9 – 12)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "Read the following passage and mark the letter A, B, C, or D to indicate the correct option that best fits blank (14):\n\nWe are excited to announce that our Annual Sports Festival will take place next month!\nThere will be (14) ______ thrilling competitions, including football, basketball, and swimming. We have prepared plenty of sports equipment and a(n) (15) ______ of prizes for the winners.",
+    "options": [
+      {
+        "id": "A",
+        "content": "a lot of"
+      },
+      {
+        "id": "B",
+        "content": "lot of"
+      },
+      {
+        "id": "C",
+        "content": "a bit of"
+      },
+      {
+        "id": "D",
+        "content": "a great many of"
+      }
+    ],
+    "correctAnswer": "A",
+    "hints": {
+      "level1_concept": "'A lot of' (rất nhiều) đi với cả danh từ đếm được số nhiều và không đếm được.",
+      "level2_formula": "Cấu trúc: a lot of + danh từ. 'Lot of' thiếu mạo từ 'a', 'a bit of' chỉ một chút, 'a great many of' không đứng trực tiếp trước danh từ như vậy.",
+      "level3_steps": "Sau chỗ trống là 'thrilling competitions' — danh từ đếm được số nhiều, ngữ cảnh là sẽ có rất nhiều cuộc thi hấp dẫn. Trong các cụm 'a lot of', 'lot of', 'a bit of', 'a great many of': 'lot of' thiếu mạo từ, 'a bit of' chỉ một chút, 'a great many of' không đứng trực tiếp trước danh từ — cụm nào chỉ số lượng lớn và đứng đúng trước danh từ?"
+    },
+    "explanation": "Đáp án A ('a lot of'): 'a lot of thrilling competitions' (rất nhiều cuộc thi hấp dẫn). 'Lot of' thiếu 'a', 'a bit of' chỉ một chút, 'a great many of' không dùng trực tiếp trước danh từ.",
+    "sourceDocTitle": "Nguồn: week-15.docx (Lượng từ)"
+  },
+  {
+    "id": "Q-ENG-T09-30",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-09-luong-tu-lien-tu",
+    "topicName": "Tuần 9: Lượng từ (another, some...) & Liên từ",
+    "chapterName": "Chủ đề 3: Dạng bài đục lỗ 2 (Form tờ rơi) (Tuần 9 – 12)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "Read the following passage and mark the letter A, B, C, or D to indicate the correct option that best fits blank (15):\n\nWe are excited to announce that our Annual Sports Festival will take place next month!\nThere will be (14) ______ thrilling competitions, including football, basketball, and swimming. We have prepared plenty of sports equipment and a(n) (15) ______ of prizes for the winners.",
+    "options": [
+      {
+        "id": "A",
+        "content": "amount"
+      },
+      {
+        "id": "B",
+        "content": "abundance"
+      },
+      {
+        "id": "C",
+        "content": "volume"
+      },
+      {
+        "id": "D",
+        "content": "deal"
+      }
+    ],
+    "correctAnswer": "B",
+    "hints": {
+      "level1_concept": "'An abundance of' (sự dồi dào, phong phú) đi với danh từ đếm được số nhiều hoặc không đếm được.",
+      "level2_formula": "Cấu trúc: an abundance of + danh từ. 'Amount' đi với danh từ không đếm được, 'volume' chỉ khối lượng/thể tích, 'deal' cần 'a great deal of' và danh từ không đếm được.",
+      "level3_steps": "Sau chỗ trống là 'of prizes' — danh từ đếm được số nhiều, trước đó có 'a(n)'. Trong các từ 'amount', 'abundance', 'volume', 'deal': 'amount' đi với danh từ không đếm được, 'volume' chỉ thể tích, 'deal' đi với 'a great deal of' — từ nào kết hợp với 'an... of' để chỉ rất nhiều giải thưởng?"
+    },
+    "explanation": "Đáp án B ('abundance'): 'an abundance of prizes' (rất nhiều giải thưởng). 'Amount' dùng với danh từ không đếm được, 'volume' chỉ thể tích, 'deal' đi với 'a great deal of'.",
+    "sourceDocTitle": "Nguồn: week-15.docx (Lượng từ)"
+  },
+  {
+    "id": "Q-ENG-T09-31",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-09-luong-tu-lien-tu",
+    "topicName": "Tuần 9: Lượng từ (another, some...) & Liên từ",
+    "chapterName": "Chủ đề 3: Dạng bài đục lỗ 2 (Form tờ rơi) (Tuần 9 – 12)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "Read the following passage and mark the letter A, B, C, or D to indicate the correct option that best fits blank (16):\n\nSince (16) ______ students are interested, we encourage early registration. (17) ______ events require teams, but a (18) ______ are for individuals. If you don’t have a team yet, you can join (19) ______ group or wait for the other available slots.",
+    "options": [
+      {
+        "id": "A",
+        "content": "much"
+      },
+      {
+        "id": "B",
+        "content": "few"
+      },
+      {
+        "id": "C",
+        "content": "little"
+      },
+      {
+        "id": "D",
+        "content": "many"
+      }
+    ],
+    "correctAnswer": "D",
+    "hints": {
+      "level1_concept": "'Many' + danh từ đếm được số nhiều (nhiều).",
+      "level2_formula": "Cấu trúc: many + danh từ số nhiều. 'Much' và 'little' đi với danh từ không đếm được, 'few' mang nghĩa 'rất ít' (trái ngữ cảnh).",
+      "level3_steps": "Sau chỗ trống là 'students' — danh từ đếm được số nhiều, ngữ cảnh là có nhiều học sinh quan tâm nên khuyến khích đăng ký sớm. Trong các từ 'much', 'few', 'little', 'many': 'much' và 'little' đi với danh từ không đếm được, 'few' nghĩa là 'rất ít' — từ nào chỉ số lượng lớn học sinh?"
+    },
+    "explanation": "Đáp án D ('many'): 'many students are interested' (nhiều học sinh quan tâm). 'Much'/'little' dùng với danh từ không đếm được, 'few' mang nghĩa 'rất ít'.",
+    "sourceDocTitle": "Nguồn: week-15.docx (Lượng từ)"
+  },
+  {
+    "id": "Q-ENG-T09-32",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-09-luong-tu-lien-tu",
+    "topicName": "Tuần 9: Lượng từ (another, some...) & Liên từ",
+    "chapterName": "Chủ đề 3: Dạng bài đục lỗ 2 (Form tờ rơi) (Tuần 9 – 12)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "Read the following passage and mark the letter A, B, C, or D to indicate the correct option that best fits blank (17):\n\nSince (16) ______ students are interested, we encourage early registration. (17) ______ events require teams, but a (18) ______ are for individuals. If you don’t have a team yet, you can join (19) ______ group or wait for the other available slots.",
+    "options": [
+      {
+        "id": "A",
+        "content": "Most"
+      },
+      {
+        "id": "B",
+        "content": "Most of"
+      },
+      {
+        "id": "C",
+        "content": "Almost"
+      },
+      {
+        "id": "D",
+        "content": "Mostly"
+      }
+    ],
+    "correctAnswer": "A",
+    "hints": {
+      "level1_concept": "'Most' + danh từ (hầu hết) — không có 'of' khi sau đó là danh từ không có mạo từ/tính từ sở hữu.",
+      "level2_formula": "Cấu trúc: most + danh từ. 'Most of' cần 'the/these/those' hoặc tính từ sở hữu sau 'of'; 'almost' và 'mostly' là trạng từ, không đứng trước danh từ.",
+      "level3_steps": "Sau chỗ trống là 'events' — danh từ số nhiều không có 'the'. Trong các từ 'Most', 'Most of', 'Almost', 'Mostly': 'Most of' cần 'the' hoặc tính từ sở hữu sau 'of', 'Almost' là trạng từ chỉ 'gần như' (không đứng trước danh từ), 'Mostly' cũng là trạng từ — từ nào đứng trực tiếp trước danh từ để chỉ 'hầu hết'?"
+    },
+    "explanation": "Đáp án A ('Most'): 'Most events require teams' (hầu hết các sự kiện cần lập đội). 'Most of' cần 'the' sau 'of', 'almost'/'mostly' là trạng từ.",
+    "sourceDocTitle": "Nguồn: week-15.docx (Lượng từ)"
+  },
+  {
+    "id": "Q-ENG-T09-33",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-09-luong-tu-lien-tu",
+    "topicName": "Tuần 9: Lượng từ (another, some...) & Liên từ",
+    "chapterName": "Chủ đề 3: Dạng bài đục lỗ 2 (Form tờ rơi) (Tuần 9 – 12)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "Read the following passage and mark the letter A, B, C, or D to indicate the correct option that best fits blank (18):\n\nSince (16) ______ students are interested, we encourage early registration. (17) ______ events require teams, but a (18) ______ are for individuals. If you don’t have a team yet, you can join (19) ______ group or wait for the other available slots.",
+    "options": [
+      {
+        "id": "A",
+        "content": "few"
+      },
+      {
+        "id": "B",
+        "content": "little"
+      },
+      {
+        "id": "C",
+        "content": "variety"
+      },
+      {
+        "id": "D",
+        "content": "majority"
+      }
+    ],
+    "correctAnswer": "A",
+    "hints": {
+      "level1_concept": "'A few' (một vài) đi với danh từ đếm được số nhiều, mang nghĩa khẳng định là có một số.",
+      "level2_formula": "Chỗ trống đứng sau 'a' nên cần danh từ/cụm danh từ đếm được; 'a few are for individuals' = một vài sự kiện dành cho cá nhân.",
+      "level3_steps": "Trước chỗ trống có mạo từ 'a', sau là 'are for individuals' — cần một cụm chỉ 'một vài' sự kiện. Trong các từ 'few', 'little', 'variety', 'majority': 'little' đi với danh từ không đếm được, 'variety' cần 'a variety of', 'majority' cần 'a majority of' — từ nào kết hợp với 'a' để chỉ 'một vài'?"
+    },
+    "explanation": "Đáp án A ('few'): 'a few are for individuals' (một vài sự kiện dành cho cá nhân). 'Little' dùng với danh từ không đếm được, 'variety'/'majority' cần 'of' sau đó.",
+    "sourceDocTitle": "Nguồn: week-15.docx (Lượng từ)"
+  },
+  {
+    "id": "Q-ENG-T09-34",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-09-luong-tu-lien-tu",
+    "topicName": "Tuần 9: Lượng từ (another, some...) & Liên từ",
+    "chapterName": "Chủ đề 3: Dạng bài đục lỗ 2 (Form tờ rơi) (Tuần 9 – 12)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "Read the following passage and mark the letter A, B, C, or D to indicate the correct option that best fits blank (19):\n\nSince (16) ______ students are interested, we encourage early registration. (17) ______ events require teams, but a (18) ______ are for individuals. If you don’t have a team yet, you can join (19) ______ group or wait for the other available slots.",
+    "options": [
+      {
+        "id": "A",
+        "content": "others"
+      },
+      {
+        "id": "B",
+        "content": "other"
+      },
+      {
+        "id": "C",
+        "content": "another"
+      },
+      {
+        "id": "D",
+        "content": "the other"
+      }
+    ],
+    "correctAnswer": "C",
+    "hints": {
+      "level1_concept": "'Another' + danh từ đếm được số ít (một... khác nữa).",
+      "level2_formula": "Cấu trúc: another + danh từ số ít. 'Other' đi với danh từ số nhiều, 'others' là đại từ, 'the other' chỉ cái còn lại trong hai cái.",
+      "level3_steps": "Sau chỗ trống là danh từ số ít 'group' — cần một từ chỉ 'một nhóm khác'. Trong các từ 'others', 'other', 'another', 'the other': 'others' là đại từ đứng một mình, 'other' đi với danh từ số nhiều, 'the other' chỉ nhóm còn lại trong hai nhóm — từ nào đi trước danh từ số ít?"
+    },
+    "explanation": "Đáp án C ('another'): 'another group' (một nhóm khác). 'Other' đi với danh từ số nhiều, 'others' là đại từ, 'the other' chỉ cái còn lại trong hai cái.",
+    "sourceDocTitle": "Nguồn: week-15.docx (Lượng từ)"
+  },
+  {
+    "id": "Q-ENG-T09-35",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-09-luong-tu-lien-tu",
+    "topicName": "Tuần 9: Lượng từ (another, some...) & Liên từ",
+    "chapterName": "Chủ đề 3: Dạng bài đục lỗ 2 (Form tờ rơi) (Tuần 9 – 12)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "Read the following passage and mark the letter A, B, C, or D to indicate the correct option that best fits blank (20):\n\nWe believe this festival will bring a (20) ______ of fun and excitement. Don’t miss out!",
+    "options": [
+      {
+        "id": "A",
+        "content": "wealth"
+      },
+      {
+        "id": "B",
+        "content": "abundance"
+      },
+      {
+        "id": "C",
+        "content": "host"
+      },
+      {
+        "id": "D",
+        "content": "myriad"
+      }
+    ],
+    "correctAnswer": "A",
+    "hints": {
+      "level1_concept": "'A wealth of' (sự phong phú, dồi dào) đi với danh từ không đếm được hoặc trừu tượng.",
+      "level2_formula": "Cấu trúc: a wealth of + danh từ trừu tượng. 'Abundance' cần 'an abundance of', 'host' và 'myriad' thường đi với danh từ đếm được số nhiều.",
+      "level3_steps": "Sau chỗ trống là 'of fun and excitement' — danh từ trừu tượng, trước đó có 'a'. Trong các từ 'wealth', 'abundance', 'host', 'myriad': 'abundance' cần mạo từ 'an', 'host' và 'myriad' thường đi với danh từ đếm được số nhiều — từ nào kết hợp với 'a... of' để chỉ niềm vui dồi dào?"
+    },
+    "explanation": "Đáp án A ('wealth'): 'a wealth of fun and excitement' (niềm vui và sự hào hứng dồi dào). 'Abundance' cần 'an abundance of', 'host'/'myriad' thường đi với danh từ đếm được số nhiều.",
+    "sourceDocTitle": "Nguồn: week-15.docx (Lượng từ)"
+  },
+  // ==========================================
+  // TUẦN 10: CỤM ĐỘNG TỪ (PHRASAL VERBS) (1 CÂU)
+  // Trích từ WEEK 13.docx - Tổ Tiếng Anh
+  // ==========================================
+  {
+    "id": "Q-ENG-T10-01",
+    "subjectId": "tieng-anh-12",
+    "topicId": "anh-tuan-10-cum-dong-tu",
+    "topicName": "Tuần 10: Cụm động từ (Phrasal Verbs)",
+    "chapterName": "Chủ đề 3: Dạng bài đục lỗ 2 (Form tờ rơi) (Tuần 9 – 12)",
+    "difficulty": "ThongHieu",
+    "type": "multiple_choice",
+    "content": "Read the following passage and mark the letter A, B, C, or D to indicate the correct option that best fits blank (34):\n\nThe importance of (34) ______ digital safety rules",
+    "options": [
+      {
+        "id": "A",
+        "content": "complying with"
+      },
+      {
+        "id": "B",
+        "content": "adhering to"
+      },
+      {
+        "id": "C",
+        "content": "abiding by"
+      },
+      {
+        "id": "D",
+        "content": "All are correct"
+      }
+    ],
+    "correctAnswer": "D",
+    "hints": {
+      "level1_concept": "Ba cụm động từ 'comply with', 'adhere to' và 'abide by' đều có nghĩa là 'tuân thủ' điều gì.",
+      "level2_formula": "Cấu trúc: comply with sth = adhere to sth = abide by sth (tuân thủ quy tắc).",
+      "level3_steps": "Chỗ trống đứng sau 'The importance of' và trước 'digital safety rules' — cần một cụm động từ chỉ 'tuân thủ' quy tắc an toàn số. Trong các cụm 'complying with', 'adhering to', 'abiding by', 'All are correct': cả ba cụm đều có nghĩa 'tuân thủ' — lựa chọn nào ghi nhận cả ba đều đúng?"
+    },
+    "explanation": "Đáp án D ('All are correct'): 'comply with', 'adhere to' và 'abide by' đều nghĩa là tuân thủ quy tắc an toàn số, nên cả ba lựa chọn đều đúng.",
+    "sourceDocTitle": "Nguồn: week-13.docx (Giới từ & Cụm động từ)"
+  },
+
 ];
