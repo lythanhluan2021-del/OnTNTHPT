@@ -832,7 +832,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Mô phỏng từng bước thực hiện của câu lệnh hoặc phân tích điều kiện logic để loại trừ các phương án sai.",
       "level3_steps": "Đối chiếu với quy tắc chuẩn của Python (thụt lề, chỉ số từ 0, hàm chuẩn) để chọn phương án đúng nhất."
     },
-    "explanation": "Câu hỏi trích xuất từ tài liệu ôn thi THPT Chuyên đề 10F - Lập trình cơ bản.",
+    "explanation": "Phương án C là quy tắc không đúng: Python phân biệt chữ hoa và chữ thường nên tên biến vẫn được bắt đầu bằng chữ in hoa, ví dụ TenBien là tên hợp lệ (đã kiểm chứng bằng Python). Các quy tắc còn lại đều đúng: tên bắt đầu bằng chữ cái hoặc dấu _, chỉ chứa chữ cái, chữ số và dấu _, và không được trùng với từ khóa của Python.",
     "sourceDocTitle": "Chuyên đề 10F. Lập trình cơ bản (Google Drive)"
   },
   {
@@ -867,7 +867,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Mô phỏng từng bước thực hiện của câu lệnh hoặc phân tích điều kiện logic để loại trừ các phương án sai.",
       "level3_steps": "Đối chiếu với quy tắc chuẩn của Python (thụt lề, chỉ số từ 0, hàm chuẩn) để chọn phương án đúng nhất."
     },
-    "explanation": "Câu hỏi trích xuất từ tài liệu ôn thi THPT Chuyên đề 10F - Lập trình cơ bản.",
+    "explanation": "Đáp án D đúng vì hàm input() luôn trả về xâu, nên muốn được số nguyên phải bọc bằng int(): int(input(...)) chuyển “12” thành số nguyên 12 (đã kiểm chứng bằng Python). Phương án C chỉ nhận về xâu, còn B dùng float() nên nhận được số thực chứ không phải số nguyên.",
     "sourceDocTitle": "Chuyên đề 10F. Lập trình cơ bản (Google Drive)"
   },
   {
@@ -902,7 +902,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Mô phỏng từng bước thực hiện của câu lệnh hoặc phân tích điều kiện logic để loại trừ các phương án sai.",
       "level3_steps": "Đối chiếu với quy tắc chuẩn của Python (thụt lề, chỉ số từ 0, hàm chuẩn) để chọn phương án đúng nhất."
     },
-    "explanation": "Câu hỏi trích xuất từ tài liệu ôn thi THPT Chuyên đề 10F - Lập trình cơ bản.",
+    "explanation": "Đáp án D đúng vì cú pháp câu lệnh if trong Python là if <điều kiện>: rồi xuống dòng thụt lề viết khối lệnh, không dùng dấu ngoặc nhọn {} như một số ngôn ngữ khác. Dấu hai chấm sau điều kiện và thụt lề là bắt buộc để xác định khối lệnh thuộc về if.",
     "sourceDocTitle": "Chuyên đề 10F. Lập trình cơ bản (Google Drive)"
   },
   {
@@ -937,7 +937,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Mô phỏng từng bước thực hiện của câu lệnh hoặc phân tích điều kiện logic để loại trừ các phương án sai.",
       "level3_steps": "Đối chiếu với quy tắc chuẩn của Python (thụt lề, chỉ số từ 0, hàm chuẩn) để chọn phương án đúng nhất."
     },
-    "explanation": "Câu hỏi trích xuất từ tài liệu ôn thi THPT Chuyên đề 10F - Lập trình cơ bản.",
+    "explanation": "Đáp án A đúng vì cấu trúc rẽ nhánh dùng khi bước tiếp theo phụ thuộc vào một điều kiện cụ thể: điều kiện đúng thì làm việc này, sai thì làm việc khác. Lặp đi lặp lại một công việc là nhiệm vụ của cấu trúc lặp, còn phép tính toán hay hàm toán học thì không quyết định việc rẽ nhánh.",
     "sourceDocTitle": "Chuyên đề 10F. Lập trình cơ bản (Google Drive)"
   },
   {
@@ -972,7 +972,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Mô phỏng từng bước thực hiện của câu lệnh hoặc phân tích điều kiện logic để loại trừ các phương án sai.",
       "level3_steps": "Đối chiếu với quy tắc chuẩn của Python (thụt lề, chỉ số từ 0, hàm chuẩn) để chọn phương án đúng nhất."
     },
-    "explanation": "Câu hỏi trích xuất từ tài liệu ôn thi THPT Chuyên đề 10F - Lập trình cơ bản.",
+    "explanation": "Đáp án A đúng vì range(5) sinh ra dãy 0, 1, 2, 3, 4 — bắt đầu từ 0 và dừng trước 5 (đã chạy kiểm chứng bằng Python). range(1, 5) chỉ cho 1 đến 4, range(0, 5, 2) cho 0, 2, 4, còn range(5, 0) cho dãy rỗng vì điểm bắt đầu đã lớn hơn điểm dừng mà bước mặc định là +1.",
     "sourceDocTitle": "Chuyên đề 10F. Lập trình cơ bản (Google Drive)"
   },
   {
@@ -1007,7 +1007,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Mô phỏng từng bước thực hiện của câu lệnh hoặc phân tích điều kiện logic để loại trừ các phương án sai.",
       "level3_steps": "Đối chiếu với quy tắc chuẩn của Python (thụt lề, chỉ số từ 0, hàm chuẩn) để chọn phương án đúng nhất."
     },
-    "explanation": "Câu hỏi trích xuất từ tài liệu ôn thi THPT Chuyên đề 10F - Lập trình cơ bản.",
+    "explanation": "Đáp án B là phát biểu sai vì câu lệnh for trong Python lặp theo một dãy đã xác định trước (như range(5)), tức là lặp với số lần biết trước, nên không dùng để thể hiện lặp với số lần không biết trước. Lặp không biết trước dùng câu lệnh while với một biểu thức logic làm điều kiện lặp; ngược lại, dùng while kèm biến đếm vẫn thể hiện được lặp biết trước, nên phát biểu A đúng.",
     "sourceDocTitle": "Chuyên đề 10F. Lập trình cơ bản (Google Drive)"
   },
   {
@@ -1042,7 +1042,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Mô phỏng từng bước thực hiện của câu lệnh hoặc phân tích điều kiện logic để loại trừ các phương án sai.",
       "level3_steps": "Đối chiếu với quy tắc chuẩn của Python (thụt lề, chỉ số từ 0, hàm chuẩn) để chọn phương án đúng nhất."
     },
-    "explanation": "Câu hỏi trích xuất từ tài liệu ôn thi THPT Chuyên đề 10F - Lập trình cơ bản.",
+    "explanation": "Đáp án A đúng vì chương trình con là một đoạn mã thực hiện một chức năng cụ thể và có thể được gọi lại từ nhiều nơi trong chương trình, giúp tái sử dụng mã. Phương án B mô tả một chương trình hoàn chỉnh, C mô tả biến, còn D chỉ nói chung về tổ chức dữ liệu.",
     "sourceDocTitle": "Chuyên đề 10F. Lập trình cơ bản (Google Drive)"
   },
   {
@@ -1077,7 +1077,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Mô phỏng từng bước thực hiện của câu lệnh hoặc phân tích điều kiện logic để loại trừ các phương án sai.",
       "level3_steps": "Đối chiếu với quy tắc chuẩn của Python (thụt lề, chỉ số từ 0, hàm chuẩn) để chọn phương án đúng nhất."
     },
-    "explanation": "Câu hỏi trích xuất từ tài liệu ôn thi THPT Chuyên đề 10F - Lập trình cơ bản.",
+    "explanation": "Đáp án C đúng vì một chương trình con sau khi định nghĩa có thể được gọi từ nhiều vị trí khác nhau trong mã, đó chính là lợi ích tái sử dụng của nó. Chương trình con không bắt buộc phải có tham số, vẫn có thể trả về giá trị bằng return, và trong Python chương trình con còn có thể là thủ tục (không trả về giá trị) chứ không nhất thiết luôn là hàm.",
     "sourceDocTitle": "Chuyên đề 10F. Lập trình cơ bản (Google Drive)"
   },
   {
@@ -1112,7 +1112,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Mô phỏng từng bước thực hiện của câu lệnh hoặc phân tích điều kiện logic để loại trừ các phương án sai.",
       "level3_steps": "Đối chiếu với quy tắc chuẩn của Python (thụt lề, chỉ số từ 0, hàm chuẩn) để chọn phương án đúng nhất."
     },
-    "explanation": "Câu hỏi trích xuất từ tài liệu ôn thi THPT Chuyên đề 10F - Lập trình cơ bản.",
+    "explanation": "Đáp án C đúng vì xâu ký tự trong Python là bất biến (immutable): không thể thay đổi trực tiếp một ký tự bên trong xâu, thử gán s[0] = 'x' sẽ báo lỗi TypeError (đã kiểm chứng bằng Python). Xâu vẫn chứa được chữ số và ký tự đặc biệt, vẫn thực hiện được các phép toán như nối xâu hay lặp xâu.",
     "sourceDocTitle": "Chuyên đề 10F. Lập trình cơ bản (Google Drive)"
   },
   {
@@ -1147,7 +1147,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Mô phỏng từng bước thực hiện của câu lệnh hoặc phân tích điều kiện logic để loại trừ các phương án sai.",
       "level3_steps": "Đối chiếu với quy tắc chuẩn của Python (thụt lề, chỉ số từ 0, hàm chuẩn) để chọn phương án đúng nhất."
     },
-    "explanation": "Câu hỏi trích xuất từ tài liệu ôn thi THPT Chuyên đề 10F - Lập trình cơ bản.",
+    "explanation": "Đáp án D đúng vì danh sách trong Python được viết trong cặp dấu ngoặc vuông: b = [1, 2, 3, 4, 5] tạo ra danh sách 5 phần tử. Viết b = (1, 2, 3, 4, 5) hay b = 1, 2, 3, 4, 5 đều tạo ra bộ (tuple) chứ không phải danh sách, còn b = [1..5] báo lỗi cú pháp vì Python không có cú pháp .. (đã kiểm chứng).",
     "sourceDocTitle": "Chuyên đề 10F. Lập trình cơ bản (Google Drive)"
   },
   {
@@ -1182,7 +1182,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Mô phỏng từng bước thực hiện của câu lệnh hoặc phân tích điều kiện logic để loại trừ các phương án sai.",
       "level3_steps": "Đối chiếu với quy tắc chuẩn của Python (thụt lề, chỉ số từ 0, hàm chuẩn) để chọn phương án đúng nhất."
     },
-    "explanation": "Câu hỏi trích xuất từ tài liệu ôn thi THPT Chuyên đề 10F - Lập trình cơ bản.",
+    "explanation": "Đáp án C đúng vì ngôn ngữ lập trình Python do Guido van Rossum phát triển. Các tên còn lại không phải tác giả của Python: Rasmus Lerdorf là tác giả của PHP, còn Wick van Rossum và Niene Stom là tên gây nhiễu.",
     "sourceDocTitle": "Chuyên đề 10F. Lập trình cơ bản (Google Drive)"
   },
   {
@@ -1217,7 +1217,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Mô phỏng từng bước thực hiện của câu lệnh hoặc phân tích điều kiện logic để loại trừ các phương án sai.",
       "level3_steps": "Đối chiếu với quy tắc chuẩn của Python (thụt lề, chỉ số từ 0, hàm chuẩn) để chọn phương án đúng nhất."
     },
-    "explanation": "Câu hỏi trích xuất từ tài liệu ôn thi THPT Chuyên đề 10F - Lập trình cơ bản.",
+    "explanation": "Đáp án D đúng vì Python được Guido van Rossum ra mắt lần đầu vào năm 1991. Các năm 1972, 1981 và 1995 gắn với các ngôn ngữ hoặc sự kiện khác, không phải năm ra mắt của Python.",
     "sourceDocTitle": "Chuyên đề 10F. Lập trình cơ bản (Google Drive)"
   },
   {
@@ -1252,7 +1252,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Mô phỏng từng bước thực hiện của câu lệnh hoặc phân tích điều kiện logic để loại trừ các phương án sai.",
       "level3_steps": "Đối chiếu với quy tắc chuẩn của Python (thụt lề, chỉ số từ 0, hàm chuẩn) để chọn phương án đúng nhất."
     },
-    "explanation": "Câu hỏi trích xuất từ tài liệu ôn thi THPT Chuyên đề 10F - Lập trình cơ bản.",
+    "explanation": "Đáp án A đúng vì ngôn ngữ bậc cao dùng câu lệnh gần với ngôn ngữ tự nhiên của con người nên dễ đọc, dễ viết nhất trong ba loại. Ngôn ngữ máy chỉ gồm dãy 0 và 1, còn hợp ngữ dùng các từ viết tắt dạng mã máy, cả hai đều xa ngôn ngữ tự nhiên hơn.",
     "sourceDocTitle": "Chuyên đề 10F. Lập trình cơ bản (Google Drive)"
   },
   {
@@ -1287,7 +1287,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Mô phỏng từng bước thực hiện của câu lệnh hoặc phân tích điều kiện logic để loại trừ các phương án sai.",
       "level3_steps": "Đối chiếu với quy tắc chuẩn của Python (thụt lề, chỉ số từ 0, hàm chuẩn) để chọn phương án đúng nhất."
     },
-    "explanation": "Câu hỏi trích xuất từ tài liệu ôn thi THPT Chuyên đề 10F - Lập trình cơ bản.",
+    "explanation": "Đáp án C đúng vì tệp mã nguồn Python có phần mở rộng là .py. Các đuôi .python, .pl (thường là Perl) và .p đều không phải phần mở rộng chuẩn của tệp Python.",
     "sourceDocTitle": "Chuyên đề 10F. Lập trình cơ bản (Google Drive)"
   },
   {
@@ -1322,7 +1322,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Mô phỏng từng bước thực hiện của câu lệnh hoặc phân tích điều kiện logic để loại trừ các phương án sai.",
       "level3_steps": "Đối chiếu với quy tắc chuẩn của Python (thụt lề, chỉ số từ 0, hàm chuẩn) để chọn phương án đúng nhất."
     },
-    "explanation": "Câu hỏi trích xuất từ tài liệu ôn thi THPT Chuyên đề 10F - Lập trình cơ bản.",
+    "explanation": "Đáp án A đúng vì phép chia / được thực hiện trước phép cộng: 15 / 5 = 3.0 rồi 4 + 3.0 = 7.0, kết quả hiển thị là 7 (đã chạy kiểm chứng bằng Python). Nếu cộng trước rồi mới chia thì không đúng thứ tự ưu tiên của Python.",
     "sourceDocTitle": "Chuyên đề 10F. Lập trình cơ bản (Google Drive)"
   },
   {
@@ -1357,7 +1357,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Mô phỏng từng bước thực hiện của câu lệnh hoặc phân tích điều kiện logic để loại trừ các phương án sai.",
       "level3_steps": "Đối chiếu với quy tắc chuẩn của Python (thụt lề, chỉ số từ 0, hàm chuẩn) để chọn phương án đúng nhất."
     },
-    "explanation": "Câu hỏi trích xuất từ tài liệu ôn thi THPT Chuyên đề 10F - Lập trình cơ bản.",
+    "explanation": "Đáp án A đúng vì Python dùng thụt lề để xác định khối mã: các câu lệnh cùng một khối phải thụt lề như nhau sau dấu hai chấm. Dấu nháy dùng để bao xâu, dấu ngoặc tròn dùng cho biểu thức hoặc lời gọi hàm, dấu ngoặc vuông dùng cho danh sách — không cái nào xác định khối mã.",
     "sourceDocTitle": "Chuyên đề 10F. Lập trình cơ bản (Google Drive)"
   },
   {
@@ -1392,7 +1392,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Mô phỏng từng bước thực hiện của câu lệnh hoặc phân tích điều kiện logic để loại trừ các phương án sai.",
       "level3_steps": "Đối chiếu với quy tắc chuẩn của Python (thụt lề, chỉ số từ 0, hàm chuẩn) để chọn phương án đúng nhất."
     },
-    "explanation": "Câu hỏi trích xuất từ tài liệu ôn thi THPT Chuyên đề 10F - Lập trình cơ bản.",
+    "explanation": "Đáp án B đúng vì Python thực hiện nhân và chia (*, /) trước cộng và trừ (+, -); ví dụ 2 + 3 * 4 = 14 chứ không phải 20 (đã kiểm chứng bằng Python). Trong cùng một mức ưu tiên thì tính từ trái sang phải, nhưng quy tắc từ trái sang phải một mình không đủ để mô tả thứ tự đúng.",
     "sourceDocTitle": "Chuyên đề 10F. Lập trình cơ bản (Google Drive)"
   },
   {
@@ -1427,7 +1427,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Mô phỏng từng bước thực hiện của câu lệnh hoặc phân tích điều kiện logic để loại trừ các phương án sai.",
       "level3_steps": "Đối chiếu với quy tắc chuẩn của Python (thụt lề, chỉ số từ 0, hàm chuẩn) để chọn phương án đúng nhất."
     },
-    "explanation": "Câu hỏi trích xuất từ tài liệu ôn thi THPT Chuyên đề 10F - Lập trình cơ bản.",
+    "explanation": "Đáp án B đúng vì nhân và chia làm trước: 6 / 2 = 3 và 4 * 5 = 20, biểu thức trở thành 6 – 3 + 20 – 3 = 20 (đã chạy kiểm chứng bằng Python, kết quả 20.0). Ai cộng trừ trước rồi mới nhân chia sẽ ra đáp án sai.",
     "sourceDocTitle": "Chuyên đề 10F. Lập trình cơ bản (Google Drive)"
   },
   {
@@ -1462,7 +1462,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Mô phỏng từng bước thực hiện của câu lệnh hoặc phân tích điều kiện logic để loại trừ các phương án sai.",
       "level3_steps": "Đối chiếu với quy tắc chuẩn của Python (thụt lề, chỉ số từ 0, hàm chuẩn) để chọn phương án đúng nhất."
     },
-    "explanation": "Câu hỏi trích xuất từ tài liệu ôn thi THPT Chuyên đề 10F - Lập trình cơ bản.",
+    "explanation": "Đáp án A đúng vì Guido van Rossum, người tạo ra Python, là người Hà Lan. Các nước Đức, Pháp, Bỉ đều không phải quê hương của tác giả Python.",
     "sourceDocTitle": "Chuyên đề 10F. Lập trình cơ bản (Google Drive)"
   },
   {
@@ -1497,7 +1497,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Mô phỏng từng bước thực hiện của câu lệnh hoặc phân tích điều kiện logic để loại trừ các phương án sai.",
       "level3_steps": "Đối chiếu với quy tắc chuẩn của Python (thụt lề, chỉ số từ 0, hàm chuẩn) để chọn phương án đúng nhất."
     },
-    "explanation": "Câu hỏi trích xuất từ tài liệu ôn thi THPT Chuyên đề 10F - Lập trình cơ bản.",
+    "explanation": "Đáp án C là phát biểu sai vì Python phân biệt chữ hoa và chữ thường: b = 10 và B = 20 là hai biến khác nhau (đã kiểm chứng bằng Python). Ba phát biểu còn lại đều đúng: cửa sổ Shell cho chạy ngay từng lệnh, Scratch là ngôn ngữ trực quan cho trẻ nhỏ, và Python là ngôn ngữ bậc cao phổ biến.",
     "sourceDocTitle": "Chuyên đề 10F. Lập trình cơ bản (Google Drive)"
   },
   {
@@ -1532,7 +1532,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Mô phỏng từng bước thực hiện của câu lệnh hoặc phân tích điều kiện logic để loại trừ các phương án sai.",
       "level3_steps": "Đối chiếu với quy tắc chuẩn của Python (thụt lề, chỉ số từ 0, hàm chuẩn) để chọn phương án đúng nhất."
     },
-    "explanation": "Câu hỏi trích xuất từ tài liệu ôn thi THPT Chuyên đề 10F - Lập trình cơ bản.",
+    "explanation": "Đáp án A đúng vì 5 + 3 * 2 là biểu thức số học hợp lệ, tính được 11 (nhân trước rồi cộng). Biểu thức 4 / 0 gây lỗi chia cho 0 khi chạy, còn 7 % và 3 + * 2 đều thiếu toán hạng nên báo lỗi cú pháp (đã kiểm chứng cả ba bằng Python).",
     "sourceDocTitle": "Chuyên đề 10F. Lập trình cơ bản (Google Drive)"
   },
   {
@@ -1567,7 +1567,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Mô phỏng từng bước thực hiện của câu lệnh hoặc phân tích điều kiện logic để loại trừ các phương án sai.",
       "level3_steps": "Đối chiếu với quy tắc chuẩn của Python (thụt lề, chỉ số từ 0, hàm chuẩn) để chọn phương án đúng nhất."
     },
-    "explanation": "Câu hỏi trích xuất từ tài liệu ôn thi THPT Chuyên đề 10F - Lập trình cơ bản.",
+    "explanation": "Đáp án B đúng vì x = x + 1 lấy giá trị hiện tại của x, cộng thêm 1 rồi gán lại cho x, tức là tăng x lên 1 đơn vị (ví dụ x = 5 thì sau lệnh này x = 6, đã kiểm chứng). Đây là phép gán có dùng giá trị cũ của biến, không phải gán trực tiếp số 1 hay phép so sánh.",
     "sourceDocTitle": "Chuyên đề 10F. Lập trình cơ bản (Google Drive)"
   },
   {
@@ -1602,7 +1602,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Mô phỏng từng bước thực hiện của câu lệnh hoặc phân tích điều kiện logic để loại trừ các phương án sai.",
       "level3_steps": "Đối chiếu với quy tắc chuẩn của Python (thụt lề, chỉ số từ 0, hàm chuẩn) để chọn phương án đúng nhất."
     },
-    "explanation": "Câu hỏi trích xuất từ tài liệu ôn thi THPT Chuyên đề 10F - Lập trình cơ bản.",
+    "explanation": "Đáp án B đúng vì // là phép chia lấy phần nguyên: 6 // 2 = 3 (đã chạy kiểm chứng bằng Python). Phép chia thường / sẽ cho 3.0, còn các đáp án 6, 2 và 0 không phải kết quả của phép chia nguyên này.",
     "sourceDocTitle": "Chuyên đề 10F. Lập trình cơ bản (Google Drive)"
   },
   {
@@ -1637,7 +1637,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Mô phỏng từng bước thực hiện của câu lệnh hoặc phân tích điều kiện logic để loại trừ các phương án sai.",
       "level3_steps": "Đối chiếu với quy tắc chuẩn của Python (thụt lề, chỉ số từ 0, hàm chuẩn) để chọn phương án đúng nhất."
     },
-    "explanation": "Câu hỏi trích xuất từ tài liệu ôn thi THPT Chuyên đề 10F - Lập trình cơ bản.",
+    "explanation": "Đáp án B đúng vì input() luôn trả về xâu nên muốn được số thực phải bọc bằng float(): float(input(...)) chuyển “3.5” thành số thực 3.5 (đã kiểm chứng bằng Python). Phương án A chỉ nhận về xâu, C dùng int() nên nhập “3.5” sẽ báo lỗi, còn D dùng str() cũng chỉ cho xâu.",
     "sourceDocTitle": "Chuyên đề 10F. Lập trình cơ bản (Google Drive)"
   },
   {
@@ -1672,7 +1672,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Mô phỏng từng bước thực hiện của câu lệnh hoặc phân tích điều kiện logic để loại trừ các phương án sai.",
       "level3_steps": "Đối chiếu với quy tắc chuẩn của Python (thụt lề, chỉ số từ 0, hàm chuẩn) để chọn phương án đúng nhất."
     },
-    "explanation": "Câu hỏi trích xuất từ tài liệu ôn thi THPT Chuyên đề 10F - Lập trình cơ bản.",
+    "explanation": "Đáp án B đúng vì khối lệnh bên trong if chỉ được thực hiện khi điều kiện đúng (True); điều kiện sai (False) thì khối lệnh bị bỏ qua (đã kiểm chứng bằng Python). Câu lệnh if luôn phải có điều kiện, và điều kiện là số 0 được Python coi là sai nên khối lệnh cũng không chạy.",
     "sourceDocTitle": "Chuyên đề 10F. Lập trình cơ bản (Google Drive)"
   },
   {
@@ -1707,7 +1707,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Mô phỏng từng bước thực hiện của câu lệnh hoặc phân tích điều kiện logic để loại trừ các phương án sai.",
       "level3_steps": "Đối chiếu với quy tắc chuẩn của Python (thụt lề, chỉ số từ 0, hàm chuẩn) để chọn phương án đúng nhất."
     },
-    "explanation": "Câu hỏi trích xuất từ tài liệu ôn thi THPT Chuyên đề 10F - Lập trình cơ bản.",
+    "explanation": "Đáp án B đúng vì vòng lặp cộng dồn i = 0, 1, 2, 3, 4, 5 vào s: s = 0 + 1 + 2 + 3 + 4 + 5 = 15 (đã chạy kiểm chứng bằng Python). Lưu ý range(6) dừng trước 6 nên không cộng thêm 6, vì vậy đáp án 21 là sai.",
     "sourceDocTitle": "Chuyên đề 10F. Lập trình cơ bản (Google Drive)"
   },
   {
@@ -1742,7 +1742,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Mô phỏng từng bước thực hiện của câu lệnh hoặc phân tích điều kiện logic để loại trừ các phương án sai.",
       "level3_steps": "Đối chiếu với quy tắc chuẩn của Python (thụt lề, chỉ số từ 0, hàm chuẩn) để chọn phương án đúng nhất."
     },
-    "explanation": "Câu hỏi trích xuất từ tài liệu ôn thi THPT Chuyên đề 10F - Lập trình cơ bản.",
+    "explanation": "Đáp án C đúng vì lợi ích chính của chương trình con là tái sử dụng mã nguồn: viết một lần, gọi nhiều lần, nhờ đó chương trình ngắn gọn hơn và ít lỗi hơn khi chỉ cần sửa một chỗ. Làm cho chương trình ngắn gọn hay giảm thời gian chạy chỉ là hệ quả phụ, còn chương trình con không dùng để tạo giao diện.",
     "sourceDocTitle": "Chuyên đề 10F. Lập trình cơ bản (Google Drive)"
   },
   {
@@ -1777,7 +1777,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Mô phỏng từng bước thực hiện của câu lệnh hoặc phân tích điều kiện logic để loại trừ các phương án sai.",
       "level3_steps": "Đối chiếu với quy tắc chuẩn của Python (thụt lề, chỉ số từ 0, hàm chuẩn) để chọn phương án đúng nhất."
     },
-    "explanation": "Câu hỏi trích xuất từ tài liệu ôn thi THPT Chuyên đề 10F - Lập trình cơ bản.",
+    "explanation": "Đáp án B đúng vì Python định nghĩa chương trình con (hàm) bằng từ khóa def: def my_function(): rồi viết khối lệnh thụt lề bên dưới (đã chạy kiểm chứng). Các từ function, define và sub không phải từ khóa định nghĩa hàm trong Python.",
     "sourceDocTitle": "Chuyên đề 10F. Lập trình cơ bản (Google Drive)"
   },
   {
@@ -1812,7 +1812,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Mô phỏng từng bước thực hiện của câu lệnh hoặc phân tích điều kiện logic để loại trừ các phương án sai.",
       "level3_steps": "Đối chiếu với quy tắc chuẩn của Python (thụt lề, chỉ số từ 0, hàm chuẩn) để chọn phương án đúng nhất."
     },
-    "explanation": "Câu hỏi trích xuất từ tài liệu ôn thi THPT Chuyên đề 10F - Lập trình cơ bản.",
+    "explanation": "Đáp án A đúng vì chuỗi con là một xâu ký tự nằm bên trong một xâu ký tự khác, ví dụ 'tin' là chuỗi con của 'tinhoc' (đã kiểm chứng bằng toán tử in). Chuỗi con không phải là một xâu hoàn toàn khác, không phải phần tử của danh sách, và cũng không phải một phép toán.",
     "sourceDocTitle": "Chuyên đề 10F. Lập trình cơ bản (Google Drive)"
   },
   {
@@ -1847,7 +1847,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Mô phỏng từng bước thực hiện của câu lệnh hoặc phân tích điều kiện logic để loại trừ các phương án sai.",
       "level3_steps": "Đối chiếu với quy tắc chuẩn của Python (thụt lề, chỉ số từ 0, hàm chuẩn) để chọn phương án đúng nhất."
     },
-    "explanation": "Câu hỏi trích xuất từ tài liệu ôn thi THPT Chuyên đề 10F - Lập trình cơ bản.",
+    "explanation": "Đáp án A đúng vì print() in ra giá trị của biểu thức 1 + 2 + 3 + 4 = 10 (đã chạy kiểm chứng bằng Python). Máy tính ra kết quả rồi mới in, nên màn hình hiện số 10 chứ không hiện lại nguyên biểu thức.",
     "sourceDocTitle": "Chuyên đề 10F. Lập trình cơ bản (Google Drive)"
   },
   {
@@ -1882,7 +1882,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Mô phỏng từng bước thực hiện của câu lệnh hoặc phân tích điều kiện logic để loại trừ các phương án sai.",
       "level3_steps": "Đối chiếu với quy tắc chuẩn của Python (thụt lề, chỉ số từ 0, hàm chuẩn) để chọn phương án đúng nhất."
     },
-    "explanation": "Câu hỏi trích xuất từ tài liệu ôn thi THPT Chuyên đề 10F - Lập trình cơ bản.",
+    "explanation": "Đáp án B đúng vì biểu thức 3 + * 5 đặt hai toán tử + và * kề nhau mà không có toán hạng ở giữa nên Python báo lỗi cú pháp (đã kiểm chứng). Lỗi nằm ở cặp toán tử + * chứ không phải ở số 3 hay chỉ ở dấu * riêng lẻ.",
     "sourceDocTitle": "Chuyên đề 10F. Lập trình cơ bản (Google Drive)"
   },
   {
@@ -1917,7 +1917,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Mô phỏng từng bước thực hiện của câu lệnh hoặc phân tích điều kiện logic để loại trừ các phương án sai.",
       "level3_steps": "Đối chiếu với quy tắc chuẩn của Python (thụt lề, chỉ số từ 0, hàm chuẩn) để chọn phương án đúng nhất."
     },
-    "explanation": "Câu hỏi trích xuất từ tài liệu ôn thi THPT Chuyên đề 10F - Lập trình cơ bản.",
+    "explanation": "Đáp án C là phát biểu sai vì Python có câu lệnh đơn giản, gần ngôn ngữ tự nhiên nên rất phổ biến trong giáo dục, ngược hẳn với điều phương án này nói. Ba phát biểu còn lại đều đúng: Python là ngôn ngữ bậc cao, mã nguồn mở và có câu lệnh gần ngôn ngữ tự nhiên.",
     "sourceDocTitle": "Chuyên đề 10F. Lập trình cơ bản (Google Drive)"
   },
   {
@@ -1952,7 +1952,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Mô phỏng từng bước thực hiện của câu lệnh hoặc phân tích điều kiện logic để loại trừ các phương án sai.",
       "level3_steps": "Đối chiếu với quy tắc chuẩn của Python (thụt lề, chỉ số từ 0, hàm chuẩn) để chọn phương án đúng nhất."
     },
-    "explanation": "Câu hỏi trích xuất từ tài liệu ôn thi THPT Chuyên đề 10F - Lập trình cơ bản.",
+    "explanation": "Đáp án C đúng vì chế độ gõ lệnh trực tiếp (tương tác, dấu nhắc >>>) dùng để tính toán và kiểm tra nhanh từng lệnh, kết quả hiện ngay sau khi nhấn Enter. Chế độ soạn thảo không có dấu nhắc >>> mà có con trỏ soạn thảo để viết cả chương trình, và Python chỉ có hai chế độ này.",
     "sourceDocTitle": "Chuyên đề 10F. Lập trình cơ bản (Google Drive)"
   },
   {
@@ -1987,7 +1987,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Mô phỏng từng bước thực hiện của câu lệnh hoặc phân tích điều kiện logic để loại trừ các phương án sai.",
       "level3_steps": "Đối chiếu với quy tắc chuẩn của Python (thụt lề, chỉ số từ 0, hàm chuẩn) để chọn phương án đúng nhất."
     },
-    "explanation": "Câu hỏi trích xuất từ tài liệu ôn thi THPT Chuyên đề 10F - Lập trình cơ bản.",
+    "explanation": "Đáp án B đúng vì muốn viết một đoạn văn xuống dòng giữa xâu thì dùng cặp ba dấu nháy kép để bao xâu nhiều dòng, ví dụ xâu gồm dòng1 rồi xuống dòng dòng2 sẽ in ra hai dòng (đã kiểm chứng bằng Python). Dấu nháy đơn hay nháy kép thường chỉ bao được xâu trên một dòng.",
     "sourceDocTitle": "Chuyên đề 10F. Lập trình cơ bản (Google Drive)"
   },
   {
@@ -2022,7 +2022,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Mô phỏng từng bước thực hiện của câu lệnh hoặc phân tích điều kiện logic để loại trừ các phương án sai.",
       "level3_steps": "Đối chiếu với quy tắc chuẩn của Python (thụt lề, chỉ số từ 0, hàm chuẩn) để chọn phương án đúng nhất."
     },
-    "explanation": "Câu hỏi trích xuất từ tài liệu ôn thi THPT Chuyên đề 10F - Lập trình cơ bản.",
+    "explanation": "Đáp án D là phát biểu sai vì chương trình dịch nhận đầu vào là chương trình viết bằng ngôn ngữ bậc cao (chương trình nguồn) và chuyển đổi thành chương trình trên ngôn ngữ máy (chương trình đích), chứ không phải đổi từ ngôn ngữ bậc thấp sang bậc cao. Ba phát biểu còn lại đều đúng: chương trình máy chạy ngay được, chương trình dịch làm nhiệm vụ chuyển đổi, và lập trình là dùng cấu trúc dữ liệu và câu lệnh để diễn đạt thuật toán.",
     "sourceDocTitle": "Chuyên đề 10F. Lập trình cơ bản (Google Drive)"
   },
   {
@@ -2057,7 +2057,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Mô phỏng từng bước thực hiện của câu lệnh hoặc phân tích điều kiện logic để loại trừ các phương án sai.",
       "level3_steps": "Đối chiếu với quy tắc chuẩn của Python (thụt lề, chỉ số từ 0, hàm chuẩn) để chọn phương án đúng nhất."
     },
-    "explanation": "Câu hỏi trích xuất từ tài liệu ôn thi THPT Chuyên đề 10F - Lập trình cơ bản.",
+    "explanation": "Đáp án C đúng vì mỗi ngôn ngữ lập trình đều có ba thành phần cơ bản: bảng chữ cái (tập ký tự được dùng), cú pháp (quy tắc viết câu lệnh) và ngữ nghĩa (ý nghĩa của câu lệnh). Thiếu bất kỳ thành phần nào trong ba thành phần này thì chưa đủ để định nghĩa một ngôn ngữ lập trình.",
     "sourceDocTitle": "Chuyên đề 10F. Lập trình cơ bản (Google Drive)"
   },
   {
@@ -2092,7 +2092,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Mô phỏng từng bước thực hiện của câu lệnh hoặc phân tích điều kiện logic để loại trừ các phương án sai.",
       "level3_steps": "Đối chiếu với quy tắc chuẩn của Python (thụt lề, chỉ số từ 0, hàm chuẩn) để chọn phương án đúng nhất."
     },
-    "explanation": "Câu hỏi trích xuất từ tài liệu ôn thi THPT Chuyên đề 10F - Lập trình cơ bản.",
+    "explanation": "Đáp án D đúng vì if và else đều là từ khóa của Python (đã kiểm chứng bằng mô-đun keyword). Các tên program, sqr (từ khóa của Pascal), uses, var, include, const đều không phải từ khóa trong Python.",
     "sourceDocTitle": "Chuyên đề 10F. Lập trình cơ bản (Google Drive)"
   },
   {
@@ -2127,7 +2127,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Mô phỏng từng bước thực hiện của câu lệnh hoặc phân tích điều kiện logic để loại trừ các phương án sai.",
       "level3_steps": "Đối chiếu với quy tắc chuẩn của Python (thụt lề, chỉ số từ 0, hàm chuẩn) để chọn phương án đúng nhất."
     },
-    "explanation": "Câu hỏi trích xuất từ tài liệu ôn thi THPT Chuyên đề 10F - Lập trình cơ bản.",
+    "explanation": "Đáp án A đúng vì tên biến không được bắt đầu bằng chữ số: 11tinhoc vi phạm quy tắc đặt tên, kiểm chứng bằng Python cho thấy 11tinhoc không phải tên hợp lệ. Ba tên còn lại đều hợp lệ: tinhoc11 bắt đầu bằng chữ cái, tin_hoc chứa dấu _, còn _11 bắt đầu bằng dấu _.",
     "sourceDocTitle": "Chuyên đề 10F. Lập trình cơ bản (Google Drive)"
   },
   {
@@ -2162,7 +2162,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Mô phỏng từng bước thực hiện của câu lệnh hoặc phân tích điều kiện logic để loại trừ các phương án sai.",
       "level3_steps": "Đối chiếu với quy tắc chuẩn của Python (thụt lề, chỉ số từ 0, hàm chuẩn) để chọn phương án đúng nhất."
     },
-    "explanation": "Câu hỏi trích xuất từ tài liệu ôn thi THPT Chuyên đề 10F - Lập trình cơ bản.",
+    "explanation": "Đáp án A đúng vì b = 10 gán số nguyên 10 cho biến b bằng đúng một dấu bằng (phép gán). Phương án B gán cho biến B khác hẳn biến b vì Python phân biệt chữ hoa và chữ thường; C dùng == là phép so sánh chứ không gán; D gán xâu ‘10’ chứ không phải số nguyên 10.",
     "sourceDocTitle": "Chuyên đề 10F. Lập trình cơ bản (Google Drive)"
   },
   {
@@ -2197,7 +2197,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Mô phỏng từng bước thực hiện của câu lệnh hoặc phân tích điều kiện logic để loại trừ các phương án sai.",
       "level3_steps": "Đối chiếu với quy tắc chuẩn của Python (thụt lề, chỉ số từ 0, hàm chuẩn) để chọn phương án đúng nhất."
     },
-    "explanation": "Câu hỏi trích xuất từ tài liệu ôn thi THPT Chuyên đề 10F - Lập trình cơ bản.",
+    "explanation": "Đáp án D đúng vì a + b = 100 không phải lệnh gán: vế trái của phép gán phải là một tên biến, còn a + b là một biểu thức nên Python báo lỗi cú pháp cannot assign to expression (đã kiểm chứng). Ba trường hợp còn lại đều là lệnh gán hợp lệ: cd = 50, a = 10, và a = a * 2 gán lại giá trị mới cho a.",
     "sourceDocTitle": "Chuyên đề 10F. Lập trình cơ bản (Google Drive)"
   },
   {
@@ -2232,7 +2232,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Mô phỏng từng bước thực hiện của câu lệnh hoặc phân tích điều kiện logic để loại trừ các phương án sai.",
       "level3_steps": "Đối chiếu với quy tắc chuẩn của Python (thụt lề, chỉ số từ 0, hàm chuẩn) để chọn phương án đúng nhất."
     },
-    "explanation": "Câu hỏi trích xuất từ tài liệu ôn thi THPT Chuyên đề 10F - Lập trình cơ bản.",
+    "explanation": "Đáp án C đúng vì lệnh Max = 2021: thừa dấu hai chấm ở cuối nên Python báo lỗi cú pháp (đã kiểm chứng). Tên Max không trùng từ khóa và lệnh gán không có dấu = thừa, nên hai phương án A và B đều sai.",
     "sourceDocTitle": "Chuyên đề 10F. Lập trình cơ bản (Google Drive)"
   },
   {
@@ -2267,7 +2267,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Mô phỏng từng bước thực hiện của câu lệnh hoặc phân tích điều kiện logic để loại trừ các phương án sai.",
       "level3_steps": "Đối chiếu với quy tắc chuẩn của Python (thụt lề, chỉ số từ 0, hàm chuẩn) để chọn phương án đúng nhất."
     },
-    "explanation": "Câu hỏi trích xuất từ tài liệu ôn thi THPT Chuyên đề 10F - Lập trình cơ bản.",
+    "explanation": "Đáp án B đúng vì trong Python phép gán viết theo dạng A = <giá trị>: tên biến ở vế trái, giá trị ở vế phải, nối bằng một dấu bằng. Dạng A := <giá trị> là cú pháp của Pascal, còn đặt giá trị ở vế trái như phương án C thì ngược quy tắc của Python.",
     "sourceDocTitle": "Chuyên đề 10F. Lập trình cơ bản (Google Drive)"
   },
   {
@@ -2302,7 +2302,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Mô phỏng từng bước thực hiện của câu lệnh hoặc phân tích điều kiện logic để loại trừ các phương án sai.",
       "level3_steps": "Đối chiếu với quy tắc chuẩn của Python (thụt lề, chỉ số từ 0, hàm chuẩn) để chọn phương án đúng nhất."
     },
-    "explanation": "Câu hỏi trích xuất từ tài liệu ôn thi THPT Chuyên đề 10F - Lập trình cơ bản.",
+    "explanation": "Đáp án B đúng vì trong Python phép gán dùng một dấu bằng và phép nhân viết bằng dấu *: S = R * R * pi tính đúng diện tích hình tròn theo công thức S = pi × R². Các phương án dùng := là cú pháp của Pascal chứ không phải Python, còn viết 2(R) hay R² thì Python không hiểu.",
     "sourceDocTitle": "Chuyên đề 10F. Lập trình cơ bản (Google Drive)"
   },
   {
@@ -2337,7 +2337,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Mô phỏng từng bước thực hiện của câu lệnh hoặc phân tích điều kiện logic để loại trừ các phương án sai.",
       "level3_steps": "Đối chiếu với quy tắc chuẩn của Python (thụt lề, chỉ số từ 0, hàm chuẩn) để chọn phương án đúng nhất."
     },
-    "explanation": "Câu hỏi trích xuất từ tài liệu ôn thi THPT Chuyên đề 10F - Lập trình cơ bản.",
+    "explanation": "Đáp án A đúng vì lũy thừa trong Python viết bằng toán tử **: 3**4 = 81 (đã chạy kiểm chứng). Toán tử // là chia lấy phần nguyên (3//4 = 0), % là chia lấy phần dư (3%4 = 3), còn 3*3+3*3 = 18 không phải 3 mũ 4.",
     "sourceDocTitle": "Chuyên đề 10F. Lập trình cơ bản (Google Drive)"
   },
   {
@@ -2372,7 +2372,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Mô phỏng từng bước thực hiện của câu lệnh hoặc phân tích điều kiện logic để loại trừ các phương án sai.",
       "level3_steps": "Đối chiếu với quy tắc chuẩn của Python (thụt lề, chỉ số từ 0, hàm chuẩn) để chọn phương án đúng nhất."
     },
-    "explanation": "Câu hỏi trích xuất từ tài liệu ôn thi THPT Chuyên đề 10F - Lập trình cơ bản.",
+    "explanation": "Đáp án B đúng vì khi chuyển phân số sang Python phải đặt cả tử và mẫu trong ngoặc: (2*x+1)/(x+2); thử với x = 2 cho kết quả 1.25 (đã kiểm chứng). Viết 2*x+1/x+2 thiếu ngoặc nên máy chỉ chia 1 cho x rồi cộng các số hạng khác, cho ra 6.5; còn (2*x+1)(x+2) thiếu toán tử nhân nên báo lỗi cú pháp.",
     "sourceDocTitle": "Chuyên đề 10F. Lập trình cơ bản (Google Drive)"
   },
   {
@@ -2407,7 +2407,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Mô phỏng từng bước thực hiện của câu lệnh hoặc phân tích điều kiện logic để loại trừ các phương án sai.",
       "level3_steps": "Đối chiếu với quy tắc chuẩn của Python (thụt lề, chỉ số từ 0, hàm chuẩn) để chọn phương án đúng nhất."
     },
-    "explanation": "Câu hỏi trích xuất từ tài liệu ôn thi THPT Chuyên đề 10F - Lập trình cơ bản.",
+    "explanation": "Đáp án A đúng vì lũy thừa làm trước: 5**2 = 25, chia nguyên 8//3 = 2, rồi tính từ trái sang phải 10 – 25 + 2 + 2 = –11 (đã chạy kiểm chứng bằng Python). Ai tính 10 – 5 trước rồi mới lũy thừa sẽ ra đáp án sai.",
     "sourceDocTitle": "Chuyên đề 10F. Lập trình cơ bản (Google Drive)"
   },
   {
@@ -2442,7 +2442,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Mô phỏng từng bước thực hiện của câu lệnh hoặc phân tích điều kiện logic để loại trừ các phương án sai.",
       "level3_steps": "Đối chiếu với quy tắc chuẩn của Python (thụt lề, chỉ số từ 0, hàm chuẩn) để chọn phương án đúng nhất."
     },
-    "explanation": "Câu hỏi trích xuất từ tài liệu ôn thi THPT Chuyên đề 10F - Lập trình cơ bản.",
+    "explanation": "Đáp án A đúng vì y = 4 nên y % 2 = 0, điều kiện y % 2 == 0 đúng nên chương trình in ra dòng Là số chẵn (đã chạy kiểm chứng bằng Python). Nhánh else chỉ chạy khi y là số lẻ, còn chương trình không hề bị lỗi cú pháp.",
     "sourceDocTitle": "Chuyên đề 10F. Lập trình cơ bản (Google Drive)"
   },
   {

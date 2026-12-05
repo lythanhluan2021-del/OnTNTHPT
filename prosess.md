@@ -1311,3 +1311,9 @@ Nếu phiên sau thấy `main` lệch remote: `git fetch` + `git log HEAD..origi
 - Thầy quyết giữ lại, KHÔNG nhập: 37 câu nguồn không đáp án (quyết 16:37 — bỏ qua cả 37; đã kiểm tra kỹ: thật sự không có đáp án trong file); 4 câu mạo từ tiet-7-8 #7/#26/#27/#29 (quyết 16:07); 3 câu week-16 Ex3 #2/#3/#6 (file nguồn thiếu phương án — chờ thầy bổ sung phương án sau nếu muốn nhập).
 - Hệ quả còn mở: chủ đề T13/T14/T15 trong sidebar vẫn 0 câu thật (4 file week-13..16 không lấp được); file kế hoạch ghi 2026–2027 nhưng nội dung ghi "NĂM HỌC 2025–2026" — thầy kiểm tra lại khi rảnh.
 - Bản live hiện tại: buildId Z12vFm95-3qb8EMiuRuj2, 419 mã Q-ENG, HS đăng nhập bình thường.
+
+## 05/12/2026 — GĐ2 M3: LỜI GIẢI PYTHON (47 CÂU)
+- Kiểm chứng trước: bank có 48 mã PY (PY-01, 02, 04–20, 22–39, 41, 43–51, 54 — các số 03, 21, 40, 42, 52, 53 không tồn tại); đúng 47 câu có explanation placeholder "Câu hỏi trích xuất từ tài liệu ôn thi THPT Chuyên đề 10F - Lập trình cơ bản." (trừ PY-01 đã có lời giải thật). Đã viết lời giải thật cho đúng 47 câu đó.
+- Câu có code đều CHẠY bằng Python thật để xác minh trước khi viết (vd: range(5)=[0,1,2,3,4]; 4+15/5=7.0; 6-6/2+4*5-6/2=20.0; 3**4=81; x=2: (2x+1)/(x+2)=1.25; 10-5**2+8//3+2=-11; 4/0 → ZeroDivisionError; 3 + * 2 → SyntaxError; float("3.5")=3.5, int("3.5") → ValueError; gán s[0] trên xâu → TypeError).
+- Phạm vi sửa: CHỈ trường explanation của 47 câu (git diff: 47 thêm / 47 bớt, 1 file src/data/sampleBank.ts); stem/options/key/hints/difficulty không đổi câu nào; PY-01 nguyên vẹn; 0 placeholder còn lại; cả 47 lời giải mới đều ghi rõ đáp án đúng, độ dài 140–430 ký tự.
+- tsc 0, build đạt; users.json không động. ĐÃ LÊN WEB (xem commit + buildId dưới đây).
