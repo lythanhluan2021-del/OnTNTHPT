@@ -1311,6 +1311,7 @@ Nếu phiên sau thấy `main` lệch remote: `git fetch` + `git log HEAD..origi
 - Thầy quyết giữ lại, KHÔNG nhập: 37 câu nguồn không đáp án (quyết 16:37 — bỏ qua cả 37; đã kiểm tra kỹ: thật sự không có đáp án trong file); 4 câu mạo từ tiet-7-8 #7/#26/#27/#29 (quyết 16:07); 3 câu week-16 Ex3 #2/#3/#6 (file nguồn thiếu phương án — chờ thầy bổ sung phương án sau nếu muốn nhập).
 - Hệ quả còn mở: chủ đề T13/T14/T15 trong sidebar vẫn 0 câu thật (4 file week-13..16 không lấp được); file kế hoạch ghi 2026–2027 nhưng nội dung ghi "NĂM HỌC 2025–2026" — thầy kiểm tra lại khi rảnh.
 - Bản live hiện tại: buildId Z12vFm95-3qb8EMiuRuj2, 419 mã Q-ENG, HS đăng nhập bình thường.
+- LỖI SIDEBAR TRÊN ĐIỆN THOẠI (thầy báo 16:50, kèm ảnh màn hình luyện tập 10F): khi đang mở 1 câu hỏi thì KHÔNG còn nút nào mở được sidebar — do 2 việc cộng lại: (1) nút hamburger ở header đã bỏ theo yêu cầu thầy 13:27; (2) BottomNav (có nút "Bài học") bị ẩn khi đang làm bài (page.tsx: chỉ render khi !(practice && currentQuestion)). Sidebar lúc đóng thì trượt khỏi màn hình, nút mở/đóng nằm bên trong sidebar nên không bấm được.
 
 ## 05/12/2026 — GĐ2 M3: LỜI GIẢI PYTHON (47 CÂU)
 - Kiểm chứng trước: bank có 48 mã PY (PY-01, 02, 04–20, 22–39, 41, 43–51, 54 — các số 03, 21, 40, 42, 52, 53 không tồn tại); đúng 47 câu có explanation placeholder "Câu hỏi trích xuất từ tài liệu ôn thi THPT Chuyên đề 10F - Lập trình cơ bản." (trừ PY-01 đã có lời giải thật). Đã viết lời giải thật cho đúng 47 câu đó.
