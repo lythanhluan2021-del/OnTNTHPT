@@ -23,6 +23,7 @@ import {
   PanelLeftClose,
   PanelLeftOpen,
   Calendar,
+  Award,
 } from "lucide-react";
 
 /**
@@ -86,7 +87,11 @@ interface SidebarProps {
   selectedSubjectId: string;
   onSelectSubject: (subjectId: string) => void;
   selectedTopicId: string;
-  onSelectTopic: (topicId: string) => void;
+  onSelectTopic: (topicId: string, source?: "practice" | "exam") => void;
+  // Số câu "Thử sức" (đề thi thật) theo từng topic — để vẽ dòng con "Thử sức (N câu)"
+  examCountByTopic?: Record<string, number>;
+  // Tab nguồn đang mở của topic đang chọn — để tô sáng dòng con Thử sức khi đang mở nó
+  activePracticeSource?: "practice" | "exam";
   isCollapsed?: boolean;
   onToggleCollapsed?: () => void;
 }
@@ -99,6 +104,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
   onSelectSubject,
   selectedTopicId,
   onSelectTopic,
+  examCountByTopic = {},
+  activePracticeSource = "practice",
   isCollapsed = false,
   onToggleCollapsed,
 }) => {
@@ -621,6 +628,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                             {topicList.map((topic) => {
                               const isCurrent = topic.id === selectedTopicId;
                               const { week: topicWeek, cleanName } = parseTopicInfo(topic.name);
+                              const examCount = examCountByTopic[topic.id] || 0;
 
                               return (
                                 <div key={topic.id} className="group relative">
@@ -682,6 +690,30 @@ export const Sidebar: React.FC<SidebarProps> = ({
                                       />
                                     </div>
                                   </button>
+                                  {/* Dòng con "Thử sức": chỉ hiện khi topic có câu đề thi thật — bấm vào mở thẳng tab Thử sức */}
+                                  {examCount > 0 && (
+                                    <button
+                                      onClick={() => {
+                                        soundManager.playClick();
+                                        onSelectTopic(topic.id, "exam");
+                                        if (typeof window !== "undefined" && window.innerWidth < 768) {
+                                          onClose();
+                                        }
+                                      }}
+                                      className={`mt-1.5 ml-4 flex w-[calc(100%-1rem)] items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-left text-[11px] font-bold transition-all duration-200 ${
+                                        isCurrent && activePracticeSource === "exam"
+                                          ? "border-l-4 border-amber-400 bg-amber-400/20 text-amber-800 shadow-inner dark:bg-amber-400/15 dark:text-amber-200"
+                                          : "bg-white/40 text-amber-700 hover:bg-amber-400/10 hover:text-amber-800 dark:bg-white/[0.03] dark:text-amber-300 dark:hover:bg-amber-400/10 dark:hover:text-amber-200"
+                                      }`}
+                                      title={`Thử sức với câu hỏi đề thi chính thức tốt nghiệp THPT (${examCount} câu)`}
+                                    >
+                                      <Award className="h-3.5 w-3.5 flex-shrink-0 text-amber-500 dark:text-amber-300" />
+                                      <span>Thử sức</span>
+                                      <span className="font-medium text-amber-600/80 dark:text-amber-300/80">
+                                        ({examCount} câu)
+                                      </span>
+                                    </button>
+                                  )}
                                 </div>
                               );
                             })}

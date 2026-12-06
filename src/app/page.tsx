@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect, useMemo } from "react";
+import React, { useState, useEffect, useMemo, useRef } from "react";
 import { Question, StudentAttempt, Subject, Topic, MockExam, ExamResult } from "@/types";
 import { INITIAL_QUESTIONS, INITIAL_SUBJECTS } from "@/data/sampleBank";
 import { Sidebar } from "@/components/Layout/Sidebar";
@@ -158,6 +158,10 @@ export default function AppHome() {
 
   // Tab nguồn câu hỏi trong topic: "Luyện tập" (câu ôn tập cũ) | "Thử sức" (chỉ câu đề thi thật)
   const [activePracticeSource, setActivePracticeSource] = useState<"practice" | "exam">("practice");
+
+  // Nguồn muốn mở khi chọn topic từ dòng con "Thử sức" trong sidebar — effect đổi
+  // chủ đề sẽ dùng giá trị này thay vì mặc định về "practice" (xem useEffect bên dưới).
+  const pendingPracticeSourceRef = useRef<"practice" | "exam" | null>(null);
 
   // Đảo ngẫu nhiên câu hỏi & đáp án (Tránh học thuộc lòng theo vị trí)
   const [isShuffleEnabled, setIsShuffleEnabled] = useState<boolean>(true);
@@ -511,6 +515,17 @@ export default function AppHome() {
     return allTopicQuestions.filter((q) => q.isExamQuestion === true).length;
   }, [allTopicQuestions]);
 
+  // Số câu "Thử sức" (đề thi thật) theo từng topic — sidebar vẽ dòng con "Thử sức (N câu)"
+  const examCountByTopic = useMemo(() => {
+    const counts: Record<string, number> = {};
+    questions.forEach((q) => {
+      if (q.isExamQuestion === true) {
+        counts[q.topicId] = (counts[q.topicId] || 0) + 1;
+      }
+    });
+    return counts;
+  }, [questions]);
+
   const practiceQuestionsCount = useMemo(() => {
     return allTopicQuestions.length - examQuestionsCount;
   }, [allTopicQuestions, examQuestionsCount]);
@@ -612,9 +627,10 @@ export default function AppHome() {
     setMaxComboInSession(0);
   }, [selectedTopicId, activeQuestionFormat]);
 
-  // Về tab "Luyện tập" khi đổi chủ đề
+  // Về tab "Luyện tập" khi đổi chủ đề — trừ khi vừa bấm dòng con "Thử sức" trong sidebar
   useEffect(() => {
-    setActivePracticeSource("practice");
+    setActivePracticeSource(pendingPracticeSourceRef.current ?? "practice");
+    pendingPracticeSourceRef.current = null;
   }, [selectedTopicId]);
 
   // Câu hỏi hiện tại
@@ -1008,8 +1024,16 @@ export default function AppHome() {
     }
   };
 
-  // Chọn chủ đề để ôn luyện
-  const handleSelectTopic = (topicId: string) => {
+  // Chọn chủ đề để ôn luyện; source "exam" = mở thẳng tab Thử sức (bấm dòng con trong sidebar)
+  const handleSelectTopic = (topicId: string, source?: "practice" | "exam") => {
+    if (source) {
+      if (topicId === selectedTopicId) {
+        // Đang ở đúng topic rồi: effect đổi chủ đề không chạy nên đặt thẳng tab nguồn
+        setActivePracticeSource(source);
+      } else {
+        pendingPracticeSourceRef.current = source;
+      }
+    }
     setSelectedTopicId(topicId);
     setCurrentQuestionIndex(0);
     setActiveTab("practice");
@@ -1121,6 +1145,8 @@ export default function AppHome() {
         onSelectSubject={handleSelectSubject}
         selectedTopicId={selectedTopicId}
         onSelectTopic={handleSelectTopic}
+        examCountByTopic={examCountByTopic}
+        activePracticeSource={activePracticeSource}
         isCollapsed={isSidebarCollapsed}
         onToggleCollapsed={toggleSidebarCollapsed}
       />
