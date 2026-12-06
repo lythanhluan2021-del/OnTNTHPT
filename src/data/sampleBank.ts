@@ -12,163 +12,80 @@ export const INITIAL_SUBJECTS: Subject[] = [
         "name": "Chuyên đề 10F: Luyện tập NNLT Python",
         "subjectId": "tin-hoc-12",
         "chapter": "Phần 1: Luyện tập NNLT Python (Tuần 2 – 6)",
-        "totalQuestions": 53,
-        "mcCount": 48,
+        "totalQuestions": 59,
+        "mcCount": 54,
         "tfCount": 5,
         "hasTheory": true
-      },
-      {
-        "id": "tin-thu-suc-lap-trinh",
-        "name": "Thử sức — Lập trình Python/C++ (lớp 10/11)",
-        "subjectId": "tin-hoc-12",
-        "chapter": "Ôn tập lớp 10/11: Lập trình cơ bản",
-        "totalQuestions": 6,
-        "mcCount": 6,
-        "hasTheory": false
       },
       {
         "id": "tin-ai-tri-tue-nhan-tao",
         "name": "Chuyên đề 12A: Giới thiệu Trí tuệ Nhân tạo",
         "subjectId": "tin-hoc-12",
         "chapter": "Chủ đề 1: Giới thiệu Trí tuệ nhân tạo (Tuần 7)",
-        "totalQuestions": 94,
-        "mcCount": 76,
+        "totalQuestions": 103,
+        "mcCount": 85,
         "tfCount": 18,
         "hasTheory": true
-      },
-      {
-        "id": "tin-thu-suc-bai-1-2",
-        "name": "Thử sức — Trí tuệ nhân tạo (Bài 1–2)",
-        "subjectId": "tin-hoc-12",
-        "chapter": "Chủ đề 1: Máy tính và xã hội tri thức",
-        "totalQuestions": 7,
-        "mcCount": 7,
-        "hasTheory": false
       },
       {
         "id": "tin-cd3-thiet-bi-mang",
         "name": "Bài 3: Một số thiết bị Mạng thông dụng",
         "subjectId": "tin-hoc-12",
         "chapter": "Chủ đề 2: Mạng máy tính và Internet (Tuần 8 – 10)",
-        "totalQuestions": 269,
-        "mcCount": 221,
-        "tfCount": 48,
+        "totalQuestions": 273,
+        "mcCount": 224,
+        "tfCount": 49,
         "hasTheory": true
-      },
-      {
-        "id": "tin-thu-suc-bai-3",
-        "name": "Thử sức — Thiết bị mạng thông dụng (Bài 3)",
-        "subjectId": "tin-hoc-12",
-        "chapter": "Chủ đề 2: Mạng máy tính và Internet",
-        "totalQuestions": 4,
-        "mcCount": 3,
-        "tfCount": 1,
-        "hasTheory": false
       },
       {
         "id": "tin-12b-bai-4-giao-thuc-mang",
         "name": "Bài 4: Giao thức mạng",
         "subjectId": "tin-hoc-12",
         "chapter": "Chủ đề 2: Mạng máy tính và Internet (Tuần 8 – 10)",
-        "totalQuestions": 137,
-        "mcCount": 98,
-        "tfCount": 39,
+        "totalQuestions": 139,
+        "mcCount": 99,
+        "tfCount": 40,
         "hasTheory": true
-      },
-      {
-        "id": "tin-thu-suc-bai-4",
-        "name": "Thử sức — Giao thức mạng (Bài 4)",
-        "subjectId": "tin-hoc-12",
-        "chapter": "Chủ đề 2: Mạng máy tính và Internet",
-        "totalQuestions": 1,
-        "tfCount": 1,
-        "hasTheory": false
-      },
-      {
-        "id": "tin-thu-suc-bai-5",
-        "name": "Thử sức — Chia sẻ tài nguyên trên mạng (Bài 5)",
-        "subjectId": "tin-hoc-12",
-        "chapter": "Chủ đề 2: Mạng máy tính và Internet",
-        "totalQuestions": 1,
-        "mcCount": 1,
-        "hasTheory": false
       },
       {
         "id": "tin-dao-duc-phap-luat-so",
         "name": "Chuyên đề 11D, 12D: Đạo đức, pháp luật & văn hóa số",
         "subjectId": "tin-hoc-12",
         "chapter": "Chủ đề 3: Đạo đức, pháp luật & văn hoá số (Tuần 11)",
-        "totalQuestions": 72,
-        "mcCount": 57,
+        "totalQuestions": 78,
+        "mcCount": 63,
         "tfCount": 15,
         "hasTheory": true
-      },
-      {
-        "id": "tin-thu-suc-bai-6",
-        "name": "Thử sức — Giao tiếp và ứng xử trong không gian mạng (Bài 6)",
-        "subjectId": "tin-hoc-12",
-        "chapter": "Chủ đề 3: Đạo đức, pháp luật và văn hoá trong môi trường số",
-        "totalQuestions": 6,
-        "mcCount": 6,
-        "hasTheory": false
       },
       {
         "id": "tin-chuyen-de-12f-web",
         "name": "Chuyên đề 12F: Tạo trang web với HTML & CSS",
         "subjectId": "tin-hoc-12",
         "chapter": "Chủ đề 4: Tạo trang web với HTML & CSS (Tuần 12 – 20)",
-        "totalQuestions": 129,
-        "mcCount": 117,
-        "tfCount": 12,
+        "totalQuestions": 142,
+        "mcCount": 128,
+        "tfCount": 14,
         "hasTheory": true
-      },
-      {
-        "id": "tin-thu-suc-bai-7-18",
-        "name": "Thử sức — Tạo trang web với HTML & CSS (Bài 7–18)",
-        "subjectId": "tin-hoc-12",
-        "chapter": "Chủ đề 4: Giải quyết vấn đề với sự trợ giúp của máy tính",
-        "totalQuestions": 13,
-        "mcCount": 11,
-        "tfCount": 2,
-        "hasTheory": false
       },
       {
         "id": "tin-chuyen-de-12e-web",
         "name": "Chuyên đề 12E: Thực hành phần mềm tạo trang web",
         "subjectId": "tin-hoc-12",
         "chapter": "Chủ đề 4: Thực hành phần mềm tạo trang web (Tuần 12 – 20)",
-        "totalQuestions": 111,
+        "totalQuestions": 113,
         "mcCount": 87,
-        "tfCount": 24,
+        "tfCount": 26,
         "hasTheory": true
-      },
-      {
-        "id": "tin-thu-suc-thud",
-        "name": "Thử sức — Tin học ứng dụng (Bài 22–28)",
-        "subjectId": "tin-hoc-12",
-        "chapter": "Phần riêng: Tin học ứng dụng",
-        "totalQuestions": 2,
-        "tfCount": 2,
-        "hasTheory": false
       },
       {
         "id": "tin-huong-nghiep-dich-vu",
         "name": "Chuyên đề 12G: Giới thiệu nhóm nghề dịch vụ và quản trị",
         "subjectId": "tin-hoc-12",
         "chapter": "Chủ đề 5: Hướng nghiệp với tin học (Tuần 21 – 23)",
-        "totalQuestions": 71,
-        "mcCount": 60,
+        "totalQuestions": 79,
+        "mcCount": 68,
         "tfCount": 11,
         "hasTheory": true
-      },
-      {
-        "id": "tin-thu-suc-bai-19-21",
-        "name": "Thử sức — Hướng nghiệp với tin học (Bài 19–21)",
-        "subjectId": "tin-hoc-12",
-        "chapter": "Chủ đề 5: Hướng nghiệp với tin học",
-        "totalQuestions": 8,
-        "mcCount": 8,
-        "hasTheory": false
       },
       {
         "id": "tin-huong-nghiep-ict",
@@ -191,20 +108,10 @@ export const INITIAL_SUBJECTS: Subject[] = [
         "name": "Chuyên đề 11F: Giới thiệu các hệ CSDL (Tuần 26 – 29)",
         "subjectId": "tin-hoc-12",
         "chapter": "Chủ đề 6: Cơ sở dữ liệu quan hệ (Tuần 26 – 29)",
-        "totalQuestions": 120,
-        "mcCount": 107,
-        "tfCount": 13,
+        "totalQuestions": 126,
+        "mcCount": 111,
+        "tfCount": 15,
         "hasTheory": true
-      },
-      {
-        "id": "tin-thu-suc-csdl",
-        "name": "Thử sức — Cơ sở dữ liệu (lớp 11, ngoài SGK 12)",
-        "subjectId": "tin-hoc-12",
-        "chapter": "Ôn tập lớp 11: Hệ cơ sở dữ liệu",
-        "totalQuestions": 6,
-        "mcCount": 4,
-        "tfCount": 2,
-        "hasTheory": false
       },
       {
         "id": "tin-giai-de-mau",
@@ -213,15 +120,6 @@ export const INITIAL_SUBJECTS: Subject[] = [
         "chapter": "Luyện giải đề mẫu chuẩn tốt nghiệp (Tuần 30 – 35)",
         "totalQuestions": 4,
         "mcCount": 4
-      },
-      {
-        "id": "tin-thu-suc-tong-hop",
-        "name": "Thử sức tổng hợp",
-        "subjectId": "tin-hoc-12",
-        "chapter": "Thử sức tổng hợp",
-        "totalQuestions": 2,
-        "mcCount": 2,
-        "hasTheory": false
       },
     ]
   },
@@ -41105,9 +41003,10 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-TS26-L1-MC-01",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-thu-suc-lap-trinh",
-    "topicName": "Thử sức — Lập trình Python/C++ (lớp 10/11)",
-    "chapterName": "Ôn tập lớp 10/11: Lập trình cơ bản",
+    "topicId": "tin-lap-trinh-python",
+    "isExamQuestion": true,
+    "topicName": "Chuyên đề 10F: Luyện tập NNLT Python",
+    "chapterName": "Phần 1: Luyện tập NNLT Python (Tuần 2 – 6)",
     "difficulty": "VanDung",
     "content": "Lựa chọn ngôn ngữ lập trình Python hoặc C++ để tìm hiểu đoạn chương trình sau:\nPython:\nL = [2, 5, 4]\nk, n, T = 1, 3, 0\nfor i in range(0, n):\n    for j in range(0, i + 1):\n        T = T + k * L[j]\n    k = -1 * k\nC++:\nint k = 1, n = 3, T = 0, L[] = {2, 5, 4};\nfor (int i = 0; i < n; i++) {\n    for (int j = 0; j < i + 1; j++) {\n        T = T + k * L[j];\n    }\n    k = -1 * k;\n}\nSau khi thực hiện đoạn chương trình trên, biến T có giá trị nào sau đây?",
     "options": [
@@ -41140,9 +41039,10 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-TS26-L1-MC-02",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-thu-suc-tong-hop",
-    "topicName": "Thử sức tổng hợp",
-    "chapterName": "Thử sức tổng hợp",
+    "topicId": "tin-ai-tri-tue-nhan-tao",
+    "isExamQuestion": true,
+    "topicName": "Chuyên đề 12A: Giới thiệu Trí tuệ Nhân tạo",
+    "chapterName": "Chủ đề 1: Giới thiệu Trí tuệ nhân tạo (Tuần 7)",
     "difficulty": "ThongHieu",
     "content": "Phương án nào sau đây liệt kê đơn vị đo dung lượng bộ nhớ theo thứ tự giảm dần?",
     "options": [
@@ -41175,9 +41075,10 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-TS26-L1-MC-03",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-thu-suc-bai-6",
-    "topicName": "Thử sức — Giao tiếp và ứng xử trong không gian mạng (Bài 6)",
-    "chapterName": "Chủ đề 3: Đạo đức, pháp luật và văn hoá trong môi trường số",
+    "topicId": "tin-dao-duc-phap-luat-so",
+    "isExamQuestion": true,
+    "topicName": "Chuyên đề 11D, 12D: Đạo đức, pháp luật & văn hóa số",
+    "chapterName": "Chủ đề 3: Đạo đức, pháp luật & văn hoá số (Tuần 11)",
     "difficulty": "ThongHieu",
     "content": "Phương án nào sau đây chỉ ra ưu điểm của giao tiếp trên không gian mạng?",
     "options": [
@@ -41210,9 +41111,10 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-TS26-L1-MC-04",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-thu-suc-bai-7-18",
-    "topicName": "Thử sức — Tạo trang web với HTML & CSS (Bài 7–18)",
-    "chapterName": "Chủ đề 4: Giải quyết vấn đề với sự trợ giúp của máy tính",
+    "topicId": "tin-chuyen-de-12f-web",
+    "isExamQuestion": true,
+    "topicName": "Chuyên đề 12F: Tạo trang web với HTML & CSS",
+    "chapterName": "Chủ đề 4: Tạo trang web với HTML & CSS (Tuần 12 – 20)",
     "difficulty": "ThongHieu",
     "content": "Cặp thẻ HTML nào sau đây được dùng để tạo các mục của danh sách?",
     "options": [
@@ -41245,9 +41147,10 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-TS26-L1-MC-05",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-thu-suc-bai-7-18",
-    "topicName": "Thử sức — Tạo trang web với HTML & CSS (Bài 7–18)",
-    "chapterName": "Chủ đề 4: Giải quyết vấn đề với sự trợ giúp của máy tính",
+    "topicId": "tin-chuyen-de-12f-web",
+    "isExamQuestion": true,
+    "topicName": "Chuyên đề 12F: Tạo trang web với HTML & CSS",
+    "chapterName": "Chủ đề 4: Tạo trang web với HTML & CSS (Tuần 12 – 20)",
     "difficulty": "VanDung",
     "content": "Đoạn mã CSS nào sau đây được áp dụng để định dạng đoạn văn bản theo cỡ chữ 20 pixel với đường viền bao quanh là các dấu chấm liền nhau màu đen?",
     "options": [
@@ -41280,9 +41183,10 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-TS26-L1-MC-06",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-thu-suc-bai-6",
-    "topicName": "Thử sức — Giao tiếp và ứng xử trong không gian mạng (Bài 6)",
-    "chapterName": "Chủ đề 3: Đạo đức, pháp luật và văn hoá trong môi trường số",
+    "topicId": "tin-dao-duc-phap-luat-so",
+    "isExamQuestion": true,
+    "topicName": "Chuyên đề 11D, 12D: Đạo đức, pháp luật & văn hóa số",
+    "chapterName": "Chủ đề 3: Đạo đức, pháp luật & văn hoá số (Tuần 11)",
     "difficulty": "ThongHieu",
     "content": "Cách ứng xử nào sau đây thể hiện tính nhân văn khi thấy một người bạn thường xuyên chia sẻ các thông tin chưa được kiểm chứng lên mạng xã hội?",
     "options": [
@@ -41315,9 +41219,10 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-TS26-L1-MC-07",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-thu-suc-bai-1-2",
-    "topicName": "Thử sức — Trí tuệ nhân tạo (Bài 1–2)",
-    "chapterName": "Chủ đề 1: Máy tính và xã hội tri thức",
+    "topicId": "tin-ai-tri-tue-nhan-tao",
+    "isExamQuestion": true,
+    "topicName": "Chuyên đề 12A: Giới thiệu Trí tuệ Nhân tạo",
+    "chapterName": "Chủ đề 1: Giới thiệu Trí tuệ nhân tạo (Tuần 7)",
     "difficulty": "ThongHieu",
     "content": "Hệ thống camera thông minh của một bãi gửi xe được trang bị khả năng nhận dạng biển số xe. Chức năng xử lí dữ liệu hình ảnh của camera này thuộc lĩnh vực nào sau đây của Trí tuệ nhân tạo?",
     "options": [
@@ -41350,9 +41255,10 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-TS26-L1-MC-08",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-thu-suc-bai-7-18",
-    "topicName": "Thử sức — Tạo trang web với HTML & CSS (Bài 7–18)",
-    "chapterName": "Chủ đề 4: Giải quyết vấn đề với sự trợ giúp của máy tính",
+    "topicId": "tin-chuyen-de-12f-web",
+    "isExamQuestion": true,
+    "topicName": "Chuyên đề 12F: Tạo trang web với HTML & CSS",
+    "chapterName": "Chủ đề 4: Tạo trang web với HTML & CSS (Tuần 12 – 20)",
     "difficulty": "VanDung",
     "content": "Cho đoạn mã HTML và CSS sau:\n<html> <head> <style> .tieude{color: yellow; font-weight: bold;}\n#tieude{color: red; font-style: italic;}\n</style> </head> <body> <h2 id=\"tieude\" class=\"tieude\">Tin học</h2> </body> </html>\nKhi thực hiện đoạn mã trên, dòng chữ \"Tin học\" sẽ được hiển thị trên trình duyệt theo định dạng nào dưới đây?",
     "options": [
@@ -41385,9 +41291,10 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-TS26-L1-MC-09",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-thu-suc-bai-1-2",
-    "topicName": "Thử sức — Trí tuệ nhân tạo (Bài 1–2)",
-    "chapterName": "Chủ đề 1: Máy tính và xã hội tri thức",
+    "topicId": "tin-ai-tri-tue-nhan-tao",
+    "isExamQuestion": true,
+    "topicName": "Chuyên đề 12A: Giới thiệu Trí tuệ Nhân tạo",
+    "chapterName": "Chủ đề 1: Giới thiệu Trí tuệ nhân tạo (Tuần 7)",
     "difficulty": "ThongHieu",
     "content": "Ứng dụng nào sau đây là một Chatbot có sử dụng Trí tuệ nhân tạo?",
     "options": [
@@ -41420,9 +41327,10 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-TS26-L1-MC-10",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-thu-suc-lap-trinh",
-    "topicName": "Thử sức — Lập trình Python/C++ (lớp 10/11)",
-    "chapterName": "Ôn tập lớp 10/11: Lập trình cơ bản",
+    "topicId": "tin-lap-trinh-python",
+    "isExamQuestion": true,
+    "topicName": "Chuyên đề 10F: Luyện tập NNLT Python",
+    "chapterName": "Phần 1: Luyện tập NNLT Python (Tuần 2 – 6)",
     "difficulty": "VanDung",
     "content": "Lựa chọn ngôn ngữ lập trình Python hoặc C++ để tìm hiểu đoạn chương trình sau:\nPython:\nx, a, b = 1, 4, 8\nwhile (a < b):\n    if (x < a): x = x * a\n    else: x = x // a\n    a = a + 1\nprint(x)\nC++:\nint x = 1, a = 4, b = 8;\nwhile (a < b) {\n    if (x < a) x = x * a;\n    else x = x / a;\n    a = a + 1;\n}\ncout << x;\nSau khi thực hiện đoạn chương trình trên, giá trị nào sau đây được hiển thị trên màn hình?",
     "options": [
@@ -41455,9 +41363,10 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-TS26-L1-MC-11",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-thu-suc-bai-3",
-    "topicName": "Thử sức — Thiết bị mạng thông dụng (Bài 3)",
-    "chapterName": "Chủ đề 2: Mạng máy tính và Internet",
+    "topicId": "tin-cd3-thiet-bi-mang",
+    "isExamQuestion": true,
+    "topicName": "Bài 3: Một số thiết bị Mạng thông dụng",
+    "chapterName": "Chủ đề 2: Mạng máy tính và Internet (Tuần 8 – 10)",
     "difficulty": "ThongHieu",
     "content": "Phát biểu nào sau đây nêu đúng chức năng chính của Switch?",
     "options": [
@@ -41490,9 +41399,10 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-TS26-L1-MC-12",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-thu-suc-csdl",
-    "topicName": "Thử sức — Cơ sở dữ liệu (lớp 11, ngoài SGK 12)",
-    "chapterName": "Ôn tập lớp 11: Hệ cơ sở dữ liệu",
+    "topicId": "tin-co-so-du-lieu-sql",
+    "isExamQuestion": true,
+    "topicName": "Chuyên đề 11F: Giới thiệu các hệ CSDL (Tuần 26 – 29)",
+    "chapterName": "Chủ đề 6: Cơ sở dữ liệu quan hệ (Tuần 26 – 29)",
     "difficulty": "ThongHieu",
     "content": "Thành phần nào sau đây thuộc hệ cơ sở dữ liệu?",
     "options": [
@@ -41525,9 +41435,10 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-TS26-L1-MC-13",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-thu-suc-bai-7-18",
-    "topicName": "Thử sức — Tạo trang web với HTML & CSS (Bài 7–18)",
-    "chapterName": "Chủ đề 4: Giải quyết vấn đề với sự trợ giúp của máy tính",
+    "topicId": "tin-chuyen-de-12f-web",
+    "isExamQuestion": true,
+    "topicName": "Chuyên đề 12F: Tạo trang web với HTML & CSS",
+    "chapterName": "Chủ đề 4: Tạo trang web với HTML & CSS (Tuần 12 – 20)",
     "difficulty": "VanDung",
     "content": "Một học sinh đã tạo siêu liên kết sau trong một trang web:\n<a href=\"#binhluan\">Bình luận</a>\nCần thực hiện đoạn mã HTML nào sau đây để khi nhấn vào liên kết này người dùng được điều hướng đến vùng nhập dữ liệu có 10 dòng 8 cột trong cùng trang web trên?",
     "options": [
@@ -41560,9 +41471,10 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-TS26-L1-MC-14",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-thu-suc-bai-5",
-    "topicName": "Thử sức — Chia sẻ tài nguyên trên mạng (Bài 5)",
-    "chapterName": "Chủ đề 2: Mạng máy tính và Internet",
+    "topicId": "tin-12b-bai-4-giao-thuc-mang",
+    "isExamQuestion": true,
+    "topicName": "Bài 4: Giao thức mạng",
+    "chapterName": "Chủ đề 2: Mạng máy tính và Internet (Tuần 8 – 10)",
     "difficulty": "VanDung",
     "content": "Việc chia sẻ một thư mục trên máy tính với quyền sửa cho một hoặc một nhóm người dùng trên các máy tính khác trong cùng mạng LAN có các thao tác sau:\n(1) Tìm và chọn thư mục cần chia sẻ trên máy tính.\n(2) Thiết lập quyền sửa cho người dùng.\n(3) Chọn tên một hoặc nhóm người dùng cần được chia sẻ.\n(4) Mở ứng dụng quản lí tệp.\nPhương án nào sau đây nêu đúng thứ tự thực hiện các thao tác trên?",
     "options": [
@@ -41595,9 +41507,10 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-TS26-L1-MC-15",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-thu-suc-bai-1-2",
-    "topicName": "Thử sức — Trí tuệ nhân tạo (Bài 1–2)",
-    "chapterName": "Chủ đề 1: Máy tính và xã hội tri thức",
+    "topicId": "tin-ai-tri-tue-nhan-tao",
+    "isExamQuestion": true,
+    "topicName": "Chuyên đề 12A: Giới thiệu Trí tuệ Nhân tạo",
+    "chapterName": "Chủ đề 1: Giới thiệu Trí tuệ nhân tạo (Tuần 7)",
     "difficulty": "ThongHieu",
     "content": "Nhận định nào sau đây phản ánh đúng một rủi ro về an toàn thông tin do ảnh hưởng của Trí tuệ nhân tạo?",
     "options": [
@@ -41630,9 +41543,10 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-TS26-L1-MC-16",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-thu-suc-lap-trinh",
-    "topicName": "Thử sức — Lập trình Python/C++ (lớp 10/11)",
-    "chapterName": "Ôn tập lớp 10/11: Lập trình cơ bản",
+    "topicId": "tin-lap-trinh-python",
+    "isExamQuestion": true,
+    "topicName": "Chuyên đề 10F: Luyện tập NNLT Python",
+    "chapterName": "Phần 1: Luyện tập NNLT Python (Tuần 2 – 6)",
     "difficulty": "VanDung",
     "content": "Lựa chọn ngôn ngữ lập trình Python hoặc C++ để tìm hiểu đoạn chương trình sau:\nPython:\nn = 1\nwhile n % a != 0 and n % b != 0:\n    n = n + 1\nC++:\nint n = 1;\nwhile (n % a != 0 && n % b != 0)\n    n = n + 1;\nGiả sử a và b là hai số nguyên dương khác nhau, sau khi thực hiện đoạn chương trình trên, n là số nguyên dương thỏa mãn tính chất nào sau đây?",
     "options": [
@@ -41665,9 +41579,10 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-TS26-L1-MC-17",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-thu-suc-bai-1-2",
-    "topicName": "Thử sức — Trí tuệ nhân tạo (Bài 1–2)",
-    "chapterName": "Chủ đề 1: Máy tính và xã hội tri thức",
+    "topicId": "tin-ai-tri-tue-nhan-tao",
+    "isExamQuestion": true,
+    "topicName": "Chuyên đề 12A: Giới thiệu Trí tuệ Nhân tạo",
+    "chapterName": "Chủ đề 1: Giới thiệu Trí tuệ nhân tạo (Tuần 7)",
     "difficulty": "ThongHieu",
     "content": "Nhiệm vụ nào sau đây thể hiện đặc trưng tạo nội dung mới của Trí tuệ nhân tạo tạo sinh?",
     "options": [
@@ -41700,9 +41615,10 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-TS26-L1-MC-18",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-thu-suc-bai-7-18",
-    "topicName": "Thử sức — Tạo trang web với HTML & CSS (Bài 7–18)",
-    "chapterName": "Chủ đề 4: Giải quyết vấn đề với sự trợ giúp của máy tính",
+    "topicId": "tin-chuyen-de-12f-web",
+    "isExamQuestion": true,
+    "topicName": "Chuyên đề 12F: Tạo trang web với HTML & CSS",
+    "chapterName": "Chủ đề 4: Tạo trang web với HTML & CSS (Tuần 12 – 20)",
     "difficulty": "VanDung",
     "content": "Cho đoạn mã HTML và CSS sau:\n<style> p {font-size: 25px; padding: 30px; margin: 20px;} </style>\n<body> <p>Chúc em thi tốt!</p> </body>\nĐoạn mã trên định dạng dòng chữ \"Chúc em thi tốt!\" với các thuộc tính cỡ chữ, vùng lề, vùng đệm tương ứng với các giá trị nào sau đây?",
     "options": [
@@ -41735,9 +41651,10 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-TS26-L1-MC-19",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-thu-suc-csdl",
-    "topicName": "Thử sức — Cơ sở dữ liệu (lớp 11, ngoài SGK 12)",
-    "chapterName": "Ôn tập lớp 11: Hệ cơ sở dữ liệu",
+    "topicId": "tin-co-so-du-lieu-sql",
+    "isExamQuestion": true,
+    "topicName": "Chuyên đề 11F: Giới thiệu các hệ CSDL (Tuần 26 – 29)",
+    "chapterName": "Chủ đề 6: Cơ sở dữ liệu quan hệ (Tuần 26 – 29)",
     "difficulty": "ThongHieu",
     "content": "Bảng dữ liệu các bộ phim được công chiếu tại một rạp chiếu phim có các cột sau: Mã phim, Tên phim, Loại phim, Thời lượng, Ngày khởi chiếu, Giá vé. Cần thực hiện khai thác dữ liệu từ bảng này trong trường hợp nào sau đây?",
     "options": [
@@ -41770,9 +41687,10 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-TS26-L1-MC-20",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-thu-suc-bai-6",
-    "topicName": "Thử sức — Giao tiếp và ứng xử trong không gian mạng (Bài 6)",
-    "chapterName": "Chủ đề 3: Đạo đức, pháp luật và văn hoá trong môi trường số",
+    "topicId": "tin-dao-duc-phap-luat-so",
+    "isExamQuestion": true,
+    "topicName": "Chuyên đề 11D, 12D: Đạo đức, pháp luật & văn hóa số",
+    "chapterName": "Chủ đề 3: Đạo đức, pháp luật & văn hoá số (Tuần 11)",
     "difficulty": "ThongHieu",
     "content": "Trong một buổi học trực tuyến, một bạn liên tục ngắt lời cô giáo để đặt câu hỏi. Bạn lớp trưởng nên xử lí tình huống này theo cách nào sau đây để đảm bảo mọi người trong lớp đều được tôn trọng?",
     "options": [
@@ -41805,9 +41723,10 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-TS26-L1-MC-21",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-thu-suc-bai-19-21",
-    "topicName": "Thử sức — Hướng nghiệp với tin học (Bài 19–21)",
-    "chapterName": "Chủ đề 5: Hướng nghiệp với tin học",
+    "topicId": "tin-huong-nghiep-dich-vu",
+    "isExamQuestion": true,
+    "topicName": "Chuyên đề 12G: Giới thiệu nhóm nghề dịch vụ và quản trị",
+    "chapterName": "Chủ đề 5: Hướng nghiệp với tin học (Tuần 21 – 23)",
     "difficulty": "ThongHieu",
     "content": "Kiến thức về chủ đề nào sau đây không nằm trong yêu cầu đối với người làm nghề lập trình?",
     "options": [
@@ -41840,9 +41759,10 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-TS26-L1-MC-22",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-thu-suc-bai-19-21",
-    "topicName": "Thử sức — Hướng nghiệp với tin học (Bài 19–21)",
-    "chapterName": "Chủ đề 5: Hướng nghiệp với tin học",
+    "topicId": "tin-huong-nghiep-dich-vu",
+    "isExamQuestion": true,
+    "topicName": "Chuyên đề 12G: Giới thiệu nhóm nghề dịch vụ và quản trị",
+    "chapterName": "Chủ đề 5: Hướng nghiệp với tin học (Tuần 21 – 23)",
     "difficulty": "ThongHieu",
     "content": "Người quản trị cơ sở dữ liệu cần thực hiện được công việc nào sau đây?",
     "options": [
@@ -41875,9 +41795,10 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-TS26-L1-MC-23",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-thu-suc-bai-19-21",
-    "topicName": "Thử sức — Hướng nghiệp với tin học (Bài 19–21)",
-    "chapterName": "Chủ đề 5: Hướng nghiệp với tin học",
+    "topicId": "tin-huong-nghiep-dich-vu",
+    "isExamQuestion": true,
+    "topicName": "Chuyên đề 12G: Giới thiệu nhóm nghề dịch vụ và quản trị",
+    "chapterName": "Chủ đề 5: Hướng nghiệp với tin học (Tuần 21 – 23)",
     "difficulty": "ThongHieu",
     "content": "Phương án nào sau đây nêu đúng một công việc chính của người làm nghề quản trị mạng máy tính?",
     "options": [
@@ -41910,9 +41831,10 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-TS26-L1-MC-24",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-thu-suc-bai-19-21",
-    "topicName": "Thử sức — Hướng nghiệp với tin học (Bài 19–21)",
-    "chapterName": "Chủ đề 5: Hướng nghiệp với tin học",
+    "topicId": "tin-huong-nghiep-dich-vu",
+    "isExamQuestion": true,
+    "topicName": "Chuyên đề 12G: Giới thiệu nhóm nghề dịch vụ và quản trị",
+    "chapterName": "Chủ đề 5: Hướng nghiệp với tin học (Tuần 21 – 23)",
     "difficulty": "ThongHieu",
     "content": "Nghề nào sau đây thuộc nhóm nghề dịch vụ trong ngành Công nghệ thông tin?",
     "options": [
@@ -41945,9 +41867,10 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-TS26-L1-TF-01",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-thu-suc-bai-4",
-    "topicName": "Thử sức — Giao thức mạng (Bài 4)",
-    "chapterName": "Chủ đề 2: Mạng máy tính và Internet",
+    "topicId": "tin-12b-bai-4-giao-thuc-mang",
+    "isExamQuestion": true,
+    "topicName": "Bài 4: Giao thức mạng",
+    "chapterName": "Chủ đề 2: Mạng máy tính và Internet (Tuần 8 – 10)",
     "difficulty": "VanDung",
     "type": "true_false",
     "content": "Một nhóm sinh viên của trường đại học A được cử đến một xã miền núi để thực hiện các hoạt động thiện nguyện. Xã này đã được trang bị đầy đủ hệ thống cáp quang và hạ tầng kết nối Internet. Trước ngày lên đường, Ban giám hiệu giao cho trường nhóm hai nhiệm vụ về hoạt động của nhóm: (1) gửi báo cáo vào cuối mỗi ngày đến địa chỉ email baocao@dha.edu.vn; (2) ba ngày một lần, đăng các bài viết vào mục được phân công trên website của trường tại địa chỉ https://dha.edu.vn. Khi tìm hiểu tình huống trên, có những nhận định sau:",
@@ -42003,9 +41926,10 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-TS26-L1-TF-02",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-thu-suc-bai-7-18",
-    "topicName": "Thử sức — Tạo trang web với HTML & CSS (Bài 7–18)",
-    "chapterName": "Chủ đề 4: Giải quyết vấn đề với sự trợ giúp của máy tính",
+    "topicId": "tin-chuyen-de-12f-web",
+    "isExamQuestion": true,
+    "topicName": "Chuyên đề 12F: Tạo trang web với HTML & CSS",
+    "chapterName": "Chủ đề 4: Tạo trang web với HTML & CSS (Tuần 12 – 20)",
     "difficulty": "VanDung",
     "type": "true_false",
     "content": "Câu lạc bộ Thiết kế đồ họa của một trường trung học phổ thông muốn xây dựng một trang web để quảng bá hoạt động, trong đó có biểu mẫu cho các bạn học sinh đăng kí tham gia. Biểu mẫu được tạo bởi đoạn mã HTML sau:\n<form action=\"dangki.php\"> <h3> Đăng kí thành viên Câu lạc bộ Thiết kế đồ họa </h3>\nHọ tên: <input type=\"text\" name=\"ten\"> <br>\nBạn muốn đăng kí:\n<input type=\"radio\" name=\"optban\" value=\"thietke\"> Ban thiết kế\n<input type=\"radio\" name=\"optban\" value=\"truyenthong\"> Ban truyền thông <br>\n<input type=\"submit\" name=\"gui\" value=\"Gửi\"> </form>\nCó một số ý kiến về đoạn mã HTML trên như sau:",
@@ -42061,9 +41985,10 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-TS26-L1-TF-05",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-thu-suc-csdl",
-    "topicName": "Thử sức — Cơ sở dữ liệu (lớp 11, ngoài SGK 12)",
-    "chapterName": "Ôn tập lớp 11: Hệ cơ sở dữ liệu",
+    "topicId": "tin-co-so-du-lieu-sql",
+    "isExamQuestion": true,
+    "topicName": "Chuyên đề 11F: Giới thiệu các hệ CSDL (Tuần 26 – 29)",
+    "chapterName": "Chủ đề 6: Cơ sở dữ liệu quan hệ (Tuần 26 – 29)",
     "difficulty": "VanDung",
     "type": "true_false",
     "content": "Một công ty vận tải đường bộ quản lí dữ liệu vận chuyển hành khách với cơ sở dữ liệu gồm các bảng sau:\n• HANH_KHACH(maHK, tenHK) lưu mã hành khách, tên hành khách; Mỗi mã hành khách xác định duy nhất một hành khách.\n• XE(maXe, bienSo, soLuongGhe) lưu mã xe, biển số xe, số lượng ghế của xe; Mỗi mã xe xác định duy nhất một xe. Mỗi xe có một biển số duy nhất được cấp bởi cơ quan có thẩm quyền.\n• VE_XE(maVe, maHK, maXe, soGhe, ngayDi, gioDi, diemDon, diemTra) lưu mã vé, mã hành khách, mã xe, số ghế, ngày đi, giờ đi, điểm đón, điểm trả khách; Mỗi hành khách đi xe cần mua một vé, mỗi vé có mã duy nhất. Với mỗi vé, hành khách được xếp một ghế ngồi trên xe.\nCó một số nhận xét như sau về việc sử dụng phần mềm để tạo và khai thác cơ sở dữ liệu trên:",
@@ -42119,9 +42044,10 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-TS26-L1-TF-06",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-thu-suc-thud",
-    "topicName": "Thử sức — Tin học ứng dụng (Bài 22–28)",
-    "chapterName": "Phần riêng: Tin học ứng dụng",
+    "topicId": "tin-chuyen-de-12e-web",
+    "isExamQuestion": true,
+    "topicName": "Chuyên đề 12E: Thực hành phần mềm tạo trang web",
+    "chapterName": "Chủ đề 4: Thực hành phần mềm tạo trang web (Tuần 12 – 20)",
     "difficulty": "VanDung",
     "type": "true_false",
     "content": "Khoa Mắt của một bệnh viện muốn xây dựng một trang web để giới thiệu các gói phẫu thuật tật khúc xạ mắt. Trang web này cần có một thư viện đa phương tiện gồm ảnh các trang thiết bị hỗ trợ phẫu thuật và video phỏng vấn bệnh nhân đã phục hồi thị lực. Ngoài ra, trang web cũng cần có một biểu mẫu đặt lịch khám trực tuyến để người dùng nhập họ tên, số điện thoại và ngày giờ muốn khám. Phòng công nghệ thông tin của bệnh viện dự định sử dụng một phần mềm để tạo trang web này. Có một số nhận xét sau:",
@@ -42177,9 +42103,10 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-TS26-L2-MC-01",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-thu-suc-bai-6",
-    "topicName": "Thử sức — Giao tiếp và ứng xử trong không gian mạng (Bài 6)",
-    "chapterName": "Chủ đề 3: Đạo đức, pháp luật và văn hoá trong môi trường số",
+    "topicId": "tin-dao-duc-phap-luat-so",
+    "isExamQuestion": true,
+    "topicName": "Chuyên đề 11D, 12D: Đạo đức, pháp luật & văn hóa số",
+    "chapterName": "Chủ đề 3: Đạo đức, pháp luật & văn hoá số (Tuần 11)",
     "difficulty": "ThongHieu",
     "content": "Khi thấy bài đăng trên một diễn đàn trực tuyến có nội dung xúc phạm một người bạn của mình, em cần thực hiện hành động nào sau đây để thể hiện việc ứng xử nhân văn trong không gian mạng?",
     "options": [
@@ -42212,9 +42139,10 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-TS26-L2-MC-02",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-thu-suc-bai-7-18",
-    "topicName": "Thử sức — Tạo trang web với HTML & CSS (Bài 7–18)",
-    "chapterName": "Chủ đề 4: Giải quyết vấn đề với sự trợ giúp của máy tính",
+    "topicId": "tin-chuyen-de-12f-web",
+    "isExamQuestion": true,
+    "topicName": "Chuyên đề 12F: Tạo trang web với HTML & CSS",
+    "chapterName": "Chủ đề 4: Tạo trang web với HTML & CSS (Tuần 12 – 20)",
     "difficulty": "ThongHieu",
     "content": "Trong HTML, để định dạng văn bản trong phần tử div, sử dụng thuộc tính nào sau đây?",
     "options": [
@@ -42247,9 +42175,10 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-TS26-L2-MC-03",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-thu-suc-lap-trinh",
-    "topicName": "Thử sức — Lập trình Python/C++ (lớp 10/11)",
-    "chapterName": "Ôn tập lớp 10/11: Lập trình cơ bản",
+    "topicId": "tin-lap-trinh-python",
+    "isExamQuestion": true,
+    "topicName": "Chuyên đề 10F: Luyện tập NNLT Python",
+    "chapterName": "Phần 1: Luyện tập NNLT Python (Tuần 2 – 6)",
     "difficulty": "VanDung",
     "content": "Lựa chọn ngôn ngữ lập trình Python hoặc C++ để tìm hiểu đoạn chương trình sau:\nPython:\ns = \"ABDDCA\"\nk = 0\nfor i in range(6):\n    if s[i] == s[5 - i]: k = k + 1\n    else: k = k * 2\nprint(k)\nC++:\nchar s[] = \"ABDDCA\";\nint k = 0;\nfor (int i = 0; i < 6; i++)\n    if (s[i] == s[5 - i]) k = k + 1;\n    else k = k * 2;\ncout << k;\nSau khi thực hiện đoạn chương trình trên, giá trị nào sau đây được hiển thị trên màn hình?",
     "options": [
@@ -42282,9 +42211,10 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-TS26-L2-MC-04",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-thu-suc-tong-hop",
-    "topicName": "Thử sức tổng hợp",
-    "chapterName": "Thử sức tổng hợp",
+    "topicId": "tin-ai-tri-tue-nhan-tao",
+    "isExamQuestion": true,
+    "topicName": "Chuyên đề 12A: Giới thiệu Trí tuệ Nhân tạo",
+    "chapterName": "Chủ đề 1: Giới thiệu Trí tuệ nhân tạo (Tuần 7)",
     "difficulty": "ThongHieu",
     "content": "Phương án nào sau đây chỉ ra một quy đổi đúng của đơn vị lưu trữ dữ liệu?",
     "options": [
@@ -42317,9 +42247,10 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-TS26-L2-MC-05",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-thu-suc-bai-7-18",
-    "topicName": "Thử sức — Tạo trang web với HTML & CSS (Bài 7–18)",
-    "chapterName": "Chủ đề 4: Giải quyết vấn đề với sự trợ giúp của máy tính",
+    "topicId": "tin-chuyen-de-12f-web",
+    "isExamQuestion": true,
+    "topicName": "Chuyên đề 12F: Tạo trang web với HTML & CSS",
+    "chapterName": "Chủ đề 4: Tạo trang web với HTML & CSS (Tuần 12 – 20)",
     "difficulty": "ThongHieu",
     "content": "Phần tử HTML nào sau đây thường được dùng để khai báo thông tin bản quyền của một website?",
     "options": [
@@ -42352,9 +42283,10 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-TS26-L2-MC-06",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-thu-suc-bai-1-2",
-    "topicName": "Thử sức — Trí tuệ nhân tạo (Bài 1–2)",
-    "chapterName": "Chủ đề 1: Máy tính và xã hội tri thức",
+    "topicId": "tin-ai-tri-tue-nhan-tao",
+    "isExamQuestion": true,
+    "topicName": "Chuyên đề 12A: Giới thiệu Trí tuệ Nhân tạo",
+    "chapterName": "Chủ đề 1: Giới thiệu Trí tuệ nhân tạo (Tuần 7)",
     "difficulty": "ThongHieu",
     "content": "Nhận định nào sau đây là đúng khi nói về chất lượng nội dung do Trí tuệ nhân tạo tạo sinh đưa ra?",
     "options": [
@@ -42387,9 +42319,10 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-TS26-L2-MC-07",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-thu-suc-csdl",
-    "topicName": "Thử sức — Cơ sở dữ liệu (lớp 11, ngoài SGK 12)",
-    "chapterName": "Ôn tập lớp 11: Hệ cơ sở dữ liệu",
+    "topicId": "tin-co-so-du-lieu-sql",
+    "isExamQuestion": true,
+    "topicName": "Chuyên đề 11F: Giới thiệu các hệ CSDL (Tuần 26 – 29)",
+    "chapterName": "Chủ đề 6: Cơ sở dữ liệu quan hệ (Tuần 26 – 29)",
     "difficulty": "VanDung",
     "content": "Bảng DAT_DAI(maDP, nam, dtNN, dtLN, dtO) lưu thông tin mã địa phương, năm, diện tích các loại đất nông nghiệp, lâm nghiệp và đất ở được phân cho các địa phương từ năm 2023 đến năm 2025. Câu truy vấn nào sau đây đưa ra diện tích đất nông nghiệp của các địa phương trong năm 2024?",
     "options": [
@@ -42422,9 +42355,10 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-TS26-L2-MC-08",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-thu-suc-bai-6",
-    "topicName": "Thử sức — Giao tiếp và ứng xử trong không gian mạng (Bài 6)",
-    "chapterName": "Chủ đề 3: Đạo đức, pháp luật và văn hoá trong môi trường số",
+    "topicId": "tin-dao-duc-phap-luat-so",
+    "isExamQuestion": true,
+    "topicName": "Chuyên đề 11D, 12D: Đạo đức, pháp luật & văn hóa số",
+    "chapterName": "Chủ đề 3: Đạo đức, pháp luật & văn hoá số (Tuần 11)",
     "difficulty": "ThongHieu",
     "content": "Giao tiếp trong không gian mạng có đặc điểm nào sau đây?",
     "options": [
@@ -42457,9 +42391,10 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-TS26-L2-MC-09",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-thu-suc-lap-trinh",
-    "topicName": "Thử sức — Lập trình Python/C++ (lớp 10/11)",
-    "chapterName": "Ôn tập lớp 10/11: Lập trình cơ bản",
+    "topicId": "tin-lap-trinh-python",
+    "isExamQuestion": true,
+    "topicName": "Chuyên đề 10F: Luyện tập NNLT Python",
+    "chapterName": "Phần 1: Luyện tập NNLT Python (Tuần 2 – 6)",
     "difficulty": "VanDung",
     "content": "Lựa chọn ngôn ngữ lập trình Python hoặc C++ để tìm hiểu đoạn chương trình sau, trong đó A là một dãy gồm n số nguyên dương:\nPython:\nd = A[1] - A[0]\nt = True\nfor i in range(1, n):\n    t = t and (A[i] - A[i - 1] == d)\nC++:\nint d = A[1] - A[0];\nbool t = true;\nfor (int i = 1; i < n; i++)\n    t = t && (A[i] - A[i - 1] == d);\nDãy A cần có tính chất nào sau đây để sau khi thực hiện đoạn chương trình trên, biến t luôn có giá trị logic là True (Python) hoặc true (C++)?",
     "options": [
@@ -42492,9 +42427,10 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-TS26-L2-MC-10",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-thu-suc-bai-7-18",
-    "topicName": "Thử sức — Tạo trang web với HTML & CSS (Bài 7–18)",
-    "chapterName": "Chủ đề 4: Giải quyết vấn đề với sự trợ giúp của máy tính",
+    "topicId": "tin-chuyen-de-12f-web",
+    "isExamQuestion": true,
+    "topicName": "Chuyên đề 12F: Tạo trang web với HTML & CSS",
+    "chapterName": "Chủ đề 4: Tạo trang web với HTML & CSS (Tuần 12 – 20)",
     "difficulty": "VanDung",
     "content": "Một trang web có một khối với chiều rộng 540 pixel được dùng để hiển thị ảnh. Phương án nào sau đây nêu đúng số lượng ảnh tối đa có thể được xếp trên một hàng trong khối này? Biết rằng mỗi thẻ <img> được áp dụng bộ chọn CSS sau:\nimg {width: 100px; padding: 3px; border: 2px solid gray; margin: 3px; }",
     "options": [
@@ -42527,9 +42463,10 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-TS26-L2-MC-11",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-thu-suc-bai-3",
-    "topicName": "Thử sức — Thiết bị mạng thông dụng (Bài 3)",
-    "chapterName": "Chủ đề 2: Mạng máy tính và Internet",
+    "topicId": "tin-cd3-thiet-bi-mang",
+    "isExamQuestion": true,
+    "topicName": "Bài 3: Một số thiết bị Mạng thông dụng",
+    "chapterName": "Chủ đề 2: Mạng máy tính và Internet (Tuần 8 – 10)",
     "difficulty": "VanDung",
     "content": "Một mạng LAN có kết nối với Internet được lắp đặt từ các thiết bị: Cáp mạng, Switch và Modem-Router (Modem tích hợp Router). Nguyên nhân nào sau đây dẫn đến hiện tượng một máy tính chia sẻ được tài liệu với các máy tính khác trong cùng mạng nhưng không truy cập được Internet?",
     "options": [
@@ -42562,9 +42499,10 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-TS26-L2-MC-12",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-thu-suc-bai-3",
-    "topicName": "Thử sức — Thiết bị mạng thông dụng (Bài 3)",
-    "chapterName": "Chủ đề 2: Mạng máy tính và Internet",
+    "topicId": "tin-cd3-thiet-bi-mang",
+    "isExamQuestion": true,
+    "topicName": "Bài 3: Một số thiết bị Mạng thông dụng",
+    "chapterName": "Chủ đề 2: Mạng máy tính và Internet (Tuần 8 – 10)",
     "difficulty": "VanDung",
     "content": "Một văn phòng có 30 máy tính đã được kết nối bằng cáp mạng với một Switch để tạo thành mạng LAN. Trong văn phòng còn có một Modem-Router (Modem tích hợp Router) đã được kết nối với Internet. Để các máy tính trong văn phòng truy cập được Internet, cần thực hiện theo cách nào sau đây?",
     "options": [
@@ -42597,9 +42535,10 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-TS26-L2-MC-13",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-thu-suc-bai-6",
-    "topicName": "Thử sức — Giao tiếp và ứng xử trong không gian mạng (Bài 6)",
-    "chapterName": "Chủ đề 3: Đạo đức, pháp luật và văn hoá trong môi trường số",
+    "topicId": "tin-dao-duc-phap-luat-so",
+    "isExamQuestion": true,
+    "topicName": "Chuyên đề 11D, 12D: Đạo đức, pháp luật & văn hóa số",
+    "chapterName": "Chủ đề 3: Đạo đức, pháp luật & văn hoá số (Tuần 11)",
     "difficulty": "ThongHieu",
     "content": "Bạn A nhận được tin nhắn riêng từ một thành viên trong cùng nhóm \"Cộng đồng học tập AI\" trên Zalo. Nội dung tin nhắn mời bạn A nhập thông tin cá nhân qua một đường liên kết (link) đính kèm để nhận quà là khóa học Trí tuệ nhân tạo miễn phí với số lượng có hạn. Để ứng xử an toàn và có văn hóa, bạn A cần thực hiện hành động nào sau đây?",
     "options": [
@@ -42632,9 +42571,10 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-TS26-L2-MC-14",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-thu-suc-bai-1-2",
-    "topicName": "Thử sức — Trí tuệ nhân tạo (Bài 1–2)",
-    "chapterName": "Chủ đề 1: Máy tính và xã hội tri thức",
+    "topicId": "tin-ai-tri-tue-nhan-tao",
+    "isExamQuestion": true,
+    "topicName": "Chuyên đề 12A: Giới thiệu Trí tuệ Nhân tạo",
+    "chapterName": "Chủ đề 1: Giới thiệu Trí tuệ nhân tạo (Tuần 7)",
     "difficulty": "ThongHieu",
     "content": "Lĩnh vực nào sau đây nghiên cứu giải pháp giúp Trí tuệ nhân tạo có khả năng \"nhìn\" và xử lí ảnh từ camera?",
     "options": [
@@ -42667,9 +42607,10 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-TS26-L2-MC-15",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-thu-suc-bai-7-18",
-    "topicName": "Thử sức — Tạo trang web với HTML & CSS (Bài 7–18)",
-    "chapterName": "Chủ đề 4: Giải quyết vấn đề với sự trợ giúp của máy tính",
+    "topicId": "tin-chuyen-de-12f-web",
+    "isExamQuestion": true,
+    "topicName": "Chuyên đề 12F: Tạo trang web với HTML & CSS",
+    "chapterName": "Chủ đề 4: Tạo trang web với HTML & CSS (Tuần 12 – 20)",
     "difficulty": "VanDung",
     "content": "Cho cây thư mục của một website như sau:\nwebsite\n├── home\n│   └── index.html\n└── images\n    └── anh.jpg\nBiết rằng trang chủ của website được hiển thị từ tệp index.html, đoạn mã HTML nào sau đây cần được bổ sung vào tệp index.html để chèn ảnh từ tệp anh.jpg vào trang web?",
     "options": [
@@ -42702,9 +42643,10 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-TS26-L2-MC-16",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-thu-suc-bai-1-2",
-    "topicName": "Thử sức — Trí tuệ nhân tạo (Bài 1–2)",
-    "chapterName": "Chủ đề 1: Máy tính và xã hội tri thức",
+    "topicId": "tin-ai-tri-tue-nhan-tao",
+    "isExamQuestion": true,
+    "topicName": "Chuyên đề 12A: Giới thiệu Trí tuệ Nhân tạo",
+    "chapterName": "Chủ đề 1: Giới thiệu Trí tuệ nhân tạo (Tuần 7)",
     "difficulty": "ThongHieu",
     "content": "Yếu tố nào sau đây ảnh hưởng đến chất lượng câu trả lời của một Chatbot trí tuệ nhân tạo?",
     "options": [
@@ -42737,9 +42679,10 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-TS26-L2-MC-17",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-thu-suc-bai-7-18",
-    "topicName": "Thử sức — Tạo trang web với HTML & CSS (Bài 7–18)",
-    "chapterName": "Chủ đề 4: Giải quyết vấn đề với sự trợ giúp của máy tính",
+    "topicId": "tin-chuyen-de-12f-web",
+    "isExamQuestion": true,
+    "topicName": "Chuyên đề 12F: Tạo trang web với HTML & CSS",
+    "chapterName": "Chủ đề 4: Tạo trang web với HTML & CSS (Tuần 12 – 20)",
     "difficulty": "VanDung",
     "content": "Cho đoạn mã HTML và CSS sau:\n<head><style> div {font-size: 60px;}\n.danhsach {color: red; text-decoration: underline;}\n#hocsinh {color: gray; font-size: 40px;} </style></head>\n<body><div id=\"hocsinh\">\n<div class=\"danhsach\">Danh sách học sinh</div></div></body>\nKhi thực hiện đoạn mã trên, dòng chữ \"Danh sách học sinh\" sẽ được hiển thị trên trình duyệt web theo định dạng nào sau đây?",
     "options": [
@@ -42772,9 +42715,10 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-TS26-L2-MC-18",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-thu-suc-lap-trinh",
-    "topicName": "Thử sức — Lập trình Python/C++ (lớp 10/11)",
-    "chapterName": "Ôn tập lớp 10/11: Lập trình cơ bản",
+    "topicId": "tin-lap-trinh-python",
+    "isExamQuestion": true,
+    "topicName": "Chuyên đề 10F: Luyện tập NNLT Python",
+    "chapterName": "Phần 1: Luyện tập NNLT Python (Tuần 2 – 6)",
     "difficulty": "VanDung",
     "content": "Lựa chọn ngôn ngữ lập trình Python hoặc C++ để tìm hiểu đoạn chương trình sau:\nPython:\nA = [3, 5, 6, 1, 4, 2]\nB = [5, 1, 2]\nm, n, S, j = 6, 3, 0, 0\nfor i in range(m):\n    if j < n and A[i] == B[j]:\n        S = S + i * j\n        j = j + 1\nC++:\nint A[] = {3, 5, 6, 1, 4, 2};\nint B[] = {5, 1, 2};\nint m = 6, n = 3, S = 0, j = 0;\nfor (int i = 0; i < m; i++)\n    if (j < n && A[i] == B[j]) {\n        S = S + i * j;\n        j = j + 1;\n    }\nSau khi thực hiện đoạn chương trình trên, biến S có giá trị nào sau đây?",
     "options": [
@@ -42807,9 +42751,10 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-TS26-L2-MC-19",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-thu-suc-csdl",
-    "topicName": "Thử sức — Cơ sở dữ liệu (lớp 11, ngoài SGK 12)",
-    "chapterName": "Ôn tập lớp 11: Hệ cơ sở dữ liệu",
+    "topicId": "tin-co-so-du-lieu-sql",
+    "isExamQuestion": true,
+    "topicName": "Chuyên đề 11F: Giới thiệu các hệ CSDL (Tuần 26 – 29)",
+    "chapterName": "Chủ đề 6: Cơ sở dữ liệu quan hệ (Tuần 26 – 29)",
     "difficulty": "VanDung",
     "content": "Phương án nào sau đây không nêu đúng một ràng buộc dữ liệu của bảng trong cơ sở dữ liệu quan hệ?",
     "options": [
@@ -42842,9 +42787,10 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-TS26-L2-MC-20",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-thu-suc-bai-7-18",
-    "topicName": "Thử sức — Tạo trang web với HTML & CSS (Bài 7–18)",
-    "chapterName": "Chủ đề 4: Giải quyết vấn đề với sự trợ giúp của máy tính",
+    "topicId": "tin-chuyen-de-12f-web",
+    "isExamQuestion": true,
+    "topicName": "Chuyên đề 12F: Tạo trang web với HTML & CSS",
+    "chapterName": "Chủ đề 4: Tạo trang web với HTML & CSS (Tuần 12 – 20)",
     "difficulty": "ThongHieu",
     "content": "Khi tạo biểu mẫu trong HTML, khai báo nào sau đây được dùng để tạo ra một điều khiển nhập dữ liệu kí tự trên nhiều dòng?",
     "options": [
@@ -42877,9 +42823,10 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-TS26-L2-MC-21",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-thu-suc-bai-19-21",
-    "topicName": "Thử sức — Hướng nghiệp với tin học (Bài 19–21)",
-    "chapterName": "Chủ đề 5: Hướng nghiệp với tin học",
+    "topicId": "tin-huong-nghiep-dich-vu",
+    "isExamQuestion": true,
+    "topicName": "Chuyên đề 12G: Giới thiệu nhóm nghề dịch vụ và quản trị",
+    "chapterName": "Chủ đề 5: Hướng nghiệp với tin học (Tuần 21 – 23)",
     "difficulty": "ThongHieu",
     "content": "Nghề nào sau đây thuộc nhóm nghề Quản trị trong ngành Công nghệ thông tin?",
     "options": [
@@ -42912,9 +42859,10 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-TS26-L2-MC-22",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-thu-suc-bai-19-21",
-    "topicName": "Thử sức — Hướng nghiệp với tin học (Bài 19–21)",
-    "chapterName": "Chủ đề 5: Hướng nghiệp với tin học",
+    "topicId": "tin-huong-nghiep-dich-vu",
+    "isExamQuestion": true,
+    "topicName": "Chuyên đề 12G: Giới thiệu nhóm nghề dịch vụ và quản trị",
+    "chapterName": "Chủ đề 5: Hướng nghiệp với tin học (Tuần 21 – 23)",
     "difficulty": "ThongHieu",
     "content": "Phương án nào sau đây nêu đúng một công việc của nhóm nghề Thiết kế và lập trình?",
     "options": [
@@ -42947,9 +42895,10 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-TS26-L2-MC-23",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-thu-suc-bai-19-21",
-    "topicName": "Thử sức — Hướng nghiệp với tin học (Bài 19–21)",
-    "chapterName": "Chủ đề 5: Hướng nghiệp với tin học",
+    "topicId": "tin-huong-nghiep-dich-vu",
+    "isExamQuestion": true,
+    "topicName": "Chuyên đề 12G: Giới thiệu nhóm nghề dịch vụ và quản trị",
+    "chapterName": "Chủ đề 5: Hướng nghiệp với tin học (Tuần 21 – 23)",
     "difficulty": "ThongHieu",
     "content": "Người làm nghề nào sau đây cần phải thực hiện được công việc: Lắp đặt và cấu hình cho các thiết bị như bộ định tuyến, tường lửa, bộ chuyển mạch?",
     "options": [
@@ -42982,9 +42931,10 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-TS26-L2-MC-24",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-thu-suc-bai-19-21",
-    "topicName": "Thử sức — Hướng nghiệp với tin học (Bài 19–21)",
-    "chapterName": "Chủ đề 5: Hướng nghiệp với tin học",
+    "topicId": "tin-huong-nghiep-dich-vu",
+    "isExamQuestion": true,
+    "topicName": "Chuyên đề 12G: Giới thiệu nhóm nghề dịch vụ và quản trị",
+    "chapterName": "Chủ đề 5: Hướng nghiệp với tin học (Tuần 21 – 23)",
     "difficulty": "ThongHieu",
     "content": "Phương án nào sau đây chỉ ra một công việc của người làm nghề Bảo mật hệ thống thông tin?",
     "options": [
@@ -43017,9 +42967,10 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-TS26-L2-TF-01",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-thu-suc-bai-7-18",
-    "topicName": "Thử sức — Tạo trang web với HTML & CSS (Bài 7–18)",
-    "chapterName": "Chủ đề 4: Giải quyết vấn đề với sự trợ giúp của máy tính",
+    "topicId": "tin-chuyen-de-12f-web",
+    "isExamQuestion": true,
+    "topicName": "Chuyên đề 12F: Tạo trang web với HTML & CSS",
+    "chapterName": "Chủ đề 4: Tạo trang web với HTML & CSS (Tuần 12 – 20)",
     "difficulty": "VanDung",
     "type": "true_false",
     "content": "Một học sinh xây dựng một trang web theo dõi hoạt động thể thao của cá nhân. Trang này có đoạn mã HTML và CSS sau:\n1 <head> <style>\n2 table, th, td {border: 2px solid black;}\n3 th {background-color: yellow;}\n4 ul {color: green;} </style> </head>\n5 <body> <ul> <li>Bóng đá</li>\n6 <li>Bóng rổ</li> </ul>\n7 <table> <tr><th>Môn tập</th><th>Giờ tập</th></tr>\n8 <tr><td>Bóng đá</td><td>17:00</td></tr> </table></body>\nCó một số nhận xét sau về đoạn mã trên:",
@@ -43075,9 +43026,10 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-TS26-L2-TF-02",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-thu-suc-bai-3",
-    "topicName": "Thử sức — Thiết bị mạng thông dụng (Bài 3)",
-    "chapterName": "Chủ đề 2: Mạng máy tính và Internet",
+    "topicId": "tin-cd3-thiet-bi-mang",
+    "isExamQuestion": true,
+    "topicName": "Bài 3: Một số thiết bị Mạng thông dụng",
+    "chapterName": "Chủ đề 2: Mạng máy tính và Internet (Tuần 8 – 10)",
     "difficulty": "VanDung",
     "type": "true_false",
     "content": "Một doanh nghiệp muốn xây dựng một mạng LAN đơn giản để các máy tính trong mạng truy cập được Internet, trong đó các máy tính để bàn chỉ có chức năng kết nối mạng có dây. Một kĩ sư quản trị mạng đã tư vấn cho doanh nghiệp một mạng máy tính có dạng như sơ đồ sau:\nSơ đồ mạng 2 tầng: Internet nối với Modem, Modem nối với Router; Router nối trực tiếp với Access Point, Switch 1 và Switch 2. Tầng 1: Access Point nối với 2 máy tính xách tay (kết nối không dây); Switch 1 nối với 2 máy tính để bàn và Máy in 1. Tầng 2: Switch 2 nối với 2 máy tính để bàn và Máy in 2.\nCó một số ý kiến về sơ đồ trên như sau:",
@@ -43139,9 +43091,10 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-TS26-L2-TF-05",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-thu-suc-csdl",
-    "topicName": "Thử sức — Cơ sở dữ liệu (lớp 11, ngoài SGK 12)",
-    "chapterName": "Ôn tập lớp 11: Hệ cơ sở dữ liệu",
+    "topicId": "tin-co-so-du-lieu-sql",
+    "isExamQuestion": true,
+    "topicName": "Chuyên đề 11F: Giới thiệu các hệ CSDL (Tuần 26 – 29)",
+    "chapterName": "Chủ đề 6: Cơ sở dữ liệu quan hệ (Tuần 26 – 29)",
     "difficulty": "VanDung",
     "type": "true_false",
     "content": "Chủ của một trang trại chăn nuôi xây dựng một hệ thống theo dõi sức khỏe vật nuôi. Hệ thống sử dụng một số cảm biến gắn với từng vật nuôi để thu nhận thông tin như thân nhiệt, nhịp tim, vận động. Hệ thống này có cơ sở dữ liệu gồm các bảng sau:\n• LOAI_CB(maLCB, tenLCB) lưu mã loại cảm biến, tên loại cảm biến (ví dụ: Nhiệt độ, Âm thanh, Chuyển động); Mỗi loại cảm biến có một mã duy nhất.\n• CAM_BIEN(maCB, tenCB, maLCB, trangThai, maVN) lưu mã cảm biến, tên cảm biến, mã loại cảm biến, trạng thái, mã vật nuôi; Mỗi cảm biến có một mã duy nhất; Trạng thái có giá trị là 1 hoặc 0 tương ứng biểu thị cảm biến đang hoạt động hoặc không hoạt động.\n• VAT_NUOI(maVN, tenVN) lưu mã vật nuôi, tên vật nuôi; Mỗi vật nuôi có một mã duy nhất.\n• DU_LIEU(maCB, thoiDiem, giaTri) lưu mã cảm biến, thời điểm ghi nhận, giá trị ghi nhận tại thời điểm đó; Cứ mỗi giờ, cảm biến ghi nhận giá trị một lần.\nCó một số nhận xét sau về việc sử dụng phần mềm để tạo và khai thác cơ sở dữ liệu trên:",
@@ -43197,9 +43150,10 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-TS26-L2-TF-06",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-thu-suc-thud",
-    "topicName": "Thử sức — Tin học ứng dụng (Bài 22–28)",
-    "chapterName": "Phần riêng: Tin học ứng dụng",
+    "topicId": "tin-chuyen-de-12e-web",
+    "isExamQuestion": true,
+    "topicName": "Chuyên đề 12E: Thực hành phần mềm tạo trang web",
+    "chapterName": "Chủ đề 4: Thực hành phần mềm tạo trang web (Tuần 12 – 20)",
     "difficulty": "VanDung",
     "type": "true_false",
     "content": "Một học sinh sử dụng phần mềm tạo trang web để xây dựng một website chia sẻ quá trình tự học đàn ghi-ta của cá nhân. Website gồm ba trang: Trang chủ, Video luyện tập, Gợi ý và có thanh điều hướng chứa các mục dẫn đến các trang đó. Trang Video luyện tập chứa các video được nhúng từ YouTube mà học sinh đã tải lên trước đó. Trang Gợi ý có biểu mẫu để người dùng điền thông tin bài hát muốn đề xuất. Để tiết kiệm thời gian dàn dựng bố cục, học sinh này sử dụng một mẫu có sẵn. Có một số ý kiến về việc tạo website này như sau:",

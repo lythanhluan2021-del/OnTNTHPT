@@ -156,6 +156,9 @@ export default function AppHome() {
   const [questionStartTime, setQuestionStartTime] = useState<number>(Date.now());
   const [activeQuestionFormat, setActiveQuestionFormat] = useState<"all" | "mc" | "tf" | "sa">("mc");
 
+  // Tab nguồn câu hỏi trong topic: "Luyện tập" (câu ôn tập cũ) | "Thử sức" (chỉ câu đề thi thật)
+  const [activePracticeSource, setActivePracticeSource] = useState<"practice" | "exam">("practice");
+
   // Đảo ngẫu nhiên câu hỏi & đáp án (Tránh học thuộc lòng theo vị trí)
   const [isShuffleEnabled, setIsShuffleEnabled] = useState<boolean>(true);
   const [shuffleSeed, setShuffleSeed] = useState<number>(0);
@@ -503,19 +506,36 @@ export default function AppHome() {
     });
   }, [questions, selectedTopicId]);
 
-  // Đếm số lượng câu hỏi trắc nghiệm 4 lựa chọn và Đúng / Sai
+  // Tách câu hỏi của topic theo nguồn: câu ôn tập cũ vs câu đề thi thật ("Thử sức")
+  const examQuestionsCount = useMemo(() => {
+    return allTopicQuestions.filter((q) => q.isExamQuestion === true).length;
+  }, [allTopicQuestions]);
+
+  const practiceQuestionsCount = useMemo(() => {
+    return allTopicQuestions.length - examQuestionsCount;
+  }, [allTopicQuestions, examQuestionsCount]);
+
+  // Danh sách câu hỏi theo tab nguồn đang chọn (mặc định: Luyện tập)
+  const activeSourceQuestions = useMemo(() => {
+    if (activePracticeSource === "exam") {
+      return allTopicQuestions.filter((q) => q.isExamQuestion === true);
+    }
+    return allTopicQuestions.filter((q) => q.isExamQuestion !== true);
+  }, [allTopicQuestions, activePracticeSource]);
+
+  // Đếm số lượng câu hỏi trắc nghiệm 4 lựa chọn và Đúng / Sai (trong tab nguồn đang chọn)
   const mcQuestionsCount = useMemo(() => {
     // Câu trả lời ngắn không tính vào Phần 1 (có định dạng riêng "sa")
-    return allTopicQuestions.filter((q) => q.type !== "true_false" && q.type !== "short_answer").length;
-  }, [allTopicQuestions]);
+    return activeSourceQuestions.filter((q) => q.type !== "true_false" && q.type !== "short_answer").length;
+  }, [activeSourceQuestions]);
 
   const tfQuestionsCount = useMemo(() => {
-    return allTopicQuestions.filter((q) => q.type === "true_false").length;
-  }, [allTopicQuestions]);
+    return activeSourceQuestions.filter((q) => q.type === "true_false").length;
+  }, [activeSourceQuestions]);
 
   const saQuestionsCount = useMemo(() => {
-    return allTopicQuestions.filter((q) => q.type === "short_answer").length;
-  }, [allTopicQuestions]);
+    return activeSourceQuestions.filter((q) => q.type === "short_answer").length;
+  }, [activeSourceQuestions]);
 
   // Tự động điều chỉnh định dạng nếu chủ đề không có dạng câu hỏi đang chọn
   useEffect(() => {
@@ -534,16 +554,16 @@ export default function AppHome() {
   const topicQuestions = useMemo(() => {
     let baseList: Question[] = [];
     if (activeQuestionFormat === "mc") {
-      const mcList = allTopicQuestions.filter((q) => q.type !== "true_false" && q.type !== "short_answer");
-      baseList = mcList.length > 0 ? mcList : allTopicQuestions;
+      const mcList = activeSourceQuestions.filter((q) => q.type !== "true_false" && q.type !== "short_answer");
+      baseList = mcList.length > 0 ? mcList : activeSourceQuestions;
     } else if (activeQuestionFormat === "tf") {
-      const tfList = allTopicQuestions.filter((q) => q.type === "true_false");
-      baseList = tfList.length > 0 ? tfList : allTopicQuestions;
+      const tfList = activeSourceQuestions.filter((q) => q.type === "true_false");
+      baseList = tfList.length > 0 ? tfList : activeSourceQuestions;
     } else if (activeQuestionFormat === "sa") {
-      const saList = allTopicQuestions.filter((q) => q.type === "short_answer");
-      baseList = saList.length > 0 ? saList : allTopicQuestions;
+      const saList = activeSourceQuestions.filter((q) => q.type === "short_answer");
+      baseList = saList.length > 0 ? saList : activeSourceQuestions;
     } else {
-      baseList = allTopicQuestions;
+      baseList = activeSourceQuestions;
     }
 
     if (!isShuffleEnabled) {
@@ -555,13 +575,13 @@ export default function AppHome() {
       shuffleQuestions: isShuffleEnabled,
       shuffleOptions: isShuffleEnabled,
     });
-  }, [allTopicQuestions, activeQuestionFormat, isShuffleEnabled, shuffleSeed]);
+  }, [activeSourceQuestions, activeQuestionFormat, isShuffleEnabled, shuffleSeed]);
 
-  // Danh sách ID các câu hỏi học sinh từng trả lời sai trong chủ đề này
+  // Danh sách ID các câu hỏi học sinh từng trả lời sai trong chủ đề này (trong tab nguồn đang chọn)
   const wrongQuestionIds = useMemo(() => {
     const wrongIds = new Set<string>();
     attempts.forEach((att) => {
-      if (allTopicQuestions.some((q) => q.id === att.questionId)) {
+      if (activeSourceQuestions.some((q) => q.id === att.questionId)) {
         if (!att.isCorrect) wrongIds.add(att.questionId);
       }
     });
@@ -569,7 +589,7 @@ export default function AppHome() {
       if (s.answered && !s.isCorrect) wrongIds.add(qId);
     });
     return wrongIds;
-  }, [attempts, sessionAnswers, allTopicQuestions]);
+  }, [attempts, sessionAnswers, activeSourceQuestions]);
 
   // Bộ câu hỏi đang luyện tập (áp dụng bộ lọc Quick 10 hoặc Sổ tay câu sai nếu có)
   const activePracticeQuestions = useMemo(() => {
@@ -591,6 +611,11 @@ export default function AppHome() {
     setComboStreak(0);
     setMaxComboInSession(0);
   }, [selectedTopicId, activeQuestionFormat]);
+
+  // Về tab "Luyện tập" khi đổi chủ đề
+  useEffect(() => {
+    setActivePracticeSource("practice");
+  }, [selectedTopicId]);
 
   // Câu hỏi hiện tại
   const currentQuestion = activePracticeQuestions[currentQuestionIndex] || activePracticeQuestions[0];
@@ -1130,6 +1155,77 @@ export default function AppHome() {
             activeTab === "ide" || activeTab === "web-ide" || activeTab === "sql-ide" ? "max-w-5xl" : "max-w-md"
           }`}
         >
+          {/* Tab nguồn câu hỏi trong chuyên đề: Luyện tập (câu ôn tập) | Thử sức (chỉ câu đề thi thật) — chỉ hiện khi topic có câu Thử sức */}
+          {activeTab !== "analytics" && examQuestionsCount > 0 && (
+            <div className="flex items-center gap-1.5 sm:gap-2 p-1.5 rounded-neu-sm bg-[#e6ecf5] dark:bg-[#181d24] shadow-neu-inset-sm dark:shadow-none border border-transparent dark:border-slate-800">
+              <button
+                onClick={() => {
+                  soundManager.playClick();
+                  setActivePracticeSource("practice");
+                  setActiveTab("practice");
+                  setCurrentQuestionIndex(0);
+                }}
+                className={`flex-1 flex flex-col items-center justify-center gap-1 py-2 px-1.5 rounded-neu-sm text-[11px] font-semibold transition-all ${
+                  activePracticeSource === "practice"
+                    ? "bg-[#e6ecf5] dark:bg-[#202734] text-blue-600 dark:text-blue-400 shadow-neu-inset dark:shadow-none font-bold border border-transparent dark:border-blue-600/50"
+                    : "bg-[#e6ecf5] dark:bg-[#181d24] text-slate-600 dark:text-slate-400 shadow-neu-flat-sm dark:shadow-none active:shadow-neu-inset hover:text-blue-600 dark:hover:text-blue-300"
+                }`}
+                title="Luyện tập với câu hỏi ôn tập của chuyên đề"
+              >
+                <BookOpen
+                  className={`w-4 h-4 ${
+                    activePracticeSource === "practice" ? "text-blue-600 dark:text-blue-400" : "text-blue-500 dark:text-slate-400"
+                  }`}
+                />
+                <div className="flex items-center justify-center gap-1 w-full leading-tight">
+                  <span className="truncate">Luyện tập</span>
+                  <span
+                    className={`text-[9px] px-1.5 py-0.2 rounded-full font-bold ${
+                      activePracticeSource === "practice"
+                        ? "bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300"
+                        : "bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400"
+                    }`}
+                  >
+                    {practiceQuestionsCount}
+                  </span>
+                </div>
+              </button>
+
+              <button
+                onClick={() => {
+                  soundManager.playClick();
+                  setActivePracticeSource("exam");
+                  setActiveTab("practice");
+                  setCurrentQuestionIndex(0);
+                }}
+                className={`flex-1 flex flex-col items-center justify-center gap-1 py-2 px-1.5 rounded-neu-sm text-[11px] font-semibold transition-all ${
+                  activePracticeSource === "exam"
+                    ? "bg-[#e6ecf5] dark:bg-[#202734] text-amber-600 dark:text-amber-400 shadow-neu-inset dark:shadow-none font-bold border border-transparent dark:border-amber-600/50"
+                    : "bg-[#e6ecf5] dark:bg-[#181d24] text-slate-600 dark:text-slate-400 shadow-neu-flat-sm dark:shadow-none active:shadow-neu-inset hover:text-amber-600 dark:hover:text-amber-300"
+                }`}
+                title="Thử sức với câu hỏi đề thi chính thức tốt nghiệp THPT"
+              >
+                <Award
+                  className={`w-4 h-4 ${
+                    activePracticeSource === "exam" ? "text-amber-600 dark:text-amber-400" : "text-amber-500 dark:text-slate-400"
+                  }`}
+                />
+                <div className="flex items-center justify-center gap-1 w-full leading-tight">
+                  <span className="truncate">Thử sức</span>
+                  <span
+                    className={`text-[9px] px-1.5 py-0.2 rounded-full font-bold ${
+                      activePracticeSource === "exam"
+                        ? "bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-300"
+                        : "bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400"
+                    }`}
+                  >
+                    {examQuestionsCount}
+                  </span>
+                </div>
+              </button>
+            </div>
+          )}
+
           {/* Bộ chuyển đổi nhanh 1-chạm giữa Lý thuyết, Phần 1 (4 lựa chọn), Phần 2 (Đúng / Sai), Chạy Code Python, Web IDE & SQL Studio */}
           {activeTab !== "analytics" && (currentHasTheory || tfQuestionsCount > 0 || saQuestionsCount > 0 || isPythonTopic || isWebTopic || isSqlTopic) && (
             <div className="flex items-center gap-1.5 sm:gap-2 p-1.5 rounded-neu-sm bg-[#e6ecf5] dark:bg-[#181d24] shadow-neu-inset-sm dark:shadow-none border border-transparent dark:border-slate-800">

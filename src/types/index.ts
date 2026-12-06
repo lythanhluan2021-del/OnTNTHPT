@@ -52,6 +52,7 @@ export interface Question {
   explanation?: string; // Lời giải chi tiết (chỉ mở sau khi học sinh đã hoàn thành)
   sourceDocId?: string; // ID tài liệu Google Drive cung cấp
   sourceDocTitle?: string;
+  isExamQuestion?: boolean; // Câu đề thi thật ("Thử sức") — nằm chung topic cha, chỉ hiện ở tab Thử sức
 }
 
 export interface Topic {
