@@ -627,9 +627,19 @@ export default function AppHome() {
     setMaxComboInSession(0);
   }, [selectedTopicId, activeQuestionFormat]);
 
-  // Về tab "Luyện tập" khi đổi chủ đề — trừ khi vừa bấm dòng con "Thử sức" trong sidebar
+  // Về tab "Luyện tập" khi đổi chủ đề — trừ khi vừa bấm dòng con "Thử sức" trong sidebar.
+  // Topic chỉ có câu Thử sức (0 câu luyện tập, vd: Bài 1 lớp 10) thì mở thẳng tab Thử sức.
   useEffect(() => {
-    setActivePracticeSource(pendingPracticeSourceRef.current ?? "practice");
+    if (pendingPracticeSourceRef.current) {
+      setActivePracticeSource(pendingPracticeSourceRef.current);
+    } else if (
+      allTopicQuestions.length > 0 &&
+      allTopicQuestions.every((q) => q.isExamQuestion === true)
+    ) {
+      setActivePracticeSource("exam");
+    } else {
+      setActivePracticeSource("practice");
+    }
     pendingPracticeSourceRef.current = null;
   }, [selectedTopicId]);
 

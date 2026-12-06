@@ -18,12 +18,22 @@ export const INITIAL_SUBJECTS: Subject[] = [
         "hasTheory": true
       },
       {
+        "id": "tin-lop-10-bai-1-thong-tin",
+        "name": "Bài 1: Thông tin và xử lí thông tin (lớp 10)",
+        "subjectId": "tin-hoc-12",
+        "chapter": "Phần 1: Luyện tập NNLT Python (Tuần 2 – 6)",
+        "totalQuestions": 2,
+        "mcCount": 2,
+        "tfCount": 0,
+        "hasTheory": false
+      },
+      {
         "id": "tin-ai-tri-tue-nhan-tao",
         "name": "Chuyên đề 12A: Giới thiệu Trí tuệ Nhân tạo",
         "subjectId": "tin-hoc-12",
         "chapter": "Chủ đề 1: Giới thiệu Trí tuệ nhân tạo (Tuần 7)",
-        "totalQuestions": 103,
-        "mcCount": 85,
+        "totalQuestions": 101,
+        "mcCount": 83,
         "tfCount": 18,
         "hasTheory": true
       },
@@ -41039,10 +41049,10 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-TS26-L1-MC-02",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-ai-tri-tue-nhan-tao",
+    "topicId": "tin-lop-10-bai-1-thong-tin",
     "isExamQuestion": true,
-    "topicName": "Chuyên đề 12A: Giới thiệu Trí tuệ Nhân tạo",
-    "chapterName": "Chủ đề 1: Giới thiệu Trí tuệ nhân tạo (Tuần 7)",
+    "topicName": "Bài 1: Thông tin và xử lí thông tin (lớp 10)",
+    "chapterName": "Phần 1: Luyện tập NNLT Python (Tuần 2 – 6)",
     "difficulty": "ThongHieu",
     "content": "Phương án nào sau đây liệt kê đơn vị đo dung lượng bộ nhớ theo thứ tự giảm dần?",
     "options": [
@@ -42211,10 +42221,10 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-TS26-L2-MC-04",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-ai-tri-tue-nhan-tao",
+    "topicId": "tin-lop-10-bai-1-thong-tin",
     "isExamQuestion": true,
-    "topicName": "Chuyên đề 12A: Giới thiệu Trí tuệ Nhân tạo",
-    "chapterName": "Chủ đề 1: Giới thiệu Trí tuệ nhân tạo (Tuần 7)",
+    "topicName": "Bài 1: Thông tin và xử lí thông tin (lớp 10)",
+    "chapterName": "Phần 1: Luyện tập NNLT Python (Tuần 2 – 6)",
     "difficulty": "ThongHieu",
     "content": "Phương án nào sau đây chỉ ra một quy đổi đúng của đơn vị lưu trữ dữ liệu?",
     "options": [

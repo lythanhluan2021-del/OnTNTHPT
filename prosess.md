@@ -1412,3 +1412,10 @@ Nếu phiên sau thấy `main` lệch remote: `git fetch` + `git log HEAD..origi
 
 ## M2 bổ sung — Sửa level3 câu PY-01 (20:19 ngày 06/12, thầy duyệt)
 - Q-TIN-PY-01: level3 cũ ghi thẳng "Phương án B là đặc trưng duy nhất của ngôn ngữ máy" (lộ đáp án B). Đã viết lại thành câu hỏi gợi ý: "Đặc điểm nào trong 4 phương án thuộc về ngôn ngữ máy — loại ngôn ngữ máy tính hiểu trực tiếp mà không cần qua chương trình dịch?" Không đổi stem/options/key/explanation. Chỉ 1 dòng trong sampleBank.ts.
+
+## 06/12/2026 — TẠO TOPIC "BÀI 1: THÔNG TIN VÀ XỬ LÍ THÔNG TIN (LỚP 10)" + CHUYỂN 2 CÂU THỬ SỨC (theo quyết định 20:35)
+- 2 câu Q-TIN-TS26-L1-MC-02 (đơn vị dung lượng) + Q-TIN-TS26-L2-MC-04 (quy đổi đơn vị lưu trữ) là kiến thức lớp 10, SGK Kết nối tri thức, Chủ đề 1, Bài 1 "Thông tin và xử lí thông tin" (mục "2. Đơn vị lưu trữ dữ liệu") — thầy chốt 20:35 tạo mục ôn tập lớp 10 mới thay vì để ở 12A.
+- Topic mới `tin-lop-10-bai-1-thong-tin` ("Bài 1: Thông tin và xử lí thông tin (lớp 10)", totalQuestions 2, mcCount 2, tfCount 0, hasTheory false) đặt ngay sau topic 10F trong cùng chương "Phần 1: Luyện tập NNLT Python (Tuần 2 – 6)" của topic 10F — sidebar Tin 12 → 13 topic. Lưu ý: chương hiện mang tên "Luyện tập NNLT Python" vì đó là chuỗi chapter của 10F; thầy muốn đổi tên chương thành "Ôn tập lớp 10/11" thì đổi sau (1 chuỗi, không động dữ liệu câu hỏi).
+- Chuyển 2 câu sang topic mới: CHỈ đổi topicId/topicName/chapterName, giữ nguyên văn stem/options/key/hints/source + isExamQuestion true. 12A: 103 → 101 câu (mcCount 85 → 83, tfCount giữ 18; còn 7 câu Thử sức). Tổng Tin vẫn 1.112 câu; 56 câu TS26 đủ; 0 câu KHMT. Không thêm weeklyPlan (topic ôn tập lớp 10 ngoài kế hoạch 36 tuần lớp 12; sidebar/trang luyện tập không cần weeklyPlan).
+- `src/app/page.tsx`: topic chỉ có câu Thử sức (0 câu luyện tập) thì mở thẳng tab Thử sức — sửa tối thiểu ở effect đổi chủ đề (pending ref → giữ; không ref mà topic toàn câu exam → "exam"; còn lại → "practice"). Tab "Luyện tập (0)" vẫn hiện bình thường, trang luyện tập có sẵn trạng thái trống "Chủ đề này hiện chưa có câu hỏi ôn tập" nên không lỗi.
+- tsc 0, build đạt.
