@@ -828,9 +828,9 @@ export const INITIAL_QUESTIONS: Question[] = [
     ],
     "correctAnswer": "C",
     "hints": {
-      "level1_concept": "Nhớ lại cú pháp, quy tắc đặt tên biến, kiểu dữ liệu hoặc cấu trúc điều khiển trong ngôn ngữ Python.",
-      "level2_formula": "Mô phỏng từng bước thực hiện của câu lệnh hoặc phân tích điều kiện logic để loại trừ các phương án sai.",
-      "level3_steps": "Đối chiếu với quy tắc chuẩn của Python (thụt lề, chỉ số từ 0, hàm chuẩn) để chọn phương án đúng nhất."
+      "level1_concept": "Câu hỏi tìm quy tắc KHÔNG ĐÚNG khi đặt tên biến — kiểm tra từng quy tắc xem Python có thực sự cấm điều đó không.",
+      "level2_formula": "Python phân biệt chữ hoa và chữ thường — vậy tên biến bắt đầu bằng chữ in hoa có bị cấm không?",
+      "level3_steps": "Tên TenBien có chạy được trong Python không, và điều đó nói lên gì về quy tắc bắt đầu bằng chữ in hoa?"
     },
     "explanation": "Phương án C là quy tắc không đúng: Python phân biệt chữ hoa và chữ thường nên tên biến vẫn được bắt đầu bằng chữ in hoa, ví dụ TenBien là tên hợp lệ (đã kiểm chứng bằng Python). Các quy tắc còn lại đều đúng: tên bắt đầu bằng chữ cái hoặc dấu _, chỉ chứa chữ cái, chữ số và dấu _, và không được trùng với từ khóa của Python.",
     "sourceDocTitle": "Chuyên đề 10F. Lập trình cơ bản (Google Drive)"
@@ -863,9 +863,9 @@ export const INITIAL_QUESTIONS: Question[] = [
     ],
     "correctAnswer": "D",
     "hints": {
-      "level1_concept": "Nhớ lại cú pháp, quy tắc đặt tên biến, kiểu dữ liệu hoặc cấu trúc điều khiển trong ngôn ngữ Python.",
-      "level2_formula": "Mô phỏng từng bước thực hiện của câu lệnh hoặc phân tích điều kiện logic để loại trừ các phương án sai.",
-      "level3_steps": "Đối chiếu với quy tắc chuẩn của Python (thụt lề, chỉ số từ 0, hàm chuẩn) để chọn phương án đúng nhất."
+      "level1_concept": "Muốn nhập số nguyên từ bàn phím thì phải nhớ hàm input() trả về kiểu dữ liệu nào.",
+      "level2_formula": "input() luôn trả về xâu; muốn có số nguyên thì phải bọc nó bằng hàm chuyển đổi kiểu phù hợp — hàm nào chuyển xâu thành số nguyên?",
+      "level3_steps": "Nếu chỉ viết x = input(...) thì biến x mang kiểu gì, và muốn x thực sự là số nguyên thì cần bọc thêm hàm nào quanh input()?"
     },
     "explanation": "Đáp án D đúng vì hàm input() luôn trả về xâu, nên muốn được số nguyên phải bọc bằng int(): int(input(...)) chuyển “12” thành số nguyên 12 (đã kiểm chứng bằng Python). Phương án C chỉ nhận về xâu, còn B dùng float() nên nhận được số thực chứ không phải số nguyên.",
     "sourceDocTitle": "Chuyên đề 10F. Lập trình cơ bản (Google Drive)"
@@ -968,9 +968,9 @@ export const INITIAL_QUESTIONS: Question[] = [
     ],
     "correctAnswer": "A",
     "hints": {
-      "level1_concept": "Nhớ lại cú pháp, quy tắc đặt tên biến, kiểu dữ liệu hoặc cấu trúc điều khiển trong ngôn ngữ Python.",
-      "level2_formula": "Mô phỏng từng bước thực hiện của câu lệnh hoặc phân tích điều kiện logic để loại trừ các phương án sai.",
-      "level3_steps": "Đối chiếu với quy tắc chuẩn của Python (thụt lề, chỉ số từ 0, hàm chuẩn) để chọn phương án đúng nhất."
+      "level1_concept": "Muốn lặp từ 0 đến 4 thì phải nhớ range() sinh dãy như thế nào: bắt đầu từ đâu và dừng trước số nào?",
+      "level2_formula": "range(5) bắt đầu từ 0 và dừng trước 5 — vậy dãy của nó gồm những số nào, và range(1, 5) thì bắt đầu từ số mấy?",
+      "level3_steps": "Dãy số cần lặp là 0, 1, 2, 3, 4 — gọi range với một số duy nhất thì số đó là điểm bắt đầu hay là điểm dừng?"
     },
     "explanation": "Đáp án A đúng vì range(5) sinh ra dãy 0, 1, 2, 3, 4 — bắt đầu từ 0 và dừng trước 5 (đã chạy kiểm chứng bằng Python). range(1, 5) chỉ cho 1 đến 4, range(0, 5, 2) cho 0, 2, 4, còn range(5, 0) cho dãy rỗng vì điểm bắt đầu đã lớn hơn điểm dừng mà bước mặc định là +1.",
     "sourceDocTitle": "Chuyên đề 10F. Lập trình cơ bản (Google Drive)"
@@ -1003,9 +1003,9 @@ export const INITIAL_QUESTIONS: Question[] = [
     ],
     "correctAnswer": "B",
     "hints": {
-      "level1_concept": "Nhớ lại cú pháp, quy tắc đặt tên biến, kiểu dữ liệu hoặc cấu trúc điều khiển trong ngôn ngữ Python.",
-      "level2_formula": "Mô phỏng từng bước thực hiện của câu lệnh hoặc phân tích điều kiện logic để loại trừ các phương án sai.",
-      "level3_steps": "Đối chiếu với quy tắc chuẩn của Python (thụt lề, chỉ số từ 0, hàm chuẩn) để chọn phương án đúng nhất."
+      "level1_concept": "Câu hỏi tìm phát biểu SAI về for và while — nhớ mỗi lệnh lặp dùng cho loại lặp nào: biết trước số lần hay chưa biết trước?",
+      "level2_formula": "for lặp theo một dãy đã xác định (như range), while lặp theo điều kiện logic — vậy lệnh nào không thể hiện được lặp với số lần không biết trước?",
+      "level3_steps": "Muốn lặp đến khi một điều kiện nào đó sai thì dùng for hay while, và for có biết trước mình sẽ lặp bao nhiêu lần không?"
     },
     "explanation": "Đáp án B là phát biểu sai vì câu lệnh for trong Python lặp theo một dãy đã xác định trước (như range(5)), tức là lặp với số lần biết trước, nên không dùng để thể hiện lặp với số lần không biết trước. Lặp không biết trước dùng câu lệnh while với một biểu thức logic làm điều kiện lặp; ngược lại, dùng while kèm biến đếm vẫn thể hiện được lặp biết trước, nên phát biểu A đúng.",
     "sourceDocTitle": "Chuyên đề 10F. Lập trình cơ bản (Google Drive)"
@@ -1108,9 +1108,9 @@ export const INITIAL_QUESTIONS: Question[] = [
     ],
     "correctAnswer": "C",
     "hints": {
-      "level1_concept": "Nhớ lại cú pháp, quy tắc đặt tên biến, kiểu dữ liệu hoặc cấu trúc điều khiển trong ngôn ngữ Python.",
-      "level2_formula": "Mô phỏng từng bước thực hiện của câu lệnh hoặc phân tích điều kiện logic để loại trừ các phương án sai.",
-      "level3_steps": "Đối chiếu với quy tắc chuẩn của Python (thụt lề, chỉ số từ 0, hàm chuẩn) để chọn phương án đúng nhất."
+      "level1_concept": "Xâu ký tự khác các kiểu dữ liệu khác ở một đặc điểm về khả năng thay đổi — xâu có cho sửa trực tiếp từng ký tự bên trong không?",
+      "level2_formula": "Thử nhớ lại: gán s[0] = 'x' cho một xâu s thì Python làm gì — cho sửa hay báo lỗi?",
+      "level3_steps": "Nếu muốn đổi ký tự đầu tiên của một xâu thì có sửa trực tiếp được không, hay phải tạo ra một xâu mới?"
     },
     "explanation": "Đáp án C đúng vì xâu ký tự trong Python là bất biến (immutable): không thể thay đổi trực tiếp một ký tự bên trong xâu, thử gán s[0] = 'x' sẽ báo lỗi TypeError (đã kiểm chứng bằng Python). Xâu vẫn chứa được chữ số và ký tự đặc biệt, vẫn thực hiện được các phép toán như nối xâu hay lặp xâu.",
     "sourceDocTitle": "Chuyên đề 10F. Lập trình cơ bản (Google Drive)"
@@ -1178,9 +1178,9 @@ export const INITIAL_QUESTIONS: Question[] = [
     ],
     "correctAnswer": "C",
     "hints": {
-      "level1_concept": "Nhớ lại cú pháp, quy tắc đặt tên biến, kiểu dữ liệu hoặc cấu trúc điều khiển trong ngôn ngữ Python.",
-      "level2_formula": "Mô phỏng từng bước thực hiện của câu lệnh hoặc phân tích điều kiện logic để loại trừ các phương án sai.",
-      "level3_steps": "Đối chiếu với quy tắc chuẩn của Python (thụt lề, chỉ số từ 0, hàm chuẩn) để chọn phương án đúng nhất."
+      "level1_concept": "Câu hỏi về tác giả của Python — tên nào trong các phương án gắn với ngôn ngữ lập trình nổi tiếng nào?",
+      "level2_formula": "Rasmus Lerdorf gắn với PHP; còn cái tên van Rossum thì gắn với ngôn ngữ nào, và tên đệm của ông là gì?",
+      "level3_steps": "Tác giả của Python có họ van Rossum — em có nhớ tên của ông bắt đầu bằng chữ G không?"
     },
     "explanation": "Đáp án C đúng vì ngôn ngữ lập trình Python do Guido van Rossum phát triển. Các tên còn lại không phải tác giả của Python: Rasmus Lerdorf là tác giả của PHP, còn Wick van Rossum và Niene Stom là tên gây nhiễu.",
     "sourceDocTitle": "Chuyên đề 10F. Lập trình cơ bản (Google Drive)"
@@ -1213,9 +1213,9 @@ export const INITIAL_QUESTIONS: Question[] = [
     ],
     "correctAnswer": "D",
     "hints": {
-      "level1_concept": "Nhớ lại cú pháp, quy tắc đặt tên biến, kiểu dữ liệu hoặc cấu trúc điều khiển trong ngôn ngữ Python.",
-      "level2_formula": "Mô phỏng từng bước thực hiện của câu lệnh hoặc phân tích điều kiện logic để loại trừ các phương án sai.",
-      "level3_steps": "Đối chiếu với quy tắc chuẩn của Python (thụt lề, chỉ số từ 0, hàm chuẩn) để chọn phương án đúng nhất."
+      "level1_concept": "Câu hỏi về năm ra mắt của Python — loại trừ các năm gắn với ngôn ngữ khác và nhớ mốc thời gian của Python.",
+      "level2_formula": "Python ra đời vào đầu thập niên 90 — trong các năm đã cho, năm nào nằm trong khoảng đó?",
+      "level3_steps": "Python xuất hiện trước hay sau năm 1995, và trong các phương án thì năm nào gần với đầu thập niên 90 nhất?"
     },
     "explanation": "Đáp án D đúng vì Python được Guido van Rossum ra mắt lần đầu vào năm 1991. Các năm 1972, 1981 và 1995 gắn với các ngôn ngữ hoặc sự kiện khác, không phải năm ra mắt của Python.",
     "sourceDocTitle": "Chuyên đề 10F. Lập trình cơ bản (Google Drive)"
@@ -1353,9 +1353,9 @@ export const INITIAL_QUESTIONS: Question[] = [
     ],
     "correctAnswer": "A",
     "hints": {
-      "level1_concept": "Nhớ lại cú pháp, quy tắc đặt tên biến, kiểu dữ liệu hoặc cấu trúc điều khiển trong ngôn ngữ Python.",
-      "level2_formula": "Mô phỏng từng bước thực hiện của câu lệnh hoặc phân tích điều kiện logic để loại trừ các phương án sai.",
-      "level3_steps": "Đối chiếu với quy tắc chuẩn của Python (thụt lề, chỉ số từ 0, hàm chuẩn) để chọn phương án đúng nhất."
+      "level1_concept": "Python xác định khối mã bằng gì — không phải dấu ngoặc như nhiều ngôn ngữ khác, mà bằng cách trình bày dòng lệnh.",
+      "level2_formula": "Các câu lệnh cùng một khối sau dấu hai chấm phải được viết như thế nào so với dòng trên — thẳng hàng hay thụt vào?",
+      "level3_steps": "Nếu xóa hết thụt lề thì Python còn biết câu lệnh nào thuộc khối nào không, và dấu hiệu nào cho máy biết một khối bắt đầu?"
     },
     "explanation": "Đáp án A đúng vì Python dùng thụt lề để xác định khối mã: các câu lệnh cùng một khối phải thụt lề như nhau sau dấu hai chấm. Dấu nháy dùng để bao xâu, dấu ngoặc tròn dùng cho biểu thức hoặc lời gọi hàm, dấu ngoặc vuông dùng cho danh sách — không cái nào xác định khối mã.",
     "sourceDocTitle": "Chuyên đề 10F. Lập trình cơ bản (Google Drive)"
@@ -1388,9 +1388,9 @@ export const INITIAL_QUESTIONS: Question[] = [
     ],
     "correctAnswer": "B",
     "hints": {
-      "level1_concept": "Nhớ lại cú pháp, quy tắc đặt tên biến, kiểu dữ liệu hoặc cấu trúc điều khiển trong ngôn ngữ Python.",
-      "level2_formula": "Mô phỏng từng bước thực hiện của câu lệnh hoặc phân tích điều kiện logic để loại trừ các phương án sai.",
-      "level3_steps": "Đối chiếu với quy tắc chuẩn của Python (thụt lề, chỉ số từ 0, hàm chuẩn) để chọn phương án đúng nhất."
+      "level1_concept": "Muốn biết thứ tự thực hiện thì nhớ quy tắc ưu tiên: nhân chia làm trước hay cộng trừ làm trước?",
+      "level2_formula": "Thử tính 2 + 3 * 4 trong đầu: nếu nhân làm trước thì ra bao nhiêu, nếu cộng làm trước thì ra bao nhiêu — kết quả nào đúng với Python?",
+      "level3_steps": "Trong biểu thức 2 + 3 * 4, phép nào Python tính trước, và điều đó nói lên gì về thứ tự ưu tiên giữa hai nhóm phép tính?"
     },
     "explanation": "Đáp án B đúng vì Python thực hiện nhân và chia (*, /) trước cộng và trừ (+, -); ví dụ 2 + 3 * 4 = 14 chứ không phải 20 (đã kiểm chứng bằng Python). Trong cùng một mức ưu tiên thì tính từ trái sang phải, nhưng quy tắc từ trái sang phải một mình không đủ để mô tả thứ tự đúng.",
     "sourceDocTitle": "Chuyên đề 10F. Lập trình cơ bản (Google Drive)"
@@ -1423,9 +1423,9 @@ export const INITIAL_QUESTIONS: Question[] = [
     ],
     "correctAnswer": "B",
     "hints": {
-      "level1_concept": "Nhớ lại cú pháp, quy tắc đặt tên biến, kiểu dữ liệu hoặc cấu trúc điều khiển trong ngôn ngữ Python.",
-      "level2_formula": "Mô phỏng từng bước thực hiện của câu lệnh hoặc phân tích điều kiện logic để loại trừ các phương án sai.",
-      "level3_steps": "Đối chiếu với quy tắc chuẩn của Python (thụt lề, chỉ số từ 0, hàm chuẩn) để chọn phương án đúng nhất."
+      "level1_concept": "Muốn tính đúng giá trị biểu thức thì phải làm nhân chia trước, cộng trừ sau — tách biểu thức thành từng phép nhân, phép chia rồi hãy cộng trừ.",
+      "level2_formula": "Tính trước 6/2 và 4*5, rồi thay kết quả vào biểu thức: lúc đó biểu thức chỉ còn cộng và trừ — tính từ trái sang phải sẽ ra bao nhiêu?",
+      "level3_steps": "Nếu cộng trừ trước rồi mới nhân chia thì kết quả sẽ khác — vậy phép nào phải làm trước, và sau khi làm xong hai phép nhân chia thì biểu thức còn lại những số nào?"
     },
     "explanation": "Đáp án B đúng vì nhân và chia làm trước: 6 / 2 = 3 và 4 * 5 = 20, biểu thức trở thành 6 – 3 + 20 – 3 = 20 (đã chạy kiểm chứng bằng Python, kết quả 20.0). Ai cộng trừ trước rồi mới nhân chia sẽ ra đáp án sai.",
     "sourceDocTitle": "Chuyên đề 10F. Lập trình cơ bản (Google Drive)"
@@ -1493,9 +1493,9 @@ export const INITIAL_QUESTIONS: Question[] = [
     ],
     "correctAnswer": "C",
     "hints": {
-      "level1_concept": "Nhớ lại cú pháp, quy tắc đặt tên biến, kiểu dữ liệu hoặc cấu trúc điều khiển trong ngôn ngữ Python.",
-      "level2_formula": "Mô phỏng từng bước thực hiện của câu lệnh hoặc phân tích điều kiện logic để loại trừ các phương án sai.",
-      "level3_steps": "Đối chiếu với quy tắc chuẩn của Python (thụt lề, chỉ số từ 0, hàm chuẩn) để chọn phương án đúng nhất."
+      "level1_concept": "Câu hỏi tìm phát biểu SAI — xét từng phát biểu, đặc biệt là phát biểu về chữ hoa và chữ thường trong Python.",
+      "level2_formula": "Thử nhớ lại: b = 10 và B = 20 trong Python là một biến hay hai biến khác nhau?",
+      "level3_steps": "Nếu Python không phân biệt chữ hoa và chữ thường thì b và B có phải là cùng một biến không, và thực tế thì sao?"
     },
     "explanation": "Đáp án C là phát biểu sai vì Python phân biệt chữ hoa và chữ thường: b = 10 và B = 20 là hai biến khác nhau (đã kiểm chứng bằng Python). Ba phát biểu còn lại đều đúng: cửa sổ Shell cho chạy ngay từng lệnh, Scratch là ngôn ngữ trực quan cho trẻ nhỏ, và Python là ngôn ngữ bậc cao phổ biến.",
     "sourceDocTitle": "Chuyên đề 10F. Lập trình cơ bản (Google Drive)"
@@ -1633,9 +1633,9 @@ export const INITIAL_QUESTIONS: Question[] = [
     ],
     "correctAnswer": "B",
     "hints": {
-      "level1_concept": "Nhớ lại cú pháp, quy tắc đặt tên biến, kiểu dữ liệu hoặc cấu trúc điều khiển trong ngôn ngữ Python.",
-      "level2_formula": "Mô phỏng từng bước thực hiện của câu lệnh hoặc phân tích điều kiện logic để loại trừ các phương án sai.",
-      "level3_steps": "Đối chiếu với quy tắc chuẩn của Python (thụt lề, chỉ số từ 0, hàm chuẩn) để chọn phương án đúng nhất."
+      "level1_concept": "Muốn nhập số thực thì phải nhớ input() trả về kiểu gì, rồi bọc bằng hàm chuyển đổi nào để được số thực?",
+      "level2_formula": "input() luôn trả về xâu; int() cho số nguyên còn float() cho số thực — vậy muốn nhập số thực thì bọc bằng hàm nào, và nhập '3.5' bằng int() thì sao?",
+      "level3_steps": "Muốn x là số thực 3.5 chứ không phải xâu '3.5' thì phải bọc input() bằng hàm nào?"
     },
     "explanation": "Đáp án B đúng vì input() luôn trả về xâu nên muốn được số thực phải bọc bằng float(): float(input(...)) chuyển “3.5” thành số thực 3.5 (đã kiểm chứng bằng Python). Phương án A chỉ nhận về xâu, C dùng int() nên nhập “3.5” sẽ báo lỗi, còn D dùng str() cũng chỉ cho xâu.",
     "sourceDocTitle": "Chuyên đề 10F. Lập trình cơ bản (Google Drive)"
@@ -1703,9 +1703,9 @@ export const INITIAL_QUESTIONS: Question[] = [
     ],
     "correctAnswer": "B",
     "hints": {
-      "level1_concept": "Nhớ lại cú pháp, quy tắc đặt tên biến, kiểu dữ liệu hoặc cấu trúc điều khiển trong ngôn ngữ Python.",
-      "level2_formula": "Mô phỏng từng bước thực hiện của câu lệnh hoặc phân tích điều kiện logic để loại trừ các phương án sai.",
-      "level3_steps": "Đối chiếu với quy tắc chuẩn của Python (thụt lề, chỉ số từ 0, hàm chuẩn) để chọn phương án đúng nhất."
+      "level1_concept": "Muốn biết s bằng bao nhiêu thì phải mô phỏng vòng lặp: i chạy qua những giá trị nào và s cộng dồn ra sao?",
+      "level2_formula": "range(6) sinh ra dãy số nào, và mỗi lần lặp s được cộng thêm i đang mang giá trị gì?",
+      "level3_steps": "range(6) sinh ra dãy số nào, và số lớn nhất trong dãy đó là 5 hay 6?"
     },
     "explanation": "Đáp án B đúng vì vòng lặp cộng dồn i = 0, 1, 2, 3, 4, 5 vào s: s = 0 + 1 + 2 + 3 + 4 + 5 = 15 (đã chạy kiểm chứng bằng Python). Lưu ý range(6) dừng trước 6 nên không cộng thêm 6, vì vậy đáp án 21 là sai.",
     "sourceDocTitle": "Chuyên đề 10F. Lập trình cơ bản (Google Drive)"
@@ -1773,9 +1773,9 @@ export const INITIAL_QUESTIONS: Question[] = [
     ],
     "correctAnswer": "B",
     "hints": {
-      "level1_concept": "Nhớ lại cú pháp, quy tắc đặt tên biến, kiểu dữ liệu hoặc cấu trúc điều khiển trong ngôn ngữ Python.",
-      "level2_formula": "Mô phỏng từng bước thực hiện của câu lệnh hoặc phân tích điều kiện logic để loại trừ các phương án sai.",
-      "level3_steps": "Đối chiếu với quy tắc chuẩn của Python (thụt lề, chỉ số từ 0, hàm chuẩn) để chọn phương án đúng nhất."
+      "level1_concept": "Muốn định nghĩa một chương trình con (hàm) trong Python thì phải dùng từ khóa nào để mở đầu?",
+      "level2_formula": "function, define, sub đều không phải từ khóa của Python — từ khóa nào trong Python dùng để khai báo hàm, theo sau là tên hàm và dấu hai chấm?",
+      "level3_steps": "Khi viết một hàm trong Python, từ khóa nào đứng ở đầu dòng định nghĩa, trước tên hàm?"
     },
     "explanation": "Đáp án B đúng vì Python định nghĩa chương trình con (hàm) bằng từ khóa def: def my_function(): rồi viết khối lệnh thụt lề bên dưới (đã chạy kiểm chứng). Các từ function, define và sub không phải từ khóa định nghĩa hàm trong Python.",
     "sourceDocTitle": "Chuyên đề 10F. Lập trình cơ bản (Google Drive)"
@@ -1808,9 +1808,9 @@ export const INITIAL_QUESTIONS: Question[] = [
     ],
     "correctAnswer": "A",
     "hints": {
-      "level1_concept": "Nhớ lại cú pháp, quy tắc đặt tên biến, kiểu dữ liệu hoặc cấu trúc điều khiển trong ngôn ngữ Python.",
-      "level2_formula": "Mô phỏng từng bước thực hiện của câu lệnh hoặc phân tích điều kiện logic để loại trừ các phương án sai.",
-      "level3_steps": "Đối chiếu với quy tắc chuẩn của Python (thụt lề, chỉ số từ 0, hàm chuẩn) để chọn phương án đúng nhất."
+      "level1_concept": "Chuỗi con là một khái niệm về xâu ký tự — nghĩ xem nó mô tả quan hệ giữa hai xâu như thế nào.",
+      "level2_formula": "Một xâu nằm bên trong một xâu khác thì gọi là gì, và làm sao kiểm tra một xâu có nằm trong xâu khác bằng Python?",
+      "level3_steps": "Nếu lấy xâu 'tin' ra khỏi xâu 'tinhoc', em còn lại xâu nào, và 'tin' có phải là một phần lấy ra từ 'tinhoc' không?"
     },
     "explanation": "Đáp án A đúng vì chuỗi con là một xâu ký tự nằm bên trong một xâu ký tự khác, ví dụ 'tin' là chuỗi con của 'tinhoc' (đã kiểm chứng bằng toán tử in). Chuỗi con không phải là một xâu hoàn toàn khác, không phải phần tử của danh sách, và cũng không phải một phép toán.",
     "sourceDocTitle": "Chuyên đề 10F. Lập trình cơ bản (Google Drive)"
@@ -1843,9 +1843,9 @@ export const INITIAL_QUESTIONS: Question[] = [
     ],
     "correctAnswer": "A",
     "hints": {
-      "level1_concept": "Nhớ lại cú pháp, quy tắc đặt tên biến, kiểu dữ liệu hoặc cấu trúc điều khiển trong ngôn ngữ Python.",
-      "level2_formula": "Mô phỏng từng bước thực hiện của câu lệnh hoặc phân tích điều kiện logic để loại trừ các phương án sai.",
-      "level3_steps": "Đối chiếu với quy tắc chuẩn của Python (thụt lề, chỉ số từ 0, hàm chuẩn) để chọn phương án đúng nhất."
+      "level1_concept": "Lệnh print() in ra giá trị của biểu thức hay in lại nguyên biểu thức — máy tính ra kết quả rồi mới in, hay in y nguyên những gì đã viết?",
+      "level2_formula": "Cộng 1 + 2 + 3 + 4 lại được bao nhiêu, và con số đó có xuất hiện trong các phương án không?",
+      "level3_steps": "Nếu máy in lại nguyên biểu thức thì màn hình sẽ hiện dãy '1 + 2 + 3 + 4', còn nếu máy tính trước rồi mới in thì màn hình hiện gì?"
     },
     "explanation": "Đáp án A đúng vì print() in ra giá trị của biểu thức 1 + 2 + 3 + 4 = 10 (đã chạy kiểm chứng bằng Python). Máy tính ra kết quả rồi mới in, nên màn hình hiện số 10 chứ không hiện lại nguyên biểu thức.",
     "sourceDocTitle": "Chuyên đề 10F. Lập trình cơ bản (Google Drive)"
@@ -1913,9 +1913,9 @@ export const INITIAL_QUESTIONS: Question[] = [
     ],
     "correctAnswer": "C",
     "hints": {
-      "level1_concept": "Nhớ lại cú pháp, quy tắc đặt tên biến, kiểu dữ liệu hoặc cấu trúc điều khiển trong ngôn ngữ Python.",
-      "level2_formula": "Mô phỏng từng bước thực hiện của câu lệnh hoặc phân tích điều kiện logic để loại trừ các phương án sai.",
-      "level3_steps": "Đối chiếu với quy tắc chuẩn của Python (thụt lề, chỉ số từ 0, hàm chuẩn) để chọn phương án đúng nhất."
+      "level1_concept": "Câu hỏi tìm phát biểu SAI về Python — xét từng phát biểu xem có đúng với thực tế của Python không.",
+      "level2_formula": "Python nổi tiếng vì câu lệnh gần ngôn ngữ tự nhiên và dễ học — phát biểu nào nói ngược lại điều đó?",
+      "level3_steps": "Python có dễ học và phổ biến trong giáo dục không, và câu lệnh của Python đơn giản hay phức tạp?"
     },
     "explanation": "Đáp án C là phát biểu sai vì Python có câu lệnh đơn giản, gần ngôn ngữ tự nhiên nên rất phổ biến trong giáo dục, ngược hẳn với điều phương án này nói. Ba phát biểu còn lại đều đúng: Python là ngôn ngữ bậc cao, mã nguồn mở và có câu lệnh gần ngôn ngữ tự nhiên.",
     "sourceDocTitle": "Chuyên đề 10F. Lập trình cơ bản (Google Drive)"
@@ -1948,9 +1948,9 @@ export const INITIAL_QUESTIONS: Question[] = [
     ],
     "correctAnswer": "C",
     "hints": {
-      "level1_concept": "Nhớ lại cú pháp, quy tắc đặt tên biến, kiểu dữ liệu hoặc cấu trúc điều khiển trong ngôn ngữ Python.",
-      "level2_formula": "Mô phỏng từng bước thực hiện của câu lệnh hoặc phân tích điều kiện logic để loại trừ các phương án sai.",
-      "level3_steps": "Đối chiếu với quy tắc chuẩn của Python (thụt lề, chỉ số từ 0, hàm chuẩn) để chọn phương án đúng nhất."
+      "level1_concept": "Python có hai chế độ làm việc: gõ lệnh trực tiếp và soạn thảo — chế độ nào hiện dấu nhắc và cho kết quả ngay sau mỗi lệnh?",
+      "level2_formula": "Chế độ gõ lệnh trực tiếp thích hợp cho việc gì: viết cả chương trình dài hay tính toán và kiểm tra nhanh từng lệnh?",
+      "level3_steps": "Khi muốn thử nhanh một phép tính thì em mở chế độ nào, và chế độ đó có dấu nhắc >>> hay có con trỏ soạn thảo?"
     },
     "explanation": "Đáp án C đúng vì chế độ gõ lệnh trực tiếp (tương tác, dấu nhắc >>>) dùng để tính toán và kiểm tra nhanh từng lệnh, kết quả hiện ngay sau khi nhấn Enter. Chế độ soạn thảo không có dấu nhắc >>> mà có con trỏ soạn thảo để viết cả chương trình, và Python chỉ có hai chế độ này.",
     "sourceDocTitle": "Chuyên đề 10F. Lập trình cơ bản (Google Drive)"
@@ -1983,9 +1983,9 @@ export const INITIAL_QUESTIONS: Question[] = [
     ],
     "correctAnswer": "B",
     "hints": {
-      "level1_concept": "Nhớ lại cú pháp, quy tắc đặt tên biến, kiểu dữ liệu hoặc cấu trúc điều khiển trong ngôn ngữ Python.",
-      "level2_formula": "Mô phỏng từng bước thực hiện của câu lệnh hoặc phân tích điều kiện logic để loại trừ các phương án sai.",
-      "level3_steps": "Đối chiếu với quy tắc chuẩn của Python (thụt lề, chỉ số từ 0, hàm chuẩn) để chọn phương án đúng nhất."
+      "level1_concept": "Muốn viết một đoạn văn xuống dòng ngay giữa xâu thì cần loại dấu bao xâu nào cho phép xâu trải qua nhiều dòng?",
+      "level2_formula": "Dấu nháy đơn và nháy kép thường chỉ bao được xâu trên một dòng — Python có loại dấu nào bao được xâu nhiều dòng?",
+      "level3_steps": "Nếu chỉ dùng một cặp dấu nháy kép thì xâu có xuống dòng được không, và loại dấu nào được sinh ra để viết xâu nhiều dòng?"
     },
     "explanation": "Đáp án B đúng vì muốn viết một đoạn văn xuống dòng giữa xâu thì dùng cặp ba dấu nháy kép để bao xâu nhiều dòng, ví dụ xâu gồm dòng1 rồi xuống dòng dòng2 sẽ in ra hai dòng (đã kiểm chứng bằng Python). Dấu nháy đơn hay nháy kép thường chỉ bao được xâu trên một dòng.",
     "sourceDocTitle": "Chuyên đề 10F. Lập trình cơ bản (Google Drive)"
@@ -2018,9 +2018,9 @@ export const INITIAL_QUESTIONS: Question[] = [
     ],
     "correctAnswer": "D",
     "hints": {
-      "level1_concept": "Nhớ lại cú pháp, quy tắc đặt tên biến, kiểu dữ liệu hoặc cấu trúc điều khiển trong ngôn ngữ Python.",
-      "level2_formula": "Mô phỏng từng bước thực hiện của câu lệnh hoặc phân tích điều kiện logic để loại trừ các phương án sai.",
-      "level3_steps": "Đối chiếu với quy tắc chuẩn của Python (thụt lề, chỉ số từ 0, hàm chuẩn) để chọn phương án đúng nhất."
+      "level1_concept": "Câu hỏi tìm phát biểu SAI — đọc kỹ hướng chuyển đổi của chương trình dịch: từ ngôn ngữ nào sang ngôn ngữ nào?",
+      "level2_formula": "Chương trình dịch nhận chương trình nguồn viết bằng ngôn ngữ bậc cao và cho ra chương trình đích chạy được trên máy — vậy chiều chuyển đổi là gì?",
+      "level3_steps": "Máy tính chỉ hiểu trực tiếp ngôn ngữ nào, và chương trình dịch phải biến chương trình bậc cao thành dạng đó hay ngược lại?"
     },
     "explanation": "Đáp án D là phát biểu sai vì chương trình dịch nhận đầu vào là chương trình viết bằng ngôn ngữ bậc cao (chương trình nguồn) và chuyển đổi thành chương trình trên ngôn ngữ máy (chương trình đích), chứ không phải đổi từ ngôn ngữ bậc thấp sang bậc cao. Ba phát biểu còn lại đều đúng: chương trình máy chạy ngay được, chương trình dịch làm nhiệm vụ chuyển đổi, và lập trình là dùng cấu trúc dữ liệu và câu lệnh để diễn đạt thuật toán.",
     "sourceDocTitle": "Chuyên đề 10F. Lập trình cơ bản (Google Drive)"
@@ -2088,9 +2088,9 @@ export const INITIAL_QUESTIONS: Question[] = [
     ],
     "correctAnswer": "D",
     "hints": {
-      "level1_concept": "Nhớ lại cú pháp, quy tắc đặt tên biến, kiểu dữ liệu hoặc cấu trúc điều khiển trong ngôn ngữ Python.",
-      "level2_formula": "Mô phỏng từng bước thực hiện của câu lệnh hoặc phân tích điều kiện logic để loại trừ các phương án sai.",
-      "level3_steps": "Đối chiếu với quy tắc chuẩn của Python (thụt lề, chỉ số từ 0, hàm chuẩn) để chọn phương án đúng nhất."
+      "level1_concept": "Từ khóa là những tên đã được Python giữ riêng — tên nào trong các phương án là tên riêng của Python, tên nào là của ngôn ngữ khác?",
+      "level2_formula": "program, uses, var là từ khóa của Pascal; còn tên nào xuất hiện trong cấu trúc điều kiện của Python?",
+      "level3_steps": "Trong các tên đã cho, tên nào em từng gặp trong câu lệnh rẽ nhánh của Python, và tên nào chỉ gặp trong Pascal?"
     },
     "explanation": "Đáp án D đúng vì if và else đều là từ khóa của Python (đã kiểm chứng bằng mô-đun keyword). Các tên program, sqr (từ khóa của Pascal), uses, var, include, const đều không phải từ khóa trong Python.",
     "sourceDocTitle": "Chuyên đề 10F. Lập trình cơ bản (Google Drive)"
@@ -2193,9 +2193,9 @@ export const INITIAL_QUESTIONS: Question[] = [
     ],
     "correctAnswer": "D",
     "hints": {
-      "level1_concept": "Nhớ lại cú pháp, quy tắc đặt tên biến, kiểu dữ liệu hoặc cấu trúc điều khiển trong ngôn ngữ Python.",
-      "level2_formula": "Mô phỏng từng bước thực hiện của câu lệnh hoặc phân tích điều kiện logic để loại trừ các phương án sai.",
-      "level3_steps": "Đối chiếu với quy tắc chuẩn của Python (thụt lề, chỉ số từ 0, hàm chuẩn) để chọn phương án đúng nhất."
+      "level1_concept": "Câu hỏi tìm trường hợp KHÔNG PHẢI lệnh gán — nhớ quy tắc: vế trái của phép gán phải là gì?",
+      "level2_formula": "Một lệnh gán hợp lệ cần tên biến ở vế trái — trường hợp nào có vế trái là một biểu thức chứ không phải tên biến?",
+      "level3_steps": "a + b có phải là tên của một biến không, và Python có cho phép đặt một biểu thức ở vế trái của dấu bằng không?"
     },
     "explanation": "Đáp án D đúng vì a + b = 100 không phải lệnh gán: vế trái của phép gán phải là một tên biến, còn a + b là một biểu thức nên Python báo lỗi cú pháp cannot assign to expression (đã kiểm chứng). Ba trường hợp còn lại đều là lệnh gán hợp lệ: cd = 50, a = 10, và a = a * 2 gán lại giá trị mới cho a.",
     "sourceDocTitle": "Chuyên đề 10F. Lập trình cơ bản (Google Drive)"
@@ -2228,9 +2228,9 @@ export const INITIAL_QUESTIONS: Question[] = [
     ],
     "correctAnswer": "C",
     "hints": {
-      "level1_concept": "Nhớ lại cú pháp, quy tắc đặt tên biến, kiểu dữ liệu hoặc cấu trúc điều khiển trong ngôn ngữ Python.",
-      "level2_formula": "Mô phỏng từng bước thực hiện của câu lệnh hoặc phân tích điều kiện logic để loại trừ các phương án sai.",
-      "level3_steps": "Đối chiếu với quy tắc chuẩn của Python (thụt lề, chỉ số từ 0, hàm chuẩn) để chọn phương án đúng nhất."
+      "level1_concept": "Câu lệnh gán Max = 2021: có gì thừa — soi từng ký tự trong lệnh xem ký tự nào không thuộc về lệnh gán?",
+      "level2_formula": "Tên Max không trùng từ khóa, dấu = không thừa — vậy dấu hai chấm ở cuối lệnh gán có đúng chỗ không, và dấu hai chấm thường xuất hiện sau lệnh nào?",
+      "level3_steps": "Dấu hai chấm thường đi sau câu lệnh điều kiện hoặc định nghĩa hàm — vậy nó có được phép đứng ở cuối một lệnh gán đơn giản không?"
     },
     "explanation": "Đáp án C đúng vì lệnh Max = 2021: thừa dấu hai chấm ở cuối nên Python báo lỗi cú pháp (đã kiểm chứng). Tên Max không trùng từ khóa và lệnh gán không có dấu = thừa, nên hai phương án A và B đều sai.",
     "sourceDocTitle": "Chuyên đề 10F. Lập trình cơ bản (Google Drive)"
@@ -2263,9 +2263,9 @@ export const INITIAL_QUESTIONS: Question[] = [
     ],
     "correctAnswer": "B",
     "hints": {
-      "level1_concept": "Nhớ lại cú pháp, quy tắc đặt tên biến, kiểu dữ liệu hoặc cấu trúc điều khiển trong ngôn ngữ Python.",
-      "level2_formula": "Mô phỏng từng bước thực hiện của câu lệnh hoặc phân tích điều kiện logic để loại trừ các phương án sai.",
-      "level3_steps": "Đối chiếu với quy tắc chuẩn của Python (thụt lề, chỉ số từ 0, hàm chuẩn) để chọn phương án đúng nhất."
+      "level1_concept": "Lệnh gán trong Python có dạng cố định: tên biến ở đâu, giá trị ở đâu, nối bằng dấu gì?",
+      "level2_formula": "Python dùng một dấu bằng cho phép gán; dạng A := giá trị là của Pascal — vậy thứ tự tên biến và giá trị trong Python là gì?",
+      "level3_steps": "Nếu viết <giá trị> = A thì Python hiểu bên trái là tên biến hay là giá trị, và thứ tự đúng phải là gì?"
     },
     "explanation": "Đáp án B đúng vì trong Python phép gán viết theo dạng A = <giá trị>: tên biến ở vế trái, giá trị ở vế phải, nối bằng một dấu bằng. Dạng A := <giá trị> là cú pháp của Pascal, còn đặt giá trị ở vế trái như phương án C thì ngược quy tắc của Python.",
     "sourceDocTitle": "Chuyên đề 10F. Lập trình cơ bản (Google Drive)"
@@ -2298,9 +2298,9 @@ export const INITIAL_QUESTIONS: Question[] = [
     ],
     "correctAnswer": "B",
     "hints": {
-      "level1_concept": "Nhớ lại cú pháp, quy tắc đặt tên biến, kiểu dữ liệu hoặc cấu trúc điều khiển trong ngôn ngữ Python.",
-      "level2_formula": "Mô phỏng từng bước thực hiện của câu lệnh hoặc phân tích điều kiện logic để loại trừ các phương án sai.",
-      "level3_steps": "Đối chiếu với quy tắc chuẩn của Python (thụt lề, chỉ số từ 0, hàm chuẩn) để chọn phương án đúng nhất."
+      "level1_concept": "Muốn viết đúng biểu thức Python thì phải nhớ hai điều: phép gán trong Python viết thế nào, và phép nhân viết bằng ký tự nào?",
+      "level2_formula": "Trong Python, phép gán dùng một dấu bằng; còn dấu := và cách viết 2(R) hay R² thuộc về ngôn ngữ nào khác?",
+      "level3_steps": "Công thức diện tích hình tròn cần nhân bán kính với chính nó — trong Python, phép nhân đó viết bằng ký tự nào và phép gán viết bằng mấy dấu bằng?"
     },
     "explanation": "Đáp án B đúng vì trong Python phép gán dùng một dấu bằng và phép nhân viết bằng dấu *: S = R * R * pi tính đúng diện tích hình tròn theo công thức S = pi × R². Các phương án dùng := là cú pháp của Pascal chứ không phải Python, còn viết 2(R) hay R² thì Python không hiểu.",
     "sourceDocTitle": "Chuyên đề 10F. Lập trình cơ bản (Google Drive)"
@@ -2333,9 +2333,9 @@ export const INITIAL_QUESTIONS: Question[] = [
     ],
     "correctAnswer": "A",
     "hints": {
-      "level1_concept": "Nhớ lại cú pháp, quy tắc đặt tên biến, kiểu dữ liệu hoặc cấu trúc điều khiển trong ngôn ngữ Python.",
-      "level2_formula": "Mô phỏng từng bước thực hiện của câu lệnh hoặc phân tích điều kiện logic để loại trừ các phương án sai.",
-      "level3_steps": "Đối chiếu với quy tắc chuẩn của Python (thụt lề, chỉ số từ 0, hàm chuẩn) để chọn phương án đúng nhất."
+      "level1_concept": "Muốn viết lũy thừa trong Python thì phải nhớ toán tử lũy thừa là gì — nó khác với nhân, chia nguyên và chia lấy dư như thế nào?",
+      "level2_formula": "// là chia lấy phần nguyên, % là chia lấy phần dư — vậy toán tử nào viết lũy thừa, và 3**4 khác 3*3+3*3 ở chỗ nào?",
+      "level3_steps": "3*3+3*3 chỉ là phép nhân và cộng, còn 3 mũ 4 nghĩa là lấy 3 nhân với chính nó mấy lần — toán tử nào của Python viết đúng phép đó?"
     },
     "explanation": "Đáp án A đúng vì lũy thừa trong Python viết bằng toán tử **: 3**4 = 81 (đã chạy kiểm chứng). Toán tử // là chia lấy phần nguyên (3//4 = 0), % là chia lấy phần dư (3%4 = 3), còn 3*3+3*3 = 18 không phải 3 mũ 4.",
     "sourceDocTitle": "Chuyên đề 10F. Lập trình cơ bản (Google Drive)"
@@ -2368,9 +2368,9 @@ export const INITIAL_QUESTIONS: Question[] = [
     ],
     "correctAnswer": "B",
     "hints": {
-      "level1_concept": "Nhớ lại cú pháp, quy tắc đặt tên biến, kiểu dữ liệu hoặc cấu trúc điều khiển trong ngôn ngữ Python.",
-      "level2_formula": "Mô phỏng từng bước thực hiện của câu lệnh hoặc phân tích điều kiện logic để loại trừ các phương án sai.",
-      "level3_steps": "Đối chiếu với quy tắc chuẩn của Python (thụt lề, chỉ số từ 0, hàm chuẩn) để chọn phương án đúng nhất."
+      "level1_concept": "Muốn chuyển phân số sang Python thì phải nhớ: máy chỉ hiểu phép chia khi tử và mẫu được nhóm rõ ràng bằng dấu ngoặc.",
+      "level2_formula": "Viết 2*x+1/x+2 thiếu ngoặc thì máy sẽ chia cái gì cho cái gì — và viết (2*x+1)(x+2) thì thiếu toán tử nào giữa hai nhóm ngoặc?",
+      "level3_steps": "Muốn máy tính đúng cả tử 2x+1 chia cho cả mẫu x+2 thì phải đặt dấu ngoặc quanh phần nào trước và sau dấu chia?"
     },
     "explanation": "Đáp án B đúng vì khi chuyển phân số sang Python phải đặt cả tử và mẫu trong ngoặc: (2*x+1)/(x+2); thử với x = 2 cho kết quả 1.25 (đã kiểm chứng). Viết 2*x+1/x+2 thiếu ngoặc nên máy chỉ chia 1 cho x rồi cộng các số hạng khác, cho ra 6.5; còn (2*x+1)(x+2) thiếu toán tử nhân nên báo lỗi cú pháp.",
     "sourceDocTitle": "Chuyên đề 10F. Lập trình cơ bản (Google Drive)"
@@ -2403,9 +2403,9 @@ export const INITIAL_QUESTIONS: Question[] = [
     ],
     "correctAnswer": "A",
     "hints": {
-      "level1_concept": "Nhớ lại cú pháp, quy tắc đặt tên biến, kiểu dữ liệu hoặc cấu trúc điều khiển trong ngôn ngữ Python.",
-      "level2_formula": "Mô phỏng từng bước thực hiện của câu lệnh hoặc phân tích điều kiện logic để loại trừ các phương án sai.",
-      "level3_steps": "Đối chiếu với quy tắc chuẩn của Python (thụt lề, chỉ số từ 0, hàm chuẩn) để chọn phương án đúng nhất."
+      "level1_concept": "Biểu thức này có lũy thừa, chia nguyên và cộng trừ — nhớ thứ tự ưu tiên: lũy thừa làm trước nhất, rồi đến nhân chia, cuối cùng mới cộng trừ.",
+      "level2_formula": "Tính trước 5**2 và 8//3: lũy thừa cho ra bao nhiêu, chia nguyên 8 cho 3 cho ra bao nhiêu?",
+      "level3_steps": "Sau khi thay 5**2 và 8//3 bằng kết quả của chúng, biểu thức còn lại toàn cộng trừ — em tính từ trái sang phải thì phép đầu tiên là 10 trừ đi bao nhiêu?"
     },
     "explanation": "Đáp án A đúng vì lũy thừa làm trước: 5**2 = 25, chia nguyên 8//3 = 2, rồi tính từ trái sang phải 10 – 25 + 2 + 2 = –11 (đã chạy kiểm chứng bằng Python). Ai tính 10 – 5 trước rồi mới lũy thừa sẽ ra đáp án sai.",
     "sourceDocTitle": "Chuyên đề 10F. Lập trình cơ bản (Google Drive)"
@@ -2438,9 +2438,9 @@ export const INITIAL_QUESTIONS: Question[] = [
     ],
     "correctAnswer": "A",
     "hints": {
-      "level1_concept": "Nhớ lại cú pháp, quy tắc đặt tên biến, kiểu dữ liệu hoặc cấu trúc điều khiển trong ngôn ngữ Python.",
-      "level2_formula": "Mô phỏng từng bước thực hiện của câu lệnh hoặc phân tích điều kiện logic để loại trừ các phương án sai.",
-      "level3_steps": "Đối chiếu với quy tắc chuẩn của Python (thụt lề, chỉ số từ 0, hàm chuẩn) để chọn phương án đúng nhất."
+      "level1_concept": "Muốn biết in ra dòng nào thì phải xét điều kiện: y % 2 bằng bao nhiêu khi y = 4?",
+      "level2_formula": "Phép chia lấy dư 4 % 2 cho kết quả là 0 hay 1 — và điều kiện y % 2 == 0 lúc đó đúng hay sai?",
+      "level3_steps": "Số 4 chia cho 2 có dư không, và khi điều kiện đúng thì chương trình chạy vào nhánh nào?"
     },
     "explanation": "Đáp án A đúng vì y = 4 nên y % 2 = 0, điều kiện y % 2 == 0 đúng nên chương trình in ra dòng Là số chẵn (đã chạy kiểm chứng bằng Python). Nhánh else chỉ chạy khi y là số lẻ, còn chương trình không hề bị lỗi cú pháp.",
     "sourceDocTitle": "Chuyên đề 10F. Lập trình cơ bản (Google Drive)"
@@ -2496,9 +2496,9 @@ export const INITIAL_QUESTIONS: Question[] = [
       }
     ],
     "hints": {
-      "level1_concept": "Đọc kỹ tình huống bài toán lập trình Python thực tế và phân tích từng nhận định độc lập a, b, c, d.",
-      "level2_formula": "Kiểm tra tính chính xác của cú pháp, kiểu dữ liệu ép kiểu và logic thuật toán của từng phát biểu.",
-      "level3_steps": "Quy tắc chấm điểm thi tốt nghiệp THPT: Đúng 1 ý: 0.1đ; Đúng 2 ý: 0.25đ; Đúng 3 ý: 0.5đ; Đúng cả 4 ý: 1.0đ."
+      "level1_concept": "Mỗi ý a, b, c, d là một nhận định độc lập về nhập dữ liệu và xử lý lỗi trong Python — xét từng ý một, đừng vội kết luận cả câu.",
+      "level2_formula": "Nhớ ba điểm: hàm input() luôn trả về kiểu gì; muốn tính toán với số thì phải làm gì trước; khi người dùng nhập sai thì chương trình sẽ ra sao nếu không có gì bắt lỗi.",
+      "level3_steps": "Khi người dùng gõ một giá trị vào input(), Python lưu nó dưới dạng gì, và điều gì xảy ra nếu đem giá trị đó đi nhân hoặc ép kiểu khi nó không phải là số?"
     },
     "explanation": "Đáp án chi tiết từng mệnh đề:\n- Ý a) : Sai (Hàm input() luôn trả về chuỗi kí tự, không tự nhận diện kiểu số; phải chuyển đổi bằng int() hoặc float() mới tính toán được.)\n- Ý b) : Đúng (Sau khi đổi cả hai giá trị sang float thì phép nhân so_gio_lam * luong_theo_gio cho ra tổng tiền lương đúng.)\n- Ý c) : Sai (int(\"mười\") không trả về 0 mà báo lỗi ValueError vì chuỗi không phải dạng số (đã chạy kiểm chứng bằng Python).)\n- Ý d) : Đúng (Khối try/except bắt lỗi nhập sai (ví dụ ValueError) để chương trình thông báo và nhập lại thay vì dừng đột ngột.)\nNguồn: tài liệu Chuyên đề 10F.",
     "sourceDocTitle": "Chuyên đề 10F. Lập trình cơ bản (Google Drive)"
