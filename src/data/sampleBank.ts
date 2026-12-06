@@ -515,7 +515,7 @@ export const INITIAL_SUBJECTS: Subject[] = [
         "chapter": "Chủ đề 3: Dạng bài đục lỗ 2 (Form tờ rơi) (Tuần 9 – 12)",
         "totalQuestions": 10,
         "mcCount": 10,
-        "hasTheory": true
+        "hasTheory": false
       },
       {
         "id": "anh-tuan-12-duc-lo-to-roi",

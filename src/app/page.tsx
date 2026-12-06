@@ -48,6 +48,7 @@ import { StageCompletionModal } from "@/components/Practice/StageCompletionModal
 import { generateMockExamForSubject } from "@/lib/matrixExamGenerator";
 import { checkShortAnswer } from "@/data/mockExamGenerator";
 import { shuffleTopicQuestions } from "@/lib/questionShuffler";
+import { filterSubjectsForStudent } from "@/lib/studentVisibleSubjects";
 import {
   enqueueAttempts,
   subscribeSyncQueue,
@@ -58,12 +59,19 @@ import { ExamDefinition, ExamSubmission } from "@/types/examManagement";
 import { StrictExamRunner } from "@/components/Exam/StrictExamRunner";
 
 export default function AppHome() {
-  const { user, isLoggedIn, isAuthLoading } = useAuth();
+  const { user, isLoggedIn, isAuthLoading, isAdmin } = useAuth();
 
   // 1. Data States
   const [subjects, setSubjects] = useState<Subject[]>(INITIAL_SUBJECTS);
   const [questions, setQuestions] = useState<Question[]>(INITIAL_QUESTIONS);
   const [attempts, setAttempts] = useState<StudentAttempt[]>([]);
+
+  // M8 (06/12/2026): cây bài học HS thấy — ẩn môn/chủ đề mẫu hoặc chưa có
+  // câu hỏi thật (đếm từ bank); admin/giáo viên vẫn thấy toàn bộ để kiểm tra.
+  const visibleSubjects = useMemo(
+    () => (isAdmin ? subjects : filterSubjectsForStudent(subjects, questions)),
+    [subjects, questions, isAdmin]
+  );
 
   // Trạng thái đồng bộ bài làm lên máy chủ (hàng đợi có retry, xem attemptSyncQueue.ts)
   const [syncQueue, setSyncQueue] = useState<{ pending: number; status: SyncQueueStatus }>(
@@ -965,10 +973,10 @@ export default function AppHome() {
     }
   };
 
-  // Chọn môn học
+  // Chọn môn học — mở bài đầu tiên HS được thấy (không phải bài mẫu/trống)
   const handleSelectSubject = (subjId: string) => {
     setSelectedSubjectId(subjId);
-    const subj = subjects.find((s) => s.id === subjId);
+    const subj = visibleSubjects.find((s) => s.id === subjId);
     if (subj && subj.topics.length > 0) {
       setSelectedTopicId(subj.topics[0].id);
       setCurrentQuestionIndex(0);
@@ -981,6 +989,22 @@ export default function AppHome() {
     setCurrentQuestionIndex(0);
     setActiveTab("practice");
   };
+
+  // M8: nếu môn/chủ đề đang chọn bị ẩn với HS (vd: phiên cũ, đổi vai trò),
+  // chuyển về bài đầu tiên còn hiện — tránh kẹt ở chủ đề 0 câu.
+  useEffect(() => {
+    if (isAdmin) return;
+    const subj = visibleSubjects.find((s) => s.id === selectedSubjectId);
+    const topicOk = subj?.topics.some((t) => t.id === selectedTopicId);
+    if (!subj || !topicOk) {
+      const first = visibleSubjects[0];
+      if (first && first.topics.length > 0) {
+        setSelectedSubjectId(first.id);
+        setSelectedTopicId(first.topics[0].id);
+        setCurrentQuestionIndex(0);
+      }
+    }
+  }, [isAdmin, visibleSubjects, selectedSubjectId, selectedTopicId]);
 
   // 1. Chờ khôi phục phiên đăng nhập từ trình duyệt (tránh chớp nháy giao diện)
   if (isAuthLoading) {
@@ -1067,7 +1091,7 @@ export default function AppHome() {
       <Sidebar
         isOpen={isSidebarOpen}
         onClose={() => setIsSidebarOpen(false)}
-        subjects={subjects}
+        subjects={visibleSubjects}
         selectedSubjectId={selectedSubjectId}
         onSelectSubject={handleSelectSubject}
         selectedTopicId={selectedTopicId}
@@ -1661,7 +1685,7 @@ export default function AppHome() {
       <SubjectSwitchModal
         isOpen={isSubjectModalOpen}
         onClose={() => setIsSubjectModalOpen(false)}
-        subjects={subjects}
+        subjects={visibleSubjects}
         selectedSubjectId={selectedSubjectId}
         onSelectSubject={handleSelectSubject}
       />

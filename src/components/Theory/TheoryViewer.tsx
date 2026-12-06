@@ -59,8 +59,12 @@ export const TheoryViewer: React.FC<TheoryViewerProps> = ({
     caption?: string;
   } | null>(null);
 
-  // Lấy dữ liệu lý thuyết theo chủ đề
-  const theoryData = TOPIC_THEORY_MAP[topicId] || TOPIC_THEORY_MAP["tin-ai-tri-tue-nhan-tao"];
+  // Lấy dữ liệu lý thuyết theo chủ đề.
+  // M8 (06/12/2026): KHÔNG còn fallback sang lý thuyết 12A khi topic chưa có
+  // lý thuyết thật — fallback cũ khiến tuần 11 Tiếng Anh (alias sai sang nội
+  // dung tuần 1, đã gỡ) và mọi topic chưa có lý thuyết đều hiển thị SAI nội
+  // dung môn Tin 12A. Topic chưa có lý thuyết thì hiện trạng thái trống.
+  const theoryData = TOPIC_THEORY_MAP[topicId];
 
   // Toggle từng mục
   const toggleSection = (sectionId: string) => {
@@ -73,6 +77,7 @@ export const TheoryViewer: React.FC<TheoryViewerProps> = ({
 
   // Mở / Đóng tất cả
   const handleToggleAll = (expand: boolean) => {
+    if (!theoryData) return;
     soundManager.playClick();
     const nextState: Record<string, boolean> = {};
     theoryData.sections.forEach((sec) => {
@@ -83,6 +88,7 @@ export const TheoryViewer: React.FC<TheoryViewerProps> = ({
 
   // Lọc theo từ khóa tìm kiếm
   const filteredSections = useMemo(() => {
+    if (!theoryData) return [];
     if (!searchQuery.trim()) return theoryData.sections;
     const query = searchQuery.toLowerCase().trim();
 
@@ -103,7 +109,7 @@ export const TheoryViewer: React.FC<TheoryViewerProps> = ({
       });
       return matchTitle || matchSummary || matchTerms || matchContent;
     });
-  }, [searchQuery, theoryData.sections]);
+  }, [searchQuery, theoryData]);
 
   // Icon mapper
   const renderIcon = (iconName: string) => {
@@ -130,6 +136,36 @@ export const TheoryViewer: React.FC<TheoryViewerProps> = ({
         return <FileText className="w-5 h-5 text-blue-600 dark:text-blue-400" />;
     }
   };
+
+  // M8 (06/12/2026): topic chưa có lý thuyết thật thì báo trống rõ ràng,
+  // không hiển thị nội dung lý thuyết của chủ đề khác.
+  if (!theoryData) {
+    return (
+      <div className="space-y-4 pb-20 max-w-md mx-auto">
+        <div className="p-6 rounded-neu bg-[#e6ecf5] dark:bg-[#1a1f26] shadow-neu-flat dark:shadow-[6px_6px_16px_#12151a,-6px_-6px_16px_#222932] text-center space-y-3 border border-transparent dark:border-slate-800">
+          <BookOpen className="w-8 h-8 text-blue-600 dark:text-blue-400 mx-auto" />
+          <h2 className="text-base font-extrabold text-slate-800 dark:text-slate-100 leading-tight">
+            Chưa có lý thuyết cho phần này
+          </h2>
+          <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+            Nội dung lý thuyết của phần này đang được biên soạn từ tài liệu gốc
+            nên chưa đăng lên hệ thống. Bạn vẫn có thể luyện tập các câu hỏi
+            của phần này như bình thường.
+          </p>
+          <button
+            onClick={() => {
+              soundManager.playClick();
+              onStartPractice("mc");
+            }}
+            className="py-2.5 px-4 rounded-neu-sm bg-blue-600 text-white font-bold text-xs shadow-neu-blue active:shadow-neu-blue-pressed inline-flex items-center gap-1.5 transition"
+          >
+            <span>Luyện tập ngay</span>
+            <ArrowRight className="w-3.5 h-3.5" />
+          </button>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="space-y-4 pb-20 max-w-md mx-auto">

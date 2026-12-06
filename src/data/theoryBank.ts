@@ -2255,7 +2255,6 @@ TOPIC_THEORY_MAP["anh-tuan-01-tu-loai"] = {
   ]
 };
 
-TOPIC_THEORY_MAP["anh-tuan-11-tu-vung-truong-nghia"] = TOPIC_THEORY_MAP["anh-tuan-01-tu-loai"];
 TOPIC_THEORY_MAP["anh-tuan-02-trat-tu-tu"] = {
   subjectId: "tieng-anh-12",
   subjectName: "Tiếng Anh 12",
