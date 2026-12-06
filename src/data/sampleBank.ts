@@ -18,6 +18,15 @@ export const INITIAL_SUBJECTS: Subject[] = [
         "hasTheory": true
       },
       {
+        "id": "tin-thu-suc-lap-trinh",
+        "name": "Thử sức — Lập trình Python/C++ (lớp 10/11)",
+        "subjectId": "tin-hoc-12",
+        "chapter": "Ôn tập lớp 10/11: Lập trình cơ bản",
+        "totalQuestions": 6,
+        "mcCount": 6,
+        "hasTheory": false
+      },
+      {
         "id": "tin-ai-tri-tue-nhan-tao",
         "name": "Chuyên đề 12A: Giới thiệu Trí tuệ Nhân tạo",
         "subjectId": "tin-hoc-12",
@@ -26,6 +35,15 @@ export const INITIAL_SUBJECTS: Subject[] = [
         "mcCount": 76,
         "tfCount": 18,
         "hasTheory": true
+      },
+      {
+        "id": "tin-thu-suc-bai-1-2",
+        "name": "Thử sức — Trí tuệ nhân tạo (Bài 1–2)",
+        "subjectId": "tin-hoc-12",
+        "chapter": "Chủ đề 1: Máy tính và xã hội tri thức",
+        "totalQuestions": 7,
+        "mcCount": 7,
+        "hasTheory": false
       },
       {
         "id": "tin-cd3-thiet-bi-mang",
@@ -38,6 +56,16 @@ export const INITIAL_SUBJECTS: Subject[] = [
         "hasTheory": true
       },
       {
+        "id": "tin-thu-suc-bai-3",
+        "name": "Thử sức — Thiết bị mạng thông dụng (Bài 3)",
+        "subjectId": "tin-hoc-12",
+        "chapter": "Chủ đề 2: Mạng máy tính và Internet",
+        "totalQuestions": 4,
+        "mcCount": 3,
+        "tfCount": 1,
+        "hasTheory": false
+      },
+      {
         "id": "tin-12b-bai-4-giao-thuc-mang",
         "name": "Bài 4: Giao thức mạng",
         "subjectId": "tin-hoc-12",
@@ -46,6 +74,24 @@ export const INITIAL_SUBJECTS: Subject[] = [
         "mcCount": 98,
         "tfCount": 39,
         "hasTheory": true
+      },
+      {
+        "id": "tin-thu-suc-bai-4",
+        "name": "Thử sức — Giao thức mạng (Bài 4)",
+        "subjectId": "tin-hoc-12",
+        "chapter": "Chủ đề 2: Mạng máy tính và Internet",
+        "totalQuestions": 1,
+        "tfCount": 1,
+        "hasTheory": false
+      },
+      {
+        "id": "tin-thu-suc-bai-5",
+        "name": "Thử sức — Chia sẻ tài nguyên trên mạng (Bài 5)",
+        "subjectId": "tin-hoc-12",
+        "chapter": "Chủ đề 2: Mạng máy tính và Internet",
+        "totalQuestions": 1,
+        "mcCount": 1,
+        "hasTheory": false
       },
       {
         "id": "tin-dao-duc-phap-luat-so",
@@ -58,6 +104,15 @@ export const INITIAL_SUBJECTS: Subject[] = [
         "hasTheory": true
       },
       {
+        "id": "tin-thu-suc-bai-6",
+        "name": "Thử sức — Giao tiếp và ứng xử trong không gian mạng (Bài 6)",
+        "subjectId": "tin-hoc-12",
+        "chapter": "Chủ đề 3: Đạo đức, pháp luật và văn hoá trong môi trường số",
+        "totalQuestions": 6,
+        "mcCount": 6,
+        "hasTheory": false
+      },
+      {
         "id": "tin-chuyen-de-12f-web",
         "name": "Chuyên đề 12F: Tạo trang web với HTML & CSS",
         "subjectId": "tin-hoc-12",
@@ -66,6 +121,16 @@ export const INITIAL_SUBJECTS: Subject[] = [
         "mcCount": 117,
         "tfCount": 12,
         "hasTheory": true
+      },
+      {
+        "id": "tin-thu-suc-bai-7-18",
+        "name": "Thử sức — Tạo trang web với HTML & CSS (Bài 7–18)",
+        "subjectId": "tin-hoc-12",
+        "chapter": "Chủ đề 4: Giải quyết vấn đề với sự trợ giúp của máy tính",
+        "totalQuestions": 13,
+        "mcCount": 11,
+        "tfCount": 2,
+        "hasTheory": false
       },
       {
         "id": "tin-chuyen-de-12e-web",
@@ -78,6 +143,15 @@ export const INITIAL_SUBJECTS: Subject[] = [
         "hasTheory": true
       },
       {
+        "id": "tin-thu-suc-thud",
+        "name": "Thử sức — Tin học ứng dụng (Bài 22–28)",
+        "subjectId": "tin-hoc-12",
+        "chapter": "Phần riêng: Tin học ứng dụng",
+        "totalQuestions": 2,
+        "tfCount": 2,
+        "hasTheory": false
+      },
+      {
         "id": "tin-huong-nghiep-dich-vu",
         "name": "Chuyên đề 12G: Giới thiệu nhóm nghề dịch vụ và quản trị",
         "subjectId": "tin-hoc-12",
@@ -86,6 +160,15 @@ export const INITIAL_SUBJECTS: Subject[] = [
         "mcCount": 60,
         "tfCount": 11,
         "hasTheory": true
+      },
+      {
+        "id": "tin-thu-suc-bai-19-21",
+        "name": "Thử sức — Hướng nghiệp với tin học (Bài 19–21)",
+        "subjectId": "tin-hoc-12",
+        "chapter": "Chủ đề 5: Hướng nghiệp với tin học",
+        "totalQuestions": 8,
+        "mcCount": 8,
+        "hasTheory": false
       },
       {
         "id": "tin-huong-nghiep-ict",
@@ -114,13 +197,32 @@ export const INITIAL_SUBJECTS: Subject[] = [
         "hasTheory": true
       },
       {
+        "id": "tin-thu-suc-csdl",
+        "name": "Thử sức — Cơ sở dữ liệu (lớp 11, ngoài SGK 12)",
+        "subjectId": "tin-hoc-12",
+        "chapter": "Ôn tập lớp 11: Hệ cơ sở dữ liệu",
+        "totalQuestions": 6,
+        "mcCount": 4,
+        "tfCount": 2,
+        "hasTheory": false
+      },
+      {
         "id": "tin-giai-de-mau",
         "name": "Giải đề mẫu chuẩn tốt nghiệp THPT (Tuần 30 – 35)",
         "subjectId": "tin-hoc-12",
         "chapter": "Luyện giải đề mẫu chuẩn tốt nghiệp (Tuần 30 – 35)",
         "totalQuestions": 4,
         "mcCount": 4
-      }
+      },
+      {
+        "id": "tin-thu-suc-tong-hop",
+        "name": "Thử sức tổng hợp",
+        "subjectId": "tin-hoc-12",
+        "chapter": "Thử sức tổng hợp",
+        "totalQuestions": 2,
+        "mcCount": 2,
+        "hasTheory": false
+      },
     ]
   },
   {
@@ -40999,6 +41101,2156 @@ export const INITIAL_QUESTIONS: Question[] = [
     },
     "explanation": "Đẳng nhiệt: $p_1V_1 = p_2V_2$. Đổi $p_1 = 10^{5}$ Pa = 1 atm; $p_2 = 1 + 0,6 = 1,6$ atm nên $V_2 = p_1V_1/p_2 = 4 × 1/1,6 = 2,5$ lít.",
     "sourceDocTitle": "TUẦN 13 - AZOTA.docx (Google Drive)"
+  },
+  {
+    "id": "Q-TIN-TS26-L1-MC-01",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-thu-suc-lap-trinh",
+    "topicName": "Thử sức — Lập trình Python/C++ (lớp 10/11)",
+    "chapterName": "Ôn tập lớp 10/11: Lập trình cơ bản",
+    "difficulty": "VanDung",
+    "content": "Lựa chọn ngôn ngữ lập trình Python hoặc C++ để tìm hiểu đoạn chương trình sau:\nPython:\nL = [2, 5, 4]\nk, n, T = 1, 3, 0\nfor i in range(0, n):\n    for j in range(0, i + 1):\n        T = T + k * L[j]\n    k = -1 * k\nC++:\nint k = 1, n = 3, T = 0, L[] = {2, 5, 4};\nfor (int i = 0; i < n; i++) {\n    for (int j = 0; j < i + 1; j++) {\n        T = T + k * L[j];\n    }\n    k = -1 * k;\n}\nSau khi thực hiện đoạn chương trình trên, biến T có giá trị nào sau đây?",
+    "options": [
+      {
+        "id": "A",
+        "content": "6"
+      },
+      {
+        "id": "B",
+        "content": "-5"
+      },
+      {
+        "id": "C",
+        "content": "2"
+      },
+      {
+        "id": "D",
+        "content": "-11"
+      }
+    ],
+    "correctAnswer": "A",
+    "hints": {
+      "level1_concept": "Vòng lặp lồng nhau: vòng ngoài i chạy từ 0 đến n-1, vòng trong j chạy từ 0 đến i; biến k đổi dấu sau mỗi vòng ngoài.",
+      "level2_formula": "Lần theo từng vòng lặp, ghi lại T và k sau mỗi vòng ngoài i. Chú ý k nhân với từng phần tử L[j] rồi mới đổi dấu.",
+      "level3_steps": "Nếu k đang bằng 1 thì các số hạng cộng vào T mang dấu gì, và sau vòng đó k thành bao nhiêu?"
+    },
+    "explanation": "Đáp án A. Đã chạy kiểm chứng bằng Python: i=0 (k=1): T=2, k=-1; i=1 (k=-1): T=2-2-5=-5, k=1; i=2 (k=1): T=-5+2+5+4=6.",
+    "sourceDocTitle": "Đề chính thức TN THPT 2026 — Lần 1 — Mã đề 0501 — Phần I Câu 1"
+  },
+  {
+    "id": "Q-TIN-TS26-L1-MC-02",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-thu-suc-tong-hop",
+    "topicName": "Thử sức tổng hợp",
+    "chapterName": "Thử sức tổng hợp",
+    "difficulty": "ThongHieu",
+    "content": "Phương án nào sau đây liệt kê đơn vị đo dung lượng bộ nhớ theo thứ tự giảm dần?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Terabyte, Kilobyte, Megabyte"
+      },
+      {
+        "id": "B",
+        "content": "Megabyte, Kilobyte, Terabyte"
+      },
+      {
+        "id": "C",
+        "content": "Terabyte, Megabyte, Kilobyte"
+      },
+      {
+        "id": "D",
+        "content": "Megabyte, Terabyte, Kilobyte"
+      }
+    ],
+    "correctAnswer": "C",
+    "hints": {
+      "level1_concept": "Các đơn vị đo dung lượng bộ nhớ xếp từ nhỏ đến lớn: Kilobyte, Megabyte, Gigabyte, Terabyte; mỗi đơn vị gấp 1024 lần đơn vị liền trước.",
+      "level2_formula": "Xếp các đơn vị theo độ lớn rồi đọc ngược lại để được thứ tự giảm dần.",
+      "level3_steps": "Đơn vị nào lớn nhất trong ba đơn vị Terabyte, Megabyte, Kilobyte, và đơn vị nào nhỏ nhất?"
+    },
+    "explanation": "Đáp án C. Thứ tự tăng dần là Kilobyte < Megabyte < Terabyte nên thứ tự giảm dần là Terabyte, Megabyte, Kilobyte.",
+    "sourceDocTitle": "Đề chính thức TN THPT 2026 — Lần 1 — Mã đề 0501 — Phần I Câu 2"
+  },
+  {
+    "id": "Q-TIN-TS26-L1-MC-03",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-thu-suc-bai-6",
+    "topicName": "Thử sức — Giao tiếp và ứng xử trong không gian mạng (Bài 6)",
+    "chapterName": "Chủ đề 3: Đạo đức, pháp luật và văn hoá trong môi trường số",
+    "difficulty": "ThongHieu",
+    "content": "Phương án nào sau đây chỉ ra ưu điểm của giao tiếp trên không gian mạng?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Luôn quan sát được thái độ của người nói"
+      },
+      {
+        "id": "B",
+        "content": "Tạo cơ hội mở rộng các mối quan hệ xã hội"
+      },
+      {
+        "id": "C",
+        "content": "Không phụ thuộc vào thiết bị công nghệ"
+      },
+      {
+        "id": "D",
+        "content": "Đảm bảo tin cậy và bảo mật thông tin tuyệt đối"
+      }
+    ],
+    "correctAnswer": "B",
+    "hints": {
+      "level1_concept": "Giao tiếp trên không gian mạng giúp kết nối với nhiều người ở xa, không bị giới hạn về không gian và thời gian; nhưng không quan sát được thái độ, vẫn phụ thuộc thiết bị và không bảo mật tuyệt đối.",
+      "level2_formula": "Với mỗi phương án, em hãy tự hỏi: điều đó có đúng với giao tiếp qua mạng không?",
+      "level3_steps": "Giao tiếp qua mạng giúp em kết nối với những ai mà gặp mặt trực tiếp khó làm được?"
+    },
+    "explanation": "Đáp án B. Giao tiếp trên mạng mở rộng các mối quan hệ xã hội. Các phương án còn lại đều sai: không quan sát được thái độ, vẫn phụ thuộc thiết bị, không bảo mật tuyệt đối.",
+    "sourceDocTitle": "Đề chính thức TN THPT 2026 — Lần 1 — Mã đề 0501 — Phần I Câu 3"
+  },
+  {
+    "id": "Q-TIN-TS26-L1-MC-04",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-thu-suc-bai-7-18",
+    "topicName": "Thử sức — Tạo trang web với HTML & CSS (Bài 7–18)",
+    "chapterName": "Chủ đề 4: Giải quyết vấn đề với sự trợ giúp của máy tính",
+    "difficulty": "ThongHieu",
+    "content": "Cặp thẻ HTML nào sau đây được dùng để tạo các mục của danh sách?",
+    "options": [
+      {
+        "id": "A",
+        "content": "<ul> </ul>"
+      },
+      {
+        "id": "B",
+        "content": "<td> </td>"
+      },
+      {
+        "id": "C",
+        "content": "<li> </li>"
+      },
+      {
+        "id": "D",
+        "content": "<ol> </ol>"
+      }
+    ],
+    "correctAnswer": "C",
+    "hints": {
+      "level1_concept": "Trong HTML, danh sách được tạo bằng thẻ <ul> (không thứ tự) hoặc <ol> (có thứ tự); mỗi mục của danh sách đặt trong cặp thẻ <li> </li>.",
+      "level2_formula": "Phân biệt: thẻ nào tạo ra cả danh sách, thẻ nào tạo ra từng mục, thẻ nào thuộc về bảng?",
+      "level3_steps": "Thẻ <td> dùng trong bảng, vậy còn lại thẻ nào chỉ dùng để đánh dấu từng mục trong danh sách?"
+    },
+    "explanation": "Đáp án C. Mỗi mục của danh sách được đặt trong cặp thẻ <li> </li>; <ul> và <ol> tạo cả danh sách, <td> tạo ô dữ liệu trong bảng.",
+    "sourceDocTitle": "Đề chính thức TN THPT 2026 — Lần 1 — Mã đề 0501 — Phần I Câu 4"
+  },
+  {
+    "id": "Q-TIN-TS26-L1-MC-05",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-thu-suc-bai-7-18",
+    "topicName": "Thử sức — Tạo trang web với HTML & CSS (Bài 7–18)",
+    "chapterName": "Chủ đề 4: Giải quyết vấn đề với sự trợ giúp của máy tính",
+    "difficulty": "VanDung",
+    "content": "Đoạn mã CSS nào sau đây được áp dụng để định dạng đoạn văn bản theo cỡ chữ 20 pixel với đường viền bao quanh là các dấu chấm liền nhau màu đen?",
+    "options": [
+      {
+        "id": "A",
+        "content": "p{font-size: 20px; border-style: solid;}"
+      },
+      {
+        "id": "B",
+        "content": "p{font-size: 20px; border-style: dotted;}"
+      },
+      {
+        "id": "C",
+        "content": "p{font-size: 20pt; border-style: solid;}"
+      },
+      {
+        "id": "D",
+        "content": "p{font-size: 20pt; border-style: dotted;}"
+      }
+    ],
+    "correctAnswer": "B",
+    "hints": {
+      "level1_concept": "Trong CSS: cỡ chữ pixel viết là font-size: 20px (pt là đơn vị in ấn); đường viền gồm các dấu chấm là border-style: dotted, còn solid là nét liền.",
+      "level2_formula": "Kiểm tra từng phương án theo hai yêu cầu cùng lúc: đúng đơn vị pixel và đúng kiểu viền dấu chấm.",
+      "level3_steps": "Đơn vị nào đo theo pixel, đơn vị nào đo theo điểm in ấn? Kiểu viền nào tạo thành các dấu chấm?"
+    },
+    "explanation": "Đáp án B. Cần font-size: 20px (đơn vị px) và border-style: dotted (viền dấu chấm); đề không khai báo border-color nên viền lấy màu chữ mặc định là đen.",
+    "sourceDocTitle": "Đề chính thức TN THPT 2026 — Lần 1 — Mã đề 0501 — Phần I Câu 5"
+  },
+  {
+    "id": "Q-TIN-TS26-L1-MC-06",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-thu-suc-bai-6",
+    "topicName": "Thử sức — Giao tiếp và ứng xử trong không gian mạng (Bài 6)",
+    "chapterName": "Chủ đề 3: Đạo đức, pháp luật và văn hoá trong môi trường số",
+    "difficulty": "ThongHieu",
+    "content": "Cách ứng xử nào sau đây thể hiện tính nhân văn khi thấy một người bạn thường xuyên chia sẻ các thông tin chưa được kiểm chứng lên mạng xã hội?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Nhắn tin riêng phân tích và khuyên nhủ bạn"
+      },
+      {
+        "id": "B",
+        "content": "Công khai phê phán về hành động của bạn"
+      },
+      {
+        "id": "C",
+        "content": "Lập nhóm riêng với các bạn khác để bàn luận"
+      },
+      {
+        "id": "D",
+        "content": "Hủy kết nối với bạn đó trên mạng xã hội"
+      }
+    ],
+    "correctAnswer": "A",
+    "hints": {
+      "level1_concept": "Ứng xử nhân văn trên mạng: góp ý riêng, lịch sự, đúng lúc để bạn nhận ra vấn đề mà không bị tổn thương trước mọi người.",
+      "level2_formula": "So sánh tác động của từng cách làm đối với người bạn: cách nào giúp bạn sửa sai mà vẫn giữ thể diện?",
+      "level3_steps": "Nếu em là người bạn đó, em muốn được góp ý công khai trước lớp hay được nhắn riêng?"
+    },
+    "explanation": "Đáp án A. Nhắn tin riêng phân tích và khuyên nhủ giúp bạn nhận ra vấn đề mà không bị tổn thương; các cách còn lại là công kích, bàn tán sau lưng hoặc cắt đứt quan hệ.",
+    "sourceDocTitle": "Đề chính thức TN THPT 2026 — Lần 1 — Mã đề 0501 — Phần I Câu 6"
+  },
+  {
+    "id": "Q-TIN-TS26-L1-MC-07",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-thu-suc-bai-1-2",
+    "topicName": "Thử sức — Trí tuệ nhân tạo (Bài 1–2)",
+    "chapterName": "Chủ đề 1: Máy tính và xã hội tri thức",
+    "difficulty": "ThongHieu",
+    "content": "Hệ thống camera thông minh của một bãi gửi xe được trang bị khả năng nhận dạng biển số xe. Chức năng xử lí dữ liệu hình ảnh của camera này thuộc lĩnh vực nào sau đây của Trí tuệ nhân tạo?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Xử lí tiếng nói"
+      },
+      {
+        "id": "B",
+        "content": "Điều khiển rô-bốt"
+      },
+      {
+        "id": "C",
+        "content": "Thị giác máy tính"
+      },
+      {
+        "id": "D",
+        "content": "Xử lí ngôn ngữ tự nhiên"
+      }
+    ],
+    "correctAnswer": "C",
+    "hints": {
+      "level1_concept": "Thị giác máy tính là lĩnh vực giúp máy tính 'nhìn' và hiểu nội dung ảnh, video (nhận dạng khuôn mặt, biển số, vật thể).",
+      "level2_formula": "Xác định dữ liệu đầu vào của hệ thống là loại nào: âm thanh, văn bản, hình ảnh hay chuyển động?",
+      "level3_steps": "Camera thu nhận dữ liệu dạng gì, và lĩnh vực AI nào chuyên xử lí loại dữ liệu đó?"
+    },
+    "explanation": "Đáp án C. Camera phải phân tích hình ảnh để tìm vùng biển số rồi đọc kí tự — đó là thị giác máy tính; dù kết quả là chữ và số, dữ liệu đầu vào vẫn là hình ảnh.",
+    "sourceDocTitle": "Đề chính thức TN THPT 2026 — Lần 1 — Mã đề 0501 — Phần I Câu 7"
+  },
+  {
+    "id": "Q-TIN-TS26-L1-MC-08",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-thu-suc-bai-7-18",
+    "topicName": "Thử sức — Tạo trang web với HTML & CSS (Bài 7–18)",
+    "chapterName": "Chủ đề 4: Giải quyết vấn đề với sự trợ giúp của máy tính",
+    "difficulty": "VanDung",
+    "content": "Cho đoạn mã HTML và CSS sau:\n<html> <head> <style> .tieude{color: yellow; font-weight: bold;}\n#tieude{color: red; font-style: italic;}\n</style> </head> <body> <h2 id=\"tieude\" class=\"tieude\">Tin học</h2> </body> </html>\nKhi thực hiện đoạn mã trên, dòng chữ \"Tin học\" sẽ được hiển thị trên trình duyệt theo định dạng nào dưới đây?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Màu vàng, in đậm và không nghiêng"
+      },
+      {
+        "id": "B",
+        "content": "Màu đỏ, in đậm và nghiêng"
+      },
+      {
+        "id": "C",
+        "content": "Màu đỏ, in nghiêng và không đậm"
+      },
+      {
+        "id": "D",
+        "content": "Màu vàng, in đậm và nghiêng"
+      }
+    ],
+    "correctAnswer": "B",
+    "hints": {
+      "level1_concept": "Mức độ ưu tiên của bộ chọn CSS: bộ chọn id (#tieude) cao hơn bộ chọn lớp (.tieude). Thuộc tính nào không bị ghi đè thì vẫn giữ nguyên từ cả hai bộ chọn.",
+      "level2_formula": "Xét riêng từng thuộc tính: màu chữ do bộ chọn nào quyết định, độ đậm và độ nghiêng do đâu?",
+      "level3_steps": "Thẻ h2 vừa có id vừa có class — khi hai bộ chọn cùng định dạng một thuộc tính thì bộ chọn nào thắng?"
+    },
+    "explanation": "Đáp án B. Bộ chọn id thắng nên màu chữ là đỏ; font-weight: bold của lớp không bị ghi đè nên vẫn đậm; font-style: italic của id làm chữ nghiêng.",
+    "sourceDocTitle": "Đề chính thức TN THPT 2026 — Lần 1 — Mã đề 0501 — Phần I Câu 8"
+  },
+  {
+    "id": "Q-TIN-TS26-L1-MC-09",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-thu-suc-bai-1-2",
+    "topicName": "Thử sức — Trí tuệ nhân tạo (Bài 1–2)",
+    "chapterName": "Chủ đề 1: Máy tính và xã hội tri thức",
+    "difficulty": "ThongHieu",
+    "content": "Ứng dụng nào sau đây là một Chatbot có sử dụng Trí tuệ nhân tạo?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Copilot"
+      },
+      {
+        "id": "B",
+        "content": "Notepad"
+      },
+      {
+        "id": "C",
+        "content": "Geogebra"
+      },
+      {
+        "id": "D",
+        "content": "WinRAR"
+      }
+    ],
+    "correctAnswer": "A",
+    "hints": {
+      "level1_concept": "Chatbot AI là ứng dụng trò chuyện, trả lời bằng trí tuệ nhân tạo tạo sinh; các ứng dụng còn lại là soạn văn bản, toán học, nén tệp.",
+      "level2_formula": "Nhớ lại chức năng chính của từng ứng dụng đã nêu.",
+      "level3_steps": "Ứng dụng nào em dùng để trò chuyện và hỏi đáp bằng AI?"
+    },
+    "explanation": "Đáp án A. Copilot là chatbot sử dụng trí tuệ nhân tạo tạo sinh; Notepad soạn văn bản, Geogebra làm toán, WinRAR nén tệp.",
+    "sourceDocTitle": "Đề chính thức TN THPT 2026 — Lần 1 — Mã đề 0501 — Phần I Câu 9"
+  },
+  {
+    "id": "Q-TIN-TS26-L1-MC-10",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-thu-suc-lap-trinh",
+    "topicName": "Thử sức — Lập trình Python/C++ (lớp 10/11)",
+    "chapterName": "Ôn tập lớp 10/11: Lập trình cơ bản",
+    "difficulty": "VanDung",
+    "content": "Lựa chọn ngôn ngữ lập trình Python hoặc C++ để tìm hiểu đoạn chương trình sau:\nPython:\nx, a, b = 1, 4, 8\nwhile (a < b):\n    if (x < a): x = x * a\n    else: x = x // a\n    a = a + 1\nprint(x)\nC++:\nint x = 1, a = 4, b = 8;\nwhile (a < b) {\n    if (x < a) x = x * a;\n    else x = x / a;\n    a = a + 1;\n}\ncout << x;\nSau khi thực hiện đoạn chương trình trên, giá trị nào sau đây được hiển thị trên màn hình?",
+    "options": [
+      {
+        "id": "A",
+        "content": "4"
+      },
+      {
+        "id": "B",
+        "content": "21"
+      },
+      {
+        "id": "C",
+        "content": "3"
+      },
+      {
+        "id": "D",
+        "content": "20"
+      }
+    ],
+    "correctAnswer": "B",
+    "hints": {
+      "level1_concept": "Vòng lặp while chạy khi a < b; mỗi lần lặp so sánh x với a rồi nhân hoặc chia nguyên, sau đó tăng a lên 1.",
+      "level2_formula": "Lần theo từng giá trị của a từ 4 đến 7, ghi lại x sau mỗi lần lặp.",
+      "level3_steps": "Khi a = 6 thì x đang bằng bao nhiêu, và phép chia nguyên 20 // 6 cho kết quả gì?"
+    },
+    "explanation": "Đáp án B. Đã chạy kiểm chứng bằng Python: a=4: x=4; a=5: x=20; a=6: x=20//6=3; a=7: x=21; a=8 dừng, in ra 21.",
+    "sourceDocTitle": "Đề chính thức TN THPT 2026 — Lần 1 — Mã đề 0501 — Phần I Câu 10"
+  },
+  {
+    "id": "Q-TIN-TS26-L1-MC-11",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-thu-suc-bai-3",
+    "topicName": "Thử sức — Thiết bị mạng thông dụng (Bài 3)",
+    "chapterName": "Chủ đề 2: Mạng máy tính và Internet",
+    "difficulty": "ThongHieu",
+    "content": "Phát biểu nào sau đây nêu đúng chức năng chính của Switch?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Phân giải tên miền thành địa chỉ IP dưới dạng nhị phân"
+      },
+      {
+        "id": "B",
+        "content": "Định danh các máy tính có trong mạng thông qua địa chỉ IPv4"
+      },
+      {
+        "id": "C",
+        "content": "Định tuyến cho gói dữ liệu khi truyền đi giữa các mạng"
+      },
+      {
+        "id": "D",
+        "content": "Chuyển dữ liệu đến đúng thiết bị nhận thông qua địa chỉ MAC"
+      }
+    ],
+    "correctAnswer": "D",
+    "hints": {
+      "level1_concept": "Switch là thiết bị chuyển mạch trong mạng cục bộ: chuyển dữ liệu đến đúng thiết bị nhận dựa trên địa chỉ MAC. Phân giải tên miền là việc của DNS, định tuyến giữa các mạng là việc của Router.",
+      "level2_formula": "Gắn mỗi chức năng trong các phương án với đúng một thiết bị mạng đã học.",
+      "level3_steps": "Thiết bị nào trong mạng LAN dùng địa chỉ MAC để chuyển khung dữ liệu đến đúng máy nhận?"
+    },
+    "explanation": "Đáp án D. Switch chuyển dữ liệu đến đúng thiết bị nhận trong mạng cục bộ dựa trên địa chỉ MAC.",
+    "sourceDocTitle": "Đề chính thức TN THPT 2026 — Lần 1 — Mã đề 0501 — Phần I Câu 11"
+  },
+  {
+    "id": "Q-TIN-TS26-L1-MC-12",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-thu-suc-csdl",
+    "topicName": "Thử sức — Cơ sở dữ liệu (lớp 11, ngoài SGK 12)",
+    "chapterName": "Ôn tập lớp 11: Hệ cơ sở dữ liệu",
+    "difficulty": "ThongHieu",
+    "content": "Thành phần nào sau đây thuộc hệ cơ sở dữ liệu?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Không gian lưu trữ đám mây"
+      },
+      {
+        "id": "B",
+        "content": "Hệ quản trị cơ sở dữ liệu"
+      },
+      {
+        "id": "C",
+        "content": "Máy chủ dữ liệu của tổ chức"
+      },
+      {
+        "id": "D",
+        "content": "Tập hợp các trang tính"
+      }
+    ],
+    "correctAnswer": "B",
+    "hints": {
+      "level1_concept": "Hệ cơ sở dữ liệu gồm hai thành phần chính: cơ sở dữ liệu (dữ liệu được tổ chức và lưu trữ) và hệ quản trị cơ sở dữ liệu (phần mềm tạo, cập nhật, truy vấn và bảo mật dữ liệu), cùng các phần mềm ứng dụng khai thác dữ liệu.",
+      "level2_formula": "Phân biệt 'thành phần của hệ cơ sở dữ liệu' với 'hạ tầng đặt hệ thống' và 'dữ liệu trong phần mềm khác'.",
+      "level3_steps": "Không gian đám mây hay máy chủ chỉ là nơi đặt hệ thống — vậy phần mềm nào cùng với dữ liệu tạo thành hệ cơ sở dữ liệu?"
+    },
+    "explanation": "Đáp án B. Hệ quản trị cơ sở dữ liệu là thành phần của hệ cơ sở dữ liệu; không gian lưu trữ đám mây và máy chủ là hạ tầng phần cứng, tập hợp trang tính là dữ liệu bảng tính không có hệ quản trị đi kèm.",
+    "sourceDocTitle": "Đề chính thức TN THPT 2026 — Lần 1 — Mã đề 0501 — Phần I Câu 12"
+  },
+  {
+    "id": "Q-TIN-TS26-L1-MC-13",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-thu-suc-bai-7-18",
+    "topicName": "Thử sức — Tạo trang web với HTML & CSS (Bài 7–18)",
+    "chapterName": "Chủ đề 4: Giải quyết vấn đề với sự trợ giúp của máy tính",
+    "difficulty": "VanDung",
+    "content": "Một học sinh đã tạo siêu liên kết sau trong một trang web:\n<a href=\"#binhluan\">Bình luận</a>\nCần thực hiện đoạn mã HTML nào sau đây để khi nhấn vào liên kết này người dùng được điều hướng đến vùng nhập dữ liệu có 10 dòng 8 cột trong cùng trang web trên?",
+    "options": [
+      {
+        "id": "A",
+        "content": "<textarea name=\"binhluan\" rows=\"10\" cols=\"8\"></textarea>"
+      },
+      {
+        "id": "B",
+        "content": "<textarea id=\"binhluan\" rows=\"8\" cols=\"10\"></textarea>"
+      },
+      {
+        "id": "C",
+        "content": "<textarea name=\"binhluan\" rows=\"8\" cols=\"10\"></textarea>"
+      },
+      {
+        "id": "D",
+        "content": "<textarea id=\"binhluan\" rows=\"10\" cols=\"8\"></textarea>"
+      }
+    ],
+    "correctAnswer": "D",
+    "hints": {
+      "level1_concept": "Liên kết href=\"#binhluan\" dẫn tới phần tử có id=\"binhluan\" trong cùng trang. Trong <textarea>, rows là số dòng và cols là số cột.",
+      "level2_formula": "Kiểm tra hai điều kiện cùng lúc: vùng nhập phải được đánh dấu bằng thuộc tính nào để liên kết # tìm thấy, và rows/cols nào ứng với 10 dòng 8 cột?",
+      "level3_steps": "Liên kết dạng #... tìm phần tử theo id hay theo name? Trong textarea thì rows là dòng hay cột?"
+    },
+    "explanation": "Đáp án D. Liên kết # chỉ tìm theo id nên phải dùng id=\"binhluan\"; 10 dòng 8 cột là rows=\"10\" cols=\"8\". Thuộc tính name chỉ đặt tên dữ liệu gửi đi khi nộp biểu mẫu.",
+    "sourceDocTitle": "Đề chính thức TN THPT 2026 — Lần 1 — Mã đề 0501 — Phần I Câu 13"
+  },
+  {
+    "id": "Q-TIN-TS26-L1-MC-14",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-thu-suc-bai-5",
+    "topicName": "Thử sức — Chia sẻ tài nguyên trên mạng (Bài 5)",
+    "chapterName": "Chủ đề 2: Mạng máy tính và Internet",
+    "difficulty": "VanDung",
+    "content": "Việc chia sẻ một thư mục trên máy tính với quyền sửa cho một hoặc một nhóm người dùng trên các máy tính khác trong cùng mạng LAN có các thao tác sau:\n(1) Tìm và chọn thư mục cần chia sẻ trên máy tính.\n(2) Thiết lập quyền sửa cho người dùng.\n(3) Chọn tên một hoặc nhóm người dùng cần được chia sẻ.\n(4) Mở ứng dụng quản lí tệp.\nPhương án nào sau đây nêu đúng thứ tự thực hiện các thao tác trên?",
+    "options": [
+      {
+        "id": "A",
+        "content": "(4), (1), (3), (2)"
+      },
+      {
+        "id": "B",
+        "content": "(4), (3), (1), (2)"
+      },
+      {
+        "id": "C",
+        "content": "(1), (4), (2), (3)"
+      },
+      {
+        "id": "D",
+        "content": "(1), (3), (2), (4)"
+      }
+    ],
+    "correctAnswer": "A",
+    "hints": {
+      "level1_concept": "Quy trình chia sẻ thư mục trên mạng LAN: mở ứng dụng quản lí tệp, tìm và chọn thư mục cần chia sẻ, chọn người dùng được chia sẻ, rồi thiết lập quyền cho họ.",
+      "level2_formula": "Sắp xếp các thao tác theo trình tự thao tác trên máy: muốn chọn thư mục thì phải mở gì trước, muốn cấp quyền thì phải chọn ai trước?",
+      "level3_steps": "Thao tác nào bắt buộc phải làm đầu tiên, và thao tác thiết lập quyền làm trước hay sau khi chọn người dùng?"
+    },
+    "explanation": "Đáp án A. Thứ tự đúng: (4) mở ứng dụng quản lí tệp, (1) tìm và chọn thư mục, (3) chọn người dùng được chia sẻ, (2) thiết lập quyền sửa.",
+    "sourceDocTitle": "Đề chính thức TN THPT 2026 — Lần 1 — Mã đề 0501 — Phần I Câu 14"
+  },
+  {
+    "id": "Q-TIN-TS26-L1-MC-15",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-thu-suc-bai-1-2",
+    "topicName": "Thử sức — Trí tuệ nhân tạo (Bài 1–2)",
+    "chapterName": "Chủ đề 1: Máy tính và xã hội tri thức",
+    "difficulty": "ThongHieu",
+    "content": "Nhận định nào sau đây phản ánh đúng một rủi ro về an toàn thông tin do ảnh hưởng của Trí tuệ nhân tạo?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Trí tuệ nhân tạo có thể bị lợi dụng để tạo ra các nội dung giả mạo"
+      },
+      {
+        "id": "B",
+        "content": "Trí tuệ nhân tạo khiến cho tốc độ truyền dữ liệu qua Internet bị chậm lại"
+      },
+      {
+        "id": "C",
+        "content": "Dung lượng bộ nhớ trên các thiết bị lưu trữ của người dùng giảm đáng kể"
+      },
+      {
+        "id": "D",
+        "content": "Chi phí đầu tư hạ tầng mạng Internet tăng cao do yêu cầu xử lí dữ liệu lớn"
+      }
+    ],
+    "correctAnswer": "A",
+    "hints": {
+      "level1_concept": "Trí tuệ nhân tạo tạo sinh có thể bị lợi dụng để tạo nội dung giả mạo (deepfake, giả giọng nói, tin giả) — đó là rủi ro về an toàn thông tin.",
+      "level2_formula": "Hỏi với mỗi phương án: đây có phải là rủi ro về an toàn thông tin, và có phải do AI gây ra không?",
+      "level3_steps": "Phương án nào nói về nội dung giả mạo — thứ chỉ AI tạo sinh mới làm giả tinh vi được?"
+    },
+    "explanation": "Đáp án A. AI có thể bị lợi dụng tạo nội dung giả mạo (deepfake, tin giả); các phương án còn lại nói về tốc độ mạng, dung lượng, chi phí — không phải rủi ro an toàn thông tin do AI.",
+    "sourceDocTitle": "Đề chính thức TN THPT 2026 — Lần 1 — Mã đề 0501 — Phần I Câu 15"
+  },
+  {
+    "id": "Q-TIN-TS26-L1-MC-16",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-thu-suc-lap-trinh",
+    "topicName": "Thử sức — Lập trình Python/C++ (lớp 10/11)",
+    "chapterName": "Ôn tập lớp 10/11: Lập trình cơ bản",
+    "difficulty": "VanDung",
+    "content": "Lựa chọn ngôn ngữ lập trình Python hoặc C++ để tìm hiểu đoạn chương trình sau:\nPython:\nn = 1\nwhile n % a != 0 and n % b != 0:\n    n = n + 1\nC++:\nint n = 1;\nwhile (n % a != 0 && n % b != 0)\n    n = n + 1;\nGiả sử a và b là hai số nguyên dương khác nhau, sau khi thực hiện đoạn chương trình trên, n là số nguyên dương thỏa mãn tính chất nào sau đây?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Nhỏ nhất và chia hết cho a hoặc b"
+      },
+      {
+        "id": "B",
+        "content": "Nhỏ nhất và chia hết cho cả a và b"
+      },
+      {
+        "id": "C",
+        "content": "Lớn nhất và là ước số của a hoặc b"
+      },
+      {
+        "id": "D",
+        "content": "Lớn nhất và là ước số của cả a và b"
+      }
+    ],
+    "correctAnswer": "A",
+    "hints": {
+      "level1_concept": "Điều kiện lặp là n chưa chia hết cho cả hai số (n % a != 0 và n % b != 0). Vòng lặp dừng ngay khi n chia hết cho a hoặc chia hết cho b; n tăng dần từ 1 nên giá trị dừng là số nhỏ nhất thỏa mãn.",
+      "level2_formula": "Dịch điều kiện dừng của vòng lặp thành lời: vòng lặp dừng khi nào, và n tăng từ đâu?",
+      "level3_steps": "Vòng lặp dừng ngay khi n chia hết cho a hoặc cho b — vậy n là số nhỏ nhất hay lớn nhất có tính chất đó?"
+    },
+    "explanation": "Đáp án A. Vòng lặp tăng n từ 1 cho đến khi n chia hết cho a hoặc cho b (điều kiện lặp là n không chia hết cho cả hai) nên n là số nguyên dương nhỏ nhất chia hết cho a hoặc b.",
+    "sourceDocTitle": "Đề chính thức TN THPT 2026 — Lần 1 — Mã đề 0501 — Phần I Câu 16"
+  },
+  {
+    "id": "Q-TIN-TS26-L1-MC-17",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-thu-suc-bai-1-2",
+    "topicName": "Thử sức — Trí tuệ nhân tạo (Bài 1–2)",
+    "chapterName": "Chủ đề 1: Máy tính và xã hội tri thức",
+    "difficulty": "ThongHieu",
+    "content": "Nhiệm vụ nào sau đây thể hiện đặc trưng tạo nội dung mới của Trí tuệ nhân tạo tạo sinh?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Chẩn đoán bệnh dựa trên việc phân loại hình ảnh chụp X-quang"
+      },
+      {
+        "id": "B",
+        "content": "Tạo ra đoạn mã chương trình từ mô tả yêu cầu bằng ngôn ngữ tự nhiên"
+      },
+      {
+        "id": "C",
+        "content": "Nhận diện và đếm số lượng phương tiện giao thông trong một bức ảnh"
+      },
+      {
+        "id": "D",
+        "content": "Dự báo lượng mưa dựa trên dữ liệu khí tượng của mười năm trước đó"
+      }
+    ],
+    "correctAnswer": "B",
+    "hints": {
+      "level1_concept": "Trí tuệ nhân tạo tạo sinh tạo ra nội dung mới (văn bản, mã chương trình, hình ảnh...); các nhiệm vụ còn lại là phân loại, nhận dạng, dự báo.",
+      "level2_formula": "Hỏi với mỗi nhiệm vụ: đầu ra là một nội dung mới được tạo ra, hay là một kết luận/phân loại/dự báo từ dữ liệu có sẵn?",
+      "level3_steps": "Nhiệm vụ nào cho ra một sản phẩm mới (đoạn mã) thay vì chỉ phân loại hay dự đoán?"
+    },
+    "explanation": "Đáp án B. Tạo ra đoạn mã chương trình từ mô tả bằng ngôn ngữ tự nhiên là tạo nội dung mới; chẩn đoán, nhận diện-đếm, dự báo đều là phân loại/nhận dạng/dự báo.",
+    "sourceDocTitle": "Đề chính thức TN THPT 2026 — Lần 1 — Mã đề 0501 — Phần I Câu 17"
+  },
+  {
+    "id": "Q-TIN-TS26-L1-MC-18",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-thu-suc-bai-7-18",
+    "topicName": "Thử sức — Tạo trang web với HTML & CSS (Bài 7–18)",
+    "chapterName": "Chủ đề 4: Giải quyết vấn đề với sự trợ giúp của máy tính",
+    "difficulty": "VanDung",
+    "content": "Cho đoạn mã HTML và CSS sau:\n<style> p {font-size: 25px; padding: 30px; margin: 20px;} </style>\n<body> <p>Chúc em thi tốt!</p> </body>\nĐoạn mã trên định dạng dòng chữ \"Chúc em thi tốt!\" với các thuộc tính cỡ chữ, vùng lề, vùng đệm tương ứng với các giá trị nào sau đây?",
+    "options": [
+      {
+        "id": "A",
+        "content": "30px, 20px, 25px"
+      },
+      {
+        "id": "B",
+        "content": "25px, 20px, 30px"
+      },
+      {
+        "id": "C",
+        "content": "20px, 30px, 25px"
+      },
+      {
+        "id": "D",
+        "content": "25px, 30px, 20px"
+      }
+    ],
+    "correctAnswer": "B",
+    "hints": {
+      "level1_concept": "Trong CSS: font-size là cỡ chữ; margin là vùng lề (khoảng cách bên ngoài đường viền tới phần tử khác); padding là vùng đệm (khoảng cách giữa nội dung và đường viền).",
+      "level2_formula": "Đọc từng thuộc tính trong đoạn mã, rồi đối chiếu với thứ tự đề hỏi: cỡ chữ, vùng lề, vùng đệm.",
+      "level3_steps": "Đề hỏi theo thứ tự cỡ chữ, vùng lề, vùng đệm — còn trong đoạn mã các thuộc tính viết theo thứ tự nào?"
+    },
+    "explanation": "Đáp án B. font-size: 25px là cỡ chữ; margin: 20px là vùng lề; padding: 30px là vùng đệm; theo thứ tự đề hỏi là 25px, 20px, 30px. Phương án 25px, 30px, 20px là thứ tự viết trong mã, không phải thứ tự đề hỏi.",
+    "sourceDocTitle": "Đề chính thức TN THPT 2026 — Lần 1 — Mã đề 0501 — Phần I Câu 18"
+  },
+  {
+    "id": "Q-TIN-TS26-L1-MC-19",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-thu-suc-csdl",
+    "topicName": "Thử sức — Cơ sở dữ liệu (lớp 11, ngoài SGK 12)",
+    "chapterName": "Ôn tập lớp 11: Hệ cơ sở dữ liệu",
+    "difficulty": "ThongHieu",
+    "content": "Bảng dữ liệu các bộ phim được công chiếu tại một rạp chiếu phim có các cột sau: Mã phim, Tên phim, Loại phim, Thời lượng, Ngày khởi chiếu, Giá vé. Cần thực hiện khai thác dữ liệu từ bảng này trong trường hợp nào sau đây?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Đưa ra tên các bộ phim được chiếu từ ngày 20/11/2025"
+      },
+      {
+        "id": "B",
+        "content": "Xóa khỏi bảng các bộ phim có thời lượng ít hơn 60 phút"
+      },
+      {
+        "id": "C",
+        "content": "Điều chỉnh lại giá vé của các bộ phim khoa học viễn tưởng"
+      },
+      {
+        "id": "D",
+        "content": "Bổ sung thêm các bộ phim được phát hành mới nhất"
+      }
+    ],
+    "correctAnswer": "A",
+    "hints": {
+      "level1_concept": "Khai thác dữ liệu là truy xuất thông tin từ bảng (tìm kiếm, lọc, thống kê); xóa, sửa, bổ sung là cập nhật dữ liệu.",
+      "level2_formula": "Phân biệt việc 'lấy thông tin ra khỏi bảng' với việc 'thay đổi nội dung của bảng'.",
+      "level3_steps": "Trường hợp nào chỉ đọc thông tin từ bảng mà không làm thay đổi bảng?"
+    },
+    "explanation": "Đáp án A. Đưa ra tên các phim chiếu từ một ngày là khai thác (truy xuất) dữ liệu; xóa, điều chỉnh giá vé, bổ sung phim đều là cập nhật dữ liệu.",
+    "sourceDocTitle": "Đề chính thức TN THPT 2026 — Lần 1 — Mã đề 0501 — Phần I Câu 19"
+  },
+  {
+    "id": "Q-TIN-TS26-L1-MC-20",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-thu-suc-bai-6",
+    "topicName": "Thử sức — Giao tiếp và ứng xử trong không gian mạng (Bài 6)",
+    "chapterName": "Chủ đề 3: Đạo đức, pháp luật và văn hoá trong môi trường số",
+    "difficulty": "ThongHieu",
+    "content": "Trong một buổi học trực tuyến, một bạn liên tục ngắt lời cô giáo để đặt câu hỏi. Bạn lớp trưởng nên xử lí tình huống này theo cách nào sau đây để đảm bảo mọi người trong lớp đều được tôn trọng?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Nhắn tin kêu gọi các thành viên khác phê phán hành động đó"
+      },
+      {
+        "id": "B",
+        "content": "Bật micro và phê bình bạn đó vì đã liên tục ngắt lời cô giáo"
+      },
+      {
+        "id": "C",
+        "content": "Nhắn tin riêng giải thích và khuyên bạn không nên ngắt lời cô giáo"
+      },
+      {
+        "id": "D",
+        "content": "Khuyến khích bạn đó tiếp tục phát biểu để thể hiện tư duy phản biện"
+      }
+    ],
+    "correctAnswer": "C",
+    "hints": {
+      "level1_concept": "Nguyên tắc ứng xử trên mạng: góp ý riêng, lịch sự, đúng lúc — vừa giữ trật tự buổi học, vừa tôn trọng người bị góp ý.",
+      "level2_formula": "So sánh từng cách: cách nào vừa nhắc được bạn, vừa không làm bạn xấu hổ trước lớp?",
+      "level3_steps": "Nếu em là người ngắt lời, em muốn được nhắc riêng hay bị phê bình công khai trước cả lớp?"
+    },
+    "explanation": "Đáp án C. Nhắn tin riêng giải thích và khuyên bạn chờ đến lúc cô cho hỏi đáp ứng cả hai điều: bạn hiểu vấn đề mà không bị bẽ mặt trước lớp; kêu gọi phê phán hay phê bình công khai đều biến góp ý thành công kích.",
+    "sourceDocTitle": "Đề chính thức TN THPT 2026 — Lần 1 — Mã đề 0501 — Phần I Câu 20"
+  },
+  {
+    "id": "Q-TIN-TS26-L1-MC-21",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-thu-suc-bai-19-21",
+    "topicName": "Thử sức — Hướng nghiệp với tin học (Bài 19–21)",
+    "chapterName": "Chủ đề 5: Hướng nghiệp với tin học",
+    "difficulty": "ThongHieu",
+    "content": "Kiến thức về chủ đề nào sau đây không nằm trong yêu cầu đối với người làm nghề lập trình?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Phần mềm thiết kế đồ họa"
+      },
+      {
+        "id": "B",
+        "content": "Cấu trúc dữ liệu và giải thuật"
+      },
+      {
+        "id": "C",
+        "content": "Ngôn ngữ truy vấn SQL"
+      },
+      {
+        "id": "D",
+        "content": "Ngôn ngữ lập trình bậc cao"
+      }
+    ],
+    "correctAnswer": "A",
+    "hints": {
+      "level1_concept": "Người làm nghề lập trình cần kiến thức về cấu trúc dữ liệu và giải thuật, ngôn ngữ lập trình bậc cao, ngôn ngữ truy vấn SQL; phần mềm thiết kế đồ họa là yêu cầu của nghề thiết kế đồ họa.",
+      "level2_formula": "Với mỗi chủ đề, em hãy hỏi: người lập trình có cần dùng nó khi viết chương trình không?",
+      "level3_steps": "Chủ đề nào thuộc về một nghề khác hẳn (thiết kế đồ họa) chứ không phải viết mã?"
+    },
+    "explanation": "Đáp án A. Phần mềm thiết kế đồ họa là yêu cầu của nghề thiết kế đồ họa, không phải của nghề lập trình.",
+    "sourceDocTitle": "Đề chính thức TN THPT 2026 — Lần 1 — Mã đề 0501 — Phần I Câu 21"
+  },
+  {
+    "id": "Q-TIN-TS26-L1-MC-22",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-thu-suc-bai-19-21",
+    "topicName": "Thử sức — Hướng nghiệp với tin học (Bài 19–21)",
+    "chapterName": "Chủ đề 5: Hướng nghiệp với tin học",
+    "difficulty": "ThongHieu",
+    "content": "Người quản trị cơ sở dữ liệu cần thực hiện được công việc nào sau đây?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Phát triển phần mềm ứng dụng cơ sở dữ liệu"
+      },
+      {
+        "id": "B",
+        "content": "Đảm bảo an toàn và bảo mật mạng máy tính"
+      },
+      {
+        "id": "C",
+        "content": "Cài đặt, cập nhật hệ quản trị cơ sở dữ liệu"
+      },
+      {
+        "id": "D",
+        "content": "Kiểm thử và đảm bảo chất lượng phần mềm"
+      }
+    ],
+    "correctAnswer": "C",
+    "hints": {
+      "level1_concept": "Người quản trị cơ sở dữ liệu chịu trách nhiệm cho hệ quản trị cơ sở dữ liệu và dữ liệu trong đó: cài đặt, cập nhật hệ quản trị, phân quyền truy cập, sao lưu và phục hồi dữ liệu.",
+      "level2_formula": "Gắn mỗi công việc với đúng nghề: phát triển phần mềm, bảo mật mạng, kiểm thử phần mềm, quản trị cơ sở dữ liệu.",
+      "level3_steps": "Công việc nào trực tiếp liên quan đến hệ quản trị cơ sở dữ liệu?"
+    },
+    "explanation": "Đáp án C. Cài đặt, cập nhật hệ quản trị cơ sở dữ liệu là việc của người quản trị cơ sở dữ liệu; phát triển phần mềm là việc của lập trình viên, bảo mật mạng là việc của quản trị mạng, kiểm thử là việc của kiểm thử viên.",
+    "sourceDocTitle": "Đề chính thức TN THPT 2026 — Lần 1 — Mã đề 0501 — Phần I Câu 22"
+  },
+  {
+    "id": "Q-TIN-TS26-L1-MC-23",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-thu-suc-bai-19-21",
+    "topicName": "Thử sức — Hướng nghiệp với tin học (Bài 19–21)",
+    "chapterName": "Chủ đề 5: Hướng nghiệp với tin học",
+    "difficulty": "ThongHieu",
+    "content": "Phương án nào sau đây nêu đúng một công việc chính của người làm nghề quản trị mạng máy tính?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Kiểm tra và tháo lắp linh kiện phần cứng"
+      },
+      {
+        "id": "B",
+        "content": "Khắc phục lỗi và sửa chữa máy tính"
+      },
+      {
+        "id": "C",
+        "content": "Quản lí và duy trì hệ thống thông tin"
+      },
+      {
+        "id": "D",
+        "content": "Cài đặt và điều chỉnh hiệu năng mạng"
+      }
+    ],
+    "correctAnswer": "D",
+    "hints": {
+      "level1_concept": "Người quản trị mạng chịu trách nhiệm cho mạng máy tính của một tổ chức: cài đặt, cấu hình thiết bị mạng, theo dõi và điều chỉnh hiệu năng, bảo đảm mạng hoạt động ổn định và an toàn.",
+      "level2_formula": "Phân biệt công việc của quản trị mạng với kĩ thuật viên phần cứng/sửa chữa máy tính và với quản trị hệ thống nói chung.",
+      "level3_steps": "Công việc nào gắn trực tiếp với mạng máy tính (thiết bị mạng, hiệu năng mạng)?"
+    },
+    "explanation": "Đáp án D. Cài đặt và điều chỉnh hiệu năng mạng là công việc chính của quản trị mạng; tháo lắp linh kiện và sửa chữa máy tính là việc của kĩ thuật viên phần cứng; quản lí hệ thống thông tin là mô tả chung của nghề quản trị hệ thống, rộng hơn phạm vi mạng.",
+    "sourceDocTitle": "Đề chính thức TN THPT 2026 — Lần 1 — Mã đề 0501 — Phần I Câu 23"
+  },
+  {
+    "id": "Q-TIN-TS26-L1-MC-24",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-thu-suc-bai-19-21",
+    "topicName": "Thử sức — Hướng nghiệp với tin học (Bài 19–21)",
+    "chapterName": "Chủ đề 5: Hướng nghiệp với tin học",
+    "difficulty": "ThongHieu",
+    "content": "Nghề nào sau đây thuộc nhóm nghề dịch vụ trong ngành Công nghệ thông tin?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Bảo mật hệ thống thông tin"
+      },
+      {
+        "id": "B",
+        "content": "Sửa chữa và bảo trì máy tính"
+      },
+      {
+        "id": "C",
+        "content": "Quản trị mạng máy tính"
+      },
+      {
+        "id": "D",
+        "content": "Quản trị và bảo trì hệ thống"
+      }
+    ],
+    "correctAnswer": "B",
+    "hints": {
+      "level1_concept": "Trong ngành Công nghệ thông tin, sửa chữa và bảo trì máy tính thuộc nhóm nghề dịch vụ; các nghề còn lại thuộc nhóm nghề quản trị.",
+      "level2_formula": "Nhớ lại cách phân nhóm nghề CNTT: nhóm nào làm dịch vụ sửa chữa, bảo trì cho khách hàng?",
+      "level3_steps": "Nghề nào làm công việc phục vụ trực tiếp (sửa chữa, bảo trì) thay vì quản trị hệ thống?"
+    },
+    "explanation": "Đáp án B. Sửa chữa và bảo trì máy tính thuộc nhóm nghề dịch vụ; bảo mật hệ thống thông tin, quản trị mạng, quản trị hệ thống đều thuộc nhóm nghề quản trị.",
+    "sourceDocTitle": "Đề chính thức TN THPT 2026 — Lần 1 — Mã đề 0501 — Phần I Câu 24"
+  },
+  {
+    "id": "Q-TIN-TS26-L1-TF-01",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-thu-suc-bai-4",
+    "topicName": "Thử sức — Giao thức mạng (Bài 4)",
+    "chapterName": "Chủ đề 2: Mạng máy tính và Internet",
+    "difficulty": "VanDung",
+    "type": "true_false",
+    "content": "Một nhóm sinh viên của trường đại học A được cử đến một xã miền núi để thực hiện các hoạt động thiện nguyện. Xã này đã được trang bị đầy đủ hệ thống cáp quang và hạ tầng kết nối Internet. Trước ngày lên đường, Ban giám hiệu giao cho trường nhóm hai nhiệm vụ về hoạt động của nhóm: (1) gửi báo cáo vào cuối mỗi ngày đến địa chỉ email baocao@dha.edu.vn; (2) ba ngày một lần, đăng các bài viết vào mục được phân công trên website của trường tại địa chỉ https://dha.edu.vn. Khi tìm hiểu tình huống trên, có những nhận định sau:",
+    "options": [
+      {
+        "id": "A",
+        "content": "Ý a"
+      },
+      {
+        "id": "B",
+        "content": "Ý b"
+      },
+      {
+        "id": "C",
+        "content": "Ý c"
+      },
+      {
+        "id": "D",
+        "content": "Ý d"
+      }
+    ],
+    "correctAnswer": "A",
+    "tfItems": [
+      {
+        "id": "a",
+        "content": "https trong địa chỉ website https://dha.edu.vn là giao thức gửi thư điện tử.",
+        "correctAnswer": false
+      },
+      {
+        "id": "b",
+        "content": "Tên miền website của trường đại học A đóng vai trò là một địa chỉ thay thế cho địa chỉ IP của máy chủ web.",
+        "correctAnswer": true
+      },
+      {
+        "id": "c",
+        "content": "Trong trường hợp máy chủ web của trường đại học A thay đổi địa chỉ IP, trường nhóm vẫn có thể đăng bài viết thành công lên website của trường.",
+        "correctAnswer": true
+      },
+      {
+        "id": "d",
+        "content": "Trong trường hợp nơi cư trú của nhóm chỉ được trang bị hạ tầng kết nối Internet có dây, nếu trường nhóm muốn sử dụng máy tính xách tay để gửi báo cáo và đăng bài lên website thông qua mạng Wi-Fi thì cần lắp đặt thêm Access Point.",
+        "correctAnswer": true
+      }
+    ],
+    "hints": {
+      "level1_concept": "Giao thức https dùng cho web (truyền siêu văn bản có bảo mật); gửi thư điện tử dùng giao thức SMTP. Tên miền là địa chỉ dễ nhớ thay thế cho địa chỉ IP, hệ thống DNS phân giải tên miền thành địa chỉ IP.",
+      "level2_formula": "Xét từng ý độc lập: ý nào nói về giao thức, ý nào nói về tên miền/DNS, ý nào nói về thiết bị phát Wi-Fi?",
+      "level3_steps": "Khi máy chủ đổi địa chỉ IP thì người dùng có cần biết địa chỉ mới không, hay chỉ cần nhớ tên miền? Máy tính xách tay muốn dùng Wi-Fi trong khi hạ tầng chỉ có dây thì thiếu thiết bị gì?"
+    },
+    "explanation": "Đáp án chính thức: a) Sai, b) Đúng, c) Đúng, d) Đúng. a) Sai: https là giao thức truyền siêu văn bản có bảo mật dùng cho web, gửi thư dùng SMTP. b) Đúng: tên miền thay thế cho địa chỉ IP, DNS phân giải tên miền thành IP. c) Đúng: khi máy chủ đổi IP chỉ cần cập nhật bản ghi DNS, người dùng vẫn truy cập bằng tên miền. d) Đúng: hạ tầng chỉ có dây thì cần thiết bị phát Wi-Fi (Access Point) để máy tính xách tay kết nối không dây.",
+    "sourceDocTitle": "Đề chính thức TN THPT 2026 — Lần 1 — Mã đề 0501 — Phần II Câu 1 (Câu 25 trong bảng đáp án Bộ)"
+  },
+  {
+    "id": "Q-TIN-TS26-L1-TF-02",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-thu-suc-bai-7-18",
+    "topicName": "Thử sức — Tạo trang web với HTML & CSS (Bài 7–18)",
+    "chapterName": "Chủ đề 4: Giải quyết vấn đề với sự trợ giúp của máy tính",
+    "difficulty": "VanDung",
+    "type": "true_false",
+    "content": "Câu lạc bộ Thiết kế đồ họa của một trường trung học phổ thông muốn xây dựng một trang web để quảng bá hoạt động, trong đó có biểu mẫu cho các bạn học sinh đăng kí tham gia. Biểu mẫu được tạo bởi đoạn mã HTML sau:\n<form action=\"dangki.php\"> <h3> Đăng kí thành viên Câu lạc bộ Thiết kế đồ họa </h3>\nHọ tên: <input type=\"text\" name=\"ten\"> <br>\nBạn muốn đăng kí:\n<input type=\"radio\" name=\"optban\" value=\"thietke\"> Ban thiết kế\n<input type=\"radio\" name=\"optban\" value=\"truyenthong\"> Ban truyền thông <br>\n<input type=\"submit\" name=\"gui\" value=\"Gửi\"> </form>\nCó một số ý kiến về đoạn mã HTML trên như sau:",
+    "options": [
+      {
+        "id": "A",
+        "content": "Ý a"
+      },
+      {
+        "id": "B",
+        "content": "Ý b"
+      },
+      {
+        "id": "C",
+        "content": "Ý c"
+      },
+      {
+        "id": "D",
+        "content": "Ý d"
+      }
+    ],
+    "correctAnswer": "A",
+    "tfItems": [
+      {
+        "id": "a",
+        "content": "Biểu mẫu trên có sử dụng một ô nhập văn bản chỉ cho phép nhập một dòng.",
+        "correctAnswer": true
+      },
+      {
+        "id": "b",
+        "content": "Nhãn của nút lệnh được tạo bởi đoạn mã HTML trên là gui.",
+        "correctAnswer": false
+      },
+      {
+        "id": "c",
+        "content": "Trong các mục chọn của biểu mẫu trên, chỉ được lựa chọn một mục để đăng kí tham gia vào một ban của câu lạc bộ.",
+        "correctAnswer": true
+      },
+      {
+        "id": "d",
+        "content": "Để dòng chữ trong thẻ <h3> hiển thị trên trình duyệt web có chữ màu vàng và nền màu đỏ thì phần đầu của đoạn mã HTML đã cho cần khai báo bộ chọn CSS sau: <style> h3.header{color: yellow; background-color: red;} </style>",
+        "correctAnswer": false
+      }
+    ],
+    "hints": {
+      "level1_concept": "Ô nhập một dòng là <input type=\"text\">; nút lệnh hiển thị nhãn theo thuộc tính value, còn name chỉ đặt tên; các nút radio cùng name thì chỉ chọn được một; bộ chọn h3.header chỉ áp dụng cho thẻ h3 có class=\"header\".",
+      "level2_formula": "Đọc kĩ từng thuộc tính trong đoạn mã: type của ô nhập, value và name của nút lệnh, name của các nút radio, và class của thẻ h3.",
+      "level3_steps": "Nhãn hiển thị trên nút lệnh lấy từ value hay từ name? Thẻ h3 trong biểu mẫu có class nào không?"
+    },
+    "explanation": "Đáp án chính thức: a) Đúng, b) Sai, c) Đúng, d) Sai. a) Đúng: <input type=\"text\"> tạo ô nhập văn bản một dòng. b) Sai: nhãn hiển thị trên nút là giá trị của value, tức \"Gửi\"; gui là giá trị của name. c) Đúng: hai nút radio có cùng name=\"optban\" nên chỉ chọn được một. d) Sai: bộ chọn h3.header chỉ áp dụng cho thẻ h3 có class=\"header\"; thẻ h3 trong biểu mẫu không có lớp này nên không được định dạng.",
+    "sourceDocTitle": "Đề chính thức TN THPT 2026 — Lần 1 — Mã đề 0501 — Phần II Câu 2 (Câu 26 trong bảng đáp án Bộ)"
+  },
+  {
+    "id": "Q-TIN-TS26-L1-TF-05",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-thu-suc-csdl",
+    "topicName": "Thử sức — Cơ sở dữ liệu (lớp 11, ngoài SGK 12)",
+    "chapterName": "Ôn tập lớp 11: Hệ cơ sở dữ liệu",
+    "difficulty": "VanDung",
+    "type": "true_false",
+    "content": "Một công ty vận tải đường bộ quản lí dữ liệu vận chuyển hành khách với cơ sở dữ liệu gồm các bảng sau:\n• HANH_KHACH(maHK, tenHK) lưu mã hành khách, tên hành khách; Mỗi mã hành khách xác định duy nhất một hành khách.\n• XE(maXe, bienSo, soLuongGhe) lưu mã xe, biển số xe, số lượng ghế của xe; Mỗi mã xe xác định duy nhất một xe. Mỗi xe có một biển số duy nhất được cấp bởi cơ quan có thẩm quyền.\n• VE_XE(maVe, maHK, maXe, soGhe, ngayDi, gioDi, diemDon, diemTra) lưu mã vé, mã hành khách, mã xe, số ghế, ngày đi, giờ đi, điểm đón, điểm trả khách; Mỗi hành khách đi xe cần mua một vé, mỗi vé có mã duy nhất. Với mỗi vé, hành khách được xếp một ghế ngồi trên xe.\nCó một số nhận xét như sau về việc sử dụng phần mềm để tạo và khai thác cơ sở dữ liệu trên:",
+    "options": [
+      {
+        "id": "A",
+        "content": "Ý a"
+      },
+      {
+        "id": "B",
+        "content": "Ý b"
+      },
+      {
+        "id": "C",
+        "content": "Ý c"
+      },
+      {
+        "id": "D",
+        "content": "Ý d"
+      }
+    ],
+    "correctAnswer": "A",
+    "tfItems": [
+      {
+        "id": "a",
+        "content": "Để tạo cấu trúc bảng HANH_KHACH, có các thao tác sau cần thực hiện: Tạo bảng mới; Đặt tên bảng; Tạo và xác định kiểu dữ liệu cho các trường; Thiết lập khóa chính.",
+        "correctAnswer": true
+      },
+      {
+        "id": "b",
+        "content": "Để đảm bảo tính nhất quán của dữ liệu, trước khi nhập dữ liệu cho bảng VE_XE, cần nhập dữ liệu cho bảng HANH_KHACH và XE.",
+        "correctAnswer": true
+      },
+      {
+        "id": "c",
+        "content": "Trong bảng XE, không thể thiết lập bienSo làm khóa chính và tự động tăng.",
+        "correctAnswer": true
+      },
+      {
+        "id": "d",
+        "content": "Để đưa ra thông tin gồm tên và số ghế của hành khách đi xe có biển số \"10A-123.45\" và có điểm trả là \"Hà Nội\", cần thực hiện truy vấn với các thành phần sau:\n• Các trường và bảng được chọn: HANH_KHACH.tenHK, VE_XE.soGhe.\n• Các cặp bảng được liên kết qua khóa tương ứng: HANH_KHACH và VE_XE qua maHK; HANH_KHACH và XE qua maXe.\n• Điều kiện truy vấn: XE.bienSo = \"10A-123.45\" và VE_XE.diemTra = \"Hà Nội\".",
+        "correctAnswer": false
+      }
+    ],
+    "hints": {
+      "level1_concept": "Tạo cấu trúc bảng gồm: tạo bảng mới, đặt tên, tạo trường và chọn kiểu dữ liệu, thiết lập khóa chính. Bảng có khóa ngoài tham chiếu thì phải nhập dữ liệu cho bảng được tham chiếu trước. Trường tự động tăng phải là trường số; biển số xe là chuỗi kí tự do cơ quan có thẩm quyền cấp.",
+      "level2_formula": "Với ý d), em hãy kiểm tra từng thành phần truy vấn: bảng HANH_KHACH có trường maXe không, và liên kết nào mới nối được HANH_KHACH với XE?",
+      "level3_steps": "Bảng HANH_KHACH gồm những trường nào — trong đó có maXe không? Muốn nối HANH_KHACH với XE thì phải đi qua bảng nào?"
+    },
+    "explanation": "Đáp án chính thức: a) Đúng, b) Đúng, c) Đúng, d) Sai. a) Đúng: tạo cấu trúc bảng gồm tạo bảng mới, đặt tên, tạo trường và chọn kiểu dữ liệu, thiết lập khóa chính. b) Đúng: VE_XE tham chiếu maHK và maXe (khóa ngoài), nên cần nhập dữ liệu cho HANH_KHACH và XE trước. c) Đúng: bienSo là chuỗi kí tự do cơ quan có thẩm quyền cấp, không thể là trường số tự động tăng. d) Sai: bảng HANH_KHACH không có trường maXe nên không thể liên kết trực tiếp với bảng XE; cần liên kết HANH_KHACH với VE_XE qua maHK và VE_XE với XE qua maXe. (Lưu ý: đề gốc in đúng như vậy — 'HANH_KHACH và XE qua maXe' — lỗi nằm trong đề gốc, khóa chính thức vẫn giữ nguyên.)",
+    "sourceDocTitle": "Đề chính thức TN THPT 2026 — Lần 1 — Mã đề 0501 — Phần II Câu 5, Tin học ứng dụng (Câu 29 trong bảng đáp án Bộ)"
+  },
+  {
+    "id": "Q-TIN-TS26-L1-TF-06",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-thu-suc-thud",
+    "topicName": "Thử sức — Tin học ứng dụng (Bài 22–28)",
+    "chapterName": "Phần riêng: Tin học ứng dụng",
+    "difficulty": "VanDung",
+    "type": "true_false",
+    "content": "Khoa Mắt của một bệnh viện muốn xây dựng một trang web để giới thiệu các gói phẫu thuật tật khúc xạ mắt. Trang web này cần có một thư viện đa phương tiện gồm ảnh các trang thiết bị hỗ trợ phẫu thuật và video phỏng vấn bệnh nhân đã phục hồi thị lực. Ngoài ra, trang web cũng cần có một biểu mẫu đặt lịch khám trực tuyến để người dùng nhập họ tên, số điện thoại và ngày giờ muốn khám. Phòng công nghệ thông tin của bệnh viện dự định sử dụng một phần mềm để tạo trang web này. Có một số nhận xét sau:",
+    "options": [
+      {
+        "id": "A",
+        "content": "Ý a"
+      },
+      {
+        "id": "B",
+        "content": "Ý b"
+      },
+      {
+        "id": "C",
+        "content": "Ý c"
+      },
+      {
+        "id": "D",
+        "content": "Ý d"
+      }
+    ],
+    "correctAnswer": "A",
+    "tfItems": [
+      {
+        "id": "a",
+        "content": "Để chèn hình ảnh các trang thiết bị y tế vào trang web, tệp ảnh đó bắt buộc phải được chuyển đổi sang tệp có phần mở rộng là .html.",
+        "correctAnswer": false
+      },
+      {
+        "id": "b",
+        "content": "Các phần mềm tạo trang web cung cấp công cụ để thiết kế được biểu mẫu đặt lịch khám với các thông tin đã nêu.",
+        "correctAnswer": true
+      },
+      {
+        "id": "c",
+        "content": "Sau khi xuất bản, nếu bổ sung thêm các video mới mà không xuất bản lại thì nội dung của trang web vẫn không thay đổi.",
+        "correctAnswer": true
+      },
+      {
+        "id": "d",
+        "content": "Để trang web tải nhanh ảnh khi xem bằng điện thoại di động, nên sử dụng phần mềm xử lí ảnh chuyên dụng để giảm độ phân giải của ảnh trước khi tải lên thư viện đa phương tiện của trang web.",
+        "correctAnswer": true
+      }
+    ],
+    "hints": {
+      "level1_concept": "Tệp ảnh được chèn trực tiếp (JPG, PNG...), không phải chuyển sang tệp .html. Nội dung chỉnh sửa chỉ hiển thị trên trang web sau khi xuất bản lại.",
+      "level2_formula": "Xét từng ý: ảnh có cần đổi đuôi thành .html không, phần mềm tạo web có làm được biểu mẫu không, nội dung mới có hiện lên khi chưa xuất bản lại không, giảm độ phân giải ảnh có giúp tải nhanh không?",
+      "level3_steps": "Ảnh JPG/PNG có chèn thẳng vào trang web được không? Sau khi xuất bản, em thêm video mới mà không xuất bản lại thì trang web có đổi không?"
+    },
+    "explanation": "Đáp án chính thức: a) Sai, b) Đúng, c) Đúng, d) Đúng. a) Sai: tệp ảnh được chèn trực tiếp (JPG, PNG...), không phải chuyển sang tệp .html. b) Đúng: phần mềm tạo trang web có công cụ thiết kế biểu mẫu với các trường họ tên, số điện thoại, ngày giờ. c) Đúng: nội dung chỉnh sửa chỉ hiển thị trên trang web sau khi xuất bản lại. d) Đúng: giảm độ phân giải giúp ảnh nhẹ hơn, tải nhanh trên điện thoại.",
+    "sourceDocTitle": "Đề chính thức TN THPT 2026 — Lần 1 — Mã đề 0501 — Phần II Câu 6, Tin học ứng dụng (Câu 30 trong bảng đáp án Bộ)"
+  },
+  {
+    "id": "Q-TIN-TS26-L2-MC-01",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-thu-suc-bai-6",
+    "topicName": "Thử sức — Giao tiếp và ứng xử trong không gian mạng (Bài 6)",
+    "chapterName": "Chủ đề 3: Đạo đức, pháp luật và văn hoá trong môi trường số",
+    "difficulty": "ThongHieu",
+    "content": "Khi thấy bài đăng trên một diễn đàn trực tuyến có nội dung xúc phạm một người bạn của mình, em cần thực hiện hành động nào sau đây để thể hiện việc ứng xử nhân văn trong không gian mạng?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Phản ánh bài đăng với người quản trị diễn đàn trực tuyến đó"
+      },
+      {
+        "id": "B",
+        "content": "Đăng bài công kích người viết để bảo vệ bạn của mình"
+      },
+      {
+        "id": "C",
+        "content": "Chia sẻ bài đăng đó để nhiều người lên án người viết"
+      },
+      {
+        "id": "D",
+        "content": "Bỏ qua bài đăng vì thấy không liên quan đến mình"
+      }
+    ],
+    "correctAnswer": "A",
+    "hints": {
+      "level1_concept": "Ứng xử nhân văn trên mạng: phản ánh nội dung xấu với người quản trị để xử lí theo quy định, thay vì công kích lại hoặc chia sẻ để đám đông lên án.",
+      "level2_formula": "So sánh từng hành động: hành động nào giải quyết vấn đề đúng kênh mà không tạo thêm công kích?",
+      "level3_steps": "Khi gặp bài đăng xúc phạm, kênh xử lí chính thức là ai — người quản trị hay đám đông?"
+    },
+    "explanation": "Đáp án A. Phản ánh bài đăng với người quản trị diễn đàn để xử lí theo quy định là cách ứng xử nhân văn; đăng bài công kích hay chia sẻ để lên án đều là công kích tập thể.",
+    "sourceDocTitle": "Đề chính thức TN THPT 2026 — Lần 2 — Mã đề 0501 — Phần I Câu 1"
+  },
+  {
+    "id": "Q-TIN-TS26-L2-MC-02",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-thu-suc-bai-7-18",
+    "topicName": "Thử sức — Tạo trang web với HTML & CSS (Bài 7–18)",
+    "chapterName": "Chủ đề 4: Giải quyết vấn đề với sự trợ giúp của máy tính",
+    "difficulty": "ThongHieu",
+    "content": "Trong HTML, để định dạng văn bản trong phần tử div, sử dụng thuộc tính nào sau đây?",
+    "options": [
+      {
+        "id": "A",
+        "content": "alt"
+      },
+      {
+        "id": "B",
+        "content": "style"
+      },
+      {
+        "id": "C",
+        "content": "hidden"
+      },
+      {
+        "id": "D",
+        "content": "name"
+      }
+    ],
+    "correctAnswer": "B",
+    "hints": {
+      "level1_concept": "Thuộc tính style dùng để định dạng trực tiếp cho một phần tử HTML; alt là văn bản thay thế cho ảnh, hidden ẩn phần tử, name đặt tên cho phần tử.",
+      "level2_formula": "Nhớ lại công dụng của từng thuộc tính: thuộc tính nào mang mã CSS?",
+      "level3_steps": "Thuộc tính nào cho phép viết mã định dạng ngay trong thẻ mở của phần tử?"
+    },
+    "explanation": "Đáp án B. Thuộc tính style dùng để định dạng văn bản trong phần tử div; alt là văn bản thay thế cho ảnh, hidden ẩn phần tử, name đặt tên phần tử.",
+    "sourceDocTitle": "Đề chính thức TN THPT 2026 — Lần 2 — Mã đề 0501 — Phần I Câu 2"
+  },
+  {
+    "id": "Q-TIN-TS26-L2-MC-03",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-thu-suc-lap-trinh",
+    "topicName": "Thử sức — Lập trình Python/C++ (lớp 10/11)",
+    "chapterName": "Ôn tập lớp 10/11: Lập trình cơ bản",
+    "difficulty": "VanDung",
+    "content": "Lựa chọn ngôn ngữ lập trình Python hoặc C++ để tìm hiểu đoạn chương trình sau:\nPython:\ns = \"ABDDCA\"\nk = 0\nfor i in range(6):\n    if s[i] == s[5 - i]: k = k + 1\n    else: k = k * 2\nprint(k)\nC++:\nchar s[] = \"ABDDCA\";\nint k = 0;\nfor (int i = 0; i < 6; i++)\n    if (s[i] == s[5 - i]) k = k + 1;\n    else k = k * 2;\ncout << k;\nSau khi thực hiện đoạn chương trình trên, giá trị nào sau đây được hiển thị trên màn hình?",
+    "options": [
+      {
+        "id": "A",
+        "content": "9"
+      },
+      {
+        "id": "B",
+        "content": "8"
+      },
+      {
+        "id": "C",
+        "content": "18"
+      },
+      {
+        "id": "D",
+        "content": "16"
+      }
+    ],
+    "correctAnswer": "A",
+    "hints": {
+      "level1_concept": "Chuỗi s = \"ABDDCA\" có 6 kí tự; mỗi vòng lặp so sánh kí tự ở hai đầu đối xứng s[i] và s[5-i]: bằng nhau thì k tăng 1, khác nhau thì k nhân 2.",
+      "level2_formula": "Lần theo từng giá trị i từ 0 đến 5, ghi lại k sau mỗi lần lặp; chú ý phép nhân 2 làm k tăng nhanh.",
+      "level3_steps": "Ở i = 1 thì s[1] và s[4] có bằng nhau không — và k sẽ nhân 2 hay cộng 1?"
+    },
+    "explanation": "Đáp án A. Đã chạy kiểm chứng bằng Python: i=0: k=1; i=1: k=2; i=2: k=3; i=3: k=4; i=4: k=8; i=5: k=9.",
+    "sourceDocTitle": "Đề chính thức TN THPT 2026 — Lần 2 — Mã đề 0501 — Phần I Câu 3"
+  },
+  {
+    "id": "Q-TIN-TS26-L2-MC-04",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-thu-suc-tong-hop",
+    "topicName": "Thử sức tổng hợp",
+    "chapterName": "Thử sức tổng hợp",
+    "difficulty": "ThongHieu",
+    "content": "Phương án nào sau đây chỉ ra một quy đổi đúng của đơn vị lưu trữ dữ liệu?",
+    "options": [
+      {
+        "id": "A",
+        "content": "1 GB = 1024 MB"
+      },
+      {
+        "id": "B",
+        "content": "1 GB = 8 MB"
+      },
+      {
+        "id": "C",
+        "content": "1 MB = 8 GB"
+      },
+      {
+        "id": "D",
+        "content": "1 MB = 1024 GB"
+      }
+    ],
+    "correctAnswer": "A",
+    "hints": {
+      "level1_concept": "Quy đổi đơn vị lưu trữ: 1 GB = 1024 MB, 1 MB = 1024 KB; số 8 là số bit trong 1 byte, không phải hệ số đổi giữa các đơn vị dung lượng.",
+      "level2_formula": "Nhớ lại hệ số đổi giữa các đơn vị dung lượng liền kề và phân biệt với số bit trong một byte.",
+      "level3_steps": "1 GB gấp bao nhiêu lần 1 MB — 8 lần hay 1024 lần?"
+    },
+    "explanation": "Đáp án A. 1 GB = 1024 MB; các phương án còn lại nhầm hệ số 8 (số bit trong 1 byte) hoặc đảo ngược chiều đổi.",
+    "sourceDocTitle": "Đề chính thức TN THPT 2026 — Lần 2 — Mã đề 0501 — Phần I Câu 4"
+  },
+  {
+    "id": "Q-TIN-TS26-L2-MC-05",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-thu-suc-bai-7-18",
+    "topicName": "Thử sức — Tạo trang web với HTML & CSS (Bài 7–18)",
+    "chapterName": "Chủ đề 4: Giải quyết vấn đề với sự trợ giúp của máy tính",
+    "difficulty": "ThongHieu",
+    "content": "Phần tử HTML nào sau đây thường được dùng để khai báo thông tin bản quyền của một website?",
+    "options": [
+      {
+        "id": "A",
+        "content": "footer"
+      },
+      {
+        "id": "B",
+        "content": "header"
+      },
+      {
+        "id": "C",
+        "content": "label"
+      },
+      {
+        "id": "D",
+        "content": "nav"
+      }
+    ],
+    "correctAnswer": "A",
+    "hints": {
+      "level1_concept": "Phần tử footer là phần chân trang của website, thường đặt thông tin bản quyền, liên hệ; header là phần đầu trang, nav là thanh điều hướng, label là nhãn cho điều khiển nhập liệu.",
+      "level2_formula": "Nhớ lại vị trí và công dụng của từng phần tử cấu trúc trang web.",
+      "level3_steps": "Thông tin bản quyền thường đặt ở đầu trang hay cuối trang?"
+    },
+    "explanation": "Đáp án A. Thông tin bản quyền thường đặt trong phần tử footer (chân trang); header là đầu trang, nav là điều hướng, label là nhãn điều khiển.",
+    "sourceDocTitle": "Đề chính thức TN THPT 2026 — Lần 2 — Mã đề 0501 — Phần I Câu 5"
+  },
+  {
+    "id": "Q-TIN-TS26-L2-MC-06",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-thu-suc-bai-1-2",
+    "topicName": "Thử sức — Trí tuệ nhân tạo (Bài 1–2)",
+    "chapterName": "Chủ đề 1: Máy tính và xã hội tri thức",
+    "difficulty": "ThongHieu",
+    "content": "Nhận định nào sau đây là đúng khi nói về chất lượng nội dung do Trí tuệ nhân tạo tạo sinh đưa ra?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Luôn luôn logic và cô đọng"
+      },
+      {
+        "id": "B",
+        "content": "Luôn luôn chính xác về mặt khoa học"
+      },
+      {
+        "id": "C",
+        "content": "Có thể chứa thông tin sai lệch"
+      },
+      {
+        "id": "D",
+        "content": "Không thể có dạng ảnh với độ phân giải cao"
+      }
+    ],
+    "correctAnswer": "C",
+    "hints": {
+      "level1_concept": "Nội dung do AI tạo sinh đưa ra không phải lúc nào cũng đúng: có thể thiếu logic, sai về mặt khoa học, chứa thông tin sai lệch; nhưng có thể ở nhiều dạng, kể cả ảnh độ phân giải cao.",
+      "level2_formula": "Nhớ lại hạn chế của AI tạo sinh: nội dung AI đưa ra có luôn đúng không?",
+      "level3_steps": "AI tạo sinh có bao giờ đưa ra thông tin sai không?"
+    },
+    "explanation": "Đáp án C. Nội dung do AI tạo sinh có thể chứa thông tin sai lệch nên cần kiểm chứng; các phương án còn lại đều tuyệt đối hóa ('luôn luôn', 'không thể') nên sai.",
+    "sourceDocTitle": "Đề chính thức TN THPT 2026 — Lần 2 — Mã đề 0501 — Phần I Câu 6"
+  },
+  {
+    "id": "Q-TIN-TS26-L2-MC-07",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-thu-suc-csdl",
+    "topicName": "Thử sức — Cơ sở dữ liệu (lớp 11, ngoài SGK 12)",
+    "chapterName": "Ôn tập lớp 11: Hệ cơ sở dữ liệu",
+    "difficulty": "VanDung",
+    "content": "Bảng DAT_DAI(maDP, nam, dtNN, dtLN, dtO) lưu thông tin mã địa phương, năm, diện tích các loại đất nông nghiệp, lâm nghiệp và đất ở được phân cho các địa phương từ năm 2023 đến năm 2025. Câu truy vấn nào sau đây đưa ra diện tích đất nông nghiệp của các địa phương trong năm 2024?",
+    "options": [
+      {
+        "id": "A",
+        "content": "select dtLN from DAT_DAI where nam < 2025;"
+      },
+      {
+        "id": "B",
+        "content": "select dtLN from DAT_DAI where nam = 2024;"
+      },
+      {
+        "id": "C",
+        "content": "select dtNN from DAT_DAI where nam = 2024;"
+      },
+      {
+        "id": "D",
+        "content": "select dtNN from DAT_DAI where nam < 2025;"
+      }
+    ],
+    "correctAnswer": "C",
+    "hints": {
+      "level1_concept": "Trong câu truy vấn SQL: select chỉ ra trường cần lấy (dtNN là diện tích đất nông nghiệp, dtLN là đất lâm nghiệp); where chỉ ra điều kiện (nam = 2024 là đúng năm 2024, còn nam < 2025 lấy cả 2023 và 2024).",
+      "level2_formula": "Kiểm tra từng phương án theo hai điều: đúng trường cần lấy chưa, đúng điều kiện năm chưa?",
+      "level3_steps": "Trường nào lưu diện tích đất nông nghiệp, và điều kiện nào chỉ lấy đúng năm 2024?"
+    },
+    "explanation": "Đáp án C. Cần lấy trường dtNN (đất nông nghiệp) với điều kiện nam = 2024; dtLN là đất lâm nghiệp, còn nam < 2025 lấy cả năm 2023.",
+    "sourceDocTitle": "Đề chính thức TN THPT 2026 — Lần 2 — Mã đề 0501 — Phần I Câu 7"
+  },
+  {
+    "id": "Q-TIN-TS26-L2-MC-08",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-thu-suc-bai-6",
+    "topicName": "Thử sức — Giao tiếp và ứng xử trong không gian mạng (Bài 6)",
+    "chapterName": "Chủ đề 3: Đạo đức, pháp luật và văn hoá trong môi trường số",
+    "difficulty": "ThongHieu",
+    "content": "Giao tiếp trong không gian mạng có đặc điểm nào sau đây?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Không phụ thuộc không gian và thời gian"
+      },
+      {
+        "id": "B",
+        "content": "Tránh được nguy cơ bị lộ thông tin cá nhân"
+      },
+      {
+        "id": "C",
+        "content": "Luôn luôn truyền tải thông tin kịp thời"
+      },
+      {
+        "id": "D",
+        "content": "Không thể giao tiếp bằng đa phương tiện"
+      }
+    ],
+    "correctAnswer": "A",
+    "hints": {
+      "level1_concept": "Giao tiếp trong không gian mạng không phụ thuộc không gian và thời gian; nhưng vẫn có nguy cơ lộ thông tin cá nhân, không phải lúc nào cũng truyền tải kịp thời, và hoàn toàn có thể giao tiếp bằng đa phương tiện.",
+      "level2_formula": "Với mỗi phương án, em hãy tự hỏi: điều đó có đúng với giao tiếp qua mạng không?",
+      "level3_steps": "Đặc điểm nổi bật nhất của giao tiếp qua mạng so với gặp mặt trực tiếp là gì?"
+    },
+    "explanation": "Đáp án A. Giao tiếp trong không gian mạng không phụ thuộc không gian và thời gian; các phương án còn lại đều sai: vẫn có nguy cơ lộ thông tin, không phải lúc nào cũng kịp thời, và giao tiếp đa phương tiện là hoàn toàn có thể.",
+    "sourceDocTitle": "Đề chính thức TN THPT 2026 — Lần 2 — Mã đề 0501 — Phần I Câu 8"
+  },
+  {
+    "id": "Q-TIN-TS26-L2-MC-09",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-thu-suc-lap-trinh",
+    "topicName": "Thử sức — Lập trình Python/C++ (lớp 10/11)",
+    "chapterName": "Ôn tập lớp 10/11: Lập trình cơ bản",
+    "difficulty": "VanDung",
+    "content": "Lựa chọn ngôn ngữ lập trình Python hoặc C++ để tìm hiểu đoạn chương trình sau, trong đó A là một dãy gồm n số nguyên dương:\nPython:\nd = A[1] - A[0]\nt = True\nfor i in range(1, n):\n    t = t and (A[i] - A[i - 1] == d)\nC++:\nint d = A[1] - A[0];\nbool t = true;\nfor (int i = 1; i < n; i++)\n    t = t && (A[i] - A[i - 1] == d);\nDãy A cần có tính chất nào sau đây để sau khi thực hiện đoạn chương trình trên, biến t luôn có giá trị logic là True (Python) hoặc true (C++)?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Là một dãy giảm dần"
+      },
+      {
+        "id": "B",
+        "content": "Là một cấp số cộng"
+      },
+      {
+        "id": "C",
+        "content": "Là một dãy tăng dần"
+      },
+      {
+        "id": "D",
+        "content": "Là một cấp số nhân"
+      }
+    ],
+    "correctAnswer": "B",
+    "hints": {
+      "level1_concept": "Biến t chỉ giữ giá trị True khi mọi hiệu liên tiếp A[i] - A[i-1] đều bằng d (hiệu của hai số đầu tiên); dãy có hiệu liên tiếp không đổi là cấp số cộng.",
+      "level2_formula": "Dịch điều kiện trong vòng lặp thành lời: t còn True khi nào, và dãy nào thỏa mãn điều đó với mọi i?",
+      "level3_steps": "Nếu mọi hiệu liên tiếp đều bằng nhau thì dãy đó gọi là gì?"
+    },
+    "explanation": "Đáp án B. t giữ True khi mọi hiệu A[i] - A[i-1] đều bằng d, tức dãy có hiệu liên tiếp không đổi — đó là cấp số cộng. Dãy tăng hay giảm dần chưa đủ: hiệu liên tiếp vẫn có thể thay đổi.",
+    "sourceDocTitle": "Đề chính thức TN THPT 2026 — Lần 2 — Mã đề 0501 — Phần I Câu 9"
+  },
+  {
+    "id": "Q-TIN-TS26-L2-MC-10",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-thu-suc-bai-7-18",
+    "topicName": "Thử sức — Tạo trang web với HTML & CSS (Bài 7–18)",
+    "chapterName": "Chủ đề 4: Giải quyết vấn đề với sự trợ giúp của máy tính",
+    "difficulty": "VanDung",
+    "content": "Một trang web có một khối với chiều rộng 540 pixel được dùng để hiển thị ảnh. Phương án nào sau đây nêu đúng số lượng ảnh tối đa có thể được xếp trên một hàng trong khối này? Biết rằng mỗi thẻ <img> được áp dụng bộ chọn CSS sau:\nimg {width: 100px; padding: 3px; border: 2px solid gray; margin: 3px; }",
+    "options": [
+      {
+        "id": "A",
+        "content": "3"
+      },
+      {
+        "id": "B",
+        "content": "2"
+      },
+      {
+        "id": "C",
+        "content": "5"
+      },
+      {
+        "id": "D",
+        "content": "4"
+      }
+    ],
+    "correctAnswer": "D",
+    "hints": {
+      "level1_concept": "Chiều rộng chiếm chỗ của một ảnh bằng width + padding hai bên + border hai bên + margin hai bên = 100 + 3x2 + 2x2 + 3x2 = 116 pixel; số ảnh tối đa trên một hàng là phần nguyên của 540 / 116.",
+      "level2_formula": "Tính tổng chiều rộng thật sự một ảnh chiếm chỗ (kể cả lề, đệm, viền hai bên) rồi chia cho chiều rộng khối.",
+      "level3_steps": "Mỗi ảnh chiếm bao nhiêu pixel theo chiều ngang — chỉ 100px hay còn cộng thêm padding, border, margin hai bên?"
+    },
+    "explanation": "Đáp án D. Mỗi ảnh chiếm 100 + 6 + 4 + 6 = 116 pixel; 540 / 116 = 4,65 nên xếp tối đa 4 ảnh trên một hàng.",
+    "sourceDocTitle": "Đề chính thức TN THPT 2026 — Lần 2 — Mã đề 0501 — Phần I Câu 10"
+  },
+  {
+    "id": "Q-TIN-TS26-L2-MC-11",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-thu-suc-bai-3",
+    "topicName": "Thử sức — Thiết bị mạng thông dụng (Bài 3)",
+    "chapterName": "Chủ đề 2: Mạng máy tính và Internet",
+    "difficulty": "VanDung",
+    "content": "Một mạng LAN có kết nối với Internet được lắp đặt từ các thiết bị: Cáp mạng, Switch và Modem-Router (Modem tích hợp Router). Nguyên nhân nào sau đây dẫn đến hiện tượng một máy tính chia sẻ được tài liệu với các máy tính khác trong cùng mạng nhưng không truy cập được Internet?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Cáp mạng kết nối giữa máy tính đó và Switch bị lỗi"
+      },
+      {
+        "id": "B",
+        "content": "Thiết bị Switch trong mạng không hoạt động"
+      },
+      {
+        "id": "C",
+        "content": "Bộ giao tiếp mạng (NIC) của máy tính đó bị hỏng"
+      },
+      {
+        "id": "D",
+        "content": "Modem-Router hoặc đường truyền Internet gặp sự cố"
+      }
+    ],
+    "correctAnswer": "D",
+    "hints": {
+      "level1_concept": "Máy tính vẫn chia sẻ được tài liệu trong mạng LAN nghĩa là cáp mạng, Switch và card mạng (NIC) của máy vẫn hoạt động; chỉ phần kết nối ra Internet bị lỗi nên nguyên nhân nằm ở Modem-Router hoặc đường truyền Internet.",
+      "level2_formula": "Với mỗi phương án, em hãy hỏi: nếu bộ phận đó hỏng thì máy còn chia sẻ được tài liệu trong mạng LAN không?",
+      "level3_steps": "Máy vẫn chia sẻ tài liệu trong LAN được — vậy phần nào của mạng còn tốt, phần nào đã hỏng?"
+    },
+    "explanation": "Đáp án D. Vì máy vẫn chia sẻ được tài liệu trong LAN nên cáp mạng, Switch và NIC đều còn hoạt động; lỗi nằm ở Modem-Router hoặc đường truyền Internet.",
+    "sourceDocTitle": "Đề chính thức TN THPT 2026 — Lần 2 — Mã đề 0501 — Phần I Câu 11"
+  },
+  {
+    "id": "Q-TIN-TS26-L2-MC-12",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-thu-suc-bai-3",
+    "topicName": "Thử sức — Thiết bị mạng thông dụng (Bài 3)",
+    "chapterName": "Chủ đề 2: Mạng máy tính và Internet",
+    "difficulty": "VanDung",
+    "content": "Một văn phòng có 30 máy tính đã được kết nối bằng cáp mạng với một Switch để tạo thành mạng LAN. Trong văn phòng còn có một Modem-Router (Modem tích hợp Router) đã được kết nối với Internet. Để các máy tính trong văn phòng truy cập được Internet, cần thực hiện theo cách nào sau đây?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Thay Switch bằng Modem-Router"
+      },
+      {
+        "id": "B",
+        "content": "Thay Switch bằng Access Point"
+      },
+      {
+        "id": "C",
+        "content": "Kết nối Switch vào cổng WAN của Modem-Router"
+      },
+      {
+        "id": "D",
+        "content": "Kết nối Switch vào cổng LAN của Modem-Router"
+      }
+    ],
+    "correctAnswer": "D",
+    "hints": {
+      "level1_concept": "Switch nối các máy tính trong mạng LAN; để cả mạng ra được Internet thì nối Switch vào cổng LAN của Modem-Router (cổng WAN của Modem-Router nối với đường truyền Internet bên ngoài).",
+      "level2_formula": "Nhớ lại vai trò từng cổng của Modem-Router: cổng WAN nối ra ngoài, cổng LAN nối với mạng nội bộ.",
+      "level3_steps": "Switch thuộc mạng nội bộ — vậy nó nối vào cổng nào của Modem-Router, cổng ra Internet hay cổng mạng nội bộ?"
+    },
+    "explanation": "Đáp án D. Kết nối Switch vào cổng LAN của Modem-Router để cả mạng LAN ra được Internet; cổng WAN nối với đường truyền Internet bên ngoài, không nối Switch vào đó.",
+    "sourceDocTitle": "Đề chính thức TN THPT 2026 — Lần 2 — Mã đề 0501 — Phần I Câu 12"
+  },
+  {
+    "id": "Q-TIN-TS26-L2-MC-13",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-thu-suc-bai-6",
+    "topicName": "Thử sức — Giao tiếp và ứng xử trong không gian mạng (Bài 6)",
+    "chapterName": "Chủ đề 3: Đạo đức, pháp luật và văn hoá trong môi trường số",
+    "difficulty": "ThongHieu",
+    "content": "Bạn A nhận được tin nhắn riêng từ một thành viên trong cùng nhóm \"Cộng đồng học tập AI\" trên Zalo. Nội dung tin nhắn mời bạn A nhập thông tin cá nhân qua một đường liên kết (link) đính kèm để nhận quà là khóa học Trí tuệ nhân tạo miễn phí với số lượng có hạn. Để ứng xử an toàn và có văn hóa, bạn A cần thực hiện hành động nào sau đây?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Chuyển tiếp tin nhắn đó sang các nhóm khác để mọi người cùng biết"
+      },
+      {
+        "id": "B",
+        "content": "Xác thực thông tin về người gửi và khóa học trước khi ra quyết định"
+      },
+      {
+        "id": "C",
+        "content": "Truy cập và điền thông tin cá nhân vào link đính kèm ngay lập tức"
+      },
+      {
+        "id": "D",
+        "content": "Chuyển tiếp ngay tin nhắn vào nhóm cộng đồng và cảnh báo đó là lừa đảo"
+      }
+    ],
+    "correctAnswer": "B",
+    "hints": {
+      "level1_concept": "Tin nhắn lạ mời nhập thông tin cá nhân qua link để nhận quà có dấu hiệu lừa đảo; cách ứng xử an toàn là xác thực thông tin về người gửi và khóa học trước khi quyết định, không điền thông tin ngay.",
+      "level2_formula": "Với mỗi hành động, em hãy hỏi: hành động đó có bảo vệ được thông tin cá nhân của bạn A không, và có vội kết luận khi chưa kiểm chứng không?",
+      "level3_steps": "Trước khi tin một lời mời nhận quà qua link, em cần làm gì trước tiên?"
+    },
+    "explanation": "Đáp án B. Cần xác thực thông tin về người gửi và khóa học trước khi ra quyết định; điền thông tin ngay là mất an toàn, còn chuyển tiếp vội vàng (dù để cảnh báo) cũng chưa kiểm chứng.",
+    "sourceDocTitle": "Đề chính thức TN THPT 2026 — Lần 2 — Mã đề 0501 — Phần I Câu 13"
+  },
+  {
+    "id": "Q-TIN-TS26-L2-MC-14",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-thu-suc-bai-1-2",
+    "topicName": "Thử sức — Trí tuệ nhân tạo (Bài 1–2)",
+    "chapterName": "Chủ đề 1: Máy tính và xã hội tri thức",
+    "difficulty": "ThongHieu",
+    "content": "Lĩnh vực nào sau đây nghiên cứu giải pháp giúp Trí tuệ nhân tạo có khả năng \"nhìn\" và xử lí ảnh từ camera?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Mạng máy tính"
+      },
+      {
+        "id": "B",
+        "content": "Thị giác máy tính"
+      },
+      {
+        "id": "C",
+        "content": "Xử lí ngôn ngữ tự nhiên"
+      },
+      {
+        "id": "D",
+        "content": "Điện toán đám mây"
+      }
+    ],
+    "correctAnswer": "B",
+    "hints": {
+      "level1_concept": "Thị giác máy tính là lĩnh vực giúp máy tính 'nhìn' và hiểu nội dung ảnh, video từ camera.",
+      "level2_formula": "Từ khóa 'nhìn' và 'xử lí ảnh từ camera' gắn với lĩnh vực AI nào?",
+      "level3_steps": "Lĩnh vực AI nào chuyên về hình ảnh?"
+    },
+    "explanation": "Đáp án B. Thị giác máy tính nghiên cứu giải pháp giúp AI 'nhìn' và xử lí ảnh từ camera; xử lí ngôn ngữ tự nhiên làm việc với văn bản, mạng máy tính và điện toán đám mây không phải lĩnh vực AI về thị giác.",
+    "sourceDocTitle": "Đề chính thức TN THPT 2026 — Lần 2 — Mã đề 0501 — Phần I Câu 14"
+  },
+  {
+    "id": "Q-TIN-TS26-L2-MC-15",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-thu-suc-bai-7-18",
+    "topicName": "Thử sức — Tạo trang web với HTML & CSS (Bài 7–18)",
+    "chapterName": "Chủ đề 4: Giải quyết vấn đề với sự trợ giúp của máy tính",
+    "difficulty": "VanDung",
+    "content": "Cho cây thư mục của một website như sau:\nwebsite\n├── home\n│   └── index.html\n└── images\n    └── anh.jpg\nBiết rằng trang chủ của website được hiển thị từ tệp index.html, đoạn mã HTML nào sau đây cần được bổ sung vào tệp index.html để chèn ảnh từ tệp anh.jpg vào trang web?",
+    "options": [
+      {
+        "id": "A",
+        "content": "<img src=\"images/anh.jpg\">"
+      },
+      {
+        "id": "B",
+        "content": "<img src=\"anh.jpg\">"
+      },
+      {
+        "id": "C",
+        "content": "<img src=\"/images/anh.jpg\">"
+      },
+      {
+        "id": "D",
+        "content": "<img src=\"../images/anh.jpg\">"
+      }
+    ],
+    "correctAnswer": "D",
+    "hints": {
+      "level1_concept": "Đường dẫn tương đối tính từ vị trí của tệp đang viết mã: index.html nằm trong thư mục home, còn anh.jpg nằm trong thư mục images — hai thư mục này cùng nằm trong website, nên từ home phải đi lên một cấp (..) rồi vào images.",
+      "level2_formula": "Xác định vị trí của index.html và của anh.jpg trong cây thư mục, rồi viết đường dẫn tương đối từ chỗ này sang chỗ kia.",
+      "level3_steps": "Thư mục images có nằm trong thư mục home không, hay là thư mục anh em với home?"
+    },
+    "explanation": "Đáp án D. index.html nằm trong home, anh.jpg nằm trong images (cùng cấp với home, đều nằm trong website) nên đường dẫn tương đối là ../images/anh.jpg. (Lưu ý: cây thư mục trong đề gốc vẽ home và images là hai thư mục con cùng cấp của website — đã kiểm chứng bằng ảnh phóng to 300 dpi.)",
+    "sourceDocTitle": "Đề chính thức TN THPT 2026 — Lần 2 — Mã đề 0501 — Phần I Câu 15"
+  },
+  {
+    "id": "Q-TIN-TS26-L2-MC-16",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-thu-suc-bai-1-2",
+    "topicName": "Thử sức — Trí tuệ nhân tạo (Bài 1–2)",
+    "chapterName": "Chủ đề 1: Máy tính và xã hội tri thức",
+    "difficulty": "ThongHieu",
+    "content": "Yếu tố nào sau đây ảnh hưởng đến chất lượng câu trả lời của một Chatbot trí tuệ nhân tạo?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Băng thông Internet"
+      },
+      {
+        "id": "B",
+        "content": "Dữ liệu huấn luyện"
+      },
+      {
+        "id": "C",
+        "content": "Không gian lưu trữ"
+      },
+      {
+        "id": "D",
+        "content": "Giao diện người dùng"
+      }
+    ],
+    "correctAnswer": "B",
+    "hints": {
+      "level1_concept": "Chất lượng câu trả lời của chatbot AI phụ thuộc vào dữ liệu huấn luyện: dữ liệu càng đầy đủ, chính xác thì mô hình trả lời càng tốt.",
+      "level2_formula": "Hỏi với mỗi yếu tố: nó có quyết định chatbot trả lời đúng hay sai không, hay chỉ ảnh hưởng tốc độ, dung lượng, hình thức?",
+      "level3_steps": "Chatbot học cách trả lời từ đâu?"
+    },
+    "explanation": "Đáp án B. Dữ liệu huấn luyện quyết định chất lượng câu trả lời của chatbot; băng thông, không gian lưu trữ và giao diện chỉ ảnh hưởng tốc độ, dung lượng và hình thức.",
+    "sourceDocTitle": "Đề chính thức TN THPT 2026 — Lần 2 — Mã đề 0501 — Phần I Câu 16"
+  },
+  {
+    "id": "Q-TIN-TS26-L2-MC-17",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-thu-suc-bai-7-18",
+    "topicName": "Thử sức — Tạo trang web với HTML & CSS (Bài 7–18)",
+    "chapterName": "Chủ đề 4: Giải quyết vấn đề với sự trợ giúp của máy tính",
+    "difficulty": "VanDung",
+    "content": "Cho đoạn mã HTML và CSS sau:\n<head><style> div {font-size: 60px;}\n.danhsach {color: red; text-decoration: underline;}\n#hocsinh {color: gray; font-size: 40px;} </style></head>\n<body><div id=\"hocsinh\">\n<div class=\"danhsach\">Danh sách học sinh</div></div></body>\nKhi thực hiện đoạn mã trên, dòng chữ \"Danh sách học sinh\" sẽ được hiển thị trên trình duyệt web theo định dạng nào sau đây?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Chữ màu đỏ, có gạch dưới và cỡ chữ 60 pixel"
+      },
+      {
+        "id": "B",
+        "content": "Chữ màu xám, không gạch dưới và cỡ chữ 40 pixel"
+      },
+      {
+        "id": "C",
+        "content": "Chữ màu xám, có gạch dưới và cỡ chữ 60 pixel"
+      },
+      {
+        "id": "D",
+        "content": "Chữ màu đỏ, không gạch dưới và cỡ chữ 40 pixel"
+      }
+    ],
+    "correctAnswer": "A",
+    "hints": {
+      "level1_concept": "Dòng chữ nằm trong thẻ div con có class=\"danhsach\" (nằm trong thẻ div cha có id=\"hocsinh\"): quy tắc của chính phần tử (class danhsach) thắng thuộc tính kế thừa từ phần tử cha; thuộc tính nào lớp danhsach không định dạng thì kế thừa từ thẻ div cha.",
+      "level2_formula": "Xét riêng từng thuộc tính: màu chữ, gạch dưới, cỡ chữ — mỗi thuộc tính do bộ chọn nào quyết định đối với thẻ div con?",
+      "level3_steps": "Thẻ div con có bộ chọn riêng của nó (.danhsach) — vậy màu chữ lấy theo lớp của nó hay theo màu xám kế thừa từ thẻ cha?"
+    },
+    "explanation": "Đáp án A. Thẻ div con có class danhsach nên màu đỏ và có gạch dưới theo quy tắc của chính nó (thắng màu xám kế thừa từ thẻ cha); cỡ chữ 60px kế thừa từ bộ chọn div vì lớp danhsach không định cỡ chữ.",
+    "sourceDocTitle": "Đề chính thức TN THPT 2026 — Lần 2 — Mã đề 0501 — Phần I Câu 17"
+  },
+  {
+    "id": "Q-TIN-TS26-L2-MC-18",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-thu-suc-lap-trinh",
+    "topicName": "Thử sức — Lập trình Python/C++ (lớp 10/11)",
+    "chapterName": "Ôn tập lớp 10/11: Lập trình cơ bản",
+    "difficulty": "VanDung",
+    "content": "Lựa chọn ngôn ngữ lập trình Python hoặc C++ để tìm hiểu đoạn chương trình sau:\nPython:\nA = [3, 5, 6, 1, 4, 2]\nB = [5, 1, 2]\nm, n, S, j = 6, 3, 0, 0\nfor i in range(m):\n    if j < n and A[i] == B[j]:\n        S = S + i * j\n        j = j + 1\nC++:\nint A[] = {3, 5, 6, 1, 4, 2};\nint B[] = {5, 1, 2};\nint m = 6, n = 3, S = 0, j = 0;\nfor (int i = 0; i < m; i++)\n    if (j < n && A[i] == B[j]) {\n        S = S + i * j;\n        j = j + 1;\n    }\nSau khi thực hiện đoạn chương trình trên, biến S có giá trị nào sau đây?",
+    "options": [
+      {
+        "id": "A",
+        "content": "13"
+      },
+      {
+        "id": "B",
+        "content": "10"
+      },
+      {
+        "id": "C",
+        "content": "3"
+      },
+      {
+        "id": "D",
+        "content": "0"
+      }
+    ],
+    "correctAnswer": "A",
+    "hints": {
+      "level1_concept": "Vòng lặp duyệt A theo i; mỗi khi A[i] bằng B[j] (phần tử đang chờ khớp) thì cộng i*j vào S và tăng j lên 1 để chờ phần tử tiếp theo của B.",
+      "level2_formula": "Lần theo từng giá trị i, ghi lại j và S mỗi khi điều kiện đúng.",
+      "level3_steps": "Phần tử nào của A khớp với B[0], B[1], B[2] — và tại các vị trí i nào?"
+    },
+    "explanation": "Đáp án A. Đã chạy kiểm chứng bằng Python: i=1 (A[1]=5=B[0]): S=0, j=1; i=3 (A[3]=1=B[1]): S=3, j=2; i=5 (A[5]=2=B[2]): S=13, j=3.",
+    "sourceDocTitle": "Đề chính thức TN THPT 2026 — Lần 2 — Mã đề 0501 — Phần I Câu 18"
+  },
+  {
+    "id": "Q-TIN-TS26-L2-MC-19",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-thu-suc-csdl",
+    "topicName": "Thử sức — Cơ sở dữ liệu (lớp 11, ngoài SGK 12)",
+    "chapterName": "Ôn tập lớp 11: Hệ cơ sở dữ liệu",
+    "difficulty": "VanDung",
+    "content": "Phương án nào sau đây không nêu đúng một ràng buộc dữ liệu của bảng trong cơ sở dữ liệu quan hệ?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Bộ giá trị của hai bản ghi bất kì không được trùng nhau hoàn toàn"
+      },
+      {
+        "id": "B",
+        "content": "Ô dữ liệu tại trường khóa của một bản ghi bất kì có thể để trống"
+      },
+      {
+        "id": "C",
+        "content": "Không có bất kì ô dữ liệu nào của bảng chứa nhiều hơn một giá trị"
+      },
+      {
+        "id": "D",
+        "content": "Dữ liệu của một trường phải thỏa mãn một điều kiện xác định"
+      }
+    ],
+    "correctAnswer": "B",
+    "hints": {
+      "level1_concept": "Các ràng buộc của bảng quan hệ: mỗi bản ghi là duy nhất (không trùng nhau hoàn toàn), mỗi ô chỉ chứa một giá trị, dữ liệu của trường phải thỏa mãn điều kiện xác định; riêng ô dữ liệu tại trường khóa không được để trống.",
+      "level2_formula": "Nhớ lại các ràng buộc toàn vẹn của bảng: ràng buộc nào cấm để trống ở trường khóa?",
+      "level3_steps": "Trường khóa có được để trống không?"
+    },
+    "explanation": "Đáp án B. Ô dữ liệu tại trường khóa không được để trống — đó là ràng buộc toàn vẹn thực thể; ba phương án còn lại đều là ràng buộc đúng của bảng quan hệ.",
+    "sourceDocTitle": "Đề chính thức TN THPT 2026 — Lần 2 — Mã đề 0501 — Phần I Câu 19"
+  },
+  {
+    "id": "Q-TIN-TS26-L2-MC-20",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-thu-suc-bai-7-18",
+    "topicName": "Thử sức — Tạo trang web với HTML & CSS (Bài 7–18)",
+    "chapterName": "Chủ đề 4: Giải quyết vấn đề với sự trợ giúp của máy tính",
+    "difficulty": "ThongHieu",
+    "content": "Khi tạo biểu mẫu trong HTML, khai báo nào sau đây được dùng để tạo ra một điều khiển nhập dữ liệu kí tự trên nhiều dòng?",
+    "options": [
+      {
+        "id": "A",
+        "content": "<input type=\"text\">"
+      },
+      {
+        "id": "B",
+        "content": "<textarea name=\"text\"></textarea>"
+      },
+      {
+        "id": "C",
+        "content": "<label for=\"text\"></label>"
+      },
+      {
+        "id": "D",
+        "content": "<select name=\"text\"></select>"
+      }
+    ],
+    "correctAnswer": "B",
+    "hints": {
+      "level1_concept": "Điều khiển nhập dữ liệu kí tự trên nhiều dòng là <textarea>; <input type=\"text\"> chỉ nhập một dòng, <label> là nhãn, <select> là danh sách chọn.",
+      "level2_formula": "Phân biệt công dụng của bốn thẻ: thẻ nào tạo ô nhập nhiều dòng?",
+      "level3_steps": "Ô nhập một dòng là input type text — vậy ô nhập nhiều dòng là thẻ nào?"
+    },
+    "explanation": "Đáp án B. <textarea> tạo điều khiển nhập dữ liệu kí tự trên nhiều dòng; <input type=\"text\"> chỉ nhập một dòng, <label> là nhãn, <select> là danh sách chọn.",
+    "sourceDocTitle": "Đề chính thức TN THPT 2026 — Lần 2 — Mã đề 0501 — Phần I Câu 20"
+  },
+  {
+    "id": "Q-TIN-TS26-L2-MC-21",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-thu-suc-bai-19-21",
+    "topicName": "Thử sức — Hướng nghiệp với tin học (Bài 19–21)",
+    "chapterName": "Chủ đề 5: Hướng nghiệp với tin học",
+    "difficulty": "ThongHieu",
+    "content": "Nghề nào sau đây thuộc nhóm nghề Quản trị trong ngành Công nghệ thông tin?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Kĩ sư an toàn thông tin"
+      },
+      {
+        "id": "B",
+        "content": "Kĩ thuật viên công nghệ thông tin"
+      },
+      {
+        "id": "C",
+        "content": "Sửa chữa và bảo trì máy tính"
+      },
+      {
+        "id": "D",
+        "content": "Bảo mật hệ thống thông tin"
+      }
+    ],
+    "correctAnswer": "D",
+    "hints": {
+      "level1_concept": "Nhóm nghề Quản trị trong ngành CNTT gồm quản trị mạng, quản trị cơ sở dữ liệu, bảo mật hệ thống thông tin, quản trị hệ thống; sửa chữa và bảo trì máy tính thuộc nhóm nghề dịch vụ.",
+      "level2_formula": "Nhớ lại cách phân nhóm nghề CNTT: nghề nào làm công tác quản trị, bảo mật hệ thống?",
+      "level3_steps": "Nghề nào gắn với việc quản trị và bảo vệ hệ thống thông tin?"
+    },
+    "explanation": "Đáp án D. Bảo mật hệ thống thông tin thuộc nhóm nghề Quản trị; sửa chữa và bảo trì máy tính thuộc nhóm nghề dịch vụ.",
+    "sourceDocTitle": "Đề chính thức TN THPT 2026 — Lần 2 — Mã đề 0501 — Phần I Câu 21"
+  },
+  {
+    "id": "Q-TIN-TS26-L2-MC-22",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-thu-suc-bai-19-21",
+    "topicName": "Thử sức — Hướng nghiệp với tin học (Bài 19–21)",
+    "chapterName": "Chủ đề 5: Hướng nghiệp với tin học",
+    "difficulty": "ThongHieu",
+    "content": "Phương án nào sau đây nêu đúng một công việc của nhóm nghề Thiết kế và lập trình?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Kiểm thử chương trình"
+      },
+      {
+        "id": "B",
+        "content": "Lập kế hoạch dự án"
+      },
+      {
+        "id": "C",
+        "content": "Lắp đặt mạng máy tính"
+      },
+      {
+        "id": "D",
+        "content": "Phân tích số liệu"
+      }
+    ],
+    "correctAnswer": "A",
+    "hints": {
+      "level1_concept": "Nhóm nghề Thiết kế và lập trình gồm thiết kế, lập trình, kiểm thử chương trình; lập kế hoạch dự án là việc quản lí dự án, lắp đặt mạng là việc của quản trị mạng, phân tích số liệu là việc của khoa học dữ liệu.",
+      "level2_formula": "Gắn mỗi công việc với đúng nhóm nghề.",
+      "level3_steps": "Công việc nào gắn trực tiếp với việc tạo ra chương trình?"
+    },
+    "explanation": "Đáp án A. Kiểm thử chương trình là công việc của nhóm nghề Thiết kế và lập trình; lập kế hoạch dự án, lắp đặt mạng, phân tích số liệu thuộc các nhóm nghề khác.",
+    "sourceDocTitle": "Đề chính thức TN THPT 2026 — Lần 2 — Mã đề 0501 — Phần I Câu 22"
+  },
+  {
+    "id": "Q-TIN-TS26-L2-MC-23",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-thu-suc-bai-19-21",
+    "topicName": "Thử sức — Hướng nghiệp với tin học (Bài 19–21)",
+    "chapterName": "Chủ đề 5: Hướng nghiệp với tin học",
+    "difficulty": "ThongHieu",
+    "content": "Người làm nghề nào sau đây cần phải thực hiện được công việc: Lắp đặt và cấu hình cho các thiết bị như bộ định tuyến, tường lửa, bộ chuyển mạch?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Quản trị cơ sở dữ liệu"
+      },
+      {
+        "id": "B",
+        "content": "Quản trị mạng máy tính"
+      },
+      {
+        "id": "C",
+        "content": "Thiết kế đồ họa máy tính"
+      },
+      {
+        "id": "D",
+        "content": "Thiết kế và lập trình"
+      }
+    ],
+    "correctAnswer": "B",
+    "hints": {
+      "level1_concept": "Lắp đặt và cấu hình bộ định tuyến (Router), tường lửa, bộ chuyển mạch (Switch) là công việc của người quản trị mạng máy tính.",
+      "level2_formula": "Các thiết bị nêu trong đề (Router, tường lửa, Switch) thuộc về lĩnh vực nào?",
+      "level3_steps": "Ai là người lắp đặt và cấu hình các thiết bị mạng?"
+    },
+    "explanation": "Đáp án B. Lắp đặt và cấu hình Router, tường lửa, Switch là công việc của người quản trị mạng máy tính.",
+    "sourceDocTitle": "Đề chính thức TN THPT 2026 — Lần 2 — Mã đề 0501 — Phần I Câu 23"
+  },
+  {
+    "id": "Q-TIN-TS26-L2-MC-24",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-thu-suc-bai-19-21",
+    "topicName": "Thử sức — Hướng nghiệp với tin học (Bài 19–21)",
+    "chapterName": "Chủ đề 5: Hướng nghiệp với tin học",
+    "difficulty": "ThongHieu",
+    "content": "Phương án nào sau đây chỉ ra một công việc của người làm nghề Bảo mật hệ thống thông tin?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Phát hiện và ngăn chặn truy cập trái phép vào hệ thống"
+      },
+      {
+        "id": "B",
+        "content": "Sửa chữa và thay thế các linh kiện bị hỏng của máy tính"
+      },
+      {
+        "id": "C",
+        "content": "Thiết kế và lắp đặt hệ thống mạng máy tính"
+      },
+      {
+        "id": "D",
+        "content": "Cài đặt và cập nhật hệ quản trị cơ sở dữ liệu"
+      }
+    ],
+    "correctAnswer": "A",
+    "hints": {
+      "level1_concept": "Người làm nghề Bảo mật hệ thống thông tin phát hiện và ngăn chặn truy cập trái phép vào hệ thống; sửa chữa linh kiện là việc của kĩ thuật viên, lắp đặt mạng là việc của quản trị mạng, cài đặt hệ quản trị là việc của quản trị cơ sở dữ liệu.",
+      "level2_formula": "Gắn mỗi công việc với đúng nghề.",
+      "level3_steps": "Công việc nào gắn trực tiếp với việc bảo vệ hệ thống khỏi truy cập trái phép?"
+    },
+    "explanation": "Đáp án A. Phát hiện và ngăn chặn truy cập trái phép là công việc của người làm nghề Bảo mật hệ thống thông tin.",
+    "sourceDocTitle": "Đề chính thức TN THPT 2026 — Lần 2 — Mã đề 0501 — Phần I Câu 24"
+  },
+  {
+    "id": "Q-TIN-TS26-L2-TF-01",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-thu-suc-bai-7-18",
+    "topicName": "Thử sức — Tạo trang web với HTML & CSS (Bài 7–18)",
+    "chapterName": "Chủ đề 4: Giải quyết vấn đề với sự trợ giúp của máy tính",
+    "difficulty": "VanDung",
+    "type": "true_false",
+    "content": "Một học sinh xây dựng một trang web theo dõi hoạt động thể thao của cá nhân. Trang này có đoạn mã HTML và CSS sau:\n1 <head> <style>\n2 table, th, td {border: 2px solid black;}\n3 th {background-color: yellow;}\n4 ul {color: green;} </style> </head>\n5 <body> <ul> <li>Bóng đá</li>\n6 <li>Bóng rổ</li> </ul>\n7 <table> <tr><th>Môn tập</th><th>Giờ tập</th></tr>\n8 <tr><td>Bóng đá</td><td>17:00</td></tr> </table></body>\nCó một số nhận xét sau về đoạn mã trên:",
+    "options": [
+      {
+        "id": "A",
+        "content": "Ý a"
+      },
+      {
+        "id": "B",
+        "content": "Ý b"
+      },
+      {
+        "id": "C",
+        "content": "Ý c"
+      },
+      {
+        "id": "D",
+        "content": "Ý d"
+      }
+    ],
+    "correctAnswer": "A",
+    "tfItems": [
+      {
+        "id": "a",
+        "content": "Đoạn mã CSS trên có chứa các định dạng được áp dụng cho phần tử table.",
+        "correctAnswer": true
+      },
+      {
+        "id": "b",
+        "content": "Danh sách được tạo bởi đoạn mã HTML nêu trên là danh sách có thứ tự.",
+        "correctAnswer": false
+      },
+      {
+        "id": "c",
+        "content": "Các bộ chọn ở Dòng 2 được áp dụng để định dạng các ô tiêu đề th và ô dữ liệu td có nền màu vàng.",
+        "correctAnswer": false
+      },
+      {
+        "id": "d",
+        "content": "Nếu chèn bộ chọn li {color: red;} vào ngay trước Dòng 4 thì sau khi thực hiện đoạn mã trên, hai mục \"Bóng rổ\" và \"Bóng đá\" được hiển thị trên trình duyệt web với chữ màu xanh lá.",
+        "correctAnswer": false
+      }
+    ],
+    "hints": {
+      "level1_concept": "Bộ chọn table, th, td áp dụng cho cả ba phần tử; <ul> tạo danh sách không thứ tự, <ol> mới tạo danh sách có thứ tự; Dòng 2 chỉ định dạng viền (border), nền vàng của th nằm ở Dòng 3; quy tắc của chính phần tử li thắng màu kế thừa từ ul.",
+      "level2_formula": "Đọc kĩ từng dòng mã theo số dòng trong đề: Dòng 2 định dạng gì, Dòng 3 định dạng gì, và danh sách dùng thẻ nào?",
+      "level3_steps": "Dòng 2 có nhắc đến màu nền không? Nếu thêm li {color: red;} thì màu chữ của các mục lấy theo quy tắc của li hay theo màu xanh lá kế thừa từ ul?"
+    },
+    "explanation": "Đáp án chính thức: a) Đúng, b) Sai, c) Sai, d) Sai. a) Đúng: Dòng 2 có bộ chọn table, th, td nên CSS có định dạng áp dụng cho table. b) Sai: danh sách dùng thẻ <ul> là danh sách không thứ tự. c) Sai: Dòng 2 chỉ định dạng viền (border: 2px solid black), nền vàng của th nằm ở Dòng 3. d) Sai: li {color: red;} là quy tắc của chính phần tử li nên thắng màu xanh lá kế thừa từ ul — hai mục sẽ hiện màu đỏ, không phải xanh lá.",
+    "sourceDocTitle": "Đề chính thức TN THPT 2026 — Lần 2 — Mã đề 0501 — Phần II Câu 1 (Câu 25 trong bảng đáp án Bộ)"
+  },
+  {
+    "id": "Q-TIN-TS26-L2-TF-02",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-thu-suc-bai-3",
+    "topicName": "Thử sức — Thiết bị mạng thông dụng (Bài 3)",
+    "chapterName": "Chủ đề 2: Mạng máy tính và Internet",
+    "difficulty": "VanDung",
+    "type": "true_false",
+    "content": "Một doanh nghiệp muốn xây dựng một mạng LAN đơn giản để các máy tính trong mạng truy cập được Internet, trong đó các máy tính để bàn chỉ có chức năng kết nối mạng có dây. Một kĩ sư quản trị mạng đã tư vấn cho doanh nghiệp một mạng máy tính có dạng như sơ đồ sau:\nSơ đồ mạng 2 tầng: Internet nối với Modem, Modem nối với Router; Router nối trực tiếp với Access Point, Switch 1 và Switch 2. Tầng 1: Access Point nối với 2 máy tính xách tay (kết nối không dây); Switch 1 nối với 2 máy tính để bàn và Máy in 1. Tầng 2: Switch 2 nối với 2 máy tính để bàn và Máy in 2.\nCó một số ý kiến về sơ đồ trên như sau:",
+    "options": [
+      {
+        "id": "A",
+        "content": "Ý a"
+      },
+      {
+        "id": "B",
+        "content": "Ý b"
+      },
+      {
+        "id": "C",
+        "content": "Ý c"
+      },
+      {
+        "id": "D",
+        "content": "Ý d"
+      }
+    ],
+    "correctAnswer": "A",
+    "tfItems": [
+      {
+        "id": "a",
+        "content": "Tất cả các máy tính trong mạng kết nối trực tiếp với Access Point.",
+        "correctAnswer": false
+      },
+      {
+        "id": "b",
+        "content": "Khi có một yêu cầu truy cập từ một máy tính để bàn tại Tầng 2 đến một trang web, các gói tin sẽ đi theo trình tự: Máy tính để bàn, Switch 2, Switch 1, Router, Modem, Internet và ngược lại.",
+        "correctAnswer": false
+      },
+      {
+        "id": "c",
+        "content": "Các máy tính xách tay có thể sử dụng Máy in 1 hoặc Máy in 2 để in tài liệu.",
+        "correctAnswer": true
+      },
+      {
+        "id": "d",
+        "content": "Trong phạm vi Tầng 2: Khi tất cả các cổng mạng của Switch 2 đã được sử dụng, để bổ sung 4 máy tính để bàn và bảo đảm tất cả các thiết bị đều được kết nối mạng, cần lắp đặt thêm một Switch có 5 cổng và kết nối với Switch 2.",
+        "correctAnswer": false
+      }
+    ],
+    "hints": {
+      "level1_concept": "Trong sơ đồ mạng, các thiết bị nối trực tiếp với nhau mới trao đổi gói tin trực tiếp; các thiết bị trong cùng mạng LAN dùng chung được máy in; khi mở rộng mạng thì số cổng của Switch mới phải đủ cho số máy thêm vào cộng với một cổng nối lên Switch cũ.",
+      "level2_formula": "Lần theo từng đường nối trong sơ đồ: máy tính để bàn nối với thiết bị nào, Switch 2 nối thẳng với thiết bị nào, và các máy in có dùng chung được không?",
+      "level3_steps": "Gói tin từ máy tính ở Tầng 2 đi ra Internet có đi qua Switch 1 không? Muốn thêm 4 máy thì Switch mới cần mấy cổng?"
+    },
+    "explanation": "Đáp án chính thức: a) Sai, b) Sai, c) Đúng, d) Sai. a) Sai: chỉ 2 máy tính xách tay nối với Access Point, các máy để bàn nối qua Switch 1 và Switch 2. b) Sai: Switch 2 nối trực tiếp với Router (không qua Switch 1) nên trình tự đúng là Máy tính để bàn, Switch 2, Router, Modem, Internet. c) Đúng: cùng mạng LAN nên máy tính xách tay dùng chung được Máy in 1 hoặc Máy in 2. d) Sai: khi tất cả các cổng của Switch 2 đã được sử dụng thì không còn cổng trống để nối thêm Switch mới vào Switch 2; muốn lắp thêm Switch thì phải giải phóng một cổng trên Switch 2 trước (chuyển một thiết bị sang Switch mới), khi đó Switch mới cần tới 6 cổng (4 máy mới + 1 thiết bị chuyển sang + 1 cổng nối lên Switch 2) chứ không phải 5.",
+    "sourceDocTitle": "Đề chính thức TN THPT 2026 — Lần 2 — Mã đề 0501 — Phần II Câu 2 (Câu 26 trong bảng đáp án Bộ)",
+    "images": [
+      {
+        "src": "/images/thu-suc/lan2-tf-c2-so-do-mang-2-tang.png",
+        "alt": "Sơ đồ mạng LAN 2 tầng: Internet - Modem - Router - Access Point, Switch 1, Switch 2"
+      }
+    ]
+  },
+  {
+    "id": "Q-TIN-TS26-L2-TF-05",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-thu-suc-csdl",
+    "topicName": "Thử sức — Cơ sở dữ liệu (lớp 11, ngoài SGK 12)",
+    "chapterName": "Ôn tập lớp 11: Hệ cơ sở dữ liệu",
+    "difficulty": "VanDung",
+    "type": "true_false",
+    "content": "Chủ của một trang trại chăn nuôi xây dựng một hệ thống theo dõi sức khỏe vật nuôi. Hệ thống sử dụng một số cảm biến gắn với từng vật nuôi để thu nhận thông tin như thân nhiệt, nhịp tim, vận động. Hệ thống này có cơ sở dữ liệu gồm các bảng sau:\n• LOAI_CB(maLCB, tenLCB) lưu mã loại cảm biến, tên loại cảm biến (ví dụ: Nhiệt độ, Âm thanh, Chuyển động); Mỗi loại cảm biến có một mã duy nhất.\n• CAM_BIEN(maCB, tenCB, maLCB, trangThai, maVN) lưu mã cảm biến, tên cảm biến, mã loại cảm biến, trạng thái, mã vật nuôi; Mỗi cảm biến có một mã duy nhất; Trạng thái có giá trị là 1 hoặc 0 tương ứng biểu thị cảm biến đang hoạt động hoặc không hoạt động.\n• VAT_NUOI(maVN, tenVN) lưu mã vật nuôi, tên vật nuôi; Mỗi vật nuôi có một mã duy nhất.\n• DU_LIEU(maCB, thoiDiem, giaTri) lưu mã cảm biến, thời điểm ghi nhận, giá trị ghi nhận tại thời điểm đó; Cứ mỗi giờ, cảm biến ghi nhận giá trị một lần.\nCó một số nhận xét sau về việc sử dụng phần mềm để tạo và khai thác cơ sở dữ liệu trên:",
+    "options": [
+      {
+        "id": "A",
+        "content": "Ý a"
+      },
+      {
+        "id": "B",
+        "content": "Ý b"
+      },
+      {
+        "id": "C",
+        "content": "Ý c"
+      },
+      {
+        "id": "D",
+        "content": "Ý d"
+      }
+    ],
+    "correctAnswer": "A",
+    "tfItems": [
+      {
+        "id": "a",
+        "content": "Trong bảng VAT_NUOI, sau khi thiết lập trường maVN làm khóa chính thì có thể bỏ trống trường này khi nhập dữ liệu cho bảng.",
+        "correctAnswer": false
+      },
+      {
+        "id": "b",
+        "content": "Cần thiết lập hai trường maVN và maCB làm khóa chính của bảng CAM_BIEN.",
+        "correctAnswer": false
+      },
+      {
+        "id": "c",
+        "content": "Sau khi thiết lập liên kết bảo đảm toàn vẹn dữ liệu giữa bảng CAM_BIEN và DU_LIEU, không thể xóa một bản ghi của bảng CAM_BIEN nếu giá trị của trường maCB của bản ghi này có trong bảng DU_LIEU.",
+        "correctAnswer": true
+      },
+      {
+        "id": "d",
+        "content": "Để đưa ra thông tin gồm danh sách tên vật nuôi, tên của các cảm biến thuộc loại cảm biến Nhiệt độ và hiện đang không hoạt động, cần thực hiện truy vấn với các thành phần sau:\n• Các trường và bảng được chọn: VAT_NUOI.tenVN, CAM_BIEN.tenCB.\n• Các cặp bảng được liên kết qua khóa tương ứng: VAT_NUOI và CAM_BIEN qua maVN.\n• Điều kiện truy vấn: CAM_BIEN.trangThai = 0 và LOAI_CB.tenLCB = \"Nhiệt độ\".",
+        "correctAnswer": false
+      }
+    ],
+    "hints": {
+      "level1_concept": "Trường khóa chính không được để trống. Khóa chính của bảng là trường (hoặc nhóm trường) xác định duy nhất mỗi bản ghi — cảm biến đã có mã duy nhất maCB nên chỉ cần maCB. Liên kết toàn vẹn dữ liệu ngăn xóa bản ghi đang được tham chiếu. Truy vấn dùng trường của bảng nào thì phải liên kết đủ bảng đó.",
+      "level2_formula": "Với ý b), bảng CAM_BIEN đã có trường nào xác định duy nhất mỗi cảm biến? Với ý d), điều kiện dùng LOAI_CB.tenLCB thì truy vấn có cần liên kết bảng LOAI_CB không?",
+      "level3_steps": "Trường maCB có đủ để xác định duy nhất mỗi cảm biến không? Muốn lọc theo tên loại cảm biến thì có cần nối thêm bảng LOAI_CB không?"
+    },
+    "explanation": "Đáp án chính thức: a) Sai, b) Sai, c) Đúng, d) Sai. a) Sai: trường khóa chính không được để trống. b) Sai: mỗi cảm biến đã có mã duy nhất maCB nên chỉ cần thiết lập maCB làm khóa chính; maVN chỉ là khóa ngoài tham chiếu sang VAT_NUOI. c) Đúng: liên kết toàn vẹn dữ liệu ngăn không cho xóa bản ghi CAM_BIEN khi maCB của nó còn xuất hiện trong bảng DU_LIEU. d) Sai: điều kiện dùng LOAI_CB.tenLCB nhưng các thành phần liệt kê không có liên kết giữa CAM_BIEN và LOAI_CB qua maLCB nên truy vấn chưa đủ.",
+    "sourceDocTitle": "Đề chính thức TN THPT 2026 — Lần 2 — Mã đề 0501 — Phần II Câu 5, Tin học ứng dụng (Câu 29 trong bảng đáp án Bộ)"
+  },
+  {
+    "id": "Q-TIN-TS26-L2-TF-06",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-thu-suc-thud",
+    "topicName": "Thử sức — Tin học ứng dụng (Bài 22–28)",
+    "chapterName": "Phần riêng: Tin học ứng dụng",
+    "difficulty": "VanDung",
+    "type": "true_false",
+    "content": "Một học sinh sử dụng phần mềm tạo trang web để xây dựng một website chia sẻ quá trình tự học đàn ghi-ta của cá nhân. Website gồm ba trang: Trang chủ, Video luyện tập, Gợi ý và có thanh điều hướng chứa các mục dẫn đến các trang đó. Trang Video luyện tập chứa các video được nhúng từ YouTube mà học sinh đã tải lên trước đó. Trang Gợi ý có biểu mẫu để người dùng điền thông tin bài hát muốn đề xuất. Để tiết kiệm thời gian dàn dựng bố cục, học sinh này sử dụng một mẫu có sẵn. Có một số ý kiến về việc tạo website này như sau:",
+    "options": [
+      {
+        "id": "A",
+        "content": "Ý a"
+      },
+      {
+        "id": "B",
+        "content": "Ý b"
+      },
+      {
+        "id": "C",
+        "content": "Ý c"
+      },
+      {
+        "id": "D",
+        "content": "Ý d"
+      }
+    ],
+    "correctAnswer": "A",
+    "tfItems": [
+      {
+        "id": "a",
+        "content": "Sau khi áp dụng mẫu có sẵn thì có thể thay đổi nội dung, màu sắc, phông chữ cho văn bản trên mẫu theo sở thích cá nhân.",
+        "correctAnswer": true
+      },
+      {
+        "id": "b",
+        "content": "Muốn website hiển thị đầy đủ trên cả máy tính và điện thoại, cần thiết kế hai phiên bản khác nhau của website cho hai loại thiết bị này.",
+        "correctAnswer": false
+      },
+      {
+        "id": "c",
+        "content": "Việc thay đổi vị trí các mục trên thanh điều hướng đã nêu chỉ làm thay đổi bố cục thanh điều hướng của website mà không làm thay đổi đường dẫn hay nội dung trang web tương ứng.",
+        "correctAnswer": true
+      },
+      {
+        "id": "d",
+        "content": "Khi được nhúng vào trang Video luyện tập, các video của bạn đó trên YouTube sẽ được tự động tải xuống và lưu trữ trên máy chủ của website để hiển thị trên trang web.",
+        "correctAnswer": false
+      }
+    ],
+    "hints": {
+      "level1_concept": "Mẫu web có sẵn cho phép tùy chỉnh nội dung, màu sắc, phông chữ. Thiết kế đáp ứng (responsive) cho phép một website hiển thị tốt trên cả máy tính và điện thoại mà không cần hai phiên bản riêng. Video nhúng từ YouTube chỉ hiển thị qua liên kết nhúng, không tải về máy chủ của website.",
+      "level2_formula": "Xét từng ý: mẫu có sẵn có cho sửa nội dung không, một website có hiển thị tốt trên cả hai loại thiết bị không, đổi vị trí mục điều hướng có đổi đường dẫn không, video nhúng có được tải về máy chủ không?",
+      "level3_steps": "Nhúng video YouTube có nghĩa là video được tải về máy chủ của mình hay chỉ hiển thị qua khung nhúng?"
+    },
+    "explanation": "Đáp án chính thức: a) Đúng, b) Sai, c) Đúng, d) Sai. a) Đúng: mẫu có sẵn vẫn cho phép thay đổi nội dung, màu sắc, phông chữ theo sở thích. b) Sai: thiết kế đáp ứng giúp một website hiển thị đầy đủ trên cả máy tính và điện thoại, không cần thiết kế hai phiên bản riêng. c) Đúng: thay đổi vị trí các mục trên thanh điều hướng chỉ đổi bố cục thanh điều hướng, đường dẫn và nội dung trang tương ứng không đổi. d) Sai: video nhúng từ YouTube chỉ hiển thị qua liên kết nhúng, không tự động tải xuống và lưu trữ trên máy chủ của website.",
+    "sourceDocTitle": "Đề chính thức TN THPT 2026 — Lần 2 — Mã đề 0501 — Phần II Câu 6, Tin học ứng dụng (Câu 30 trong bảng đáp án Bộ)"
   },
   ...ENGLISH_12_QUESTIONS
 ];
