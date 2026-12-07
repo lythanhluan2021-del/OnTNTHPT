@@ -13,6 +13,7 @@ import {
   Sparkles,
   AlertCircle,
   HelpCircle,
+  Info,
   Clock,
   ChevronDown,
   Layers,
@@ -58,6 +59,10 @@ export const PythonIde: React.FC<PythonIdeProps> = ({
   const [stderr, setStderr] = useState<string>("");
   const [errorAdvice, setErrorAdvice] = useState<string | null>(null);
   const [executionTime, setExecutionTime] = useState<number | null>(null);
+  // Đã chạy ít nhất 1 lần trong phiên mở IDE này (07/12/2026, việc 11):
+  // phân biệt "chưa chạy" với "chạy xong nhưng không in gì" (mã nguồn gốc
+  // của đề không có lệnh print) để hiện ghi chú đúng thay vì màn hình trống.
+  const [hasRun, setHasRun] = useState<boolean>(false);
   const [runnerStatus, setRunnerStatus] = useState<PyodideStatus>("idle");
   const [statusMessage, setStatusMessage] = useState<string>("");
   const [copied, setCopied] = useState<boolean>(false);
@@ -100,6 +105,13 @@ export const PythonIde: React.FC<PythonIdeProps> = ({
 
   // Cập nhật khi props thay đổi từ bên ngoài
   useEffect(() => {
+    // Nạp mã nguồn mới thì kết quả chạy cũ không còn đúng nữa — dọn sạch
+    // terminal để học sinh không nhầm output của câu trước với câu này.
+    setHasRun(false);
+    setStdout("");
+    setStderr("");
+    setErrorAdvice(null);
+    setExecutionTime(null);
     if (initialCode !== undefined) {
       setCode(initialCode);
     }
@@ -221,6 +233,7 @@ export const PythonIde: React.FC<PythonIdeProps> = ({
       setStderr(result.stderr);
       setErrorAdvice(result.errorAdvice || null);
       setExecutionTime(result.executionTimeMs);
+      setHasRun(true);
 
       if (result.success) {
         soundManager.playCorrect();
@@ -589,6 +602,7 @@ export const PythonIde: React.FC<PythonIdeProps> = ({
                     setStdout("");
                     setStderr("");
                     setErrorAdvice(null);
+                    setHasRun(false);
                   }}
                   className="text-[10px] text-slate-400 hover:text-slate-200"
                 >
@@ -604,12 +618,32 @@ export const PythonIde: React.FC<PythonIdeProps> = ({
             className="flex-1 p-3 font-mono text-xs sm:text-sm overflow-auto space-y-2 select-text"
           >
             {/* Khi chưa chạy lần nào */}
-            {!stdout && !stderr && runnerStatus !== "running" && (
+            {!hasRun && !stdout && !stderr && runnerStatus !== "running" && (
               <div className="text-slate-500 italic text-xs py-8 text-center space-y-2">
                 <Sparkles className="w-6 h-6 mx-auto text-slate-600 opacity-60" />
                 <p>Nhấn nút &ldquo;Chạy code&rdquo; (hoặc phím tắt Ctrl + Enter) để thực thi chương trình.</p>
                 <p className="text-[11px] text-slate-600">
                   Kết quả in ra từ print() hoặc thông báo lỗi sẽ xuất hiện tại đây.
+                </p>
+              </div>
+            )}
+
+            {/* Chạy xong nhưng không in gì: mã nguồn gốc của đề không có
+                lệnh print() (07/12/2026, việc 11) — ghi rõ thay vì để màn
+                hình trống khiến học sinh tưởng chương trình lỗi. */}
+            {hasRun && !stdout && !stderr && runnerStatus !== "running" && (
+              <div className="p-3 rounded bg-slate-800/60 border border-slate-700/80 text-slate-300 text-xs leading-relaxed space-y-1.5">
+                <p className="font-bold text-slate-200 flex items-center gap-1.5">
+                  <Info className="w-3.5 h-3.5 text-blue-400 shrink-0" />
+                  <span>Chương trình chạy thành công nhưng không in gì ra màn hình.</span>
+                </p>
+                <p>
+                  Mã nguồn gốc của đề không có lệnh{" "}
+                  <code className="text-emerald-300 font-mono">print()</code> nên không có gì
+                  để hiển thị. Hãy thử thêm{" "}
+                  <code className="text-emerald-300 font-mono">print(...)</code> vào cuối chương
+                  trình để xem giá trị của biến (ví dụ:{" "}
+                  <code className="text-emerald-300 font-mono">print(T)</code>).
                 </p>
               </div>
             )}

@@ -35,6 +35,10 @@ export function PaperExamPrintModal({
   const questions = currentVariant.questions;
   const mcQuestions = questions.filter((q) => q.part === "mc" || q.type === "multiple_choice" || (q.options && q.options.length > 0));
   const tfQuestions = questions.filter((q) => q.part === "tf" || q.type === "true_false" || (q.statements && q.statements.length > 0) || (q.tfItems && q.tfItems.length > 0));
+  // PHẦN III — trả lời ngắn (07/12/2026, việc 12b): trước đây modal chỉ in
+  // Phần I + II nên đề có Phần III (vd Vật lí tuần 13: 6 câu SA) bị mất
+  // hẳn 1,5 điểm khi in. Câu SA có part === "sa" hoặc type short_answer.
+  const saQuestions = questions.filter((q) => q.part === "sa" || q.type === "short_answer");
 
   const handlePrint = () => {
     soundManager.playClick();
@@ -238,6 +242,30 @@ export function PaperExamPrintModal({
                 </div>
               )}
 
+              {/* PHẦN III — TRẢ LỜI NGẮN (07/12/2026, việc 12b) */}
+              {saQuestions.length > 0 && (
+                <div className="space-y-4 pt-4 border-t border-black/30">
+                  <div className="border-b border-black/40 pb-1">
+                    <p className="font-bold text-xs uppercase">
+                      PHẦN III. Câu trắc nghiệm trả lời ngắn. Thí sinh trả lời từ câu 1 đến câu {saQuestions.length}. Mỗi câu trả lời đúng được 0,25 điểm.
+                    </p>
+                  </div>
+
+                  <div className="space-y-4 text-xs">
+                    {saQuestions.map((q, idx) => (
+                      <div key={q.id || idx} className="space-y-1.5 break-inside-avoid">
+                        <p className="font-bold">
+                          Câu {idx + 1}. <span className="font-normal">{q.content}</span>
+                        </p>
+                        <p className="pl-4 font-sans">
+                          Trả lời: ..........................................................................................
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
               {/* Footer đề thi */}
               <div className="text-center pt-8 font-sans font-bold text-xs space-y-1 border-t border-black/40">
                 <p>--- HẾT ---</p>
@@ -263,7 +291,7 @@ export function PaperExamPrintModal({
               {mcQuestions.length > 0 && (
                 <div className="space-y-2">
                   <h4 className="font-bold text-xs uppercase text-slate-800 bg-slate-100 p-1.5 border border-slate-300">
-                    PHẦN I: TRẮC NGHIỆM NHIỀU PHƯƠNG ÁN LỰA CHỌN (Mỗi câu đúng được {(6.0 / mcQuestions.length).toFixed(2)} điểm)
+                    PHẦN I: TRẮC NGHIỆM NHIỀU PHƯƠNG ÁN LỰA CHỌN (Mỗi câu đúng được 0.25 điểm — thang Bộ GD&amp;ĐT)
                   </h4>
                   <div className="grid grid-cols-6 sm:grid-cols-8 gap-2 text-center text-xs">
                     {mcQuestions.map((q, idx) => (
@@ -301,6 +329,23 @@ export function PaperExamPrintModal({
                             );
                           })}
                         </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {/* Đáp án Phần III — TRẢ LỜI NGẮN (07/12/2026, việc 12b) */}
+              {saQuestions.length > 0 && (
+                <div className="space-y-2 pt-2">
+                  <h4 className="font-bold text-xs uppercase text-slate-800 bg-slate-100 p-1.5 border border-slate-300">
+                    PHẦN III: TRẢ LỜI NGẮN (Mỗi câu đúng được 0.25 điểm)
+                  </h4>
+                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs">
+                    {saQuestions.map((q, idx) => (
+                      <div key={q.id || idx} className="border border-slate-300 p-1.5 rounded bg-slate-50">
+                        <span className="text-[10px] text-slate-500 block font-semibold">Câu {idx + 1}</span>
+                        <span className="font-black text-sm text-blue-800">{q.shortAnswer ?? q.correctAnswer ?? "—"}</span>
                       </div>
                     ))}
                   </div>

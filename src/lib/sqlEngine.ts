@@ -29,8 +29,12 @@ export function sanitizeSqlQuery(sql: string): string {
  */
 export function initSqlDatabase(dataset: SqlDataset): { success: boolean; error?: string } {
   try {
-    // Reset database
-    alasql("CREATE DATABASE IF NOT EXISTS school_db; USE school_db;");
+    // Reset database — XÓA rồi tạo lại thay vì CREATE IF NOT EXISTS:
+    // alasql 4.19 lỗi "Database already exists" khi gọi CREATE DATABASE
+    // IF NOT EXISTS lần 2 trong cùng phiên (đã kiểm chứng 07/12/2026),
+    // khiến đổi dataset trong SQL Studio không nạp được bảng mới (câu lệnh
+    // chạy trên CSDL cũ rồi báo "Table does not exist").
+    alasql("DROP DATABASE IF EXISTS school_db; CREATE DATABASE school_db; USE school_db;");
     
     // Chạy câu lệnh tạo bảng và nạp dữ liệu ban đầu
     const statements = dataset.initSql

@@ -17,6 +17,8 @@ import {
 } from "@/types";
 import { ExamDefinition, ExamSubmission, ProctorUnlockRequest } from "@/types/examManagement";
 import { WEEKLY_PLAN, getAllWeeklyPlans, getWeeklyPlanById } from "@/data/weeklyPlan";
+import { INITIAL_QUESTIONS } from "@/data/sampleBank";
+import { calculateTrueFalseItemScore } from "@/data/mockExamGenerator";
 import { GoogleDriveStorage } from "./googleDriveStorage";
 import { getTopicDisplayName, getTopicChapter } from "@/lib/topicMap";
 
@@ -226,6 +228,26 @@ export function getUserAccountType(student: Partial<User>): "official" | "free" 
   }
   return "official";
 }
+
+// Bản đồ tra cứu nhanh câu hỏi theo id để tính điểm ước tính theo thang Bộ
+// (07/12/2026, việc 12a): chỉ cần loại câu hỏi + đáp án đúng từng ý Đ/S.
+// Xây lười 1 lần cho mỗi instance (bank tĩnh theo bản deploy) để không dựng
+// lại Map ~2.700 câu hỏi mỗi lần tính điểm cho 1 học sinh.
+const QUESTION_SCORE_MAP: Map<
+  string,
+  { type: string | undefined; tfItems?: { id: string; correctAnswer: boolean }[] }
+> = new Map(
+  INITIAL_QUESTIONS.map((q) => [
+    q.id,
+    {
+      type: q.type,
+      tfItems: q.tfItems?.map((item) => ({
+        id: item.id,
+        correctAnswer: item.correctAnswer,
+      })),
+    },
+  ])
+);
 
 export class StorageAdapter {
   static getDeletedUserIdentifiers(): Set<string> {
@@ -832,6 +854,35 @@ export class StorageAdapter {
       } catch (err) {
         console.warn("[StorageAdapter] Lỗi dọn attempts khi xóa user:", err);
       }
+
+      // Dọn sạch các bài nộp thi trực tuyến (thpt:submissions) của user này
+      // (07/12/2026, việc 12c): trước đây deleteUser chỉ dọn attempts nên
+      // bài thi của học sinh đã xóa vẫn còn trong Redis + file
+      // submissions.json — mồ côi, vẫn hiện trong bảng điểm thi. Khớp theo
+      // studentId hoặc username như matchStudentAttempt (không khớp theo
+      // tên để tránh xóa nhầm bài của người trùng tên). Submissions không
+      // đồng bộ lên Drive nên chỉ cần dọn Redis + file local/temp như
+      // resetStudentSubmission.
+      try {
+        const allSubmissions = await this.getSubmissions();
+        const cleanedSubmissions = allSubmissions.filter(
+          (s) =>
+            s.studentId !== targetUser.id &&
+            s.studentId.toLowerCase() !== targetUser.username.toLowerCase()
+        );
+        if (cleanedSubmissions.length !== allSubmissions.length) {
+          globalForStorage.ontnSubmissionsCache = cleanedSubmissions;
+          if (redis) {
+            await redis.set("thpt:submissions", cleanedSubmissions);
+          }
+          safeWriteJson(TMP_DB_DIR, path.join(TMP_DB_DIR, "submissions.json"), cleanedSubmissions);
+          if (!IS_SERVERLESS) {
+            safeWriteJson(LOCAL_DB_DIR, path.join(LOCAL_DB_DIR, "submissions.json"), cleanedSubmissions);
+          }
+        }
+      } catch (err) {
+        console.warn("[StorageAdapter] Lỗi dọn submissions khi xóa user:", err);
+      }
     }
 
     return true;
@@ -1109,6 +1160,51 @@ export class StorageAdapter {
   // =================== AGGREGATIONS & PROGRESS ===================
 
   /**
+   * Điểm THPT ước tính theo thang Bộ (07/12/2026, việc 12a) — HÀM DÙNG CHUNG
+   * cho bảng tiến độ học sinh và điểm theo tuần.
+   *
+   * Công thức cũ (sai): tỉ lệ đúng phẳng × 10 — mọi câu hỏi tính bằng nhau
+   * nên học sinh chỉ làm trắc nghiệm nhiều lựa chọn vẫn được 10.0đ, dù
+   * Phần I thi thật chỉ tối đa 6.0đ; câu Đúng/Sai chỉ tính 0đ khi sai 1 ý
+   * dù thang Bộ cho 0.1–0.5đ từng phần.
+   *
+   * Công thức mới: cộng điểm theo trọng số Bộ của từng câu đã làm rồi quy
+   * về thang 10 — (điểm đạt được / điểm tối đa) × 10:
+   * - Trắc nghiệm nhiều lựa chọn: tối đa 0.25đ (đúng được 0.25đ).
+   * - Đúng/Sai: tối đa 1.0đ, tính điểm từng phần theo thang Bộ qua
+   *   calculateTrueFalseItemScore (4 ý: 1→0.1, 2→0.25, 3→0.5, 4→1.0;
+   *   5–6 ý: theo tỉ lệ); attempt cũ không lưu đáp án từng ý thì dự phòng
+   *   theo isCorrect (đúng hết 1.0đ, sai 0đ).
+   * - Trả lời ngắn: tối đa 0.25đ (đúng được 0.25đ).
+   * - Câu không còn trong bank (đã xóa khi rà soát) hoặc môn chưa có trong
+   *   bank Tin (vd Tiếng Anh): tính như trắc nghiệm 0.25đ — đúng với thang
+   *   thi thật của Tiếng Anh (40 câu × 0.25đ) và Vật lí Phần III (0.25đ).
+   */
+  static computeWeightedThptScore(attempts: StudentAttempt[]): number {
+    let earned = 0;
+    let max = 0;
+    for (const a of attempts) {
+      const q = QUESTION_SCORE_MAP.get(a.questionId);
+      if (q?.type === "true_false" && q.tfItems && q.tfItems.length > 0) {
+        max += 1.0;
+        if (a.selectedTF) {
+          let correctItems = 0;
+          for (const item of q.tfItems) {
+            if (a.selectedTF[item.id] === item.correctAnswer) correctItems++;
+          }
+          earned += calculateTrueFalseItemScore(correctItems, q.tfItems.length);
+        } else {
+          earned += a.isCorrect ? 1.0 : 0;
+        }
+      } else {
+        max += 0.25;
+        earned += a.isCorrect ? 0.25 : 0;
+      }
+    }
+    return max > 0 ? Number(((earned / max) * 10).toFixed(1)) : 0;
+  }
+
+  /**
    * Tính bảng tổng hợp tiến độ từng học sinh từ dữ liệu đã nạp sẵn.
    * Tách riêng để dashboard chỉ đọc users + attempts 1 lần rồi dùng chung
    * cho cả bảng học sinh lẫn tổng quan (trước đây mỗi lần poll đọc 3 lần).
@@ -1142,11 +1238,10 @@ export class StorageAdapter {
           ? Math.round((correctAnswers / totalQuestionsAttempted) * 100)
           : 0;
 
-      // Tính điểm THPT ước tính trên thang điểm 10
-      const estimatedScore =
-        totalQuestionsAttempted > 0
-          ? Number(((correctAnswers / totalQuestionsAttempted) * 10).toFixed(1))
-          : 0;
+      // Tính điểm THPT ước tính trên thang điểm 10 — theo trọng số Bộ
+      // (MC 0.25đ, Đ/S 1.0đ có điểm từng phần, trả lời ngắn 0.25đ),
+      // không dùng tỉ lệ đúng phẳng × 10 như trước (xem computeWeightedThptScore).
+      const estimatedScore = StorageAdapter.computeWeightedThptScore(studentAttempts);
 
       const totalTimeMinutes = Math.round(
         studentAttempts.reduce((sum, a) => sum + (a.timeSpentSeconds || 0), 0) / 60
@@ -1456,10 +1551,8 @@ export class StorageAdapter {
       const correctAnswers = weekAttempts.filter((a) => a.isCorrect).length;
       const accuracyRate =
         questionsAttempted > 0 ? Math.round((correctAnswers / questionsAttempted) * 100) : 0;
-      const score =
-        questionsAttempted > 0
-          ? Number(((correctAnswers / questionsAttempted) * 10).toFixed(1))
-          : 0;
+      // Điểm tuần theo trọng số Bộ (xem computeWeightedThptScore).
+      const score = StorageAdapter.computeWeightedThptScore(weekAttempts);
       const timeSpentMinutes = Math.round(
         weekAttempts.reduce((sum, a) => sum + (a.timeSpentSeconds || 0), 0) / 60
       );
@@ -1555,10 +1648,8 @@ export class StorageAdapter {
         const wAttempts = studentAttempts.filter((a) => w.topicIds.includes(a.topicId));
         const questionsAttempted = wAttempts.length;
         const correctAnswers = wAttempts.filter((a) => a.isCorrect).length;
-        const score =
-          questionsAttempted > 0
-            ? Number(((correctAnswers / questionsAttempted) * 10).toFixed(1))
-            : 0;
+        // Điểm tuần theo trọng số Bộ (xem computeWeightedThptScore).
+        const score = StorageAdapter.computeWeightedThptScore(wAttempts);
 
         let status: "HoanThanh" | "DangLam" | "ChuaThamGia" = "ChuaThamGia";
         if (questionsAttempted === 0) {

@@ -652,6 +652,216 @@ GROUP BY MATHANG.TenMH
 ORDER BY TongDoanhThu DESC`
       }
     ]
+  },
+
+  // 6. Quản lý Học sinh — dataset riêng cho đề thi thử 2025 (07/12/2026, việc 11).
+  // Bảng HọcSinh trong Bộ 20 đề thi thử TN THPT 2025 — Đề 6 — Phần II Câu 2.
+  // Lưu ý: tên bảng/cột trong đề có dấu tiếng Việt (HọcSinh, MãSố, Tuổi,
+  // GiớiTính) nên câu lệnh phải đặt tên trong ngoặc vuông [ ] thì alasql
+  // mới phân tích được (đã kiểm chứng bằng chạy thật: truy vấn trả về 6 dòng,
+  // sắp xếp giảm dần theo tuổi 19, 18, 17, 16, 15, 14).
+  {
+    id: "db-hoc-sinh-thi-thu",
+    name: "🎓 Quản lý Học sinh (Đề thi thử 2025)",
+    icon: "GraduationCap",
+    description: "Bảng HọcSinh trong đề thi thử TN THPT 2025 (Đề 6, Bộ 20) — dùng để chạy câu lệnh SELECT với điều kiện tuổi và giới tính.",
+    tables: [
+      {
+        name: "HọcSinh",
+        description: "Bảng học sinh trong đề thi thử: mã số, họ tên, tuổi, giới tính",
+        columns: [
+          { name: "MãSố", type: "VARCHAR(10)", isPrimary: true, description: "Mã số học sinh (Khóa chính)" },
+          { name: "HọTên", type: "VARCHAR(50)", description: "Họ và tên học sinh" },
+          { name: "Tuổi", type: "INT", description: "Tuổi của học sinh" },
+          { name: "GiớiTính", type: "VARCHAR(10)", description: "Giới tính: 'Nam' hoặc 'Nữ'" }
+        ],
+        sampleData: [
+          { "MãSố": "HS01", "HọTên": "Nguyễn Văn An", "Tuổi": 16, "GiớiTính": "Nam" },
+          { "MãSố": "HS02", "HọTên": "Trần Thị Bình", "Tuổi": 17, "GiớiTính": "Nữ" },
+          { "MãSố": "HS03", "HọTên": "Lê Hoàng Cường", "Tuổi": 14, "GiớiTính": "Nam" },
+          { "MãSố": "HS04", "HọTên": "Phạm Thúy Dung", "Tuổi": 18, "GiớiTính": "Nữ" },
+          { "MãSố": "HS05", "HọTên": "Đỗ Quốc Đạt", "Tuổi": 15, "GiớiTính": "Nam" },
+          { "MãSố": "HS06", "HọTên": "Vũ Thu Hằng", "Tuổi": 19, "GiớiTính": "Nữ" },
+          { "MãSố": "HS07", "HọTên": "Hoàng Minh Đức", "Tuổi": 18, "GiớiTính": "Nam" },
+          { "MãSố": "HS08", "HọTên": "Đặng Ngọc Lan", "Tuổi": 14, "GiớiTính": "Nữ" }
+        ]
+      }
+    ],
+    initSql: `
+DROP TABLE IF EXISTS [HọcSinh];
+
+CREATE TABLE [HọcSinh] (
+  [MãSố] STRING PRIMARY KEY,
+  [HọTên] STRING,
+  [Tuổi] INT,
+  [GiớiTính] STRING
+);
+
+INSERT INTO [HọcSinh] VALUES
+  ('HS01', 'Nguyễn Văn An', 16, 'Nam'),
+  ('HS02', 'Trần Thị Bình', 17, 'Nữ'),
+  ('HS03', 'Lê Hoàng Cường', 14, 'Nam'),
+  ('HS04', 'Phạm Thúy Dung', 18, 'Nữ'),
+  ('HS05', 'Đỗ Quốc Đạt', 15, 'Nam'),
+  ('HS06', 'Vũ Thu Hằng', 19, 'Nữ'),
+  ('HS07', 'Hoàng Minh Đức', 18, 'Nam'),
+  ('HS08', 'Đặng Ngọc Lan', 14, 'Nữ');
+`,
+    sampleQueries: [
+      {
+        name: "🎯 Đề thi Câu 2 (TF): Học sinh tuổi 15–17 hoặc là nữ, xếp theo tuổi giảm dần",
+        description: "Câu lệnh gốc trong đề (tên có dấu đặt trong ngoặc vuông để chạy được): chọn tất cả các cột, lọc tuổi từ 15 đến dưới 18 hoặc là nữ, sắp xếp giảm dần theo tuổi.",
+        targetQuestionId: "Q-TIN-TS25-B20-D06-TF-02",
+        query: `SELECT * FROM [HọcSinh] WHERE ([Tuổi] >= 15 AND [Tuổi] < 18) OR [GiớiTính] = "Nữ" ORDER BY [Tuổi] DESC`
+      },
+      {
+        name: "👩 Danh sách nữ sinh trong bảng",
+        description: "Lọc riêng các bạn nữ để đối chiếu với ý d) của câu hỏi (tất cả nữ sinh đều có trong kết quả).",
+        query: `SELECT [MãSố], [HọTên], [Tuổi] FROM [HọcSinh] WHERE [GiớiTính] = 'Nữ' ORDER BY [Tuổi] DESC`
+      }
+    ]
+  },
+
+  // 7. Quản lý Đăng ký Khóa học Đại học — dataset riêng cho đề thi thử 2025
+  // (07/12/2026, việc 11). 3 bảng SINHVIEN – KHOAHOC – DANGKY trong Bộ 10 đề
+  // thi thử TN THPT 2025 — Đề 5 — Phần II Câu 2 và Đề 6 — Phần II Câu 1
+  // (cùng một câu lệnh INNER JOIN, lọc điểm trên 7; đã kiểm chứng bằng chạy
+  // thật: truy vấn trả về 6 dòng; điểm đúng 7.0 bị loại vì điều kiện là > 7).
+  {
+    id: "db-dang-ky-khoa-hoc",
+    name: "🎓 Quản lý Đăng ký Khóa học Đại học",
+    icon: "GraduationCap",
+    description: "3 bảng SINHVIEN – KHOAHOC – DANGKY trong đề thi thử TN THPT 2025 (Đề 5 Bộ 10, Đề 6 Bộ 10) — dùng để chạy câu lệnh INNER JOIN lọc điểm trên 7.",
+    tables: [
+      {
+        name: "SINHVIEN",
+        description: "Bảng sinh viên: mã sinh viên, họ tên, giới tính, ngày sinh",
+        columns: [
+          { name: "MaSV", type: "VARCHAR(10)", isPrimary: true, description: "Mã sinh viên (Khóa chính)" },
+          { name: "HoTen", type: "VARCHAR(50)", description: "Họ và tên sinh viên" },
+          { name: "GioiTinh", type: "VARCHAR(10)", description: "Giới tính" },
+          { name: "NgaySinh", type: "DATE", description: "Ngày sinh" }
+        ],
+        sampleData: [
+          { MaSV: "SV01", HoTen: "Nguyễn Văn An", GioiTinh: "Nam", NgaySinh: "2008-03-15" },
+          { MaSV: "SV02", HoTen: "Trần Thị Bình", GioiTinh: "Nữ", NgaySinh: "2008-07-22" },
+          { MaSV: "SV03", HoTen: "Lê Hoàng Cường", GioiTinh: "Nam", NgaySinh: "2008-01-10" },
+          { MaSV: "SV04", HoTen: "Phạm Thúy Dung", GioiTinh: "Nữ", NgaySinh: "2008-11-05" },
+          { MaSV: "SV05", HoTen: "Đỗ Quốc Đạt", GioiTinh: "Nam", NgaySinh: "2008-09-18" },
+          { MaSV: "SV06", HoTen: "Vũ Thu Hằng", GioiTinh: "Nữ", NgaySinh: "2008-05-30" }
+        ]
+      },
+      {
+        name: "KHOAHOC",
+        description: "Bảng khóa học: mã khóa học, tên khóa học, ngày bắt đầu, ngày kết thúc",
+        columns: [
+          { name: "MaKH", type: "VARCHAR(10)", isPrimary: true, description: "Mã khóa học (Khóa chính)" },
+          { name: "TenKH", type: "VARCHAR(100)", description: "Tên khóa học" },
+          { name: "NgayBD", type: "DATE", description: "Ngày bắt đầu" },
+          { name: "NgayKT", type: "DATE", description: "Ngày kết thúc" }
+        ],
+        sampleData: [
+          { MaKH: "KH01", TenKH: "Tin học đại cương", NgayBD: "2026-09-01", NgayKT: "2026-12-15" },
+          { MaKH: "KH02", TenKH: "Cơ sở dữ liệu", NgayBD: "2026-09-01", NgayKT: "2026-12-20" },
+          { MaKH: "KH03", TenKH: "Lập trình Python", NgayBD: "2026-10-01", NgayKT: "2027-01-15" },
+          { MaKH: "KH04", TenKH: "Mạng máy tính", NgayBD: "2026-09-15", NgayKT: "2026-12-30" }
+        ]
+      },
+      {
+        name: "DANGKY",
+        description: "Bảng đăng ký (liên kết nhiều-nhiều): mã khóa học, mã sinh viên, điểm số",
+        columns: [
+          { name: "MaKH", type: "VARCHAR(10)", isPrimary: true, isForeign: true, refTable: "KHOAHOC", refColumn: "MaKH", description: "Mã khóa học (Khóa chính cùng MaSV)" },
+          { name: "MaSV", type: "VARCHAR(10)", isPrimary: true, isForeign: true, refTable: "SINHVIEN", refColumn: "MaSV", description: "Mã sinh viên (Khóa chính cùng MaKH)" },
+          { name: "Diem", type: "FLOAT", description: "Điểm số của sinh viên trong khóa học" }
+        ],
+        sampleData: [
+          { MaKH: "KH01", MaSV: "SV01", Diem: 8.5 },
+          { MaKH: "KH01", MaSV: "SV02", Diem: 9.0 },
+          { MaKH: "KH02", MaSV: "SV01", Diem: 6.5 },
+          { MaKH: "KH02", MaSV: "SV03", Diem: 7.5 },
+          { MaKH: "KH03", MaSV: "SV02", Diem: 8.0 },
+          { MaKH: "KH03", MaSV: "SV04", Diem: 5.5 },
+          { MaKH: "KH04", MaSV: "SV05", Diem: 9.5 },
+          { MaKH: "KH04", MaSV: "SV06", Diem: 7.0 },
+          { MaKH: "KH02", MaSV: "SV06", Diem: 8.5 },
+          { MaKH: "KH03", MaSV: "SV05", Diem: 6.0 }
+        ]
+      }
+    ],
+    initSql: `
+DROP TABLE IF EXISTS DANGKY;
+DROP TABLE IF EXISTS SINHVIEN;
+DROP TABLE IF EXISTS KHOAHOC;
+
+CREATE TABLE SINHVIEN (
+  MaSV STRING PRIMARY KEY,
+  HoTen STRING,
+  GioiTinh STRING,
+  NgaySinh DATE
+);
+
+INSERT INTO SINHVIEN VALUES
+  ('SV01', 'Nguyễn Văn An', 'Nam', '2008-03-15'),
+  ('SV02', 'Trần Thị Bình', 'Nữ', '2008-07-22'),
+  ('SV03', 'Lê Hoàng Cường', 'Nam', '2008-01-10'),
+  ('SV04', 'Phạm Thúy Dung', 'Nữ', '2008-11-05'),
+  ('SV05', 'Đỗ Quốc Đạt', 'Nam', '2008-09-18'),
+  ('SV06', 'Vũ Thu Hằng', 'Nữ', '2008-05-30');
+
+CREATE TABLE KHOAHOC (
+  MaKH STRING PRIMARY KEY,
+  TenKH STRING,
+  NgayBD DATE,
+  NgayKT DATE
+);
+
+INSERT INTO KHOAHOC VALUES
+  ('KH01', 'Tin học đại cương', '2026-09-01', '2026-12-15'),
+  ('KH02', 'Cơ sở dữ liệu', '2026-09-01', '2026-12-20'),
+  ('KH03', 'Lập trình Python', '2026-10-01', '2027-01-15'),
+  ('KH04', 'Mạng máy tính', '2026-09-15', '2026-12-30');
+
+CREATE TABLE DANGKY (
+  MaKH STRING,
+  MaSV STRING,
+  Diem FLOAT,
+  PRIMARY KEY (MaKH, MaSV)
+);
+
+INSERT INTO DANGKY VALUES
+  ('KH01', 'SV01', 8.5),
+  ('KH01', 'SV02', 9.0),
+  ('KH02', 'SV01', 6.5),
+  ('KH02', 'SV03', 7.5),
+  ('KH03', 'SV02', 8.0),
+  ('KH03', 'SV04', 5.5),
+  ('KH04', 'SV05', 9.5),
+  ('KH04', 'SV06', 7.0),
+  ('KH02', 'SV06', 8.5),
+  ('KH03', 'SV05', 6.0);
+`,
+    sampleQueries: [
+      {
+        name: "🎯 Đề thi Câu 2/1 (TF): Sinh viên có điểm trên 7 (INNER JOIN 3 bảng)",
+        description: "Câu lệnh gốc trong đề: nối SINHVIEN – DANGKY – KHOAHOC, lọc Diem > 7, liệt kê họ tên sinh viên và tên khóa học.",
+        targetQuestionId: "Q-TIN-TS25-B10-D05-TF-02",
+        query: `SELECT SINHVIEN.HoTen, KHOAHOC.TenKH
+FROM SINHVIEN
+INNER JOIN DANGKY ON SINHVIEN.MaSV = DANGKY.MaSV
+INNER JOIN KHOAHOC ON DANGKY.MaKH = KHOAHOC.MaKH
+WHERE DANGKY.Diem > 7`
+      },
+      {
+        name: "📋 Tất cả lượt đăng ký kèm điểm",
+        description: "Liệt kê toàn bộ bảng đăng ký để đối chiếu: điểm đúng 7.0 bị loại vì điều kiện là lớn hơn 7.",
+        query: `SELECT SINHVIEN.HoTen, KHOAHOC.TenKH, DANGKY.Diem
+FROM SINHVIEN
+INNER JOIN DANGKY ON SINHVIEN.MaSV = DANGKY.MaSV
+INNER JOIN KHOAHOC ON DANGKY.MaKH = KHOAHOC.MaKH
+ORDER BY DANGKY.Diem DESC`
+      }
+    ]
   }
 ];
 
@@ -728,6 +938,39 @@ SELECT HoTen, 'Điểm Hóa cao' AS NhanXet FROM DiemTHPT WHERE DiemHoa >= 8.5`
     runnableQuery: `SELECT NGUOIDOC.HoTen, MUONTRA.MaSach, MUONTRA.NgayMuon
 FROM NGUOIDOC
 INNER JOIN MUONTRA ON NGUOIDOC.SoTheTV = MUONTRA.SoTheTV`
+  },
+  // Việc (11) 07/12/2026 — dataset riêng cho 3 câu thi thử 2025 (trước đây
+  // chỉ trích được câu lệnh nhưng không chạy được vì CSDL mẫu thiếu bảng).
+  // D06-TF-02: câu lệnh gốc trong đề dùng tên có dấu (HọcSinh, MãSố, Tuổi,
+  // GiớiTính) nên runnableQuery đặt tên trong [ ] để alasql chạy được.
+  "Q-TIN-TS25-B20-D06-TF-02": {
+    questionId: "Q-TIN-TS25-B20-D06-TF-02",
+    datasetId: "db-hoc-sinh-thi-thu",
+    title: "Câu 2 (TF): Truy vấn bảng HọcSinh — tên có dấu đặt trong [ ] để SQL Studio chạy được",
+    questionNumber: 2,
+    runnableQuery: `SELECT * FROM [HọcSinh] WHERE ([Tuổi] >= 15 AND [Tuổi] < 18) OR [GiớiTính] = "Nữ" ORDER BY [Tuổi] DESC`
+  },
+  "Q-TIN-TS25-B10-D05-TF-02": {
+    questionId: "Q-TIN-TS25-B10-D05-TF-02",
+    datasetId: "db-dang-ky-khoa-hoc",
+    title: "Câu 2 (TF): Liệt kê sinh viên có điểm trên 7 (INNER JOIN 3 bảng)",
+    questionNumber: 2,
+    runnableQuery: `SELECT SINHVIEN.HoTen, KHOAHOC.TenKH
+FROM SINHVIEN
+INNER JOIN DANGKY ON SINHVIEN.MaSV = DANGKY.MaSV
+INNER JOIN KHOAHOC ON DANGKY.MaKH = KHOAHOC.MaKH
+WHERE DANGKY.Diem > 7`
+  },
+  "Q-TIN-TS25-B10-D06-TF-01": {
+    questionId: "Q-TIN-TS25-B10-D06-TF-01",
+    datasetId: "db-dang-ky-khoa-hoc",
+    title: "Câu 1 (TF): Liệt kê sinh viên có điểm trên 7 (INNER JOIN 3 bảng)",
+    questionNumber: 1,
+    runnableQuery: `SELECT SINHVIEN.HoTen, KHOAHOC.TenKH
+FROM SINHVIEN
+INNER JOIN DANGKY ON SINHVIEN.MaSV = DANGKY.MaSV
+INNER JOIN KHOAHOC ON DANGKY.MaKH = KHOAHOC.MaKH
+WHERE DANGKY.Diem > 7`
   }
 };
 

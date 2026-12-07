@@ -489,7 +489,7 @@ export const INITIAL_SUBJECTS: Subject[] = [
         "chapter": "Chủ đề 2: Giới từ, Cụm từ cố định & Dạng bài đục lỗ (Tuần 6 – 8)",
         "totalQuestions": 10,
         "mcCount": 10,
-        "hasTheory": true
+        "hasTheory": false
       },
       {
         "id": "anh-tuan-08-duc-lo-tong-hop-1",
@@ -498,7 +498,7 @@ export const INITIAL_SUBJECTS: Subject[] = [
         "chapter": "Chủ đề 2: Giới từ, Cụm từ cố định & Dạng bài đục lỗ (Tuần 6 – 8)",
         "totalQuestions": 12,
         "mcCount": 12,
-        "hasTheory": true
+        "hasTheory": false
       },
       {
         "id": "anh-tuan-09-luong-tu-lien-tu",
@@ -534,7 +534,7 @@ export const INITIAL_SUBJECTS: Subject[] = [
         "chapter": "Chủ đề 3: Dạng bài đục lỗ 2 (Form tờ rơi) (Tuần 9 – 12)",
         "totalQuestions": 12,
         "mcCount": 12,
-        "hasTheory": true
+        "hasTheory": false
       },
       {
         "id": "anh-tuan-13-cau-truc-cau",
@@ -543,7 +543,7 @@ export const INITIAL_SUBJECTS: Subject[] = [
         "chapter": "Chủ đề 4: Cấu trúc câu & Kỹ năng sắp xếp văn bản (Tuần 13 – 20)",
         "totalQuestions": 10,
         "mcCount": 10,
-        "hasTheory": true
+        "hasTheory": false
       },
       {
         "id": "anh-tuan-14-phan-tu",
@@ -552,7 +552,7 @@ export const INITIAL_SUBJECTS: Subject[] = [
         "chapter": "Chủ đề 4: Cấu trúc câu & Kỹ năng sắp xếp văn bản (Tuần 13 – 20)",
         "totalQuestions": 10,
         "mcCount": 10,
-        "hasTheory": true
+        "hasTheory": false
       },
       {
         "id": "anh-tuan-15-sap-xep-hoi-thoai",
@@ -561,7 +561,7 @@ export const INITIAL_SUBJECTS: Subject[] = [
         "chapter": "Chủ đề 4: Cấu trúc câu & Kỹ năng sắp xếp văn bản (Tuần 13 – 20)",
         "totalQuestions": 10,
         "mcCount": 10,
-        "hasTheory": true
+        "hasTheory": false
       },
       {
         "id": "anh-tuan-16-on-tap-tong-hop-hk1",
@@ -579,7 +579,7 @@ export const INITIAL_SUBJECTS: Subject[] = [
         "chapter": "Chủ đề 4: Cấu trúc câu & Kỹ năng sắp xếp văn bản (Tuần 13 – 20)",
         "totalQuestions": 10,
         "mcCount": 10,
-        "hasTheory": true
+        "hasTheory": false
       },
       {
         "id": "anh-tuan-19-sap-xep-doan-van",
@@ -588,7 +588,7 @@ export const INITIAL_SUBJECTS: Subject[] = [
         "chapter": "Chủ đề 4: Cấu trúc câu & Kỹ năng sắp xếp văn bản (Tuần 13 – 20)",
         "totalQuestions": 10,
         "mcCount": 10,
-        "hasTheory": true
+        "hasTheory": false
       },
       {
         "id": "anh-tuan-20-on-tap-sap-xep-cau",
@@ -597,7 +597,7 @@ export const INITIAL_SUBJECTS: Subject[] = [
         "chapter": "Chủ đề 4: Cấu trúc câu & Kỹ năng sắp xếp văn bản (Tuần 13 – 20)",
         "totalQuestions": 15,
         "mcCount": 15,
-        "hasTheory": true
+        "hasTheory": false
       },
       {
         "id": "anh-tuan-21-doc-hieu-thong-tin-chi-tiet",
@@ -606,7 +606,7 @@ export const INITIAL_SUBJECTS: Subject[] = [
         "chapter": "Chủ đề 5: Kỹ năng Đọc hiểu văn bản (Tuần 21 – 27)",
         "totalQuestions": 10,
         "mcCount": 10,
-        "hasTheory": true
+        "hasTheory": false
       },
       {
         "id": "anh-tuan-22-doc-hieu-dung-sai",
@@ -615,7 +615,7 @@ export const INITIAL_SUBJECTS: Subject[] = [
         "chapter": "Chủ đề 5: Kỹ năng Đọc hiểu văn bản (Tuần 21 – 27)",
         "totalQuestions": 10,
         "mcCount": 10,
-        "hasTheory": true
+        "hasTheory": false
       },
       {
         "id": "anh-tuan-23-on-tap-doc-hieu-1",
@@ -624,7 +624,7 @@ export const INITIAL_SUBJECTS: Subject[] = [
         "chapter": "Chủ đề 5: Kỹ năng Đọc hiểu văn bản (Tuần 21 – 27)",
         "totalQuestions": 12,
         "mcCount": 12,
-        "hasTheory": true
+        "hasTheory": false
       },
       {
         "id": "anh-tuan-24-doc-hieu-paraphrase",
@@ -633,7 +633,7 @@ export const INITIAL_SUBJECTS: Subject[] = [
         "chapter": "Chủ đề 5: Kỹ năng Đọc hiểu văn bản (Tuần 21 – 27)",
         "totalQuestions": 10,
         "mcCount": 10,
-        "hasTheory": true
+        "hasTheory": false
       },
       {
         "id": "anh-tuan-25-doc-hieu-y-chinh",
@@ -642,7 +642,7 @@ export const INITIAL_SUBJECTS: Subject[] = [
         "chapter": "Chủ đề 5: Kỹ năng Đọc hiểu văn bản (Tuần 21 – 27)",
         "totalQuestions": 10,
         "mcCount": 10,
-        "hasTheory": true
+        "hasTheory": false
       },
       {
         "id": "anh-tuan-26-doc-hieu-dong-trai-nghia-suy-luan",
@@ -651,7 +651,7 @@ export const INITIAL_SUBJECTS: Subject[] = [
         "chapter": "Chủ đề 5: Kỹ năng Đọc hiểu văn bản (Tuần 21 – 27)",
         "totalQuestions": 10,
         "mcCount": 10,
-        "hasTheory": true
+        "hasTheory": false
       },
       {
         "id": "anh-tuan-27-on-tap-doc-hieu-2",
@@ -660,7 +660,7 @@ export const INITIAL_SUBJECTS: Subject[] = [
         "chapter": "Chủ đề 5: Kỹ năng Đọc hiểu văn bản (Tuần 21 – 27)",
         "totalQuestions": 12,
         "mcCount": 12,
-        "hasTheory": true
+        "hasTheory": false
       },
       {
         "id": "anh-tuan-28-mock-test-1",
@@ -669,7 +669,7 @@ export const INITIAL_SUBJECTS: Subject[] = [
         "chapter": "Chủ đề 6: Luyện giải đề thi thử tốt nghiệp THPT (Tuần 28 – 35)",
         "totalQuestions": 40,
         "mcCount": 40,
-        "hasTheory": true
+        "hasTheory": false
       },
       {
         "id": "anh-tuan-29-mock-test-2",
@@ -678,7 +678,7 @@ export const INITIAL_SUBJECTS: Subject[] = [
         "chapter": "Chủ đề 6: Luyện giải đề thi thử tốt nghiệp THPT (Tuần 28 – 35)",
         "totalQuestions": 40,
         "mcCount": 40,
-        "hasTheory": true
+        "hasTheory": false
       },
       {
         "id": "anh-tuan-30-mock-test-3",
@@ -687,7 +687,7 @@ export const INITIAL_SUBJECTS: Subject[] = [
         "chapter": "Chủ đề 6: Luyện giải đề thi thử tốt nghiệp THPT (Tuần 28 – 35)",
         "totalQuestions": 40,
         "mcCount": 40,
-        "hasTheory": true
+        "hasTheory": false
       },
       {
         "id": "anh-tuan-31-mock-test-4",
@@ -696,7 +696,7 @@ export const INITIAL_SUBJECTS: Subject[] = [
         "chapter": "Chủ đề 6: Luyện giải đề thi thử tốt nghiệp THPT (Tuần 28 – 35)",
         "totalQuestions": 40,
         "mcCount": 40,
-        "hasTheory": true
+        "hasTheory": false
       },
       {
         "id": "anh-tuan-32-mock-test-5",
@@ -705,7 +705,7 @@ export const INITIAL_SUBJECTS: Subject[] = [
         "chapter": "Chủ đề 6: Luyện giải đề thi thử tốt nghiệp THPT (Tuần 28 – 35)",
         "totalQuestions": 40,
         "mcCount": 40,
-        "hasTheory": true
+        "hasTheory": false
       },
       {
         "id": "anh-tuan-33-mock-test-6",
@@ -714,7 +714,7 @@ export const INITIAL_SUBJECTS: Subject[] = [
         "chapter": "Chủ đề 6: Luyện giải đề thi thử tốt nghiệp THPT (Tuần 28 – 35)",
         "totalQuestions": 40,
         "mcCount": 40,
-        "hasTheory": true
+        "hasTheory": false
       },
       {
         "id": "anh-tuan-35-mock-test-7",
@@ -723,7 +723,7 @@ export const INITIAL_SUBJECTS: Subject[] = [
         "chapter": "Chủ đề 6: Luyện giải đề thi thử tốt nghiệp THPT (Tuần 28 – 35)",
         "totalQuestions": 40,
         "mcCount": 40,
-        "hasTheory": true
+        "hasTheory": false
       },
       {
         "id": "anh-phonetics",
@@ -732,7 +732,7 @@ export const INITIAL_SUBJECTS: Subject[] = [
         "chapter": "Chuyên đề bổ trợ & Ôn tập mở rộng",
         "totalQuestions": 4,
         "mcCount": 4,
-        "hasTheory": true
+        "hasTheory": false
       },
       {
         "id": "anh-grammar-vocab",
@@ -741,7 +741,7 @@ export const INITIAL_SUBJECTS: Subject[] = [
         "chapter": "Chuyên đề bổ trợ & Ôn tập mở rộng",
         "totalQuestions": 4,
         "mcCount": 4,
-        "hasTheory": true
+        "hasTheory": false
       },
       {
         "id": "anh-communication",
@@ -750,7 +750,7 @@ export const INITIAL_SUBJECTS: Subject[] = [
         "chapter": "Chuyên đề bổ trợ & Ôn tập mở rộng",
         "totalQuestions": 2,
         "mcCount": 2,
-        "hasTheory": true
+        "hasTheory": false
       },
       {
         "id": "anh-sentence-order",
@@ -759,7 +759,7 @@ export const INITIAL_SUBJECTS: Subject[] = [
         "chapter": "Chuyên đề bổ trợ & Ôn tập mở rộng",
         "totalQuestions": 2,
         "mcCount": 2,
-        "hasTheory": true
+        "hasTheory": false
       },
       {
         "id": "anh-reading-comprehension",
@@ -768,7 +768,7 @@ export const INITIAL_SUBJECTS: Subject[] = [
         "chapter": "Chuyên đề bổ trợ & Ôn tập mở rộng",
         "totalQuestions": 4,
         "mcCount": 4,
-        "hasTheory": true
+        "hasTheory": false
       }
     ]
   },

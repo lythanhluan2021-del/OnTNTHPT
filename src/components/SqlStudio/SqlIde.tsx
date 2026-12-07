@@ -108,9 +108,11 @@ export const SqlIde: React.FC<SqlIdeProps> = ({
   };
 
   // Xem dữ liệu nhanh của bảng
+  // Tên bảng đặt trong [ ] để chạy được cả với bảng có dấu tiếng Việt
+  // (vd [HọcSinh] trong dataset đề thi thử 2025 — việc 11, 07/12/2026).
   const handleQuickViewTable = (table: SqlTable) => {
     soundManager.playClick();
-    const q = `SELECT * FROM ${table.name};`;
+    const q = `SELECT * FROM [${table.name}];`;
     setCode(q);
     handleExecuteQuery(q);
   };
