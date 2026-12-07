@@ -138,6 +138,39 @@ export const LESSONS: Lesson[] = [
   },
 ];
 
+export interface Place { name: string; url: string; role: string; doThis: string; dont: string; }
+export const PLACES: Place[] = [
+  { name: "IIG LMS — học lý thuyết + đề tham khảo", url: "https://aiorbehind-onluyen.iigvn.com", role: "Nơi học lý thuyết và làm quen dạng đề", doThis: "Đăng ký bằng link của BTC (mã chung IIG_VIETTEL / VIETTEL_02 chỉ có trong link đăng ký). Học đủ 1 khóa “Ôn luyện AI or Behind 2026” gồm 6 bài, 3 chương: (1) Hướng dẫn sử dụng Gmetrix — 2 file PDF; (2) Ôn luyện — 3 bài theo 3 vòng thi; (3) Thi thử — “Bài thi thử 1” kèm “Bài học tổng hợp”. Làm 96 câu vòng cấp cơ sở trực tiếp trên Booky (chấm và phản hồi ngay, kèm PDF giải thích đáp án 12 trang) và 5 đề thi thử — đề 1 là “AI or Behind - Round 1 - Sample Test 1” với 50 câu.", dont: "Đừng chỉ mở PDF rồi bỏ đó: chỉ mở xem file PDF đầu tiên hệ thống đã tính tiến độ 1/6 bài (17%). Phải làm hết 96 câu và ít nhất đề thi thử 1 mới tính là đã học xong khóa." },
+  { name: "Web app này — huấn luyện viên riêng của em", url: "https://ai-or-behind-on-luyen.vercel.app", role: "Nơi luyện mỗi ngày theo đúng phần em yếu", doThis: "Làm chẩn đoán 15 câu, học đúng OD yếu nhất, ôn câu sai theo lịch 1–3–7 ngày, làm workshop prompt 2 vòng, thi thử tuần 30 câu. App này dùng 30 câu luyện tập bám sát 5 video tập huấn của BTC — không phải đề chính thức.", dont: "Đừng học lan man cả 4 Lĩnh vực cùng lúc khi chưa biết mình yếu chỗ nào." },
+  { name: "Gmetrix — thi chính thức (dùng mã riêng)", url: "https://gmetrix.net", role: "Nơi thi vòng cấp cơ sở, 179 câu chính thức", doThis: "Chỉ dùng khi đã sẵn sàng (xem mục “Sẵn sàng dùng mã Gmetrix chưa?”). Làm Training Mode trước để xem giải thích từng câu, rồi mới Testing Mode mô phỏng thi thật.", dont: "Đừng dùng mã khi chưa luyện xong: mỗi mã chỉ 1 lượt, mỗi lần bấm New test tốn 1 lượt, không đổi được ngôn ngữ sau khi bắt đầu." },
+];
+
+export interface Phase { step: string; title: string; goal: string; doneWhen: string; }
+export const PHASES_700: Phase[] = [
+  { step: "Giai đoạn 1", title: "Chẩn đoán — biết mình yếu chỗ nào", goal: "Làm lượt chẩn đoán 15 câu trên web app này + đọc bài học của OD yếu nhất. Song song đăng ký IIG LMS và học chương Hướng dẫn sử dụng Gmetrix.", doneWhen: "Đã có mã OD yếu nhất của riêng em (hiện ở thẻ “Hôm nay của em”)." },
+  { step: "Giai đoạn 2", title: "Học phần yếu + luyện prompt", goal: "Học đúng Lĩnh vực yếu nhất trước (mẹo làm bài ở từng bài học bên dưới). Làm workshop prompt 2 vòng: bổ sung người đọc – cấu trúc – độ dài, rồi thêm dữ liệu đã kiểm chứng và kiểm tra lại kết quả. Học 5 kỹ thuật nâng cao: Chain-of-Thought, Self-Consistency, Generate Knowledge, Prompt Chaining, Reverse Prompting.", doneWhen: "OD yếu nhất đã đúng liên tục và chuyển xanh; đã nộp 1 bài workshop." },
+  { step: "Giai đoạn 3", title: "Luyện đều trên IIG LMS + thi thử tuần", goal: "Làm hết 96 câu vòng cấp cơ sở trên IIG LMS (chấm ngay, đọc PDF giải thích 12 trang để hiểu vì sao sai), rồi làm đề thi thử 1 (50 câu). Trên web app này làm đề thi thử tuần 30 câu, ôn câu sai theo lịch 1–3–7 ngày cho tới khi sạch câu sai.", doneWhen: "Đề thi thử tuần đạt từ 70% và không còn câu sai nào đang tồn đọng." },
+  { step: "Giai đoạn 4", title: "Dùng mã Gmetrix — Training rồi Testing", goal: "Đăng nhập gmetrix.net, kiểm tra ngôn ngữ (tiếng Việt hay tiếng Anh) TRƯỚC khi bắt đầu, nhập mã riêng của em, làm Training Mode trước (không giới hạn thời gian, xem giải thích), rồi mới Testing Mode (50 phút, mô phỏng thi thật). Ghi lại mã OD sai để quay về Giai đoạn 2 ôn lại.", doneWhen: "Đạt từ 700/1000 điểm — đủ điều kiện nhận giấy chứng nhận điện tử của BTC." },
+];
+
+export interface DomainTip { domain: number; title: string; tips: string[]; }
+export const DOMAIN_TIPS: DomainTip[] = [
+  { domain: 1, title: "Lĩnh vực 1 — Phương pháp AI tạo sinh (mẹo làm bài)", tips: ["Phân biệt GenAI với AI dự đoán, AI phân loại và công cụ tìm kiếm: GenAI SINH nội dung mới, tìm kiếm chỉ liệt kê kết quả có sẵn.", "Nhớ 4 nhóm mô hình nền tảng — đáp án B trong câu kiểm tra của BTC: Transformer, Diffusion, GAN, VAE.", "Thuộc 6 giới hạn: ảo giác/thông tin cũ, thiên lệch, thiếu nhất quán, chi phí tính toán, quyền riêng tư, thay đổi nhanh.", "Chọn công cụ theo tiêu chí nhiệm vụ, không theo độ nổi tiếng; đọc kỹ mô tả chức năng trước khi chọn."] },
+  { domain: 2, title: "Lĩnh vực 2 — Viết prompt cơ bản (mẹo làm bài)", tips: ["Prompt đúng gần như luôn đủ 4 yếu tố: vai trò – ngữ cảnh – yêu cầu cụ thể – định dạng đầu ra (CONTENT – STYLE – PERSONA – CONTEXT).", "Nhớ 6 động từ: Identify, Summarize, Reformat, Edit, Transform, Translate — đề hay hỏi prompt nào phù hợp với từng việc.", "Few-shot = đưa vài ví dụ mẫu để AI làm theo đúng mẫu; zero-shot = không đưa ví dụ nào.", "Muốn tóm tắt tốt: dán đúng nội dung cần tóm tắt kèm đối tượng đọc, độ dài và ý cần giữ — không thêm dữ kiện ngoài tài liệu."] },
+  { domain: 3, title: "Lĩnh vực 3 — Tinh chỉnh prompt (mẹo làm bài)", tips: ["Chẩn đoán prompt hỏng theo khung: nội dung chưa rõ → làm rõ; định dạng sai → thêm định dạng; sai thuật ngữ → thêm bảng thuật ngữ; thiếu bối cảnh → bổ sung bối cảnh; quá dài → chia nhiều bước.", "Thêm đầu vào không chỉ sửa chữ: few-shot, bảng thuật ngữ, mẫu tài liệu, nguồn tham chiếu, lịch sử hội thoại.", "Phân biệt 5 kỹ thuật nâng cao: Chain-of-Thought (suy luận từng bước), Self-Consistency (nhiều phương án rồi đối chiếu), Generate Knowledge (kích hoạt kiến thức nền trước), Prompt Chaining (nối nhiều prompt), Reverse Prompting (AI hỏi ngược lại).", "Kiểm chứng 3 loại: sự kiện lịch sử (đối chiếu SGK/nguồn chính thống), thông tin hiện tại (xem ngày cập nhật), dữ liệu số (đơn vị, phép tính). Không hỏi lại cùng một AI — đó không phải kiểm chứng độc lập."] },
+  { domain: 4, title: "Lĩnh vực 4 — Đạo đức, pháp luật và tác động xã hội (mẹo làm bài)", tips: ["Thiên lệch đến từ dữ liệu huấn luyện và cách con người thiết kế/gán nhãn — gặp tình huống tuyển dụng, dịch vụ: chọn cách dùng ngôn ngữ trung lập, chỉ nói về chuyên môn.", "Không đưa dữ liệu nhạy cảm (CCCD, mật khẩu, sức khỏe, điểm số) lên AI công cộng; kiểm tra giấy phép trước khi dùng ảnh AI cung cấp.", "Dùng AI không tự động là gian lận — chỉ gian lận khi vi phạm quy định hoặc thể hiện sai về công sức, nguồn gốc. Khai báo rõ đã dùng AI vào việc gì.", "Người dùng chịu trách nhiệm cuối cùng với kết quả AI; với y tế, pháp lý, tài chính phải hỏi chuyên gia thật, không làm theo AI ngay."] },
+];
+
+export const GMETRIX_CHECKLIST: string[] = [
+  "Thi trên máy tính (Windows 10 trở lên), KHÔNG thi bằng điện thoại hay máy tính bảng.",
+  "Kiểm tra và chọn đúng ngôn ngữ (tiếng Việt hoặc tiếng Anh) TRƯỚC khi bắt đầu — đã bắt đầu thì không đổi được.",
+  "Làm Training Mode trước: không giới hạn thời gian, có giải thích đáp án sau từng câu.",
+  "Chỉ chuyển sang Testing Mode (50 phút, mô phỏng thi thật, không xem đáp án tới khi nộp) khi đã luyện xong.",
+  "Mỗi lần bấm New test tốn 1 lượt của mã — mã của em chỉ có 1 lượt, đừng bấm thử cho vui.",
+  "Một tài khoản chỉ đăng nhập 1 thiết bị tại một thời điểm; nếu mất mạng, bài tự lưu — vào lại bằng Resume Test.",
+  "Trong phòng thi không dùng điện thoại hay AI bên ngoài để tra đáp án — đó là gian lận, có thể bị hủy kết quả.",
+];
+
 export interface WorkshopTopic { id: string; title: string; originalPrompt: string; hint: string; }
 export const WORKSHOP_TOPICS: WorkshopTopic[] = [
   { id: "tiet-kiem-dien", title: "Bản tin tiết kiệm điện", originalPrompt: "Viết bản tin ngắn về tiết kiệm điện.", hint: "Vòng 1: thêm người đọc, cấu trúc, độ dài. Vòng 2: thêm số liệu đã kiểm chứng và kiểm tra kết quả." },

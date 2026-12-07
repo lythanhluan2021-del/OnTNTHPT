@@ -7,7 +7,8 @@ interface Lesson { domain: number; title: string; subtitle: string; sections: { 
 interface Topic { id: string; title: string; originalPrompt: string; hint: string; }
 interface WrongItem { q: number; odCode: string; stem: string; correctIndex: number; options: string[]; explanation: string; count: number; }
 interface AttemptRow { id: number; mode: string; score: number; total: number; createdAt: string; }
-interface Boot { students: Student[]; questions: Q[]; lessons: Lesson[]; workshopTopics: Topic[]; rubric: string[]; driveFolderUrl: string; totalStudents: number; storageOk: boolean; storageError: string; storageBackend: string; }
+interface Strategy { places: { name: string; url: string; role: string; doThis: string; dont: string }[]; phases: { step: string; title: string; goal: string; doneWhen: string }[]; domainTips: { domain: number; title: string; tips: string[] }[]; gmetrixChecklist: string[]; }
+interface Boot { students: Student[]; questions: Q[]; lessons: Lesson[]; workshopTopics: Topic[]; rubric: string[]; strategy: Strategy; driveFolderUrl: string; totalStudents: number; storageOk: boolean; storageError: string; storageBackend: string; }
 interface PlanTask { id: string; title: string; detail: string; cta: string; tab: "tracnghiem" | "baihoc" | "workshop" | "socausai"; mode?: string; lessonDomain?: number; done: boolean; doneLabel: string; }
 interface SmartPlan {
   hasDiagnostic: boolean; diagnosticPct: number | null; totalAttempts: number; totalAnswered: number; totalCorrect: number;
@@ -247,6 +248,52 @@ export default function Home() {
                 </div>
 
                 <div className="card">
+                  <h2>3 nơi học — mỗi nơi một việc</h2>
+                  <p className="muted">Học đúng nơi, đúng việc — không học trùng, không lạc hướng. Mã chung IIG_VIETTEL / VIETTEL_02 chỉ có trong link đăng ký IIG LMS, không phải mã thi Gmetrix của em.</p>
+                  {boot.strategy.places.map((p) => (
+                    <div key={p.name} style={{ margin: "12px 0" }}>
+                      <h3 style={{ margin: "6px 0" }}>{p.name}</h3>
+                      <p style={{ margin: "4px 0" }}><strong>{p.role}.</strong> {p.doThis}</p>
+                      <p className="muted" style={{ margin: "4px 0" }}>⚠ {p.dont}</p>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="card">
+                  <h2>Chiến lược 700 điểm — 4 giai đoạn</h2>
+                  <p className="muted">Mục tiêu vòng cấp cơ sở: đạt từ 700/1000 điểm để nhận giấy chứng nhận điện tử của BTC. Bài thi chính thức 40–45 câu, 50 phút, theo 4 Lĩnh vực của Certiport.</p>
+                  {boot.strategy.phases.map((ph) => (
+                    <div key={ph.step} style={{ margin: "12px 0" }}>
+                      <h3 style={{ margin: "6px 0" }}>{ph.step} — {ph.title}</h3>
+                      <p style={{ margin: "4px 0" }}>{ph.goal}</p>
+                      <p className="muted" style={{ margin: "4px 0" }}>Xong khi: {ph.doneWhen}</p>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="card">
+                  <h2>Sẵn sàng dùng mã Gmetrix chưa?</h2>
+                  {plan && plan.hasDiagnostic && (plan.mockLastPct ?? 0) >= 70 && plan.stillWrongCount === 0 ? (
+                    <p className="good"><strong>Em đã sẵn sàng!</strong> Đã chẩn đoán, đề thi thử tuần đạt {plan.mockLastPct}% và không còn câu sai nào. Làm theo checklist bên dưới rồi mới nhập mã Gmetrix.</p>
+                  ) : (
+                    <div>
+                      <p><strong>Chưa — đừng vội dùng mã.</strong> Mã của em chỉ có 1 lượt, luyện chắc rồi hãy dùng:</p>
+                      <ul>
+                        {!plan?.hasDiagnostic && <li>Chưa làm lượt chẩn đoán 15 câu.</li>}
+                        {plan?.hasDiagnostic && (plan.mockLastPct ?? 0) < 70 && <li>Đề thi thử tuần chưa đạt 70%{plan.mockLastPct !== null ? ` (mới ${plan.mockLastPct}%)` : " (chưa làm)"}.</li>}
+                        {(plan?.stillWrongCount ?? 0) > 0 && <li>Còn {plan?.stillWrongCount} câu đang sai — ôn lại theo lịch 1–3–7 ngày cho tới khi sạch.</li>}
+                      </ul>
+                      <p className="muted">Làm xong 96 câu vòng cấp cơ sở + đề thi thử 1 (50 câu) trên IIG LMS trước khi dùng mã.</p>
+                    </div>
+                  )}
+                </div>
+
+                <div className="card">
+                  <h2>Checklist trước khi dùng mã Gmetrix</h2>
+                  <ul>{boot.strategy.gmetrixChecklist.map((c, i) => <li key={i}>{c}</li>)}</ul>
+                </div>
+
+                <div className="card">
                   <h2>Đề thi thử tuần</h2>
                   {plan?.mockEligible ? (
                     <>
@@ -280,8 +327,8 @@ export default function Home() {
                   <summary style={{ cursor: "pointer", fontWeight: 700, fontSize: 17 }}>Kế hoạch tự ôn 4 bước của BTC (xem chi tiết)</summary>
                   <p><strong>Bước 1 — Làm lượt chẩn đoán, ghi mã OD sai:</strong> làm 1 lượt trắc nghiệm ở tab Trắc nghiệm, ghi lại mã OD (ví dụ 1.1, 3.1) của từng câu sai. Chỉ ôn đúng OD đã sai, không học lan man.</p>
                   <p><strong>Bước 2 — Đọc bài học phù hợp:</strong> mở đúng bài học tương ứng với mã OD sai trong tab Bài học.</p>
-                  <p><strong>Bước 3 — Luyện bộ 179 câu trên Gmetrix:</strong> đăng nhập gmetrix.net, mở Generative AI Foundations → Practice Exams, làm ở <strong>Training Mode</strong> để xem giải thích đáp án sau từng câu. Chỉ chuyển sang <strong>Testing Mode</strong> (50 phút, mô phỏng thi thật, không xem đáp án) khi đã luyện xong.</p>
-                  <p><strong>Bước 4 — Thử lại trên Gmetrix:</strong> làm lại bài thi thử, kiểm tra xem các OD đã sai trước đó đã đúng chưa. Còn sai thì quay lại Bước 1.</p>
+                  <p><strong>Bước 3 — Luyện trên IIG LMS (96 câu + đề thi thử 50 câu):</strong> đăng nhập IIG LMS, làm hết 96 câu vòng cấp cơ sở trực tiếp trên Booky (chấm và phản hồi ngay, đọc PDF giải thích đáp án 12 trang để hiểu vì sao sai), rồi làm đề thi thử 1 (50 câu, “AI or Behind - Round 1 - Sample Test 1”). Lưu ý: chỉ mở xem PDF đầu tiên hệ thống đã tính tiến độ 1/6 bài (17%) — phải làm bài mới tính là đã học xong.</p>
+                  <p><strong>Bước 4 — Thử trên Gmetrix:</strong> chỉ dùng mã khi đã sẵn sàng (mục “Sẵn sàng dùng mã Gmetrix chưa?” ở trên). Đăng nhập gmetrix.net, mở Generative AI Foundations → Practice Exams, làm ở <strong>Training Mode</strong> để xem giải thích đáp án sau từng câu. Chỉ chuyển sang <strong>Testing Mode</strong> (50 phút, mô phỏng thi thật, không xem đáp án) khi đã luyện xong. Mỗi lần bấm New test tốn 1 lượt của mã.</p>
                 </details>
                 <div className="card"><h2>Các mốc thời gian</h2>
                   <p>Đăng ký dự thi: đến hết <strong>10/01/2027</strong></p>
@@ -316,6 +363,12 @@ export default function Home() {
                         <div className="lesson-body">
                           {l.sections.map((s) => (
                             <div key={s.title}><h3>{s.title}</h3>{s.body.map((p, i) => <p key={i}>{p}</p>)}</div>
+                          ))}
+                          {boot.strategy.domainTips.filter((t) => t.domain === l.domain).map((t) => (
+                            <div key={t.domain} style={{ background: "#f1f5f9", borderRadius: 10, padding: "10px 14px", margin: "12px 0" }}>
+                              <h3 style={{ margin: "4px 0" }}>{t.title}</h3>
+                              <ul style={{ margin: "6px 0" }}>{t.tips.map((tip, i) => <li key={i}>{tip}</li>)}</ul>
+                            </div>
                           ))}
                           <div className="btnrow"><button className="btn" onClick={() => { setTab("tracnghiem"); startQuiz(`domain-${l.domain}`); }}>Làm bài Lĩnh vực {l.domain}</button></div>
                         </div>

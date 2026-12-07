@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { loadDb, storageInfo } from "@/lib/store";
-import { LESSONS, WORKSHOP_TOPICS, RUBRIC, compareStudentsByClass } from "@/lib/data";
+import { LESSONS, WORKSHOP_TOPICS, RUBRIC, PLACES, PHASES_700, DOMAIN_TIPS, GMETRIX_CHECKLIST, compareStudentsByClass } from "@/lib/data";
 
 // BẮT BUỘC dynamic: route này đọc DB (danh sách học sinh, câu hỏi, trạng
 // thái kho lưu trữ) nên không được để Next.js prerender tĩnh lúc build —
@@ -21,6 +21,7 @@ export async function GET() {
     lessons: LESSONS,
     workshopTopics: WORKSHOP_TOPICS,
     rubric: RUBRIC,
+    strategy: { places: PLACES, phases: PHASES_700, domainTips: DOMAIN_TIPS, gmetrixChecklist: GMETRIX_CHECKLIST },
     driveFolderUrl: db.driveFolderUrl,
     storageKind: info.kind,
     storageBackend: info.backend,
