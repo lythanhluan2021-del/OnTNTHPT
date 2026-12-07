@@ -12,6 +12,12 @@ import {
   Atom,
   Laptop,
   Languages,
+  Landmark,
+  Globe,
+  Scale,
+  Leaf,
+  FlaskConical,
+  Cpu,
   ChevronRight,
   ChevronDown,
   X,
@@ -25,6 +31,30 @@ import {
   Calendar,
   Award,
 } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
+
+// Biểu tượng riêng cho từng môn ở ô chọn môn + thanh icon thu gọn.
+// Thêm môn mới chỉ cần thêm 1 dòng vào bảng này (khớp theo id môn, vd "lich-su-12",
+// "dia-ly-12", "gdcd-12", "sinh-hoc-12", "hoa-hoc-12", "ngu-van-12", "cong-nghe-12").
+// Môn chưa có mục riêng dùng Atom.
+const SUBJECT_ICONS: { match: string[]; Icon: LucideIcon; color: string }[] = [
+  { match: ["tin"], Icon: Laptop, color: "text-indigo-600 dark:text-indigo-300" },
+  { match: ["toan"], Icon: Calculator, color: "text-blue-600 dark:text-blue-300" },
+  { match: ["anh", "tieng-anh"], Icon: Languages, color: "text-amber-600 dark:text-amber-300" },
+  { match: ["dia"], Icon: Globe, color: "text-teal-600 dark:text-teal-300" },
+  { match: ["hoa"], Icon: FlaskConical, color: "text-violet-600 dark:text-violet-300" },
+  { match: ["sinh"], Icon: Leaf, color: "text-emerald-600 dark:text-emerald-300" },
+  { match: ["su", "lich-su"], Icon: Landmark, color: "text-stone-600 dark:text-stone-300" },
+  { match: ["gd", "giao-duc", "cong-dan"], Icon: Scale, color: "text-rose-600 dark:text-rose-300" },
+  { match: ["van", "ngu-van"], Icon: BookOpen, color: "text-orange-600 dark:text-orange-300" },
+  { match: ["cong-nghe", "cnnn"], Icon: Cpu, color: "text-slate-600 dark:text-slate-300" },
+  { match: ["ly", "vat-ly"], Icon: Atom, color: "text-cyan-600 dark:text-cyan-300" },
+];
+
+function getSubjectIcon(subjectId: string): { Icon: LucideIcon; color: string } {
+  const found = SUBJECT_ICONS.find((e) => e.match.some((m) => subjectId.includes(m)));
+  return found ?? { Icon: Atom, color: "text-cyan-600 dark:text-cyan-300" };
+}
 
 /**
  * Sidebar SINO — phong cách "Curved Sidebar" (Code XR):
@@ -364,6 +394,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
             {/* Chọn môn học: icon */}
             {subjects.map((subj) => {
               const isSelected = subj.id === selectedSubjectId;
+              const subjIcon = getSubjectIcon(subj.id);
               return (
                 <button
                   key={subj.id}
@@ -378,15 +409,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                   }`}
                   title={subj.name}
                 >
-                  {subj.id.includes("tin") ? (
-                    <Laptop className="h-4 w-4 text-indigo-600 dark:text-indigo-300" />
-                  ) : subj.id.includes("toan") ? (
-                    <Calculator className="h-4 w-4 text-blue-600 dark:text-blue-300" />
-                  ) : subj.id.includes("anh") ? (
-                    <Languages className="h-4 w-4 text-amber-600 dark:text-amber-300" />
-                  ) : (
-                    <Atom className="h-4 w-4 text-cyan-600 dark:text-cyan-300" />
-                  )}
+                  <subjIcon.Icon className={`h-4 w-4 ${subjIcon.color}`} />
                 </button>
               );
             })}
@@ -464,6 +487,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
               <div className="grid grid-cols-4 gap-1.5">
                 {subjects.map((subj) => {
                   const isSelected = subj.id === selectedSubjectId;
+              const subjIcon = getSubjectIcon(subj.id);
                   return (
                     <button
                       key={subj.id}
@@ -477,15 +501,9 @@ export const Sidebar: React.FC<SidebarProps> = ({
                           : "border-slate-200 bg-white/60 text-slate-600 hover:-translate-y-0.5 hover:bg-white hover:text-slate-900 hover:shadow-[0_6px_16px_rgba(139,92,246,0.25)] dark:border-white/10 dark:bg-white/5 dark:text-slate-300 dark:hover:bg-white/10 dark:hover:text-white"
                       }`}
                     >
-                      {subj.id.includes("tin") ? (
-                        <Laptop className="h-4 w-4 text-indigo-600 transition-transform group-hover:scale-110 dark:text-indigo-300" />
-                      ) : subj.id.includes("toan") ? (
-                        <Calculator className="h-4 w-4 text-blue-600 transition-transform group-hover:scale-110 dark:text-blue-300" />
-                      ) : subj.id.includes("anh") ? (
-                        <Languages className="h-4 w-4 text-amber-600 transition-transform group-hover:scale-110 dark:text-amber-300" />
-                      ) : (
-                        <Atom className="h-4 w-4 text-cyan-600 transition-transform group-hover:scale-110 dark:text-cyan-300" />
-                      )}
+                      <subjIcon.Icon
+                        className={`h-4 w-4 transition-transform group-hover:scale-110 ${subjIcon.color}`}
+                      />
                       <span className="w-full truncate text-center leading-tight">
                         {subj.name.replace(" học", "").replace("Tiếng ", "")}
                       </span>
