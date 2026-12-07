@@ -31,8 +31,8 @@ import { FontSizeControl } from "@/components/Layout/FontSizeControl";
 import { DeleteAccountModal } from "@/components/Auth/DeleteAccountModal";
 
 interface HeaderProps {
-  activeTab: "practice" | "analytics" | "theory" | "ide" | "web-ide" | "sql-ide";
-  onChangeTab: (tab: "practice" | "analytics" | "theory" | "ide" | "web-ide" | "sql-ide") => void;
+  activeTab: "practice" | "analytics" | "theory" | "ide" | "web-ide" | "sql-ide" | "today";
+  onChangeTab: (tab: "practice" | "analytics" | "theory" | "ide" | "web-ide" | "sql-ide" | "today") => void;
   subjectTitle: string;
   topicTitle: string;
   onOpenSubjectModal: () => void;

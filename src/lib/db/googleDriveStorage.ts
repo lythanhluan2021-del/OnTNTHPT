@@ -1,9 +1,11 @@
 import { getDefaultServiceAccount, getGoogleAccessToken, ServiceAccountCredentials } from "../googleAuth";
 import { User, StudentAttempt } from "@/types";
+import { CoachState } from "@/types/coach";
 
 const DEFAULT_FOLDER_ID = "19toY6VB5iERD2D9-tirycSjEz_YQbowL";
 const USERS_FILE_NAME = "ontn_users.json";
 const ATTEMPTS_FILE_NAME = "ontn_attempts.json";
+const COACH_FILE_NAME = "ontn_coach.json";
 
 export interface DriveStorageStatus {
   isConfigured: boolean;
@@ -242,6 +244,36 @@ export class GoogleDriveStorage {
     const token = await this.getAccessToken(customCreds);
     if (!token) return false;
     const fileId = await this.writeJsonFile(token, ATTEMPTS_FILE_NAME, attempts);
+    return Boolean(fileId);
+  }
+
+  /**
+   * Đọc trạng thái huấn luyện viên ("Hôm nay") từ tệp ontn_coach.json.
+   * Cùng mẫu loadAttempts — file mới, chưa có thì trả null để caller dùng
+   * trạng thái rỗng (không lỗi).
+   */
+  static async loadCoachStates(
+    customCreds?: ServiceAccountCredentials | null
+  ): Promise<CoachState[] | null> {
+    const token = await this.getAccessToken(customCreds);
+    if (!token) return null;
+    const states = await this.readJsonFile<CoachState[]>(token, COACH_FILE_NAME);
+    if (Array.isArray(states)) {
+      return states;
+    }
+    return null;
+  }
+
+  /**
+   * Đồng bộ lưu trạng thái huấn luyện viên lên tệp ontn_coach.json.
+   */
+  static async syncCoachStates(
+    states: CoachState[],
+    customCreds?: ServiceAccountCredentials | null
+  ): Promise<boolean> {
+    const token = await this.getAccessToken(customCreds);
+    if (!token) return false;
+    const fileId = await this.writeJsonFile(token, COACH_FILE_NAME, states);
     return Boolean(fileId);
   }
 

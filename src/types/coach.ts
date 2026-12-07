@@ -1,0 +1,123 @@
+// =================== "HÔM NAY" — HUẤN LUYỆN VIÊN CÁ NHÂN (07/12/2026) ===================
+// Trạng thái huấn luyện viên lưu theo từng học sinh. Điểm kiến thức = chuyên
+// đề (topicId). Nguồn dữ liệu chính vẫn là attempts cũ — coach state chỉ lưu
+// thêm: kết quả chẩn đoán, hàng đợi ôn lại, danh sách topic đã "tốt nghiệp",
+// việc đã xong trong ngày. KHÔNG sửa dữ liệu attempts cũ.
+// Lưu trữ: Redis key thpt:coach:<studentId> (kho chính) + file
+// ontn_coach.json trên Drive (bản sao dự phòng, đồng bộ tiết chế 60s) +
+// file cục bộ — cùng mẫu storageAdapter (xem src/lib/db/coachStorage.ts).
+
+export type MasteryStatus = "vung" | "chua-chac" | "yeu" | "chua-co-du-lieu";
+
+export interface WeaknessRow {
+  topicId: string;
+  topicName: string;
+  chapterName: string;
+  answered: number;
+  correct: number;
+  /** Tỉ lệ đúng 0–100, null khi chưa có dữ liệu. */
+  accuracy: number | null;
+  status: MasteryStatus;
+  /** Đã "tốt nghiệp" điểm kiến thức này (máy ngừng đưa câu ở phần đó). */
+  isMastered: boolean;
+  /** Chênh lệch điểm % so với giai đoạn trước (null khi không đủ dữ liệu). */
+  trend: number | null;
+}
+
+export interface CoachReviewItem {
+  questionId: string;
+  topicId: string;
+  topicName: string;
+  /** Lần đầu làm sai câu này. */
+  firstWrongAt: number;
+  /** Lần ôn gần nhất (0 = chưa ôn lần nào). */
+  lastReviewedAt: number;
+  /** Mốc đến hạn ôn (ms). */
+  dueAt: number;
+  /** Khoảng hẹn hiện tại: 1 → 3 → 7 ngày (xem coachEngine.applyCoachAnswer). */
+  intervalDays: 1 | 3 | 7;
+  /** Số lần ôn đúng liên tiếp (đủ 3 lần thì tốt nghiệp, rời khỏi hàng đợi). */
+  correctStreak: number;
+  /** Tổng số lần đã ôn. */
+  reviewCount: number;
+}
+
+export interface CoachDiagnosticResult {
+  completedAt: number;
+  questionIds: string[];
+  perTopic: Record<string, { answered: number; correct: number }>;
+}
+
+export type CoachTaskId = "weak" | "review" | "mock";
+
+export interface CoachState {
+  studentId: string;
+  updatedAt: number;
+  diagnostic?: CoachDiagnosticResult | null;
+  reviewQueue: CoachReviewItem[];
+  masteredTopicIds: string[];
+  /** Việc đã xong trong ngày (kèm ngày, để tự reset sang ngày mới). */
+  completedTasks: CoachTaskId[];
+  completedTaskDate: string; // "yyyy-mm-dd" (Asia/Ho_Chi_Minh)
+}
+
+export function emptyCoachState(studentId: string): CoachState {
+  return {
+    studentId,
+    updatedAt: Date.now(),
+    diagnostic: null,
+    reviewQueue: [],
+    masteredTopicIds: [],
+    completedTasks: [],
+    completedTaskDate: "",
+  };
+}
+
+/** Một câu trong kế hoạch hôm nay, kèm lý do máy chọn + nguồn đề thật. */
+export interface CoachPlanItem {
+  questionId: string;
+  /** Vì sao máy chọn câu này (hiện cho học sinh xem). */
+  reason: string;
+  /** Nguồn đề thật, vd "Đề thi thử TN THPT 2025 — Đề 6" hoặc "Câu luyện tập". */
+  sourceLabel: string;
+}
+
+export interface CoachPaper {
+  /** vd "TS25-B20-D06", "TS26-L1". */
+  id: string;
+  title: string;
+  mcCount: number;
+  tfCount: number;
+  total: number;
+  durationMinutes: number;
+  /** Các topic có trong đề (để gợi ý đề theo điểm yếu). */
+  topicIds: string[];
+}
+
+export interface ClassHeatmapCell {
+  studentId: string;
+  fullName: string;
+  className: string;
+  /** accuracy 0–100 theo từng topic, null khi HS chưa làm câu nào ở topic đó. */
+  perTopic: Record<string, number | null>;
+  estimatedScore: number;
+  totalAnswered: number;
+  /** Ngày làm bài gần nhất (ms, 0 = chưa tham gia). */
+  lastActiveAt: number;
+}
+
+export interface ClassHeatmap {
+  className: string;
+  topics: { topicId: string; topicName: string }[];
+  students: ClassHeatmapCell[];
+  /** Trung bình cả lớp theo từng topic. */
+  classAverage: Record<string, number | null>;
+  /** Điểm yếu nhất lớp (topic có trung bình thấp nhất, có dữ liệu). */
+  weakestTopicId: string | null;
+  weakestTopicAccuracy: number | null;
+  /** HS tụt lại: quá 5 ngày chưa học và điểm ước lượng < 5. */
+  atRiskStudents: { fullName: string; estimatedScore: number; daysInactive: number }[];
+  averageScore: number;
+  activeIn7Days: number;
+  totalStudents: number;
+}

@@ -136,6 +136,8 @@ interface SidebarProps {
   activePracticeSource?: "practice" | "exam";
   isCollapsed?: boolean;
   onToggleCollapsed?: () => void;
+  // Mở tab "Hôm nay" (huấn luyện viên cá nhân) — thẻ tím trong panel.
+  onOpenToday?: () => void;
 }
 
 export const Sidebar: React.FC<SidebarProps> = ({
@@ -150,6 +152,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
   activePracticeSource = "practice",
   isCollapsed = false,
   onToggleCollapsed,
+  onOpenToday,
 }) => {
   const { theme } = useTheme();
   const isDark = theme === "dark";
@@ -439,6 +442,20 @@ export const Sidebar: React.FC<SidebarProps> = ({
               <Search className="h-4 w-4" />
             </button>
 
+            {/* Hôm nay: mở tab huấn luyện viên cá nhân (thanh thu gọn) */}
+            {onOpenToday && (
+              <button
+                onClick={() => {
+                  soundManager.playClick();
+                  onOpenToday();
+                }}
+                className="rounded-xl bg-violet-600 p-2.5 text-white transition-all duration-200 hover:scale-110 hover:bg-violet-500 hover:shadow-lg"
+                title="Hôm nay của em — huấn luyện viên cá nhân"
+              >
+                <Calendar className="h-4 w-4" />
+              </button>
+            )}
+
             <div className="my-1 h-px w-10 bg-slate-900/10 dark:bg-white/10" />
 
             {/* Các chương: icon thư mục */}
@@ -547,6 +564,30 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 )}
               </div>
             </div>
+
+            {/* Thẻ "Hôm nay của em" — mở tab huấn luyện viên cá nhân (07/12/2026).
+                Tab thêm: cây Bài học vẫn là trang chính, thẻ này chỉ là lối vào. */}
+            {onOpenToday && (
+              <div className="relative pb-2 pl-3 pr-10">
+                <button
+                  onClick={() => {
+                    soundManager.playClick();
+                    onOpenToday();
+                  }}
+                  className="group w-full rounded-2xl border border-violet-300/70 bg-gradient-to-br from-violet-600 to-violet-500 p-3 text-left text-white shadow-sm transition hover:from-violet-500 hover:to-violet-400 active:scale-[0.99] dark:border-violet-400/40"
+                >
+                  <span className="flex items-center gap-2">
+                    <span className="text-xs font-extrabold">Hôm nay của em</span>
+                    <span className="rounded-full bg-white/25 px-1.5 py-0.5 text-[9px] font-black tracking-wide">
+                      MỚI
+                    </span>
+                  </span>
+                  <span className="mt-1 block text-[11px] leading-snug text-violet-100">
+                    Kế hoạch học máy soạn sẵn cho hôm nay — đúng phần em đang yếu.
+                  </span>
+                </button>
+              </div>
+            )}
 
             {/* Tiêu đề danh sách bài học + Mở tất cả / Thu gọn */}
             <div className="relative flex items-center justify-between border-t border-slate-200/70 py-1 pl-3 pr-10 text-[11px] font-semibold text-slate-500 dark:border-white/10 dark:text-slate-300">

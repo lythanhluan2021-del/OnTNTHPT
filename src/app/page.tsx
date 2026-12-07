@@ -103,6 +103,17 @@ import { generateMockExamForSubject } from "@/lib/matrixExamGenerator";
 import { checkShortAnswer } from "@/data/mockExamGenerator";
 import { shuffleTopicQuestions } from "@/lib/questionShuffler";
 import { filterSubjectsForStudent } from "@/lib/studentVisibleSubjects";
+import { TodayView } from "@/components/Coach/TodayView";
+import { CoachPaper, CoachState, CoachTaskId, emptyCoachState } from "@/types/coach";
+import {
+  applyCoachAnswer,
+  buildDailyPlan,
+  buildPaperExam,
+  markTaskDone,
+  recomputeMasteredTopics,
+  selectDiagnosticQuestions,
+  todayDateString,
+} from "@/lib/coachEngine";
 import {
   enqueueAttempts,
   subscribeSyncQueue,
@@ -145,7 +156,7 @@ export default function AppHome() {
   const [selectedTopicId, setSelectedTopicId] = useState<string>(
     INITIAL_SUBJECTS[0].topics[0].id
   );
-  const [activeTab, setActiveTab] = useState<"practice" | "analytics" | "theory" | "ide" | "web-ide" | "sql-ide">("practice");
+  const [activeTab, setActiveTab] = useState<"practice" | "analytics" | "theory" | "ide" | "web-ide" | "sql-ide" | "today">("practice");
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   // Sidebar thu gọn thành thanh icon (nhớ theo máy, chỉ áp dụng trên máy tính)
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(() => {
@@ -252,7 +263,26 @@ export default function AppHome() {
   // 6. Gamification & Bite-Sized Stage States
   const [comboStreak, setComboStreak] = useState<number>(0);
   const [maxComboInSession, setMaxComboInSession] = useState<number>(0);
-  const [practiceFilterMode, setPracticeFilterMode] = useState<"all" | "quick10" | "mistakes">("all");
+  const [practiceFilterMode, setPracticeFilterMode] = useState<"all" | "quick10" | "mistakes" | "coach">("all");
+
+  // ===== "HÔM NAY" — HUẤN LUYỆN VIÊN CÁ NHÂN (07/12/2026) =====
+  // Phiên luyện của huấn luyện viên chạy trên đúng luồng luyện tập hiện có
+  // (QuestionCard + gợi ý Socratic + TTS + IDE + handleCheckAnswer + attempts
+  // đồng bộ server): chỉ khác ở nguồn câu hỏi (kế hoạch máy soạn / hàng đợi
+  // ôn / bài chẩn đoán) + lý do chọn từng câu. Cây bài học + tab Luyện tập
+  // cũ không đổi gì.
+  const [coachState, setCoachState] = useState<CoachState | null>(null);
+  const [coachSession, setCoachSession] = useState<{
+    kind: "weak" | "review" | "diagnostic";
+    questions: Question[];
+    reasons: Record<string, { reason: string; sourceLabel: string }>;
+  } | null>(null);
+  const [coachNotice, setCoachNotice] = useState<string | null>(null);
+  // Câu nào đã áp dụng vào hàng đợi ôn/tốt nghiệp (tránh tính trùng khi
+  // effect chạy lại do coachState/attempts đổi).
+  const coachProcessedRef = useRef<Set<string>>(new Set());
+  // Phiên đã kết thúc (đánh dấu việc xong + lưu chẩn đoán) — chạy 1 lần.
+  const coachFinishedRef = useRef(false);
   const [stageModalInfo, setStageModalInfo] = useState<{
     isOpen: boolean;
     stageIndex: number;
@@ -374,6 +404,12 @@ export default function AppHome() {
   const handleFinishMockExam = (result: ExamResult) => {
     setExamResult(result);
     setIsExamResultModalOpen(true);
+    // "Hôm nay" việc 3: nộp bài thi thử đúng chuẩn (đề thật) thì đánh dấu
+    // xong việc thi thử trong ngày.
+    if (result.examId.startsWith("coach-paper-") && coachState) {
+      persistCoachState(markTaskDone(coachState, "mock", todayDateString()));
+      setCoachNotice("Đã xong bài thi thử hôm nay — điểm đã chấm phía máy chủ.");
+    }
     // Lưu lịch sử thi thử
     try {
       const savedExams = localStorage.getItem("thpt_mock_exam_results");
@@ -487,6 +523,156 @@ export default function AppHome() {
   const handleExitExam = () => {
     setActiveMockExam(null);
     setReviewModeResult(null);
+    setIsExamResultModalOpen(false);
+  };
+
+  // ===== "HÔM NAY" — nạp + lưu trạng thái huấn luyện viên =====
+  // Nạp trạng thái khi đăng nhập (lưu phía server /api/coach/state).
+  useEffect(() => {
+    if (!user) {
+      setCoachState(null);
+      return;
+    }
+    let cancelled = false;
+    fetch("/api/coach/state")
+      .then((res) => res.json())
+      .then((data) => {
+        if (!cancelled && data?.success && data.state) setCoachState(data.state);
+      })
+      .catch(() => {
+        // Lỗi mạng: vẫn dùng được bản đồ tính từ attempts (coachState null
+        // → TodayView tự dùng trạng thái rỗng).
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [user]);
+
+  // Lưu trạng thái lên server (fire-and-forget; server tiết chế sync Drive
+  // 60s nên lưu mỗi câu trả lời vẫn nhẹ — 1 key Redis nhỏ mỗi lần).
+  const persistCoachState = (next: CoachState) => {
+    setCoachState(next);
+    fetch("/api/coach/state", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(next),
+    }).catch(() => {
+      // Lỗi mạng: trạng thái còn trong bộ nhớ + lần lưu sau sẽ ghi đè.
+    });
+  };
+
+  // Mở 1 phiên luyện của huấn luyện viên trên luồng luyện tập hiện có.
+  const startCoachSession = (
+    kind: "weak" | "review" | "diagnostic",
+    sessionQuestions: Question[],
+    reasons: Record<string, { reason: string; sourceLabel: string }>
+  ) => {
+    if (sessionQuestions.length === 0) return;
+    soundManager.playClick();
+    coachProcessedRef.current = new Set();
+    coachFinishedRef.current = false;
+    setCoachSession({ kind, questions: sessionQuestions, reasons });
+    setSessionAnswers({});
+    setCurrentQuestionIndex(0);
+    setComboStreak(0);
+    setMaxComboInSession(0);
+    setPracticeFilterMode("coach");
+    setActiveTab("practice");
+  };
+
+  // Việc 1: luyện yếu điểm — 10 câu máy soạn từ bản đồ yếu điểm.
+  const handleStartWeakPractice = () => {
+    const state = coachState || emptyCoachState(user?.id || "");
+    const plan = buildDailyPlan(questions, attempts, state, selectedSubjectId, todayDateString());
+    const byId = new Map(questions.map((q) => [q.id, q]));
+    const sessionQuestions = plan.weakItems
+      .map((item) => byId.get(item.questionId))
+      .filter((q): q is Question => !!q);
+    const reasons: Record<string, { reason: string; sourceLabel: string }> = {};
+    plan.weakItems.forEach((item) => {
+      reasons[item.questionId] = { reason: item.reason, sourceLabel: item.sourceLabel };
+    });
+    startCoachSession("weak", sessionQuestions, reasons);
+  };
+
+  // Việc 2: ôn lại câu đến hạn (hoặc chỉ 1 câu khi bấm "Ôn ngay" từng thẻ).
+  const handleStartReview = (questionIds?: string[]) => {
+    const state = coachState || emptyCoachState(user?.id || "");
+    const plan = buildDailyPlan(questions, attempts, state, selectedSubjectId, todayDateString());
+    const targetIds =
+      questionIds && questionIds.length > 0
+        ? questionIds
+        : plan.dueReviewItems.map((r) => r.questionId);
+    const byId = new Map(questions.map((q) => [q.id, q]));
+    const sessionQuestions = targetIds
+      .map((id) => byId.get(id))
+      .filter((q): q is Question => !!q);
+    const reasons: Record<string, { reason: string; sourceLabel: string }> = {};
+    sessionQuestions.forEach((q) => {
+      const item = state.reviewQueue.find((r) => r.questionId === q.id);
+      reasons[q.id] = {
+        reason: item
+          ? `Câu này đến hạn ôn hôm nay (sai lần đầu ${new Date(item.firstWrongAt).toLocaleDateString("vi-VN")}, đã ôn đúng ${item.correctStreak} lần).`
+          : "Câu này đến hạn ôn hôm nay.",
+        sourceLabel: "Ôn lại theo lịch 1–3–7 ngày",
+      };
+    });
+    startCoachSession("review", sessionQuestions, reasons);
+  };
+
+  // Bài chẩn đoán đầu khóa: 15 câu lấy đều các chuyên đề của môn đang chọn.
+  const handleStartDiagnostic = () => {
+    const sessionQuestions = selectDiagnosticQuestions(questions, selectedSubjectId, 15);
+    const reasons: Record<string, { reason: string; sourceLabel: string }> = {};
+    sessionQuestions.forEach((q) => {
+      reasons[q.id] = {
+        reason: `Câu chẩn đoán — phần ${q.topicName}.`,
+        sourceLabel: "Bài chẩn đoán đầu khóa",
+      };
+    });
+    startCoachSession("diagnostic", sessionQuestions, reasons);
+  };
+
+  // Chạm vào 1 dòng trong bản đồ điểm yếu → luyện ngay phần đó (tối đa 10
+  // câu: câu từng sai trước, rồi câu đề thi thật, rồi câu luyện tập).
+  const handlePracticeTopicFromMap = (topicId: string) => {
+    const topicQuestions = questions.filter(
+      (q) => q.subjectId === selectedSubjectId && q.topicId === topicId
+    );
+    if (topicQuestions.length === 0) return;
+    const wrongIds = new Set(
+      attempts.filter((a) => a.topicId === topicId && !a.isCorrect).map((a) => a.questionId)
+    );
+    const sorted = [
+      ...topicQuestions.filter((q) => wrongIds.has(q.id)),
+      ...topicQuestions.filter((q) => !wrongIds.has(q.id) && q.isExamQuestion),
+      ...topicQuestions.filter((q) => !wrongIds.has(q.id) && !q.isExamQuestion),
+    ];
+    const picked = sorted.slice(0, 10);
+    const topicName = picked[0]?.topicName || topicId;
+    const reasons: Record<string, { reason: string; sourceLabel: string }> = {};
+    picked.forEach((q) => {
+      reasons[q.id] = {
+        reason: wrongIds.has(q.id)
+          ? `Vì em từng sai câu này ở phần ${topicName}.`
+          : `Luyện phần ${topicName} từ bản đồ điểm yếu.`,
+        sourceLabel: q.isExamQuestion ? "Nguồn: Đề thi thật" : "Câu luyện tập",
+      };
+    });
+    startCoachSession("weak", picked, reasons);
+  };
+
+  // Việc 3: thi thử đúng chuẩn — nguyên 1 đề thi thật (50 phút, chấm server).
+  const handleStartCoachMock = (paper: CoachPaper) => {
+    const exam = buildPaperExam(questions, paper, currentSubject?.name || "Tin học");
+    if (!exam) {
+      alert("Chưa dựng được đề thi này. Vui lòng thử đề khác.");
+      return;
+    }
+    soundManager.playClick();
+    setActiveMockExam(exam);
+    setReviewModeResult(null);
+    setExamResult(null);
     setIsExamResultModalOpen(false);
   };
 
@@ -705,7 +891,10 @@ export default function AppHome() {
   }, [activeSourceQuestions]);
 
   // Tự động điều chỉnh định dạng nếu chủ đề không có dạng câu hỏi đang chọn
+  // ("Hôm nay": phiên huấn luyện trộn nhiều dạng nên KHÔNG tự đổi định dạng
+  // giữa chừng — đổi định dạng sẽ kích hoạt reset session và thoát phiên.)
   useEffect(() => {
+    if (practiceFilterMode === "coach") return;
     if (activeQuestionFormat === "tf" && tfQuestionsCount === 0 && mcQuestionsCount > 0) {
       setActiveQuestionFormat("mc");
     } else if (activeQuestionFormat === "mc" && mcQuestionsCount === 0 && tfQuestionsCount > 0) {
@@ -715,7 +904,7 @@ export default function AppHome() {
     } else if (activeQuestionFormat === "mc" && mcQuestionsCount === 0 && tfQuestionsCount === 0 && saQuestionsCount > 0) {
       setActiveQuestionFormat("sa");
     }
-  }, [selectedTopicId, mcQuestionsCount, tfQuestionsCount, saQuestionsCount, activeQuestionFormat]);
+  }, [selectedTopicId, mcQuestionsCount, tfQuestionsCount, saQuestionsCount, activeQuestionFormat, practiceFilterMode]);
 
   // Danh sách câu hỏi hiển thị theo định dạng đang chọn (MC, TF hoặc trả lời ngắn), hỗ trợ đảo câu hỏi & đáp án
   const topicQuestions = useMemo(() => {
@@ -760,6 +949,11 @@ export default function AppHome() {
 
   // Bộ câu hỏi đang luyện tập (áp dụng bộ lọc Quick 10 hoặc Sổ tay câu sai nếu có)
   const activePracticeQuestions = useMemo(() => {
+    // "Hôm nay": phiên huấn luyện dùng đúng danh sách máy soạn (không qua
+    // lọc định dạng MC/TF/SA của chuyên đề — phiên trộn nhiều dạng).
+    if (practiceFilterMode === "coach" && coachSession) {
+      return coachSession.questions;
+    }
     if (practiceFilterMode === "quick10") {
       return topicQuestions.slice(0, 10);
     }
@@ -768,7 +962,7 @@ export default function AppHome() {
       return mistakeList.length > 0 ? mistakeList : topicQuestions;
     }
     return topicQuestions;
-  }, [topicQuestions, practiceFilterMode, wrongQuestionIds]);
+  }, [topicQuestions, practiceFilterMode, wrongQuestionIds, coachSession]);
 
   // Reset session answers khi đổi chủ đề hoặc đổi dạng bài
   useEffect(() => {
@@ -822,6 +1016,69 @@ export default function AppHome() {
   const handleSelectTF = (itemId: string, value: boolean) => {
     setSelectedTF((prev) => ({ ...prev, [itemId]: value }));
   };
+
+  // ===== "HÔM NAY" — áp dụng kết quả từng câu trong phiên huấn luyện =====
+  // Mỗi câu vừa trả lời trong phiên coach: cập nhật hàng đợi ôn (sai → hẹn
+  // 1 ngày; ôn đúng → 3 rồi 7 ngày; đúng 3 lần liên tiếp → tốt nghiệp câu)
+  // + tính lại topic đã tốt nghiệp từ toàn bộ attempts. Khi trả lời xong mọi
+  // câu trong phiên: đánh dấu xong việc trong ngày (luyện yếu điểm / ôn lại),
+  // lưu kết quả chẩn đoán nếu là bài chẩn đoán, hiện thông báo trên tab Hôm
+  // nay (không tự chuyển tab để em còn xem lời giải câu cuối).
+  useEffect(() => {
+    if (practiceFilterMode !== "coach" || !coachSession || !coachState) return;
+    const sessionQIds = coachSession.questions.map((q) => q.id);
+    let next = coachState;
+    let changed = false;
+    sessionQIds.forEach((qid) => {
+      const s = sessionAnswers[qid];
+      if (!s?.answered || coachProcessedRef.current.has(qid)) return;
+      const q = coachSession.questions.find((qq) => qq.id === qid);
+      if (!q) return;
+      coachProcessedRef.current.add(qid);
+      next = applyCoachAnswer(next, q, s.isCorrect);
+      changed = true;
+    });
+    if (changed) {
+      next = recomputeMasteredTopics(next, questions, attempts, selectedSubjectId);
+      persistCoachState(next);
+    }
+    const allAnswered = sessionQIds.every((qid) => sessionAnswers[qid]?.answered);
+    if (allAnswered && !coachFinishedRef.current) {
+      coachFinishedRef.current = true;
+      const dateStr = todayDateString();
+      let finalState = next;
+      if (coachSession.kind === "diagnostic") {
+        const perTopic: Record<string, { answered: number; correct: number }> = {};
+        sessionQIds.forEach((qid) => {
+          const s = sessionAnswers[qid];
+          const q = coachSession.questions.find((qq) => qq.id === qid);
+          if (!s || !q) return;
+          const slot = perTopic[q.topicId] || { answered: 0, correct: 0 };
+          slot.answered += 1;
+          if (s.isCorrect) slot.correct += 1;
+          perTopic[q.topicId] = slot;
+        });
+        finalState = {
+          ...finalState,
+          diagnostic: { completedAt: Date.now(), questionIds: sessionQIds, perTopic },
+        };
+        persistCoachState(finalState);
+        setCoachNotice(
+          "Đã lưu kết quả chẩn đoán — bản đồ điểm yếu đã cập nhật theo 15 câu vừa làm."
+        );
+      } else {
+        const task: CoachTaskId = coachSession.kind === "weak" ? "weak" : "review";
+        finalState = markTaskDone(finalState, task, dateStr);
+        persistCoachState(finalState);
+        setCoachNotice(
+          coachSession.kind === "weak"
+            ? "Đã xong phiên luyện yếu điểm hôm nay — bản đồ điểm yếu đã cập nhật."
+            : "Đã ôn xong các câu đến hạn hôm nay."
+        );
+      }
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [sessionAnswers, practiceFilterMode, coachSession, coachState, attempts, questions, selectedSubjectId]);
 
   // Xử lý kiểm tra đáp án
   const handleCheckAnswer = () => {
@@ -1359,6 +1616,10 @@ export default function AppHome() {
         activePracticeSource={activePracticeSource}
         isCollapsed={isSidebarCollapsed}
         onToggleCollapsed={toggleSidebarCollapsed}
+        onOpenToday={() => {
+          setActiveTab("today");
+          setIsSidebarOpen(false);
+        }}
       />
 
       {/* Main Content Area */}
@@ -1388,11 +1649,11 @@ export default function AppHome() {
         {/* Khung nội dung chính */}
         <main
           className={`flex-1 w-full mx-auto p-3 sm:p-4 space-y-4 ${
-            activeTab === "ide" || activeTab === "web-ide" || activeTab === "sql-ide" ? "max-w-5xl" : "max-w-md"
+            activeTab === "ide" || activeTab === "web-ide" || activeTab === "sql-ide" ? "max-w-5xl" : activeTab === "today" ? "max-w-2xl" : "max-w-md"
           }`}
         >
           {/* Tab nguồn câu hỏi trong chuyên đề: Luyện tập (câu ôn tập) | Thử sức (chỉ câu đề thi thật) — chỉ hiện khi topic có câu Thử sức */}
-          {activeTab !== "analytics" && examQuestionsCount > 0 && (
+          {activeTab !== "analytics" && activeTab !== "today" && examQuestionsCount > 0 && (
             <div className="flex items-center gap-1.5 sm:gap-2 p-1.5 rounded-neu-sm bg-[#e6ecf5] dark:bg-[#181d24] shadow-neu-inset-sm dark:shadow-none border border-transparent dark:border-slate-800">
               <button
                 onClick={() => {
@@ -1463,7 +1724,7 @@ export default function AppHome() {
           )}
 
           {/* Bộ chuyển đổi nhanh 1-chạm giữa Lý thuyết, Phần 1 (4 lựa chọn), Phần 2 (Đúng / Sai), Chạy Code Python, Web IDE & SQL Studio */}
-          {activeTab !== "analytics" && (currentHasTheory || tfQuestionsCount > 0 || saQuestionsCount > 0 || isPythonTopic || isWebTopic || isSqlTopic) && (
+          {activeTab !== "analytics" && activeTab !== "today" && (currentHasTheory || tfQuestionsCount > 0 || saQuestionsCount > 0 || isPythonTopic || isWebTopic || isSqlTopic) && (
             <div className="flex items-center gap-1.5 sm:gap-2 p-1.5 rounded-neu-sm bg-[#e6ecf5] dark:bg-[#181d24] shadow-neu-inset-sm dark:shadow-none border border-transparent dark:border-slate-800">
               {currentHasTheory && (
                 <button
@@ -1724,6 +1985,26 @@ export default function AppHome() {
                 setActiveTab("sql-ide");
               }}
             />
+          ) : activeTab === "today" ? (
+            /* Tab "Hôm nay" — huấn luyện viên cá nhân (tab thêm; cây Bài học
+               vẫn là trang chính, luồng học cũ không đổi) */
+            <div className="animate-fade-in">
+              <TodayView
+                user={user}
+                questions={questions}
+                attempts={attempts}
+                coachState={coachState}
+                subjectId={selectedSubjectId}
+                subjectName={currentSubject?.name || "Tin học"}
+                isAdmin={isAdmin}
+                notice={coachNotice}
+                onStartWeakPractice={handleStartWeakPractice}
+                onStartReview={handleStartReview}
+                onStartDiagnostic={handleStartDiagnostic}
+                onPracticeTopic={handlePracticeTopicFromMap}
+                onStartMock={handleStartCoachMock}
+              />
+            </div>
           ) : activeTab === "practice" ? (
             <>
               {/* Banner / Thẻ kỳ thi kiểm tra trực tuyến đang mở do Giáo viên xuất bản (Luôn nổi bật trên điện thoại) */}
@@ -1845,6 +2126,26 @@ export default function AppHome() {
                     />
                   )}
 
+                  {/* Banner "Vì sao máy chọn câu này" — chỉ trong phiên huấn luyện */}
+                  {practiceFilterMode === "coach" && coachSession && currentQuestion && (
+                    <div className="rounded-2xl border border-violet-200/80 bg-violet-50/80 p-3 shadow-sm dark:border-violet-400/30 dark:bg-violet-950/40">
+                      <p className="text-[11px] font-bold uppercase tracking-wide text-violet-600 dark:text-violet-300">
+                        {coachSession.kind === "diagnostic"
+                          ? "Bài chẩn đoán đầu khóa"
+                          : coachSession.kind === "review"
+                            ? "Ôn lại theo lịch 1–3–7 ngày"
+                            : "Phiên luyện yếu điểm"}{" "}
+                        · Câu {currentQuestionIndex + 1}/{activePracticeQuestions.length}
+                      </p>
+                      <p className="mt-1 text-xs font-semibold leading-relaxed text-slate-700 dark:text-slate-200">
+                        {coachSession.reasons[currentQuestion.id]?.reason || ""}
+                      </p>
+                      <p className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">
+                        {coachSession.reasons[currentQuestion.id]?.sourceLabel || ""}
+                      </p>
+                    </div>
+                  )}
+
                   {/* Thẻ câu hỏi và các phương án */}
                   <QuestionCard
                     question={currentQuestion}
@@ -1909,30 +2210,79 @@ export default function AppHome() {
                   {/* Thông báo khi hoàn thành câu hỏi cuối cùng của chủ đề */}
                   {currentQuestionIndex === activePracticeQuestions.length - 1 && hasAnswered && (
                     <div className="p-4 rounded-2xl bg-gradient-to-br from-blue-50 to-indigo-50 dark:from-blue-950/40 dark:to-indigo-950/40 border border-blue-200 dark:border-blue-800 shadow-neu-flat text-center space-y-3 animate-fade-in">
-                      <div className="flex items-center justify-center gap-2 text-blue-700 dark:text-blue-300 font-bold text-sm">
-                        <Sparkles className="w-5 h-5 text-amber-500 animate-bounce" />
-                        <span>Chúc mừng! Bạn đã hoàn thành tất cả câu hỏi của chủ đề này!</span>
-                      </div>
-                      <p className="text-xs text-slate-600 dark:text-slate-400">
-                        Hãy làm lại với đề và đáp án đảo ngẫu nhiên mới để kiểm tra sự vững vàng của kiến thức.
-                      </p>
-                      <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
-                        <button
-                          type="button"
-                          onClick={() => handleRetakeAndShuffleTopic()}
-                          className="px-4 py-2 rounded-neu-sm bg-gradient-to-r from-blue-600 to-indigo-600 text-white text-xs font-bold shadow-neu-flat-xs active:shadow-neu-inset flex items-center gap-2 hover:opacity-95 transition cursor-pointer"
-                        >
-                          <RotateCcw className="w-4 h-4" />
-                          <span>Làm lại chủ đề (Đảo mới)</span>
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => setActiveTab("analytics")}
-                          className="px-4 py-2 rounded-neu-sm bg-[#e6ecf5] dark:bg-[#202734] text-slate-700 dark:text-slate-300 text-xs font-bold shadow-neu-flat-xs active:shadow-neu-inset border border-slate-300/60 dark:border-slate-700 transition cursor-pointer"
-                        >
-                          <span>Xem phân tích điểm yếu</span>
-                        </button>
-                      </div>
+                      {practiceFilterMode === "coach" && coachSession ? (
+                        <>
+                          <div className="flex items-center justify-center gap-2 text-blue-700 dark:text-blue-300 font-bold text-sm">
+                            <Sparkles className="w-5 h-5 text-amber-500 animate-bounce" />
+                            <span>
+                              Xong phiên luyện! —{" "}
+                              {
+                                coachSession.questions.filter(
+                                  (q) => sessionAnswers[q.id]?.isCorrect
+                                ).length
+                              }
+                              /{coachSession.questions.length} câu đúng
+                              {coachSession.kind === "diagnostic"
+                                ? " (bản đồ điểm yếu đã cập nhật theo kết quả này)"
+                                : " (bản đồ điểm yếu đã cập nhật)"}
+                            </span>
+                          </div>
+                          <p className="text-xs text-slate-600 dark:text-slate-400">
+                            {coachSession.kind === "diagnostic"
+                              ? "Bài chẩn đoán đã lưu. Về trang Hôm nay để xem bản đồ điểm yếu mới của em."
+                              : "Câu nào sai sẽ quay lại ôn sau 1 ngày; câu nào đúng liên tục sẽ dần “tốt nghiệp”."}
+                          </p>
+                          <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
+                            <button
+                              type="button"
+                              onClick={() => {
+                                startCoachSession(
+                                  coachSession.kind,
+                                  coachSession.questions,
+                                  coachSession.reasons
+                                );
+                              }}
+                              className="px-4 py-2 rounded-neu-sm bg-[#e6ecf5] dark:bg-[#202734] text-slate-700 dark:text-slate-300 text-xs font-bold shadow-neu-flat-xs active:shadow-neu-inset border border-slate-300/60 dark:border-slate-700 transition cursor-pointer"
+                            >
+                              <span>Luyện lại phiên này</span>
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => setActiveTab("today")}
+                              className="px-4 py-2 rounded-neu-sm bg-gradient-to-r from-violet-600 to-violet-500 text-white text-xs font-bold shadow-neu-flat-xs active:shadow-neu-inset flex items-center gap-2 hover:opacity-95 transition cursor-pointer"
+                            >
+                              <span>Về trang Hôm nay</span>
+                            </button>
+                          </div>
+                        </>
+                      ) : (
+                        <>
+                          <div className="flex items-center justify-center gap-2 text-blue-700 dark:text-blue-300 font-bold text-sm">
+                            <Sparkles className="w-5 h-5 text-amber-500 animate-bounce" />
+                            <span>Chúc mừng! Bạn đã hoàn thành tất cả câu hỏi của chủ đề này!</span>
+                          </div>
+                          <p className="text-xs text-slate-600 dark:text-slate-400">
+                            Hãy làm lại với đề và đáp án đảo ngẫu nhiên mới để kiểm tra sự vững vàng của kiến thức.
+                          </p>
+                          <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
+                            <button
+                              type="button"
+                              onClick={() => handleRetakeAndShuffleTopic()}
+                              className="px-4 py-2 rounded-neu-sm bg-gradient-to-r from-blue-600 to-indigo-600 text-white text-xs font-bold shadow-neu-flat-xs active:shadow-neu-inset flex items-center gap-2 hover:opacity-95 transition cursor-pointer"
+                            >
+                              <RotateCcw className="w-4 h-4" />
+                              <span>Làm lại chủ đề (Đảo mới)</span>
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => setActiveTab("analytics")}
+                              className="px-4 py-2 rounded-neu-sm bg-[#e6ecf5] dark:bg-[#202734] text-slate-700 dark:text-slate-300 text-xs font-bold shadow-neu-flat-xs active:shadow-neu-inset border border-slate-300/60 dark:border-slate-700 transition cursor-pointer"
+                            >
+                              <span>Xem phân tích điểm yếu</span>
+                            </button>
+                          </div>
+                        </>
+                      )}
                     </div>
                   )}
 
@@ -1981,7 +2331,7 @@ export default function AppHome() {
               ? shortAnswerInput.trim().length > 0
               : !!selectedOption
           }
-          isLastQuestion={currentQuestionIndex === topicQuestions.length - 1}
+          isLastQuestion={currentQuestionIndex === activePracticeQuestions.length - 1}
           onCheckAnswer={handleCheckAnswer}
           onNextQuestion={handleNextQuestion}
           onRetakeTopic={() => handleRetakeAndShuffleTopic()}
