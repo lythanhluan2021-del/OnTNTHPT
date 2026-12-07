@@ -7,7 +7,7 @@ interface Lesson { domain: number; title: string; subtitle: string; sections: { 
 interface Topic { id: string; title: string; originalPrompt: string; hint: string; }
 interface WrongItem { q: number; odCode: string; stem: string; correctIndex: number; options: string[]; explanation: string; count: number; }
 interface AttemptRow { id: number; mode: string; score: number; total: number; createdAt: string; }
-interface Strategy { places: { name: string; url: string; role: string; doThis: string; dont: string }[]; phases: { step: string; title: string; goal: string; doneWhen: string }[]; domainTips: { domain: number; title: string; tips: string[] }[]; gmetrixChecklist: string[]; }
+interface Strategy { places: { name: string; url: string; role: string; doThis: string; dont: string }[]; phases: { step: string; title: string; goal: string; doneWhen: string }[]; domainTips: { domain: number; title: string; tips: string[] }[]; gmetrixChecklist: string[]; sampleGroups: { rank: number; name: string; count: number; pct: number; domains: string; skills: string; forms: string; trap: string }[]; sampleTestNote: string; drills: { id: string; group: string; title: string; goal: string; steps: string[]; example: string; check: string }[]; }
 interface Boot { students: Student[]; questions: Q[]; lessons: Lesson[]; workshopTopics: Topic[]; rubric: string[]; strategy: Strategy; driveFolderUrl: string; totalStudents: number; storageOk: boolean; storageError: string; storageBackend: string; }
 interface PlanTask { id: string; title: string; detail: string; cta: string; tab: "tracnghiem" | "baihoc" | "workshop" | "socausai"; mode?: string; lessonDomain?: number; done: boolean; doneLabel: string; }
 interface SmartPlan {
@@ -258,6 +258,35 @@ export default function Home() {
                 </div>
 
                 <div className="card">
+                  <h2>Bản đồ đề thi thử Sample Test 1 — 50 câu, 50 phút</h2>
+                  <p className="muted">{boot.strategy.sampleTestNote}</p>
+                  {boot.strategy.sampleGroups.map((g) => (
+                    <div key={g.rank} style={{ margin: "12px 0" }}>
+                      <h3 style={{ margin: "6px 0" }}>Ưu tiên {g.rank} — {g.name} ({g.count}/50 câu, {g.pct}%)</h3>
+                      <p style={{ margin: "4px 0" }}><strong>Tương ứng {g.domains} (suy luận).</strong> {g.skills}</p>
+                      <p className="muted" style={{ margin: "4px 0" }}>Dạng câu hay gặp: {g.forms}</p>
+                      <p style={{ margin: "4px 0" }}>⚠ Bẫy mất điểm: {g.trap}</p>
+                      <div className="masterybar"><div className={`d${g.rank === 1 ? 2 : g.rank === 2 ? 4 : g.rank === 3 ? 1 : g.rank === 4 ? 3 : 1}`} style={{ width: `${g.pct * 2}%` }} /></div>
+                    </div>
+                  ))}
+                  <p className="muted">Học theo đúng thứ tự ưu tiên này: prompt (38%) trước, đạo đức (28%) sau, rồi mới kiểm chứng + nền tảng + công cụ. Đừng học đều cả 5 nhóm cùng lúc.</p>
+                </div>
+
+                <div className="card">
+                  <h2>Luyện theo dạng câu đã gặp</h2>
+                  <p className="muted">Bài tập do app soạn theo đúng dạng câu trong đề thi thử — không phải đề chính thức, không sao chép nguyên văn câu hỏi hay đáp án. Luyện xong 6 bài này thì khi gặp đề thật em không bị lạ dạng câu.</p>
+                  {boot.strategy.drills.map((d, i) => (
+                    <details key={d.id} style={{ margin: "10px 0", border: "1px solid #e2e8f0", borderRadius: 10, padding: "10px 14px" }}>
+                      <summary style={{ cursor: "pointer", fontWeight: 700 }}>{i + 1}. {d.title}</summary>
+                      <p className="muted" style={{ margin: "6px 0" }}>{d.group} — {d.goal}</p>
+                      <ol style={{ margin: "6px 0" }}>{d.steps.map((st, j) => <li key={j}>{st}</li>)}</ol>
+                      <p style={{ margin: "6px 0" }}><strong>Ví dụ tự luyện:</strong> {d.example}</p>
+                      <p className="good" style={{ margin: "6px 0" }}>Tự kiểm tra: {d.check}</p>
+                    </details>
+                  ))}
+                </div>
+
+                <div className="card">
                   <h2>3 nơi học — mỗi nơi một việc</h2>
                   <p className="muted">Học đúng nơi, đúng việc — không học trùng, không lạc hướng. Mã chung IIG_VIETTEL / VIETTEL_02 chỉ có trong link đăng ký IIG LMS, không phải mã thi Gmetrix của em.</p>
                   {boot.strategy.places.map((p) => (
@@ -270,8 +299,8 @@ export default function Home() {
                 </div>
 
                 <div className="card">
-                  <h2>Chiến lược 700 điểm — 4 giai đoạn</h2>
-                  <p className="muted">Mục tiêu vòng cấp cơ sở: đạt từ 700/1000 điểm để nhận giấy chứng nhận điện tử của BTC. Bài thi chính thức 40–45 câu, 50 phút, theo 4 Lĩnh vực của Certiport.</p>
+                  <h2>Chiến lược 700 điểm — 5 giai đoạn theo thứ tự ưu tiên của đề thi thử</h2>
+                  <p className="muted">Mục tiêu vòng cấp cơ sở: đạt từ 700/1000 điểm để nhận giấy chứng nhận điện tử của BTC. Bài thi chính thức 40–45 câu, 50 phút, theo 4 Lĩnh vực của Certiport. Đề thi thử Sample Test 1 cũng 50 câu / 50 phút — thứ tự ưu tiên trong 5 giai đoạn dưới đây lấy từ tỉ lệ chủ đề của đề thi thử đó.</p>
                   {boot.strategy.phases.map((ph) => (
                     <div key={ph.step} style={{ margin: "12px 0" }}>
                       <h3 style={{ margin: "6px 0" }}>{ph.step} — {ph.title}</h3>
@@ -394,7 +423,7 @@ export default function Home() {
                 {quizQs.length === 0 || result ? (
                   <div className="card">
                     <h2>Trắc nghiệm — 30 câu luyện tập</h2>
-                    <p className="muted">Mỗi câu có giải thích và mã OD. Làm xong bấm nộp để lưu kết quả cho thầy xem.</p>
+                    <p className="muted">Mỗi câu có giải thích và mã OD. Làm xong bấm nộp để lưu kết quả cho thầy xem. Muốn luyện đúng dạng câu mới gặp trong đề thi thử (phân biệt shot, reverse prompting, self-consistency, nhận diện thiên lệch, kiểm chứng nguồn, phát hiện ảnh AI) thì xem mục “Luyện theo dạng câu đã gặp” ở tab Lộ trình.</p>
                     {saveErr && <p className="bad">{saveErr}</p>}
                     <label htmlFor="mode">Chế độ làm bài</label>
                     <select id="mode" value={mode} onChange={(e) => setMode(e.target.value)}>
