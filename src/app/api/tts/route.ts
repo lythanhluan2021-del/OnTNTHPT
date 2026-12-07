@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { synthesizeEdgeTTS } from "@/lib/edgeTts";
-import { checkRateLimit } from "@/lib/rateLimit";
+import { checkTtsRateLimit } from "@/lib/rateLimit";
 import { requireAuth } from "@/lib/serverAuth";
 import {
   GEMINI_VOICE_GENDERS,
@@ -15,6 +15,7 @@ import {
   buildTtsCacheKey,
   getPersistentTtsAudio,
   getTtsStoreKey,
+  recordGeminiTtsSuccess,
   setPersistentTtsAudio,
 } from "@/lib/ttsAudioCache";
 
@@ -23,8 +24,8 @@ export const dynamic = "force-dynamic";
 // cho function đủ thời gian hoàn thành trên Vercel serverless.
 export const maxDuration = 60;
 
-// Giới hạn nhẹ chống dùng chùa quota: 30 yêu cầu/phút/IP (in-memory, theo instance)
-const TTS_RATE_LIMIT = 30;
+// (Giới hạn TTS: xem checkTtsRateLimit trong rateLimit.ts — user 30/phút
+// kiểm tra trước, IP nới 120/phút.)
 
 // Bộ đệm âm thanh RAM trên Server (lưu trữ 1000 tệp âm thanh gần nhất để phát ngay lập tức)
 // Lưu ý: trên Vercel serverless mỗi instance có cache riêng nên cache này chỉ là
@@ -113,6 +114,77 @@ function browserFallbackResponse(message: string) {
   );
 }
 
+// Chuỗi dự phòng khi Gemini lỗi (07/12/2026 — Sửa giọng đọc): Edge Neural
+// (thử lại 1 lần vì IP máy chủ dùng chung thỉnh thoảng bị Microsoft chặn
+// 403) -> Google Translate Stream. Trả null khi mọi fallback máy chủ đều
+// lỗi — khi đó route mới trả 400 để client đọc giọng trình duyệt + hiện rõ
+// lý do. Dùng CHUNG cho cả lỗi hết lượt (429/quota) lẫn lỗi Gemini khác
+// (400/model lỗi/mạng...): trước đây lỗi không-phải-quota trả 400 ngay nên
+// học sinh mất luôn giọng máy chủ dù Edge vẫn chạy được.
+// KHÔNG lưu giọng dự phòng vào cache (như nhánh quota cũ): giọng dự phòng
+// (miễn phí, tạo nhanh) cứ tạo mới mỗi lần, kẻo lần sau trả nhầm giọng máy
+// dù key đã có lượt lại.
+async function geminiServerFallback(
+  text: string,
+  geminiVoiceName: string,
+  ttsLang: "vi" | "en",
+  speed: number
+): Promise<NextResponse | null> {
+  const gender = GEMINI_VOICE_GENDERS[geminiVoiceName] || "female";
+  // Giọng Edge dự phòng theo ngôn ngữ của câu: câu tiếng Anh dùng Guy/Aria
+  // thay vì Nam Minh/Hoài My.
+  const edgeVoice =
+    gender === "male"
+      ? ttsLang === "en"
+        ? "en-US-GuyNeural"
+        : "vi-VN-NamMinhNeural"
+      : ttsLang === "en"
+        ? "en-US-AriaNeural"
+        : "vi-VN-HoaiMyNeural";
+  let edgeBuffer: Buffer | null = null;
+  for (let attempt = 0; attempt < 2 && !edgeBuffer; attempt++) {
+    try {
+      edgeBuffer = await synthesizeEdgeTTS(text, {
+        voice: edgeVoice,
+        rate: typeof speed === "number" ? speed : 1.0,
+      });
+    } catch (edgeErr: any) {
+      console.warn(
+        `[TTS] Fallback Edge sau lỗi Gemini (lần ${attempt + 1}):`,
+        edgeErr?.message
+      );
+    }
+  }
+  if (edgeBuffer) {
+    return new NextResponse(new Uint8Array(edgeBuffer), {
+      headers: {
+        "Content-Type": "audio/mpeg",
+        "Cache-Control": "public, max-age=86400",
+        "X-TTS-Engine": "edge-quota-fallback",
+        "X-TTS-Voice": edgeVoice,
+        "X-TTS-Fallback": "edge-quota",
+        "X-TTS-Notice": encodeURIComponent(QUOTA_FALLBACK_NOTICE),
+      },
+    });
+  }
+  try {
+    const gtBuffer = await fetchGoogleTranslateAudio(text, ttsLang);
+    return new NextResponse(new Uint8Array(gtBuffer), {
+      headers: {
+        "Content-Type": "audio/mpeg",
+        "Cache-Control": "public, max-age=86400",
+        "X-TTS-Engine": "google-stream-quota-fallback",
+        "X-TTS-Voice": edgeVoice,
+        "X-TTS-Fallback": "edge-quota",
+        "X-TTS-Notice": encodeURIComponent(QUOTA_FALLBACK_NOTICE),
+      },
+    });
+  } catch (gtErr: any) {
+    console.warn("[TTS] Fallback Google Translate sau lỗi Gemini cũng lỗi:", gtErr?.message);
+    return null;
+  }
+}
+
 export async function POST(req: NextRequest) {
   // M18: yêu cầu đăng nhập — người lạ không dùng được quota/key của thầy
   // (trước đây mở hoàn toàn, key máy chủ đứng đầu danh sách thử).
@@ -124,30 +196,23 @@ export async function POST(req: NextRequest) {
     );
   }
 
-  // Chống dùng chùa quota: 30 yêu cầu/phút/IP
-  const rl = checkRateLimit(req, TTS_RATE_LIMIT, 60_000);
+  // 07/12/2026 — Sửa giọng đọc: giới hạn USER (30/phút) kiểm tra TRƯỚC,
+  // giới hạn IP nới 120/phút (xem checkTtsRateLimit). Cả trường dùng chung
+  // một IP NAT: kiểm tra IP 30/phút trước như cũ thì giờ cao điểm cả trường
+  // cùng 429 dù mỗi em chỉ đọc vài câu.
+  const rl = checkTtsRateLimit(req, auth.user.id);
   if (!rl.allowed) {
+    const scopeNote =
+      rl.scope === "user"
+        ? "Bạn đã gửi quá nhiều yêu cầu đọc đề."
+        : "Trường đang có quá nhiều bạn cùng đọc đề một lúc.";
     return NextResponse.json(
       {
         success: false,
-        message: `Bạn đã gửi quá nhiều yêu cầu đọc đề. Vui lòng đợi ${rl.retryAfterSeconds} giây rồi thử lại.`,
+        message: `${scopeNote} Vui lòng đợi ${rl.retryAfterSeconds} giây rồi thử lại.`,
         retryAfterSeconds: rl.retryAfterSeconds,
       },
       { status: 429, headers: { "Retry-After": String(rl.retryAfterSeconds) } }
-    );
-  }
-
-  // M18: thêm giới hạn theo từng HS (30 yêu cầu/phút/user) — trường dùng
-  // chung một IP NAT thì mỗi em vẫn có hạn mức riêng, không khóa chéo nhau.
-  const userRl = checkRateLimit(req, TTS_RATE_LIMIT, 60_000, `user:${auth.user.id}`);
-  if (!userRl.allowed) {
-    return NextResponse.json(
-      {
-        success: false,
-        message: `Bạn đã gửi quá nhiều yêu cầu đọc đề. Vui lòng đợi ${userRl.retryAfterSeconds} giây rồi thử lại.`,
-        retryAfterSeconds: userRl.retryAfterSeconds,
-      },
-      { status: 429, headers: { "Retry-After": String(userRl.retryAfterSeconds) } }
     );
   }
 
@@ -447,6 +512,9 @@ export async function POST(req: NextRequest) {
         // KHÔNG lưu mục dự phòng khi hết lượt (nhánh quota bên dưới) — nếu
         // không sau khi có lượt lại, lần sau sẽ trả nhầm giọng Edge.
         await setPersistentTtsAudio(storeKey, audioBuffer, mimeType);
+        // 07/12/2026: đếm 1 lượt Gemini dùng chung hôm nay (chỉ hiển thị
+        // số lượt còn lại ở /api/tts/status; lỗi đếm thì no-op, không chặn TTS).
+        void recordGeminiTtsSuccess();
 
         return new NextResponse(new Uint8Array(audioBuffer), {
           headers: {
@@ -476,73 +544,21 @@ export async function POST(req: NextRequest) {
           console.warn(
             "[TTS] Cả key máy chủ và key học sinh đều hết lượt miễn phí (429) — chuyển giọng mặc định Edge."
           );
-          const gender = GEMINI_VOICE_GENDERS[geminiVoiceName] || "female";
-          // Giọng Edge dự phòng theo ngôn ngữ của câu: câu tiếng Anh dùng
-          // Guy/Aria thay vì Nam Minh/Hoài My.
-          const edgeVoice =
-            gender === "male"
-              ? ttsLang === "en"
-                ? "en-US-GuyNeural"
-                : "vi-VN-NamMinhNeural"
-              : ttsLang === "en"
-                ? "en-US-AriaNeural"
-                : "vi-VN-HoaiMyNeural";
-          // Edge TTS (WebSocket sang Microsoft) thỉnh thoảng bị chặn 403 từ
-          // IP máy chủ dùng chung của Vercel (kiểm chứng log live 04/12/2026:
-          // fallback Edge lỗi "Unexpected server response: 403" lúc 07:21:27,
-          // trong khi gọi Edge trực tiếp lúc 07:11 và 07:25 vẫn được) — thử
-          // lại 1 lần, rồi mới rơi xuống Google Translate để học sinh vẫn
-          // nghe được giọng máy chủ thay vì chỉ còn giọng trình duyệt.
-          let edgeBuffer: Buffer | null = null;
-          for (let attempt = 0; attempt < 2 && !edgeBuffer; attempt++) {
-            try {
-              edgeBuffer = await synthesizeEdgeTTS(text, {
-                voice: edgeVoice,
-                rate: typeof speed === "number" ? speed : 1.0,
-              });
-            } catch (edgeErr: any) {
-              console.warn(
-                `[TTS] Fallback Edge sau 429 lỗi (lần ${attempt + 1}):`,
-                edgeErr?.message
-              );
-            }
-          }
-          if (edgeBuffer) {
-            // KHÔNG lưu giọng dự phòng vào cache (kiểm chứng live 04/12/2026):
-            // mục dự phòng lưu trong L1 sẽ được trả lại ở lần nghe sau kể cả
-            // khi key đã có lượt lại — học sinh mãi nghe giọng máy thay vì
-            // Gemini. Giọng dự phòng (miễn phí, tạo nhanh) cứ tạo mới mỗi lần.
-            return new NextResponse(new Uint8Array(edgeBuffer), {
-              headers: {
-                "Content-Type": "audio/mpeg",
-                "Cache-Control": "public, max-age=86400",
-                "X-TTS-Engine": "edge-quota-fallback",
-                "X-TTS-Voice": edgeVoice,
-                "X-TTS-Fallback": "edge-quota",
-                "X-TTS-Notice": encodeURIComponent(QUOTA_FALLBACK_NOTICE),
-              },
-            });
-          }
-          try {
-            const gtBuffer = await fetchGoogleTranslateAudio(text, ttsLang);
-            // KHÔNG lưu giọng dự phòng vào cache (như nhánh Edge ở trên).
-            return new NextResponse(new Uint8Array(gtBuffer), {
-              headers: {
-                "Content-Type": "audio/mpeg",
-                "Cache-Control": "public, max-age=86400",
-                "X-TTS-Engine": "google-stream-quota-fallback",
-                "X-TTS-Voice": edgeVoice,
-                "X-TTS-Fallback": "edge-quota",
-                "X-TTS-Notice": encodeURIComponent(QUOTA_FALLBACK_NOTICE),
-              },
-            });
-          } catch (gtErr: any) {
-            console.warn(
-              "[TTS] Fallback Google Translate sau 429 cũng lỗi:",
-              gtErr?.message
-            );
-          }
+        } else {
+          // 07/12/2026 — Sửa giọng đọc: lỗi Gemini KHÔNG-phải-quota (model
+          // lỗi, mạng, 400...) cũng thử fallback Edge/Google Stream như
+          // đường quota — trước đây trả 400 ngay nên học sinh mất luôn giọng
+          // máy chủ dù Edge vẫn chạy được. Chỉ trả 400 khi mọi fallback
+          // máy chủ đều lỗi (khi đó client đọc giọng trình duyệt + hiện rõ lý do).
+          console.warn("[TTS] Gemini lỗi không-phải-quota — thử fallback Edge/Google Stream:", errMsg);
         }
+        const fallback = await geminiServerFallback(
+          text,
+          geminiVoiceName,
+          ttsLang,
+          typeof speed === "number" ? speed : 1.0
+        );
+        if (fallback) return fallback;
         return NextResponse.json(
           { success: false, message: err?.message || "Lỗi Google Gemini AI." },
           { status: 400 }

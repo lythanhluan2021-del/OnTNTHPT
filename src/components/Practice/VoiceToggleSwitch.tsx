@@ -235,6 +235,42 @@ export const VoiceToggleSwitch: React.FC<VoiceToggleSwitchProps> = ({
         )}
       </div>
 
+      {/* Lỗi giọng đọc hiện rõ ngay tại chỗ đang học (07/12/2026): trước đây
+          mọi lỗi máy chủ đều nuốt im lặng thành giọng trình duyệt. Vẫn đọc
+          giọng trình duyệt dự phòng — banner chỉ cho biết lý do, không chặn học. */}
+      {ttsState.errorMessage && (
+        <div className="mt-1.5 w-full max-w-[22rem] rounded-lg border border-rose-300 dark:border-rose-700/70 bg-rose-50 dark:bg-rose-950/40 px-2.5 py-1.5 text-[11px] leading-snug text-rose-800 dark:text-rose-200">
+          <div className="flex items-start gap-2">
+            <span className="flex-1 font-medium">{ttsState.errorMessage}</span>
+            <button
+              type="button"
+              onClick={() => ttsManager.clearErrorMessage()}
+              className="flex-shrink-0 text-rose-600 dark:text-rose-400 hover:text-rose-800 cursor-pointer font-bold px-1"
+              title="Ẩn thông báo này"
+            >
+              ✕
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* Trạng thái hết lượt Gemini (07/12/2026): hiện rõ thay vì im lặng —
+          cờ blocked (mọi key máy chủ đang bị chặn 60s) hoặc số lượt chung
+          còn lại hôm nay khi thấp (≤10). Không hiện khi còn nhiều lượt. */}
+      {ttsState.serverGeminiTemporarilyBlocked ? (
+        <div className="mt-1.5 w-full max-w-[22rem] rounded-lg border border-amber-300 dark:border-amber-700/70 bg-amber-50 dark:bg-amber-950/40 px-2.5 py-1.5 text-[11px] leading-snug font-medium text-amber-800 dark:text-amber-200">
+          Giọng Gemini đang tạm hết lượt, thử lại sau ít phút — lúc này em vẫn nghe được giọng mặc định.
+        </div>
+      ) : (
+        ttsState.serverGeminiDailyRemaining !== null &&
+        ttsState.serverGeminiDailyRemaining !== undefined &&
+        ttsState.serverGeminiDailyRemaining <= 10 && (
+          <div className="mt-1.5 w-full max-w-[22rem] rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/60 px-2.5 py-1.5 text-[11px] leading-snug font-medium text-slate-600 dark:text-slate-300">
+            Giọng Gemini chung còn khoảng {ttsState.serverGeminiDailyRemaining} lượt hôm nay.
+          </div>
+        )
+      )}
+
       {/* Nhắc hết lượt / chưa có key: hiện ngay tại chỗ đang học, kèm link lấy key
           + ô dán key + nút Lưu (không bắt HS đi tìm menu khác). Không nạp cũng được —
           em vẫn nghe giọng mặc định Edge. Không hiện mã lỗi kỹ thuật (429/quota). */}

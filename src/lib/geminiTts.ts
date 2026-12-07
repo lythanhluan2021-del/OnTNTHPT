@@ -168,6 +168,18 @@ export function getServerGeminiKeys(): string[] {
   return Array.from(new Set([...fromList, ...legacy]));
 }
 
+// 07/12/2026 — Sửa giọng đọc: MỌI key máy chủ có đang bị chặn 60s vì hết
+// lượt (429) hay không. Chỉ đọc dữ liệu chặn key đã có trong bộ nhớ
+// (ttsKeyBlockedUntil), KHÔNG đếm lượt, KHÔNG gọi Gemini. Trả false khi
+// không có key máy chủ nào (đó là "chưa có key", không phải "tạm hết lượt").
+// Dùng cho /api/tts/status -> client hiện rõ "đang tạm hết lượt".
+export function areAllServerGeminiKeysBlocked(): boolean {
+  const all = getServerGeminiKeys();
+  if (all.length === 0) return false;
+  const now = Date.now();
+  return all.every((k) => (ttsKeyBlockedUntil.get(k) || 0) > now);
+}
+
 const ttsKeyBlockedUntil = new Map<string, number>();
 const socraticKeyBlockedUntil = new Map<string, number>();
 const keyRotation = { tts: 0, socratic: 0 };

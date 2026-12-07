@@ -195,29 +195,27 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
         ttsManager.speakQuestion(buildQuestionSpeechText(question), undefined, questionLang);
       }, 25);
 
-      // TẢI TRƯỚC: sau 60ms, tải ngầm câu HIỆN TẠI (để khi học sinh đọc xong
-      // đề rồi bấm nghe, âm thanh ĐÃ CÓ SẴN trong RAM -> phát ngay giọng
-      // Gemini thay vì đợi tải) + câu tiếp theo (N + 1) để khi chuyển câu,
-      // âm thanh cũng đã sẵn. prefetchQuestion tự bỏ qua khi câu đã trong
-      // cache hoặc đang được đọc chính (xem inFlightCacheKeys /
-      // currentSpeechCacheKey) nên không tải trùng với lượt đọc tự động ở
-      // trên; nếu câu hiện tại đang tải thì N+1 tự hoãn lại (pendingPrefetch).
-      // Chỉ tải N+1 (không tải N+2 nữa) để giảm số request TTS — tránh chạm
-      // giới hạn 15 req/phút của Gemini miễn phí và bị Edge chặn.
+      // TẢI TRƯỚC (chỉ lấy từ cache, KHÔNG tạo mới tốn lượt — 07/12/2026):
+      // sau 60ms, "chạm" cache câu HIỆN TẠI để khi học sinh đọc xong đề rồi
+      // bấm nghe, âm thanh ĐÃ CÓ SẴN trong RAM thì phát ngay giọng Gemini.
+      // KHÔNG tải trước câu tiếp theo (N+1) nữa: mỗi câu N+1 tốn thêm 1 lượt
+      // Gemini, quota chung 5 key ≈ 50 lượt/ngày chỉ đủ ~25 câu cho toàn
+      // trường. Trade-off: câu sau không còn đọc ngay lần đầu khi chuyển
+      // tới — bấm "Đọc lại" hoặc chờ lượt đọc chính của câu đó tải xong.
+      // prefetchQuestion tự bỏ qua khi câu đã trong cache hoặc đang được đọc
+      // chính (xem inFlightCacheKeys / currentSpeechCacheKey).
       let prefetchTimer: NodeJS.Timeout | null = null;
       prefetchTimer = setTimeout(() => {
         ttsManager.prefetchQuestion(buildQuestionSpeechText(question), undefined, questionLang);
-        if (nextQuestionContent) {
-          // Câu tiếp theo luyện cùng chuyên đề nên cùng môn/ngôn ngữ với câu
-          // hiện tại (danh sách luyện lọc theo 1 chuyên đề).
-          ttsManager.prefetchQuestion(nextQuestionContent, undefined, questionLang);
-        }
       }, 60);
 
       return () => {
         clearTimeout(timer);
         if (prefetchTimer) clearTimeout(prefetchTimer);
-        ttsManager.stop();
+        // 07/12/2026: stop(false) — KHÔNG hủy fetch máy chủ đang chạy của
+        // câu cũ: lượt đó đã tốn quota từ lúc gửi, cứ để tải xong vào cache
+        // để bấm nghe lại vẫn có giọng máy chủ (xem ttsManager.stop()).
+        ttsManager.stop(false);
       };
     } else {
       ttsManager.stop();
@@ -227,7 +225,8 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
   // Ngắt phát âm khi unmount khỏi giao diện
   useEffect(() => {
     return () => {
-      ttsManager.stop();
+      // stop(false) như trên: fetch đã tốn lượt được chạy xong vào cache.
+      ttsManager.stop(false);
     };
   }, []);
 

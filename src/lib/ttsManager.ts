@@ -318,6 +318,11 @@ export interface TTSState {
   hasCustomKey: boolean;
   hasServerKey: boolean;
   hasServerGeminiKey: boolean;
+  // 07/12/2026 — trạng thái hết lượt Gemini từ /api/tts/status: true khi
+  // mọi key máy chủ đang bị chặn 60s; số lượt chung còn lại hôm nay (null
+  // khi không đếm được — vd chưa cấu hình Redis).
+  serverGeminiTemporarilyBlocked?: boolean;
+  serverGeminiDailyRemaining?: number | null;
   errorMessage?: string | null;
   keyNotice?: string | null;
 }
@@ -619,12 +624,21 @@ function normalizeTextForSpeechEn(text: string): string {
   return cleaned;
 }
 
-// Cầu chì giọng đọc tức thì (xem speakQuestion): tối đa 6 giây chờ âm thanh
-// máy chủ, quá thì đọc ngay bằng giọng trình duyệt (không cần tải gì).
+// Cầu chì giọng đọc tức thì 2 GIAI ĐOẠN (07/12/2026 — Sửa giọng đọc):
+// - Giai đoạn 1: tối đa 6 giây chờ âm thanh máy chủ (10 giây nếu
+//   navigator.connection báo mạng chậm 2g/slow-2g), quá thì đọc ngay bằng
+//   giọng trình duyệt (không cần tải gì).
+// - Giai đoạn 2: nếu sau giai đoạn 1 mà fetch ĐÃ nhận được header phản hồi
+//   (đang tải thân audio — vd mạng chậm/cold start, file MP3 ~8KB đang về
+//   dở) thì chờ thêm tối đa 6 giây nữa thay vì cắt cứng; chỉ đọc giọng
+//   trình duyệt ngay khi sau giai đoạn 1 chưa có phản hồi gì. Cầu chì cũ
+//   cắt cứng ở 6 giây nên lần đầu hay rơi vào giọng máy dù file sắp về.
 // 6 giây (không phải 2 giây như trước) vì trên mạng chậm (~1,5 KB/s) file
 // MP3 Gemini ~8KB cần ~5 giây để tải xong — cầu chì 2 giây nổ trước khi
 // file về nên lần đọc đầu luôn là giọng trình duyệt (thầy báo 04/12/2026).
 const INSTANT_VOICE_FUSE_MS = 6000;
+const INSTANT_VOICE_FUSE_STAGE2_MS = 6000;
+const INSTANT_VOICE_FUSE_SLOW_NETWORK_MS = 10000;
 // Nhịp giữ ấm hàm /api/tts trong lúc đang luyện tập (xem startKeepWarm):
 // đo thực tế hàm nguội lại sau ~4 phút không dùng.
 const KEEP_WARM_INTERVAL_MS = 4 * 60 * 1000;
@@ -644,6 +658,12 @@ class TTSManager {
   private hasServerFptKey: boolean = false;
   private hasServerOpenaiKey: boolean = false;
   private hasServerGeminiKey: boolean = false;
+  // Trạng thái hết lượt Gemini từ /api/tts/status (xem checkServerKeys).
+  private serverGeminiTemporarilyBlocked: boolean = false;
+  private serverGeminiDailyRemaining: number | null = null;
+  // Nhịp hỏi lại /api/tts/status để cờ hết lượt cập nhật theo thời gian
+  // (key chỉ bị chặn 60s nên cờ cũ nhanh lỗi thời nếu chỉ hỏi 1 lần lúc mở app).
+  private serverStatusPollTimer: ReturnType<typeof setInterval> | null = null;
   // Nhắc nhẹ khi phải dùng giọng mặc định vì chưa có key / key hết lượt (429).
   private keyNoticeState: string | null = null;
 
@@ -661,14 +681,15 @@ class TTSManager {
   // Hàng đợi TTS phía client: tối đa 2 request /api/tts đồng thời.
   private prefetchAbortController: AbortController | null = null;
   private activeTtsRequests = 0;
-  // Tải trước bị hoãn lại khi câu hiện tại đang tải (xem prefetchQuestion):
-  // tự chạy ngay khi hàng đợi rỗng, thay vì tranh suất với câu đang đọc.
-  private pendingPrefetch: { rawContent: string; questionPrefix?: string; lang?: TtsLang } | null = null;
   // Đã kiểm tra xong key máy chủ hay chưa (xem checkServerKeys): chỉ khi đã
   // chắc không có key mới bỏ qua lượt tải trước / nhắc nạp key.
   private serverKeysChecked = false;
   // Cầu chì giọng đọc tức thì của câu đang đọc (xem speakQuestion).
   private instantVoiceFuseTimer: ReturnType<typeof setTimeout> | null = null;
+  // Số thế hệ cầu chì: tăng mỗi lần stop()/đọc câu mới để các callback cầu
+  // chì cũ (giai đoạn 1/2) không nổ nhầm sang lần đọc mới. waitForInFlightAudio
+  // cũng dùng số này thay cho handle timer (timer giai đoạn 2 thay handle mới).
+  private instantVoiceFuseGeneration = 0;
   // Số thế hệ lần đọc: tăng mỗi lần stop() để hủy các lần đọc trình duyệt
   // đang chờ phát của câu cũ.
   private speechGeneration = 0;
@@ -702,6 +723,7 @@ class TTSManager {
       this.loadConfigFromStorage();
       this.initBrowserVoices();
       void this.checkServerKeys();
+      this.startServerStatusPoll();
       this.warmupTts();
       this.warmupSocratic();
       this.startKeepWarm();
@@ -789,6 +811,13 @@ class TTSManager {
         this.hasServerFptKey = Boolean(data.hasServerFptKey);
         this.hasServerOpenaiKey = Boolean(data.hasServerOpenaiKey);
         this.hasServerGeminiKey = Boolean(data.hasServerGeminiKey);
+        // 07/12/2026: trạng thái hết lượt Gemini (cờ blocked + số lượt còn
+        // lại hôm nay) — client hiện rõ thay vì im lặng khi hết lượt.
+        this.serverGeminiTemporarilyBlocked = Boolean(data.serverGeminiTemporarilyBlocked);
+        this.serverGeminiDailyRemaining =
+          typeof data.serverGeminiDailyRemaining === "number"
+            ? data.serverGeminiDailyRemaining
+            : null;
         this.notify();
       }
     } catch {
@@ -798,6 +827,15 @@ class TTSManager {
       // nào mới chắc chắn là không có key (xem serverKeysChecked).
       this.serverKeysChecked = true;
     }
+  }
+
+  // Hỏi lại /api/tts/status mỗi 60 giây để cờ hết lượt không bị cũ (key chỉ
+  // bị chặn 60s; chỉ hỏi khi giọng đọc đang bật để khỏi gọi thừa).
+  private startServerStatusPoll() {
+    if (this.serverStatusPollTimer) return;
+    this.serverStatusPollTimer = setInterval(() => {
+      if (this.isEnabled) void this.checkServerKeys();
+    }, 60_000);
   }
 
   private loadConfigFromStorage() {
@@ -975,8 +1013,13 @@ class TTSManager {
       isPaused: this.isPausedState,
       isLoading: this.isLoadingState,
       hasCustomKey,
-      hasServerKey: this.provider === "fpt" ? this.hasServerFptKey : this.hasServerOpenaiKey,
+      // 07/12/2026 — B1: rẽ đúng theo provider đang chọn (trước đây gemini
+      // cũng rẽ sang hasServerOpenaiKey nên VoiceSettingsModal hiện sai
+      // "chưa có key máy chủ" dù key Gemini còn). Dùng hasServerKeyFor().
+      hasServerKey: this.hasServerKeyFor(this.provider),
       hasServerGeminiKey: this.hasServerGeminiKey,
+      serverGeminiTemporarilyBlocked: this.serverGeminiTemporarilyBlocked,
+      serverGeminiDailyRemaining: this.serverGeminiDailyRemaining,
       errorMessage: this.errorMessageState,
       keyNotice: this.keyNoticeState,
     };
@@ -993,6 +1036,12 @@ class TTSManager {
   // Xóa nhắc nhẹ về key (học sinh bấm X trên banner).
   public clearKeyNotice() {
     this.keyNoticeState = null;
+    this.notify();
+  }
+
+  // Xóa thông báo lỗi giọng đọc (học sinh bấm X trên banner lỗi).
+  public clearErrorMessage() {
+    this.errorMessageState = null;
     this.notify();
   }
 
@@ -1077,9 +1126,16 @@ class TTSManager {
     if (config.googleKey !== undefined) {
       this.googleApiKey = config.googleKey.trim();
       if (typeof window !== "undefined") {
-        localStorage.setItem("thpt_tts_google_key", this.googleApiKey);
         if (this.googleApiKey) {
+          localStorage.setItem("thpt_tts_google_key", this.googleApiKey);
           localStorage.setItem("custom_gemini_api_key", this.googleApiKey);
+        } else {
+          // 07/12/2026 — Xóa key HS phải xóa HẲN cả 2 chỗ lưu key Gemini
+          // (thpt_tts_google_key VÀ custom_gemini_api_key): trước đây chỉ
+          // ghi chuỗi rỗng vào thpt_tts_google_key, còn custom_gemini_api_key
+          // vẫn giữ key cũ nên getActiveApiKey() đọc lại key đã xóa.
+          localStorage.removeItem("thpt_tts_google_key");
+          localStorage.removeItem("custom_gemini_api_key");
         }
       }
     }
@@ -1238,8 +1294,14 @@ class TTSManager {
     } else if (provider === "gemini" || provider === "google") {
       this.googleApiKey = trimmed;
       if (typeof window !== "undefined") {
-        localStorage.setItem("thpt_tts_google_key", trimmed);
-        if (trimmed) localStorage.setItem("custom_gemini_api_key", trimmed);
+        if (trimmed) {
+          localStorage.setItem("thpt_tts_google_key", trimmed);
+          localStorage.setItem("custom_gemini_api_key", trimmed);
+        } else {
+          // Xóa key phải xóa hẳn cả 2 chỗ (xem saveAndApplyConfig).
+          localStorage.removeItem("thpt_tts_google_key");
+          localStorage.removeItem("custom_gemini_api_key");
+        }
       }
     }
     this.notify();
@@ -1282,8 +1344,10 @@ class TTSManager {
    * - Đọc câu hiện tại (isPrefetch=false): luôn được gửi (ưu tiên cao nhất).
    * - Tải trước (isPrefetch=true): bỏ qua nếu đang có BẤT KỲ request nào chạy
    *   (câu hiện tại đang tải) — key chung chỉ 3 lượt/phút, 2 request song song
-   *   dễ bị 429 rồi thử lại, làm chậm chính câu học sinh đang nghe. Lần tải
-   *   trước bị hoãn sẽ tự chạy khi hàng đợi rỗng (xem pendingPrefetch).
+   *   dễ bị 429 rồi thử lại, làm chậm chính câu học sinh đang nghe.
+   *   07/12/2026: prefetchQuestion không còn tạo request mới (chỉ lấy từ
+   *   cache) nên nhánh isPrefetch này gần như không còn được gọi — giữ lại
+   *   làm hàng rào an toàn nếu sau này prefetch được bật lại có kiểm soát.
    * Trả null khi prefetch bị bỏ qua vì quá tải.
    */
   private async postTts(
@@ -1302,13 +1366,6 @@ class TTSManager {
       });
     } finally {
       this.activeTtsRequests--;
-      // Hàng đợi vừa rỗng mà có lần tải trước đang chờ -> chạy nó ngay để
-      // câu tiếp theo vẫn được chuẩn bị sẵn, nhưng không tranh với câu hiện tại.
-      if (this.activeTtsRequests === 0 && this.pendingPrefetch) {
-        const pending = this.pendingPrefetch;
-        this.pendingPrefetch = null;
-        void this.prefetchQuestion(pending.rawContent, pending.questionPrefix, pending.lang);
-      }
     }
   }
 
@@ -1321,17 +1378,44 @@ class TTSManager {
   private async fetchServerAudio(
     body: Record<string, unknown>,
     controller: AbortController,
-    isPrefetch: boolean
+    isPrefetch: boolean,
+    opts?: { onResponse?: (res: Response) => void }
   ): Promise<{ url: string; quotaNotice: string | null } | null> {
     try {
       const res = await this.postTts(body, controller.signal, isPrefetch);
       if (!res) return null;
       if (!res.ok) {
         const errData = await res.json().catch(() => ({}));
-        // Server báo hết chuỗi fallback -> dùng giọng trình duyệt.
+        // Server báo hết chuỗi fallback -> dùng giọng trình duyệt (không
+        // phải lỗi cần báo: máy chủ đã cố hết cách rồi).
         if (errData.fallback === "browser") return null;
+        // 07/12/2026 — Lỗi phải hiện rõ, không nuốt im lặng: trước đây mọi
+        // mã lỗi HTTP (401/429/400/500/503) đều trả null giống hệt nhau nên
+        // học sinh chỉ thấy giọng máy mà không biết vì sao. Nay phân biệt:
+        // 401 phiên hết hạn -> nhắc đăng nhập lại; 429 rate-limit app ->
+        // nhắc đang đông, thử lại sau ít phút; lỗi khác -> hiện thông báo
+        // máy chủ gửi (đã là tiếng Việt thân thiện). Chỉ 200 + header
+        // X-TTS-Notice mới là đường hết lượt Gemini (giữ nguyên).
+        // Lỗi vẫn đọc giọng trình duyệt dự phòng (speakQuestion lo phần đó),
+        // không bao giờ im lặng vì lỗi server. Prefetch (chạy nền) không
+        // hiện banner để khỏi làm phiền lúc đang học.
+        if (!isPrefetch) {
+          if (res.status === 401) {
+            this.errorMessageState = "Phiên đăng nhập đã hết hạn, em đăng nhập lại nhé.";
+          } else if (res.status === 429) {
+            this.errorMessageState = "Máy chủ đang đông, em thử lại sau ít phút nhé.";
+          } else if (typeof errData.message === "string" && errData.message.trim()) {
+            this.errorMessageState = errData.message.trim();
+          } else {
+            this.errorMessageState = "Máy chủ đọc đề tạm lỗi, đang đọc bằng giọng trình duyệt.";
+          }
+          this.notify();
+        }
         return null;
       }
+      // Đã nhận được header phản hồi 200 = thân audio đang tải về (cầu chì
+      // 2 giai đoạn dùng tín hiệu này để chờ thêm thay vì cắt cứng).
+      opts?.onResponse?.(res);
       // Server tự chuyển giọng mặc định Edge vì key hết lượt (429): vẫn phát
       // bình thường, chỉ nhắc nhẹ để học sinh biết (kèm nút mở hướng dẫn nạp key).
       // Thông báo hết lượt được mã hóa percent-encoding ở header (header
@@ -1369,14 +1453,14 @@ class TTSManager {
    */
   private async waitForInFlightAudio(
     cacheKey: string,
-    fuseTimer: ReturnType<typeof setTimeout>
+    fuseGeneration: number
   ): Promise<{ url: string; quotaNotice: string | null } | null> {
     for (;;) {
       if (this.audioCache.has(cacheKey)) {
         return { url: this.audioCache.get(cacheKey)!, quotaNotice: null };
       }
       // Cầu chì đã nổ hoặc lần đọc này đã bị hủy/chuyển câu.
-      if (this.instantVoiceFuseTimer !== fuseTimer) return null;
+      if (this.instantVoiceFuseGeneration !== fuseGeneration) return null;
       // Lượt tải trước đã xong mà không có cache (lỗi máy chủ): dừng đợi.
       if (!this.inFlightCacheKeys.has(cacheKey)) return null;
       await new Promise((r) => setTimeout(r, 100));
@@ -1393,12 +1477,15 @@ class TTSManager {
    * không dùng) và đợi kiểm tra key máy chủ (tối đa 3 giây). Từ 04/12/2026
    * Gemini trả MP3 ~8KB nên tải nhanh hơn nhiều, cầu chì nới lên 6 giây.
    *
-   * Cách sửa: đua âm thanh máy chủ với "cầu chì" 6 giây —
+   * Cách sửa: đua âm thanh máy chủ với "cầu chì" 2 giai đoạn —
    * - Âm thanh máy chủ về kịp trong 6 giây (mạng nhanh, hàm ấm, hoặc MP3
    *   Gemini ~8KB tải xong trong ~5 giây trên mạng chậm): phát giọng
    *   Gemini/Edge đã chọn như cũ.
-   * - Quá 6 giây: đọc NGAY bằng giọng trình duyệt (speechSynthesis, không
-   *   cần tải gì nên bắt đầu trong tích tắc); request máy chủ vẫn chạy nền
+   * - Quá 6 giây mà fetch ĐÃ nhận được header (thân audio đang tải về):
+   *   chờ thêm tối đa 6 giây nữa thay vì cắt cứng; mạng chậm (2g/slow-2g)
+   *   thì giai đoạn 1 là 10 giây. Chỉ khi sau giai đoạn 1 chưa có phản hồi
+   *   gì mới đọc NGAY bằng giọng trình duyệt (speechSynthesis, không cần
+   *   tải gì nên bắt đầu trong tích tắc); request máy chủ vẫn chạy nền
    *   để lưu cache — bấm nghe lại thì phát giọng Gemini/Edge ngay.
    * - Âm thanh đã có trong cache phiên: phát ngay lập tức (0ms).
    * Không đợi kiểm tra key máy chủ nữa: máy chủ tự dùng key của nó khi tạo
@@ -1415,8 +1502,6 @@ class TTSManager {
     // bên dưới) — lượt đó đã tốn quota từ lúc gửi, cứ để tải xong vào cache.
     // Hủy tải trước câu cũ để nhường suất cho câu đang đọc
     this.abortPrefetch();
-    // Bắt đầu đọc câu mới thì lần tải trước đang chờ của câu cũ không còn ý nghĩa.
-    this.pendingPrefetch = null;
 
     this.stop(false);
     this.errorMessageState = null;
@@ -1509,7 +1594,7 @@ class TTSManager {
       return;
     }
 
-    // 3. Đua âm thanh máy chủ với cầu chì 6 giây (xem chú thích ở đầu hàm).
+    // 3. Đua âm thanh máy chủ với cầu chì 2 GIAI ĐOẠN (xem chú thích ở đầu hàm).
     this.currentSpeechCacheKey = cacheKey;
     this.isLoadingState = true;
     this.notify();
@@ -1518,18 +1603,47 @@ class TTSManager {
     this.currentAbortController = controller;
 
     let instantStarted = false;
-    // Giữ handle cục bộ: lần đọc cũ (đã bị hủy) không được xóa cầu chì của
-    // lần đọc mới khi continuation của nó chạy sau (xem D1 trong harness).
-    const fuseTimer = setTimeout(() => {
-      if (this.instantVoiceFuseTimer === fuseTimer) this.instantVoiceFuseTimer = null;
+    // fetch đã nhận header phản hồi 200 hay chưa (thân audio đang tải về):
+    // fetchServerAudio báo qua onResponse (xem dưới).
+    let headersReceived = false;
+    // Số thế hệ cầu chì của lần đọc này: callback cũ không được nổ nhầm
+    // sang lần đọc mới (xem instantVoiceFuseGeneration).
+    const fuseGeneration = ++this.instantVoiceFuseGeneration;
+    const fireBrowserVoice = () => {
+      if (this.instantVoiceFuseGeneration !== fuseGeneration) return;
+      this.instantVoiceFuseTimer = null;
       if (controller.signal.aborted) return;
       instantStarted = true;
       this.isLoadingState = false;
       this.notify();
       // Giọng trình duyệt đọc ngay; request máy chủ vẫn chạy nền để lưu cache.
       this.speakBrowserUtterance(fullText, activeVoice.gender, undefined, lang);
-    }, INSTANT_VOICE_FUSE_MS);
-    this.instantVoiceFuseTimer = fuseTimer;
+    };
+    // Mạng chậm (2g/slow-2g) thì giai đoạn 1 là 10 giây thay vì 6 giây.
+    let slowNetwork = false;
+    try {
+      const conn = (
+        navigator as unknown as { connection?: { effectiveType?: string } }
+      )?.connection;
+      slowNetwork = conn?.effectiveType === "2g" || conn?.effectiveType === "slow-2g";
+    } catch {}
+    const stage1Ms = slowNetwork
+      ? INSTANT_VOICE_FUSE_SLOW_NETWORK_MS
+      : INSTANT_VOICE_FUSE_MS;
+    this.instantVoiceFuseTimer = setTimeout(() => {
+      if (this.instantVoiceFuseGeneration !== fuseGeneration) return;
+      if (headersReceived) {
+        // Đã có header = thân audio đang tải về: chờ thêm tối đa 6 giây nữa
+        // thay vì cắt cứng (mạng chậm/cold start).
+        this.instantVoiceFuseTimer = setTimeout(
+          fireBrowserVoice,
+          INSTANT_VOICE_FUSE_STAGE2_MS
+        );
+      } else {
+        // Chưa có phản hồi gì sau giai đoạn 1: đọc giọng trình duyệt ngay.
+        fireBrowserVoice();
+      }
+    }, stage1Ms);
 
     // addedByMe: chỉ lần đọc này mới được xóa cacheKey khỏi inFlightCacheKeys
     // (xem waitForInFlightAudio) — lượt tải trước đang chạy KHÔNG được xóa
@@ -1541,19 +1655,23 @@ class TTSManager {
       // đã tốn quota, tải trùng vừa phí lượt vừa dễ 429.
       let result: { url: string; quotaNotice: string | null } | null = null;
       if (this.inFlightCacheKeys.has(cacheKey)) {
-        result = await this.waitForInFlightAudio(cacheKey, fuseTimer);
+        result = await this.waitForInFlightAudio(cacheKey, fuseGeneration);
       }
       if (result === null && !instantStarted && !controller.signal.aborted) {
         // Không có prefetch đang chạy, hoặc prefetch thất bại mà cầu chì
         // chưa nổ: tải chính như cũ.
         this.inFlightCacheKeys.add(cacheKey);
         addedByMe = true;
-        result = await this.fetchServerAudio(serverBody, controller, false);
+        result = await this.fetchServerAudio(serverBody, controller, false, {
+          onResponse: () => {
+            headersReceived = true;
+          },
+        });
       }
       // Chỉ xóa cầu chì khi nó vẫn là của lần đọc này (lần đọc mới hơn đã
       // thay timer khác thì không được động vào).
-      if (this.instantVoiceFuseTimer === fuseTimer) {
-        clearTimeout(fuseTimer);
+      if (this.instantVoiceFuseGeneration === fuseGeneration && this.instantVoiceFuseTimer) {
+        clearTimeout(this.instantVoiceFuseTimer);
         this.instantVoiceFuseTimer = null;
       }
       if (addedByMe) this.inFlightCacheKeys.delete(cacheKey);
@@ -1615,8 +1733,8 @@ class TTSManager {
         this.currentAbortController = null;
       }
     } catch (err: any) {
-      if (this.instantVoiceFuseTimer === fuseTimer) {
-        clearTimeout(fuseTimer);
+      if (this.instantVoiceFuseGeneration === fuseGeneration && this.instantVoiceFuseTimer) {
+        clearTimeout(this.instantVoiceFuseTimer);
         this.instantVoiceFuseTimer = null;
       }
       if (addedByMe) this.inFlightCacheKeys.delete(cacheKey);
@@ -1635,100 +1753,36 @@ class TTSManager {
   }
 
   /**
-   * Tải trước (pre-fetch) âm thanh của câu hỏi tiếp theo chạy ngầm
+   * Tải trước (pre-fetch) âm thanh của câu hỏi — CHỈ LẤY TỪ CACHE, KHÔNG BAO
+   * GIỜ TẠO MỚI TỐN LƯỢT (07/12/2026 — Sửa giọng đọc).
+   *
+   * Nguyên nhân chính hết lượt: quota chung 5 key ≈ 50 lượt/ngày, mà mỗi
+   * câu xem qua tốn 2 lượt Gemini (1 đọc chính + 1 prefetch câu sau) nên
+   * chỉ ~25 câu cho TOÀN TRƯỜNG/ngày — hết lượt trước 09:26 sáng thứ Hai là
+   * gần như chắc chắn. Từ nay prefetch KHÔNG gửi request /api/tts mới: nó
+   * chỉ kiểm tra cache phiên (câu đã có sẵn thì speakQuestion phát ngay,
+   * 0 lượt) và bỏ qua trong mọi trường hợp còn lại. Lượt đọc chính vẫn
+   * tốn 1 lượt/câu như cũ; câu sau không còn được chuẩn bị sẵn.
+   *
+   * TRADE-OFF (thầy đã biết): câu tiếp theo KHÔNG còn đọc ngay lần đầu khi
+   * chuyển tới (chưa có cache) — học sinh bấm "Đọc lại" hoặc chờ tải nền:
+   * lần đọc chính của câu đó vẫn chạy như thường, chỉ không có sẵn từ
+   * trước. Đổi lại mỗi câu xem qua tối đa 1 lượt thay vì 2, quota chung
+   * đủ cho ~50 câu/ngày thay vì ~25 câu.
+   *
+   * Giữ lại hàm + chữ ký để QuestionCard không phải sửa nhiều, và để sau
+   * này nếu thầy thêm key/project thì bật lại prefetch có kiểm soát (vd chỉ
+   * prefetch khi serverGeminiDailyRemaining còn nhiều) mà không đổi call-site.
    */
   public async prefetchQuestion(rawContent: string, questionPrefix?: string, lang: TtsLang = "vi") {
     if (typeof window === "undefined" || !this.isEnabled) return;
-    const activeVoice = this.getActiveVoice();
-
-    // Giọng máy không cần tải mạng
-    if (activeVoice.id === "free_male" || activeVoice.id.startsWith("browser_")) return;
-
-    // Không đợi kiểm tra key máy chủ nữa (máy chủ tự dùng key của nó khi tạo
-    // âm thanh): chỉ bỏ qua lượt tải trước khi ĐÃ CHẮC không có key (kiểm tra
-    // xong rồi mà vẫn không có key nào). Nếu chưa kiểm tra xong thì cứ tải —
-    // máy chủ có key thì dùng, không có thì trả 400, không mất lượt nào.
-    const apiKey = this.getActiveApiKey();
-    const canUseKey = Boolean(apiKey || this.hasServerKeyFor(activeVoice.provider));
-    if (
-      (activeVoice.provider === "gemini" ||
-        activeVoice.provider === "fpt" ||
-        activeVoice.provider === "openai") &&
-      this.serverKeysChecked &&
-      !canUseKey
-    ) {
-      return;
-    }
-
-    const normalizedContent = normalizeTextForSpeech(rawContent, lang);
-    if (!normalizedContent) return;
-
-    const fullText = questionPrefix
-      ? `${questionPrefix} . ${normalizedContent}`
-      : normalizedContent;
-
-    const cacheKey = `${lang}_${activeVoice.id}_${this.speed}_${this.getGeminiStyle(lang)}_${fullText}`;
-    if (this.audioCache.has(cacheKey)) return;
-    // Câu đang được đọc chính / đang có request chạy: không tải trùng (tránh
-    // 2 lần gọi Gemini cho cùng 1 câu khi học sinh chuyển câu nhanh — lần tải
-    // trước cũ hoãn lại có thể chạm đúng câu học sinh vừa chuyển tới).
-    if (this.inFlightCacheKeys.has(cacheKey) || cacheKey === this.currentSpeechCacheKey) return;
-
-    // Lần tải trước mới nhất thắng lần cũ đang chờ (học sinh đã chuyển câu khác).
-    this.pendingPrefetch = null;
-
-    // Nếu câu hiện tại đang tải, HOÃN tải trước lại thay vì gửi song song:
-    // 2 request cùng lúc vào key chung (3 lượt/phút) dễ bị 429 + thử lại, làm
-    // chậm chính câu đang nghe. Lần hoãn này tự chạy khi hàng đợi rỗng.
-    if (this.activeTtsRequests > 0) {
-      this.pendingPrefetch = { rawContent, questionPrefix, lang };
-      return;
-    }
-
-    // Chỉ 1 prefetch chạy tại 1 thời điểm: hủy request tải trước cũ khi chuyển câu nhanh.
-    this.abortPrefetch();
-    const prefetchController = new AbortController();
-    this.prefetchAbortController = prefetchController;
-
-    this.inFlightCacheKeys.add(cacheKey);
-    try {
-      // Giọng Edge đã lưu mà sai ngôn ngữ của câu thì đổi sang giọng Edge
-      // đúng ngôn ngữ (xem speakQuestion) — còn Gemini/FPT/OpenAI thì giữ
-      // nguyên giọng đã chọn, chỉ gửi thêm lang để máy chủ chọn style đúng.
-      const prefetchVoice =
-        activeVoice.provider === "edge"
-          ? resolveEdgeVoice(activeVoice.apiVoiceKey, activeVoice.gender, lang)
-          : activeVoice.apiVoiceKey;
-      const result = await this.fetchServerAudio(
-        {
-          text: fullText,
-          provider: activeVoice.provider,
-          voice: prefetchVoice,
-          speed: this.speed,
-          lang,
-          style: this.getGeminiStyle(lang) || undefined,
-          apiKey: apiKey,
-        },
-        prefetchController,
-        true
-      );
-
-      if (result) {
-        // Như speakQuestion: không lưu âm thanh dự phòng khi hết lượt.
-        if (!result.quotaNotice) {
-          this.audioCache.set(cacheKey, result.url);
-        }
-        try {
-          const preAudio = new Audio(result.url);
-          preAudio.preload = "auto";
-          preAudio.load();
-        } catch {}
-      }
-    } catch {
-      // Tải trước lỗi thì thôi — câu đó sẽ dùng cầu chì giọng trình duyệt khi tới lượt.
-    } finally {
-      this.inFlightCacheKeys.delete(cacheKey);
-    }
+    // Không gửi request mới trong mọi trường hợp: chỉ "chạm" cache để
+    // speakQuestion biết câu này đã sẵn (nó tự kiểm tra audioCache trước
+    // khi fetch). Mọi đường tạo audio mới cho câu chưa có cache đều bị bỏ.
+    void rawContent;
+    void questionPrefix;
+    void lang;
+    return;
   }
 
   // Đợi danh sách giọng trình duyệt về (hồ sơ mới/ẩn danh getVoices() trống
@@ -2079,6 +2133,8 @@ class TTSManager {
       clearTimeout(this.instantVoiceFuseTimer);
       this.instantVoiceFuseTimer = null;
     }
+    // Vô hiệu mọi callback cầu chì (giai đoạn 1/2) của lần đọc cũ.
+    this.instantVoiceFuseGeneration++;
     this.speechGeneration++;
     this.currentSpeechCacheKey = null;
 

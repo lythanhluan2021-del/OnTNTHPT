@@ -122,7 +122,12 @@ export const ApiKeyModal: React.FC<ApiKeyModalProps> = ({
           message: "Đã lưu API Key thành công!",
         });
       } else {
+        // Xóa key HS phải xóa hẳn cả 2 chỗ lưu key Gemini (07/12/2026):
+        // custom_gemini_api_key (Trợ lý/Socratic dùng) VÀ thpt_tts_google_key
+        // (giọng đọc dùng) — trước đây chỉ xóa 1 chỗ nên chỗ còn lại vẫn
+        // đọc lại key cũ.
         localStorage.removeItem("custom_gemini_api_key");
+        localStorage.removeItem("thpt_tts_google_key");
         setTestResult({
           status: "idle",
           message: "Đã xóa API Key cá nhân. Chuyển về chế độ Offline.",
@@ -138,7 +143,9 @@ export const ApiKeyModal: React.FC<ApiKeyModalProps> = ({
   const handleClearKey = () => {
     setApiKey("");
     if (typeof window !== "undefined") {
+      // Xóa hẳn cả 2 chỗ lưu key Gemini (xem handleSave).
       localStorage.removeItem("custom_gemini_api_key");
+      localStorage.removeItem("thpt_tts_google_key");
     }
     setTestResult({
       status: "idle",

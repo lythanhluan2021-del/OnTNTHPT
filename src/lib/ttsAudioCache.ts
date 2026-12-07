@@ -116,6 +116,8 @@ export interface TtsCacheStore {
   zcard(key: string): Promise<number>;
   zpopmin(key: string, count: number): Promise<unknown>;
   del(...keys: string[]): Promise<unknown>;
+  incr(key: string): Promise<number>;
+  expire(key: string, seconds: number): Promise<unknown>;
 }
 
 function resolveStore(client?: TtsCacheStore | null): TtsCacheStore | null {
@@ -213,5 +215,79 @@ export async function setPersistentTtsAudio(
     }
   } catch (e) {
     console.warn("[TTS Cache] Ghi cache bền vững lỗi, bỏ qua:", e);
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Bộ đếm lượt Gemini dùng chung theo ngày (07/12/2026 — Sửa giọng đọc).
+//
+// Vấn đề: quota chung 5 key ≈ 50 lượt/ngày, nhưng app không biết đã dùng
+// bao nhiêu — học sinh chỉ thấy giọng máy im lặng khi hết lượt. Bộ đếm này
+// cho /api/tts/status biết còn khoảng bao nhiêu lượt để client hiện rõ.
+// - Khóa: thpt:tts:quota:<YYYY-MM-DD> (ngày giờ Việt Nam), INCR +1 mỗi lần
+//   tạo audio Gemini THÀNH CÔNG (route /api/tts nhánh Gemini + /api/tts/preview).
+// - Giới hạn = số key máy chủ × 10 lượt/ngày/key (đọc số key lúc chạy).
+// - Chỉ là số liệu HIỂN THỊ (best-effort, theo instance Redis dùng chung):
+//   bộ đếm lỗi / không có Redis thì no-op, TRẢ null, KHÔNG BAO GIỜ chặn TTS
+//   (luôn cho tạo audio dù đếm sai). Cache trúng (0 lượt Gemini) không đếm.
+// - Không có Redis (chưa cấu hình) thì mọi hàm thành no-op an toàn.
+// ---------------------------------------------------------------------------
+export const TTS_QUOTA_KEY_PREFIX = "thpt:tts:quota:";
+export const TTS_QUOTA_PER_KEY_PER_DAY = 10;
+
+export function getTtsQuotaDateString(now = new Date()): string {
+  try {
+    return new Intl.DateTimeFormat("en-CA", {
+      timeZone: "Asia/Ho_Chi_Minh",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+    }).format(now);
+  } catch {
+    return now.toISOString().slice(0, 10);
+  }
+}
+
+export function getTtsQuotaKey(dateStr = getTtsQuotaDateString()): string {
+  return `${TTS_QUOTA_KEY_PREFIX}${dateStr}`;
+}
+
+// Tăng 1 mỗi lần tạo audio Gemini thành công. Lỗi -> no-op, không ném.
+export async function recordGeminiTtsSuccess(
+  client?: TtsCacheStore | null
+): Promise<void> {
+  const store = resolveStore(client);
+  if (!store) return;
+  try {
+    const key = getTtsQuotaKey();
+    const count = await store.incr(key);
+    // Lượt đầu tiên trong ngày: đặt hạn 48h để khóa cũ tự dọn (ngày mai
+    // dùng khóa mới; hạn 48h thay vì 24h để không xóa nhầm khi lệch múi giờ).
+    if (count === 1) {
+      try {
+        await store.expire(key, 48 * 3600);
+      } catch {
+        // bỏ qua
+      }
+    }
+  } catch (e) {
+    console.warn("[TTS Quota] Tăng bộ đếm lượt Gemini lỗi (bỏ qua):", e);
+  }
+}
+
+// Số lượt Gemini đã dùng hôm nay, hoặc null khi không đếm được (không Redis / lỗi).
+export async function readGeminiTtsDailyCount(
+  client?: TtsCacheStore | null
+): Promise<number | null> {
+  const store = resolveStore(client);
+  if (!store) return null;
+  try {
+    const raw = await store.get(getTtsQuotaKey());
+    if (raw == null) return 0;
+    const n = typeof raw === "number" ? raw : parseInt(String(raw), 10);
+    return Number.isFinite(n) && n >= 0 ? n : null;
+  } catch (e) {
+    console.warn("[TTS Quota] Đọc bộ đếm lượt Gemini lỗi (bỏ qua):", e);
+    return null;
   }
 }
