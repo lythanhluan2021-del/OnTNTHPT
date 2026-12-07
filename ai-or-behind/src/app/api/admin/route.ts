@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { loadDb, saveDb, verifyPin, hashPin, isDefaultPin, storageKind, type Db } from "@/lib/store";
+import { compareStudentsByClass } from "@/lib/data";
 
 function needPin(db: Db, pin: unknown): boolean {
   return typeof pin === "string" && verifyPin(db, pin);
@@ -26,7 +27,7 @@ export async function GET(req: Request) {
       for (const a of atts) for (const ans of a.answers) if (!ans.correct) wrongOd[ans.odCode] = (wrongOd[ans.odCode] || 0) + 1;
       const weakest = Object.entries(wrongOd).sort((x, y) => y[1] - x[1])[0]?.[0] || "";
       return { id: s.id, name: s.name, className: s.className, attempts: atts.length, avgPct: totalQ ? Math.round((totalC / totalQ) * 100) : null, weakestOd: weakest, lastAt: atts[atts.length - 1]?.createdAt || "" };
-    });
+    }).sort(compareStudentsByClass);
     const allWrong: Record<string, number> = {};
     for (const a of db.attempts) for (const ans of a.answers) if (!ans.correct) allWrong[ans.odCode] = (allWrong[ans.odCode] || 0) + 1;
     const weakestClass = Object.entries(allWrong).sort((x, y) => y[1] - x[1]).slice(0, 5);

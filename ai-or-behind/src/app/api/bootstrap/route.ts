@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { loadDb, storageKind } from "@/lib/store";
-import { LESSONS, WORKSHOP_TOPICS, RUBRIC } from "@/lib/data";
+import { LESSONS, WORKSHOP_TOPICS, RUBRIC, compareStudentsByClass } from "@/lib/data";
 
 // Dữ liệu khởi tạo cho học sinh: danh sách học sinh + câu hỏi KHÔNG kèm đáp án đúng.
 export async function GET() {
@@ -9,7 +9,7 @@ export async function GET() {
     .filter((q) => (q as unknown as { isActive?: boolean }).isActive !== false)
     .map((q) => ({ id: q.id, domain: q.domain, odCode: q.odCode, stem: q.stem, options: q.options }));
   return NextResponse.json({
-    students: db.students,
+    students: [...db.students].sort(compareStudentsByClass),
     questions,
     lessons: LESSONS,
     workshopTopics: WORKSHOP_TOPICS,

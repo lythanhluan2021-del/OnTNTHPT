@@ -50,31 +50,45 @@ export const QUESTIONS: Question[] = [
 // Danh sách học sinh đã đăng ký qua Google Form (chỉ họ tên + lớp).
 // Lấy từ bảng "Đăng ký dự thi AI OR BEHIND 2026–2027" ngày 07/12/2026: 23 em.
 // Còn thiếu 5 em nữa mới đủ 28 — thầy bổ sung sau qua trang quản trị.
+// Sắp xếp học sinh theo khối lớp nhỏ đến lớn (10 → 11 → 12),
+// trong cùng một khối theo số lớp tăng dần (vd: 10A6, 10A8, 10A10).
+// Không sắp theo tên A–Z.
+export function parseClass(className: string): [number, number] {
+  const m = /^\s*(\d+)\s*A?\s*(\d+)/i.exec(className || "");
+  if (!m) return [99, 99];
+  return [parseInt(m[1], 10), parseInt(m[2], 10)];
+}
+export function compareStudentsByClass(a: { className: string }, b: { className: string }): number {
+  const [ga, na] = parseClass(a.className);
+  const [gb, nb] = parseClass(b.className);
+  return ga !== gb ? ga - gb : na - nb;
+}
+
 export interface SeedStudent { name: string; className: string; }
 export const SEED_STUDENTS: SeedStudent[] = [
+  { name: "Huỳnh Ngọc Quyền", className: "10A6" },
+  { name: "Dương Thị Lan Anh", className: "10A8" },
+  { name: "Nguyễn Thái Thanh Trúc", className: "10A8" },
+  { name: "Huỳnh Thị Kim Ngân", className: "10A10" },
+  { name: "Nguyễn Hoài Anh", className: "11A10" },
+  { name: "Lâm Châu Kỳ", className: "11A10" },
+  { name: "Nguyễn Tấn Đạt", className: "12A1" },
+  { name: "Lê Nguyễn Kim Ngân", className: "12A1" },
+  { name: "Cao Thị Bảo Trâm", className: "12A1" },
+  { name: "Đinh Đức Tiến", className: "12A1" },
+  { name: "Lê Công Định", className: "12A1" },
+  { name: "Phạm Văn Trường Giang", className: "12A4" },
+  { name: "Nguyễn Hoàng Huy", className: "12A4" },
+  { name: "Hồ Minh Kha", className: "12A4" },
   { name: "Võ Lâm Thúy Hiền", className: "12A5" },
   { name: "Phan Hồng Quyên", className: "12A5" },
   { name: "Dương Trung Thắng", className: "12A5" },
-  { name: "Nguyễn Hoài Anh", className: "11A10" },
-  { name: "Huỳnh Thị Kim Ngân", className: "10A10" },
-  { name: "Nguyễn Tấn Đạt", className: "12A1" },
-  { name: "Dương Thị Lan Anh", className: "10A8" },
   { name: "Đặng Thị Huỳnh Mai", className: "12A5" },
-  { name: "Nguyễn Thái Thanh Trúc", className: "10A8" },
-  { name: "Lê Nguyễn Kim Ngân", className: "12A1" },
-  { name: "Phạm Văn Trường Giang", className: "12A4" },
   { name: "Nguyễn Thị Bảo Ngân", className: "12A5" },
   { name: "Mai Bảo Trân", className: "12A5" },
   { name: "Tăng Bảo Nhi", className: "12A5" },
-  { name: "Cao Thị Bảo Trâm", className: "12A1" },
-  { name: "Lâm Châu Kỳ", className: "11A10" },
-  { name: "Huỳnh Ngọc Quyền", className: "10A6" },
   { name: "Nguyễn Trọng Phúc", className: "12A6" },
   { name: "Nguyễn Thị Anh Thư", className: "12A7" },
-  { name: "Nguyễn Hoàng Huy", className: "12A4" },
-  { name: "Hồ Minh Kha", className: "12A4" },
-  { name: "Đinh Đức Tiến", className: "12A1" },
-  { name: "Lê Công Định", className: "12A1" },
 ];
 
 export const DRIVE_FOLDER_URL =

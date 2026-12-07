@@ -14,7 +14,7 @@
 import fs from "fs";
 import path from "path";
 import crypto from "crypto";
-import { QUESTIONS, SEED_STUDENTS, DRIVE_FOLDER_URL, type Question } from "./data";
+import { QUESTIONS, SEED_STUDENTS, DRIVE_FOLDER_URL, compareStudentsByClass, type Question } from "./data";
 
 export interface Student { id: number; name: string; className: string; }
 export interface AttemptAnswer { q: number; chosen: number; correct: boolean; odCode: string; }
@@ -45,7 +45,7 @@ export function hashPin(pin: string): string {
 
 function defaultDb(): Db {
   return {
-    students: SEED_STUDENTS.map((s, i) => ({ id: i + 1, name: s.name, className: s.className })),
+    students: [...SEED_STUDENTS].sort(compareStudentsByClass).map((s, i) => ({ id: i + 1, name: s.name, className: s.className })),
     questions: QUESTIONS,
     attempts: [],
     workshops: [],
