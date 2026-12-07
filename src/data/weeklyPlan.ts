@@ -13,7 +13,7 @@ export const WEEKLY_PLAN: WeekPlanItem[] = [
     weekNumber: 2,
     weekNumbers: [2, 3, 4, 5, 6],
     title: "Chuyên đề 10F: Luyện tập NNLT Python (Tin học 10)",
-    chapter: "Phần 1: Luyện tập NNLT Python (Tuần 2 – 6)",
+    chapter: "Ôn tập lớp 10/11",
     periods: 10,
     topicIds: ["tin-lap-trinh-python"],
     subjectId: "tin-hoc-12",

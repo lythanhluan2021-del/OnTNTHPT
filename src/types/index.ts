@@ -208,7 +208,7 @@ export interface WeekPlanItem {
   weekNumber: number; // Tuần bắt đầu (2, 7, 8, ...)
   weekNumbers: number[]; // [2, 3, 4, 5, 6] hoặc [7]
   title: string; // "Luyện tập NNLT Python", "Giới thiệu Trí tuệ Nhân tạo", ...
-  chapter: string; // "Phần 1: Luyện tập NNLT Python (Tuần 2 – 6)"
+  chapter: string; // "Ôn tập lớp 10/11"
   periods: number; // Số tiết (ví dụ: 10, 2, 6)
   topicIds: string[]; // ['tin-lap-trinh-python']
   subjectId: string; // 'tin-hoc-12'

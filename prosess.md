@@ -1759,3 +1759,7 @@ Nhóm 5 — lớn, kỹ thuật toàn hệ thống: (18) Chấm điểm phía se
 ## 07/12/2026 ~12:26 — Đổi CN thành CNCN + icon riêng CNCN/CNNN (thầy yêu cầu)
 - Thầy: môn CN sửa thành CNCN (Công nghệ công nghiệp). Đã đổi: subject cong-nghe-12 → cncn-12 "Công nghệ công nghiệp 12", topic cncn-dang-cap-nhat; bảng SUBJECT_ICONS: short "CN" → "CNCN".
 - Thầy: sửa icon CNCN/CNNN cho phù hợp. Đã đổi: CNCN dùng Factory (nhà máy, xám), CNNN dùng Tractor (máy kéo, xanh lá nhạt); bỏ Cpu (trước đây cả hai dùng chung Cpu, trùng nhau và không rõ nghĩa). Sinh vẫn Leaf (xanh ngọc) — khác với Tractor.
+
+## 07/12/2026 ~12:44 — Đổi tên chương "Phần 1: Luyện tập NNLT Python (Tuần 2 – 6)" → "Ôn tập lớp 10/11"
+- Kiểm tra trước khi đổi: chương chỉ có đúng 2 topic, cả hai đều là nội dung lớp 10/11 (10F Python + Bài 1 lớp 10), không có topic lớp 12 nào → đủ điều kiện đổi tên theo quyết định của thầy.
+- Đã đổi 39 chỗ trong sampleBank.ts (2 chapterName của topic + 37 chapterName của câu hỏi) + 1 chỗ trong weeklyPlan.ts (tuan-02-06) + 1 dòng chú thích trong src/types/index.ts. Không đổi title tuần ("Chuyên đề 10F...") vì thầy chỉ quyết đổi tên chương.
