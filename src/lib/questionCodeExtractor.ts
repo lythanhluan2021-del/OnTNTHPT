@@ -184,6 +184,11 @@ export function extractWebCode(content: string): ExtractedWebCode | null {
     const frag = m[0].trim();
     const innerText = (m[2] || "").replace(/<[^>]*>/g, "").trim();
     if (!isRealHtmlFragment(innerText)) continue;
+    // Loại các "cặp thẻ" bắt nhầm: nội dung trong thẻ lại chứa thẻ mở cùng
+    // tên (vd "<a> trong đoạn code HTML sau <a href=...>...</a>" — đề viết
+    // kiểu nhắc tên thẻ, câu văn xuôi lọt vào giữa 2 thẻ <a>). Đó không
+    // phải đoạn mã thật. (Sửa 07/12/2026: B20-D13-MC-15 trích sai kiểu này.)
+    if (new RegExp(`<${m[1]}\\b`, "i").test(m[2] || "")) continue;
     frags.push(frag);
   }
   // Luật CSS đứng riêng (không nằm trong <style>).

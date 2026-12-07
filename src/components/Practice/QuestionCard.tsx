@@ -18,7 +18,6 @@ import {
   extractWebCode,
   extractSqlQuery,
   buildQuestionIdeTitle,
-  NO_CODE_NOTE,
 } from "@/lib/questionCodeExtractor";
 
 interface QuestionCardProps {
@@ -114,8 +113,9 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
   // --- Mã nguồn cho nút IDE (sửa lỗi mở nhầm code mẫu 07/12/2026) ---
   // Ưu tiên 1: bài tập gắn kèm trong map (có runnableCode + dữ liệu mẫu).
   // Ưu tiên 2: trích khối code ngay trong đề bài của câu đó
-  // (questionCodeExtractor). Không có cả hai thì nút vẫn mở IDE mặc định
-  // nhưng tiêu đề ghi rõ câu này chưa có mã nguồn gắn kèm.
+  // (questionCodeExtractor). Không có cả hai thì ẨN HẲN nút IDE (thầy
+  // quyết 07/12/2026) — câu lý thuyết không có code thì không cần IDE,
+  // không mở mẫu thực hành giả vờ là code của câu nữa.
   const pythonExercise = PYTHON_QUESTION_EXERCISES[question.id];
   const extractedPythonCode =
     isPythonQuestion && !pythonExercise
@@ -373,8 +373,10 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
             </div>
           )}
 
-          {/* Nút chạy thử nghiệm bài tập này trong Python IDE */}
-          {isPythonQuestion && onOpenIde && (
+          {/* Nút chạy thử nghiệm bài tập này trong Python IDE — chỉ hiện
+              khi câu có mã nguồn thật (entry trong map hoặc trích được từ
+              đề); câu không có code thì ẩn hẳn, không mở mẫu thực hành. */}
+          {isPythonQuestion && onOpenIde && (pythonExercise || extractedPythonCode) && (
             <div className="pt-2 flex flex-wrap items-center justify-between gap-2 border-t border-slate-200/60 mt-1.5">
               <div className="flex items-center gap-1.5 text-[11px] text-slate-500 font-medium">
                 {pythonExercise ? (
@@ -382,14 +384,10 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
                     <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
                     Có sẵn mã nguồn thực hành
                   </span>
-                ) : extractedPythonCode ? (
+                ) : (
                   <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-blue-100 text-blue-800 font-bold text-[10px] border border-blue-300">
                     <span className="w-1.5 h-1.5 rounded-full bg-blue-500 animate-pulse" />
                     Đã trích mã nguồn từ đề bài
-                  </span>
-                ) : (
-                  <span className="text-[11px] text-slate-500">
-                    Câu này {NO_CODE_NOTE} — mở mẫu thực hành
                   </span>
                 )}
               </div>
@@ -408,31 +406,25 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
                     );
                   } else if (extractedPythonCode) {
                     onOpenIde(extractedPythonCode, ideTitle);
-                  } else {
-                    onOpenIde(undefined, `${ideTitle} — (${NO_CODE_NOTE})`);
                   }
                 }}
-                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-neu-sm text-xs font-bold shadow-neu-flat-xs active:shadow-neu-inset transition-all ${
-                  pythonExercise || extractedPythonCode
-                    ? "bg-gradient-to-r from-blue-50 to-indigo-50 text-blue-700 hover:text-blue-900 border border-blue-300/80 hover:border-blue-400"
-                    : "bg-[#e6ecf5] text-slate-700 hover:text-blue-700 border border-slate-300/60"
-                }`}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-neu-sm text-xs font-bold shadow-neu-flat-xs active:shadow-neu-inset transition-all bg-gradient-to-r from-blue-50 to-indigo-50 text-blue-700 hover:text-blue-900 border border-blue-300/80 hover:border-blue-400"
                 title="Mở trình soạn thảo Python IDE để chạy thử và kiểm chứng câu hỏi này"
               >
                 <Terminal className="w-3.5 h-3.5 text-blue-600" />
                 <span>
                   {pythonExercise
                     ? "🧪 Chạy thử bài này trong IDE (1-Click)"
-                    : extractedPythonCode
-                      ? "▶ Chạy code trong đề bằng IDE"
-                      : "Mở Python IDE"}
+                    : "▶ Chạy code trong đề bằng IDE"}
                 </span>
               </button>
             </div>
           )}
 
-          {/* Nút xem thử nghiệm bài tập này trong HTML & CSS Web IDE */}
-          {isWebQuestion && onOpenWebIde && (
+          {/* Nút xem thử nghiệm bài tập này trong HTML & CSS Web IDE — chỉ
+              hiện khi câu có mã HTML thật (entry trong map hoặc trích được
+              từ đề); câu không có code thì ẩn hẳn, không mở mẫu thực hành. */}
+          {isWebQuestion && onOpenWebIde && (webExercise || extractedWebCode) && (
             <div className="pt-2 flex flex-wrap items-center justify-between gap-2 border-t border-slate-200/60 mt-1.5">
               <div className="flex items-center gap-1.5 text-[11px] text-slate-500 font-medium">
                 {webExercise ? (
@@ -440,14 +432,10 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
                     <span className="w-1.5 h-1.5 rounded-full bg-blue-500 animate-pulse" />
                     Có sẵn mã HTML/CSS thực hành
                   </span>
-                ) : extractedWebCode ? (
+                ) : (
                   <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-blue-100 text-blue-800 font-bold text-[10px] border border-blue-300">
                     <span className="w-1.5 h-1.5 rounded-full bg-blue-500 animate-pulse" />
                     Đã trích mã HTML từ đề bài
-                  </span>
-                ) : (
-                  <span className="text-[11px] text-slate-500">
-                    Câu này {NO_CODE_NOTE} — mở mẫu thực hành
                   </span>
                 )}
               </div>
@@ -466,31 +454,25 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
                     );
                   } else if (extractedWebCode) {
                     onOpenWebIde(extractedWebCode.html, extractedWebCode.css, ideTitle);
-                  } else {
-                    onOpenWebIde(undefined, undefined, `${ideTitle} — (${NO_CODE_NOTE})`);
                   }
                 }}
-                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-neu-sm text-xs font-bold shadow-neu-flat-xs active:shadow-neu-inset transition-all ${
-                  webExercise || extractedWebCode
-                    ? "bg-gradient-to-r from-blue-50 to-cyan-50 text-blue-700 hover:text-blue-900 border border-blue-300/80 hover:border-blue-400"
-                    : "bg-[#e6ecf5] text-slate-700 hover:text-blue-700 border border-slate-300/60"
-                }`}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-neu-sm text-xs font-bold shadow-neu-flat-xs active:shadow-neu-inset transition-all bg-gradient-to-r from-blue-50 to-cyan-50 text-blue-700 hover:text-blue-900 border border-blue-300/80 hover:border-blue-400"
                 title="Mở trình soạn thảo Web IDE để xem trang web hiển thị và kiểm chứng câu hỏi này"
               >
                 <Globe className="w-3.5 h-3.5 text-blue-600" />
                 <span>
                   {webExercise
                     ? "🌐 Xem thử trong Web IDE (1-Click)"
-                    : extractedWebCode
-                      ? "▶ Xem mã HTML trong đề"
-                      : "Mở Web IDE"}
+                    : "▶ Xem mã HTML trong đề"}
                 </span>
               </button>
             </div>
           )}
 
-          {/* Nút kiểm tra/thực hành nhanh trên SQL Studio */}
-          {isSqlQuestion && onOpenSqlIde && (
+          {/* Nút kiểm tra/thực hành nhanh trên SQL Studio — chỉ hiện khi
+              câu có câu lệnh SQL thật (entry trong map hoặc trích được từ
+              đề); câu không có câu lệnh thì ẩn hẳn, không mở mẫu thực hành. */}
+          {isSqlQuestion && onOpenSqlIde && (sqlExercise || extractedSqlQuery) && (
             <div className="pt-2 flex flex-wrap items-center justify-between gap-2 border-t border-slate-200/60 mt-1.5">
               <div className="flex items-center gap-1.5 text-[11px] text-slate-500 font-medium">
                 {sqlExercise ? (
@@ -498,14 +480,10 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
                     <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
                     Có sẵn CSDL &amp; câu lệnh SQL mẫu
                   </span>
-                ) : extractedSqlQuery ? (
+                ) : (
                   <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold text-[10px] border border-emerald-300">
                     <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
                     Đã trích câu lệnh SQL từ đề bài
-                  </span>
-                ) : (
-                  <span className="text-[11px] text-slate-500">
-                    Câu này {NO_CODE_NOTE} — mở mẫu thực hành
                   </span>
                 )}
               </div>
@@ -523,29 +501,16 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
                     );
                   } else if (extractedSqlQuery) {
                     onOpenSqlIde(extractedSqlQuery, undefined, ideTitle, question.id);
-                  } else {
-                    onOpenSqlIde(
-                      undefined,
-                      undefined,
-                      `${ideTitle} — (${NO_CODE_NOTE})`,
-                      question.id
-                    );
                   }
                 }}
-                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-neu-sm text-xs font-bold shadow-neu-flat-xs active:shadow-neu-inset transition-all ${
-                  sqlExercise || extractedSqlQuery
-                    ? "bg-gradient-to-r from-emerald-50 to-teal-50 text-emerald-700 hover:text-emerald-900 border border-emerald-300/80 hover:border-emerald-400"
-                    : "bg-[#e6ecf5] text-slate-700 hover:text-emerald-700 border border-slate-300/60"
-                }`}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-neu-sm text-xs font-bold shadow-neu-flat-xs active:shadow-neu-inset transition-all bg-gradient-to-r from-emerald-50 to-teal-50 text-emerald-700 hover:text-emerald-900 border border-emerald-300/80 hover:border-emerald-400"
                 title="Mở SQL Studio với cơ sở dữ liệu mẫu thực tế để truy vấn và kiểm chứng câu hỏi này"
               >
                 <Database className="w-3.5 h-3.5 text-emerald-600" />
                 <span>
                   {sqlExercise
                     ? "⚡ Thử nghiệm trong SQL Studio (1-Click)"
-                    : extractedSqlQuery
-                      ? "▶ Chạy câu lệnh SQL trong đề"
-                      : "Mở SQL Studio"}
+                    : "▶ Chạy câu lệnh SQL trong đề"}
                 </span>
               </button>
             </div>
