@@ -1736,3 +1736,15 @@ Nếu phiên sau thấy `main` lệch remote: `git fetch` + `git log HEAD..origi
 
 ## 07/12/2026 ~11:51 — Sidebar: tên môn ngắn gọn (Tin, Toán, Lý, Hoá, Sinh, GD, Sử, Địa...)
 - Thầy yêu cầu tên môn ngắn + icon phù hợp. Đã mở rộng bảng SUBJECT_ICONS thêm trường short: Tin, Toán, Anh, Địa, Hoá, Sinh, Sử, GD, Văn, CN, CNNN, Lý; hàm getSubjectDisplay (khớp theo id môn, môn lạ dùng tên rút gọn từ name). Cả lưới mở rộng và thanh icon thu gọn đều dùng chung bảng này.
+
+## 07/12/2026 ~12:00 — Lộ trình hoàn thiện SINO, từ nhỏ đến lớn (thầy yêu cầu liệt kê)
+Nhóm 1 — nhỏ, làm nhanh: (1) D12-MC-19: tạo 4 ảnh đáp án (chạy HTML, chụp màn hình) + nhập nốt câu cuối đợt ảnh TS25. (2) Đổi tên chương "Ôn tập lớp 10/11" (1 chuỗi). (3) Kiểm tra biến Redis trên dashboard Vercel để bật lại cache âm thanh TTS. (4) Dọn Cloud Shell (drive-scanner-new-key.json, vercel-on-tnthpt/) — chờ thầy xác nhận. (5) Xóa tài khoản Google tự tạo lythanhluan2021 — chờ thầy quyết.
+Nhóm 2 — nhỏ, cần thầy quyết 1 câu: (6) Phân bổ tuần 12–20 cho 54 câu 12F + 5 câu 12E mới nhập. (7) Sửa stem MC-06. (8) MC-36, MC-007, MC-038. (9) Giọng đọc: thêm key Gemini hay chấp nhận giọng Edge khi hết lượt.
+Nhóm 3 — vừa: (10) Rà 46 câu TS25 còn giữ lại (KHMT, key mâu thuẫn SGK, không có phương án đúng). (11) IDE: 3 câu SQL cần dataset riêng; 4 câu Python không có print. (12) Sửa estimatedScore, in đề thi thử mất Phần III, deleteUser chưa dọn thpt:submissions, metadata theory Anh sai. (13) Kiểm tra bằng mắt: ảnh ở chế độ thi + công thức 2⁸/2³² ở 12B-B4. (14) Tiếng Anh: 3 câu week-16 Ex3 thiếu phương án, 4 câu mạo từ, 37 câu không key, T13/T14/T15 còn 0 câu, theory các tuần 07/08/11–15/17–35 (cần giáo án tổ Anh). (15) Vật lí: nhập các tuần tiếp theo khi thầy gửi đề.
+Nhóm 4 — lớn, theo môn/đợt: (16) Thêm môn mới (Sử, Địa, GD, Sinh, Hóa, Văn, CNNN...): mỗi môn cần ngân hàng câu hỏi + cây bài học, làm theo từng môn khi thầy gửi đề lên Drive. (17) GMetrix / AI OR BEHIND: lộ trình ôn luyện cho 28 HS đến 21/01/2027 (đang làm ở chat tập huấn).
+Nhóm 5 — lớn, kỹ thuật toàn hệ thống: (18) Chấm điểm phía server M14. (19) Ẩn đáp án + mật khẩu đề khỏi học sinh M15. (20) Chống ghi đè chéo giữa 2 instance Vercel. (21) Trạng thái online thật của học sinh (heartbeat) cho trang quản trị.
+
+## 07/12/2026 ~12:05 — Tạo trước 8 môn mới để thầy xem giao diện (chưa có câu hỏi thật)
+- Thầy yêu cầu tạo môn trước để xem. Đã thêm vào INITIAL_SUBJECTS: Lịch sử, Địa lí, GDCD, Sinh học, Hóa học, Ngữ văn, Công nghệ, Công nghệ nông nghiệp (CNNN) — mỗi môn 1 topic "Đang cập nhật câu hỏi", 0 câu.
+- Quan trọng: nhờ quy tắc M8 (ẩn topic 0 câu thật khỏi HS), 8 môn này CHỈ admin/giáo viên thấy; HS không thấy cho tới khi nhập câu thật vào topic — lúc đó môn tự hiện lại với HS mà không cần sửa code. Tên ngắn + biểu tượng lấy từ bảng SUBJECT_ICONS trong Sidebar.tsx (Sử, Địa, GD, Sinh, Hoá, Văn, CN, CNNN).
+- Khi thầy gửi đề lên Drive: nhập câu hỏi vào đúng topic của môn đó (đổi tên topic theo cây bài học thật), số câu > 0 là HS thấy môn.

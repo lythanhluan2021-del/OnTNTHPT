@@ -771,6 +771,142 @@ export const INITIAL_SUBJECTS: Subject[] = [
         "hasTheory": true
       }
     ]
+  },
+  {
+    "id": "lich-su-12",
+    "name": "Lịch sử 12",
+    "icon": "Landmark",
+    "topics": [
+      {
+        "id": "su-dang-cap-nhat",
+        "name": "Đang cập nhật câu hỏi",
+        "subjectId": "lich-su-12",
+        "chapter": "Đang cập nhật",
+        "totalQuestions": 0,
+        "mcCount": 0,
+        "tfCount": 0,
+        "hasTheory": false
+      }
+    ]
+  },
+  {
+    "id": "dia-ly-12",
+    "name": "Địa lí 12",
+    "icon": "Globe",
+    "topics": [
+      {
+        "id": "dia-dang-cap-nhat",
+        "name": "Đang cập nhật câu hỏi",
+        "subjectId": "dia-ly-12",
+        "chapter": "Đang cập nhật",
+        "totalQuestions": 0,
+        "mcCount": 0,
+        "tfCount": 0,
+        "hasTheory": false
+      }
+    ]
+  },
+  {
+    "id": "gdcd-12",
+    "name": "Giáo dục công dân 12",
+    "icon": "Scale",
+    "topics": [
+      {
+        "id": "gdcd-dang-cap-nhat",
+        "name": "Đang cập nhật câu hỏi",
+        "subjectId": "gdcd-12",
+        "chapter": "Đang cập nhật",
+        "totalQuestions": 0,
+        "mcCount": 0,
+        "tfCount": 0,
+        "hasTheory": false
+      }
+    ]
+  },
+  {
+    "id": "sinh-hoc-12",
+    "name": "Sinh học 12",
+    "icon": "Leaf",
+    "topics": [
+      {
+        "id": "sinh-dang-cap-nhat",
+        "name": "Đang cập nhật câu hỏi",
+        "subjectId": "sinh-hoc-12",
+        "chapter": "Đang cập nhật",
+        "totalQuestions": 0,
+        "mcCount": 0,
+        "tfCount": 0,
+        "hasTheory": false
+      }
+    ]
+  },
+  {
+    "id": "hoa-hoc-12",
+    "name": "Hóa học 12",
+    "icon": "FlaskConical",
+    "topics": [
+      {
+        "id": "hoa-dang-cap-nhat",
+        "name": "Đang cập nhật câu hỏi",
+        "subjectId": "hoa-hoc-12",
+        "chapter": "Đang cập nhật",
+        "totalQuestions": 0,
+        "mcCount": 0,
+        "tfCount": 0,
+        "hasTheory": false
+      }
+    ]
+  },
+  {
+    "id": "ngu-van-12",
+    "name": "Ngữ văn 12",
+    "icon": "BookOpen",
+    "topics": [
+      {
+        "id": "van-dang-cap-nhat",
+        "name": "Đang cập nhật câu hỏi",
+        "subjectId": "ngu-van-12",
+        "chapter": "Đang cập nhật",
+        "totalQuestions": 0,
+        "mcCount": 0,
+        "tfCount": 0,
+        "hasTheory": false
+      }
+    ]
+  },
+  {
+    "id": "cong-nghe-12",
+    "name": "Công nghệ 12",
+    "icon": "Cpu",
+    "topics": [
+      {
+        "id": "cn-dang-cap-nhat",
+        "name": "Đang cập nhật câu hỏi",
+        "subjectId": "cong-nghe-12",
+        "chapter": "Đang cập nhật",
+        "totalQuestions": 0,
+        "mcCount": 0,
+        "tfCount": 0,
+        "hasTheory": false
+      }
+    ]
+  },
+  {
+    "id": "cnnn-12",
+    "name": "Công nghệ nông nghiệp 12",
+    "icon": "Cpu",
+    "topics": [
+      {
+        "id": "cnnn-dang-cap-nhat",
+        "name": "Đang cập nhật câu hỏi",
+        "subjectId": "cnnn-12",
+        "chapter": "Đang cập nhật",
+        "totalQuestions": 0,
+        "mcCount": 0,
+        "tfCount": 0,
+        "hasTheory": false
+      }
+    ]
   }
 ];
 
