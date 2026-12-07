@@ -64632,7 +64632,7 @@ export const INITIAL_QUESTIONS: Question[] = [
     "topicName": "Chuyên đề 12F: Tạo trang web với HTML & CSS",
     "chapterName": "Chủ đề 4: Tạo trang web với HTML & CSS (Tuần 12 – 20)",
     "difficulty": "VanDung",
-    "content": "Đoạn lệnh HTML nào sau đây là đúng để hiển thị kết quả sau trên trình duyệt?\nHợp kim titan cứng nhất thế giới tạo bằng công nghệ in 3D.",
+    "content": "Đoạn lệnh HTML nào sau đây là đúng để hiển thị kết quả sau trên trình duyệt?\nHợp kim titan cứng nhất thế giới tạo bằng công nghệ in 3D. (Trong kết quả: từ \"titan\" in nghiêng, cụm \"công nghệ in 3D\" in đậm.)",
     "options": [
       {
         "id": "A",
