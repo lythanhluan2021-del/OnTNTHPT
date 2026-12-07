@@ -2118,11 +2118,14 @@ export default function AppHome() {
                       isAnswered={isPracticeQuestionAnswered}
                       isCorrect={isPracticeQuestionCorrect}
                       isShuffled={isShuffleEnabled}
-                      onToggleShuffle={handleToggleShuffle}
-                      onRetakeTopic={() => handleRetakeAndShuffleTopic()}
-                      onQuickSprint={handleQuickSprint}
+                      // "Hôm nay": phiên huấn luyện có danh sách riêng — ẩn các
+                      // nút đảo/làm lại/luyện nhanh/luyện câu sai của chuyên
+                      // đề (bấm vào sẽ thoát phiên giữa chừng).
+                      onToggleShuffle={practiceFilterMode === "coach" ? undefined : handleToggleShuffle}
+                      onRetakeTopic={practiceFilterMode === "coach" ? undefined : () => handleRetakeAndShuffleTopic()}
+                      onQuickSprint={practiceFilterMode === "coach" ? undefined : handleQuickSprint}
                       wrongQuestionsCount={wrongQuestionIds.size}
-                      onReviewMistakes={handleReviewMistakes}
+                      onReviewMistakes={practiceFilterMode === "coach" ? undefined : handleReviewMistakes}
                     />
                   )}
 
@@ -2334,7 +2337,9 @@ export default function AppHome() {
           isLastQuestion={currentQuestionIndex === activePracticeQuestions.length - 1}
           onCheckAnswer={handleCheckAnswer}
           onNextQuestion={handleNextQuestion}
-          onRetakeTopic={() => handleRetakeAndShuffleTopic()}
+          // "Hôm nay": ẩn nút "Làm lại (Đảo mới)" trong phiên huấn luyện
+          // (bấm vào sẽ thoát phiên giữa chừng).
+          onRetakeTopic={practiceFilterMode === "coach" ? undefined : () => handleRetakeAndShuffleTopic()}
           onToggleHint={handleToggleHint}
           onOpenSocraticTutor={() => setIsSocraticOpen(true)}
           hintLevel={hintLevel}
