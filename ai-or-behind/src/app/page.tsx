@@ -3,11 +3,11 @@ import { useEffect, useMemo, useState } from "react";
 
 interface Student { id: number; name: string; className: string; }
 interface Q { id: number; domain: number; odCode: string; stem: string; options: string[]; }
-interface Lesson { domain: number; title: string; subtitle: string; sections: { title: string; body: string[] }[]; }
+interface Lesson { domain: number; title: string; subtitle: string; short: string; sections: { title: string; body: string[] }[]; }
 interface Topic { id: string; title: string; originalPrompt: string; hint: string; }
 interface WrongItem { q: number; odCode: string; stem: string; correctIndex: number; options: string[]; explanation: string; count: number; }
 interface AttemptRow { id: number; mode: string; score: number; total: number; createdAt: string; }
-interface Strategy { places: { name: string; url: string; role: string; doThis: string; dont: string }[]; phases: { step: string; title: string; goal: string; doneWhen: string }[]; domainTips: { domain: number; title: string; tips: string[] }[]; gmetrixChecklist: string[]; sampleGroups: { rank: number; name: string; count: number; pct: number; domains: string; skills: string; forms: string; trap: string }[]; sampleTestNote: string; drills: { id: string; group: string; title: string; goal: string; steps: string[]; example: string; check: string }[]; }
+interface Strategy { places: { name: string; url: string; role: string; short: string; doThis: string; dont: string }[]; phases: { step: string; title: string; short: string; goal: string; doneWhen: string }[]; domainTips: { domain: number; title: string; tips: string[] }[]; gmetrixChecklist: string[]; sampleGroups: { rank: number; name: string; count: number; pct: number; domains: string; oneLine: string; skills: string; forms: string; trap: string }[]; sampleTestNote: string; drills: { id: string; group: string; title: string; goal: string; steps: string[]; example: string; check: string }[]; }
 interface Boot { students: Student[]; questions: Q[]; lessons: Lesson[]; workshopTopics: Topic[]; rubric: string[]; strategy: Strategy; driveFolderUrl: string; totalStudents: number; storageOk: boolean; storageError: string; storageBackend: string; }
 interface PlanTask { id: string; title: string; detail: string; cta: string; tab: "tracnghiem" | "baihoc" | "workshop" | "socausai"; mode?: string; lessonDomain?: number; done: boolean; doneLabel: string; }
 interface SmartPlan {
@@ -243,7 +243,7 @@ export default function Home() {
               <div>
                 <div className="card">
                   <h2>3 việc của hôm nay</h2>
-                  <p className="muted">Lộ trình riêng của em, soạn theo kết quả làm bài của em — không phải kế hoạch chung cho cả lớp.</p>
+                  <p className="muted">Lộ trình riêng của em — 3 việc mỗi ngày, theo phần em yếu nhất.</p>
                   {plan ? plan.today.map((t, i) => (
                     <div key={t.id} className={"task" + (t.done ? " done" : "")}>
                       <span className="task-no">{i + 1}</span><h3>{t.title}</h3>
@@ -263,49 +263,61 @@ export default function Home() {
                   {boot.strategy.sampleGroups.map((g) => (
                     <div key={g.rank} style={{ margin: "12px 0" }}>
                       <h3 style={{ margin: "6px 0" }}>Ưu tiên {g.rank} — {g.name} ({g.count}/50 câu, {g.pct}%)</h3>
-                      <p style={{ margin: "4px 0" }}><strong>Tương ứng {g.domains} (suy luận).</strong> {g.skills}</p>
-                      <p className="muted" style={{ margin: "4px 0" }}>Dạng câu hay gặp: {g.forms}</p>
-                      <p style={{ margin: "4px 0" }}>⚠ Bẫy mất điểm: {g.trap}</p>
+                      <p className="shortline" style={{ margin: "4px 0" }}>{g.oneLine}</p>
                       <div className="masterybar"><div className={`d${g.rank === 1 ? 2 : g.rank === 2 ? 4 : g.rank === 3 ? 1 : g.rank === 4 ? 3 : 1}`} style={{ width: `${g.pct * 2}%` }} /></div>
+                      <details className="more"><summary>Xem thêm về nhóm này</summary>
+                        <p style={{ margin: "6px 0" }}><strong>Tương ứng {g.domains} (suy luận, chưa phải nhãn chính thức của BTC).</strong> {g.skills}</p>
+                        <p className="muted" style={{ margin: "4px 0" }}>Dạng câu hay gặp: {g.forms}</p>
+                        <p style={{ margin: "4px 0" }}>⚠ Bẫy mất điểm: {g.trap}</p>
+                      </details>
                     </div>
                   ))}
-                  <p className="muted">Học theo đúng thứ tự ưu tiên này: prompt (38%) trước, đạo đức (28%) sau, rồi mới kiểm chứng + nền tảng + công cụ. Đừng học đều cả 5 nhóm cùng lúc.</p>
+                  <p className="muted">Học đúng thứ tự: prompt trước, đạo đức sau, rồi mới kiểm chứng + nền tảng + công cụ.</p>
                 </div>
 
                 <div className="card">
                   <h2>Luyện theo dạng câu đã gặp</h2>
-                  <p className="muted">Bài tập do app soạn theo đúng dạng câu trong đề thi thử — không phải đề chính thức, không sao chép nguyên văn câu hỏi hay đáp án. Luyện xong 6 bài này thì khi gặp đề thật em không bị lạ dạng câu.</p>
+                  <p className="muted">Bài do app soạn theo dạng câu trong đề thi thử — không phải đề chính thức.</p>
                   {boot.strategy.drills.map((d, i) => (
-                    <details key={d.id} style={{ margin: "10px 0", border: "1px solid #e2e8f0", borderRadius: 10, padding: "10px 14px" }}>
-                      <summary style={{ cursor: "pointer", fontWeight: 700 }}>{i + 1}. {d.title}</summary>
-                      <p className="muted" style={{ margin: "6px 0" }}>{d.group} — {d.goal}</p>
-                      <ol style={{ margin: "6px 0" }}>{d.steps.map((st, j) => <li key={j}>{st}</li>)}</ol>
-                      <p style={{ margin: "6px 0" }}><strong>Ví dụ tự luyện:</strong> {d.example}</p>
-                      <p className="good" style={{ margin: "6px 0" }}>Tự kiểm tra: {d.check}</p>
-                    </details>
+                    <div key={d.id} style={{ margin: "12px 0" }}>
+                      <h3 style={{ margin: "4px 0" }}>{i + 1}. {d.title}</h3>
+                      <p className="shortline" style={{ margin: "2px 0" }}>{d.goal}</p>
+                      <details className="more"><summary>Xem cách luyện</summary>
+                        <p className="muted" style={{ margin: "6px 0" }}>{d.group}</p>
+                        <ol style={{ margin: "6px 0" }}>{d.steps.map((st, j) => <li key={j}>{st}</li>)}</ol>
+                        <p style={{ margin: "6px 0" }}><strong>Ví dụ tự luyện:</strong> {d.example}</p>
+                        <p className="good" style={{ margin: "6px 0" }}>Tự kiểm tra: {d.check}</p>
+                      </details>
+                    </div>
                   ))}
                 </div>
 
                 <div className="card">
                   <h2>3 nơi học — mỗi nơi một việc</h2>
-                  <p className="muted">Học đúng nơi, đúng việc — không học trùng, không lạc hướng. Mã chung IIG_VIETTEL / VIETTEL_02 chỉ có trong link đăng ký IIG LMS, không phải mã thi Gmetrix của em.</p>
+                  <p className="muted">Học đúng nơi, đúng việc — không học trùng. Mã chung IIG_VIETTEL chỉ có trong link đăng ký IIG LMS, không phải mã thi Gmetrix.</p>
                   {boot.strategy.places.map((p) => (
                     <div key={p.name} style={{ margin: "12px 0" }}>
                       <h3 style={{ margin: "6px 0" }}>{p.name}</h3>
-                      <p style={{ margin: "4px 0" }}><strong>{p.role}.</strong> {p.doThis}</p>
-                      <p className="muted" style={{ margin: "4px 0" }}>⚠ {p.dont}</p>
+                      <p className="shortline" style={{ margin: "2px 0" }}>{p.short}</p>
+                      <details className="more"><summary>Xem thêm</summary>
+                        <p style={{ margin: "6px 0" }}><strong>{p.role}.</strong> {p.doThis}</p>
+                        <p className="muted" style={{ margin: "4px 0" }}>⚠ {p.dont}</p>
+                      </details>
                     </div>
                   ))}
                 </div>
 
                 <div className="card">
                   <h2>Chiến lược 700 điểm — 5 giai đoạn theo thứ tự ưu tiên của đề thi thử</h2>
-                  <p className="muted">Mục tiêu vòng cấp cơ sở: đạt từ 700/1000 điểm để nhận giấy chứng nhận điện tử của BTC. Bài thi chính thức 40–45 câu, 50 phút, theo 4 Lĩnh vực của Certiport. Đề thi thử Sample Test 1 cũng 50 câu / 50 phút — thứ tự ưu tiên trong 5 giai đoạn dưới đây lấy từ tỉ lệ chủ đề của đề thi thử đó.</p>
+                  <p className="muted">Mục tiêu: 700/1000 điểm để nhận chứng chỉ. Bài thi chính thức 40–45 câu, 50 phút.</p>
                   {boot.strategy.phases.map((ph) => (
                     <div key={ph.step} style={{ margin: "12px 0" }}>
                       <h3 style={{ margin: "6px 0" }}>{ph.step} — {ph.title}</h3>
-                      <p style={{ margin: "4px 0" }}>{ph.goal}</p>
-                      <p className="muted" style={{ margin: "4px 0" }}>Xong khi: {ph.doneWhen}</p>
+                      <p className="shortline" style={{ margin: "2px 0" }}>{ph.short}</p>
+                      <details className="more"><summary>Xem thêm</summary>
+                        <p style={{ margin: "6px 0" }}>{ph.goal}</p>
+                        <p className="muted" style={{ margin: "4px 0" }}>Xong khi: {ph.doneWhen}</p>
+                      </details>
                     </div>
                   ))}
                 </div>
@@ -329,7 +341,10 @@ export default function Home() {
 
                 <div className="card">
                   <h2>Checklist trước khi dùng mã Gmetrix</h2>
-                  <ul>{boot.strategy.gmetrixChecklist.map((c, i) => <li key={i}>{c}</li>)}</ul>
+                  <ul>{boot.strategy.gmetrixChecklist.slice(0, 4).map((c, i) => <li key={i}>{c}</li>)}</ul>
+                  <details className="more"><summary>Xem thêm 3 lưu ý nữa</summary>
+                    <ul>{boot.strategy.gmetrixChecklist.slice(4).map((c, i) => <li key={i}>{c}</li>)}</ul>
+                  </details>
                 </div>
 
                 <div className="card">
@@ -364,10 +379,10 @@ export default function Home() {
 
                 <details className="card">
                   <summary style={{ cursor: "pointer", fontWeight: 700, fontSize: 17 }}>Kế hoạch tự ôn 4 bước của BTC (xem chi tiết)</summary>
-                  <p><strong>Bước 1 — Làm lượt chẩn đoán, ghi mã OD sai:</strong> làm 1 lượt trắc nghiệm ở tab Trắc nghiệm, ghi lại mã OD (ví dụ 1.1, 3.1) của từng câu sai. Chỉ ôn đúng OD đã sai, không học lan man.</p>
-                  <p><strong>Bước 2 — Đọc bài học phù hợp:</strong> mở đúng bài học tương ứng với mã OD sai trong tab Bài học.</p>
-                  <p><strong>Bước 3 — Luyện trên IIG LMS (96 câu + đề thi thử 50 câu):</strong> đăng nhập IIG LMS, làm hết 96 câu vòng cấp cơ sở trực tiếp trên Booky (chấm và phản hồi ngay, đọc PDF giải thích đáp án 12 trang để hiểu vì sao sai), rồi làm đề thi thử 1 (50 câu, “AI or Behind - Round 1 - Sample Test 1”). Lưu ý: chỉ mở xem PDF đầu tiên hệ thống đã tính tiến độ 1/6 bài (17%) — phải làm bài mới tính là đã học xong.</p>
-                  <p><strong>Bước 4 — Thử trên Gmetrix:</strong> chỉ dùng mã khi đã sẵn sàng (mục “Sẵn sàng dùng mã Gmetrix chưa?” ở trên). Đăng nhập gmetrix.net, mở Generative AI Foundations → Practice Exams, làm ở <strong>Training Mode</strong> để xem giải thích đáp án sau từng câu. Chỉ chuyển sang <strong>Testing Mode</strong> (50 phút, mô phỏng thi thật, không xem đáp án) khi đã luyện xong. Mỗi lần bấm New test tốn 1 lượt của mã.</p>
+                  <p><strong>Bước 1 — Chẩn đoán:</strong> làm 1 lượt trắc nghiệm, ghi mã OD của câu sai. Chỉ ôn đúng OD đã sai.</p>
+                  <p><strong>Bước 2 — Đọc bài học:</strong> mở đúng bài học tương ứng với mã OD sai.</p>
+                  <p><strong>Bước 3 — Luyện trên IIG LMS:</strong> làm 96 câu vòng cấp cơ sở (đọc PDF giải thích 12 trang), rồi đề thi thử 1 (50 câu). Lưu ý: chỉ mở PDF thôi hệ thống đã tính 17% — phải làm bài mới tính xong.</p>
+                  <p><strong>Bước 4 — Thử trên Gmetrix:</strong> chỉ dùng mã khi đã sẵn sàng. Làm <strong>Training Mode</strong> trước (xem giải thích), rồi mới <strong>Testing Mode</strong> (50 phút). Mỗi lần bấm New test tốn 1 lượt.</p>
                 </details>
                 <div className="card"><h2>Các mốc thời gian</h2>
                   <p>Đăng ký dự thi: đến hết <strong>10/01/2027</strong></p>
@@ -375,7 +390,14 @@ export default function Home() {
                   <p>Thi trên máy tính (Windows 10 trở lên), không thi bằng điện thoại. Mỗi mã code Gmetrix chỉ dùng 1 lần, 1 tài khoản chỉ đăng nhập 1 thiết bị/lần.</p>
                 </div>
                 <div className="card"><h2>6 nội dung BTC dặn có trong đề thi</h2>
-                  <p>1. Kế hoạch tự ôn 4 bước (ở trên). 2. Workshop cải tiến prompt qua 2 vòng. 3. Thêm đầu vào cho prompt (few-shot, bảng thuật ngữ, mẫu tài liệu, nguồn tham chiếu, lịch sử hội thoại). 4. Bốn yếu tố CONTENT – STYLE – PERSONA – CONTEXT. 5. Câu kiểm tra Domain 1: Transformer, diffusion, GAN, VAE là bốn nhóm mô hình trong đề cương (đáp án B). 6. Sáu giới hạn của GenAI.</p>
+                  <ol className="mini-list">
+                    <li>Tự ôn 4 bước: chẩn đoán → đọc bài → luyện IIG LMS → thi Gmetrix.</li>
+                    <li>Workshop prompt 2 vòng.</li>
+                    <li>Thêm đầu vào: few-shot, thuật ngữ, mẫu, nguồn, lịch sử.</li>
+                    <li>4 yếu tố: CONTENT – STYLE – PERSONA – CONTEXT.</li>
+                    <li>Đáp án B: Transformer, Diffusion, GAN, VAE.</li>
+                    <li>6 giới hạn của GenAI.</li>
+                  </ol>
                   <div className="btnrow"><button className="btn" onClick={() => setTab("baihoc")}>Bắt đầu học Bài học</button></div>
                 </div>
               </div>
@@ -400,13 +422,21 @@ export default function Home() {
                       </div>
                       {lessonOpen === l.domain && (
                         <div className="lesson-body">
+                          <p className="shortline" style={{ margin: "10px 0 4px" }}><strong>Tóm tắt:</strong> {l.short}</p>
                           {l.sections.map((s) => (
-                            <div key={s.title}><h3>{s.title}</h3>{s.body.map((p, i) => <p key={i}>{p}</p>)}</div>
+                            <details key={s.title} className="more"><summary>{s.title}</summary>
+                              {s.body.map((p, i) => <p key={i}>{p}</p>)}
+                            </details>
                           ))}
                           {boot.strategy.domainTips.filter((t) => t.domain === l.domain).map((t) => (
                             <div key={t.domain} style={{ background: "#f1f5f9", borderRadius: 10, padding: "10px 14px", margin: "12px 0" }}>
-                              <h3 style={{ margin: "4px 0" }}>{t.title}</h3>
-                              <ul style={{ margin: "6px 0" }}>{t.tips.map((tip, i) => <li key={i}>{tip}</li>)}</ul>
+                              <h3 style={{ margin: "4px 0" }}>Mẹo làm bài — 1 dòng nhớ</h3>
+                              <p className="shortline" style={{ margin: "4px 0" }}>{t.tips[0]}</p>
+                              {t.tips.length > 1 && (
+                                <details className="more"><summary>Xem thêm mẹo</summary>
+                                  <ul style={{ margin: "6px 0" }}>{t.tips.slice(1).map((tip, i) => <li key={i}>{tip}</li>)}</ul>
+                                </details>
+                              )}
                             </div>
                           ))}
                           <div className="btnrow"><button className="btn" onClick={() => { setTab("tracnghiem"); startQuiz(`domain-${l.domain}`); }}>Làm bài Lĩnh vực {l.domain}</button></div>

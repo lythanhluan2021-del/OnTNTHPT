@@ -178,3 +178,11 @@ footer.sitefoot .foot-links a { color: #ff8ba0; }
   .hero-row { gap: 10px; }
   .mapbar .lbl { width: 96px; }
 }
+
+/* Bản ngắn cho học sinh: 1 dòng tóm tắt + chi tiết thu gọn trong "Xem thêm" */
+.shortline { font-size: 16px; font-weight: 600; line-height: 1.45; }
+.mini-list { margin: 8px 0; padding-left: 22px; }
+.mini-list li { margin: 6px 0; line-height: 1.45; }
+details.more { margin-top: 8px; }
+details.more > summary { cursor: pointer; color: var(--blue-dark); font-weight: 700; font-size: 15px; padding: 4px 0; }
+details.more > summary:hover { color: var(--red); }
