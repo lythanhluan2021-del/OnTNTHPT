@@ -1,10 +1,17 @@
 import { NextResponse } from "next/server";
-import { loadDb, storageKind } from "@/lib/store";
+import { loadDb, storageInfo } from "@/lib/store";
 import { LESSONS, WORKSHOP_TOPICS, RUBRIC, compareStudentsByClass } from "@/lib/data";
+
+// BẮT BUỘC dynamic: route này đọc DB (danh sách học sinh, câu hỏi, trạng
+// thái kho lưu trữ) nên không được để Next.js prerender tĩnh lúc build —
+// nếu tĩnh, học sinh thầy thêm qua /admin sẽ không hiện cho tới lần
+// deploy sau, và trạng thái Redis sẽ là ảnh chụp lúc build.
+export const dynamic = "force-dynamic";
 
 // Dữ liệu khởi tạo cho học sinh: danh sách học sinh + câu hỏi KHÔNG kèm đáp án đúng.
 export async function GET() {
   const db = await loadDb();
+  const info = await storageInfo();
   const questions = db.questions
     .filter((q) => (q as unknown as { isActive?: boolean }).isActive !== false)
     .map((q) => ({ id: q.id, domain: q.domain, odCode: q.odCode, stem: q.stem, options: q.options }));
@@ -15,7 +22,10 @@ export async function GET() {
     workshopTopics: WORKSHOP_TOPICS,
     rubric: RUBRIC,
     driveFolderUrl: db.driveFolderUrl,
-    storageKind: storageKind(),
+    storageKind: info.kind,
+    storageBackend: info.backend,
+    storageOk: info.ok,
+    storageError: info.error,
     totalStudents: db.students.length,
   });
 }

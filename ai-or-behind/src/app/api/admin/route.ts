@@ -1,6 +1,10 @@
 import { NextResponse } from "next/server";
-import { loadDb, saveDb, verifyPin, hashPin, isDefaultPin, storageKind, type Db } from "@/lib/store";
+import { loadDb, saveDb, verifyPin, hashPin, isDefaultPin, storageInfo, type Db } from "@/lib/store";
 import { compareStudentsByClass } from "@/lib/data";
+import { computePlan } from "@/lib/plan";
+
+// BẮT BUỘC dynamic: dashboard đọc DB hiện tại, không được cache.
+export const dynamic = "force-dynamic";
 
 function needPin(db: Db, pin: unknown): boolean {
   return typeof pin === "string" && verifyPin(db, pin);
@@ -26,15 +30,30 @@ export async function GET(req: Request) {
       const wrongOd: Record<string, number> = {};
       for (const a of atts) for (const ans of a.answers) if (!ans.correct) wrongOd[ans.odCode] = (wrongOd[ans.odCode] || 0) + 1;
       const weakest = Object.entries(wrongOd).sort((x, y) => y[1] - x[1])[0]?.[0] || "";
-      return { id: s.id, name: s.name, className: s.className, attempts: atts.length, avgPct: totalQ ? Math.round((totalC / totalQ) * 100) : null, weakestOd: weakest, lastAt: atts[atts.length - 1]?.createdAt || "" };
+      const plan = computePlan(db, s.id);
+      return { id: s.id, name: s.name, className: s.className, attempts: atts.length, avgPct: totalQ ? Math.round((totalC / totalQ) * 100) : null, weakestOd: weakest, lastAt: atts[atts.length - 1]?.createdAt || "", masteredOd: plan.odStats.filter((o) => o.mastered).length, streak: plan.streak, stillWrong: plan.stillWrongCount, hasDiagnostic: plan.hasDiagnostic };
     }).sort(compareStudentsByClass);
     const allWrong: Record<string, number> = {};
     for (const a of db.attempts) for (const ans of a.answers) if (!ans.correct) allWrong[ans.odCode] = (allWrong[ans.odCode] || 0) + 1;
     const weakestClass = Object.entries(allWrong).sort((x, y) => y[1] - x[1]).slice(0, 5);
+    // Bản đồ cả lớp theo Lĩnh vực (chỉ Lĩnh vực 1–3 có câu trắc nghiệm;
+    // Lĩnh vực 4 là đạo đức/pháp luật, ôn qua bài học và workshop).
+    const domainWeak = [1, 2, 3].map((d) => {
+      let correct = 0;
+      let wrong = 0;
+      for (const a of db.attempts) for (const ans of a.answers) {
+        if (/OD\s*(\d)/i.exec(ans.odCode || "")?.[1] === String(d)) { if (ans.correct) correct += 1; else wrong += 1; }
+      }
+      const total = correct + wrong;
+      return { domain: d, correct, wrong, mastery: total ? Math.round((correct / total) * 100) : null };
+    });
+    const notStarted = byStudent.filter((s) => s.attempts === 0).map((s) => `${s.name} (${s.className})`);
+    const info = await storageInfo();
     return NextResponse.json({
       students: byStudent, weakestClass, totalAttempts: db.attempts.length,
-      totalWorkshops: db.workshops.length, storageKind: storageKind(), isDefaultPin: isDefaultPin(db),
+      totalWorkshops: db.workshops.length, storageKind: info.kind, storageBackend: info.backend, storageOk: info.ok, storageError: info.error, isDefaultPin: isDefaultPin(db),
       driveFolderUrl: db.driveFolderUrl, questionCount: db.questions.length,
+      domainWeak, notStarted,
       recent: db.attempts.slice(-10).reverse(), workshops: db.workshops.slice(-10).reverse(),
     });
   }

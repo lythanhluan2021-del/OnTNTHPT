@@ -1,8 +1,8 @@
 "use client";
 import { useState } from "react";
 
-interface Row { id: number; name: string; className: string; attempts: number; avgPct: number | null; weakestOd: string; lastAt: string; }
-interface Dash { students: Row[]; weakestClass: [string, number][]; totalAttempts: number; totalWorkshops: number; storageKind: string; isDefaultPin: boolean; driveFolderUrl: string; questionCount: number; recent: { id: number; studentId: number; mode: string; score: number; total: number; createdAt: string }[]; workshops: { id: number; studentId: number; topicTitle: string; rubricScore: number; createdAt: string }[]; }
+interface Row { id: number; name: string; className: string; attempts: number; avgPct: number | null; weakestOd: string; lastAt: string; masteredOd: number; streak: number; stillWrong: number; hasDiagnostic: boolean; }
+interface Dash { students: Row[]; weakestClass: [string, number][]; totalAttempts: number; totalWorkshops: number; storageKind: string; storageBackend: string; storageOk: boolean; storageError: string; isDefaultPin: boolean; driveFolderUrl: string; questionCount: number; domainWeak: { domain: number; correct: number; wrong: number; mastery: number | null }[]; notStarted: string[]; recent: { id: number; studentId: number; mode: string; score: number; total: number; createdAt: string }[]; workshops: { id: number; studentId: number; topicTitle: string; rubricScore: number; createdAt: string }[]; }
 interface Q { id: number; domain: number; odCode: string; stem: string; options: string[]; correctIndex: number; explanation: string; isActive?: boolean; }
 
 export default function Admin() {
@@ -71,7 +71,21 @@ export default function Admin() {
           </div>
         ) : dash ? (
           <div>
-            <div className="notice"><strong>Kho lưu trữ đang dùng: {dash.storageKind === "redis" ? "Redis (bền vững, dùng chung mọi lần deploy)" : "File tạm trên máy chủ — thầy nhớ xuất dữ liệu ra file rồi tải lên thư mục Google Drive để sao lưu"}</strong></div>
+            <div className="notice">
+              <strong>Kho lưu trữ đang dùng: {dash.storageKind === "redis" ? `Redis (${dash.storageBackend}) — bền vững, dùng chung mọi lần deploy` : "File tạm trên máy chủ — thầy nhớ xuất dữ liệu ra file rồi tải lên thư mục Google Drive để sao lưu"}</strong>
+              {dash.storageOk === false && <p className="bad" style={{ margin: "8px 0 0" }}>Cảnh báo: {dash.storageError || "Redis đã cấu hình nhưng không ghi được — kết quả làm bài có thể bị mất."} Thầy vào Vercel → project ai-or-behind-on-luyen → Storage → Connect Store, chọn kho upstash-kv-chestnut-planet, xóa biến UPSTASH_REDIS_REST_URL và UPSTASH_REDIS_REST_TOKEN đang sai, rồi Redeploy.</p>}
+            </div>
+            <div className="card"><h2>Bản đồ cả lớp</h2>
+              <p className="muted">Lĩnh vực nào cả lớp yếu nhất — thầy dạy lại phần đó trước. Lĩnh vực 4 không có câu trắc nghiệm nên không có số liệu ở đây.</p>
+              {dash.domainWeak.map((d) => (
+                <div key={d.domain} className="mapbar">
+                  <span className="lbl">Lĩnh vực {d.domain}</span>
+                  <span className="track"><div className={`d${d.domain}`} style={{ width: `${d.mastery ?? 0}%`, background: ["", "#2563eb", "#059669", "#d97706"][d.domain] }} /></span>
+                  <span className="val">{d.mastery === null ? "—" : `${d.mastery}%`}</span>
+                </div>
+              ))}
+              <p className="muted">Chưa bắt đầu học ({dash.notStarted.length} em): {dash.notStarted.length ? dash.notStarted.join(", ") : "không có — cả lớp đã làm bài."}</p>
+            </div>
             {dash.isDefaultPin && (
               <div className="card"><h2>Đổi mã PIN ngay</h2><p className="muted">Thầy đang dùng mã PIN mặc định 123456. Đổi sang mã riêng để học sinh không vào được trang này.</p>
                 <label htmlFor="newpin">Mã PIN mới (ít nhất 4 ký tự)</label>
@@ -82,8 +96,8 @@ export default function Admin() {
             <div className="card"><h2>Tiến độ lớp ({dash.students.length} em)</h2>
               <p className="muted">Tổng lượt làm bài: {dash.totalAttempts} • Bài workshop đã nộp: {dash.totalWorkshops} • Câu hỏi đang có: {dash.questionCount}</p>
               <p className="muted">Mã OD cả lớp sai nhiều nhất: {dash.weakestClass.map(([od, n]) => `${od} (${n} lần)`).join(", ") || "chưa có dữ liệu"}</p>
-              <div style={{ overflowX: "auto" }}><table><thead><tr><th>Học sinh</th><th>Lớp</th><th>Lượt làm</th><th>Điểm TB</th><th>OD yếu nhất</th><th>Làm gần nhất</th></tr></thead>
-                <tbody>{dash.students.map((s) => <tr key={s.id}><td>{s.name}</td><td>{s.className}</td><td>{s.attempts}</td><td>{s.avgPct === null ? "—" : s.avgPct + "%"}</td><td>{s.weakestOd || "—"}</td><td>{s.lastAt ? new Date(s.lastAt).toLocaleString("vi-VN") : "—"}</td></tr>)}</tbody></table></div>
+              <div style={{ overflowX: "auto" }}><table><thead><tr><th>Học sinh</th><th>Lớp</th><th>Lượt làm</th><th>Điểm TB</th><th>OD yếu nhất</th><th>OD đã vững</th><th>Câu đang sai</th><th>Chuỗi ngày</th><th>Chẩn đoán</th><th>Làm gần nhất</th></tr></thead>
+                <tbody>{dash.students.map((s) => <tr key={s.id}><td>{s.name}</td><td>{s.className}</td><td>{s.attempts}</td><td>{s.avgPct === null ? "—" : s.avgPct + "%"}</td><td>{s.weakestOd || "—"}</td><td>{s.masteredOd}</td><td>{s.stillWrong}</td><td>{s.streak} ngày</td><td>{s.hasDiagnostic ? "Đã làm" : "Chưa"}</td><td>{s.lastAt ? new Date(s.lastAt).toLocaleString("vi-VN") : "—"}</td></tr>)}</tbody></table></div>
             </div>
             <div className="card"><h2>Thêm học sinh</h2>
               <label htmlFor="sname">Họ tên</label><input id="sname" type="text" value={studentName} onChange={(e) => setStudentName(e.target.value)} />

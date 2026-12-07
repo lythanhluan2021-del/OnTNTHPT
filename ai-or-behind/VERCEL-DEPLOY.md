@@ -11,21 +11,33 @@ https://github.com/lythanhluan2021-del/OnTNTHPT/tree/main/ai-or-behind
    (bắt buộc — vì app nằm trong thư mục con của repo SINO).
 3. Framework Preset: Next.js (Vercel tự nhận). Bấm **Deploy**.
 
-## Bước 2 — Biến môi trường (khuyên dùng, làm sau khi deploy xong cũng được)
+## Bước 2 — Biến môi trường và kho lưu trữ (quan trọng — đọc kỹ)
 
 Vào project mới → Settings → Environment Variables, thêm:
 
 | Biến | Giá trị | Bắt buộc? |
 |---|---|---|
 | `ADMIN_PIN` | Mã PIN quản trị riêng của thầy (ví dụ mã 6 số) | Nên đặt — nếu không đặt, mã mặc định là `123456` |
-| `UPSTASH_REDIS_REST_URL` | Copy từ project SINO / OnTNTHPT trên cùng tài khoản Vercel | Khuyên dùng — để dữ liệu bền vững qua mọi lần deploy |
-| `UPSTASH_REDIS_REST_TOKEN` | Copy từ project SINO / OnTNTHPT | Khuyên dùng — đi kèm với biến trên |
+
+**Đừng copy tay biến Upstash từ project SINO nữa.** Token copy qua API
+không phải token thật nên app sẽ không lưu được kết quả làm bài. Làm
+đúng cách này:
+
+1. Vào project mới → **Storage → Connect Store** → chọn kho
+   `upstash-kv-chestnut-planet` có sẵn trên cùng tài khoản. Vercel sẽ tự
+   nạp biến `KV_REST_API_URL` và `KV_REST_API_TOKEN` thật vào project.
+2. Nếu project đã có biến `UPSTASH_REDIS_REST_URL` /
+   `UPSTASH_REDIS_REST_TOKEN` (copy tay từ trước), **xóa cả 2 biến đó** —
+   code ưu tiên thử cặp UPSTASH trước, để lại token hỏng thì app vẫn
+   dùng token hỏng.
+3. Bấm **Redeploy** (Deployments → ⋯ → Redeploy).
 
 Sau khi thêm biến, bấm **Redeploy** (Deployments → ⋯ → Redeploy).
 
 Không có Redis thì app vẫn chạy, nhưng dữ liệu lưu trong file tạm của máy chủ:
 thầy phải xuất JSON/CSV ở trang quản trị rồi tải lên thư mục Google Drive để
-sao lưu. Trang quản trị luôn hiển thị rõ kho lưu trữ đang dùng.
+sao lưu. Trang quản trị luôn hiển thị rõ kho lưu trữ đang dùng và có ghi
+được không — nếu hiện cảnh báo Redis lỗi thì làm lại các bước trên.
 
 ## Bước 3 — Kiểm tra sau deploy
 

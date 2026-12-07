@@ -20,6 +20,7 @@ export async function POST(req: Request) {
     createdAt: new Date().toISOString(),
   };
   db.workshops.push(ws);
-  await saveDb(db);
+  const saved = await saveDb(db);
+  if (!saved) return NextResponse.json({ error: "Không lưu được bài workshop — kho dữ liệu đang lỗi." }, { status: 503 });
   return NextResponse.json({ ok: true, id: ws.id });
 }

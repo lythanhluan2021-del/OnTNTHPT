@@ -1,6 +1,9 @@
 import { NextResponse } from "next/server";
 import { loadDb, saveDb } from "@/lib/store";
 
+// BẮT BUỘC dynamic: đọc/ghi DB theo từng request, không được cache.
+export const dynamic = "force-dynamic";
+
 // Nộp một lượt làm bài trắc nghiệm: chấm điểm phía server, lưu kết quả.
 export async function POST(req: Request) {
   const body = await req.json().catch(() => null);
@@ -24,7 +27,12 @@ export async function POST(req: Request) {
     score, total: answers.length, answers, createdAt: new Date().toISOString(),
   };
   db.attempts.push(attempt);
-  await saveDb(db);
+  const saved = await saveDb(db);
+  if (!saved) {
+    // Kho dữ liệu không ghi được (thường do token Redis sai): không được
+    // giả vờ là đã lưu xong, vì thầy sẽ không thấy lượt làm này.
+    return NextResponse.json({ error: "Không lưu được kết quả — kho dữ liệu đang lỗi. Em thử lại sau và báo thầy kiểm tra trang quản trị." }, { status: 503 });
+  }
   const wrong = answers.filter((a) => !a.correct).map((a) => {
     const q = byId.get(a.q)!;
     return { q: a.q, odCode: a.odCode, stem: q.stem, correctIndex: q.correctIndex, options: q.options, explanation: q.explanation };
