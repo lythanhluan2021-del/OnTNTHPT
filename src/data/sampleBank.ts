@@ -12,9 +12,9 @@ export const INITIAL_SUBJECTS: Subject[] = [
         "name": "Chuyên đề 10F: Luyện tập NNLT Python",
         "subjectId": "tin-hoc-12",
         "chapter": "Ôn tập lớp 10/11",
-        "totalQuestions": 87,
+        "totalQuestions": 88,
         "mcCount": 73,
-        "tfCount": 14,
+        "tfCount": 15,
         "hasTheory": true
       },
       {
@@ -32,9 +32,9 @@ export const INITIAL_SUBJECTS: Subject[] = [
         "name": "Chuyên đề 12A: Giới thiệu Trí tuệ Nhân tạo",
         "subjectId": "tin-hoc-12",
         "chapter": "Chủ đề 1: Giới thiệu Trí tuệ nhân tạo (Tuần 7)",
-        "totalQuestions": 235,
-        "mcCount": 193,
-        "tfCount": 42,
+        "totalQuestions": 242,
+        "mcCount": 194,
+        "tfCount": 48,
         "hasTheory": true
       },
       {
@@ -42,9 +42,9 @@ export const INITIAL_SUBJECTS: Subject[] = [
         "name": "Bài 3: Một số thiết bị Mạng thông dụng",
         "subjectId": "tin-hoc-12",
         "chapter": "Chủ đề 2: Mạng máy tính và Internet (Tuần 8 – 10)",
-        "totalQuestions": 398,
-        "mcCount": 333,
-        "tfCount": 65,
+        "totalQuestions": 403,
+        "mcCount": 335,
+        "tfCount": 68,
         "hasTheory": true
       },
       {
@@ -52,9 +52,9 @@ export const INITIAL_SUBJECTS: Subject[] = [
         "name": "Bài 4: Giao thức mạng",
         "subjectId": "tin-hoc-12",
         "chapter": "Chủ đề 2: Mạng máy tính và Internet (Tuần 8 – 10)",
-        "totalQuestions": 170,
+        "totalQuestions": 172,
         "mcCount": 128,
-        "tfCount": 42,
+        "tfCount": 44,
         "hasTheory": true
       },
       {
@@ -72,9 +72,9 @@ export const INITIAL_SUBJECTS: Subject[] = [
         "name": "Chuyên đề 12F: Tạo trang web với HTML & CSS",
         "subjectId": "tin-hoc-12",
         "chapter": "Chủ đề 4: Tạo trang web với HTML & CSS (Tuần 12 – 20)",
-        "totalQuestions": 428,
-        "mcCount": 395,
-        "tfCount": 33,
+        "totalQuestions": 431,
+        "mcCount": 397,
+        "tfCount": 34,
         "hasTheory": true
       },
       {
@@ -118,9 +118,9 @@ export const INITIAL_SUBJECTS: Subject[] = [
         "name": "Chuyên đề 11F: Giới thiệu các hệ CSDL (Tuần 26 – 29)",
         "subjectId": "tin-hoc-12",
         "chapter": "Chủ đề 6: Cơ sở dữ liệu quan hệ (Tuần 26 – 29)",
-        "totalQuestions": 166,
+        "totalQuestions": 170,
         "mcCount": 125,
-        "tfCount": 41,
+        "tfCount": 45,
         "hasTheory": true
       },
       {
@@ -64641,13 +64641,13 @@ export const INITIAL_QUESTIONS: Question[] = [
         "content": "Hiển thị “trangchu” trên thanh tiêu đề."
       }
     ],
-    "correctAnswer": "A",
+    "correctAnswer": "C",
     "hints": {
       "level1_concept": "Nội dung thẻ <title> được hiển thị trên thanh tiêu đề của trình duyệt.",
-      "level2_formula": "Thẻ <title> trong tệp chỉ chứa một khoảng trắng, còn \"Trang chủ\" nằm trong <p> ở thân trang.",
-      "level3_steps": "Nội dung nào nằm trong thẻ <title> của tệp này?"
+      "level2_formula": "Thẻ <title> trong tệp chỉ chứa một khoảng trắng nên Chrome coi như không có tiêu đề; còn \"Trang chủ\" nằm trong <p> ở thân trang.",
+      "level3_steps": "Khi tiêu đề chỉ toàn khoảng trắng, Chrome sẽ hiển thị gì thay thế — khoảng trắng hay tên tệp?"
     },
-    "explanation": "Đáp án chính thức: A.",
+    "explanation": "Đáp án chính thức: C. Thẻ <title> trong tệp chỉ chứa một khoảng trắng nên Chrome coi như không có tiêu đề và hiển thị tên tệp \"trangchu.html\" trên thanh tiêu đề (đã kiểm chứng thực tế trên trình duyệt Chrome). Lưu ý: đáp án gốc của Đề 2 là A (hiển thị khoảng trắng) là sai — đã sửa thành C; cùng câu hỏi này ở Đề 3 Câu 11 có đáp án gốc là C, khớp với kiểm chứng.",
     "sourceDocTitle": "Bộ 10 đề thi thử TN THPT 2025 — Đề 2 — Phần I Câu 10"
   },
   {
@@ -76569,5 +76569,1188 @@ export const INITIAL_QUESTIONS: Question[] = [
     },
     "explanation": "Đáp án do Muse xác định theo SGK (đề gốc không có bảng đáp án): a) Đúng; b) Đúng; c) Sai; d) Đúng. a) Đúng: start=\"3\" đặt điểm bắt đầu của danh sách có thứ tự là 3 (3, 4, 5...). b) Đúng: type=\"A\" đánh thứ tự bằng chữ cái viết hoa, start=\"2\" nghĩa là bắt đầu từ mục thứ hai của dãy A, B, C... tức chữ 'B'. — MÂU THUẪN với key inline trong đề gốc (PDF trang 59) ghi ý b là Sai, trong khi ý d — cùng một phát biểu — được ghi là Đúng. c) Sai: thứ tự trong danh sách không chỉ là số nguyên; type có thể là 'A'/'a' (chữ cái) hoặc 'I'/'i' (số La Mã). d) Đúng: cùng phát biểu như ý b — type=\"A\", start=\"2\" bắt đầu bằng chữ 'B'. Key inline ghi d=Đúng, mâu thuẫn với key b=Sai của chính đề gốc. Lưu ý: key inline trong đề gốc tự mâu thuẫn — ý b và ý d là CÙNG MỘT phát biểu (start=\"2\" type=\"A\" → bắt đầu bằng chữ “B”), nhưng key ghi b=Sai, d=Đúng. Cả 2 lượt độc lập đều xác định theo ngữ nghĩa HTML là b=Đúng, d=Đúng (type=\"A\" đánh thứ tự bằng chữ cái viết hoa, start=\"2\" nghĩa là bắt đầu từ mục thứ hai của dãy A, B, C… tức chữ “B”), nên nhập với b=Đúng, d=Đúng.",
     "sourceDocTitle": "Bộ 20 đề thi thử TN THPT 2025 — Đề 11 — Phần II Câu 6"
+  },
+  {
+    "id": "Q-TIN-TS25-B20-D02-MC-17",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-chuyen-de-12f-web",
+    "isExamQuestion": true,
+    "topicName": "Chuyên đề 12F: Tạo trang web với HTML & CSS",
+    "chapterName": "Chủ đề 4: Tạo trang web với HTML & CSS (Tuần 12 – 20)",
+    "difficulty": "ThongHieu",
+    "content": "Cho câu lệnh tạo bảng sau đây:\n\n<table> <tr>\n <th> Name 1 </th>\n <th> Name 2 </th>\n</tr> <tr>\n <td> Content </td>\n <td> Content </td>\n</tr> <tr>\n <td> Content </td>\n <td> Content </td>\n</tr>\n</table>",
+    "options": [
+      {
+        "id": "A",
+        "content": "2 hàng, 3 cột."
+      },
+      {
+        "id": "B",
+        "content": "3 hàng, 2 cột."
+      },
+      {
+        "id": "C",
+        "content": "3 hàng, 3 cột."
+      },
+      {
+        "id": "D",
+        "content": "2 hàng, 2 cột."
+      }
+    ],
+    "correctAnswer": "B",
+    "hints": {
+      "level1_concept": "Mỗi thẻ <tr> tạo một hàng, số ô <th> hoặc <td> trong một hàng cho biết số cột.",
+      "level2_formula": "Đếm số thẻ <tr> trong đoạn mã và đếm số ô trong hàng đầu tiên.",
+      "level3_steps": "Đoạn mã có mấy thẻ <tr>? Hàng đầu tiên có mấy ô <th>?"
+    },
+    "explanation": "Đáp án chính thức: B (3 hàng, 2 cột). Đoạn mã có 3 thẻ <tr> (1 hàng tiêu đề với 2 ô <th> và 2 hàng dữ liệu với 2 ô <td> mỗi hàng) nên bảng có 3 hàng, 2 cột. Lưu ý: đáp án gốc của đề là D (2 hàng, 2 cột) là sai — đề đã đếm thiếu 1 hàng.",
+    "sourceDocTitle": "Bộ 20 đề thi thử TN THPT 2025 — Đề 2 — Phần I Câu 17"
+  },
+  {
+    "id": "Q-TIN-TS25-B20-D02-TF-01",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-12b-bai-4-giao-thuc-mang",
+    "isExamQuestion": true,
+    "topicName": "Bài 4: Giao thức mạng",
+    "chapterName": "Chủ đề 2: Mạng máy tính và Internet (Tuần 8 – 10)",
+    "difficulty": "ThongHieu",
+    "type": "true_false",
+    "content": "IP là giao thức định tuyến trên mạng, giúp tìm ra tuyến đường tốt nhất để truyền gói tin tới đích.\nIP là một phần của TCP/IP, bộ giao thức chính của Internet. Địa chỉ IP giúp định danh các máy trạm, nhờ đó các gói tin có thể được vận chuyển tới đúng trạm nhận. Trong mạng LAN, mỗi máy trạm hay Router đều được gắn một địa chỉ IP riêng và duy nhất. Trước khi gửi đi một gói tin qua mạng, trạm gửi bắt buộc phải ghi rõ địa chỉ IP của trạm gửi và trạm nhận trong phần tiêu đề (Header) của gói tin. Dựa vào địa chỉ này Router sẽ tìm ra tuyến đường để chuyển gói tin tới đích.\nSau khi đọc nhận xét trên, một số bạn học sinh đưa ra các ý kiến sau:",
+    "options": [
+      {
+        "id": "A",
+        "content": "Ý a"
+      },
+      {
+        "id": "B",
+        "content": "Ý b"
+      },
+      {
+        "id": "C",
+        "content": "Ý c"
+      },
+      {
+        "id": "D",
+        "content": "Ý d"
+      }
+    ],
+    "correctAnswer": "A",
+    "tfItems": [
+      {
+        "id": "a",
+        "content": "IP là giao thức mà mọi máy trạm phải tuân theo nếu muốn truy cập Internet.",
+        "correctAnswer": true
+      },
+      {
+        "id": "b",
+        "content": "IP là tên viết tắt của giao thức TCP/IP.",
+        "correctAnswer": false
+      },
+      {
+        "id": "c",
+        "content": "Khi liên lạc với nhau, hai máy trạm trong mạng LAN có thể dùng chung một địa chỉ IP.",
+        "correctAnswer": false
+      },
+      {
+        "id": "d",
+        "content": "Dựa vào địa chỉ IP của trạm nhận, trạm gửi có nhiệm vụ tìm ra tuyến đường để chuyển gói tin của mình tới đích.",
+        "correctAnswer": false
+      }
+    ],
+    "hints": {
+      "level1_concept": "IP là viết tắt của Internet Protocol — giao thức tầng mạng của bộ TCP/IP; mỗi máy có một địa chỉ IP duy nhất.",
+      "level2_formula": "Đọc kĩ đoạn văn: ai là bên 'tìm ra tuyến đường' — trạm gửi hay Router?",
+      "level3_steps": "IP là viết tắt của cụm từ nào, và trong đoạn văn, thiết bị nào chịu trách nhiệm tìm tuyến đường?"
+    },
+    "explanation": "Đáp án chính thức: a) Đúng, b) Sai, c) Sai, d) Sai. a) Đúng — IP là giao thức cốt lõi của Internet, mọi máy trạm truy cập Internet đều dùng IP. b) Sai — IP là viết tắt của Internet Protocol, còn TCP/IP là tên bộ giao thức (TCP và IP là hai giao thức khác nhau). Lưu ý: đáp án gốc của đề ghi b) Đúng là sai. c) Sai — mỗi máy trạm có địa chỉ IP riêng và duy nhất, hai máy không được dùng chung một địa chỉ IP. d) Sai — theo đoạn văn, Router mới là thiết bị tìm ra tuyến đường dựa vào địa chỉ IP của trạm nhận, không phải trạm gửi.",
+    "sourceDocTitle": "Bộ 20 đề thi thử TN THPT 2025 — Đề 2 — Phần II Câu 1"
+  },
+  {
+    "id": "Q-TIN-TS25-B20-D02-TF-03",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-ai-tri-tue-nhan-tao",
+    "isExamQuestion": true,
+    "topicName": "Chuyên đề 12A: Giới thiệu Trí tuệ Nhân tạo",
+    "chapterName": "Chủ đề 1: Giới thiệu Trí tuệ nhân tạo (Tuần 7)",
+    "difficulty": "ThongHieu",
+    "type": "true_false",
+    "content": "Ứng dụng kĩ thuật mô phỏng trong lĩnh vực y tế mở ra những cơ hội đột phá trong nghiên cứu và cải thiện chất lượng chăm sóc sức khoẻ.\nDưới đây là các phát biểu về vai trò của kĩ thuật mô phỏng trong việc chăm sóc và bảo vệ sức khoẻ cộng đồng:",
+    "options": [
+      {
+        "id": "A",
+        "content": "Ý a"
+      },
+      {
+        "id": "B",
+        "content": "Ý b"
+      },
+      {
+        "id": "C",
+        "content": "Ý c"
+      },
+      {
+        "id": "D",
+        "content": "Ý d"
+      }
+    ],
+    "correctAnswer": "A",
+    "tfItems": [
+      {
+        "id": "a",
+        "content": "Kĩ thuật mô phỏng giúp con người hiểu rõ hơn về cách dịch bệnh lây lan trong cộng đồng.",
+        "correctAnswer": true
+      },
+      {
+        "id": "b",
+        "content": "Kĩ thuật mô phỏng không thể giúp lập kế hoạch phòng ngừa sự lây lan của dịch bệnh.",
+        "correctAnswer": false
+      },
+      {
+        "id": "c",
+        "content": "Kĩ thuật mô phỏng không thực sự cần thiết trong phòng chống dịch bệnh vì nó không thể dự đoán mọi tình huống.",
+        "correctAnswer": false
+      },
+      {
+        "id": "d",
+        "content": "Kĩ thuật mô phỏng giúp dự đoán sự lây lan của dịch bệnh và có thể đánh giá tác động của các biện pháp kiểm soát khác nhau.",
+        "correctAnswer": true
+      }
+    ],
+    "hints": {
+      "level1_concept": "Kĩ thuật mô phỏng là một ứng dụng của AI: tạo mô hình ảo để nghiên cứu, dự đoán và thử nghiệm mà không cần can thiệp thật.",
+      "level2_formula": "Mô phỏng có dự đoán được diễn biến dịch bệnh và thử nghiệm các biện pháp kiểm soát trên mô hình không?",
+      "level3_steps": "Từ 'không thể' và 'không thực sự cần thiết' ở ý b, c có phù hợp với khả năng dự đoán của mô phỏng không?"
+    },
+    "explanation": "Đáp án chính thức: a) Đúng, b) Sai, c) Sai, d) Đúng. a) Đúng — mô phỏng giúp hiểu cách dịch bệnh lây lan. b) Sai — mô phỏng giúp lập kế hoạch phòng ngừa bằng cách thử nghiệm các biện pháp trên mô hình. c) Sai — việc không dự đoán được mọi tình huống không làm mô phỏng trở nên không cần thiết; dự đoán gần đúng vẫn rất hữu ích. d) Đúng — mô phỏng dự đoán sự lây lan và đánh giá tác động của các biện pháp kiểm soát.",
+    "sourceDocTitle": "Bộ 20 đề thi thử TN THPT 2025 — Đề 2 — Phần II Câu 3"
+  },
+  {
+    "id": "Q-TIN-TS25-B20-D06-MC-06",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-cd3-thiet-bi-mang",
+    "isExamQuestion": true,
+    "topicName": "Bài 3: Một số thiết bị Mạng thông dụng",
+    "chapterName": "Chủ đề 2: Mạng máy tính và Internet (Tuần 8 – 10)",
+    "difficulty": "ThongHieu",
+    "content": "Ngoài việc kết nối các thiết bị theo mô hình mạng hình sao, Switch còn có chức năng nào sau đây?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Mở rộng băng thông của đường truyền (số bit truyền trên giây)."
+      },
+      {
+        "id": "B",
+        "content": "Biến đổi dữ liệu số thành tín hiệu tương tự."
+      },
+      {
+        "id": "C",
+        "content": "Biến đổi tín hiệu tương tự thành dữ liệu số."
+      },
+      {
+        "id": "D",
+        "content": "Truyền tín hiệu tương tự giữa các máy."
+      }
+    ],
+    "correctAnswer": "A",
+    "hints": {
+      "level1_concept": "Switch kết nối các máy trong mạng LAN và chuyển tiếp khung dữ liệu đúng cổng đích, giúp mỗi kết nối dùng riêng băng thông.",
+      "level2_formula": "Biến đổi số – tương tự là chức năng của Modem, không phải Switch.",
+      "level3_steps": "Phương án nào nói về băng thông của đường truyền?"
+    },
+    "explanation": "Đáp án chính thức: A. Switch mở rộng băng thông của đường truyền vì mỗi cổng của Switch có một miền xung đột riêng, các máy truyền đồng thời không tranh chấp băng thông như khi dùng Hub. Lưu ý: đáp án gốc của đề là B là sai — biến đổi dữ liệu số thành tín hiệu tương tự là chức năng của Modem (điều chế), không phải của Switch.",
+    "sourceDocTitle": "Bộ 20 đề thi thử TN THPT 2025 — Đề 6 — Phần I Câu 6"
+  },
+  {
+    "id": "Q-TIN-TS25-B20-D06-TF-01",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-cd3-thiet-bi-mang",
+    "isExamQuestion": true,
+    "topicName": "Bài 3: Một số thiết bị Mạng thông dụng",
+    "chapterName": "Chủ đề 2: Mạng máy tính và Internet (Tuần 8 – 10)",
+    "difficulty": "ThongHieu",
+    "type": "true_false",
+    "content": "Thông thường mạng có vài chục hoặc vài trăm máy trạm, hoạt động trong phạm vi một toà nhà, một gia đình hay cơ quan cỡ nhỏ thì được gọi là mạng LAN còn gọi là Mạng cục bộ hay Mạng nội bộ. MAN là loại mạng có số lượng máy trạm và phạm vi hoạt động lớn hơn so với LAN. Ở thời kì đầu mạng LAN chỉ sử dụng cáp mạng, hiện nay công nghệ truyền không dây của mạng Wi-Fi giúp các máy trạm trao đổi dữ liệu thuận tiện và dễ dàng hơn.\n\nSau khi đọc nhận xét trên, một số bạn đưa ra ý kiến như sau:",
+    "options": [
+      {
+        "id": "A",
+        "content": "Ý a"
+      },
+      {
+        "id": "B",
+        "content": "Ý b"
+      },
+      {
+        "id": "C",
+        "content": "Ý c"
+      },
+      {
+        "id": "D",
+        "content": "Ý d"
+      }
+    ],
+    "correctAnswer": "A",
+    "tfItems": [
+      {
+        "id": "a",
+        "content": "MAN là loại mạng có số lượng máy trạm nhỏ hơn với mạng LAN.",
+        "correctAnswer": false
+      },
+      {
+        "id": "b",
+        "content": "Mạng LAN còn được gọi là Mạng cục bộ hay Mạng nội bộ.",
+        "correctAnswer": true
+      },
+      {
+        "id": "c",
+        "content": "Mạng Wi-Fi ra đời sau, khi chưa có Wi-Fi các máy trạm phải dùng dây cáp mạng để kết nối với nhau.",
+        "correctAnswer": true
+      },
+      {
+        "id": "d",
+        "content": "Một trường THPT có khoảng 50 máy PC kết nối mạng với nhau để học sinh thực hành và giáo viên truy cập Internet. Mạng nội bộ của trường đó thuộc loại mạng MAN.",
+        "correctAnswer": false
+      }
+    ],
+    "hints": {
+      "level1_concept": "LAN là mạng cục bộ (phạm vi nhỏ: nhà, trường, cơ quan); MAN có phạm vi và số máy lớn hơn LAN.",
+      "level2_formula": "Đoạn văn nói thời kì đầu LAN chỉ dùng cáp mạng — Wi-Fi xuất hiện sau đó.",
+      "level3_steps": "Một trường học với khoảng 50 máy trong một khuôn viên thuộc loại mạng nào — LAN hay MAN?"
+    },
+    "explanation": "Đáp án chính thức: a) Sai, b) Đúng, c) Đúng, d) Sai. a) Sai — MAN có số lượng máy trạm và phạm vi lớn hơn LAN, không phải nhỏ hơn. b) Đúng — LAN còn gọi là mạng cục bộ hay mạng nội bộ. c) Đúng — theo đoạn văn, thời kì đầu LAN chỉ sử dụng cáp mạng; Wi-Fi ra đời sau giúp kết nối không dây. Lưu ý: đáp án gốc của đề ghi c) Sai là sai — đoạn văn đã nêu rõ điều này. d) Sai — mạng nội bộ của một trường học (khoảng 50 máy trong một khuôn viên) là mạng LAN, không phải MAN.",
+    "sourceDocTitle": "Bộ 20 đề thi thử TN THPT 2025 — Đề 6 — Phần II Câu 1"
+  },
+  {
+    "id": "Q-TIN-TS25-B20-D06-TF-04",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-lap-trinh-python",
+    "isExamQuestion": true,
+    "topicName": "Chuyên đề 10F: Luyện tập NNLT Python",
+    "chapterName": "Ôn tập lớp 10/11",
+    "difficulty": "VanDung",
+    "type": "true_false",
+    "content": "Bạn Minh đang theo học một khóa học lập trình Python. Cậu bé vừa được thầy giáo cho một bài toán, rất nhanh Minh đã lập trình để giải quyết bài toán này. Cậu đã viết một chương trình như sau:\n1. a = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]\n2. i = int(input(\"Nhập i = \"))\n3. j = int(input(\"Nhập j = \"))\n4. b = a[i][j]\n5. c = a[i][j] + a[j][i]\nThầy giáo chiếu chương trình của Minh lên và gọi các bạn nhận xét về chương trình Minh đã viết, các bạn đã đưa ra một số nhận xét như sau:",
+    "options": [
+      {
+        "id": "A",
+        "content": "Ý a"
+      },
+      {
+        "id": "B",
+        "content": "Ý b"
+      },
+      {
+        "id": "C",
+        "content": "Ý c"
+      },
+      {
+        "id": "D",
+        "content": "Ý d"
+      }
+    ],
+    "correctAnswer": "A",
+    "tfItems": [
+      {
+        "id": "a",
+        "content": "Khi nhập vào số 1 và 2 thì biến b có giá trị 6.",
+        "correctAnswer": true
+      },
+      {
+        "id": "b",
+        "content": "Khi nhập vào số 0 và 1 thì biến c có giá trị 6.",
+        "correctAnswer": true
+      },
+      {
+        "id": "c",
+        "content": "Khi nhập vào số 1 và -1 thì biến b có giá trị 6.",
+        "correctAnswer": true
+      },
+      {
+        "id": "d",
+        "content": "Khi nhập vào số -1 và -1 thì biến b có giá trị 9.",
+        "correctAnswer": true
+      }
+    ],
+    "hints": {
+      "level1_concept": "Trong Python, chỉ số âm đếm từ cuối danh sách: a[-1] là phần tử cuối cùng.",
+      "level2_formula": "a là danh sách 2 chiều 3×3: a[i][j] là phần tử ở hàng i, cột j.",
+      "level3_steps": "Với i = 1, j = -1 thì a[1][-1] là phần tử nào của hàng thứ hai?"
+    },
+    "explanation": "Đáp án chính thức: a) Đúng, b) Đúng, c) Đúng, d) Đúng. Đã kiểm chứng bằng cách chạy chương trình Python: a = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]; a[1][2] = 6; a[0][1] + a[1][0] = 2 + 4 = 6; a[1][-1] = 6 (chỉ số -1 là phần tử cuối hàng); a[-1][-1] = 9. Lưu ý: đáp án gốc của đề ghi c) Sai, d) Sai là sai — đề đã bỏ qua quy tắc chỉ số âm trong Python.",
+    "sourceDocTitle": "Bộ 20 đề thi thử TN THPT 2025 — Đề 6 — Phần II Câu 4"
+  },
+  {
+    "id": "Q-TIN-TS25-B20-D07-TF-02",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-co-so-du-lieu-sql",
+    "isExamQuestion": true,
+    "topicName": "Chuyên đề 11F: Giới thiệu các hệ CSDL",
+    "chapterName": "Chủ đề 6: Cơ sở dữ liệu quan hệ (Tuần 26 – 29)",
+    "difficulty": "ThongHieu",
+    "type": "true_false",
+    "content": "Công ty dùng CSDL gồm NHANVIEN, DUAN, THAMGIA. Đánh giá các phát biểu:",
+    "options": [
+      {
+        "id": "A",
+        "content": "Ý a"
+      },
+      {
+        "id": "B",
+        "content": "Ý b"
+      },
+      {
+        "id": "C",
+        "content": "Ý c"
+      },
+      {
+        "id": "D",
+        "content": "Ý d"
+      }
+    ],
+    "correctAnswer": "A",
+    "tfItems": [
+      {
+        "id": "a",
+        "content": "MaNV là khóa chính của bảng NHANVIEN.",
+        "correctAnswer": true
+      },
+      {
+        "id": "b",
+        "content": "TenDA là khóa chính của bảng DUAN.",
+        "correctAnswer": false
+      },
+      {
+        "id": "c",
+        "content": "Hệ CSDL tập trung phù hợp khi dùng một máy chủ.",
+        "correctAnswer": true
+      },
+      {
+        "id": "d",
+        "content": "Câu SQL sau liệt kê tên dự án và vị trí của nhân viên 'NV001':\nSELECT DUAN.TenDA, THAMGIA.ViTri\nFROM DUAN INNER JOIN THAMGIA ON DUAN.MaDA = THAMGIA.MaDA\nWHERE THAMGIA.MaNV = 'NV001';",
+        "correctAnswer": true
+      }
+    ],
+    "hints": {
+      "level1_concept": "Khóa chính là trường (hoặc tập trường) xác định duy nhất mỗi bản ghi trong bảng.",
+      "level2_formula": "Theo lược đồ chuẩn NHANVIEN – DUAN – THAMGIA (SGK Tin 11), khóa chính của DUAN là trường nào?",
+      "level3_steps": "Tên dự án (TenDA) có xác định duy nhất một dự án không, hay mã dự án (MaDA) mới làm được điều đó?"
+    },
+    "explanation": "Đáp án chính thức: a) Đúng, b) Sai, c) Đúng, d) Đúng. Theo lược đồ CSDL chuẩn trong SGK Tin 11 (cũng dùng trong câu Q-TIN-11F-TF-12 của ngân hàng): NHANVIEN(MaNV, Hoten, GioiTinh, NgaySinh), DUAN(MaDA, TenDA, BatDau, KetThuc), THAMGIA(MaDA, MaNV, ViTri). a) Đúng — MaNV là khóa chính của NHANVIEN. b) Sai — khóa chính của DUAN là MaDA, không phải TenDA (tên dự án có thể trùng nhau). Lưu ý: đáp án gốc của đề ghi b) Đúng là sai. c) Đúng — hệ CSDL tập trung lưu toàn bộ dữ liệu trên một máy chủ, phù hợp khi chỉ dùng một máy chủ. d) Đúng — câu SQL nối DUAN với THAMGIA qua MaDA và lọc MaNV = 'NV001' nên liệt kê đúng tên dự án và vị trí của nhân viên NV001.",
+    "sourceDocTitle": "Bộ 20 đề thi thử TN THPT 2025 — Đề 7 — Phần II Câu 2"
+  },
+  {
+    "id": "Q-TIN-TS25-B20-D07-TF-05",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-chuyen-de-12f-web",
+    "isExamQuestion": true,
+    "topicName": "Chuyên đề 12F: Tạo trang web với HTML & CSS",
+    "chapterName": "Chủ đề 4: Tạo trang web với HTML & CSS (Tuần 12 – 20)",
+    "difficulty": "ThongHieu",
+    "type": "true_false",
+    "content": "Học sinh làm website với 3 trang. Xét các nhận định:",
+    "options": [
+      {
+        "id": "A",
+        "content": "Ý a"
+      },
+      {
+        "id": "B",
+        "content": "Ý b"
+      },
+      {
+        "id": "C",
+        "content": "Ý c"
+      },
+      {
+        "id": "D",
+        "content": "Ý d"
+      }
+    ],
+    "correctAnswer": "A",
+    "tfItems": [
+      {
+        "id": "a",
+        "content": "Có thể tạo website bằng phần mềm soạn thảo văn bản.",
+        "correctAnswer": true
+      },
+      {
+        "id": "b",
+        "content": "Chia sẻ website bằng cách upload lên hosting.",
+        "correctAnswer": true
+      },
+      {
+        "id": "c",
+        "content": "Có thể nhúng video YouTube trực tiếp vào web.",
+        "correctAnswer": true
+      },
+      {
+        "id": "d",
+        "content": "Nên dùng thư viện JavaScript để tạo hiệu ứng động cho website.",
+        "correctAnswer": true
+      }
+    ],
+    "hints": {
+      "level1_concept": "Website là tập hợp các trang HTML; bất cứ phần mềm nào tạo được tệp văn bản HTML đều tạo được website.",
+      "level2_formula": "Để người khác xem được website, cần đưa các tệp lên máy chủ lưu trữ (hosting).",
+      "level3_steps": "Video YouTube có mã nhúng (embed) để chèn vào trang web không? Thư viện JavaScript có dùng để tạo hiệu ứng động không?"
+    },
+    "explanation": "Đáp án chính thức: a) Đúng, b) Đúng, c) Đúng, d) Đúng. a) Đúng — có thể tạo website bằng phần mềm soạn thảo văn bản (ví dụ Notepad) vì trang web chỉ là tệp văn bản HTML. Lưu ý: đáp án gốc của đề ghi a) Sai là sai. b) Đúng — upload các tệp web lên hosting là cách chia sẻ website. c) Đúng — YouTube cung cấp mã nhúng để chèn video trực tiếp vào trang web. d) Đúng — thư viện JavaScript giúp tạo hiệu ứng động cho website.",
+    "sourceDocTitle": "Bộ 20 đề thi thử TN THPT 2025 — Đề 7 — Phần II Câu 5"
+  },
+  {
+    "id": "Q-TIN-TS25-B20-D13-TF-06",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-co-so-du-lieu-sql",
+    "isExamQuestion": true,
+    "topicName": "Chuyên đề 11F: Giới thiệu các hệ CSDL",
+    "chapterName": "Chủ đề 6: Cơ sở dữ liệu quan hệ (Tuần 26 – 29)",
+    "difficulty": "VanDung",
+    "type": "true_false",
+    "content": "Với nhu cầu thiết kế CSDL quản lí học sinh, bạn Dũng dự kiến xây dựng CSDL gồm các bảng sau đây:\nLớp(MãLớp, TênLớp) có khoá chính là {MãLớp}\nMãLớp TênLớp\n12A Chuyên Tin\n12B Chuyên Toán\n\nHọcSinh(MãSố, HọTên, MãLớp) có trường khoá ngoài MãLớp\nMãSố HọTên MãLớp\n123 Nguyễn Văn An 12B\n789 Trần Văn Bình 12A\n475 Lê Thị Hoa 12A\n\nSau khi được Dũng giới thiệu về CSDL quản lí học sinh, bạn của Dũng đã đưa ra một số nhận định về những công việc mà phần mềm hệ quản trị CSDL cho phép người dùng (user) thực hiện trên CSDL quản lí học sinh như sau.",
+    "options": [
+      {
+        "id": "A",
+        "content": "Ý a"
+      },
+      {
+        "id": "B",
+        "content": "Ý b"
+      },
+      {
+        "id": "C",
+        "content": "Ý c"
+      },
+      {
+        "id": "D",
+        "content": "Ý d"
+      }
+    ],
+    "correctAnswer": "A",
+    "tfItems": [
+      {
+        "id": "a",
+        "content": "Sửa bản ghi (123, \"Nguyễn Văn An\", \"12B\") trong bảng HọcSinh thành bản ghi (456, \"Nguyễn Văn An\", \"12B\").",
+        "correctAnswer": true
+      },
+      {
+        "id": "b",
+        "content": "Sửa bản ghi (123, \"Nguyễn Văn An\", \"128\") trong bảng HọcSinh thành bản ghi (456, \"Nguyễn Văn An\", \"12C\").",
+        "correctAnswer": false
+      },
+      {
+        "id": "c",
+        "content": "Xoá bản ghi (\"12A\", \"Chuyên Tin\") trong bảng Lớp.",
+        "correctAnswer": false
+      },
+      {
+        "id": "d",
+        "content": "Sửa bản ghi (\"12A\", \"Chuyên Tin\") trong bảng Lớp thành bản ghi (\"12c\", \"Chuyên Tin\").",
+        "correctAnswer": false
+      }
+    ],
+    "hints": {
+      "level1_concept": "Khóa chính xác định duy nhất một bản ghi; khóa ngoài phải tham chiếu đến một giá trị khóa chính đã có trong bảng được tham chiếu.",
+      "level2_formula": "MãLớp '12C' có tồn tại trong bảng Lớp không? Lớp '12A' có đang được bảng HọcSinh tham chiếu không?",
+      "level3_steps": "Sửa giá trị khóa chính của một bản ghi có được phép khi không có bảng nào tham chiếu đến nó? Còn khi đang bị tham chiếu thì sao?"
+    },
+    "explanation": "Đáp án chính thức: a) Đúng, b) Sai, c) Sai, d) Sai. a) Đúng — sửa MãSố 123 thành 456 (khóa chính của bảng HọcSinh, không có bảng nào tham chiếu đến MãSố) là thao tác hợp lệ. Lưu ý: đáp án gốc của đề ghi a) Sai là sai. b) Sai — bản ghi gốc ghi MãLớp là \"128\" (lỗi in của đề, đúng ra là \"12B\") và MãLớp mới \"12C\" không tồn tại trong bảng Lớp, vi phạm ràng buộc khóa ngoài. Lưu ý: đáp án gốc của đề ghi b) Đúng là sai; hơn nữa đáp án gốc mâu thuẫn nội bộ (ý a và ý b cùng sửa khóa chính 123 thành 456 nhưng lại cho kết quả khác nhau). c) Sai — không thể xóa lớp 12A vì đang có học sinh (Trần Văn Bình, Lê Thị Hoa) tham chiếu đến MãLớp 12A. d) Sai — không thể sửa khóa chính MãLớp 12A thành \"12c\" khi đang có bản ghi trong bảng HọcSinh tham chiếu đến nó (sẽ làm mất liên kết tham chiếu).",
+    "sourceDocTitle": "Bộ 20 đề thi thử TN THPT 2025 — Đề 13 — Phần II Câu 6"
+  },
+  {
+    "id": "Q-TIN-TS25-B20-D16-TF-03",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-ai-tri-tue-nhan-tao",
+    "isExamQuestion": true,
+    "topicName": "Chuyên đề 12A: Giới thiệu Trí tuệ Nhân tạo",
+    "chapterName": "Chủ đề 1: Giới thiệu Trí tuệ nhân tạo (Tuần 7)",
+    "difficulty": "ThongHieu",
+    "type": "true_false",
+    "content": "Một công ty công nghệ muốn phân loại email của khách hàng thành các nhóm: \"Spam\", \"Quan trọng\", \"Bình thường\". Hai kỹ sư đề xuất các phương pháp như sau:\n• Kỹ sư A: Thu thập một tập dữ liệu email đã được gán nhãn \"Spam\", \"Quan trọng\", \"Bình thường\" và sử dụng tập dữ liệu này để huấn luyện mô hình máy học để phân loại email mới.\n• Kỹ sư B: Dùng thuật toán phân cụm để tự động nhóm email thành 3 cụm dựa trên nội dung và các thuộc tính email. Sau đó, gán nhãn cho các cụm là \"Spam\", \"Quan trọng\", \"Bình thường\".\nMột số ý kiến được đưa ra:",
+    "options": [
+      {
+        "id": "A",
+        "content": "Ý a"
+      },
+      {
+        "id": "B",
+        "content": "Ý b"
+      },
+      {
+        "id": "C",
+        "content": "Ý c"
+      },
+      {
+        "id": "D",
+        "content": "Ý d"
+      }
+    ],
+    "correctAnswer": "A",
+    "tfItems": [
+      {
+        "id": "a",
+        "content": "Phương pháp của kỹ sư A là học máy có giám sát.",
+        "correctAnswer": true
+      },
+      {
+        "id": "b",
+        "content": "Phương pháp của kỹ sư B là học máy không giám sát.",
+        "correctAnswer": true
+      },
+      {
+        "id": "c",
+        "content": "Phương pháp của kỹ sư A sẽ chính xác hơn nếu tập dữ liệu gán nhãn có chất lượng cao.",
+        "correctAnswer": true
+      },
+      {
+        "id": "d",
+        "content": "Thu thập thêm dữ liệu về tần suất từ khóa trong nội dung email có thể cải thiện cả hai phương pháp.",
+        "correctAnswer": true
+      }
+    ],
+    "hints": {
+      "level1_concept": "Học có giám sát dùng dữ liệu đã gán nhãn; học không giám sát tự tìm nhóm trong dữ liệu chưa gán nhãn.",
+      "level2_formula": "Chất lượng dữ liệu huấn luyện ảnh hưởng thế nào đến độ chính xác của mô hình học có giám sát?",
+      "level3_steps": "Kỹ sư A dùng dữ liệu đã gán nhãn, kỹ sư B dùng phân cụm — mỗi phương pháp thuộc loại học máy nào? Thêm đặc trưng (tần suất từ khóa) có giúp cả hai không?"
+    },
+    "explanation": "Đáp án chính thức: a) Đúng, b) Đúng, c) Đúng, d) Đúng. a) Đúng — kỹ sư A huấn luyện trên dữ liệu đã gán nhãn nên là học có giám sát. b) Đúng — kỹ sư B phân cụm dữ liệu chưa gán nhãn nên là học không giám sát. c) Đúng — dữ liệu gán nhãn chất lượng cao giúp mô hình học có giám sát chính xác hơn. Lưu ý: đáp án gốc của đề ghi c) Sai là sai — đây là nguyên tắc cơ bản của học máy (dữ liệu tốt thì mô hình tốt). d) Đúng — thêm đặc trưng tần suất từ khóa giúp cả hai phương pháp phân loại tốt hơn.",
+    "sourceDocTitle": "Bộ 20 đề thi thử TN THPT 2025 — Đề 16 — Phần II Câu 3"
+  },
+  {
+    "id": "Q-TIN-TS25-B20-D18-MC-03",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-ai-tri-tue-nhan-tao",
+    "isExamQuestion": true,
+    "topicName": "Chuyên đề 12A: Giới thiệu Trí tuệ Nhân tạo",
+    "chapterName": "Chủ đề 1: Giới thiệu Trí tuệ nhân tạo (Tuần 7)",
+    "difficulty": "NhanBiet",
+    "content": "Trường hợp nào dưới đây KHÔNG phải là ứng dụng của AI trong y tế?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Phân tích hình ảnh chụp X-quang để chẩn đoán bệnh."
+      },
+      {
+        "id": "B",
+        "content": "Đưa ra kế hoạch điều trị cá nhân hóa cho bệnh nhân."
+      },
+      {
+        "id": "C",
+        "content": "Lưu trữ hồ sơ bệnh nhân trong tủ tài liệu vật lý."
+      },
+      {
+        "id": "D",
+        "content": "Sử dụng chatbot để tư vấn sức khỏe."
+      }
+    ],
+    "correctAnswer": "C",
+    "hints": {
+      "level1_concept": "Ứng dụng AI là việc máy tính thực hiện các nhiệm vụ cần trí tuệ (phân tích, chẩn đoán, tư vấn).",
+      "level2_formula": "Lưu trữ hồ sơ trong tủ tài liệu vật lý có cần trí tuệ nhân tạo không?",
+      "level3_steps": "Phương án nào chỉ là việc cất giữ giấy tờ, không có xử lí thông minh?"
+    },
+    "explanation": "Đáp án chính thức: C. Lưu trữ hồ sơ bệnh nhân trong tủ tài liệu vật lý chỉ là việc cất giữ giấy tờ, không sử dụng trí tuệ nhân tạo. Các phương án còn lại đều là ứng dụng AI trong y tế: phân tích ảnh X-quang để chẩn đoán, lập kế hoạch điều trị cá nhân hóa, chatbot tư vấn sức khỏe. Lưu ý: đáp án gốc của Đề 18 là B là sai; cùng câu hỏi này ở Đề 17 Câu 3 có đáp án chính thức là C, khớp với phân tích trên.",
+    "sourceDocTitle": "Bộ 20 đề thi thử TN THPT 2025 — Đề 18 — Phần I Câu 3"
+  },
+  {
+    "id": "Q-TIN-TS25-B20-D18-MC-07",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-cd3-thiet-bi-mang",
+    "isExamQuestion": true,
+    "topicName": "Bài 3: Một số thiết bị Mạng thông dụng",
+    "chapterName": "Chủ đề 2: Mạng máy tính và Internet (Tuần 8 – 10)",
+    "difficulty": "NhanBiet",
+    "content": "Một phòng máy tính kết nối với mạng LAN với Internet để học sinh truy cập tài liệu trực tuyến. Thiết bị nào sau đây được sử dụng để cung cấp quyền truy cập mạng Internet?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Switch."
+      },
+      {
+        "id": "B",
+        "content": "Router."
+      },
+      {
+        "id": "C",
+        "content": "Hub."
+      },
+      {
+        "id": "D",
+        "content": "Firewall."
+      }
+    ],
+    "correctAnswer": "B",
+    "hints": {
+      "level1_concept": "Router là thiết bị kết nối mạng LAN với mạng Internet (WAN) và định tuyến gói tin.",
+      "level2_formula": "Switch và Hub chỉ kết nối các máy trong cùng một mạng LAN; Firewall chỉ lọc và bảo vệ.",
+      "level3_steps": "Thiết bị nào nối mạng LAN của phòng máy với Internet?"
+    },
+    "explanation": "Đáp án chính thức: B. Router là thiết bị kết nối mạng LAN với Internet và định tuyến dữ liệu giữa hai mạng. Switch và Hub chỉ kết nối các máy trong mạng LAN; Firewall bảo vệ mạng chứ không cung cấp kết nối Internet. Lưu ý: đáp án gốc của Đề 18 là A là sai; cùng câu hỏi này ở Đề 17 Câu 7 có đáp án chính thức là B, khớp với phân tích trên.",
+    "sourceDocTitle": "Bộ 20 đề thi thử TN THPT 2025 — Đề 18 — Phần I Câu 7"
+  },
+  {
+    "id": "Q-TIN-TS25-B20-D19-TF-01",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-ai-tri-tue-nhan-tao",
+    "isExamQuestion": true,
+    "topicName": "Chuyên đề 12A: Giới thiệu Trí tuệ Nhân tạo",
+    "chapterName": "Chủ đề 1: Giới thiệu Trí tuệ nhân tạo (Tuần 7)",
+    "difficulty": "ThongHieu",
+    "type": "true_false",
+    "content": "Hiện nay, ứng dụng AI được sử dụng trong rất nhiều lĩnh vực. Nhận định nào sau đây là đúng, nhận định nào sai khi nói về AI?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Ý a"
+      },
+      {
+        "id": "B",
+        "content": "Ý b"
+      },
+      {
+        "id": "C",
+        "content": "Ý c"
+      },
+      {
+        "id": "D",
+        "content": "Ý d"
+      }
+    ],
+    "correctAnswer": "A",
+    "tfItems": [
+      {
+        "id": "a",
+        "content": "AI có thể thay thế hoàn toàn công việc của con người trong tất cả các lĩnh vực.",
+        "correctAnswer": false
+      },
+      {
+        "id": "b",
+        "content": "Khả năng học của AI là khả năng nắm bắt thông tin từ dữ liệu và điều chỉnh hành vi dựa trên thông tin mới.",
+        "correctAnswer": true
+      },
+      {
+        "id": "c",
+        "content": "Một trong những thách thức của AI là vấn đề đạo đức.",
+        "correctAnswer": true
+      },
+      {
+        "id": "d",
+        "content": "Chatbot là một loại robot vật lý.",
+        "correctAnswer": false
+      }
+    ],
+    "hints": {
+      "level1_concept": "AI hiện nay là AI hẹp: giỏi trong nhiệm vụ cụ thể, chưa thay thế con người trong mọi lĩnh vực.",
+      "level2_formula": "Chatbot là phần mềm trò chuyện, không phải robot vật lý.",
+      "level3_steps": "Khả năng học của AI là gì — nắm bắt thông tin từ dữ liệu? Vấn đề đạo đức có phải thách thức của AI không?"
+    },
+    "explanation": "Đáp án chính thức: a) Sai, b) Đúng, c) Đúng, d) Sai. a) Sai — AI hiện nay chỉ thay thế con người trong một số công việc cụ thể, không thể thay thế hoàn toàn trong tất cả các lĩnh vực. b) Đúng — khả năng học của AI là nắm bắt thông tin từ dữ liệu và điều chỉnh hành vi dựa trên thông tin mới. c) Đúng — vấn đề đạo đức (thiên vị, quyền riêng tư, trách nhiệm) là một trong những thách thức lớn của AI. d) Sai — chatbot là phần mềm trò chuyện, không phải robot vật lý. Lưu ý: đáp án gốc của đề (a Đúng, b Sai, c Sai, d Đúng) sai cả 4 ý.",
+    "sourceDocTitle": "Bộ 20 đề thi thử TN THPT 2025 — Đề 19 — Phần II Câu 1"
+  },
+  {
+    "id": "Q-TIN-TS25-B20-D19-TF-02",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-12b-bai-4-giao-thuc-mang",
+    "isExamQuestion": true,
+    "topicName": "Bài 4: Giao thức mạng",
+    "chapterName": "Chủ đề 2: Mạng máy tính và Internet (Tuần 8 – 10)",
+    "difficulty": "ThongHieu",
+    "type": "true_false",
+    "content": "Nhận định về giao thức mạng:",
+    "options": [
+      {
+        "id": "A",
+        "content": "Ý a"
+      },
+      {
+        "id": "B",
+        "content": "Ý b"
+      },
+      {
+        "id": "C",
+        "content": "Ý c"
+      },
+      {
+        "id": "D",
+        "content": "Ý d"
+      }
+    ],
+    "correctAnswer": "A",
+    "tfItems": [
+      {
+        "id": "a",
+        "content": "Giao thức mạng là bộ quy tắc dùng để truyền tải dữ liệu qua mạng.",
+        "correctAnswer": true
+      },
+      {
+        "id": "b",
+        "content": "TCP là giao thức tầng ứng dụng.",
+        "correctAnswer": false
+      },
+      {
+        "id": "c",
+        "content": "FTP dùng để truyền tải email.",
+        "correctAnswer": false
+      },
+      {
+        "id": "d",
+        "content": "HTTPS là phiên bản bảo mật của HTTP.",
+        "correctAnswer": true
+      }
+    ],
+    "hints": {
+      "level1_concept": "Giao thức mạng là tập hợp các quy tắc để các máy trao đổi dữ liệu; mỗi giao thức thuộc một tầng của mô hình mạng.",
+      "level2_formula": "TCP thuộc tầng nào — tầng vận chuyển hay tầng ứng dụng? Email dùng giao thức nào?",
+      "level3_steps": "FTP truyền tệp hay truyền thư? HTTPS có phải là HTTP được bảo mật không?"
+    },
+    "explanation": "Đáp án chính thức: a) Đúng, b) Sai, c) Sai, d) Đúng. a) Đúng — giao thức mạng là bộ quy tắc dùng để truyền tải dữ liệu qua mạng. b) Sai — TCP là giao thức tầng vận chuyển, không phải tầng ứng dụng. c) Sai — FTP dùng để truyền tệp; truyền thư điện tử dùng SMTP. d) Đúng — HTTPS là phiên bản bảo mật của HTTP (mã hóa dữ liệu truyền tải). Lưu ý: đáp án gốc của đề (a Sai, b Đúng, c Sai, d Sai) sai 3 ý (a, b, d).",
+    "sourceDocTitle": "Bộ 20 đề thi thử TN THPT 2025 — Đề 19 — Phần II Câu 2"
+  },
+  {
+    "id": "Q-TIN-TS25-B20-D19-TF-04",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-ai-tri-tue-nhan-tao",
+    "isExamQuestion": true,
+    "topicName": "Chuyên đề 12A: Giới thiệu Trí tuệ Nhân tạo",
+    "chapterName": "Chủ đề 1: Giới thiệu Trí tuệ nhân tạo (Tuần 7)",
+    "difficulty": "ThongHieu",
+    "type": "true_false",
+    "content": "Một công ty thương mại điện tử cần phân loại sản phẩm thành các nhóm: \"bán chạy\", \"trung bình\" và \"ít bán\" để đưa ra các chiến lược quảng cáo phù hợp. Có 2 bạn học sinh đề xuất phương pháp như sau:\nHọc sinh A: Mời các chuyên gia kinh doanh trực tuyến đánh giá và gán nhãn “bán chạy”, “trung bình” và “ít bán” cho từng sản phẩm trong một tập dữ liệu sản phẩm được chọn. Sau đó, máy tính học cách phân loại để áp dụng cho các sản phẩm khác.\nHọc sinh B: Sử dụng thuật toán phân cụm để tự động phân chia toàn bộ tập dữ liệu sản phẩm thành 3 nhóm. Sau đó, các chuyên gia kinh doanh đánh giá và gán nhãn các nhóm này là “bán chạy”, “trung bình” và “ít bán”.\nMột số bạn học sinh có ý kiến như sau:",
+    "options": [
+      {
+        "id": "A",
+        "content": "Ý a"
+      },
+      {
+        "id": "B",
+        "content": "Ý b"
+      },
+      {
+        "id": "C",
+        "content": "Ý c"
+      },
+      {
+        "id": "D",
+        "content": "Ý d"
+      }
+    ],
+    "correctAnswer": "A",
+    "tfItems": [
+      {
+        "id": "a",
+        "content": "Phương pháp của bạn học sinh A là theo mô hình học máy có giám sát.",
+        "correctAnswer": true
+      },
+      {
+        "id": "b",
+        "content": "Phương pháp của bạn học sinh B là theo mô hình học máy không giám sát.",
+        "correctAnswer": true
+      },
+      {
+        "id": "c",
+        "content": "Phương pháp phân loại sản phẩm của học sinh B tốt hơn của học sinh A.",
+        "correctAnswer": false
+      },
+      {
+        "id": "d",
+        "content": "Phương pháp này chỉ hiệu quả nếu tập dữ liệu sản phẩm đủ lớn và đa dạng.",
+        "correctAnswer": true
+      }
+    ],
+    "hints": {
+      "level1_concept": "Học có giám sát dùng dữ liệu đã gán nhãn; học không giám sát tự tìm nhóm trong dữ liệu chưa gán nhãn.",
+      "level2_formula": "Có thể khẳng định một phương pháp luôn tốt hơn phương pháp kia khi chưa so sánh trên cùng dữ liệu không?",
+      "level3_steps": "Học sinh A dùng dữ liệu gán nhãn, học sinh B dùng phân cụm — mỗi phương pháp thuộc loại nào? Dữ liệu lớn và đa dạng có giúp học máy hiệu quả hơn không?"
+    },
+    "explanation": "Đáp án chính thức: a) Đúng, b) Đúng, c) Sai, d) Đúng. a) Đúng — học sinh A dùng dữ liệu đã gán nhãn nên là học có giám sát. b) Đúng — học sinh B phân cụm dữ liệu chưa gán nhãn nên là học không giám sát. c) Sai — không thể khẳng định phương pháp B tốt hơn A khi chưa có căn cứ so sánh; mỗi phương pháp phù hợp với điều kiện dữ liệu khác nhau. Lưu ý: đáp án gốc của đề ghi c) Đúng là sai. d) Đúng — học máy hiệu quả khi tập dữ liệu đủ lớn và đa dạng. Lưu ý: đáp án gốc của đề ghi a) Sai và d) Sai là sai.",
+    "sourceDocTitle": "Bộ 20 đề thi thử TN THPT 2025 — Đề 19 — Phần II Câu 4"
+  },
+  {
+    "id": "Q-TIN-TS25-B20-D19-TF-05",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-cd3-thiet-bi-mang",
+    "isExamQuestion": true,
+    "topicName": "Bài 3: Một số thiết bị Mạng thông dụng",
+    "chapterName": "Chủ đề 2: Mạng máy tính và Internet (Tuần 8 – 10)",
+    "difficulty": "ThongHieu",
+    "type": "true_false",
+    "content": "Trong một giờ học, các bạn trong lớp cần kết nối laptop để chiếu nội dung thuyết trình lên màn hình tivi. Các bạn có một số nhận xét về việc kết nối các thiết bị với máy tính như sau:",
+    "options": [
+      {
+        "id": "A",
+        "content": "Ý a"
+      },
+      {
+        "id": "B",
+        "content": "Ý b"
+      },
+      {
+        "id": "C",
+        "content": "Ý c"
+      },
+      {
+        "id": "D",
+        "content": "Ý d"
+      }
+    ],
+    "correctAnswer": "A",
+    "tfItems": [
+      {
+        "id": "a",
+        "content": "Để kết nối máy tính Laptop với tivi, cần phải có dây cáp mới kết nối được.",
+        "correctAnswer": false
+      },
+      {
+        "id": "b",
+        "content": "Khi đã chiếu được nội dung lên màn hình tivi, chúng ta có thể tắt máy tính, việc trình chiếu nội dung bài vẫn thực hiện bình thường.",
+        "correctAnswer": false
+      },
+      {
+        "id": "c",
+        "content": "Khi kết nối bằng dây cáp, cần sử dụng dây kết nối có cổng phù hợp với cổng có sẵn trên máy tính và ti vi.",
+        "correctAnswer": true
+      },
+      {
+        "id": "d",
+        "content": "Khi truyền bằng Bluetooth, ti vi và máy tính ở xa nhau vẫn không bị ảnh hưởng đến hiệu quả kết nối.",
+        "correctAnswer": false
+      }
+    ],
+    "hints": {
+      "level1_concept": "Laptop có thể kết nối với tivi bằng dây cáp (HDMI) hoặc không dây (Miracast, Chromecast); Bluetooth là kết nối không dây tầm ngắn.",
+      "level2_formula": "Máy tính là nguồn phát nội dung — tắt nguồn phát thì màn hình còn hiển thị được không?",
+      "level3_steps": "Kết nối không dây có bị giới hạn khoảng cách không? Khi dùng dây cáp cần chú ý gì về cổng kết nối?"
+    },
+    "explanation": "Đáp án do Muse xác định theo SGK (đề gốc không có bảng đáp án): a) Sai, b) Sai, c) Đúng, d) Sai. a) Sai — ngoài dây cáp còn có thể kết nối không dây (Miracast, Chromecast, AirPlay) nên không bắt buộc phải có dây cáp. b) Sai — máy tính là nguồn phát nội dung thuyết trình; tắt máy tính thì việc trình chiếu dừng lại. c) Đúng — khi kết nối bằng dây cáp cần dùng dây có cổng phù hợp với cổng trên máy tính và tivi (ví dụ HDMI). d) Sai — Bluetooth chỉ hoạt động hiệu quả trong phạm vi ngắn (khoảng 10 m); khoảng cách xa làm giảm chất lượng kết nối.",
+    "sourceDocTitle": "Bộ 20 đề thi thử TN THPT 2025 — Đề 19 — Phần II Câu 5"
+  },
+  {
+    "id": "Q-TIN-TS25-B20-D19-TF-06",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-cd3-thiet-bi-mang",
+    "isExamQuestion": true,
+    "topicName": "Bài 3: Một số thiết bị Mạng thông dụng",
+    "chapterName": "Chủ đề 2: Mạng máy tính và Internet (Tuần 8 – 10)",
+    "difficulty": "ThongHieu",
+    "type": "true_false",
+    "content": "Các bạn trong lớp 12A đang thực hành chia sẻ các máy tính trong phòng Tin.",
+    "options": [
+      {
+        "id": "A",
+        "content": "Ý a"
+      },
+      {
+        "id": "B",
+        "content": "Ý b"
+      },
+      {
+        "id": "C",
+        "content": "Ý c"
+      },
+      {
+        "id": "D",
+        "content": "Ý d"
+      }
+    ],
+    "correctAnswer": "A",
+    "tfItems": [
+      {
+        "id": "a",
+        "content": "Tất cả các thiết bị trong mạng phải có cùng địa chỉ IP để có thể kết nối với nhau, máy khách tùy thuộc vào tình huống.",
+        "correctAnswer": false
+      },
+      {
+        "id": "b",
+        "content": "Việc chia sẻ tài nguyên chỉ nên thực hiện trên mạng không dây để tránh rắc rối về cáp mạng.",
+        "correctAnswer": false
+      },
+      {
+        "id": "c",
+        "content": "Chia sẻ tài nguyên trên mạng không cần phải thiết lập quyền truy cập.",
+        "correctAnswer": false
+      },
+      {
+        "id": "d",
+        "content": "Chúng ta có thể sử dụng các tệp dữ liệu được chia sẻ trên mạng LAN như các tệp dữ liệu trên máy tính của mình.",
+        "correctAnswer": true
+      }
+    ],
+    "hints": {
+      "level1_concept": "Mỗi thiết bị trong mạng cần một địa chỉ IP riêng và duy nhất; chia sẻ tài nguyên cần thiết lập quyền truy cập.",
+      "level2_formula": "Chia sẻ tài nguyên dùng được cả trên mạng có dây lẫn không dây, không chỉ riêng mạng không dây.",
+      "level3_steps": "Hai máy có cùng địa chỉ IP thì có kết nối được không? Tệp đã chia sẻ trên mạng LAN có dùng được như tệp trên máy mình không?"
+    },
+    "explanation": "Đáp án do Muse xác định theo SGK (đề gốc không có bảng đáp án): a) Sai, b) Sai, c) Sai, d) Đúng. a) Sai — mỗi thiết bị trong mạng phải có địa chỉ IP riêng và duy nhất; hai thiết bị cùng địa chỉ IP sẽ xung đột và không kết nối được. b) Sai — chia sẻ tài nguyên thực hiện được cả trên mạng có dây (LAN) lẫn mạng không dây; không có lý do gì chỉ nên dùng mạng không dây. c) Sai — chia sẻ tài nguyên trên mạng cần thiết lập quyền truy cập (ai được xem, ai được sửa) để bảo đảm an toàn. d) Đúng — tệp dữ liệu đã chia sẻ trên mạng LAN có thể mở và sử dụng như tệp trên máy tính của mình.",
+    "sourceDocTitle": "Bộ 20 đề thi thử TN THPT 2025 — Đề 19 — Phần II Câu 6"
+  },
+  {
+    "id": "Q-TIN-TS25-B10-D01-TF-02",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-co-so-du-lieu-sql",
+    "isExamQuestion": true,
+    "topicName": "Chuyên đề 11F: Giới thiệu các hệ CSDL",
+    "chapterName": "Chủ đề 6: Cơ sở dữ liệu quan hệ (Tuần 26 – 29)",
+    "difficulty": "ThongHieu",
+    "type": "true_false",
+    "content": "Để quản lí nhân sự cho một công ty, người ta xây dựng một phần mềm với cơ sở dữ liệu quan hệ gồm 3 bảng có cấu trúc như sau:\nCANBO (MaCB, Ten, NgaySinh, Luong, MaPh)\nPHONG (MaPh, TenPh, DiaChi)\nTRINHDOVANHOA (MaCB, TrinhDoHV, TrinhDoNN)\nTrong đó, bảng CANBO lưu các thông tin về cán bộ (mã cán bộ, họ tên, ngày sinh, lương, mã phòng), bảng PHONG lưu thông tin về các phòng trong công ty (mã phòng, tên phòng, địa chỉ phòng), bảng TRINHDOVANHOA lưu thông tin về trình độ văn hoá của các cán bộ trong công ty (mã cán bộ, trình độ học vấn, trình độ ngoại ngữ).\nSau khi tìm hiểu dữ liệu của phần mềm, các bạn học sinh đã đưa ra các nhận xét sau đây:",
+    "options": [
+      {
+        "id": "A",
+        "content": "Ý a"
+      },
+      {
+        "id": "B",
+        "content": "Ý b"
+      },
+      {
+        "id": "C",
+        "content": "Ý c"
+      },
+      {
+        "id": "D",
+        "content": "Ý d"
+      }
+    ],
+    "correctAnswer": "A",
+    "tfItems": [
+      {
+        "id": "a",
+        "content": "Trong mô hình quan hệ, về mặt cấu trúc thì dữ liệu được thể hiện trong các hàng.",
+        "correctAnswer": true
+      },
+      {
+        "id": "b",
+        "content": "MaPh là khoá chính của bảng CANBO.",
+        "correctAnswer": false
+      },
+      {
+        "id": "c",
+        "content": "Khi một cán bộ chuyển từ nơi khác đến, cần thực hiện thao tác thêm dữ liệu vào bảng CANBO và TRINHDOVANHOA.",
+        "correctAnswer": true
+      },
+      {
+        "id": "d",
+        "content": "Để biết tên phòng và địa chỉ phòng của một cán bộ cần sử dụng bảng CANBO và bảng TRINHDOVANHOA.",
+        "correctAnswer": false
+      }
+    ],
+    "hints": {
+      "level1_concept": "Trong mô hình quan hệ, mỗi bảng gồm các hàng (bản ghi) và các cột (trường); khóa chính xác định duy nhất mỗi bản ghi.",
+      "level2_formula": "MaPh là khóa chính của bảng nào — PHONG hay CANBO? Muốn biết tên phòng thì cần bảng nào?",
+      "level3_steps": "Tên phòng (TenPh) và địa chỉ phòng (DiaChi) nằm trong bảng nào — PHONG hay TRINHDOVANHOA?"
+    },
+    "explanation": "Đáp án chính thức: a) Đúng, b) Sai, c) Đúng, d) Sai. a) Đúng — trong mô hình quan hệ, dữ liệu được thể hiện trong các hàng (mỗi hàng là một bản ghi). b) Sai — MaPh là khóa chính của bảng PHONG và chỉ là khóa ngoài trong bảng CANBO (khóa chính của CANBO là MaCB). c) Đúng — cán bộ mới cần thêm một bản ghi vào bảng CANBO (thông tin cán bộ) và một bản ghi vào bảng TRINHDOVANHOA (trình độ của cán bộ đó). d) Sai — tên phòng và địa chỉ phòng nằm trong bảng PHONG, nên cần dùng bảng CANBO và bảng PHONG (không phải TRINHDOVANHOA). Lưu ý: đáp án gốc của đề ghi d) Đúng là sai.",
+    "sourceDocTitle": "Bộ 10 đề thi thử TN THPT 2025 — Đề 1 — Phần II Câu 2"
+  },
+  {
+    "id": "Q-TIN-TS25-B10-D02-TF-03",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-ai-tri-tue-nhan-tao",
+    "isExamQuestion": true,
+    "topicName": "Chuyên đề 12A: Giới thiệu Trí tuệ Nhân tạo",
+    "chapterName": "Chủ đề 1: Giới thiệu Trí tuệ nhân tạo (Tuần 7)",
+    "difficulty": "ThongHieu",
+    "type": "true_false",
+    "content": "Một công ty bảo hiểm muốn phân loại khách hàng thành các nhóm: an toàn, trung bình và nguy cơ cao theo lịch sử bồi thường để điều chỉnh phí bảo hiểm phù hợp. Có hai bạn học sinh đề xuất phương pháp như sau: Học sinh A:\nMời các chuyên gia bảo hiểm gán nhãn \"an toàn\", \"trung bình\" và \"nguy cơ cao\" cho từng khách hàng trong một tập khách hàng được chọn. Máy tính học cách phân loại từ tập dữ liệu đã gán nhãn này để phân loại cho các khách hàng khác.\nHọc sinh B: Máy tính tự động phân cụm toàn bộ tập dữ liệu khách hàng thành 3 cụm. Sau đó các chuyên gia được mời để gán nhãn cho các cụm này là \"an toàn\", \"trung bình\" và \"nguy cơ cao\". Một số bạn học sinh có ý kiến như sau:",
+    "options": [
+      {
+        "id": "A",
+        "content": "Ý a"
+      },
+      {
+        "id": "B",
+        "content": "Ý b"
+      },
+      {
+        "id": "C",
+        "content": "Ý c"
+      },
+      {
+        "id": "D",
+        "content": "Ý d"
+      }
+    ],
+    "correctAnswer": "A",
+    "tfItems": [
+      {
+        "id": "a",
+        "content": "Phương pháp của bạn học sinh A là theo mô hình học máy có giám sát.",
+        "correctAnswer": true
+      },
+      {
+        "id": "b",
+        "content": "Phương pháp của bạn học sinh B là theo mô hình học máy không giám sát.",
+        "correctAnswer": true
+      },
+      {
+        "id": "c",
+        "content": "Phương pháp phân loại khách hàng của học sinh B tốt hơn của học sinh A.",
+        "correctAnswer": false
+      },
+      {
+        "id": "d",
+        "content": "Phương pháp phân tích hành vi tiêu dùng có thể giúp công ty giải quyết bài toán phân loại khách hàng thành các nhóm đã nêu.",
+        "correctAnswer": true
+      }
+    ],
+    "hints": {
+      "level1_concept": "Học có giám sát dùng dữ liệu đã gán nhãn; học không giám sát tự tìm nhóm trong dữ liệu chưa gán nhãn.",
+      "level2_formula": "Có thể khẳng định một phương pháp luôn tốt hơn phương pháp kia khi chưa so sánh trên cùng dữ liệu không?",
+      "level3_steps": "Học sinh A dùng dữ liệu gán nhãn, học sinh B dùng phân cụm — mỗi phương pháp thuộc loại nào? Phân tích hành vi tiêu dùng có giúp phân loại khách hàng không?"
+    },
+    "explanation": "Đáp án chính thức: a) Đúng, b) Đúng, c) Sai, d) Đúng. a) Đúng — học sinh A dùng dữ liệu đã gán nhãn nên là học có giám sát. b) Đúng — học sinh B phân cụm dữ liệu chưa gán nhãn nên là học không giám sát. c) Sai — không thể khẳng định phương pháp B tốt hơn A khi chưa có căn cứ so sánh; mỗi phương pháp phù hợp với điều kiện dữ liệu khác nhau. d) Đúng — phân tích hành vi tiêu dùng (đặc trưng bổ sung) có thể giúp phân loại khách hàng tốt hơn.",
+    "sourceDocTitle": "Bộ 10 đề thi thử TN THPT 2025 — Đề 2 — Phần II Câu 3"
+  },
+  {
+    "id": "Q-TIN-TS25-B10-D03-TF-03",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-ai-tri-tue-nhan-tao",
+    "isExamQuestion": true,
+    "topicName": "Chuyên đề 12A: Giới thiệu Trí tuệ Nhân tạo",
+    "chapterName": "Chủ đề 1: Giới thiệu Trí tuệ nhân tạo (Tuần 7)",
+    "difficulty": "ThongHieu",
+    "type": "true_false",
+    "content": "Một công ty thương mại điện tử muốn phân loại sản phẩm của mình thành các nhóm: phổ biến, bình thường và kém phổ biến theo doanh số bán hàng để đưa ra các chiến lược kinh doanh phù hợp. Có hai bạn học sinh đề xuất phương pháp như sau:\nHọc sinh A: Thu thập dữ liệu về doanh số bán hàng của các sản phẩm và gán nhãn \"phổ biến\", \"bình thường\" và \"kém phổ biến\" cho từng sản phẩm dựa trên dữ liệu này. Máy tính học cách phân loại từ tập dữ liệu đã gán nhãn này để phân loại cho các sản phẩm khác.\nHọc sinh B: Máy tính tự động phân cụm toàn bộ tập dữ liệu sản phẩm thành 3 cụm. Sau đó các chuyên gia được mời để gán nhãn cho các cụm này là \"phổ biến\", \"bình thường\" và \"kém phổ biến\". Một số bạn học sinh có ý kiến như sau:",
+    "options": [
+      {
+        "id": "A",
+        "content": "Ý a"
+      },
+      {
+        "id": "B",
+        "content": "Ý b"
+      },
+      {
+        "id": "C",
+        "content": "Ý c"
+      },
+      {
+        "id": "D",
+        "content": "Ý d"
+      }
+    ],
+    "correctAnswer": "A",
+    "tfItems": [
+      {
+        "id": "a",
+        "content": "Phương pháp của bạn học sinh A là theo mô hình học máy có giám sát.",
+        "correctAnswer": true
+      },
+      {
+        "id": "b",
+        "content": "Phương pháp của bạn học sinh B là theo mô hình học máy không giám sát.",
+        "correctAnswer": true
+      },
+      {
+        "id": "c",
+        "content": "Phương pháp phân loại sản phẩm của học sinh B tốt hơn của học sinh A.",
+        "correctAnswer": false
+      },
+      {
+        "id": "d",
+        "content": "Phương pháp phân tích hành vi người tiêu dùng có thể giúp công ty giải quyết bài toán phân loại sản phẩm thành các nhóm đã nêu.",
+        "correctAnswer": true
+      }
+    ],
+    "hints": {
+      "level1_concept": "Học có giám sát dùng dữ liệu đã gán nhãn; học không giám sát tự tìm nhóm trong dữ liệu chưa gán nhãn.",
+      "level2_formula": "Có thể khẳng định một phương pháp luôn tốt hơn phương pháp kia khi chưa so sánh trên cùng dữ liệu không?",
+      "level3_steps": "Học sinh A dùng dữ liệu gán nhãn, học sinh B dùng phân cụm — mỗi phương pháp thuộc loại nào? Phân tích hành vi người tiêu dùng có giúp phân loại sản phẩm không?"
+    },
+    "explanation": "Đáp án chính thức: a) Đúng, b) Đúng, c) Sai, d) Đúng. a) Đúng — học sinh A dùng dữ liệu đã gán nhãn nên là học có giám sát. b) Đúng — học sinh B phân cụm dữ liệu chưa gán nhãn nên là học không giám sát. c) Sai — không thể khẳng định phương pháp B tốt hơn A khi chưa có căn cứ so sánh. d) Đúng — phân tích hành vi người tiêu dùng có thể giúp phân loại sản phẩm.",
+    "sourceDocTitle": "Bộ 10 đề thi thử TN THPT 2025 — Đề 3 — Phần II Câu 3"
+  },
+  {
+    "id": "Q-TIN-TS25-B10-D03-MC-11",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-chuyen-de-12f-web",
+    "isExamQuestion": true,
+    "topicName": "Chuyên đề 12F: Tạo trang web với HTML & CSS",
+    "chapterName": "Chủ đề 4: Tạo trang web với HTML & CSS (Tuần 12 – 20)",
+    "difficulty": "ThongHieu",
+    "content": "Tệp “trangchu.html” có nội dung như sau:\n<html>\n <head>\n         <title> </title>\n </head>\n<body>\n         <p> Trang chủ </p>\n</body>\n</html>\nNội dung nào sau đây được hiển thị trên thanh tiêu đề của cửa sổ trình duyệt web khi mở tệp bằng trình duyệt web Google Chrome?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Hiển thị khoảng trắng trên thanh tiêu đề."
+      },
+      {
+        "id": "B",
+        "content": "Hiển thị “Trang chủ” trên thanh tiêu đề."
+      },
+      {
+        "id": "C",
+        "content": "Hiển thị “trangchu.html” trên thanh tiêu đề."
+      },
+      {
+        "id": "D",
+        "content": "Hiển thị “trangchu” trên thanh tiêu đề."
+      }
+    ],
+    "correctAnswer": "C",
+    "hints": {
+      "level1_concept": "Nội dung thẻ <title> được hiển thị trên thanh tiêu đề của trình duyệt.",
+      "level2_formula": "Thẻ <title> trong tệp chỉ chứa một khoảng trắng, còn \"Trang chủ\" nằm trong <p> ở thân trang.",
+      "level3_steps": "Khi tiêu đề chỉ toàn khoảng trắng, Chrome sẽ hiển thị gì thay thế — khoảng trắng hay tên tệp?"
+    },
+    "explanation": "Đáp án chính thức: C. Thẻ <title> trong tệp chỉ chứa một khoảng trắng nên Chrome coi như không có tiêu đề và hiển thị tên tệp \"trangchu.html\" trên thanh tiêu đề (đã kiểm chứng thực tế trên trình duyệt Chrome). Lưu ý: cùng câu hỏi này ở Đề 2 Câu 10 có đáp án gốc là A (hiển thị khoảng trắng) là sai — đáp án A đã được sửa thành C trong ngân hàng cùng đợt này.",
+    "sourceDocTitle": "Bộ 10 đề thi thử TN THPT 2025 — Đề 3 — Phần I Câu 11"
+  },
+  {
+    "id": "Q-TIN-TS25-B10-D09-TF-06",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-co-so-du-lieu-sql",
+    "isExamQuestion": true,
+    "topicName": "Chuyên đề 11F: Giới thiệu các hệ CSDL",
+    "chapterName": "Chủ đề 6: Cơ sở dữ liệu quan hệ (Tuần 26 – 29)",
+    "difficulty": "VanDung",
+    "type": "true_false",
+    "content": "Cho cơ sở dữ liệu của một siêu thị gồm các bảng sau:\n• Bảng mathang (idMathang, tenMathang, gianhap, giaban, soluong) lưu danh sách các mặt hàng của siêu thị: id mặt hàng, tên mặt hàng, giá nhập vào, giá bán ra, số lượng còn lại trong siêu thị.\n• Bảng khachhang (idKhachhang, hoten, tel, diachi) lưu thông tin khách hàng: id khách hàng, họ tên, số điện thoại, địa chỉ.\n• Bảng giaodich (idGiaodich, idKhachhang, ngayGiaodich, sotien) lưu giao dịch một lần mua hàng của khách hàng: id giao dịch, id khách hàng, ngày giao dịch, tổng số tiền của giao dịch.\n• Bảng banhang (idMathang, idGiaodich, soluong) lưu các mặt hàng đã được bán theo từng giao dịch: id mặt hàng, id giao dịch, số lượng.\nMột số bạn học sinh đưa ra các ý kiến về việc khai thác cơ sở dữ liệu trên như sau:",
+    "options": [
+      {
+        "id": "A",
+        "content": "Ý a"
+      },
+      {
+        "id": "B",
+        "content": "Ý b"
+      },
+      {
+        "id": "C",
+        "content": "Ý c"
+      },
+      {
+        "id": "D",
+        "content": "Ý d"
+      }
+    ],
+    "correctAnswer": "A",
+    "tfItems": [
+      {
+        "id": "a",
+        "content": "Khi một khách hàng mới (chưa có trong cơ sở dữ liệu) đến siêu thị mua hàng và thanh toán 2 mặt hàng khác nhau thì dữ liệu giao dịch này sẽ được nhập vào chỉ trong một bảng giaodich.",
+        "correctAnswer": false
+      },
+      {
+        "id": "b",
+        "content": "Câu lệnh SQL để lấy ra giao dịch liên quan một khách hàng có idKhachhang bằng 3 là:\nSELECT idKhachhang = 3 FROM giaodich",
+        "correctAnswer": false
+      },
+      {
+        "id": "c",
+        "content": "Câu lệnh SQL lấy ra tất cả mặt hàng trong giao dịch có idGiaodich bằng 8 là:\nSELECT mh. idM thang, mh.tenMathang, mh.giaban, bh.soluong\nFROM banhang AS bh INNER JOIN mathang AS mh ON bh.idMathang = mh.idMathang\nWHERE giaodich.idGiaodich = 8",
+        "correctAnswer": false
+      },
+      {
+        "id": "d",
+        "content": "Trong các trường (cột) dữ liệu của cơ sở dữ liệu trên, trường dữ liệu sotien trong bảng giaodich là vi phạm tính dư thừa dữ liệu.",
+        "correctAnswer": true
+      }
+    ],
+    "hints": {
+      "level1_concept": "Mệnh đề WHERE chỉ được tham chiếu đến các bảng có trong mệnh đề FROM (hoặc bảng đã đặt bí danh).",
+      "level2_formula": "Câu SQL ở ý c tham chiếu đến bảng nào trong WHERE — bảng đó có trong FROM không?",
+      "level3_steps": "Một giao dịch gồm mấy bảng cần nhập dữ liệu — chỉ bảng giaodich hay cả khachhang và banhang? Trường sotien có tính được từ các bảng khác không?"
+    },
+    "explanation": "Đáp án chính thức: a) Sai, b) Sai, c) Sai, d) Đúng. a) Sai — khách hàng mới mua 2 mặt hàng cần nhập dữ liệu vào 3 bảng: khachhang (khách hàng mới), giaodich (1 giao dịch) và banhang (2 mặt hàng), không chỉ trong bảng giaodich. b) Sai — câu lệnh đúng phải dùng mệnh đề WHERE: SELECT * FROM giaodich WHERE idKhachhang = 3 (câu như in viết điều kiện vào sau SELECT nên sai cú pháp). c) Sai — câu lệnh như in sẽ báo lỗi vì mệnh đề WHERE tham chiếu bảng giaodich trong khi FROM chỉ có banhang và mathang (đúng ra phải là bh.idGiaodich = 8); ngoài ra tên cột in là \"idM thang\" cũng bị lỗi. Lưu ý: đáp án gốc của đề ghi c) Đúng là sai. d) Đúng — sotien (tổng tiền giao dịch) tính được từ bảng banhang (giaban × soluong) nên việc lưu riêng trường này trong bảng giaodich là dư thừa dữ liệu.",
+    "sourceDocTitle": "Bộ 10 đề thi thử TN THPT 2025 — Đề 9 — Phần II Câu 6"
   }
 ];
