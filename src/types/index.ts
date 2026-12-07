@@ -171,6 +171,12 @@ export interface User {
   isActive: boolean;
   createdAt: number;
   lastLoginAt?: number;
+  lastSeenAt?: number; // Mốc hiện diện thật (heartbeat 60s, việc 21): lần cuối client gửi
+  // nhịp /api/auth/heartbeat. KHÁC lastLoginAt (lần đăng nhập/mở app). Chỉ sống
+  // trong Redis key thpt:presence:<userId> (TTL 180s), KHÔNG lưu vào users.json
+  // hay thpt:users — tránh ghi đè toàn mảng + upload Drive mỗi nhịp (xem
+  // StorageAdapter.recordPresenceHeartbeat). Khi không có Redis thì trường này
+  // vắng mặt, dashboard tự rơi về logic cũ (lastLoginAt/lastAttempt).
   password?: string; // Lưu ý chỉ dùng nội bộ server
   mustChangePassword?: boolean; // true = bắt buộc đổi mật khẩu trước khi cấp phiên (GĐ1)
   googleId?: string; // Google sub (định danh ổn định cho đăng nhập Google, GĐ1)

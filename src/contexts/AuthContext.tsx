@@ -80,6 +80,40 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     };
   }, []);
 
+  // Nhịp heartbeat hiện diện thật (việc 21, 07/12/2026): khi đã đăng nhập,
+  // gửi POST /api/auth/heartbeat mỗi 60s — CHỈ khi tab đang hiển thị
+  // (document.visibilityState === "visible"; tab ẩn thì nhịp đó bỏ qua để
+  // tiết kiệm, key presence TTL 180s tự hết hạn sau ~3 phút). Lỗi nuốt lặng,
+  // không hiện gì cho HS. Nhịp cuối khi rời/đóng trang gửi bằng
+  // navigator.sendBeacon ở sự kiện pagehide để kịp ghi trước khi tab đóng.
+  // KHÔNG động vào ping lúc mở app (giữ nguyên ở effect khôi phục phiên trên).
+  useEffect(() => {
+    if (!user) return;
+    let cancelled = false;
+    const beat = () => {
+      if (cancelled) return;
+      if (typeof document !== "undefined" && document.visibilityState !== "visible") return;
+      fetch("/api/auth/heartbeat", { method: "POST", credentials: "same-origin" }).catch(() => {});
+    };
+    beat(); // nhịp đầu ngay khi đăng nhập/khôi phục phiên — admin thấy online trong vài giây
+    const timer = setInterval(beat, 60_000);
+    const onPageHide = () => {
+      try {
+        if (typeof navigator !== "undefined" && navigator.sendBeacon) {
+          navigator.sendBeacon("/api/auth/heartbeat");
+        }
+      } catch {
+        // Bỏ qua lặng lẽ: nhịp cuối là best-effort
+      }
+    };
+    window.addEventListener("pagehide", onPageHide);
+    return () => {
+      cancelled = true;
+      clearInterval(timer);
+      window.removeEventListener("pagehide", onPageHide);
+    };
+  }, [user]);
+
   const login = async (
     username: string,
     password: string,

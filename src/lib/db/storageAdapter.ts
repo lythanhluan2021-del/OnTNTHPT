@@ -181,6 +181,23 @@ const globalForStorage = globalThis as unknown as {
   ontnRedisClient?: Redis | null;
 };
 
+// --- Hiện diện thật (heartbeat, việc 21, 07/12/2026) ---
+// Mỗi nhịp heartbeat của HS chỉ ghi 1 key riêng, KHÔNG qua saveUsers:
+//   SET thpt:presence:<userId> <timestamp ms> EX 180
+// Key tự hết hạn sau 180s nên không cần job dọn; admin đọc gộp 1 lần bằng
+// MGET cho tất cả HS (xem getPresenceMap). Khi không có Redis client
+// (getRedisClient() = null) thì không ghi/đọc gì — dashboard tự rơi về logic
+// cũ (lastLoginAt/lastAttempt), xem buildStudentProgressSummaries.
+// TUYỆT ĐỐI KHÔNG dùng lastLoginAt làm trường heartbeat: sẽ nhiễu cột
+// "Đăng nhập gần nhất" + top-10 recent logins, và updateUser/saveUsers ghi
+// đè toàn bộ mảng users + upload Drive mỗi nhịp (với ~100 HS × 1 nhịp/phút
+// = 100 lần ghi toàn mảng + 100 lần upload Drive/phút).
+const PRESENCE_KEY_PREFIX = "thpt:presence:";
+const PRESENCE_TTL_SECONDS = 180;
+function getPresenceKey(userId: string): string {
+  return `${PRESENCE_KEY_PREFIX}${userId}`;
+}
+
 // Tự động nhận diện linh hoạt mọi tiền tố do Vercel sinh ra (KV_, STORAGE_, UPSTASH_)
 function getRedisCredentials(): { url?: string; token?: string } {
   let url =
@@ -1401,6 +1418,55 @@ export class StorageAdapter {
   }
 
   /**
+   * Ghi 1 nhịp heartbeat của HS vào key presence riêng (việc 21).
+   * Chỉ 1 lệnh SET với TTL 180s — KHÔNG chạm users (không saveUsers, không
+   * upload Drive, không đổi lastLoginAt). Trả false (không throw) khi không
+   * có Redis hoặc ghi lỗi: heartbeat là best-effort, không được chặn HS học.
+   */
+  static async recordPresenceHeartbeat(userId: string): Promise<boolean> {
+    const redis = getRedisClient();
+    if (!redis) return false;
+    try {
+      await redis.set(getPresenceKey(userId), Date.now(), { ex: PRESENCE_TTL_SECONDS });
+      return true;
+    } catch (e) {
+      console.warn(
+        "[StorageAdapter] ⚠️ Ghi heartbeat presence thất bại (bỏ qua):",
+        (e as Error)?.message || e
+      );
+      return false;
+    }
+  }
+
+  /**
+   * Đọc gộp mốc hiện diện của nhiều HS trong 1 lần MGET (việc 21).
+   * Key đã hết TTL (HS rớt >2 nhịp) thì Redis trả null -> vắng mặt trong map.
+   * Không có Redis hoặc đọc lỗi -> trả map rỗng: caller rơi về logic cũ
+   * (lastLoginAt/lastAttempt), KHÔNG throw, KHÔNG vỡ dashboard.
+   */
+  static async getPresenceMap(userIds: string[]): Promise<Map<string, number>> {
+    const presence = new Map<string, number>();
+    if (userIds.length === 0) return presence;
+    const redis = getRedisClient();
+    if (!redis) return presence;
+    try {
+      const keys = userIds.map((id) => getPresenceKey(id));
+      const values = await redis.mget<number[]>(...keys);
+      values.forEach((v, i) => {
+        const ts = Number(v);
+        if (Number.isFinite(ts) && ts > 0) presence.set(userIds[i], ts);
+      });
+    } catch (e) {
+      console.warn(
+        "[StorageAdapter] ⚠️ Đọc presence thất bại, dùng logic cũ (bỏ qua):",
+        (e as Error)?.message || e
+      );
+      return new Map();
+    }
+    return presence;
+  }
+
+  /**
    * Tính bảng tổng hợp tiến độ từng học sinh từ dữ liệu đã nạp sẵn.
    * Tách riêng để dashboard chỉ đọc users + attempts 1 lần rồi dùng chung
    * cho cả bảng học sinh lẫn tổng quan (trước đây mỗi lần poll đọc 3 lần).
@@ -1409,7 +1475,8 @@ export class StorageAdapter {
     allUsers: User[],
     allAttempts: StudentAttempt[],
     className?: string,
-    accountTypeFilter?: "all" | "official" | "free"
+    accountTypeFilter?: "all" | "official" | "free",
+    presence?: Map<string, number>
   ): StudentProgressSummary[] {
     let users = allUsers.filter((u) => u.role === "student");
 
@@ -1490,11 +1557,15 @@ export class StorageAdapter {
       });
 
       const lastAttempt = studentAttempts.sort((a, b) => b.timestamp - a.timestamp)[0];
-      // Hoạt động gần nhất = lần làm bài HOẶC lần đăng nhập mới nhất (trước đây
-      // chỉ lấy lần làm bài nên học sinh vừa đăng nhập mà chưa làm câu nào vẫn
-      // hiện "Không hoạt động" dù em đang online trong lớp).
+      // Hoạt động gần nhất = nhịp heartbeat mới nhất (hiện diện thật, việc 21)
+      // HOẶC lần làm bài HOẶC lần đăng nhập mới nhất. `presence` là map đọc gộp
+      // 1 lần MGET từ Redis (key thpt:presence:<id>, TTL 180s); khi Redis vắng
+      // (map rỗng) thì tự rơi về 2 mốc cũ — chế độ suy giảm, không vỡ dashboard.
+      // Ngưỡng online ≤5 phút / recent ≤60 phút GIỮ NGUYÊN: nhịp 60s + TTL 180s
+      // nên HS rớt 2 nhịp vẫn online, quá 3 phút mới rớt.
+      const lastSeenAt = presence?.get(student.id) ?? student.lastSeenAt ?? 0;
       const lastActiveMs =
-        Math.max(lastAttempt?.timestamp || 0, student.lastLoginAt || 0) || undefined;
+        Math.max(lastAttempt?.timestamp || 0, student.lastLoginAt || 0, lastSeenAt) || undefined;
 
       // Trạng thái hoạt động theo thời gian thực (tính từ lần đăng nhập/làm bài gần nhất)
       let activityStatus: StudentProgressSummary["activityStatus"] = "inactive";
@@ -1566,7 +1637,9 @@ export class StorageAdapter {
   ): Promise<StudentProgressSummary[]> {
     const allUsers = await this.getUsers();
     const allAttempts = await this.getAttempts();
-    return this.buildStudentProgressSummaries(allUsers, allAttempts, className, accountTypeFilter);
+    // Đọc presence 1 lần gộp trước vòng tính từng HS (việc 21).
+    const presence = await this.getPresenceMap(allUsers.map((u) => u.id));
+    return this.buildStudentProgressSummaries(allUsers, allAttempts, className, accountTypeFilter, presence);
   }
 
   static buildAdminDashboardOverview(
@@ -1718,7 +1791,10 @@ export class StorageAdapter {
   ): Promise<{ overview: AdminDashboardOverview; students: StudentProgressSummary[] }> {
     const allUsers = await this.getUsers();
     const allAttempts = await this.getAttempts();
-    const students = this.buildStudentProgressSummaries(allUsers, allAttempts, className, accountTypeFilter);
+    // Đọc presence 1 lần gộp trước vòng tính từng HS (việc 21) — poll admin
+    // 25s chỉ tốn thêm đúng 1 lệnh MGET, không GET từng HS trong vòng lặp.
+    const presence = await this.getPresenceMap(allUsers.map((u) => u.id));
+    const students = this.buildStudentProgressSummaries(allUsers, allAttempts, className, accountTypeFilter, presence);
     const overview = this.buildAdminDashboardOverview(allUsers, allAttempts, students, className, accountTypeFilter);
     return { overview, students };
   }
