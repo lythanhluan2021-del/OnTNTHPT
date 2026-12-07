@@ -32,9 +32,9 @@ export const INITIAL_SUBJECTS: Subject[] = [
         "name": "Chuyên đề 12A: Giới thiệu Trí tuệ Nhân tạo",
         "subjectId": "tin-hoc-12",
         "chapter": "Chủ đề 1: Giới thiệu Trí tuệ nhân tạo (Tuần 7)",
-        "totalQuestions": 221,
-        "mcCount": 181,
-        "tfCount": 40,
+        "totalQuestions": 235,
+        "mcCount": 193,
+        "tfCount": 42,
         "hasTheory": true
       },
       {
@@ -42,9 +42,9 @@ export const INITIAL_SUBJECTS: Subject[] = [
         "name": "Bài 3: Một số thiết bị Mạng thông dụng",
         "subjectId": "tin-hoc-12",
         "chapter": "Chủ đề 2: Mạng máy tính và Internet (Tuần 8 – 10)",
-        "totalQuestions": 390,
-        "mcCount": 326,
-        "tfCount": 64,
+        "totalQuestions": 398,
+        "mcCount": 333,
+        "tfCount": 65,
         "hasTheory": true
       },
       {
@@ -52,8 +52,8 @@ export const INITIAL_SUBJECTS: Subject[] = [
         "name": "Bài 4: Giao thức mạng",
         "subjectId": "tin-hoc-12",
         "chapter": "Chủ đề 2: Mạng máy tính và Internet (Tuần 8 – 10)",
-        "totalQuestions": 167,
-        "mcCount": 125,
+        "totalQuestions": 170,
+        "mcCount": 128,
         "tfCount": 42,
         "hasTheory": true
       },
@@ -62,9 +62,9 @@ export const INITIAL_SUBJECTS: Subject[] = [
         "name": "Chuyên đề 11D, 12D: Đạo đức, pháp luật & văn hóa số",
         "subjectId": "tin-hoc-12",
         "chapter": "Chủ đề 3: Đạo đức, pháp luật & văn hoá số (Tuần 11)",
-        "totalQuestions": 177,
-        "mcCount": 152,
-        "tfCount": 25,
+        "totalQuestions": 187,
+        "mcCount": 161,
+        "tfCount": 26,
         "hasTheory": true
       },
       {
@@ -72,9 +72,9 @@ export const INITIAL_SUBJECTS: Subject[] = [
         "name": "Chuyên đề 12F: Tạo trang web với HTML & CSS",
         "subjectId": "tin-hoc-12",
         "chapter": "Chủ đề 4: Tạo trang web với HTML & CSS (Tuần 12 – 20)",
-        "totalQuestions": 385,
-        "mcCount": 355,
-        "tfCount": 30,
+        "totalQuestions": 427,
+        "mcCount": 394,
+        "tfCount": 33,
         "hasTheory": true
       },
       {
@@ -82,9 +82,9 @@ export const INITIAL_SUBJECTS: Subject[] = [
         "name": "Chuyên đề 12E: Thực hành phần mềm tạo trang web",
         "subjectId": "tin-hoc-12",
         "chapter": "Chủ đề 4: Thực hành phần mềm tạo trang web (Tuần 12 – 20)",
-        "totalQuestions": 136,
-        "mcCount": 90,
-        "tfCount": 46,
+        "totalQuestions": 140,
+        "mcCount": 92,
+        "tfCount": 48,
         "hasTheory": true
       },
       {
@@ -73272,5 +73272,3128 @@ export const INITIAL_QUESTIONS: Question[] = [
     },
     "explanation": "Đáp án chính thức: a) Đúng, b) Đúng, c) Sai, d) Đúng.",
     "sourceDocTitle": "Bộ 20 đề thi thử TN THPT 2025 — Đề 14 — Phần II Câu 4"
+  },
+  {
+    "id": "Q-TIN-TS25-B10-D04-MC-01",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-chuyen-de-12f-web",
+    "isExamQuestion": true,
+    "topicName": "Chuyên đề 12F: Tạo trang web với HTML & CSS",
+    "chapterName": "Chủ đề 4: Tạo trang web với HTML & CSS (Tuần 12 – 20)",
+    "difficulty": "NhanBiet",
+    "content": "Thuộc tính nào của thẻ <input> được sử dụng để xác định loại dữ liệu mà phần tử input chứa?",
+    "options": [
+      {
+        "id": "A",
+        "content": "id"
+      },
+      {
+        "id": "B",
+        "content": "value"
+      },
+      {
+        "id": "C",
+        "content": "name"
+      },
+      {
+        "id": "D",
+        "content": "type"
+      }
+    ],
+    "correctAnswer": "D",
+    "hints": {
+      "level1_concept": "Thuộc tính type của thẻ <input> xác định loại dữ liệu nhập (text, password, submit, radio...).",
+      "level2_formula": "id là định danh, value là giá trị, name là tên gửi dữ liệu.",
+      "level3_steps": "Muốn ô nhập nhận mật khẩu thay vì chữ thường thì đổi thuộc tính nào của thẻ <input>?"
+    },
+    "explanation": "Đáp án do Muse xác định theo SGK (đề gốc không có bảng đáp án): D. Thuộc tính type của thẻ <input> xác định loại dữ liệu nhập (text, password, submit, radio...); id là định danh, value là giá trị, name là tên gửi dữ liệu.",
+    "sourceDocTitle": "Bộ 10 đề thi thử TN THPT 2025 — Đề 4 — Phần I Câu 1"
+  },
+  {
+    "id": "Q-TIN-TS25-B10-D04-MC-02",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-dao-duc-phap-luat-so",
+    "isExamQuestion": true,
+    "topicName": "Chuyên đề 11D, 12D: Đạo đức, pháp luật & văn hóa số",
+    "chapterName": "Chủ đề 3: Đạo đức, pháp luật & văn hoá số (Tuần 11)",
+    "difficulty": "NhanBiet",
+    "content": "Điều nào sau đây không phải là cách ứng xử nhân văn khi giao tiếp trong không gian mạng?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Thấu hiểu, cảm thông"
+      },
+      {
+        "id": "B",
+        "content": "Lịch sự, sử dụng ngôn từ đúng mực"
+      },
+      {
+        "id": "C",
+        "content": "Tôn trọng người khác"
+      },
+      {
+        "id": "D",
+        "content": "Sử dụng ngôn ngữ khiêu khích"
+      }
+    ],
+    "correctAnswer": "D",
+    "hints": {
+      "level1_concept": "Thấu hiểu, lịch sự và tôn trọng đều là ứng xử nhân văn.",
+      "level2_formula": "dùng ngôn ngữ khiêu khích gây mâu thuẫn, xúc phạm người khác nên không nhân văn.",
+      "level3_steps": "Hành vi nào trong các phương án gây tổn thương, xúc phạm người khác khi giao tiếp trên mạng?"
+    },
+    "explanation": "Đáp án do Muse xác định theo SGK (đề gốc không có bảng đáp án): D. Thấu hiểu, lịch sự và tôn trọng đều là ứng xử nhân văn; dùng ngôn ngữ khiêu khích gây mâu thuẫn, xúc phạm người khác nên không nhân văn.",
+    "sourceDocTitle": "Bộ 10 đề thi thử TN THPT 2025 — Đề 4 — Phần I Câu 2"
+  },
+  {
+    "id": "Q-TIN-TS25-B10-D04-MC-03",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-dao-duc-phap-luat-so",
+    "isExamQuestion": true,
+    "topicName": "Chuyên đề 11D, 12D: Đạo đức, pháp luật & văn hóa số",
+    "chapterName": "Chủ đề 3: Đạo đức, pháp luật & văn hoá số (Tuần 11)",
+    "difficulty": "NhanBiet",
+    "content": "Khi giao tiếp trong không gian mạng, tại sao nên đọc kĩ bài viết của người khác trước khi đưa ra ý kiến của mình?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Để tránh lỗi chính tả"
+      },
+      {
+        "id": "B",
+        "content": "Để làm bài viết của mình dài hơn"
+      },
+      {
+        "id": "C",
+        "content": "Để có thể phản đối mạnh mẽ hơn"
+      },
+      {
+        "id": "D",
+        "content": "Để hiểu rõ nội dung và tránh hiểu lầm"
+      }
+    ],
+    "correctAnswer": "D",
+    "hints": {
+      "level1_concept": "Đọc kĩ bài viết giúp hiểu rõ nội dung, tránh hiểu lầm trước khi bình luận.",
+      "level2_formula": "các phương án còn lại nêu mục đích sai (chính tả, dài bài, phản đối mạnh).",
+      "level3_steps": "Đọc kĩ bài viết của người khác trước khi bình luận giúp tránh điều gì?"
+    },
+    "explanation": "Đáp án do Muse xác định theo SGK (đề gốc không có bảng đáp án): D. Đọc kĩ bài viết giúp hiểu rõ nội dung, tránh hiểu lầm trước khi bình luận; các phương án còn lại nêu mục đích sai (chính tả, dài bài, phản đối mạnh).",
+    "sourceDocTitle": "Bộ 10 đề thi thử TN THPT 2025 — Đề 4 — Phần I Câu 3"
+  },
+  {
+    "id": "Q-TIN-TS25-B10-D04-MC-04",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-dao-duc-phap-luat-so",
+    "isExamQuestion": true,
+    "topicName": "Chuyên đề 11D, 12D: Đạo đức, pháp luật & văn hóa số",
+    "chapterName": "Chủ đề 3: Đạo đức, pháp luật & văn hoá số (Tuần 11)",
+    "difficulty": "NhanBiet",
+    "content": "Tại sao giao tiếp trong không gian mạng có thể khó xây dựng mối quan hệ chặt chẽ?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Vì các công cụ giao tiếp hạn chế"
+      },
+      {
+        "id": "B",
+        "content": "Vì thiếu tín hiệu phi ngôn ngữ và cảm xúc"
+      },
+      {
+        "id": "C",
+        "content": "Vì chi phí cao"
+      },
+      {
+        "id": "D",
+        "content": "Vì dễ bị lộ thông tin cá nhân"
+      }
+    ],
+    "correctAnswer": "B",
+    "hints": {
+      "level1_concept": "Giao tiếp qua không gian mạng thiếu tín hiệu phi ngôn ngữ (nét mặt, cử chỉ, giọng điệu) và cảm xúc trực tiếp nên khó xây dựng quan hệ chặt chẽ.",
+      "level2_formula": "chi phí, công cụ hay lộ thông tin không phải nguyên nhân chính.",
+      "level3_steps": "Giao tiếp qua mạng thiếu yếu tố nào so với giao tiếp trực tiếp?"
+    },
+    "explanation": "Đáp án do Muse xác định theo SGK (đề gốc không có bảng đáp án): B. Giao tiếp qua không gian mạng thiếu tín hiệu phi ngôn ngữ (nét mặt, cử chỉ, giọng điệu) và cảm xúc trực tiếp nên khó xây dựng quan hệ chặt chẽ; chi phí, công cụ hay lộ thông tin không phải nguyên nhân chính.",
+    "sourceDocTitle": "Bộ 10 đề thi thử TN THPT 2025 — Đề 4 — Phần I Câu 4"
+  },
+  {
+    "id": "Q-TIN-TS25-B10-D04-MC-05",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-chuyen-de-12e-web",
+    "isExamQuestion": true,
+    "topicName": "Chuyên đề 12E: Thực hành phần mềm tạo trang web",
+    "chapterName": "Chủ đề 4: Thực hành phần mềm tạo trang web (Tuần 12 – 20)",
+    "difficulty": "NhanBiet",
+    "content": "Trang web cần có ít nhất bao nhiêu trang chính theo bài học?",
+    "options": [
+      {
+        "id": "A",
+        "content": "2"
+      },
+      {
+        "id": "B",
+        "content": "3"
+      },
+      {
+        "id": "C",
+        "content": "4"
+      },
+      {
+        "id": "D",
+        "content": "1"
+      }
+    ],
+    "correctAnswer": "B",
+    "hints": {
+      "level1_concept": "Theo bài học tạo trang web, một trang web có ít nhất 3 trang chính (vd Trang chủ/Giới thiệu/Liên hệ hoặc Giới thiệu/Sản phẩm/Liên hệ).",
+      "level2_formula": "1–2 trang không đủ cấu trúc, 4 trang không phải mức tối thiểu.",
+      "level3_steps": "Theo bài học tạo trang web, website mẫu gồm mấy trang chính?"
+    },
+    "explanation": "Đáp án do Muse xác định theo SGK (đề gốc không có bảng đáp án): B. Theo bài học tạo trang web, một trang web có ít nhất 3 trang chính (vd Trang chủ/Giới thiệu/Liên hệ hoặc Giới thiệu/Sản phẩm/Liên hệ); 1–2 trang không đủ cấu trúc, 4 trang không phải mức tối thiểu.",
+    "sourceDocTitle": "Bộ 10 đề thi thử TN THPT 2025 — Đề 4 — Phần I Câu 5"
+  },
+  {
+    "id": "Q-TIN-TS25-B10-D04-MC-06",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-cd3-thiet-bi-mang",
+    "isExamQuestion": true,
+    "topicName": "Bài 3: Một số thiết bị Mạng thông dụng",
+    "chapterName": "Chủ đề 2: Mạng máy tính và Internet (Tuần 8 – 10)",
+    "difficulty": "ThongHieu",
+    "content": "Chọn phương án nào sau đây khi nói về bước đầu tiên để chia sẻ máy in trên mạng?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Mở phần mềm máy in"
+      },
+      {
+        "id": "B",
+        "content": "Chọn Printer properties"
+      },
+      {
+        "id": "C",
+        "content": "Cài đặt lại máy in"
+      },
+      {
+        "id": "D",
+        "content": "Tìm máy in trong Control Panel"
+      }
+    ],
+    "correctAnswer": "D",
+    "hints": {
+      "level1_concept": "Quy trình SGK: mở Control Panel, tìm máy in trong Devices and Printers rồi mới thiết lập chia sẻ.",
+      "level2_formula": "'Chọn Printer properties' là bước sau khi đã tìm thấy máy in.",
+      "level3_steps": "Theo quy trình SGK, trước khi thiết lập chia sẻ thì phải làm gì với máy in trong Control Panel?"
+    },
+    "explanation": "Đáp án do Muse xác định theo SGK (đề gốc không có bảng đáp án): D. Quy trình SGK: mở Control Panel, tìm máy in trong Devices and Printers rồi mới thiết lập chia sẻ; 'Chọn Printer properties' là bước sau khi đã tìm thấy máy in.",
+    "sourceDocTitle": "Bộ 10 đề thi thử TN THPT 2025 — Đề 4 — Phần I Câu 6"
+  },
+  {
+    "id": "Q-TIN-TS25-B10-D04-MC-07",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-ai-tri-tue-nhan-tao",
+    "isExamQuestion": true,
+    "topicName": "Chuyên đề 12A: Giới thiệu Trí tuệ Nhân tạo",
+    "chapterName": "Chủ đề 1: Giới thiệu Trí tuệ nhân tạo (Tuần 7)",
+    "difficulty": "NhanBiet",
+    "content": "AI có thể được ứng dụng trong dịch vụ nào?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Dịch vụ sửa chữa ô tô"
+      },
+      {
+        "id": "B",
+        "content": "Chẩn đoán bệnh bằng DeepMind"
+      },
+      {
+        "id": "C",
+        "content": "Sản xuất thuốc bằng máy móc"
+      },
+      {
+        "id": "D",
+        "content": "Dịch vụ vận chuyển hàng hóa"
+      }
+    ],
+    "correctAnswer": "B",
+    "hints": {
+      "level1_concept": "DeepMind (Google) ứng dụng AI trong chẩn đoán bệnh (y tế).",
+      "level2_formula": "sửa chữa ô tô, sản xuất thuốc bằng máy móc và vận chuyển hàng hóa không phải ứng dụng AI trong dịch vụ theo SGK.",
+      "level3_steps": "DeepMind của Google nổi tiếng với ứng dụng trong lĩnh vực nào?"
+    },
+    "explanation": "Đáp án do Muse xác định theo SGK (đề gốc không có bảng đáp án): B. DeepMind (Google) ứng dụng AI trong chẩn đoán bệnh (y tế); sửa chữa ô tô, sản xuất thuốc bằng máy móc và vận chuyển hàng hóa không phải ứng dụng AI trong dịch vụ theo SGK.",
+    "sourceDocTitle": "Bộ 10 đề thi thử TN THPT 2025 — Đề 4 — Phần I Câu 7"
+  },
+  {
+    "id": "Q-TIN-TS25-B10-D04-MC-08",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-ai-tri-tue-nhan-tao",
+    "isExamQuestion": true,
+    "topicName": "Chuyên đề 12A: Giới thiệu Trí tuệ Nhân tạo",
+    "chapterName": "Chủ đề 1: Giới thiệu Trí tuệ nhân tạo (Tuần 7)",
+    "difficulty": "NhanBiet",
+    "content": "Robot Asimo của Honda là ví dụ của ứng dụng AI trong lĩnh vực nào?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Công nghiệp"
+      },
+      {
+        "id": "B",
+        "content": "Trò chơi điện tử"
+      },
+      {
+        "id": "C",
+        "content": "Dịch vụ khách hàng"
+      },
+      {
+        "id": "D",
+        "content": "Điều khiển robot"
+      }
+    ],
+    "correctAnswer": "D",
+    "hints": {
+      "level1_concept": "Asimo là robot hình người, ứng dụng AI điển hình trong lĩnh vực điều khiển robot (SGK xếp Asimo vào nhóm người máy thông minh/điều khiển robot).",
+      "level2_formula": "không thuộc công nghiệp, trò chơi hay dịch vụ khách hàng.",
+      "level3_steps": "Robot hình người Asimo thuộc lĩnh vực ứng dụng AI nào?"
+    },
+    "explanation": "Đáp án do Muse xác định theo SGK (đề gốc không có bảng đáp án): D. Asimo là robot hình người, ứng dụng AI điển hình trong lĩnh vực điều khiển robot (SGK xếp Asimo vào nhóm người máy thông minh/điều khiển robot); không thuộc công nghiệp, trò chơi hay dịch vụ khách hàng.",
+    "sourceDocTitle": "Bộ 10 đề thi thử TN THPT 2025 — Đề 4 — Phần I Câu 8"
+  },
+  {
+    "id": "Q-TIN-TS25-B10-D04-MC-09",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-chuyen-de-12f-web",
+    "isExamQuestion": true,
+    "topicName": "Chuyên đề 12F: Tạo trang web với HTML & CSS",
+    "chapterName": "Chủ đề 4: Tạo trang web với HTML & CSS (Tuần 12 – 20)",
+    "difficulty": "NhanBiet",
+    "content": "Cách trình bày nhiều ô trong cùng một hàng giúp gì cho trang web?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Tạo sự cân đối và hài hoà khi hiển thị"
+      },
+      {
+        "id": "B",
+        "content": "Tăng số lượng trang"
+      },
+      {
+        "id": "C",
+        "content": "Tăng tốc độ tải trang"
+      },
+      {
+        "id": "D",
+        "content": "Giảm dung lượng trang"
+      }
+    ],
+    "correctAnswer": "A",
+    "hints": {
+      "level1_concept": "Trình bày nhiều ô trong cùng một hàng của bảng giúp bố cục trang cân đối, hài hòa khi hiển thị.",
+      "level2_formula": "không làm tăng số trang, tốc độ tải hay giảm dung lượng.",
+      "level3_steps": "Trình bày nhiều ô trong cùng một hàng ảnh hưởng thế nào đến bố cục trang?"
+    },
+    "explanation": "Đáp án do Muse xác định theo SGK (đề gốc không có bảng đáp án): A. Trình bày nhiều ô trong cùng một hàng của bảng giúp bố cục trang cân đối, hài hòa khi hiển thị; không làm tăng số trang, tốc độ tải hay giảm dung lượng.",
+    "sourceDocTitle": "Bộ 10 đề thi thử TN THPT 2025 — Đề 4 — Phần I Câu 9"
+  },
+  {
+    "id": "Q-TIN-TS25-B10-D04-MC-10",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-chuyen-de-12f-web",
+    "isExamQuestion": true,
+    "topicName": "Chuyên đề 12F: Tạo trang web với HTML & CSS",
+    "chapterName": "Chủ đề 4: Tạo trang web với HTML & CSS (Tuần 12 – 20)",
+    "difficulty": "NhanBiet",
+    "content": "Thẻ <p> trong HTML dùng để tạo phần tử nào?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Tiêu đề"
+      },
+      {
+        "id": "B",
+        "content": "Hình ảnh"
+      },
+      {
+        "id": "C",
+        "content": "Đoạn văn bản"
+      },
+      {
+        "id": "D",
+        "content": "Liên kết"
+      }
+    ],
+    "correctAnswer": "C",
+    "hints": {
+      "level1_concept": "Thẻ <p> tạo đoạn văn bản.",
+      "level2_formula": "tiêu đề dùng <h1>–<h6>, hình ảnh dùng <img>, liên kết dùng <a>.",
+      "level3_steps": "Thẻ nào tạo đoạn văn bản, khác với thẻ tiêu đề và thẻ liên kết?"
+    },
+    "explanation": "Đáp án do Muse xác định theo SGK (đề gốc không có bảng đáp án): C. Thẻ <p> tạo đoạn văn bản; tiêu đề dùng <h1>–<h6>, hình ảnh dùng <img>, liên kết dùng <a>.",
+    "sourceDocTitle": "Bộ 10 đề thi thử TN THPT 2025 — Đề 4 — Phần I Câu 10"
+  },
+  {
+    "id": "Q-TIN-TS25-B10-D04-MC-11",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-ai-tri-tue-nhan-tao",
+    "isExamQuestion": true,
+    "topicName": "Chuyên đề 12A: Giới thiệu Trí tuệ Nhân tạo",
+    "chapterName": "Chủ đề 1: Giới thiệu Trí tuệ nhân tạo (Tuần 7)",
+    "difficulty": "ThongHieu",
+    "content": "Trí tuệ nhân tạo được thiết kế để thực hiện nhiệm vụ nào sau đây?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Chơi cờ và nhận dạng khuôn mặt"
+      },
+      {
+        "id": "B",
+        "content": "Dự báo thời tiết"
+      },
+      {
+        "id": "C",
+        "content": "Chăm sóc sức khỏe"
+      },
+      {
+        "id": "D",
+        "content": "Tự học và thực hiện nhiều công việc giống con người"
+      }
+    ],
+    "correctAnswer": "A",
+    "hints": {
+      "level1_concept": "AI được thiết kế để thực hiện các nhiệm vụ đòi hỏi trí tuệ con người như chơi cờ, nhận dạng khuôn mặt.",
+      "level2_formula": "“Tự học và thực hiện nhiều công việc giống con người” là định nghĩa của AI TỔNG QUÁT (AGI), không phải AI nói chung — xem giải thích.",
+      "level3_steps": "AI được thiết kế để thực hiện nhiệm vụ đòi hỏi trí tuệ con người, hay để tự học và làm mọi việc như con người?"
+    },
+    "explanation": "Đáp án do Muse xác định theo SGK (đề gốc không có bảng đáp án): A. AI được thiết kế để thực hiện các nhiệm vụ đòi hỏi trí tuệ con người như chơi cờ, nhận dạng khuôn mặt. Hai lượt độc lập lệch nhau ở câu này (lượt 1: A; lượt 2: D với lý do SGK định nghĩa AI là máy tính có thể tự học và thực hiện nhiều công việc giống con người). Đã ngã ngũ chọn A bằng bằng chứng bank: câu TF đã kiểm chứng trong bank (Q-TIN-12A-TF-006 ý c và Q-TIN-12A-TF-011 ý b) ghi “Trí tuệ nhân tạo tổng quát hay Trí tuệ nhân tạo mạnh có khả năng tự học, tự thích nghi và thực hiện được nhiều công việc giống như con người” là Đúng — tức “tự học và thực hiện nhiều công việc giống con người” là định nghĩa của AI TỔNG QUÁT, không phải AI nói chung; phương án A “Chơi cờ và nhận dạng khuôn mặt” là các nhiệm vụ đặc trưng mà AI được thiết kế để thực hiện. Dự báo thời tiết và chăm sóc sức khỏe chỉ là lĩnh vực ứng dụng, không phải nhiệm vụ thiết kế đặc trưng.",
+    "sourceDocTitle": "Bộ 10 đề thi thử TN THPT 2025 — Đề 4 — Phần I Câu 11"
+  },
+  {
+    "id": "Q-TIN-TS25-B10-D04-MC-12",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-ai-tri-tue-nhan-tao",
+    "isExamQuestion": true,
+    "topicName": "Chuyên đề 12A: Giới thiệu Trí tuệ Nhân tạo",
+    "chapterName": "Chủ đề 1: Giới thiệu Trí tuệ nhân tạo (Tuần 7)",
+    "difficulty": "ThongHieu",
+    "content": "AI khác biệt so với tự động hóa như thế nào?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Tự động hóa chỉ áp dụng trong lĩnh vực công nghiệp"
+      },
+      {
+        "id": "B",
+        "content": "AI yêu cầu sự kết hợp của nhiều đặc trưng trí tuệ để thực hiện các nhiệm vụ phức tạp"
+      },
+      {
+        "id": "C",
+        "content": "AI chỉ thực hiện được một nhiệm vụ duy nhất"
+      },
+      {
+        "id": "D",
+        "content": "Tự động hóa không yêu cầu sự can thiệp của con người"
+      }
+    ],
+    "correctAnswer": "B",
+    "hints": {
+      "level1_concept": "AI khác tự động hóa ở chỗ AI kết hợp nhiều đặc trưng trí tuệ (học, suy luận, nhận thức, ngôn ngữ) để giải quyết nhiệm vụ phức tạp.",
+      "level2_formula": "tự động hóa chỉ lặp lại quy tắc cố định. A, C, D đều sai về bản chất hai khái niệm.",
+      "level3_steps": "Điểm khác cốt lõi giữa AI và tự động hóa nằm ở đâu: số nhiệm vụ hay cách giải quyết nhiệm vụ?"
+    },
+    "explanation": "Đáp án do Muse xác định theo SGK (đề gốc không có bảng đáp án): B. AI khác tự động hóa ở chỗ AI kết hợp nhiều đặc trưng trí tuệ (học, suy luận, nhận thức, ngôn ngữ) để giải quyết nhiệm vụ phức tạp; tự động hóa chỉ lặp lại quy tắc cố định. A, C, D đều sai về bản chất hai khái niệm.",
+    "sourceDocTitle": "Bộ 10 đề thi thử TN THPT 2025 — Đề 4 — Phần I Câu 12"
+  },
+  {
+    "id": "Q-TIN-TS25-B10-D04-MC-13",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-ai-tri-tue-nhan-tao",
+    "isExamQuestion": true,
+    "topicName": "Chuyên đề 12A: Giới thiệu Trí tuệ Nhân tạo",
+    "chapterName": "Chủ đề 1: Giới thiệu Trí tuệ nhân tạo (Tuần 7)",
+    "difficulty": "NhanBiet",
+    "content": "Lĩnh vực nào sau đây phát triển nhờ ứng dụng AI?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Nông nghiệp"
+      },
+      {
+        "id": "B",
+        "content": "Phát triển người máy thông minh"
+      },
+      {
+        "id": "C",
+        "content": "Nghề thủ công"
+      },
+      {
+        "id": "D",
+        "content": "Chế biến thực phẩm"
+      }
+    ],
+    "correctAnswer": "B",
+    "hints": {
+      "level1_concept": "SGK nêu bốn lĩnh vực phát triển nhờ AI: người máy thông minh, điều khiển tự động, các dịch vụ, sản phẩm/tiện ích thông minh.",
+      "level2_formula": "nông nghiệp, nghề thủ công, chế biến thực phẩm không nằm trong danh sách này.",
+      "level3_steps": "SGK nêu bốn lĩnh vực phát triển nhờ AI — lĩnh vực nào trong các phương án thuộc nhóm đó?"
+    },
+    "explanation": "Đáp án do Muse xác định theo SGK (đề gốc không có bảng đáp án): B. SGK nêu bốn lĩnh vực phát triển nhờ AI: người máy thông minh, điều khiển tự động, các dịch vụ, sản phẩm/tiện ích thông minh; nông nghiệp, nghề thủ công, chế biến thực phẩm không nằm trong danh sách này.",
+    "sourceDocTitle": "Bộ 10 đề thi thử TN THPT 2025 — Đề 4 — Phần I Câu 13"
+  },
+  {
+    "id": "Q-TIN-TS25-B10-D04-MC-14",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-cd3-thiet-bi-mang",
+    "isExamQuestion": true,
+    "topicName": "Bài 3: Một số thiết bị Mạng thông dụng",
+    "chapterName": "Chủ đề 2: Mạng máy tính và Internet (Tuần 8 – 10)",
+    "difficulty": "ThongHieu",
+    "content": "Sau khi tìm thấy máy in mạng, bạn làm gì tiếp theo để chia sẻ nó?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Chọn máy in, sau đó chọn Share"
+      },
+      {
+        "id": "B",
+        "content": "Kết nối máy in với máy tính khác"
+      },
+      {
+        "id": "C",
+        "content": "Nhấp chuột phải lên máy in, chọn Share"
+      },
+      {
+        "id": "D",
+        "content": "Chọn máy in, sau đó chọn Printer properties và thiết lập chia sẻ"
+      }
+    ],
+    "correctAnswer": "D",
+    "hints": {
+      "level1_concept": "Theo quy trình SGK, sau khi tìm thấy máy in mạng cần chọn máy in rồi vào Printer properties → thẻ Sharing để thiết lập chia sẻ.",
+      "level2_formula": "menu chuột phải của máy in trong Windows không có mục 'Share' trực tiếp nên C sai, A thiếu bước thiết lập.",
+      "level3_steps": "Sau khi tìm thấy máy in mạng, cần vào đâu để bật chia sẻ?"
+    },
+    "explanation": "Đáp án do Muse xác định theo SGK (đề gốc không có bảng đáp án): D. Theo quy trình SGK, sau khi tìm thấy máy in mạng cần chọn máy in rồi vào Printer properties → thẻ Sharing để thiết lập chia sẻ; menu chuột phải của máy in trong Windows không có mục 'Share' trực tiếp nên C sai, A thiếu bước thiết lập.",
+    "sourceDocTitle": "Bộ 10 đề thi thử TN THPT 2025 — Đề 4 — Phần I Câu 14"
+  },
+  {
+    "id": "Q-TIN-TS25-B10-D04-MC-15",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-cd3-thiet-bi-mang",
+    "isExamQuestion": true,
+    "topicName": "Bài 3: Một số thiết bị Mạng thông dụng",
+    "chapterName": "Chủ đề 2: Mạng máy tính và Internet (Tuần 8 – 10)",
+    "difficulty": "NhanBiet",
+    "content": "Để mở rộng phạm vi của một mạng LAN không dây, thiết bị nào thường được sử dụng?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Access Point"
+      },
+      {
+        "id": "B",
+        "content": "Router"
+      },
+      {
+        "id": "C",
+        "content": "Switch"
+      },
+      {
+        "id": "D",
+        "content": "Hub"
+      }
+    ],
+    "correctAnswer": "A",
+    "hints": {
+      "level1_concept": "Access Point phát Wi-Fi, dùng để mở rộng phạm vi phủ sóng của mạng LAN không dây.",
+      "level2_formula": "Router nối các mạng, Switch nối dây trong LAN, Hub chỉ khuếch đại/chia tín hiệu.",
+      "level3_steps": "Thiết bị nào phát sóng Wi-Fi để mở rộng mạng không dây?"
+    },
+    "explanation": "Đáp án do Muse xác định theo SGK (đề gốc không có bảng đáp án): A. Access Point phát Wi-Fi, dùng để mở rộng phạm vi phủ sóng của mạng LAN không dây; Router nối các mạng, Switch nối dây trong LAN, Hub chỉ khuếch đại/chia tín hiệu.",
+    "sourceDocTitle": "Bộ 10 đề thi thử TN THPT 2025 — Đề 4 — Phần I Câu 15"
+  },
+  {
+    "id": "Q-TIN-TS25-B10-D04-MC-16",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-chuyen-de-12e-web",
+    "isExamQuestion": true,
+    "topicName": "Chuyên đề 12E: Thực hành phần mềm tạo trang web",
+    "chapterName": "Chủ đề 4: Thực hành phần mềm tạo trang web (Tuần 12 – 20)",
+    "difficulty": "ThongHieu",
+    "content": "Để mọi người đăng ký tham gia các câu lạc bộ, trang web cần có thêm trang nào?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Trang chứa biểu mẫu đăng ký"
+      },
+      {
+        "id": "B",
+        "content": "Trang liên hệ"
+      },
+      {
+        "id": "C",
+        "content": "Trang chủ"
+      },
+      {
+        "id": "D",
+        "content": "Trang giới thiệu"
+      }
+    ],
+    "correctAnswer": "A",
+    "hints": {
+      "level1_concept": "Để người dùng đăng ký tham gia câu lạc bộ, trang web cần thêm trang chứa biểu mẫu đăng ký.",
+      "level2_formula": "Trang liên hệ, Trang chủ, Trang giới thiệu đã có sẵn trong cấu trúc 3 trang chính.",
+      "level3_steps": "Trang web đã có Trang chủ, Liên hệ, Giới thiệu — còn thiếu trang nào để mọi người đăng ký câu lạc bộ?"
+    },
+    "explanation": "Đáp án do Muse xác định theo SGK (đề gốc không có bảng đáp án): A. Để người dùng đăng ký tham gia câu lạc bộ, trang web cần thêm trang chứa biểu mẫu đăng ký; Trang liên hệ, Trang chủ, Trang giới thiệu đã có sẵn trong cấu trúc 3 trang chính.",
+    "sourceDocTitle": "Bộ 10 đề thi thử TN THPT 2025 — Đề 4 — Phần I Câu 16"
+  },
+  {
+    "id": "Q-TIN-TS25-B10-D04-MC-17",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-ai-tri-tue-nhan-tao",
+    "isExamQuestion": true,
+    "topicName": "Chuyên đề 12A: Giới thiệu Trí tuệ Nhân tạo",
+    "chapterName": "Chủ đề 1: Giới thiệu Trí tuệ nhân tạo (Tuần 7)",
+    "difficulty": "NhanBiet",
+    "content": "Sản phẩm nào dưới đây KHÔNG được phát triển nhờ AI?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Nhận dạng vân tay"
+      },
+      {
+        "id": "B",
+        "content": "Chatbot hỗ trợ khách hàng"
+      },
+      {
+        "id": "C",
+        "content": "Trợ lý ảo như Siri"
+      },
+      {
+        "id": "D",
+        "content": "Điều hoà không khí tự động"
+      }
+    ],
+    "correctAnswer": "D",
+    "hints": {
+      "level1_concept": "Nhận dạng vân tay, chatbot và trợ lý ảo Siri đều là sản phẩm/tiện ích phát triển nhờ AI.",
+      "level2_formula": "điều hòa không khí tự động chỉ là tự động hóa theo cảm biến/nhiệt độ, không dùng AI.",
+      "level3_steps": "Thiết bị nào hoạt động theo cảm biến, nhiệt độ mà không cần AI?"
+    },
+    "explanation": "Đáp án do Muse xác định theo SGK (đề gốc không có bảng đáp án): D. Nhận dạng vân tay, chatbot và trợ lý ảo Siri đều là sản phẩm/tiện ích phát triển nhờ AI; điều hòa không khí tự động chỉ là tự động hóa theo cảm biến/nhiệt độ, không dùng AI.",
+    "sourceDocTitle": "Bộ 10 đề thi thử TN THPT 2025 — Đề 4 — Phần I Câu 17"
+  },
+  {
+    "id": "Q-TIN-TS25-B10-D04-MC-18",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-chuyen-de-12f-web",
+    "isExamQuestion": true,
+    "topicName": "Chuyên đề 12F: Tạo trang web với HTML & CSS",
+    "chapterName": "Chủ đề 4: Tạo trang web với HTML & CSS (Tuần 12 – 20)",
+    "difficulty": "NhanBiet",
+    "content": "Thẻ nào sau đây dùng để mô tả các thông tin bổ sung như mã hoá và từ khoá?",
+    "options": [
+      {
+        "id": "A",
+        "content": "<link>"
+      },
+      {
+        "id": "B",
+        "content": "<meta>"
+      },
+      {
+        "id": "C",
+        "content": "<script>"
+      },
+      {
+        "id": "D",
+        "content": "<style>"
+      }
+    ],
+    "correctAnswer": "B",
+    "hints": {
+      "level1_concept": "Thẻ <meta> trong phần <head> mô tả thông tin bổ sung như mã hóa (charset) và từ khóa (keywords).",
+      "level2_formula": "<link> liên kết tài nguyên ngoài, <script> chèn mã lệnh, <style> định dạng CSS.",
+      "level3_steps": "Thẻ nào trong <head> mô tả thông tin bổ sung như mã hóa và từ khóa?"
+    },
+    "explanation": "Đáp án do Muse xác định theo SGK (đề gốc không có bảng đáp án): B. Thẻ <meta> trong phần <head> mô tả thông tin bổ sung như mã hóa (charset) và từ khóa (keywords); <link> liên kết tài nguyên ngoài, <script> chèn mã lệnh, <style> định dạng CSS.",
+    "sourceDocTitle": "Bộ 10 đề thi thử TN THPT 2025 — Đề 4 — Phần I Câu 18"
+  },
+  {
+    "id": "Q-TIN-TS25-B10-D04-MC-19",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-ai-tri-tue-nhan-tao",
+    "isExamQuestion": true,
+    "topicName": "Chuyên đề 12A: Giới thiệu Trí tuệ Nhân tạo",
+    "chapterName": "Chủ đề 1: Giới thiệu Trí tuệ nhân tạo (Tuần 7)",
+    "difficulty": "NhanBiet",
+    "content": "AI giúp phát triển điều khiển tự động trong lĩnh vực nào?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Đào tạo nhân sự"
+      },
+      {
+        "id": "B",
+        "content": "Thiết bị bay không người lái"
+      },
+      {
+        "id": "C",
+        "content": "Nấu ăn tự động"
+      },
+      {
+        "id": "D",
+        "content": "Quản lý tài chính"
+      }
+    ],
+    "correctAnswer": "B",
+    "hints": {
+      "level1_concept": "Thiết bị bay không người lái (drone/UAV) là ví dụ điển hình của điều khiển tự động nhờ AI.",
+      "level2_formula": "đào tạo nhân sự, nấu ăn tự động, quản lý tài chính không phải ví dụ SGK nêu.",
+      "level3_steps": "Ví dụ nào SGK nêu cho điều khiển tự động nhờ AI?"
+    },
+    "explanation": "Đáp án do Muse xác định theo SGK (đề gốc không có bảng đáp án): B. Thiết bị bay không người lái (drone/UAV) là ví dụ điển hình của điều khiển tự động nhờ AI; đào tạo nhân sự, nấu ăn tự động, quản lý tài chính không phải ví dụ SGK nêu.",
+    "sourceDocTitle": "Bộ 10 đề thi thử TN THPT 2025 — Đề 4 — Phần I Câu 19"
+  },
+  {
+    "id": "Q-TIN-TS25-B10-D04-MC-20",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-chuyen-de-12f-web",
+    "isExamQuestion": true,
+    "topicName": "Chuyên đề 12F: Tạo trang web với HTML & CSS",
+    "chapterName": "Chủ đề 4: Tạo trang web với HTML & CSS (Tuần 12 – 20)",
+    "difficulty": "NhanBiet",
+    "content": "Để tạo một nút gửi thông tin trong biểu mẫu, thẻ <input> nên sử dụng thuộc tính nào?",
+    "options": [
+      {
+        "id": "A",
+        "content": "type=\"text\""
+      },
+      {
+        "id": "B",
+        "content": "type=\"button\""
+      },
+      {
+        "id": "C",
+        "content": "type=\"reset\""
+      },
+      {
+        "id": "D",
+        "content": "type=\"submit\""
+      }
+    ],
+    "correctAnswer": "D",
+    "hints": {
+      "level1_concept": "Thuộc tính type=\"submit\" của thẻ <input> tạo nút gửi thông tin của biểu mẫu về máy chủ.",
+      "level2_formula": "text nhập chữ, button là nút thường, reset là nút xóa dữ liệu đã nhập.",
+      "level3_steps": "Muốn tạo nút gửi dữ liệu của biểu mẫu thì dùng type nào của <input>?"
+    },
+    "explanation": "Đáp án do Muse xác định theo SGK (đề gốc không có bảng đáp án): D. Thuộc tính type=\"submit\" của thẻ <input> tạo nút gửi thông tin của biểu mẫu về máy chủ; text nhập chữ, button là nút thường, reset là nút xóa dữ liệu đã nhập.",
+    "sourceDocTitle": "Bộ 10 đề thi thử TN THPT 2025 — Đề 4 — Phần I Câu 20"
+  },
+  {
+    "id": "Q-TIN-TS25-B10-D04-MC-21",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-chuyen-de-12f-web",
+    "isExamQuestion": true,
+    "topicName": "Chuyên đề 12F: Tạo trang web với HTML & CSS",
+    "chapterName": "Chủ đề 4: Tạo trang web với HTML & CSS (Tuần 12 – 20)",
+    "difficulty": "NhanBiet",
+    "content": "Để soạn thảo HTML chuyên nghiệp, người ta có thể sử dụng phần mềm nào sau đây?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Microsoft Word"
+      },
+      {
+        "id": "B",
+        "content": "Notepad++"
+      },
+      {
+        "id": "C",
+        "content": "WordPad"
+      },
+      {
+        "id": "D",
+        "content": "Excel"
+      }
+    ],
+    "correctAnswer": "B",
+    "hints": {
+      "level1_concept": "Notepad++ là trình soạn thảo văn bản chuyên dùng để viết mã HTML.",
+      "level2_formula": "Word, WordPad, Excel không phải công cụ soạn thảo HTML chuyên nghiệp.",
+      "level3_steps": "Phần mềm nào chuyên dùng để viết mã HTML?"
+    },
+    "explanation": "Đáp án do Muse xác định theo SGK (đề gốc không có bảng đáp án): B. Notepad++ là trình soạn thảo văn bản chuyên dùng để viết mã HTML; Word, WordPad, Excel không phải công cụ soạn thảo HTML chuyên nghiệp.",
+    "sourceDocTitle": "Bộ 10 đề thi thử TN THPT 2025 — Đề 4 — Phần I Câu 21"
+  },
+  {
+    "id": "Q-TIN-TS25-B10-D04-MC-22",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-chuyen-de-12f-web",
+    "isExamQuestion": true,
+    "topicName": "Chuyên đề 12F: Tạo trang web với HTML & CSS",
+    "chapterName": "Chủ đề 4: Tạo trang web với HTML & CSS (Tuần 12 – 20)",
+    "difficulty": "NhanBiet",
+    "content": "Thẻ nào được sử dụng để tạo biểu mẫu trên web?",
+    "options": [
+      {
+        "id": "A",
+        "content": "<input>"
+      },
+      {
+        "id": "B",
+        "content": "<label>"
+      },
+      {
+        "id": "C",
+        "content": "<form>"
+      },
+      {
+        "id": "D",
+        "content": "<select>"
+      }
+    ],
+    "correctAnswer": "C",
+    "hints": {
+      "level1_concept": "Thẻ <form> tạo biểu mẫu trên web, chứa các điều khiển nhập liệu.",
+      "level2_formula": "<input> là ô nhập trong biểu mẫu, <label> là nhãn, <select> là danh sách chọn.",
+      "level3_steps": "Thẻ nào bao bọc toàn bộ biểu mẫu trên trang web?"
+    },
+    "explanation": "Đáp án do Muse xác định theo SGK (đề gốc không có bảng đáp án): C. Thẻ <form> tạo biểu mẫu trên web, chứa các điều khiển nhập liệu; <input> là ô nhập trong biểu mẫu, <label> là nhãn, <select> là danh sách chọn.",
+    "sourceDocTitle": "Bộ 10 đề thi thử TN THPT 2025 — Đề 4 — Phần I Câu 22"
+  },
+  {
+    "id": "Q-TIN-TS25-B10-D04-MC-23",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-chuyen-de-12f-web",
+    "isExamQuestion": true,
+    "topicName": "Chuyên đề 12F: Tạo trang web với HTML & CSS",
+    "chapterName": "Chủ đề 4: Tạo trang web với HTML & CSS (Tuần 12 – 20)",
+    "difficulty": "NhanBiet",
+    "content": "Phần tử HTML nào chứa nội dung hiển thị của trang web?",
+    "options": [
+      {
+        "id": "A",
+        "content": "<main>"
+      },
+      {
+        "id": "B",
+        "content": "<body>"
+      },
+      {
+        "id": "C",
+        "content": "<header>"
+      },
+      {
+        "id": "D",
+        "content": "<footer>"
+      }
+    ],
+    "correctAnswer": "B",
+    "hints": {
+      "level1_concept": "Phần tử <body> chứa toàn bộ nội dung hiển thị của trang web.",
+      "level2_formula": "<main>, <header>, <footer> chỉ là các khối thành phần bên trong <body>.",
+      "level3_steps": "Nội dung hiển thị của trang web nằm trong phần tử nào?"
+    },
+    "explanation": "Đáp án do Muse xác định theo SGK (đề gốc không có bảng đáp án): B. Phần tử <body> chứa toàn bộ nội dung hiển thị của trang web; <main>, <header>, <footer> chỉ là các khối thành phần bên trong <body>.",
+    "sourceDocTitle": "Bộ 10 đề thi thử TN THPT 2025 — Đề 4 — Phần I Câu 23"
+  },
+  {
+    "id": "Q-TIN-TS25-B10-D04-MC-24",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-ai-tri-tue-nhan-tao",
+    "isExamQuestion": true,
+    "topicName": "Chuyên đề 12A: Giới thiệu Trí tuệ Nhân tạo",
+    "chapterName": "Chủ đề 1: Giới thiệu Trí tuệ nhân tạo (Tuần 7)",
+    "difficulty": "NhanBiet",
+    "content": "Hệ chuyên gia MYCIN được sử dụng trong lĩnh vực nào?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Y học"
+      },
+      {
+        "id": "B",
+        "content": "Công nghiệp"
+      },
+      {
+        "id": "C",
+        "content": "Tài chính"
+      },
+      {
+        "id": "D",
+        "content": "Giáo dục"
+      }
+    ],
+    "correctAnswer": "A",
+    "hints": {
+      "level1_concept": "MYCIN là hệ chuyên gia nổi tiếng dùng trong y học (chẩn đoán bệnh nhiễm trùng, tư vấn kháng sinh).",
+      "level2_formula": "không dùng trong công nghiệp, tài chính hay giáo dục.",
+      "level3_steps": "Hệ chuyên gia MYCIN nổi tiếng trong lĩnh vực nào?"
+    },
+    "explanation": "Đáp án do Muse xác định theo SGK (đề gốc không có bảng đáp án): A. MYCIN là hệ chuyên gia nổi tiếng dùng trong y học (chẩn đoán bệnh nhiễm trùng, tư vấn kháng sinh); không dùng trong công nghiệp, tài chính hay giáo dục.",
+    "sourceDocTitle": "Bộ 10 đề thi thử TN THPT 2025 — Đề 4 — Phần I Câu 24"
+  },
+  {
+    "id": "Q-TIN-TS25-B10-D04-TF-01",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-chuyen-de-12f-web",
+    "isExamQuestion": true,
+    "topicName": "Chuyên đề 12F: Tạo trang web với HTML & CSS",
+    "chapterName": "Chủ đề 4: Tạo trang web với HTML & CSS (Tuần 12 – 20)",
+    "difficulty": "ThongHieu",
+    "type": "true_false",
+    "content": "Cô giáo muốn tạo một website để chia sẻ tài liệu học tập với học sinh. Cô ấy muốn tạo một danh sách các liên kết đến các tệp tài liệu PDF. Hãy giúp cô giáo xác định những phát biểu sau đây về cách tạo danh sách liên kết.",
+    "options": [
+      {
+        "id": "A",
+        "content": "Ý a"
+      },
+      {
+        "id": "B",
+        "content": "Ý b"
+      },
+      {
+        "id": "C",
+        "content": "Ý c"
+      },
+      {
+        "id": "D",
+        "content": "Ý d"
+      }
+    ],
+    "correctAnswer": "A",
+    "tfItems": [
+      {
+        "id": "a",
+        "content": "Cô giáo có thể sử dụng thẻ <ul> hoặc <ol> để tạo danh sách các liên kết.",
+        "correctAnswer": true
+      },
+      {
+        "id": "b",
+        "content": "Cô giáo cần sử dụng thuộc tính href của thẻ <a> để chỉ định đường dẫn đến tệp tin PDF.",
+        "correctAnswer": true
+      },
+      {
+        "id": "c",
+        "content": "Cô giáo cần sử dụng thẻ <a> để tạo liên kết.",
+        "correctAnswer": true
+      },
+      {
+        "id": "d",
+        "content": "Cô giáo có thể sử dụng CSS để thay đổi màu sắc và kiểu dáng của liên kết.",
+        "correctAnswer": true
+      }
+    ],
+    "hints": {
+      "level1_concept": "Danh sách liên kết tạo bằng thẻ danh sách <ul> (không thứ tự) hoặc <ol> (có thứ tự), mỗi mục chứa một thẻ <a>.",
+      "level2_formula": "Thuộc tính href của thẻ <a> chỉ đường dẫn tới tệp đích; CSS thay đổi được màu sắc, kiểu dáng của liên kết.",
+      "level3_steps": "Muốn tạo danh sách liên kết tới các tệp PDF thì dùng những thẻ và thuộc tính nào?"
+    },
+    "explanation": "Đáp án do Muse xác định theo SGK (đề gốc không có bảng đáp án): a) Đúng; b) Đúng; c) Đúng; d) Đúng. a) Đúng: danh sách liên kết tạo bằng thẻ danh sách <ul> (không thứ tự) hoặc <ol> (có thứ tự), mỗi mục chứa một thẻ <a>. b) Đúng: thuộc tính href của thẻ <a> chỉ định đường dẫn (URL) tới tệp đích, ở đây là tệp PDF. c) Đúng: thẻ <a> là thẻ tạo siêu liên kết trong HTML. d) Đúng: CSS (vd a {color:...}) thay đổi được màu sắc, kiểu dáng của liên kết.",
+    "sourceDocTitle": "Bộ 10 đề thi thử TN THPT 2025 — Đề 4 — Phần II Câu 1"
+  },
+  {
+    "id": "Q-TIN-TS25-B10-D04-TF-02",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-dao-duc-phap-luat-so",
+    "isExamQuestion": true,
+    "topicName": "Chuyên đề 11D, 12D: Đạo đức, pháp luật & văn hóa số",
+    "chapterName": "Chủ đề 3: Đạo đức, pháp luật & văn hoá số (Tuần 11)",
+    "difficulty": "ThongHieu",
+    "type": "true_false",
+    "content": "Nam muốn chia sẻ một video về chuyến du lịch của mình lên mạng xã hội. Em ấy muốn video của mình được nhiều người xem và yêu thích. Theo em, những nhận định sau đây đúng hay sai?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Ý a"
+      },
+      {
+        "id": "B",
+        "content": "Ý b"
+      },
+      {
+        "id": "C",
+        "content": "Ý c"
+      },
+      {
+        "id": "D",
+        "content": "Ý d"
+      }
+    ],
+    "correctAnswer": "A",
+    "tfItems": [
+      {
+        "id": "a",
+        "content": "Nam có thể chia sẻ video lên nhiều nền tảng mạng xã hội khác nhau để tăng lượt xem.",
+        "correctAnswer": true
+      },
+      {
+        "id": "b",
+        "content": "Nam có thể mua quảng cáo để video của mình tiếp cận được nhiều người xem hơn.",
+        "correctAnswer": true
+      },
+      {
+        "id": "c",
+        "content": "Nam nên lựa chọn những hình ảnh đẹp, ấn tượng để đưa vào video.",
+        "correctAnswer": true
+      },
+      {
+        "id": "d",
+        "content": "Nam nên thêm nhạc nền vào video để tạo không khí vui tươi.",
+        "correctAnswer": true
+      }
+    ],
+    "hints": {
+      "level1_concept": "Muốn video được nhiều người xem: chia sẻ lên nhiều nền tảng, mua quảng cáo, chọn hình ảnh đẹp, thêm nhạc nền phù hợp.",
+      "level2_formula": "Các cách trên đều hợp lệ và bổ trợ nhau: nền tảng mở rộng người xem, quảng cáo tăng tiếp cận, hình ảnh và nhạc nền thu hút người xem.",
+      "level3_steps": "Video du lịch muốn nhiều người xem thì có thể làm gì để tăng lượt xem và tạo không khí vui tươi?"
+    },
+    "explanation": "Đáp án do Muse xác định theo SGK (đề gốc không có bảng đáp án): a) Đúng; b) Đúng; c) Đúng; d) Đúng. a) Đúng: đăng cùng video lên nhiều nền tảng (YouTube, TikTok, Facebook...) giúp tiếp cận nhiều người xem hơn. b) Đúng: mua quảng cáo là cách hợp lệ để video tiếp cận được nhiều người xem hơn (quảng cáo trả phí của nền tảng). c) Đúng: hình ảnh đẹp, ấn tượng (nội dung video, ảnh bìa) thu hút người xem. d) Đúng: nhạc nền phù hợp tạo không khí vui tươi cho video du lịch.",
+    "sourceDocTitle": "Bộ 10 đề thi thử TN THPT 2025 — Đề 4 — Phần II Câu 2"
+  },
+  {
+    "id": "Q-TIN-TS25-B10-D04-TF-05",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-chuyen-de-12e-web",
+    "isExamQuestion": true,
+    "topicName": "Chuyên đề 12E: Thực hành phần mềm tạo trang web",
+    "chapterName": "Chủ đề 4: Thực hành phần mềm tạo trang web (Tuần 12 – 20)",
+    "difficulty": "ThongHieu",
+    "type": "true_false",
+    "content": "Khi xây dựng trang web theo chủ đề đã chọn, các yêu cầu sau là đúng hay sai?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Ý a"
+      },
+      {
+        "id": "B",
+        "content": "Ý b"
+      },
+      {
+        "id": "C",
+        "content": "Ý c"
+      },
+      {
+        "id": "D",
+        "content": "Ý d"
+      }
+    ],
+    "correctAnswer": "A",
+    "tfItems": [
+      {
+        "id": "a",
+        "content": "Các bước chuẩn bị xây dựng trang web không cần phân tích và thiết kế chi tiết.",
+        "correctAnswer": false
+      },
+      {
+        "id": "b",
+        "content": "Thuyết minh sản phẩm phải dưới dạng một bài giới thiệu ngắn gọn về mục đích và ý nghĩa của sản phẩm.",
+        "correctAnswer": true
+      },
+      {
+        "id": "c",
+        "content": "Sử dụng Google Sites để xây dựng các trang web là không bắt buộc.",
+        "correctAnswer": true
+      },
+      {
+        "id": "d",
+        "content": "Trang web cần có bảng chọn trên thanh điều hướng để đi tới các trang con.",
+        "correctAnswer": true
+      }
+    ],
+    "hints": {
+      "level1_concept": "Trước khi tạo trang web phải phân tích và thiết kế chi tiết (mục đích, đối tượng, cấu trúc, nội dung).",
+      "level2_formula": "Thuyết minh là bài giới thiệu ngắn gọn về mục đích, ý nghĩa; Google Sites chỉ là một công cụ gợi ý, không bắt buộc; trang web cần bảng chọn điều hướng.",
+      "level3_steps": "Bước chuẩn bị xây dựng trang web bắt buộc gồm những gì, và công cụ tạo trang có bắt buộc dùng Google Sites không?"
+    },
+    "explanation": "Đáp án do Muse xác định theo SGK (đề gốc không có bảng đáp án): a) Sai; b) Đúng; c) Đúng; d) Đúng. a) Sai: các bước chuẩn bị xây dựng trang web BẮT BUỘC phải phân tích và thiết kế chi tiết (mục đích, đối tượng, cấu trúc trang, nội dung) trước khi tạo trang. b) Đúng: thuyết minh sản phẩm là bài giới thiệu ngắn gọn về mục đích và ý nghĩa của sản phẩm (theo yêu cầu của bài thực hành tạo trang web). c) Đúng: Google Sites chỉ là một công cụ gợi ý; có thể dùng phần mềm tạo trang web khác, không bắt buộc. d) Đúng: trang web cần có bảng chọn (menu) trên thanh điều hướng để đi tới các trang con.",
+    "sourceDocTitle": "Bộ 10 đề thi thử TN THPT 2025 — Đề 4 — Phần II Câu 5"
+  },
+  {
+    "id": "Q-TIN-TS25-B10-D04-TF-06",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-ai-tri-tue-nhan-tao",
+    "isExamQuestion": true,
+    "topicName": "Chuyên đề 12A: Giới thiệu Trí tuệ Nhân tạo",
+    "chapterName": "Chủ đề 1: Giới thiệu Trí tuệ nhân tạo (Tuần 7)",
+    "difficulty": "ThongHieu",
+    "type": "true_false",
+    "content": "Một số lĩnh vực phát triển nhờ ứng dụng AI đúng hay sai?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Ý a"
+      },
+      {
+        "id": "B",
+        "content": "Ý b"
+      },
+      {
+        "id": "C",
+        "content": "Ý c"
+      },
+      {
+        "id": "D",
+        "content": "Ý d"
+      }
+    ],
+    "correctAnswer": "A",
+    "tfItems": [
+      {
+        "id": "a",
+        "content": "AI giúp phát triển người máy thông minh",
+        "correctAnswer": true
+      },
+      {
+        "id": "b",
+        "content": "AI giúp phát triển điều khiển tự động",
+        "correctAnswer": true
+      },
+      {
+        "id": "c",
+        "content": "AI giúp phát triển các dịch vụ",
+        "correctAnswer": true
+      },
+      {
+        "id": "d",
+        "content": "AI giúp phát triển một số sản phẩm, tiện ích thông minh",
+        "correctAnswer": true
+      }
+    ],
+    "hints": {
+      "level1_concept": "SGK nêu bốn lĩnh vực phát triển nhờ AI: người máy thông minh, điều khiển tự động, các dịch vụ, sản phẩm/tiện ích thông minh.",
+      "level2_formula": "Mỗi ý trong câu hỏi là một trong bốn lĩnh vực đó — đối chiếu từng ý với danh sách SGK.",
+      "level3_steps": "SGK nêu bốn lĩnh vực phát triển nhờ AI — kể tên bốn lĩnh vực đó?"
+    },
+    "explanation": "Đáp án do Muse xác định theo SGK (đề gốc không có bảng đáp án): a) Đúng; b) Đúng; c) Đúng; d) Đúng. a) Đúng: phát triển người máy thông minh là một trong bốn lĩnh vực phát triển nhờ AI theo SGK. b) Đúng: phát triển điều khiển tự động là một trong bốn lĩnh vực phát triển nhờ AI theo SGK. c) Đúng: phát triển các dịch vụ là một trong bốn lĩnh vực phát triển nhờ AI theo SGK. d) Đúng: phát triển một số sản phẩm, tiện ích thông minh là một trong bốn lĩnh vực phát triển nhờ AI theo SGK.",
+    "sourceDocTitle": "Bộ 10 đề thi thử TN THPT 2025 — Đề 4 — Phần II Câu 6"
+  },
+  {
+    "id": "Q-TIN-TS25-B10-D08-MC-01",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-ai-tri-tue-nhan-tao",
+    "isExamQuestion": true,
+    "topicName": "Chuyên đề 12A: Giới thiệu Trí tuệ Nhân tạo",
+    "chapterName": "Chủ đề 1: Giới thiệu Trí tuệ nhân tạo (Tuần 7)",
+    "difficulty": "NhanBiet",
+    "content": "AI yếu được thiết kế để làm gì?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Thực hiện các nhiệm vụ không cần sự can thiệp của con người."
+      },
+      {
+        "id": "B",
+        "content": "Tương tác tự nhiên với con người mà không cần trợ giúp."
+      },
+      {
+        "id": "C",
+        "content": "Giải quyết các vấn đề phức tạp trong nhiều lĩnh vực khác nhau."
+      },
+      {
+        "id": "D",
+        "content": "Ứng dụng vào các nhiệm vụ cụ thể và cần sự hỗ trợ của con người"
+      }
+    ],
+    "correctAnswer": "D",
+    "hints": {
+      "level1_concept": "AI yếu (AI hẹp) chỉ giải quyết nhiệm vụ cụ thể đã được học/huấn luyện và cần sự hỗ trợ, hướng dẫn của con người.",
+      "level2_formula": "không tự hoạt động độc lập như AI mạnh/tổng quát. A mô tả hệ tự trị không cần con người, C mô tả AI tổng quát.",
+      "level3_steps": "AI yếu làm nhiệm vụ rộng hay nhiệm vụ cụ thể, có cần con người hỗ trợ không?"
+    },
+    "explanation": "Đáp án do Muse xác định theo SGK (đề gốc không có bảng đáp án): D. AI yếu (AI hẹp) chỉ giải quyết nhiệm vụ cụ thể đã được học/huấn luyện và cần sự hỗ trợ, hướng dẫn của con người; không tự hoạt động độc lập như AI mạnh/tổng quát. A mô tả hệ tự trị không cần con người, C mô tả AI tổng quát.",
+    "sourceDocTitle": "Bộ 10 đề thi thử TN THPT 2025 — Đề 8 — Phần I Câu 1"
+  },
+  {
+    "id": "Q-TIN-TS25-B10-D08-MC-02",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-ai-tri-tue-nhan-tao",
+    "isExamQuestion": true,
+    "topicName": "Chuyên đề 12A: Giới thiệu Trí tuệ Nhân tạo",
+    "chapterName": "Chủ đề 1: Giới thiệu Trí tuệ nhân tạo (Tuần 7)",
+    "difficulty": "NhanBiet",
+    "content": "Khả năng nào sau đây KHÔNG phải là đặc trưng của AI?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Khả năng học."
+      },
+      {
+        "id": "B",
+        "content": "Khả năng nhận thức."
+      },
+      {
+        "id": "C",
+        "content": "Khả năng bay."
+      },
+      {
+        "id": "D",
+        "content": "Khả năng hiểu ngôn ngữ"
+      }
+    ],
+    "correctAnswer": "C",
+    "hints": {
+      "level1_concept": "Đặc trưng của AI gồm khả năng học, nhận thức, suy luận, hiểu ngôn ngữ.",
+      "level2_formula": "'khả năng bay' không phải đặc trưng của AI.",
+      "level3_steps": "Khả năng nào không liên quan đến trí tuệ: học, nhận thức hay bay?"
+    },
+    "explanation": "Đáp án do Muse xác định theo SGK (đề gốc không có bảng đáp án): C. Đặc trưng của AI gồm khả năng học, nhận thức, suy luận, hiểu ngôn ngữ; 'khả năng bay' không phải đặc trưng của AI.",
+    "sourceDocTitle": "Bộ 10 đề thi thử TN THPT 2025 — Đề 8 — Phần I Câu 2"
+  },
+  {
+    "id": "Q-TIN-TS25-B10-D08-MC-03",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-ai-tri-tue-nhan-tao",
+    "isExamQuestion": true,
+    "topicName": "Chuyên đề 12A: Giới thiệu Trí tuệ Nhân tạo",
+    "chapterName": "Chủ đề 1: Giới thiệu Trí tuệ nhân tạo (Tuần 7)",
+    "difficulty": "NhanBiet",
+    "content": "Lĩnh vực nào nghiên cứu cách máy tính và con người giao tiếp với nhau?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Học máy."
+      },
+      {
+        "id": "B",
+        "content": "Xử lý ngôn ngữ tự nhiên."
+      },
+      {
+        "id": "C",
+        "content": "Thị giác máy tính."
+      },
+      {
+        "id": "D",
+        "content": "AI tạo sinh."
+      }
+    ],
+    "correctAnswer": "B",
+    "hints": {
+      "level1_concept": "Xử lý ngôn ngữ tự nhiên (NLP) nghiên cứu các mô hình ngôn ngữ để máy tính và con người giao tiếp với nhau.",
+      "level2_formula": "Phân biệt NLP với học máy (máy tự học từ dữ liệu), thị giác máy tính (nhận dạng hình ảnh) và AI tạo sinh (sinh nội dung mới).",
+      "level3_steps": "Lĩnh vực nào nghiên cứu cách máy tính giao tiếp với con người bằng ngôn ngữ?"
+    },
+    "explanation": "Đáp án do Muse xác định theo SGK (đề gốc không có bảng đáp án): B. Xử lý ngôn ngữ tự nhiên (NLP) nghiên cứu các mô hình ngôn ngữ để máy tính và con người giao tiếp với nhau.",
+    "sourceDocTitle": "Bộ 10 đề thi thử TN THPT 2025 — Đề 8 — Phần I Câu 3"
+  },
+  {
+    "id": "Q-TIN-TS25-B10-D08-MC-04",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-ai-tri-tue-nhan-tao",
+    "isExamQuestion": true,
+    "topicName": "Chuyên đề 12A: Giới thiệu Trí tuệ Nhân tạo",
+    "chapterName": "Chủ đề 1: Giới thiệu Trí tuệ nhân tạo (Tuần 7)",
+    "difficulty": "NhanBiet",
+    "content": "Nhận dạng vân tay và khuôn mặt trên điện thoại di động là ứng dụng của AI trong lĩnh vực nào?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Thiết kế đồ họa."
+      },
+      {
+        "id": "B",
+        "content": "Điều khiển tự động."
+      },
+      {
+        "id": "C",
+        "content": "Tiện ích thông minh."
+      },
+      {
+        "id": "D",
+        "content": "Dịch vụ khách hàng."
+      }
+    ],
+    "correctAnswer": "C",
+    "hints": {
+      "level1_concept": "Nhận dạng vân tay/khuôn mặt trên điện thoại là ứng dụng AI trong các tiện ích thông minh (mở khóa sinh trắc học).",
+      "level2_formula": "Tiện ích thông minh gồm mở khóa sinh trắc học, trợ lí ảo; khác với điều khiển tự động và dịch vụ khách hàng.",
+      "level3_steps": "Mở khóa bằng vân tay, khuôn mặt thuộc lĩnh vực ứng dụng AI nào trên điện thoại?"
+    },
+    "explanation": "Đáp án do Muse xác định theo SGK (đề gốc không có bảng đáp án): C. Nhận dạng vân tay/khuôn mặt trên điện thoại là ứng dụng AI trong các tiện ích thông minh (mở khóa sinh trắc học).",
+    "sourceDocTitle": "Bộ 10 đề thi thử TN THPT 2025 — Đề 8 — Phần I Câu 4"
+  },
+  {
+    "id": "Q-TIN-TS25-B10-D08-MC-05",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-cd3-thiet-bi-mang",
+    "isExamQuestion": true,
+    "topicName": "Bài 3: Một số thiết bị Mạng thông dụng",
+    "chapterName": "Chủ đề 2: Mạng máy tính và Internet (Tuần 8 – 10)",
+    "difficulty": "NhanBiet",
+    "content": "Thiết bị nào trong mạng LAN có nhiệm vụ chuyển tiếp dữ liệu giữa các thiết bị?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Router"
+      },
+      {
+        "id": "B",
+        "content": "Modem"
+      },
+      {
+        "id": "C",
+        "content": "Switch"
+      },
+      {
+        "id": "D",
+        "content": "Access Point"
+      }
+    ],
+    "correctAnswer": "C",
+    "hints": {
+      "level1_concept": "Switch chuyển tiếp dữ liệu (khung/frame) giữa các thiết bị trong mạng LAN.",
+      "level2_formula": "Router nối các mạng khác nhau, Modem chuyển đổi tín hiệu, Access Point phát Wi-Fi.",
+      "level3_steps": "Thiết bị nào chuyển tiếp dữ liệu giữa các thiết bị trong mạng LAN?"
+    },
+    "explanation": "Đáp án do Muse xác định theo SGK (đề gốc không có bảng đáp án): C. Switch chuyển tiếp dữ liệu (khung/frame) giữa các thiết bị trong mạng LAN; Router nối các mạng khác nhau, Modem chuyển đổi tín hiệu, Access Point phát Wi-Fi.",
+    "sourceDocTitle": "Bộ 10 đề thi thử TN THPT 2025 — Đề 8 — Phần I Câu 5"
+  },
+  {
+    "id": "Q-TIN-TS25-B10-D08-MC-06",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-cd3-thiet-bi-mang",
+    "isExamQuestion": true,
+    "topicName": "Bài 3: Một số thiết bị Mạng thông dụng",
+    "chapterName": "Chủ đề 2: Mạng máy tính và Internet (Tuần 8 – 10)",
+    "difficulty": "NhanBiet",
+    "content": "Thiết bị nào cung cấp kết nối Wi-Fi trong mạng cục bộ?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Switch"
+      },
+      {
+        "id": "B",
+        "content": "Router"
+      },
+      {
+        "id": "C",
+        "content": "Access Point (AP)"
+      },
+      {
+        "id": "D",
+        "content": "Modem"
+      }
+    ],
+    "correctAnswer": "C",
+    "hints": {
+      "level1_concept": "Access Point (AP) cung cấp kết nối Wi-Fi trong mạng cục bộ.",
+      "level2_formula": "Switch nối dây, Router định tuyến giữa các mạng, Modem kết nối với đường truyền của nhà cung cấp.",
+      "level3_steps": "Thiết bị nào cung cấp kết nối Wi-Fi trong mạng cục bộ?"
+    },
+    "explanation": "Đáp án do Muse xác định theo SGK (đề gốc không có bảng đáp án): C. Access Point (AP) cung cấp kết nối Wi-Fi trong mạng cục bộ; Switch nối dây, Router định tuyến giữa các mạng, Modem kết nối với đường truyền của nhà cung cấp.",
+    "sourceDocTitle": "Bộ 10 đề thi thử TN THPT 2025 — Đề 8 — Phần I Câu 6"
+  },
+  {
+    "id": "Q-TIN-TS25-B10-D08-MC-07",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-12b-bai-4-giao-thuc-mang",
+    "isExamQuestion": true,
+    "topicName": "Bài 4: Giao thức mạng",
+    "chapterName": "Chủ đề 2: Mạng máy tính và Internet (Tuần 8 – 10)",
+    "difficulty": "ThongHieu",
+    "content": "Giao thức Internet (IP) có vai trò gì trong mạng máy tính?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Chia dữ liệu thành gói tin"
+      },
+      {
+        "id": "B",
+        "content": "Quản lý và định tuyến gói tin trên mạng"
+      },
+      {
+        "id": "C",
+        "content": "Gửi và nhận thư điện tử"
+      },
+      {
+        "id": "D",
+        "content": "Truyền tải dữ liệu của các trang"
+      }
+    ],
+    "correctAnswer": "B",
+    "hints": {
+      "level1_concept": "Giao thức IP quản lý và định tuyến các gói tin trên mạng (gắn địa chỉ IP nguồn/đích cho mỗi gói tin). Chia dữ liệu thành gói tin là vai trò của TCP.",
+      "level2_formula": "Chia dữ liệu thành gói tin là vai trò của TCP.",
+      "level3_steps": "Giao thức nào quản lý và định tuyến gói tin trên mạng?"
+    },
+    "explanation": "Đáp án do Muse xác định theo SGK (đề gốc không có bảng đáp án): B. Giao thức IP quản lý và định tuyến các gói tin trên mạng (gắn địa chỉ IP nguồn/đích cho mỗi gói tin). Chia dữ liệu thành gói tin là vai trò của TCP.",
+    "sourceDocTitle": "Bộ 10 đề thi thử TN THPT 2025 — Đề 8 — Phần I Câu 7"
+  },
+  {
+    "id": "Q-TIN-TS25-B10-D08-MC-08",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-12b-bai-4-giao-thuc-mang",
+    "isExamQuestion": true,
+    "topicName": "Bài 4: Giao thức mạng",
+    "chapterName": "Chủ đề 2: Mạng máy tính và Internet (Tuần 8 – 10)",
+    "difficulty": "NhanBiet",
+    "content": "Địa chỉ IP là gì?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Một loại giao thức truyền tải dữ liệu"
+      },
+      {
+        "id": "B",
+        "content": "Một số duy nhất gán cho mỗi thiết bị trong mạng"
+      },
+      {
+        "id": "C",
+        "content": "Một thiết bị mạng"
+      },
+      {
+        "id": "D",
+        "content": "Một phần mềm quản lý mạng"
+      }
+    ],
+    "correctAnswer": "B",
+    "hints": {
+      "level1_concept": "Địa chỉ IP là một số duy nhất gán cho mỗi thiết bị trong mạng, dùng để định danh và định tuyến tới thiết bị đó.",
+      "level2_formula": "Địa chỉ IP là số duy nhất, khác với giao thức (quy tắc truyền dữ liệu), thiết bị mạng hay phần mềm quản lí.",
+      "level3_steps": "Địa chỉ IP có đặc điểm gì khiến mỗi thiết bị được định danh riêng?"
+    },
+    "explanation": "Đáp án do Muse xác định theo SGK (đề gốc không có bảng đáp án): B. Địa chỉ IP là một số duy nhất gán cho mỗi thiết bị trong mạng, dùng để định danh và định tuyến tới thiết bị đó.",
+    "sourceDocTitle": "Bộ 10 đề thi thử TN THPT 2025 — Đề 8 — Phần I Câu 8"
+  },
+  {
+    "id": "Q-TIN-TS25-B10-D08-MC-09",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-12b-bai-4-giao-thuc-mang",
+    "isExamQuestion": true,
+    "topicName": "Bài 4: Giao thức mạng",
+    "chapterName": "Chủ đề 2: Mạng máy tính và Internet (Tuần 8 – 10)",
+    "difficulty": "NhanBiet",
+    "content": "Giao thức HTTP được sử dụng để làm gì?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Truyền tải dữ liệu của các trang web"
+      },
+      {
+        "id": "B",
+        "content": "Quản lý và định tuyến gói tin trên mạng"
+      },
+      {
+        "id": "C",
+        "content": "Gửi và nhận thư điện tử"
+      },
+      {
+        "id": "D",
+        "content": "Chia dữ liệu thành các gói tin"
+      }
+    ],
+    "correctAnswer": "A",
+    "hints": {
+      "level1_concept": "HTTP (HyperText Transfer Protocol) là giao thức truyền tải dữ liệu của các trang web giữa trình duyệt và máy chủ web.",
+      "level2_formula": "HTTP truyền tải dữ liệu trang web; phân biệt với IP (định tuyến gói tin), SMTP (thư điện tử) và TCP (chia gói tin).",
+      "level3_steps": "Giao thức nào truyền tải dữ liệu của các trang web?"
+    },
+    "explanation": "Đáp án do Muse xác định theo SGK (đề gốc không có bảng đáp án): A. HTTP (HyperText Transfer Protocol) là giao thức truyền tải dữ liệu của các trang web giữa trình duyệt và máy chủ web.",
+    "sourceDocTitle": "Bộ 10 đề thi thử TN THPT 2025 — Đề 8 — Phần I Câu 9"
+  },
+  {
+    "id": "Q-TIN-TS25-B10-D08-MC-10",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-cd3-thiet-bi-mang",
+    "isExamQuestion": true,
+    "topicName": "Bài 3: Một số thiết bị Mạng thông dụng",
+    "chapterName": "Chủ đề 2: Mạng máy tính và Internet (Tuần 8 – 10)",
+    "difficulty": "ThongHieu",
+    "content": "Để kết nối điện thoại thông minh vào mạng di động, bạn cần làm gì?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Bật Wi-Fi"
+      },
+      {
+        "id": "B",
+        "content": "Tắt Wi-Fi"
+      },
+      {
+        "id": "C",
+        "content": "Bật Dữ liệu di động"
+      },
+      {
+        "id": "D",
+        "content": "Kết nối với Access Point"
+      }
+    ],
+    "correctAnswer": "C",
+    "hints": {
+      "level1_concept": "Để dùng mạng di động (3G/4G/5G) phải bật Dữ liệu di động.",
+      "level2_formula": "bật Wi-Fi là dùng mạng không dây cục bộ, không phải mạng di động.",
+      "level3_steps": "Muốn dùng mạng di động 3G/4G/5G thì bật tính năng nào trên điện thoại?"
+    },
+    "explanation": "Đáp án do Muse xác định theo SGK (đề gốc không có bảng đáp án): C. Để dùng mạng di động (3G/4G/5G) phải bật Dữ liệu di động; bật Wi-Fi là dùng mạng không dây cục bộ, không phải mạng di động.",
+    "sourceDocTitle": "Bộ 10 đề thi thử TN THPT 2025 — Đề 8 — Phần I Câu 10"
+  },
+  {
+    "id": "Q-TIN-TS25-B10-D08-MC-11",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-cd3-thiet-bi-mang",
+    "isExamQuestion": true,
+    "topicName": "Bài 3: Một số thiết bị Mạng thông dụng",
+    "chapterName": "Chủ đề 2: Mạng máy tính và Internet (Tuần 8 – 10)",
+    "difficulty": "NhanBiet",
+    "content": "Để kiểm tra kết nối mạng sau khi kết nối với Access Point, bạn nên làm gì?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Kiểm tra đèn báo hiệu trên Access Point"
+      },
+      {
+        "id": "B",
+        "content": "Kiểm tra địa chỉ IP"
+      },
+      {
+        "id": "C",
+        "content": "Mở trình duyệt web và truy cập vào trang web bất kỳ"
+      },
+      {
+        "id": "D",
+        "content": "Kiểm tra cài đặt mạng"
+      }
+    ],
+    "correctAnswer": "C",
+    "hints": {
+      "level1_concept": "Cách kiểm tra thực tế nhất là mở trình duyệt và truy cập một trang web bất kỳ: nếu tải được trang thì kết nối Internet đã thông.",
+      "level2_formula": "Kiểm tra đèn báo hay địa chỉ IP chưa chứng minh Internet đã thông; chỉ khi tải được trang web mới chắc chắn.",
+      "level3_steps": "Cách nào kiểm tra thực tế nhất xem Internet đã thông chưa?"
+    },
+    "explanation": "Đáp án do Muse xác định theo SGK (đề gốc không có bảng đáp án): C. Cách kiểm tra thực tế nhất là mở trình duyệt và truy cập một trang web bất kỳ: nếu tải được trang thì kết nối Internet đã thông.",
+    "sourceDocTitle": "Bộ 10 đề thi thử TN THPT 2025 — Đề 8 — Phần I Câu 11"
+  },
+  {
+    "id": "Q-TIN-TS25-B10-D08-MC-12",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-dao-duc-phap-luat-so",
+    "isExamQuestion": true,
+    "topicName": "Chuyên đề 11D, 12D: Đạo đức, pháp luật & văn hóa số",
+    "chapterName": "Chủ đề 3: Đạo đức, pháp luật & văn hoá số (Tuần 11)",
+    "difficulty": "ThongHieu",
+    "content": "Lợi ích của giao tiếp qua không gian mạng cho người khiếm khuyết là gì?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Giao tiếp mà không cần sự hỗ trợ của người khác"
+      },
+      {
+        "id": "B",
+        "content": "Dễ dàng bị lừa đảo trực tuyến"
+      },
+      {
+        "id": "C",
+        "content": "Mất đi sự tự tin khi giao tiếp"
+      },
+      {
+        "id": "D",
+        "content": "Không có lợi ích đặc biệt"
+      }
+    ],
+    "correctAnswer": "A",
+    "hints": {
+      "level1_concept": "Giao tiếp qua không gian mạng giúp người khiếm khuyết (khiếm thính, khiếm thị, vận động...) giao tiếp chủ động mà không cần người khác hỗ trợ trực tiếp.",
+      "level2_formula": "Lợi ích cho người khiếm khuyết là giao tiếp chủ động không cần hỗ trợ; các phương án còn lại mô tả rủi ro hoặc phủ nhận lợi ích.",
+      "level3_steps": "Giao tiếp qua mạng giúp người khiếm khuyết điều gì mà giao tiếp trực tiếp khó làm được?"
+    },
+    "explanation": "Đáp án do Muse xác định theo SGK (đề gốc không có bảng đáp án): A. Giao tiếp qua không gian mạng giúp người khiếm khuyết (khiếm thính, khiếm thị, vận động...) giao tiếp chủ động mà không cần người khác hỗ trợ trực tiếp.",
+    "sourceDocTitle": "Bộ 10 đề thi thử TN THPT 2025 — Đề 8 — Phần I Câu 12"
+  },
+  {
+    "id": "Q-TIN-TS25-B10-D08-MC-13",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-dao-duc-phap-luat-so",
+    "isExamQuestion": true,
+    "topicName": "Chuyên đề 11D, 12D: Đạo đức, pháp luật & văn hóa số",
+    "chapterName": "Chủ đề 3: Đạo đức, pháp luật & văn hoá số (Tuần 11)",
+    "difficulty": "NhanBiet",
+    "content": "Một trong những vấn đề tiềm ẩn của giao tiếp qua không gian mạng là gì?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Dễ dàng hiểu rõ hơn về cảm xúc của người khác"
+      },
+      {
+        "id": "B",
+        "content": "Tăng cường khả năng sử dụng từ viết tắt"
+      },
+      {
+        "id": "C",
+        "content": "Nguy cơ bị rình rập, quấy rối"
+      },
+      {
+        "id": "D",
+        "content": "Không có nguy cơ nào"
+      }
+    ],
+    "correctAnswer": "C",
+    "hints": {
+      "level1_concept": "Giao tiếp qua không gian mạng tiềm ẩn nguy cơ bị rình rập, quấy rối, bắt nạt trực tuyến.",
+      "level2_formula": "các phương án còn lại mô tả lợi ích hoặc phủ nhận nguy cơ, đều sai.",
+      "level3_steps": "Nguy cơ nào SGK nêu là vấn đề tiềm ẩn của giao tiếp qua mạng?"
+    },
+    "explanation": "Đáp án do Muse xác định theo SGK (đề gốc không có bảng đáp án): C. Giao tiếp qua không gian mạng tiềm ẩn nguy cơ bị rình rập, quấy rối, bắt nạt trực tuyến; các phương án còn lại mô tả lợi ích hoặc phủ nhận nguy cơ, đều sai.",
+    "sourceDocTitle": "Bộ 10 đề thi thử TN THPT 2025 — Đề 8 — Phần I Câu 13"
+  },
+  {
+    "id": "Q-TIN-TS25-B10-D08-MC-14",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-chuyen-de-12f-web",
+    "isExamQuestion": true,
+    "topicName": "Chuyên đề 12F: Tạo trang web với HTML & CSS",
+    "chapterName": "Chủ đề 4: Tạo trang web với HTML & CSS (Tuần 12 – 20)",
+    "difficulty": "NhanBiet",
+    "content": "Trong HTML, dấu “/” trong thẻ có ý nghĩa gì?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Đánh dấu phần tử bị lỗi"
+      },
+      {
+        "id": "B",
+        "content": "Kết thúc thẻ"
+      },
+      {
+        "id": "C",
+        "content": "Bắt đầu thẻ"
+      },
+      {
+        "id": "D",
+        "content": "Chỉ thị kiểu chữ"
+      }
+    ],
+    "correctAnswer": "B",
+    "hints": {
+      "level1_concept": "Dấu '/' trong thẻ đóng (vd </p>) đánh dấu kết thúc thẻ.",
+      "level2_formula": "thẻ mở không có dấu '/'.",
+      "level3_steps": "Dấu “/” trong thẻ HTML báo hiệu điều gì?"
+    },
+    "explanation": "Đáp án do Muse xác định theo SGK (đề gốc không có bảng đáp án): B. Dấu '/' trong thẻ đóng (vd </p>) đánh dấu kết thúc thẻ; thẻ mở không có dấu '/'.",
+    "sourceDocTitle": "Bộ 10 đề thi thử TN THPT 2025 — Đề 8 — Phần I Câu 14"
+  },
+  {
+    "id": "Q-TIN-TS25-B10-D08-MC-15",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-chuyen-de-12f-web",
+    "isExamQuestion": true,
+    "topicName": "Chuyên đề 12F: Tạo trang web với HTML & CSS",
+    "chapterName": "Chủ đề 4: Tạo trang web với HTML & CSS (Tuần 12 – 20)",
+    "difficulty": "NhanBiet",
+    "content": "Tên thẻ HTML có phân biệt chữ hoa và chữ thường không?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Có phân biệt"
+      },
+      {
+        "id": "B",
+        "content": "Không phân biệt"
+      },
+      {
+        "id": "C",
+        "content": "Chỉ phân biệt trong các trình duyệt khác nhau"
+      },
+      {
+        "id": "D",
+        "content": "Phân biệt trong các phiên bản khác nhau"
+      }
+    ],
+    "correctAnswer": "B",
+    "hints": {
+      "level1_concept": "Tên thẻ HTML không phân biệt chữ hoa và chữ thường (vd <P> và <p> như nhau), theo chuẩn HTML.",
+      "level2_formula": "Tên thẻ HTML viết hoa hay thường đều như nhau; quy tắc này áp dụng cho mọi trình duyệt và mọi phiên bản HTML.",
+      "level3_steps": "Tên thẻ HTML có phân biệt chữ hoa và chữ thường không?"
+    },
+    "explanation": "Đáp án do Muse xác định theo SGK (đề gốc không có bảng đáp án): B. Tên thẻ HTML không phân biệt chữ hoa và chữ thường (vd <P> và <p> như nhau), theo chuẩn HTML.",
+    "sourceDocTitle": "Bộ 10 đề thi thử TN THPT 2025 — Đề 8 — Phần I Câu 15"
+  },
+  {
+    "id": "Q-TIN-TS25-B10-D08-MC-16",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-chuyen-de-12f-web",
+    "isExamQuestion": true,
+    "topicName": "Chuyên đề 12F: Tạo trang web với HTML & CSS",
+    "chapterName": "Chủ đề 4: Tạo trang web với HTML & CSS (Tuần 12 – 20)",
+    "difficulty": "NhanBiet",
+    "content": "Để xem kết quả của tệp HTML, bạn cần làm gì sau khi lưu tệp?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Mở tệp bằng trình soạn thảo văn bản"
+      },
+      {
+        "id": "B",
+        "content": "Mở tệp bằng trình duyệt web"
+      },
+      {
+        "id": "C",
+        "content": "Chạy tệp trên máy chủ"
+      },
+      {
+        "id": "D",
+        "content": "Gửi tệp qua email"
+      }
+    ],
+    "correctAnswer": "B",
+    "hints": {
+      "level1_concept": "Sau khi lưu tệp .html, mở tệp bằng trình duyệt web để xem kết quả hiển thị.",
+      "level2_formula": "trình soạn thảo chỉ để sửa mã nguồn.",
+      "level3_steps": "Sau khi lưu tệp .html thì mở bằng gì để xem kết quả?"
+    },
+    "explanation": "Đáp án do Muse xác định theo SGK (đề gốc không có bảng đáp án): B. Sau khi lưu tệp .html, mở tệp bằng trình duyệt web để xem kết quả hiển thị; trình soạn thảo chỉ để sửa mã nguồn.",
+    "sourceDocTitle": "Bộ 10 đề thi thử TN THPT 2025 — Đề 8 — Phần I Câu 16"
+  },
+  {
+    "id": "Q-TIN-TS25-B10-D08-MC-17",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-chuyen-de-12f-web",
+    "isExamQuestion": true,
+    "topicName": "Chuyên đề 12F: Tạo trang web với HTML & CSS",
+    "chapterName": "Chủ đề 4: Tạo trang web với HTML & CSS (Tuần 12 – 20)",
+    "difficulty": "NhanBiet",
+    "content": "HTML hỗ trợ bao nhiêu cấp tiêu đề mục từ lớn đến nhỏ?",
+    "options": [
+      {
+        "id": "A",
+        "content": "3"
+      },
+      {
+        "id": "B",
+        "content": "4"
+      },
+      {
+        "id": "C",
+        "content": "5"
+      },
+      {
+        "id": "D",
+        "content": "6"
+      }
+    ],
+    "correctAnswer": "D",
+    "hints": {
+      "level1_concept": "HTML có 6 cấp tiêu đề mục, từ <h1> (lớn nhất) đến <h6> (nhỏ nhất).",
+      "level2_formula": "Các cấp tiêu đề chạy từ <h1> (lớn nhất) đến <h6> (nhỏ nhất), tổng cộng 6 cấp.",
+      "level3_steps": "HTML có bao nhiêu cấp tiêu đề mục, từ lớn nhất đến nhỏ nhất?"
+    },
+    "explanation": "Đáp án do Muse xác định theo SGK (đề gốc không có bảng đáp án): D. HTML có 6 cấp tiêu đề mục, từ <h1> (lớn nhất) đến <h6> (nhỏ nhất).",
+    "sourceDocTitle": "Bộ 10 đề thi thử TN THPT 2025 — Đề 8 — Phần I Câu 17"
+  },
+  {
+    "id": "Q-TIN-TS25-B10-D08-MC-18",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-chuyen-de-12f-web",
+    "isExamQuestion": true,
+    "topicName": "Chuyên đề 12F: Tạo trang web với HTML & CSS",
+    "chapterName": "Chủ đề 4: Tạo trang web với HTML & CSS (Tuần 12 – 20)",
+    "difficulty": "NhanBiet",
+    "content": "Phần nào của tài liệu HTML chứa nội dung sẽ hiển thị trên màn hình của trình duyệt web?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Phần thân"
+      },
+      {
+        "id": "B",
+        "content": "Phần chân"
+      },
+      {
+        "id": "C",
+        "content": "Phần đầu"
+      },
+      {
+        "id": "D",
+        "content": "Phần meta"
+      }
+    ],
+    "correctAnswer": "A",
+    "hints": {
+      "level1_concept": "Phần thân <body>...</body> chứa nội dung hiển thị trên màn hình trình duyệt.",
+      "level2_formula": "phần đầu <head> chứa siêu dữ liệu, tiêu đề trang, không hiển thị nội dung chính.",
+      "level3_steps": "Nội dung hiển thị trên trình duyệt nằm trong phần nào của tài liệu HTML?"
+    },
+    "explanation": "Đáp án do Muse xác định theo SGK (đề gốc không có bảng đáp án): A. Phần thân <body>...</body> chứa nội dung hiển thị trên màn hình trình duyệt; phần đầu <head> chứa siêu dữ liệu, tiêu đề trang, không hiển thị nội dung chính.",
+    "sourceDocTitle": "Bộ 10 đề thi thử TN THPT 2025 — Đề 8 — Phần I Câu 18"
+  },
+  {
+    "id": "Q-TIN-TS25-B10-D08-MC-19",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-chuyen-de-12f-web",
+    "isExamQuestion": true,
+    "topicName": "Chuyên đề 12F: Tạo trang web với HTML & CSS",
+    "chapterName": "Chủ đề 4: Tạo trang web với HTML & CSS (Tuần 12 – 20)",
+    "difficulty": "NhanBiet",
+    "content": "Thẻ nào được sử dụng để tạo các đoạn văn bản trên trang web trong HTML?",
+    "options": [
+      {
+        "id": "A",
+        "content": "<h1>"
+      },
+      {
+        "id": "B",
+        "content": "<a>"
+      },
+      {
+        "id": "C",
+        "content": "<p>"
+      },
+      {
+        "id": "D",
+        "content": "<div>"
+      }
+    ],
+    "correctAnswer": "C",
+    "hints": {
+      "level1_concept": "Thẻ <p> tạo đoạn văn bản.",
+      "level2_formula": "<h1> tạo tiêu đề, <a> tạo siêu liên kết, <div> tạo khối chứa.",
+      "level3_steps": "Thẻ nào tạo đoạn văn bản?"
+    },
+    "explanation": "Đáp án do Muse xác định theo SGK (đề gốc không có bảng đáp án): C. Thẻ <p> tạo đoạn văn bản; <h1> tạo tiêu đề, <a> tạo siêu liên kết, <div> tạo khối chứa.",
+    "sourceDocTitle": "Bộ 10 đề thi thử TN THPT 2025 — Đề 8 — Phần I Câu 19"
+  },
+  {
+    "id": "Q-TIN-TS25-B10-D08-MC-20",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-chuyen-de-12f-web",
+    "isExamQuestion": true,
+    "topicName": "Chuyên đề 12F: Tạo trang web với HTML & CSS",
+    "chapterName": "Chủ đề 4: Tạo trang web với HTML & CSS (Tuần 12 – 20)",
+    "difficulty": "NhanBiet",
+    "content": "Thẻ nào được sử dụng để tạo các hàng trong bảng?",
+    "options": [
+      {
+        "id": "A",
+        "content": "<td>"
+      },
+      {
+        "id": "B",
+        "content": "<th>"
+      },
+      {
+        "id": "C",
+        "content": "<tr>"
+      },
+      {
+        "id": "D",
+        "content": "<caption>"
+      }
+    ],
+    "correctAnswer": "C",
+    "hints": {
+      "level1_concept": "Trong bảng HTML, <tr> (table row) tạo một hàng.",
+      "level2_formula": "<td> là ô dữ liệu, <th> là ô tiêu đề, <caption> là chú thích bảng.",
+      "level3_steps": "Trong bảng HTML, thẻ nào tạo một hàng?"
+    },
+    "explanation": "Đáp án do Muse xác định theo SGK (đề gốc không có bảng đáp án): C. Trong bảng HTML, <tr> (table row) tạo một hàng; <td> là ô dữ liệu, <th> là ô tiêu đề, <caption> là chú thích bảng.",
+    "sourceDocTitle": "Bộ 10 đề thi thử TN THPT 2025 — Đề 8 — Phần I Câu 20"
+  },
+  {
+    "id": "Q-TIN-TS25-B10-D08-MC-21",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-chuyen-de-12f-web",
+    "isExamQuestion": true,
+    "topicName": "Chuyên đề 12F: Tạo trang web với HTML & CSS",
+    "chapterName": "Chủ đề 4: Tạo trang web với HTML & CSS (Tuần 12 – 20)",
+    "difficulty": "NhanBiet",
+    "content": "Cú pháp nào là đúng để khai báo một ô dữ liệu trong bảng?",
+    "options": [
+      {
+        "id": "A",
+        "content": "<td>Data</td>"
+      },
+      {
+        "id": "B",
+        "content": "<tr>Data</tr>"
+      },
+      {
+        "id": "C",
+        "content": "<table>Data</table>"
+      },
+      {
+        "id": "D",
+        "content": "<th>Data</th>"
+      }
+    ],
+    "correctAnswer": "A",
+    "hints": {
+      "level1_concept": "Ô dữ liệu trong bảng khai báo bằng <td>...</td>.",
+      "level2_formula": "<tr> là hàng, <table> là toàn bảng, <th> là ô tiêu đề (không phải ô dữ liệu).",
+      "level3_steps": "Ô dữ liệu trong bảng khai báo bằng thẻ nào?"
+    },
+    "explanation": "Đáp án do Muse xác định theo SGK (đề gốc không có bảng đáp án): A. Ô dữ liệu trong bảng khai báo bằng <td>...</td>; <tr> là hàng, <table> là toàn bảng, <th> là ô tiêu đề (không phải ô dữ liệu).",
+    "sourceDocTitle": "Bộ 10 đề thi thử TN THPT 2025 — Đề 8 — Phần I Câu 21"
+  },
+  {
+    "id": "Q-TIN-TS25-B10-D08-MC-22",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-chuyen-de-12f-web",
+    "isExamQuestion": true,
+    "topicName": "Chuyên đề 12F: Tạo trang web với HTML & CSS",
+    "chapterName": "Chủ đề 4: Tạo trang web với HTML & CSS (Tuần 12 – 20)",
+    "difficulty": "NhanBiet",
+    "content": "Để nhúng một tệp HTML vào trang web, thẻ nào được sử dụng?",
+    "options": [
+      {
+        "id": "A",
+        "content": "<img>"
+      },
+      {
+        "id": "B",
+        "content": "<audio>"
+      },
+      {
+        "id": "C",
+        "content": "<video>"
+      },
+      {
+        "id": "D",
+        "content": "<iframe>"
+      }
+    ],
+    "correctAnswer": "D",
+    "hints": {
+      "level1_concept": "Thẻ <iframe> dùng để nhúng một tài liệu/trang web khác (kể cả tệp HTML) vào trang web.",
+      "level2_formula": "<img> nhúng ảnh, <audio>/<video> nhúng âm thanh/video.",
+      "level3_steps": "Muốn nhúng một tệp HTML vào trang web thì dùng thẻ nào?"
+    },
+    "explanation": "Đáp án do Muse xác định theo SGK (đề gốc không có bảng đáp án): D. Thẻ <iframe> dùng để nhúng một tài liệu/trang web khác (kể cả tệp HTML) vào trang web; <img> nhúng ảnh, <audio>/<video> nhúng âm thanh/video.",
+    "sourceDocTitle": "Bộ 10 đề thi thử TN THPT 2025 — Đề 8 — Phần I Câu 22"
+  },
+  {
+    "id": "Q-TIN-TS25-B10-D08-MC-23",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-chuyen-de-12f-web",
+    "isExamQuestion": true,
+    "topicName": "Chuyên đề 12F: Tạo trang web với HTML & CSS",
+    "chapterName": "Chủ đề 4: Tạo trang web với HTML & CSS (Tuần 12 – 20)",
+    "difficulty": "NhanBiet",
+    "content": "Điều khiển nào được sử dụng để gửi dữ liệu từ biểu mẫu về máy chủ web?",
+    "options": [
+      {
+        "id": "A",
+        "content": "<input type=\"text\">"
+      },
+      {
+        "id": "B",
+        "content": "<input type=\"radio\">"
+      },
+      {
+        "id": "C",
+        "content": "<input type=\"checkbox\">"
+      },
+      {
+        "id": "D",
+        "content": "<input type=\"submit\">"
+      }
+    ],
+    "correctAnswer": "D",
+    "hints": {
+      "level1_concept": "<input type='submit'> là nút gửi dữ liệu của biểu mẫu về máy chủ web.",
+      "level2_formula": "text nhập chữ, radio chọn một, checkbox chọn nhiều.",
+      "level3_steps": "Điều khiển nào gửi dữ liệu từ biểu mẫu về máy chủ web?"
+    },
+    "explanation": "Đáp án do Muse xác định theo SGK (đề gốc không có bảng đáp án): D. <input type='submit'> là nút gửi dữ liệu của biểu mẫu về máy chủ web; text nhập chữ, radio chọn một, checkbox chọn nhiều.",
+    "sourceDocTitle": "Bộ 10 đề thi thử TN THPT 2025 — Đề 8 — Phần I Câu 23"
+  },
+  {
+    "id": "Q-TIN-TS25-B10-D08-MC-24",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-chuyen-de-12f-web",
+    "isExamQuestion": true,
+    "topicName": "Chuyên đề 12F: Tạo trang web với HTML & CSS",
+    "chapterName": "Chủ đề 4: Tạo trang web với HTML & CSS (Tuần 12 – 20)",
+    "difficulty": "NhanBiet",
+    "content": "Để định dạng phông chữ, thuộc tính nào được sử dụng trong CSS?",
+    "options": [
+      {
+        "id": "A",
+        "content": "font-style"
+      },
+      {
+        "id": "B",
+        "content": "font-weight"
+      },
+      {
+        "id": "C",
+        "content": "font-family"
+      },
+      {
+        "id": "D",
+        "content": "font-size"
+      }
+    ],
+    "correctAnswer": "C",
+    "hints": {
+      "level1_concept": "font-family quy định phông chữ (họ phông) của văn bản.",
+      "level2_formula": "font-size là cỡ chữ, font-weight là độ đậm, font-style là kiểu nghiêng.",
+      "level3_steps": "Thuộc tính CSS nào quy định phông chữ của văn bản?"
+    },
+    "explanation": "Đáp án do Muse xác định theo SGK (đề gốc không có bảng đáp án): C. font-family quy định phông chữ (họ phông) của văn bản; font-size là cỡ chữ, font-weight là độ đậm, font-style là kiểu nghiêng.",
+    "sourceDocTitle": "Bộ 10 đề thi thử TN THPT 2025 — Đề 8 — Phần I Câu 24"
+  },
+  {
+    "id": "Q-TIN-TS25-B10-D08-TF-01",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-ai-tri-tue-nhan-tao",
+    "isExamQuestion": true,
+    "topicName": "Chuyên đề 12A: Giới thiệu Trí tuệ Nhân tạo",
+    "chapterName": "Chủ đề 1: Giới thiệu Trí tuệ nhân tạo (Tuần 7)",
+    "difficulty": "ThongHieu",
+    "type": "true_false",
+    "content": "Phát biểu sau đây đúng hay sai về một số lĩnh vực phát triển nhờ ứng dụng AI?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Ý a"
+      },
+      {
+        "id": "B",
+        "content": "Ý b"
+      },
+      {
+        "id": "C",
+        "content": "Ý c"
+      },
+      {
+        "id": "D",
+        "content": "Ý d"
+      }
+    ],
+    "correctAnswer": "A",
+    "tfItems": [
+      {
+        "id": "a",
+        "content": "AI giúp phát triển người máy thông minh, chẳng hạn như robot có thể giao tiếp đa ngôn ngữ.",
+        "correctAnswer": true
+      },
+      {
+        "id": "b",
+        "content": "AI không thể áp dụng trong điều khiển tự động, các thiết bị vẫn cần sự can thiệp của con người.",
+        "correctAnswer": false
+      },
+      {
+        "id": "c",
+        "content": "Nhận dạng vân tay và khuôn mặt trên điện thoại di động là một ứng dụng của AI trong các tiện ích thông minh.",
+        "correctAnswer": true
+      },
+      {
+        "id": "d",
+        "content": "Các trợ lý ảo và chatbot do AI phát triển chỉ có thể hỗ trợ trong lĩnh vực tài chính ngân hàng.",
+        "correctAnswer": false
+      }
+    ],
+    "hints": {
+      "level1_concept": "AI ứng dụng trong người máy thông minh, điều khiển tự động, tiện ích thông minh và trợ lí ảo nhiều lĩnh vực.",
+      "level2_formula": "Từ tuyệt đối như “không thể” hay “chỉ có thể” thường làm phát biểu sai.",
+      "level3_steps": "AI ứng dụng trong những lĩnh vực nào: người máy, điều khiển tự động, tiện ích, trợ lí ảo?"
+    },
+    "explanation": "Đáp án do Muse xác định theo SGK (đề gốc không có bảng đáp án): a) Đúng; b) Sai; c) Đúng; d) Sai. a) Đúng: AI phát triển người máy thông minh, robot giao tiếp đa ngôn ngữ là ứng dụng AI điển hình. b) Sai: AI được áp dụng rộng rãi trong điều khiển tự động (xe tự lái, dây chuyền tự động, nhà thông minh). c) Đúng: nhận dạng vân tay/khuôn mặt trên điện thoại là ứng dụng AI trong tiện ích thông minh (khớp MC Câu 4). d) Sai: trợ lý ảo/chatbot hỗ trợ nhiều lĩnh vực (y tế, giáo dục, thương mại, dịch vụ khách hàng...), không chỉ tài chính ngân hàng.",
+    "sourceDocTitle": "Bộ 10 đề thi thử TN THPT 2025 — Đề 8 — Phần II Câu 1"
+  },
+  {
+    "id": "Q-TIN-TS25-B10-D08-TF-02",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-cd3-thiet-bi-mang",
+    "isExamQuestion": true,
+    "topicName": "Bài 3: Một số thiết bị Mạng thông dụng",
+    "chapterName": "Chủ đề 2: Mạng máy tính và Internet (Tuần 8 – 10)",
+    "difficulty": "ThongHieu",
+    "type": "true_false",
+    "content": "Gia đình bạn Ân cần lắp đặt hệ thống mạng Internet để các thành viên trong nhà (diện tích 100 m²) có nhu cầu sử dụng bao gồm 03 máy tính để bàn và một số điện thoại thông minh. Ngoài ra, 03 máy tính này cần được kết nối với nhau để có thể truyền dữ liệu ngay cả khi không có Internet. Một số nhận xét của bạn Ân sau khi hệ thống đã được lắp đặt là đúng hay sai?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Ý a"
+      },
+      {
+        "id": "B",
+        "content": "Ý b"
+      },
+      {
+        "id": "C",
+        "content": "Ý c"
+      },
+      {
+        "id": "D",
+        "content": "Ý d"
+      }
+    ],
+    "correctAnswer": "A",
+    "tfItems": [
+      {
+        "id": "a",
+        "content": "Có thể sử dụng cáp xoắn đôi để kết nối các máy tính thành một mạng LAN.",
+        "correctAnswer": true
+      },
+      {
+        "id": "b",
+        "content": "Có thể sử dụng một Access Point để cho phép truy cập Internet không dây.",
+        "correctAnswer": true
+      },
+      {
+        "id": "c",
+        "content": "Sử dụng mạng không dây sẽ có tốc độ nhanh hơn sử dụng cáp xoắn đôi khi thực hiện chia sẻ các tệp trong trường hợp không có Internet.",
+        "correctAnswer": false
+      },
+      {
+        "id": "d",
+        "content": "Có thể sử dụng một Switch để kết nối giữa các máy tính với nhau và giữa các máy tính với Internet.",
+        "correctAnswer": false
+      }
+    ],
+    "hints": {
+      "level1_concept": "Cáp xoắn đôi nối các máy thành mạng LAN; Access Point phát Wi-Fi cho truy cập không dây; Switch chỉ chuyển tiếp dữ liệu trong LAN.",
+      "level2_formula": "Chia sẻ tệp qua cáp thường nhanh và ổn định hơn Wi-Fi; muốn ra Internet cần thêm Router/Modem, Switch không làm việc đó.",
+      "level3_steps": "Trong mạng gia đình, thiết bị nào nối các máy thành LAN, thiết bị nào phát Wi-Fi, và thiết bị nào đưa máy ra Internet?"
+    },
+    "explanation": "Đáp án do Muse xác định theo SGK (đề gốc không có bảng đáp án): a) Đúng; b) Đúng; c) Sai; d) Sai. a) Đúng: cáp xoắn đôi (cáp mạng RJ45) nối các máy tính thành mạng LAN có dây. b) Đúng: Access Point phát Wi-Fi cho phép điện thoại/máy tính truy cập Internet không dây. c) Sai: khi không có Internet, chia sẻ tệp qua cáp xoắn đôi thường nhanh và ổn định hơn Wi-Fi; mạng không dây không nhanh hơn cáp. d) Sai: Switch chỉ chuyển tiếp dữ liệu giữa các thiết bị trong mạng LAN (dùng bảng địa chỉ MAC); để các máy tính truy cập Internet cần thêm thiết bị kết nối đường truyền như Router/Modem. Câu gán cho Switch chức năng nối ra Internet nên sai.",
+    "sourceDocTitle": "Bộ 10 đề thi thử TN THPT 2025 — Đề 8 — Phần II Câu 2"
+  },
+  {
+    "id": "Q-TIN-TS25-B10-D08-TF-05",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-chuyen-de-12e-web",
+    "isExamQuestion": true,
+    "topicName": "Chuyên đề 12E: Thực hành phần mềm tạo trang web",
+    "chapterName": "Chủ đề 4: Thực hành phần mềm tạo trang web (Tuần 12 – 20)",
+    "difficulty": "ThongHieu",
+    "type": "true_false",
+    "content": "Một học sinh thực hiện tạo website cho một tổ chức từ thiện gồm 3 trang web sau: Giới thiệu về tổ chức, Thông tin dự án, Sự kiện. Bạn học sinh đó có một số nhận xét sau đây:",
+    "options": [
+      {
+        "id": "A",
+        "content": "Ý a"
+      },
+      {
+        "id": "B",
+        "content": "Ý b"
+      },
+      {
+        "id": "C",
+        "content": "Ý c"
+      },
+      {
+        "id": "D",
+        "content": "Ý d"
+      }
+    ],
+    "correctAnswer": "A",
+    "tfItems": [
+      {
+        "id": "a",
+        "content": "Có thể tạo 3 trang web đã nêu từ các mẫu (theme) có sẵn của phần mềm tạo trang web.",
+        "correctAnswer": true
+      },
+      {
+        "id": "b",
+        "content": "Tổ chức chia sẻ website bằng cách duy nhất là: gửi các tệp *.html của trang web qua email.",
+        "correctAnswer": false
+      },
+      {
+        "id": "c",
+        "content": "Trong trang Sự kiện, để hiển thị nhiều hình ảnh trong cùng một khối, có thể sử dụng chức năng Bộ sưu tập (hoặc thanh trượt/băng chuyền hình ảnh) của phần mềm tạo trang web.",
+        "correctAnswer": true
+      },
+      {
+        "id": "d",
+        "content": "Khi cần đăng lại một video về hoạt động từ thiện trên YouTube, cách làm tốt nhất là tải video đó về máy tính, sau đó chèn video vào trang web bằng chức năng Thêm hình ảnh/video của phần mềm.",
+        "correctAnswer": false
+      }
+    ],
+    "hints": {
+      "level1_concept": "Phần mềm tạo trang web có sẵn mẫu (theme); Bộ sưu tập hiển thị nhiều ảnh trong cùng một khối.",
+      "level2_formula": "Chia sẻ website không chỉ bằng cách gửi tệp *.html qua email — có thể xuất bản lên Internet; nhúng video YouTube bằng liên kết, không tải về chèn lại.",
+      "level3_steps": "Ngoài gửi tệp qua email, còn cách nào để mọi người truy cập website, và nên nhúng video YouTube thế nào?"
+    },
+    "explanation": "Đáp án do Muse xác định theo SGK (đề gốc không có bảng đáp án): a) Đúng; b) Sai; c) Đúng; d) Sai. a) Đúng: phần mềm tạo trang web (vd Google Sites) có sẵn mẫu/theme, có thể tạo 3 trang Giới thiệu/Dự án/Sự kiện từ mẫu. b) Sai: chia sẻ website không chỉ bằng cách gửi tệp *.html qua email; còn có thể xuất bản lên Internet qua hosting/tên miền để mọi người truy cập. c) Đúng: chức năng Bộ sưu tập/thanh trượt (slideshow/carousel) của phần mềm tạo trang web hiển thị nhiều hình ảnh trong cùng một khối. d) Sai: tải video YouTube về máy rồi chèn lại vi phạm điều khoản/bản quyền; cách tốt nhất là nhúng (embed) video YouTube bằng liên kết nhúng của phần mềm.",
+    "sourceDocTitle": "Bộ 10 đề thi thử TN THPT 2025 — Đề 8 — Phần II Câu 5"
+  },
+  {
+    "id": "Q-TIN-TS25-B10-D08-TF-06",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-chuyen-de-12f-web",
+    "isExamQuestion": true,
+    "topicName": "Chuyên đề 12F: Tạo trang web với HTML & CSS",
+    "chapterName": "Chủ đề 4: Tạo trang web với HTML & CSS (Tuần 12 – 20)",
+    "difficulty": "ThongHieu",
+    "type": "true_false",
+    "content": "Phát biểu sau đây đúng hay sai khi nói về các điều khiển nhập liệu trong biểu mẫu trên trang web?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Ý a"
+      },
+      {
+        "id": "B",
+        "content": "Ý b"
+      },
+      {
+        "id": "C",
+        "content": "Ý c"
+      },
+      {
+        "id": "D",
+        "content": "Ý d"
+      }
+    ],
+    "correctAnswer": "A",
+    "tfItems": [
+      {
+        "id": "a",
+        "content": "Ô văn bản (text box) chỉ cho phép nhập một số ký tự hạn chế.",
+        "correctAnswer": false
+      },
+      {
+        "id": "b",
+        "content": "Nút chọn (radio button) cho phép người dùng chọn nhiều mục cùng lúc.",
+        "correctAnswer": false
+      },
+      {
+        "id": "c",
+        "content": "Hộp kiểm (checkbox) thường được sử dụng để cho phép người dùng chọn nhiều mục.",
+        "correctAnswer": true
+      },
+      {
+        "id": "d",
+        "content": "Nút lệnh gửi (submit button) chỉ có thể gửi dữ liệu về máy chủ nếu có thuộc tính value.",
+        "correctAnswer": false
+      }
+    ],
+    "hints": {
+      "level1_concept": "Ô văn bản nhập chuỗi ký tự dài; nút radio chọn một mục; hộp kiểm chọn nhiều mục; nút submit gửi dữ liệu về máy chủ.",
+      "level2_formula": "Thuộc tính value của nút submit chỉ là nhãn hiển thị trên nút, không phải điều kiện để gửi dữ liệu.",
+      "level3_steps": "Nút radio và hộp kiểm khác nhau thế nào về số mục được chọn cùng lúc?"
+    },
+    "explanation": "Đáp án do Muse xác định theo SGK (đề gốc không có bảng đáp án): a) Sai; b) Sai; c) Đúng; d) Sai. a) Sai: ô văn bản cho phép nhập chuỗi ký tự dài (có giới hạn maxlength kỹ thuật nhưng không 'chỉ một số ký tự hạn chế' theo nghĩa hẹp của câu). b) Sai: nút chọn (radio button) trong cùng một nhóm chỉ cho chọn MỘT mục. c) Đúng: hộp kiểm (checkbox) cho phép chọn nhiều mục cùng lúc. d) Sai: nút submit gửi được dữ liệu về máy chủ mà không cần thuộc tính value; value chỉ là nhãn hiển thị trên nút.",
+    "sourceDocTitle": "Bộ 10 đề thi thử TN THPT 2025 — Đề 8 — Phần II Câu 6"
+  },
+  {
+    "id": "Q-TIN-TS25-B20-D11-MC-01",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-dao-duc-phap-luat-so",
+    "isExamQuestion": true,
+    "topicName": "Chuyên đề 11D, 12D: Đạo đức, pháp luật & văn hóa số",
+    "chapterName": "Chủ đề 3: Đạo đức, pháp luật & văn hoá số (Tuần 11)",
+    "difficulty": "ThongHieu",
+    "content": "Phương án nào sau đây KHÔNG phải là ưu điểm của giao tiếp qua không gian mạng?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Không phụ thuộc vào thời gian và địa điểm, có thể xảy ra vào mọi lúc, mọi nơi."
+      },
+      {
+        "id": "B",
+        "content": "Cho phép một lượng lớn người cùng tham gia một lúc mà không bị giới hạn bởi không gian, không ảnh hưởng đến việc gửi và nhận tin."
+      },
+      {
+        "id": "C",
+        "content": "Tạo điều kiện thuận lợi cho việc lưu trữ thông tin."
+      },
+      {
+        "id": "D",
+        "content": "Góp phần tăng mặc cảm và rào cản ở bước đầu giao tiếp."
+      }
+    ],
+    "correctAnswer": "D",
+    "hints": {
+      "level1_concept": "Giao tiếp qua không gian mạng giúp GIẢM mặc cảm và rào cản ở bước đầu giao tiếp (một ưu điểm theo SGK).",
+      "level2_formula": "'tăng mặc cảm và rào cản' là điều ngược lại nên không phải ưu điểm. A (không phụ thuộc thời gian/địa điểm), B (nhiều người cùng tham gia), C (lưu trữ thông tin) đều là ưu điểm SGK nêu.",
+      "level3_steps": "Phương án nào nói ngược lại với ưu điểm SGK nêu về giao tiếp qua mạng?"
+    },
+    "explanation": "Đáp án do Muse xác định theo SGK (đề gốc không có bảng đáp án): D. Giao tiếp qua không gian mạng giúp GIẢM mặc cảm và rào cản ở bước đầu giao tiếp (một ưu điểm theo SGK); 'tăng mặc cảm và rào cản' là điều ngược lại nên không phải ưu điểm. A (không phụ thuộc thời gian/địa điểm), B (nhiều người cùng tham gia), C (lưu trữ thông tin) đều là ưu điểm SGK nêu.",
+    "sourceDocTitle": "Bộ 20 đề thi thử TN THPT 2025 — Đề 11 — Phần I Câu 1"
+  },
+  {
+    "id": "Q-TIN-TS25-B20-D11-MC-02",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-dao-duc-phap-luat-so",
+    "isExamQuestion": true,
+    "topicName": "Chuyên đề 11D, 12D: Đạo đức, pháp luật & văn hóa số",
+    "chapterName": "Chủ đề 3: Đạo đức, pháp luật & văn hoá số (Tuần 11)",
+    "difficulty": "ThongHieu",
+    "content": "Phương án nào sau đây KHÔNG phải là vấn đề tiềm ẩn của giao tiếp qua không gian mạng?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Thiếu ngôn ngữ hình thể, thiếu các tín hiệu cảm xúc."
+      },
+      {
+        "id": "B",
+        "content": "Sự dễ dãi khi viết tin nhắn dẫn đến kỹ năng viết kém."
+      },
+      {
+        "id": "C",
+        "content": "Có thể bị lộ hoặc mất thông tin cá nhân, bị mất kết nối."
+      },
+      {
+        "id": "D",
+        "content": "Cung cấp nền tảng cho người khiếm khuyết ngoại hình, khiếm thính hoặc khiếm ngôn dễ dàng giao tiếp mà không cần người hỗ trợ."
+      }
+    ],
+    "correctAnswer": "D",
+    "hints": {
+      "level1_concept": "A (thiếu ngôn ngữ hình thể/cảm xúc), B (viết tin nhắn dễ dãi làm kỹ năng viết kém), C (lộ/mất thông tin cá nhân, mất kết nối) đều là vấn đề tiềm ẩn SGK nêu. D là LỢI ÍCH (nền tảng cho người khiếm khuyết giao tiếp chủ động), không phải vấn đề tiềm ẩn.",
+      "level2_formula": "D là LỢI ÍCH (nền tảng cho người khiếm khuyết giao tiếp chủ động), không phải vấn đề tiềm ẩn.",
+      "level3_steps": "Phương án nào mô tả lợi ích chứ không phải vấn đề tiềm ẩn?"
+    },
+    "explanation": "Đáp án do Muse xác định theo SGK (đề gốc không có bảng đáp án): D. A (thiếu ngôn ngữ hình thể/cảm xúc), B (viết tin nhắn dễ dãi làm kỹ năng viết kém), C (lộ/mất thông tin cá nhân, mất kết nối) đều là vấn đề tiềm ẩn SGK nêu. D là LỢI ÍCH (nền tảng cho người khiếm khuyết giao tiếp chủ động), không phải vấn đề tiềm ẩn.",
+    "sourceDocTitle": "Bộ 20 đề thi thử TN THPT 2025 — Đề 11 — Phần I Câu 2"
+  },
+  {
+    "id": "Q-TIN-TS25-B20-D11-MC-03",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-dao-duc-phap-luat-so",
+    "isExamQuestion": true,
+    "topicName": "Chuyên đề 11D, 12D: Đạo đức, pháp luật & văn hóa số",
+    "chapterName": "Chủ đề 3: Đạo đức, pháp luật & văn hoá số (Tuần 11)",
+    "difficulty": "ThongHieu",
+    "content": "Trong các trường hợp cho dưới dây, trường hợp nào KHÔNG phải là sự thể hiện của việc ứng xử nhân văn trong không gian mạng?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Bày tỏ sự không đồng tình và phê phán đối với việc bắt nạt, quấy rối."
+      },
+      {
+        "id": "B",
+        "content": "Ngăn không cho bạn gửi lên mạng xã hội đoạn video quay cảnh 2 bạn trong lớp đánh nhau."
+      },
+      {
+        "id": "C",
+        "content": "Không mạo danh, giả làm người khác với bất kỳ mục đích gì, kể cả vui đùa, giải trí."
+      },
+      {
+        "id": "D",
+        "content": "Chụp đoạn nhật ký của bạn (viết về đời tư của bạn) và đưa lên mạng xã hội mà không xin phép bạn."
+      }
+    ],
+    "correctAnswer": "D",
+    "hints": {
+      "level1_concept": "Chụp nhật ký đời tư của bạn đưa lên mạng xã hội mà không xin phép là xâm phạm đời tư, trái với ứng xử nhân văn. A (phê phán bắt nạt/quấy rối), B (ngăn phát tán video bạo lực học đường), C (không mạo danh người khác) đều là ứng xử nhân văn.",
+      "level2_formula": "A (phê phán bắt nạt/quấy rối), B (ngăn phát tán video bạo lực học đường), C (không mạo danh người khác) đều là ứng xử nhân văn.",
+      "level3_steps": "Hành vi nào xâm phạm đời tư, trái với ứng xử nhân văn?"
+    },
+    "explanation": "Đáp án do Muse xác định theo SGK (đề gốc không có bảng đáp án): D. Chụp nhật ký đời tư của bạn đưa lên mạng xã hội mà không xin phép là xâm phạm đời tư, trái với ứng xử nhân văn. A (phê phán bắt nạt/quấy rối), B (ngăn phát tán video bạo lực học đường), C (không mạo danh người khác) đều là ứng xử nhân văn.",
+    "sourceDocTitle": "Bộ 20 đề thi thử TN THPT 2025 — Đề 11 — Phần I Câu 3"
+  },
+  {
+    "id": "Q-TIN-TS25-B20-D11-MC-04",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-dao-duc-phap-luat-so",
+    "isExamQuestion": true,
+    "topicName": "Chuyên đề 11D, 12D: Đạo đức, pháp luật & văn hóa số",
+    "chapterName": "Chủ đề 3: Đạo đức, pháp luật & văn hoá số (Tuần 11)",
+    "difficulty": "ThongHieu",
+    "content": "Hành vi nào dưới đây KHÔNG tạo ra hiệu ứng xã hội tích cực, lan toả những giá trị nhân văn của con người khi tham gia trên không gian mạng.",
+    "options": [
+      {
+        "id": "A",
+        "content": "Chia sẻ một bài đăng của bạn về nội dung kêu gọi sự đồng cảm, chia sẻ về thiên tai, thảm hoạ của cơn bão Yagi đổ bộ vào các tỉnh phía Bắc năm 2024."
+      },
+      {
+        "id": "B",
+        "content": "Bấm vào biểu tượng gương mặt phẫn nộ thể hiện sự không đồng tình, phản đối, phê phán sự việc tiêu cực, người xấu, việc xấu trên mạng xã hội."
+      },
+      {
+        "id": "C",
+        "content": "Bấm vào biểu tượng quả tim (thả tim) vào bài đăng của bạn có nội dung ca ngợi về người tốt, việc tốt."
+      },
+      {
+        "id": "D",
+        "content": "Chia sẻ một bài viết của bạn có nội dung kêu gọi sự đồng tình, ủng hộ đồng bào miền Bắc về thảm hoạ do cơn bão Yagi để lại mà nội dung chưa được cơ quan nào kiểm chứng."
+      }
+    ],
+    "correctAnswer": "D",
+    "hints": {
+      "level1_concept": "Chia sẻ nội dung kêu gọi ủng hộ mà chưa được cơ quan nào kiểm chứng là lan truyền thông tin chưa xác thực, không tạo hiệu ứng xã hội tích cực. A (đồng cảm thiên tai), B (phản đối việc xấu), C (ca ngợi người tốt, việc tốt) đều lan tỏa giá trị nhân văn.",
+      "level2_formula": "A (đồng cảm thiên tai), B (phản đối việc xấu), C (ca ngợi người tốt, việc tốt) đều lan tỏa giá trị nhân văn.",
+      "level3_steps": "Chia sẻ nội dung chưa kiểm chứng có lan tỏa giá trị nhân văn không?"
+    },
+    "explanation": "Đáp án do Muse xác định theo SGK (đề gốc không có bảng đáp án): D. Chia sẻ nội dung kêu gọi ủng hộ mà chưa được cơ quan nào kiểm chứng là lan truyền thông tin chưa xác thực, không tạo hiệu ứng xã hội tích cực. A (đồng cảm thiên tai), B (phản đối việc xấu), C (ca ngợi người tốt, việc tốt) đều lan tỏa giá trị nhân văn.",
+    "sourceDocTitle": "Bộ 20 đề thi thử TN THPT 2025 — Đề 11 — Phần I Câu 4"
+  },
+  {
+    "id": "Q-TIN-TS25-B20-D11-MC-05",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-chuyen-de-12f-web",
+    "isExamQuestion": true,
+    "topicName": "Chuyên đề 12F: Tạo trang web với HTML & CSS",
+    "chapterName": "Chủ đề 4: Tạo trang web với HTML & CSS (Tuần 12 – 20)",
+    "difficulty": "ThongHieu",
+    "content": "Thẻ <title> dùng để định nghĩa tiêu đề của trang web, phương án nào sau đây viết đúng cú pháp:",
+    "options": [
+      {
+        "id": "A",
+        "content": "<title>"
+      },
+      {
+        "id": "B",
+        "content": "<title></title>"
+      },
+      {
+        "id": "C",
+        "content": "<title />"
+      },
+      {
+        "id": "D",
+        "content": "</title><title>"
+      }
+    ],
+    "correctAnswer": "B",
+    "hints": {
+      "level1_concept": "<title> là phần tử có thẻ mở và thẻ đóng, phải viết cặp <title></title>.",
+      "level2_formula": "A chỉ có thẻ mở (thiếu thẻ đóng), C dùng cú pháp tự đóng <title /> không áp dụng cho title, D đảo ngược thứ tự đóng/mở.",
+      "level3_steps": "Thẻ <title> là thẻ cặp hay thẻ đơn?"
+    },
+    "explanation": "Đáp án do Muse xác định theo SGK (đề gốc không có bảng đáp án): B. <title> là phần tử có thẻ mở và thẻ đóng, phải viết cặp <title></title>; A chỉ có thẻ mở (thiếu thẻ đóng), C dùng cú pháp tự đóng <title /> không áp dụng cho title, D đảo ngược thứ tự đóng/mở.",
+    "sourceDocTitle": "Bộ 20 đề thi thử TN THPT 2025 — Đề 11 — Phần I Câu 5"
+  },
+  {
+    "id": "Q-TIN-TS25-B20-D11-MC-06",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-chuyen-de-12f-web",
+    "isExamQuestion": true,
+    "topicName": "Chuyên đề 12F: Tạo trang web với HTML & CSS",
+    "chapterName": "Chủ đề 4: Tạo trang web với HTML & CSS (Tuần 12 – 20)",
+    "difficulty": "NhanBiet",
+    "content": "Chọn phương án đúng, HTML là viết tắt của cụm từ nào sau đây?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Hyperlinks and Text Markup Language."
+      },
+      {
+        "id": "B",
+        "content": "Home Tool Markup Language."
+      },
+      {
+        "id": "C",
+        "content": "HyperText Markup Language"
+      },
+      {
+        "id": "D",
+        "content": "HyperText Makeup Language."
+      }
+    ],
+    "correctAnswer": "C",
+    "hints": {
+      "level1_concept": "HTML = HyperText Markup Language. A sai thành 'Hyperlinks', B là cụm từ bịa ('Home Tool'), D sai thành 'Makeup'.",
+      "level2_formula": "A sai thành 'Hyperlinks', B là cụm từ bịa ('Home Tool'), D sai thành 'Makeup'.",
+      "level3_steps": "Chữ H, T, M, L trong HTML viết tắt của những từ nào?"
+    },
+    "explanation": "Đáp án do Muse xác định theo SGK (đề gốc không có bảng đáp án): C. HTML = HyperText Markup Language. A sai thành 'Hyperlinks', B là cụm từ bịa ('Home Tool'), D sai thành 'Makeup'.",
+    "sourceDocTitle": "Bộ 20 đề thi thử TN THPT 2025 — Đề 11 — Phần I Câu 6"
+  },
+  {
+    "id": "Q-TIN-TS25-B20-D11-MC-07",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-chuyen-de-12f-web",
+    "isExamQuestion": true,
+    "topicName": "Chuyên đề 12F: Tạo trang web với HTML & CSS",
+    "chapterName": "Chủ đề 4: Tạo trang web với HTML & CSS (Tuần 12 – 20)",
+    "difficulty": "ThongHieu",
+    "content": "Phương án nào đúng nhất khi muốn hiển thị tiêu đề trang web với nội dung là “Trang chủ”:",
+    "options": [
+      {
+        "id": "A",
+        "content": "<title=“Trang chủ”>"
+      },
+      {
+        "id": "B",
+        "content": "<title>Trang chủ <title>"
+      },
+      {
+        "id": "C",
+        "content": "<head><title>Trang chủ</title></head>"
+      },
+      {
+        "id": "D",
+        "content": "<body><title>Trang chủ<title></body>"
+      }
+    ],
+    "correctAnswer": "C",
+    "hints": {
+      "level1_concept": "Tiêu đề trang phải đặt trong <head> bằng cặp thẻ <title>Trang chủ</title>. A dùng cú pháp thuộc tính sai (<title=\"...\">), B thiếu dấu / ở thẻ đóng, D đặt title trong <body> và cũng thiếu dấu / ở thẻ đóng.",
+      "level2_formula": "A dùng cú pháp thuộc tính sai (<title=\"...\">), B thiếu dấu / ở thẻ đóng, D đặt title trong <body> và cũng thiếu dấu / ở thẻ đóng.",
+      "level3_steps": "Tiêu đề trang phải đặt trong phần nào của tài liệu HTML và viết thế nào?"
+    },
+    "explanation": "Đáp án do Muse xác định theo SGK (đề gốc không có bảng đáp án): C. Tiêu đề trang phải đặt trong <head> bằng cặp thẻ <title>Trang chủ</title>. A dùng cú pháp thuộc tính sai (<title=\"...\">), B thiếu dấu / ở thẻ đóng, D đặt title trong <body> và cũng thiếu dấu / ở thẻ đóng.",
+    "sourceDocTitle": "Bộ 20 đề thi thử TN THPT 2025 — Đề 11 — Phần I Câu 7"
+  },
+  {
+    "id": "Q-TIN-TS25-B20-D11-MC-08",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-chuyen-de-12f-web",
+    "isExamQuestion": true,
+    "topicName": "Chuyên đề 12F: Tạo trang web với HTML & CSS",
+    "chapterName": "Chủ đề 4: Tạo trang web với HTML & CSS (Tuần 12 – 20)",
+    "difficulty": "ThongHieu",
+    "content": "Để khai báo thuộc tính cho phần tử HTML, phương án nào sau đây là đúng cú pháp?",
+    "options": [
+      {
+        "id": "A",
+        "content": "<Tên phần tử>Nội dung</Tên phần tử>"
+      },
+      {
+        "id": "B",
+        "content": "<Tên phần tử>Thuộc tính</Tên phần tử>"
+      },
+      {
+        "id": "C",
+        "content": "<Tên phần tử tên thuộc tính= “giá trị”>Nội dung </Tên phần tử>"
+      },
+      {
+        "id": "D",
+        "content": "<Tên phần tử> Nội dung < tên thuộc tính= “giá trị” /Tên phần tử >"
+      }
+    ],
+    "correctAnswer": "C",
+    "hints": {
+      "level1_concept": "Thuộc tính khai báo trong thẻ mở: <tên phần tử tên thuộc tính=\"giá trị\">Nội dung</tên phần tử>. A không có thuộc tính, B đặt thuộc tính ở vị trí nội dung, D sai cú pháp hoàn toàn.",
+      "level2_formula": "A không có thuộc tính, B đặt thuộc tính ở vị trí nội dung, D sai cú pháp hoàn toàn.",
+      "level3_steps": "Thuộc tính được khai báo ở vị trí nào trong thẻ HTML?"
+    },
+    "explanation": "Đáp án do Muse xác định theo SGK (đề gốc không có bảng đáp án): C. Thuộc tính khai báo trong thẻ mở: <tên phần tử tên thuộc tính=\"giá trị\">Nội dung</tên phần tử>. A không có thuộc tính, B đặt thuộc tính ở vị trí nội dung, D sai cú pháp hoàn toàn.",
+    "sourceDocTitle": "Bộ 20 đề thi thử TN THPT 2025 — Đề 11 — Phần I Câu 8"
+  },
+  {
+    "id": "Q-TIN-TS25-B20-D11-MC-09",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-chuyen-de-12f-web",
+    "isExamQuestion": true,
+    "topicName": "Chuyên đề 12F: Tạo trang web với HTML & CSS",
+    "chapterName": "Chủ đề 4: Tạo trang web với HTML & CSS (Tuần 12 – 20)",
+    "difficulty": "ThongHieu",
+    "content": "Bạn An tìm được một chương trình viết bằng ngôn ngữ HTML để tạo trang web như sau:\n<!doctype html>\n<html>\n<head><meta charset= “utf-8”></head>\n<body><p> Xin chào các bạn </p></body>\n</html>\n\nAn đã sử dụng đoạn mã trên để tạo ra trang index.html, nhưng khi chạy trên trình duyệt web thì thấy tiêu đề trên trang là index.html hoặc có tiêu đề khác mà An không thích. Để thay đổi tiêu đề của trang này thành “Trang chủ”, An phải chèn thêm câu lệnh <title>Trang chủ</title> vào phía dưới câu lệnh nào sau đây?",
+    "options": [
+      {
+        "id": "A",
+        "content": "<!doctype html>."
+      },
+      {
+        "id": "B",
+        "content": "<html>."
+      },
+      {
+        "id": "C",
+        "content": "<head>."
+      },
+      {
+        "id": "D",
+        "content": "<body>."
+      }
+    ],
+    "correctAnswer": "C",
+    "hints": {
+      "level1_concept": "<title> phải nằm trong <head>.",
+      "level2_formula": "đoạn mã đã có <head>...</head> nhưng thiếu <title>, nên chèn <title>Trang chủ</title> ngay dưới dòng <head> (bên trong head). Chèn dưới <!doctype html> hay <html> thì title nằm ngoài head.",
+      "level3_steps": "Thẻ <title> phải nằm trong phần nào thì mới đổi được tiêu đề trang?"
+    },
+    "explanation": "Đáp án do Muse xác định theo SGK (đề gốc không có bảng đáp án): C. <title> phải nằm trong <head>; đoạn mã đã có <head>...</head> nhưng thiếu <title>, nên chèn <title>Trang chủ</title> ngay dưới dòng <head> (bên trong head). Chèn dưới <!doctype html> hay <html> thì title nằm ngoài head; chèn dưới <body> thì sai vị trí.",
+    "sourceDocTitle": "Bộ 20 đề thi thử TN THPT 2025 — Đề 11 — Phần I Câu 9"
+  },
+  {
+    "id": "Q-TIN-TS25-B20-D11-MC-10",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-chuyen-de-12f-web",
+    "isExamQuestion": true,
+    "topicName": "Chuyên đề 12F: Tạo trang web với HTML & CSS",
+    "chapterName": "Chủ đề 4: Tạo trang web với HTML & CSS (Tuần 12 – 20)",
+    "difficulty": "NhanBiet",
+    "content": "Thẻ HTML nào sau đây được dùng để tạo đoạn văn bản khi hiển thị nội dung lên trang web?",
+    "options": [
+      {
+        "id": "A",
+        "content": "<p> văn bản </p>"
+      },
+      {
+        "id": "B",
+        "content": "<br> văn bản </br>"
+      },
+      {
+        "id": "C",
+        "content": "<div> văn bản </div>"
+      },
+      {
+        "id": "D",
+        "content": "<mark> văn bản </mark>"
+      }
+    ],
+    "correctAnswer": "A",
+    "hints": {
+      "level1_concept": "<p> tạo đoạn văn bản.",
+      "level2_formula": "<br> chỉ ngắt dòng, <div> tạo khối chứa chung, <mark> tô sáng văn bản.",
+      "level3_steps": "Thẻ nào tạo đoạn văn bản, khác với thẻ ngắt dòng và thẻ khối?"
+    },
+    "explanation": "Đáp án do Muse xác định theo SGK (đề gốc không có bảng đáp án): A. <p> tạo đoạn văn bản; <br> chỉ ngắt dòng, <div> tạo khối chứa chung, <mark> tô sáng văn bản.",
+    "sourceDocTitle": "Bộ 20 đề thi thử TN THPT 2025 — Đề 11 — Phần I Câu 10"
+  },
+  {
+    "id": "Q-TIN-TS25-B20-D11-MC-11",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-chuyen-de-12f-web",
+    "isExamQuestion": true,
+    "topicName": "Chuyên đề 12F: Tạo trang web với HTML & CSS",
+    "chapterName": "Chủ đề 4: Tạo trang web với HTML & CSS (Tuần 12 – 20)",
+    "difficulty": "NhanBiet",
+    "content": "Thẻ HTML nào sau đây dùng để nhấn mạnh văn bản quan trọng bằng cách bôi đậm?",
+    "options": [
+      {
+        "id": "A",
+        "content": "<strong> văn bản </strong>"
+      },
+      {
+        "id": "B",
+        "content": "<bold> văn bản </bold>"
+      },
+      {
+        "id": "C",
+        "content": "<em> văn bản </em>"
+      },
+      {
+        "id": "D",
+        "content": "<mark> văn bản </mark>"
+      }
+    ],
+    "correctAnswer": "A",
+    "hints": {
+      "level1_concept": "<strong> nhấn mạnh văn bản quan trọng bằng cách in đậm.",
+      "level2_formula": "<bold> không phải thẻ HTML, <em> in nghiêng, <mark> tô sáng.",
+      "level3_steps": "Thẻ nào in đậm để nhấn mạnh văn bản quan trọng?"
+    },
+    "explanation": "Đáp án do Muse xác định theo SGK (đề gốc không có bảng đáp án): A. <strong> nhấn mạnh văn bản quan trọng bằng cách in đậm; <bold> không phải thẻ HTML, <em> in nghiêng, <mark> tô sáng.",
+    "sourceDocTitle": "Bộ 20 đề thi thử TN THPT 2025 — Đề 11 — Phần I Câu 11"
+  },
+  {
+    "id": "Q-TIN-TS25-B20-D11-MC-12",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-chuyen-de-12f-web",
+    "isExamQuestion": true,
+    "topicName": "Chuyên đề 12F: Tạo trang web với HTML & CSS",
+    "chapterName": "Chủ đề 4: Tạo trang web với HTML & CSS (Tuần 12 – 20)",
+    "difficulty": "NhanBiet",
+    "content": "Thuộc tính href nằm trong thẻ nào thì được dùng để tạo siêu liên kết.",
+    "options": [
+      {
+        "id": "A",
+        "content": "<a>"
+      },
+      {
+        "id": "B",
+        "content": "<b>"
+      },
+      {
+        "id": "C",
+        "content": "<i>"
+      },
+      {
+        "id": "D",
+        "content": "<u>"
+      }
+    ],
+    "correctAnswer": "A",
+    "hints": {
+      "level1_concept": "Thuộc tính href tạo siêu liên kết chỉ dùng trong thẻ <a>.",
+      "level2_formula": "<b> in đậm, <i> in nghiêng, <u> gạch chân đều không có thuộc tính href tạo liên kết. (Đề gốc in nhầm nhãn phương án <i> thành 'B.', đã đánh lại thành C.).",
+      "level3_steps": "Thuộc tính href tạo liên kết nằm trong thẻ nào?"
+    },
+    "explanation": "Đáp án do Muse xác định theo SGK (đề gốc không có bảng đáp án): A. Thuộc tính href tạo siêu liên kết chỉ dùng trong thẻ <a>; <b> in đậm, <i> in nghiêng, <u> gạch chân đều không có thuộc tính href tạo liên kết. Lưu ý: đề gốc in nhầm nhãn phương án thứ ba thành “B.” thay vì “C.” (PDF trang 55, đã đối chiếu bo20.txt); đã đánh lại nhãn A–D tuần tự (<a>, <b>, <i>, <u>), nội dung giữ nguyên.",
+    "sourceDocTitle": "Bộ 20 đề thi thử TN THPT 2025 — Đề 11 — Phần I Câu 12"
+  },
+  {
+    "id": "Q-TIN-TS25-B20-D11-MC-13",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-chuyen-de-12f-web",
+    "isExamQuestion": true,
+    "topicName": "Chuyên đề 12F: Tạo trang web với HTML & CSS",
+    "chapterName": "Chủ đề 4: Tạo trang web với HTML & CSS (Tuần 12 – 20)",
+    "difficulty": "ThongHieu",
+    "content": "Trong thư mục myweb có 2 trang web là trangchu.html và gioithieu.html. Để tạo một liên kết từ trangchu.html sang trang gioithieu.html ta sử dụng phương án nào dưới đây là đúng nhất?",
+    "options": [
+      {
+        "id": "A",
+        "content": "<a href = “gioithieu.html”> Giới thiệu </a>"
+      },
+      {
+        "id": "B",
+        "content": "<a href = “https://www.gioithieu.html”> Giới thiệu </a>"
+      },
+      {
+        "id": "C",
+        "content": "<a hraf = “gioithieu.html”> Giới thiệu </a>"
+      },
+      {
+        "id": "D",
+        "content": "<a hraf = “https://www.gioithieu.html”> Giới thiệu </a>"
+      }
+    ],
+    "correctAnswer": "A",
+    "hints": {
+      "level1_concept": "Hai tệp cùng thư mục myweb nên dùng liên kết tương đối href=\"gioithieu.html\".",
+      "level2_formula": "B/D thêm 'https://www.' sai (không phải địa chỉ web), C/D viết sai thuộc tính thành 'hraf'.",
+      "level3_steps": "Hai tệp cùng thư mục thì liên kết dùng đường dẫn dạng nào?"
+    },
+    "explanation": "Đáp án do Muse xác định theo SGK (đề gốc không có bảng đáp án): A. Hai tệp cùng thư mục myweb nên dùng liên kết tương đối href=\"gioithieu.html\"; B/D thêm 'https://www.' sai (không phải địa chỉ web), C/D viết sai thuộc tính thành 'hraf'.",
+    "sourceDocTitle": "Bộ 20 đề thi thử TN THPT 2025 — Đề 11 — Phần I Câu 13"
+  },
+  {
+    "id": "Q-TIN-TS25-B20-D11-MC-14",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-chuyen-de-12f-web",
+    "isExamQuestion": true,
+    "topicName": "Chuyên đề 12F: Tạo trang web với HTML & CSS",
+    "chapterName": "Chủ đề 4: Tạo trang web với HTML & CSS (Tuần 12 – 20)",
+    "difficulty": "ThongHieu",
+    "content": "Khi tạo trang web có nội dung dài, thường người lập trình sẽ tạo liên kết đến các thành phần nội dung trong trang để thuận lợi cho việc đọc. Để có thể tạo liên lết được, người lập trình phải đánh dấu vị trí liên kết. Mỗi phần tử thường được đánh dấu bằng thuộc tính id, theo cú pháp id= “tên định danh”. Để tạo siêu liên kết đến vị trí đánh dấu thì ta sử dụng cú pháp nào sau đây của thẻ a.",
+    "options": [
+      {
+        "id": "A",
+        "content": "<a href = “#tên định danh”> Liên kết </a>"
+      },
+      {
+        "id": "B",
+        "content": "<a href = “tên định danh”> Liên kết </a>"
+      },
+      {
+        "id": "C",
+        "content": "<a href = “http://tên định danh”> Liên kết </a>"
+      },
+      {
+        "id": "D",
+        "content": "<a href = “www.tên định danh”> Liên kết </a>"
+      }
+    ],
+    "correctAnswer": "A",
+    "hints": {
+      "level1_concept": "Liên kết đến vị trí đánh dấu trong trang dùng href=\"#tên định danh\" (dấu # chỉ id).",
+      "level2_formula": "không có # thì trình duyệt hiểu là tên tệp, tiền tố http:// hoặc www. đều sai.",
+      "level3_steps": "Muốn liên kết đến vị trí đánh dấu trong trang thì href bắt đầu bằng ký tự nào?"
+    },
+    "explanation": "Đáp án do Muse xác định theo SGK (đề gốc không có bảng đáp án): A. Liên kết đến vị trí đánh dấu trong trang dùng href=\"#tên định danh\" (dấu # chỉ id); không có # thì trình duyệt hiểu là tên tệp, tiền tố http:// hoặc www. đều sai.",
+    "sourceDocTitle": "Bộ 20 đề thi thử TN THPT 2025 — Đề 11 — Phần I Câu 14"
+  },
+  {
+    "id": "Q-TIN-TS25-B20-D11-MC-15",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-chuyen-de-12f-web",
+    "isExamQuestion": true,
+    "topicName": "Chuyên đề 12F: Tạo trang web với HTML & CSS",
+    "chapterName": "Chủ đề 4: Tạo trang web với HTML & CSS (Tuần 12 – 20)",
+    "difficulty": "NhanBiet",
+    "content": "Thẻ HTML nào sau đây được dùng để tạo một danh sách không có thứ tự?",
+    "options": [
+      {
+        "id": "A",
+        "content": "<ul>"
+      },
+      {
+        "id": "B",
+        "content": "<li>"
+      },
+      {
+        "id": "C",
+        "content": "<ol>"
+      },
+      {
+        "id": "D",
+        "content": "<list>"
+      }
+    ],
+    "correctAnswer": "A",
+    "hints": {
+      "level1_concept": "<ul> tạo danh sách không có thứ tự (dấu đầu dòng).",
+      "level2_formula": "<ol> tạo danh sách có thứ tự, <li> là mục trong danh sách, <list> không phải thẻ HTML.",
+      "level3_steps": "Thẻ nào tạo danh sách không có thứ tự?"
+    },
+    "explanation": "Đáp án do Muse xác định theo SGK (đề gốc không có bảng đáp án): A. <ul> tạo danh sách không có thứ tự (dấu đầu dòng); <ol> tạo danh sách có thứ tự, <li> là mục trong danh sách, <list> không phải thẻ HTML.",
+    "sourceDocTitle": "Bộ 20 đề thi thử TN THPT 2025 — Đề 11 — Phần I Câu 15"
+  },
+  {
+    "id": "Q-TIN-TS25-B20-D11-MC-16",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-chuyen-de-12f-web",
+    "isExamQuestion": true,
+    "topicName": "Chuyên đề 12F: Tạo trang web với HTML & CSS",
+    "chapterName": "Chủ đề 4: Tạo trang web với HTML & CSS (Tuần 12 – 20)",
+    "difficulty": "NhanBiet",
+    "content": "Thẻ HTML nào sau đây được dùng để tạo bảng?",
+    "options": [
+      {
+        "id": "A",
+        "content": "<table>"
+      },
+      {
+        "id": "B",
+        "content": "<list>"
+      },
+      {
+        "id": "C",
+        "content": "<gird>"
+      },
+      {
+        "id": "D",
+        "content": "<block>"
+      }
+    ],
+    "correctAnswer": "A",
+    "hints": {
+      "level1_concept": "<table> tạo bảng.",
+      "level2_formula": "<list> và <block> không phải thẻ HTML.",
+      "level3_steps": "Thẻ nào tạo bảng trong HTML?"
+    },
+    "explanation": "Đáp án do Muse xác định theo SGK (đề gốc không có bảng đáp án): A. <table> tạo bảng; <list> và <block> không phải thẻ HTML; <gird> là lỗi chính tả trong đề (ý nói 'grid') và cũng không phải thẻ tạo bảng.",
+    "sourceDocTitle": "Bộ 20 đề thi thử TN THPT 2025 — Đề 11 — Phần I Câu 16"
+  },
+  {
+    "id": "Q-TIN-TS25-B20-D11-MC-17",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-chuyen-de-12f-web",
+    "isExamQuestion": true,
+    "topicName": "Chuyên đề 12F: Tạo trang web với HTML & CSS",
+    "chapterName": "Chủ đề 4: Tạo trang web với HTML & CSS (Tuần 12 – 20)",
+    "difficulty": "ThongHieu",
+    "content": "Khi tạo một danh sách có thứ tự, muốn hiện thị thứ tự theo các chữ số la mã thì trong HTML ta khai báo thẻ và thuộc tính nào cho dưới đây là đúng nhất?",
+    "options": [
+      {
+        "id": "A",
+        "content": "<ol start= “1” type = “I”><li></li></ol>"
+      },
+      {
+        "id": "B",
+        "content": "<ol start= “I” type = “1”><li></li></ol>"
+      },
+      {
+        "id": "C",
+        "content": "<ol start= “1” type = “A”><li></li></ol>"
+      },
+      {
+        "id": "D",
+        "content": "<ol start= “1” type = “1”><li></li></ol>"
+      }
+    ],
+    "correctAnswer": "A",
+    "hints": {
+      "level1_concept": "type=\"I\" cho số La Mã (I, II, III...), start=\"1\" bắt đầu từ số 1.",
+      "level2_formula": "B đảo ngược giá trị start/type, C type=\"A\" cho chữ cái, D type=\"1\" cho số Ả Rập.",
+      "level3_steps": "Muốn danh sách đánh số La Mã thì type bằng gì và start bằng gì?"
+    },
+    "explanation": "Đáp án do Muse xác định theo SGK (đề gốc không có bảng đáp án): A. type=\"I\" cho số La Mã (I, II, III...), start=\"1\" bắt đầu từ số 1; B đảo ngược giá trị start/type, C type=\"A\" cho chữ cái, D type=\"1\" cho số Ả Rập.",
+    "sourceDocTitle": "Bộ 20 đề thi thử TN THPT 2025 — Đề 11 — Phần I Câu 17"
+  },
+  {
+    "id": "Q-TIN-TS25-B20-D11-MC-18",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-chuyen-de-12f-web",
+    "isExamQuestion": true,
+    "topicName": "Chuyên đề 12F: Tạo trang web với HTML & CSS",
+    "chapterName": "Chủ đề 4: Tạo trang web với HTML & CSS (Tuần 12 – 20)",
+    "difficulty": "ThongHieu",
+    "content": "Trong HTML, để tạo một bảng có 2 hàng, mỗi hàng gồm một ô dữ liệu. Chọn phương án đúng nhất trong các phương án cho dưới đây?",
+    "options": [
+      {
+        "id": "A",
+        "content": "<table><tr><td>Hàng 1</td></tr><tr><td>Hàng 2</td></tr></table>"
+      },
+      {
+        "id": "B",
+        "content": "<table><tr><td>Hàng 1</td><tr><td></tr>Hàng 2</td></tr></table>"
+      },
+      {
+        "id": "C",
+        "content": "<table><td><tr>Hàng 1</tr></td><td><tr>Hàng 2</tr></td></table>"
+      },
+      {
+        "id": "D",
+        "content": "<table><td><tr>Hàng 1</td></tr><td><tr>Hàng 2</tr></td></table>"
+      }
+    ],
+    "correctAnswer": "A",
+    "hints": {
+      "level1_concept": "Bảng 2 hàng × 1 ô: <table> chứa 2 <tr>, mỗi <tr> chứa 1 <td>.",
+      "level2_formula": "B thiếu thẻ đóng và lồng sai, C/D đặt <td> ngoài <tr> (ô dữ liệu phải nằm trong hàng).",
+      "level3_steps": "Bảng 2 hàng, mỗi hàng 1 ô thì mã HTML gồm những thẻ nào lồng nhau ra sao?"
+    },
+    "explanation": "Đáp án do Muse xác định theo SGK (đề gốc không có bảng đáp án): A. Bảng 2 hàng × 1 ô: <table> chứa 2 <tr>, mỗi <tr> chứa 1 <td>; B thiếu thẻ đóng và lồng sai, C/D đặt <td> ngoài <tr> (ô dữ liệu phải nằm trong hàng).",
+    "sourceDocTitle": "Bộ 20 đề thi thử TN THPT 2025 — Đề 11 — Phần I Câu 18"
+  },
+  {
+    "id": "Q-TIN-TS25-B20-D11-MC-19",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-chuyen-de-12f-web",
+    "isExamQuestion": true,
+    "topicName": "Chuyên đề 12F: Tạo trang web với HTML & CSS",
+    "chapterName": "Chủ đề 4: Tạo trang web với HTML & CSS (Tuần 12 – 20)",
+    "difficulty": "ThongHieu",
+    "content": "Cửa hàng nước uống Yadi muốn tạo một danh mục các loại nước uống để giới thiệu cho khánh hàng chọn lựa thông qua một trang web được viết bằng ngôn ngữ html. Yadi muốn tạo danh mục theo mẫu:\n1. Nước uống\n        o Sinh tố bơ\n        o Trà sữa\nEm hãy giúp Yadi chọn phương án viết mã HTLM đúng nhất trong các phương án cho dưới đây?",
+    "options": [
+      {
+        "id": "A",
+        "content": "<ol><li>Nước uống </li><ul><li>Sinh tố bơ</li><li>Trà sữa</li></ul></li></ol>"
+      },
+      {
+        "id": "B",
+        "content": "<ul><li>Nước uống </li><ul><li>Sinh tố bơ</li><li>Trà sữa</li></ul></li></ul>"
+      },
+      {
+        "id": "C",
+        "content": "<ol><li>Nước uống </li><ol><li>Sinh tố bơ</li><li>Trà sữa</li></ol></li></ol>"
+      },
+      {
+        "id": "D",
+        "content": "<ol><ul>Nước uống </ul><ol><li>Sinh tố bơ</li><li>Trà sữa</li></ol></li></ol>"
+      }
+    ],
+    "correctAnswer": "A",
+    "hints": {
+      "level1_concept": "Mẫu: mục ngoài đánh số '1.' nên dùng <ol>, các mục con đánh dấu 'o' nên dùng <ul> lồng trong.",
+      "level2_formula": "B dùng <ul> ngoài nên mất số thứ tự, C dùng <ol> trong nên mục con thành số thay vì dấu chấm, D lồng sai cấu trúc (ul trực tiếp trong ol, không qua li).",
+      "level3_steps": "Mục ngoài đánh số, mục con đánh dấu chấm thì dùng thẻ nào ở ngoài, thẻ nào ở trong?"
+    },
+    "explanation": "Đáp án do Muse xác định theo SGK (đề gốc không có bảng đáp án): A. Mẫu: mục ngoài đánh số '1.' nên dùng <ol>, các mục con đánh dấu 'o' nên dùng <ul> lồng trong; B dùng <ul> ngoài nên mất số thứ tự, C dùng <ol> trong nên mục con thành số thay vì dấu chấm, D lồng sai cấu trúc (ul trực tiếp trong ol, không qua li).",
+    "sourceDocTitle": "Bộ 20 đề thi thử TN THPT 2025 — Đề 11 — Phần I Câu 19"
+  },
+  {
+    "id": "Q-TIN-TS25-B20-D11-MC-20",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-chuyen-de-12f-web",
+    "isExamQuestion": true,
+    "topicName": "Chuyên đề 12F: Tạo trang web với HTML & CSS",
+    "chapterName": "Chủ đề 4: Tạo trang web với HTML & CSS (Tuần 12 – 20)",
+    "difficulty": "NhanBiet",
+    "content": "Thẻ HTML nào sau đây được dùng để đưa một hình ảnh vào trang web?",
+    "options": [
+      {
+        "id": "A",
+        "content": "<img>"
+      },
+      {
+        "id": "B",
+        "content": "<image>"
+      },
+      {
+        "id": "C",
+        "content": "<pic>"
+      },
+      {
+        "id": "D",
+        "content": "<picture>"
+      }
+    ],
+    "correctAnswer": "A",
+    "hints": {
+      "level1_concept": "<img> chèn hình ảnh vào trang web.",
+      "level2_formula": "<image>, <pic> không phải thẻ HTML.",
+      "level3_steps": "Thẻ nào chèn hình ảnh vào trang web?"
+    },
+    "explanation": "Đáp án do Muse xác định theo SGK (đề gốc không có bảng đáp án): A. <img> chèn hình ảnh vào trang web; <image>, <pic> không phải thẻ HTML; <picture> là phần tử chứa nguồn ảnh đáp ứng, không phải thẻ chèn ảnh cơ bản theo SGK.",
+    "sourceDocTitle": "Bộ 20 đề thi thử TN THPT 2025 — Đề 11 — Phần I Câu 20"
+  },
+  {
+    "id": "Q-TIN-TS25-B20-D11-MC-21",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-chuyen-de-12f-web",
+    "isExamQuestion": true,
+    "topicName": "Chuyên đề 12F: Tạo trang web với HTML & CSS",
+    "chapterName": "Chủ đề 4: Tạo trang web với HTML & CSS (Tuần 12 – 20)",
+    "difficulty": "NhanBiet",
+    "content": "Thẻ HTML nào sau đây được dùng để đưa một bộ phim có phần mở rộng là .MP4 vào trang web?",
+    "options": [
+      {
+        "id": "A",
+        "content": "<video>"
+      },
+      {
+        "id": "B",
+        "content": "<audio>"
+      },
+      {
+        "id": "C",
+        "content": "<img>"
+      },
+      {
+        "id": "D",
+        "content": "<iframe>"
+      }
+    ],
+    "correctAnswer": "A",
+    "hints": {
+      "level1_concept": "Tệp .MP4 là video nên dùng <video>.",
+      "level2_formula": "<audio> cho âm thanh, <img> cho ảnh, <iframe> nhúng trang/tài liệu khác.",
+      "level3_steps": "Tệp .MP4 là video thì dùng thẻ nào để đưa vào trang?"
+    },
+    "explanation": "Đáp án do Muse xác định theo SGK (đề gốc không có bảng đáp án): A. Tệp .MP4 là video nên dùng <video>; <audio> cho âm thanh, <img> cho ảnh, <iframe> nhúng trang/tài liệu khác.",
+    "sourceDocTitle": "Bộ 20 đề thi thử TN THPT 2025 — Đề 11 — Phần I Câu 21"
+  },
+  {
+    "id": "Q-TIN-TS25-B20-D11-MC-22",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-chuyen-de-12f-web",
+    "isExamQuestion": true,
+    "topicName": "Chuyên đề 12F: Tạo trang web với HTML & CSS",
+    "chapterName": "Chủ đề 4: Tạo trang web với HTML & CSS (Tuần 12 – 20)",
+    "difficulty": "NhanBiet",
+    "content": "Thuộc tính nào của thẻ img được dùng để hiển thị thông báo khi hình ảnh chèn vào trang web gặp lỗi trong quá trình hiển thị nội dung lên trình duyệt?",
+    "options": [
+      {
+        "id": "A",
+        "content": "alt"
+      },
+      {
+        "id": "B",
+        "content": "src"
+      },
+      {
+        "id": "C",
+        "content": "title"
+      },
+      {
+        "id": "D",
+        "content": "link"
+      }
+    ],
+    "correctAnswer": "A",
+    "hints": {
+      "level1_concept": "Thuộc tính alt của <img> chứa văn bản thay thế, hiển thị khi ảnh lỗi/không tải được.",
+      "level2_formula": "src chỉ đường dẫn ảnh, title là chú thích khi rê chuột, link không phải thuộc tính của img.",
+      "level3_steps": "Thuộc tính nào của <img> hiển thị văn bản thay thế khi ảnh lỗi?"
+    },
+    "explanation": "Đáp án do Muse xác định theo SGK (đề gốc không có bảng đáp án): A. Thuộc tính alt của <img> chứa văn bản thay thế, hiển thị khi ảnh lỗi/không tải được; src chỉ đường dẫn ảnh, title là chú thích khi rê chuột, link không phải thuộc tính của img.",
+    "sourceDocTitle": "Bộ 20 đề thi thử TN THPT 2025 — Đề 11 — Phần I Câu 22"
+  },
+  {
+    "id": "Q-TIN-TS25-B20-D11-MC-23",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-chuyen-de-12f-web",
+    "isExamQuestion": true,
+    "topicName": "Chuyên đề 12F: Tạo trang web với HTML & CSS",
+    "chapterName": "Chủ đề 4: Tạo trang web với HTML & CSS (Tuần 12 – 20)",
+    "difficulty": "ThongHieu",
+    "content": "Trong HTML để có thể chèn 1 hình ảnh có tên là “sachcanhdieu.png” vào một bảng có 1 dòng và 1 cột, ta sử dụng đoạn mã nào cho dưới đây là đúng cú pháp nhất?",
+    "options": [
+      {
+        "id": "A",
+        "content": "<table><tr><td><img src=\"sachcanhdieu.png\" width=\"200\" height=\"100\"></td></tr></table>"
+      },
+      {
+        "id": "B",
+        "content": "<table><<td><img src=\"sachcanhdieu.png\" width=\"200\" height=\"100\"></td></table>"
+      },
+      {
+        "id": "C",
+        "content": "<table><tr><td><img link=\"sachcanhdieu.png\" width=\"200\" height=\"100\"></td></tr></table>"
+      },
+      {
+        "id": "D",
+        "content": "<table><tr><td><img href=\"sachcanhdieu.png\" width=\"200\" height=\"100\"></td></tr></table>"
+      }
+    ],
+    "correctAnswer": "A",
+    "hints": {
+      "level1_concept": "Ảnh trong ô bảng: <table><tr><td><img src=\"...\" width height></td></tr></table>.",
+      "level2_formula": "B thiếu <tr> và thừa dấu '<', C dùng thuộc tính link= sai, D dùng href= sai (href không phải thuộc tính của img).",
+      "level3_steps": "Muốn chèn ảnh vào ô bảng thì <img> phải nằm trong những thẻ nào?"
+    },
+    "explanation": "Đáp án do Muse xác định theo SGK (đề gốc không có bảng đáp án): A. Ảnh trong ô bảng: <table><tr><td><img src=\"...\" width height></td></tr></table>; B thiếu <tr> và thừa dấu '<', C dùng thuộc tính link= sai, D dùng href= sai (href không phải thuộc tính của img).",
+    "sourceDocTitle": "Bộ 20 đề thi thử TN THPT 2025 — Đề 11 — Phần I Câu 23"
+  },
+  {
+    "id": "Q-TIN-TS25-B20-D11-MC-24",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-chuyen-de-12f-web",
+    "isExamQuestion": true,
+    "topicName": "Chuyên đề 12F: Tạo trang web với HTML & CSS",
+    "chapterName": "Chủ đề 4: Tạo trang web với HTML & CSS (Tuần 12 – 20)",
+    "difficulty": "ThongHieu",
+    "content": "Trong HTML để có thể chèn 1 trang web có tên là “danhsachkhongthutu.html” và trang đang thiết kế thì ta sử dụng đoạn mã nào sau đây là đúng cú pháp nhất?",
+    "options": [
+      {
+        "id": "A",
+        "content": "<iframe src=\"danhsachkhongthutu.html\" width=\"500\" height=\"200\"></iframe>"
+      },
+      {
+        "id": "B",
+        "content": "<iframe>src=\"danhsachkhongthutu.html\" width=\"500\" height=\"200\" </iframe>"
+      },
+      {
+        "id": "C",
+        "content": "<iframe href=\"danhsachkhongthutu.html\" width=\"500\" height=\"200\"></iframe>"
+      },
+      {
+        "id": "D",
+        "content": "<iframe>href=\"danhsachkhongthutu.html\" width=\"500\" height=\"200\" </iframe>"
+      }
+    ],
+    "correctAnswer": "A",
+    "hints": {
+      "level1_concept": "Nhúng trang web dùng <iframe> với thuộc tính src chỉ đường dẫn.",
+      "level2_formula": "B/D đặt thuộc tính ngoài thẻ (sau dấu >), C dùng href= thay vì src=.",
+      "level3_steps": "Muốn nhúng trang web khác thì dùng thẻ nào và thuộc tính nào chỉ đường dẫn?"
+    },
+    "explanation": "Đáp án do Muse xác định theo SGK (đề gốc không có bảng đáp án): A. Nhúng trang web dùng <iframe> với thuộc tính src chỉ đường dẫn; B/D đặt thuộc tính ngoài thẻ (sau dấu >), C dùng href= thay vì src=.",
+    "sourceDocTitle": "Bộ 20 đề thi thử TN THPT 2025 — Đề 11 — Phần I Câu 24"
+  },
+  {
+    "id": "Q-TIN-TS25-B20-D11-TF-06",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-chuyen-de-12f-web",
+    "isExamQuestion": true,
+    "topicName": "Chuyên đề 12F: Tạo trang web với HTML & CSS",
+    "chapterName": "Chủ đề 4: Tạo trang web với HTML & CSS (Tuần 12 – 20)",
+    "difficulty": "ThongHieu",
+    "type": "true_false",
+    "content": "Khi tạo 1 trang web bằng html, muốn tạo nội dung dạng danh sách có thứ tự và danh sách không có thứ tự ta dùng các thẻ ol và ul. Bằng kiến thức đã học, em hãy chọn mỗi phát biểu sau đây là đúng hay sai về việc sử dụng 2 thẻ ol và ul?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Ý a"
+      },
+      {
+        "id": "B",
+        "content": "Ý b"
+      },
+      {
+        "id": "C",
+        "content": "Ý c"
+      },
+      {
+        "id": "D",
+        "content": "Ý d"
+      }
+    ],
+    "correctAnswer": "A",
+    "tfItems": [
+      {
+        "id": "a",
+        "content": "Khi báo thuộc tính start = “3” của thẻ ol để cho danh sách được tạo ra bắt đầu bằng 3.",
+        "correctAnswer": true
+      },
+      {
+        "id": "b",
+        "content": "Khi khai báo thuộc tính start = “2” type = “A” dùng để xác định thứ tự các mục theo chữ cái viết hoa bắt đầu bằng chữ “B”.",
+        "correctAnswer": true
+      },
+      {
+        "id": "c",
+        "content": "Thứ tự trong danh sách luôn là số nguyên.",
+        "correctAnswer": false
+      },
+      {
+        "id": "d",
+        "content": "Khi khai báo thuộc tính start = “2” type = “A” của thẻ ol dùng để xác định thứ tự các mục theo chữ cái viết hoa bắt đầu bằng chữ “B”.",
+        "correctAnswer": true
+      }
+    ],
+    "hints": {
+      "level1_concept": "Thuộc tính start của <ol> đặt điểm bắt đầu của danh sách; type đặt kiểu đánh số (1, A, a, I, i).",
+      "level2_formula": "Với type=\"A\", start=\"2\" nghĩa là bắt đầu từ mục thứ hai của dãy chữ cái viết hoa, tức chữ “B”; thứ tự không chỉ là số nguyên.",
+      "level3_steps": "Với type=\"A\" và start=\"2\", danh sách bắt đầu bằng chữ cái nào, và thứ tự có nhất thiết là số nguyên không?"
+    },
+    "explanation": "Đáp án do Muse xác định theo SGK (đề gốc không có bảng đáp án): a) Đúng; b) Đúng; c) Sai; d) Đúng. a) Đúng: start=\"3\" đặt điểm bắt đầu của danh sách có thứ tự là 3 (3, 4, 5...). b) Đúng: type=\"A\" đánh thứ tự bằng chữ cái viết hoa, start=\"2\" nghĩa là bắt đầu từ mục thứ hai của dãy A, B, C... tức chữ 'B'. — MÂU THUẪN với key inline trong đề gốc (PDF trang 59) ghi ý b là Sai, trong khi ý d — cùng một phát biểu — được ghi là Đúng. c) Sai: thứ tự trong danh sách không chỉ là số nguyên; type có thể là 'A'/'a' (chữ cái) hoặc 'I'/'i' (số La Mã). d) Đúng: cùng phát biểu như ý b — type=\"A\", start=\"2\" bắt đầu bằng chữ 'B'. Key inline ghi d=Đúng, mâu thuẫn với key b=Sai của chính đề gốc. Lưu ý: key inline trong đề gốc tự mâu thuẫn — ý b và ý d là CÙNG MỘT phát biểu (start=\"2\" type=\"A\" → bắt đầu bằng chữ “B”), nhưng key ghi b=Sai, d=Đúng. Cả 2 lượt độc lập đều xác định theo ngữ nghĩa HTML là b=Đúng, d=Đúng (type=\"A\" đánh thứ tự bằng chữ cái viết hoa, start=\"2\" nghĩa là bắt đầu từ mục thứ hai của dãy A, B, C… tức chữ “B”), nên nhập với b=Đúng, d=Đúng.",
+    "sourceDocTitle": "Bộ 20 đề thi thử TN THPT 2025 — Đề 11 — Phần II Câu 6"
   }
 ];
