@@ -1,539 +1,2215 @@
 "use client";
-import { useEffect, useMemo, useState } from "react";
 
-interface Student { id: number; name: string; className: string; }
-interface Q { id: number; domain: number; odCode: string; stem: string; options: string[]; }
-interface Lesson { domain: number; title: string; subtitle: string; sections: { title: string; body: string[] }[]; }
-interface Topic { id: string; title: string; originalPrompt: string; hint: string; }
-interface WrongItem { q: number; odCode: string; stem: string; correctIndex: number; options: string[]; explanation: string; count: number; }
-interface AttemptRow { id: number; mode: string; score: number; total: number; createdAt: string; }
-interface Strategy { places: { name: string; url: string; role: string; doThis: string; dont: string }[]; phases: { step: string; title: string; goal: string; doneWhen: string }[]; domainTips: { domain: number; title: string; tips: string[] }[]; gmetrixChecklist: string[]; }
-interface Boot { students: Student[]; questions: Q[]; lessons: Lesson[]; workshopTopics: Topic[]; rubric: string[]; strategy: Strategy; driveFolderUrl: string; totalStudents: number; storageOk: boolean; storageError: string; storageBackend: string; }
-interface PlanTask { id: string; title: string; detail: string; cta: string; tab: "tracnghiem" | "baihoc" | "workshop" | "socausai"; mode?: string; lessonDomain?: number; done: boolean; doneLabel: string; }
-interface SmartPlan {
-  hasDiagnostic: boolean; diagnosticPct: number | null; totalAttempts: number; totalAnswered: number; totalCorrect: number;
-  avgPct: number | null; streak: number; weakestOd: { odCode: string; domain: number; mastery: number; correct: number; wrong: number } | null;
-  domainMastery: { domain: number; correct: number; wrong: number; mastery: number | null }[];
-  dueWrong: { q: number; odCode: string; stem: string; dueLabel: string; dueNow: boolean }[];
-  stillWrongCount: number; today: PlanTask[]; mockEligible: boolean; mockDone: boolean; mockLastPct: number | null;
-  badges: { id: string; label: string; earned: boolean; detail: string }[];
-}
+import React, { useState, useEffect, useMemo, useRef } from "react";
+import dynamic from "next/dynamic";
+import { Question, StudentAttempt, Subject, Topic, MockExam, ExamResult } from "@/types";
+import { INITIAL_QUESTIONS, INITIAL_SUBJECTS } from "@/data/sampleBank";
+import { Sidebar } from "@/components/Layout/Sidebar";
+import { BottomNav } from "@/components/Layout/BottomNav";
+import { Header } from "@/components/Layout/Header";
+import { FixedBottomBar } from "@/components/Layout/FixedBottomBar";
+import { QuestionCard } from "@/components/Practice/QuestionCard";
+import { StepHintPanel } from "@/components/Practice/StepHintPanel";
+import { SocraticTutorDrawer } from "@/components/Practice/SocraticTutorDrawer";
+import { StatsDashboard } from "@/components/Analytics/StatsDashboard";
+import { SubjectSwitchModal } from "@/components/Layout/SubjectSwitchModal";
+import { TheoryViewer } from "@/components/Theory/TheoryViewer";
+import { soundManager } from "@/lib/audioEffects";
+import { ttsManager } from "@/lib/ttsManager";
+import { buildQuestionSpeechText } from "@/lib/questionSpeech";
+import {
+  BookOpen,
+  ListOrdered,
+  CheckCheck,
+  PenLine,
+  Terminal,
+  Globe,
+  Database,
+  Shuffle,
+  RotateCcw,
+  Sparkles,
+  ShieldAlert,
+  ArrowRight,
+  Award,
+} from "lucide-react";
+import { useAuth } from "@/contexts/AuthContext";
+import { LoginModal } from "@/components/Auth/LoginModal";
+import { StudentLoginGate } from "@/components/Auth/StudentLoginGate";
+import { ExamResultModal } from "@/components/Exam/ExamResultModal";
+import { stripExamForStudent } from "@/lib/examStrip";
 
-type Tab = "lotrinh" | "baihoc" | "tracnghiem" | "workshop" | "socausai";
-
-const LETTERS = ["A", "B", "C", "D", "E", "F"];
-const DOMAIN_NAME: Record<number, string> = { 1: "Lĩnh vực 1", 2: "Lĩnh vực 2", 3: "Lĩnh vực 3", 4: "Lĩnh vực 4" };
-const TAB_ICON: Record<Tab, string> = { lotrinh: "★", baihoc: "▤", tracnghiem: "✓", workshop: "✎", socausai: "↺" };
-const TAB_LABEL: Record<Tab, string> = { lotrinh: "Lộ trình", baihoc: "Bài học", tracnghiem: "Trắc nghiệm", workshop: "Workshop", socausai: "Sổ câu sai" };
-
-function Ring({ pct, size = 92 }: { pct: number; size?: number }) {
-  const r = 38;
-  const c = 2 * Math.PI * r;
-  const off = c * (1 - Math.max(0, Math.min(100, pct)) / 100);
+// M21 (06/12/2026): tách bundle — các component nặng chỉ hiện theo điều kiện
+// (IDE, drawer IDE, màn thi) được tải lười bằng next/dynamic, KHÔNG nằm trong
+// chunk trang chủ nữa. Tất cả đều dùng browser API (localStorage/window) nên
+// ssr: false; mỗi cái có fallback "Đang tải…" để không trắng màn hình.
+function LazyLoading({ label }: { label: string }) {
   return (
-    <svg className="ring" width={size} height={size} viewBox="0 0 92 92" role="img" aria-label={`Tiến độ ${pct}%`}>
-      <circle cx="46" cy="46" r={r} fill="none" stroke="#e2e8f0" strokeWidth="9" />
-      <circle cx="46" cy="46" r={r} fill="none" stroke="#ee0033" strokeWidth="9" strokeLinecap="round" strokeDasharray={c} strokeDashoffset={off} transform="rotate(-90 46 46)" />
-      <text x="46" y="51" textAnchor="middle">{pct}%</text>
-    </svg>
+    <div className="flex min-h-[40vh] items-center justify-center py-16">
+      <div className="animate-pulse text-sm font-semibold text-slate-500">{label}</div>
+    </div>
   );
 }
 
-function gradeOf(className: string): number {
-  const m = /^\s*(\d+)/.exec(className || "");
-  return m ? parseInt(m[1], 10) : 99;
+function LazyExamLoading() {
+  return (
+    <div className="flex min-h-screen items-center justify-center bg-[#e6ecf5]">
+      <div className="animate-pulse text-sm font-semibold text-slate-500">Đang tải bài thi…</div>
+    </div>
+  );
 }
 
-export default function Home() {
-  const [boot, setBoot] = useState<Boot | null>(null);
-  const [err, setErr] = useState("");
-  const [studentId, setStudentId] = useState<number | null>(null);
-  const [tab, setTab] = useState<Tab>("lotrinh");
-  const [lessonOpen, setLessonOpen] = useState<number | null>(1);
-  const [plan, setPlan] = useState<SmartPlan | null>(null);
+function LazyDrawerLoading({ label }: { label: string }) {
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40">
+      <div className="rounded-lg bg-white px-4 py-3 text-sm font-semibold text-slate-600 shadow-lg">
+        {label}
+      </div>
+    </div>
+  );
+}
 
-  // Quiz state
-  const [mode, setMode] = useState("chan-doan");
-  const [quizQs, setQuizQs] = useState<Q[]>([]);
-  const [qi, setQi] = useState(0);
-  const [chosen, setChosen] = useState<number | null>(null);
-  const [answers, setAnswers] = useState<{ q: number; chosen: number }[]>([]);
-  const [result, setResult] = useState<{ score: number; total: number; wrong: WrongItem[] } | null>(null);
-  const [submitting, setSubmitting] = useState(false);
-  const [saveErr, setSaveErr] = useState("");
+const PythonIde = dynamic(
+  () => import("@/components/PythonIde/PythonIde").then((m) => m.PythonIde),
+  { ssr: false, loading: () => <LazyLoading label="Đang tải Python IDE…" /> }
+);
+const PythonIdeDrawer = dynamic(
+  () => import("@/components/PythonIde/PythonIdeDrawer").then((m) => m.PythonIdeDrawer),
+  { ssr: false, loading: () => <LazyDrawerLoading label="Đang tải Python IDE…" /> }
+);
+const HtmlCssIde = dynamic(
+  () => import("@/components/HtmlCssIde/HtmlCssIde").then((m) => m.HtmlCssIde),
+  { ssr: false, loading: () => <LazyLoading label="Đang tải Web IDE…" /> }
+);
+const HtmlCssIdeDrawer = dynamic(
+  () => import("@/components/HtmlCssIde/HtmlCssIdeDrawer").then((m) => m.HtmlCssIdeDrawer),
+  { ssr: false, loading: () => <LazyDrawerLoading label="Đang tải Web IDE…" /> }
+);
+const SqlIde = dynamic(
+  () => import("@/components/SqlStudio/SqlIde").then((m) => m.SqlIde),
+  { ssr: false, loading: () => <LazyLoading label="Đang tải SQL Studio…" /> }
+);
+const SqlIdeDrawer = dynamic(
+  () => import("@/components/SqlStudio/SqlIdeDrawer").then((m) => m.SqlIdeDrawer),
+  { ssr: false, loading: () => <LazyDrawerLoading label="Đang tải SQL Studio…" /> }
+);
+const MockExamView = dynamic(
+  () => import("@/components/Exam/MockExamView").then((m) => m.MockExamView),
+  { ssr: false, loading: () => <LazyExamLoading /> }
+);
+import { QuestionPalette } from "@/components/Practice/QuestionPalette";
+import { WeeklyGoalCard } from "@/components/Practice/WeeklyGoalCard";
+import { StageCompletionModal } from "@/components/Practice/StageCompletionModal";
+import { generateMockExamForSubject } from "@/lib/matrixExamGenerator";
+import { checkShortAnswer } from "@/data/mockExamGenerator";
+import { shuffleTopicQuestions } from "@/lib/questionShuffler";
+import { filterSubjectsForStudent } from "@/lib/studentVisibleSubjects";
+import {
+  enqueueAttempts,
+  subscribeSyncQueue,
+  getSyncQueueState,
+  type SyncQueueStatus,
+} from "@/lib/attemptSyncQueue";
+import { ExamDefinition, ExamSubmission } from "@/types/examManagement";
+const StrictExamRunner = dynamic(
+  () => import("@/components/Exam/StrictExamRunner").then((m) => m.StrictExamRunner),
+  { ssr: false, loading: () => <LazyExamLoading /> }
+);
 
-  // Workshop state
-  const [topicId, setTopicId] = useState("");
-  const [round1, setRound1] = useState("");
-  const [round2, setRound2] = useState("");
-  const [improvement, setImprovement] = useState("");
-  const [risk, setRisk] = useState("");
-  const [rubric, setRubric] = useState<boolean[]>([]);
-  const [wsMsg, setWsMsg] = useState("");
+export default function AppHome() {
+  const { user, isLoggedIn, isAuthLoading, isAdmin } = useAuth();
 
-  // Wrong book
-  const [wrong, setWrong] = useState<WrongItem[]>([]);
-  const [attempts, setAttempts] = useState<AttemptRow[]>([]);
+  // 1. Data States
+  const [subjects, setSubjects] = useState<Subject[]>(INITIAL_SUBJECTS);
+  const [questions, setQuestions] = useState<Question[]>(INITIAL_QUESTIONS);
+  const [attempts, setAttempts] = useState<StudentAttempt[]>([]);
+
+  // M8 (06/12/2026): cây bài học HS thấy — ẩn môn/chủ đề mẫu hoặc chưa có
+  // câu hỏi thật (đếm từ bank); admin/giáo viên vẫn thấy toàn bộ để kiểm tra.
+  const visibleSubjects = useMemo(
+    () => (isAdmin ? subjects : filterSubjectsForStudent(subjects, questions)),
+    [subjects, questions, isAdmin]
+  );
+
+  // Trạng thái đồng bộ bài làm lên máy chủ (hàng đợi có retry, xem attemptSyncQueue.ts)
+  const [syncQueue, setSyncQueue] = useState<{ pending: number; status: SyncQueueStatus }>(
+    () => getSyncQueueState()
+  );
 
   useEffect(() => {
-    fetch("/api/bootstrap").then((r) => r.json()).then((b: Boot) => {
-      setBoot(b);
-      const saved = localStorage.getItem("aob-student");
-      if (saved) setStudentId(Number(saved));
-      setRubric(b.rubric.map(() => false));
-      if (b.workshopTopics[0]) setTopicId(b.workshopTopics[0].id);
-    }).catch(() => setErr("Không tải được dữ liệu. Kiểm tra mạng rồi tải lại trang."));
+    const unsubscribe = subscribeSyncQueue(setSyncQueue);
+    return unsubscribe;
   }, []);
 
-  const student = useMemo(() => boot?.students.find((s) => s.id === studentId) || null, [boot, studentId]);
-
-  async function loadWrong(id: number) {
-    const r = await fetch(`/api/attempt?studentId=${id}`).then((x) => x.json()).catch(() => null);
-    if (r) { setWrong(r.wrong || []); setAttempts(r.attempts || []); }
-  }
-  async function loadPlan(id: number) {
-    const r = await fetch(`/api/plan?studentId=${id}`).then((x) => x.json()).catch(() => null);
-    if (r && !r.error) setPlan(r);
-  }
-  useEffect(() => { if (studentId) { loadWrong(studentId); loadPlan(studentId); } }, [studentId]);
-
-  function login(id: number) { setStudentId(id); localStorage.setItem("aob-student", String(id)); }
-
-  function pickPool(m: string): Q[] {
-    if (!boot) return [];
-    let pool = [...boot.questions];
-    if (m === "chan-doan") pool = pool.slice(0, 15);
-    else if (m === "all" || m === "mock") pool = pool;
-    else if (m.startsWith("domain-")) pool = pool.filter((q) => q.domain === Number(m.split("-")[1]));
-    else if (m === "on-tap-yeu") {
-      const od = plan?.weakestOd?.odCode;
-      let p = od ? pool.filter((q) => q.odCode === od) : [];
-      if (p.length < 5 && plan?.weakestOd) p = [...p, ...pool.filter((q) => q.domain === plan.weakestOd!.domain && q.odCode !== od)];
-      pool = p.slice(0, 5);
-      if (pool.length === 0) pool = [...boot.questions].slice(0, 5);
-    } else if (m === "sai") {
-      const wrongIds = new Set(wrong.map((w) => w.q));
-      pool = pool.filter((q) => wrongIds.has(q.id));
+  // 2. Navigation States
+  const [selectedSubjectId, setSelectedSubjectId] = useState<string>("tin-hoc-12");
+  const [selectedTopicId, setSelectedTopicId] = useState<string>(
+    INITIAL_SUBJECTS[0].topics[0].id
+  );
+  const [activeTab, setActiveTab] = useState<"practice" | "analytics" | "theory" | "ide" | "web-ide" | "sql-ide">("practice");
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+  // Sidebar thu gọn thành thanh icon (nhớ theo máy, chỉ áp dụng trên máy tính)
+  const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(() => {
+    try {
+      return localStorage.getItem("sino_sidebar_collapsed") === "1";
+    } catch {
+      return false;
     }
-    for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
-    return pool;
+  });
+  const toggleSidebarCollapsed = () => {
+    setIsSidebarCollapsed((prev) => {
+      try {
+        localStorage.setItem("sino_sidebar_collapsed", prev ? "0" : "1");
+      } catch {
+        // Bỏ qua lỗi ghi localStorage
+      }
+      return !prev;
+    });
+  };
+  const [ideCodeToRun, setIdeCodeToRun] = useState<string | undefined>(undefined);
+  const [isIdeDrawerOpen, setIsIdeDrawerOpen] = useState(false);
+  const [ideDrawerCode, setIdeDrawerCode] = useState<string | undefined>(undefined);
+  const [ideDrawerStdin, setIdeDrawerStdin] = useState<string | undefined>(undefined);
+  const [ideDrawerTitle, setIdeDrawerTitle] = useState<string | undefined>(undefined);
+  const [ideDrawerTargetAnswer, setIdeDrawerTargetAnswer] = useState<string | undefined>(undefined);
+  const [ideDrawerQuestionNumber, setIdeDrawerQuestionNumber] = useState<number | string | undefined>(undefined);
+
+  // Web IDE (HTML & CSS) States
+  const [webIdeCodeToRun, setWebIdeCodeToRun] = useState<{ html?: string; css?: string } | undefined>(undefined);
+  const [isWebIdeDrawerOpen, setIsWebIdeDrawerOpen] = useState(false);
+  const [webIdeDrawerHtml, setWebIdeDrawerHtml] = useState<string | undefined>(undefined);
+  const [webIdeDrawerCss, setWebIdeDrawerCss] = useState<string | undefined>(undefined);
+  const [webIdeDrawerTitle, setWebIdeDrawerTitle] = useState<string | undefined>(undefined);
+  const [webIdeDrawerTargetAnswer, setWebIdeDrawerTargetAnswer] = useState<string | undefined>(undefined);
+  const [webIdeDrawerQuestionNumber, setWebIdeDrawerQuestionNumber] = useState<number | string | undefined>(undefined);
+
+  // SQL Studio (CSDL & Truy vấn SQL) States
+  const [sqlCodeToRun, setSqlCodeToRun] = useState<string | undefined>(undefined);
+  const [sqlDatasetIdToRun, setSqlDatasetIdToRun] = useState<string | undefined>(undefined);
+  const [isSqlDrawerOpen, setIsSqlDrawerOpen] = useState(false);
+  const [sqlDrawerQuery, setSqlDrawerQuery] = useState<string | undefined>(undefined);
+  const [sqlDrawerDatasetId, setSqlDrawerDatasetId] = useState<string | undefined>(undefined);
+  const [sqlDrawerTitle, setSqlDrawerTitle] = useState<string | undefined>(undefined);
+  const [sqlDrawerTargetQuestionId, setSqlDrawerTargetQuestionId] = useState<string | undefined>(undefined);
+
+  // Mặc định mở sidebar trên màn hình máy tính (>= 768px)
+  useEffect(() => {
+    if (typeof window !== "undefined" && window.innerWidth >= 768) {
+      setIsSidebarOpen(true);
+    }
+  }, []);
+  const [isSubjectModalOpen, setIsSubjectModalOpen] = useState(false);
+
+  // 3. Question Practice States
+  const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
+  const [selectedOption, setSelectedOption] = useState<"A" | "B" | "C" | "D" | null>(
+    null
+  );
+  const [selectedTF, setSelectedTF] = useState<Record<string, boolean | null>>({});
+  const [shortAnswerInput, setShortAnswerInput] = useState<string>("");
+  const [hasAnswered, setHasAnswered] = useState(false);
+  const [hintLevel, setHintLevel] = useState(0);
+  const [isHintOpen, setIsHintOpen] = useState(false);
+  const [isSocraticOpen, setIsSocraticOpen] = useState(false);
+  const [questionStartTime, setQuestionStartTime] = useState<number>(Date.now());
+  const [activeQuestionFormat, setActiveQuestionFormat] = useState<"all" | "mc" | "tf" | "sa">("mc");
+
+  // Tab nguồn câu hỏi trong topic: "Luyện tập" (câu ôn tập cũ) | "Thử sức" (chỉ câu đề thi thật)
+  const [activePracticeSource, setActivePracticeSource] = useState<"practice" | "exam">("practice");
+
+  // Nguồn muốn mở khi chọn topic từ dòng con "Thử sức" trong sidebar — effect đổi
+  // chủ đề sẽ dùng giá trị này thay vì mặc định về "practice" (xem useEffect bên dưới).
+  const pendingPracticeSourceRef = useRef<"practice" | "exam" | null>(null);
+
+  // Đảo ngẫu nhiên câu hỏi & đáp án (Tránh học thuộc lòng theo vị trí)
+  const [isShuffleEnabled, setIsShuffleEnabled] = useState<boolean>(true);
+  const [shuffleSeed, setShuffleSeed] = useState<number>(0);
+  const [sessionAnswers, setSessionAnswers] = useState<
+    Record<
+      string,
+      {
+        answered: boolean;
+        isCorrect: boolean;
+        selectedOption?: "A" | "B" | "C" | "D" | null;
+        selectedTF?: Record<string, boolean>;
+        shortAnswer?: string;
+      }
+    >
+  >({});
+  const [shuffleToastMessage, setShuffleToastMessage] = useState<string | null>(null);
+
+  // 4. Mock Exam (Thi thử 50 phút chuẩn Bộ GD&ĐT) States
+  const [activeMockExam, setActiveMockExam] = useState<MockExam | null>(null);
+  const [examResult, setExamResult] = useState<ExamResult | null>(null);
+  const [isExamResultModalOpen, setIsExamResultModalOpen] = useState(false);
+  const [reviewModeResult, setReviewModeResult] = useState<ExamResult | null>(null);
+
+  // 5. Formal Teacher-Published Proctored Exams (Khảo thí & Kiểm tra trực tuyến)
+  const [activeStrictExam, setActiveStrictExam] = useState<ExamDefinition | null>(null);
+  const [strictExamResult, setStrictExamResult] = useState<ExamSubmission | null>(null);
+  const [isStrictResultModalOpen, setIsStrictResultModalOpen] = useState(false);
+  const [publishedExams, setPublishedExams] = useState<ExamDefinition[]>([]);
+
+  // 6. Gamification & Bite-Sized Stage States
+  const [comboStreak, setComboStreak] = useState<number>(0);
+  const [maxComboInSession, setMaxComboInSession] = useState<number>(0);
+  const [practiceFilterMode, setPracticeFilterMode] = useState<"all" | "quick10" | "mistakes">("all");
+  const [stageModalInfo, setStageModalInfo] = useState<{
+    isOpen: boolean;
+    stageIndex: number;
+    stageName: string;
+    totalQuestions: number;
+    correctCount: number;
+    maxCombo: number;
+    hasNextStage: boolean;
+    nextStageStartIndex: number;
+    stageStartIndex: number;
+  } | null>(null);
+
+  // Nạp danh sách đề thi chính thức do Giáo viên xuất bản từ Server và Local
+  useEffect(() => {
+    let isMounted = true;
+
+    const loadPublishedExams = async () => {
+      try {
+        const res = await fetch("/api/exams?published=true");
+        if (res.ok) {
+          const data = await res.json();
+          if (data.success && Array.isArray(data.exams)) {
+            const filtered = data.exams.filter(
+              (ex: ExamDefinition) =>
+                ex.status === "published" &&
+                (ex.targetClasses.includes("all") || (!!user?.className && ex.targetClasses.includes(user.className)) || !user?.className)
+            );
+            if (isMounted) setPublishedExams(filtered);
+            return;
+          }
+        }
+      } catch (err) {
+        console.warn("Lỗi tải đề thi từ máy chủ, chuyển sang kiểm tra bộ nhớ đệm:", err);
+      }
+
+      // Dự phòng từ localStorage nếu offline.
+      // Việc (19): bản dự phòng này là đề ĐẦY ĐỦ do admin lưu (kèm đáp án
+      // + mật khẩu) nên phải lược như server lược trước khi đưa cho HS —
+      // nếu không, mất mạng là HS lại thấy đáp án. Gán mã đề bằng cùng
+      // công thức băm server dùng (stripExamForStudent).
+      try {
+        const raw = localStorage.getItem("thpt_admin_exams");
+        if (raw) {
+          const list: ExamDefinition[] = JSON.parse(raw);
+          const filtered = list.filter(
+            (ex) =>
+              ex.status === "published" &&
+              (ex.targetClasses.includes("all") || (!!user?.className && ex.targetClasses.includes(user.className)) || !user?.className)
+          );
+          const studentId = user?.id || user?.username || "hs-01";
+          if (isMounted) setPublishedExams(filtered.map((ex) => stripExamForStudent(ex, studentId)));
+        }
+      } catch {
+        // Ignored
+      }
+    };
+
+    loadPublishedExams();
+    const interval = setInterval(loadPublishedExams, 6000);
+    return () => {
+      isMounted = false;
+      clearInterval(interval);
+    };
+  }, [user]);
+
+  // Khôi phục bài thi đang làm dở nếu học sinh tải lại trang giữa giờ thi
+  // (MockExamView / StrictExamRunner đã lưu deadline + đáp án vào localStorage).
+  useEffect(() => {
+    if (activeMockExam || activeStrictExam) return;
+    try {
+      const rawMock = localStorage.getItem("thpt_mock_exam_active");
+      if (rawMock) {
+        const savedExam: MockExam = JSON.parse(rawMock);
+        const dl = JSON.parse(
+          localStorage.getItem(`thpt_mock_exam_deadline_${savedExam.id}`) || "null"
+        );
+        if (dl && dl.deadline > Date.now()) {
+          setActiveMockExam(savedExam);
+        } else {
+          localStorage.removeItem("thpt_mock_exam_active");
+          localStorage.removeItem(`thpt_mock_exam_deadline_${savedExam.id}`);
+          localStorage.removeItem(`thpt_mock_exam_answers_${savedExam.id}`);
+          localStorage.removeItem(`thpt_mock_exam_tabswitches_${savedExam.id}`);
+        }
+      }
+    } catch { /* ignore */ }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  useEffect(() => {
+    if (activeStrictExam || publishedExams.length === 0) return;
+    try {
+      const raw = localStorage.getItem("thpt_strict_exam_active");
+      if (!raw) return;
+      const { examId } = JSON.parse(raw);
+      const exam = publishedExams.find((e) => e.id === examId);
+      if (exam) setActiveStrictExam(exam);
+      else localStorage.removeItem("thpt_strict_exam_active");
+    } catch { /* ignore */ }
+  }, [publishedExams, activeStrictExam]);
+
+  const handleStartMockExam = () => {
+    soundManager.playClick();
+    const subjectName =
+      subjects.find((s) => s.id === selectedSubjectId)?.name || "Tin học";
+    const { exam: newExam, warnings } = generateMockExamForSubject(
+      questions,
+      selectedSubjectId,
+      subjectName,
+      `Đề thi thử Tốt nghiệp THPT 2027 - Môn ${subjectName} (${new Date().toLocaleDateString("vi-VN")})`
+    );
+    if (warnings.length > 0) console.warn("[Thi thử]", warnings);
+    setActiveMockExam(newExam);
+    setReviewModeResult(null);
+    setExamResult(null);
+    setIsExamResultModalOpen(false);
+  };
+
+  const handleFinishMockExam = (result: ExamResult) => {
+    setExamResult(result);
+    setIsExamResultModalOpen(true);
+    // Lưu lịch sử thi thử
+    try {
+      const savedExams = localStorage.getItem("thpt_mock_exam_results");
+      const list = savedExams ? JSON.parse(savedExams) : [];
+      list.unshift(result);
+      localStorage.setItem("thpt_mock_exam_results", JSON.stringify(list.slice(0, 50)));
+    } catch {
+      // Ignored
+    }
+
+    // M11: lưu bài thi thử lên máy chủ để giáo viên xem được số lần rời màn
+    // hình (trước đây chỉ lưu localStorage trên máy học sinh nên admin không
+    // bao giờ thấy). Thi thử tự luyện: KHÔNG trừ điểm, KHÔNG đình chỉ —
+    // chỉ ghi nhận số lần rời màn hình vào bài nộp, giống bài thi nghiêm ngặt
+    // (isDisqualified: false, isAutoSubmitted: false). Admin xem ở
+    // ExamManagementView (poll /api/exams/submissions 3 giây/lần, cột
+    // tabSwitchCount). Lưu ý: examId thi thử là id duy nhất theo lần làm
+    // ("exam-<ts>-...") nên bài này chỉ hiện trong danh sách "tất cả bài nộp",
+    // không gắn vào một kỳ thi đã phát hành nào.
+    const submission: ExamSubmission = {
+      id: `sub-mock-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+      examId: result.examId,
+      examTitle: result.examTitle,
+      examKind: "mock",
+      candidateNumber: user?.id || user?.username || "hs-01",
+      studentId: user?.id || user?.username || "hs-01",
+      studentName: result.studentName,
+      className: result.className || user?.className || "",
+      startTime: result.startTime,
+      submitTime: result.endTime,
+      timeSpentSeconds: result.timeSpentSeconds,
+      tabSwitchCount: result.tabSwitchCount,
+      violations: [],
+      isDisqualified: false,
+      isAutoSubmitted: false,
+      mcScore: result.mcScore,
+      tfScore: result.tfScore,
+      saScore: result.saScore,
+      totalScore: result.totalScore,
+      totalCorrectMc: result.totalCorrectMc,
+      totalCorrectTfStatements: result.totalCorrectTfStatements,
+      totalCorrectSa: result.totalCorrectSa,
+      details: result.details,
+    };
+    try {
+      const raw =
+        localStorage.getItem("thpt_exam_submissions") ||
+        localStorage.getItem("thpt_admin_exam_submissions");
+      const list = raw ? JSON.parse(raw) : [];
+      list.unshift(submission);
+      localStorage.setItem("thpt_exam_submissions", JSON.stringify(list));
+      localStorage.setItem("thpt_admin_exam_submissions", JSON.stringify(list));
+    } catch {
+      // Ignored
+    }
+    fetch("/api/exams/submissions", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(submission),
+    })
+      .then(async (res) => {
+        // Việc (18): điểm server chấm lại mới là chuẩn. Nếu lệch với điểm
+        // client đã hiện, đổi sang điểm server (kèm log warn để theo dõi).
+        try {
+          const data = await res.json();
+          if (
+            data?.success &&
+            typeof data.totalScore === "number" &&
+            Math.abs(data.totalScore - result.totalScore) > 0.001
+          ) {
+            console.warn(
+              `[Thi thử] Điểm server (${data.totalScore}) lệch điểm máy (${result.totalScore}) — hiện điểm server.`
+            );
+            setExamResult({
+              ...result,
+              mcScore: typeof data.mcScore === "number" ? data.mcScore : result.mcScore,
+              tfScore: typeof data.tfScore === "number" ? data.tfScore : result.tfScore,
+              saScore: typeof data.saScore === "number" ? data.saScore : result.saScore,
+              totalScore: data.totalScore,
+              totalCorrectMc:
+                typeof data.totalCorrectMc === "number"
+                  ? data.totalCorrectMc
+                  : result.totalCorrectMc,
+              totalCorrectTfStatements:
+                typeof data.totalCorrectTfStatements === "number"
+                  ? data.totalCorrectTfStatements
+                  : result.totalCorrectTfStatements,
+              totalCorrectSa:
+                typeof data.totalCorrectSa === "number"
+                  ? data.totalCorrectSa
+                  : result.totalCorrectSa,
+            });
+          }
+        } catch {
+          // Bỏ qua: giữ điểm client đã hiện.
+        }
+      })
+      .catch((err) => console.error("Lỗi gửi bài thi thử lên máy chủ:", err));
+  };
+
+  const handleReviewExam = () => {
+    setReviewModeResult(examResult);
+    setIsExamResultModalOpen(false);
+  };
+
+  const handleRetakeExam = () => {
+    setIsExamResultModalOpen(false);
+    handleStartMockExam();
+  };
+
+  const handleExitExam = () => {
+    setActiveMockExam(null);
+    setReviewModeResult(null);
+    setIsExamResultModalOpen(false);
+  };
+
+  const isPracticeQuestionAnswered = (idx: number) => {
+    const q = activePracticeQuestions[idx];
+    if (!q) return false;
+    return Boolean(sessionAnswers[q.id]?.answered);
+  };
+
+  const isPracticeQuestionCorrect = (idx: number): boolean | null => {
+    const q = activePracticeQuestions[idx];
+    if (!q) return null;
+    const sessionItem = sessionAnswers[q.id];
+    if (!sessionItem || !sessionItem.answered) return null;
+    return sessionItem.isCorrect;
+  };
+
+  // Nạp lịch sử và dữ liệu đã đồng bộ từ localStorage với cơ chế kiểm soát phiên bản chuẩn KH GD1
+  useEffect(() => {
+    try {
+      const STRUCTURE_VERSION = "2026_GD3_W12_W20_SYNC";
+      const currentVer = localStorage.getItem("thpt_structure_version");
+
+      if (currentVer !== STRUCTURE_VERSION) {
+        // Tự động dọn sạch cache cũ chứa các câu hỏi bị lỗi bóc tách để nạp ngân hàng câu hỏi chuẩn xác 100%
+        localStorage.removeItem("thpt_custom_subjects");
+        localStorage.removeItem("thpt_custom_questions");
+        localStorage.setItem("thpt_structure_version", STRUCTURE_VERSION);
+        setSubjects(INITIAL_SUBJECTS);
+        setQuestions(INITIAL_QUESTIONS);
+      } else {
+        const savedSubjects = localStorage.getItem("thpt_custom_subjects");
+        if (savedSubjects) {
+          const parsedS = JSON.parse(savedSubjects);
+          if (Array.isArray(parsedS) && parsedS.length > 0) {
+            // Chỉ cập nhật số lượng câu hỏi nếu có file mới từ Drive, KHÔNG BAO GIỜ append các topic lạ/cũ
+            const merged = INITIAL_SUBJECTS.map((initSubj) => {
+              const found = parsedS.find((s: any) => s.id === initSubj.id);
+              if (found && found.topics && found.topics.length > 0) {
+                const updatedTopics = initSubj.topics.map((initTop) => {
+                  const foundTop = found.topics.find((t: any) => t.id === initTop.id);
+                  if (foundTop && (foundTop.totalQuestions || 0) > initTop.totalQuestions) {
+                    return { ...initTop, totalQuestions: foundTop.totalQuestions };
+                  }
+                  return initTop;
+                });
+                return { ...initSubj, topics: updatedTopics };
+              }
+              return initSubj;
+            });
+            setSubjects(merged);
+          }
+        }
+      }
+
+      // Nạp lịch sử làm bài và tự động map các topicId cũ nếu có
+      const savedAttempts = localStorage.getItem("thpt_attempts");
+      if (savedAttempts) {
+        const parsedAttempts = JSON.parse(savedAttempts);
+        if (Array.isArray(parsedAttempts)) {
+          const normalizedAttempts = parsedAttempts.map((att: any) => {
+            if (att.topicId === "tin-ai-dung-sai") return { ...att, topicId: "tin-ai-tri-tue-nhan-tao" };
+            if (att.topicId === "tin-python-dung-sai") return { ...att, topicId: "tin-lap-trinh-python" };
+            if (att.topicId === "tin-mang-dung-sai" || att.topicId === "tin-thiet-bi-giao-thuc-mang") {
+              return { ...att, topicId: "tin-cd3-thiet-bi-mang" };
+            }
+            return att;
+          });
+          setAttempts(normalizedAttempts);
+        }
+      }
+
+      // Nạp câu hỏi tùy chỉnh (loại trừ ID trùng và map ID chuẩn)
+      const savedQuestions = localStorage.getItem("thpt_custom_questions");
+      if (savedQuestions) {
+        const parsedQ = JSON.parse(savedQuestions);
+        if (Array.isArray(parsedQ) && parsedQ.length > 0) {
+          const initIds = new Set(INITIAL_QUESTIONS.map((q) => q.id));
+          const normalizedQ = parsedQ.map((q: any) => {
+            if (q.topicId === "tin-ai-dung-sai") return { ...q, topicId: "tin-ai-tri-tue-nhan-tao" };
+            if (q.topicId === "tin-python-dung-sai") return { ...q, topicId: "tin-lap-trinh-python" };
+            if (q.topicId === "tin-mang-dung-sai" || q.topicId === "tin-thiet-bi-giao-thuc-mang") {
+              return { ...q, topicId: "tin-cd3-thiet-bi-mang" };
+            }
+            return q;
+          }).filter((q: any) => !initIds.has(q.id));
+
+          setQuestions([...INITIAL_QUESTIONS, ...normalizedQ]);
+          localStorage.setItem("thpt_custom_questions", JSON.stringify(normalizedQ));
+        }
+      }
+    } catch {
+      // Ignored
+    }
+  }, []);
+
+  // Tự động đồng bộ các lượt làm bài từ localStorage lên máy chủ khi học sinh đăng nhập
+  useEffect(() => {
+    if (!user) return;
+    try {
+      const raw = localStorage.getItem("thpt_attempts");
+      if (!raw) return;
+      const localAttempts: StudentAttempt[] = JSON.parse(raw);
+      if (Array.isArray(localAttempts) && localAttempts.length > 0) {
+        const enriched = localAttempts.map((att) => ({
+          ...att,
+          studentId: att.studentId || user.id || user.username,
+          studentName: att.studentName || user.fullName,
+          className: att.className || user.className,
+        }));
+        localStorage.setItem("thpt_attempts", JSON.stringify(enriched));
+        setAttempts(enriched);
+
+        // Gửi qua hàng đợi có retry: rớt mạng thì giữ lại gửi sau, không mất bài
+        enqueueAttempts(enriched);
+      }
+    } catch {
+      // Ignored
+    }
+  }, [user]);
+
+  // Thông tin tiêu đề hiển thị trên Header và trạng thái Lý thuyết
+  const currentSubject = subjects.find((s) => s.id === selectedSubjectId);
+  const currentTopic = currentSubject?.topics.find((t) => t.id === selectedTopicId);
+  const currentHasTheory = Boolean(
+    currentTopic?.hasTheory ||
+    selectedTopicId === "tin-ai-tri-tue-nhan-tao" ||
+    selectedTopicId === "tin-lap-trinh-python" ||
+    selectedTopicId === "tin-cd3-thiet-bi-mang" ||
+    selectedTopicId === "tin-thiet-bi-giao-thuc-mang"
+  );
+  const isPythonTopic = Boolean(
+    selectedTopicId === "tin-lap-trinh-python" ||
+    selectedTopicId === "tin-python-dung-sai" ||
+    currentTopic?.name?.toLowerCase().includes("python")
+  );
+  const isWebTopic = Boolean(
+    selectedTopicId === "tin-chuyen-de-12f-web" ||
+    selectedTopicId === "tin-12f" ||
+    selectedTopicId === "tin-chuyen-de-12e-web" ||
+    selectedTopicId === "tin-12e" ||
+    selectedTopicId === "tin-tao-trang-web-html-css" ||
+    currentTopic?.name?.toLowerCase().includes("html") ||
+    currentTopic?.name?.toLowerCase().includes("trang web")
+  );
+  const isSqlTopic = Boolean(
+    selectedTopicId === "tin-co-so-du-lieu-sql" ||
+    selectedTopicId === "tin-chuyen-de-11f" ||
+    selectedTopicId === "tin-11f" ||
+    selectedTopicId === "tin-csdl-quan-he" ||
+    currentTopic?.name?.toLowerCase().includes("csdl") ||
+    currentTopic?.name?.toLowerCase().includes("cơ sở dữ liệu") ||
+    currentTopic?.name?.toLowerCase().includes("sql")
+  );
+
+  // Lọc toàn bộ câu hỏi theo chủ đề (hỗ trợ cả alias cũ nếu có trong bộ nhớ tạm)
+  const allTopicQuestions = useMemo(() => {
+    return questions.filter((q) => {
+      if (selectedTopicId === "tin-ai-tri-tue-nhan-tao") {
+        return q.topicId === "tin-ai-tri-tue-nhan-tao" || q.topicId === "tin-ai-dung-sai";
+      }
+      if (selectedTopicId === "tin-lap-trinh-python") {
+        return q.topicId === "tin-lap-trinh-python" || q.topicId === "tin-python-dung-sai";
+      }
+      if (selectedTopicId === "tin-cd3-thiet-bi-mang" || selectedTopicId === "tin-thiet-bi-giao-thuc-mang") {
+        return (
+          q.topicId === "tin-cd3-thiet-bi-mang" ||
+          q.topicId === "tin-thiet-bi-giao-thuc-mang" ||
+          q.topicId === "tin-mang-dung-sai"
+        );
+      }
+      return q.topicId === selectedTopicId;
+    });
+  }, [questions, selectedTopicId]);
+
+  // Tách câu hỏi của topic theo nguồn: câu ôn tập cũ vs câu đề thi thật ("Thử sức")
+  const examQuestionsCount = useMemo(() => {
+    return allTopicQuestions.filter((q) => q.isExamQuestion === true).length;
+  }, [allTopicQuestions]);
+
+  // Số câu "Thử sức" (đề thi thật) theo từng topic — sidebar vẽ dòng con "Thử sức (N câu)"
+  const examCountByTopic = useMemo(() => {
+    const counts: Record<string, number> = {};
+    questions.forEach((q) => {
+      if (q.isExamQuestion === true) {
+        counts[q.topicId] = (counts[q.topicId] || 0) + 1;
+      }
+    });
+    return counts;
+  }, [questions]);
+
+  const practiceQuestionsCount = useMemo(() => {
+    return allTopicQuestions.length - examQuestionsCount;
+  }, [allTopicQuestions, examQuestionsCount]);
+
+  // Danh sách câu hỏi theo tab nguồn đang chọn (mặc định: Luyện tập)
+  const activeSourceQuestions = useMemo(() => {
+    if (activePracticeSource === "exam") {
+      return allTopicQuestions.filter((q) => q.isExamQuestion === true);
+    }
+    return allTopicQuestions.filter((q) => q.isExamQuestion !== true);
+  }, [allTopicQuestions, activePracticeSource]);
+
+  // Đếm số lượng câu hỏi trắc nghiệm 4 lựa chọn và Đúng / Sai (trong tab nguồn đang chọn)
+  const mcQuestionsCount = useMemo(() => {
+    // Câu trả lời ngắn không tính vào Phần 1 (có định dạng riêng "sa")
+    return activeSourceQuestions.filter((q) => q.type !== "true_false" && q.type !== "short_answer").length;
+  }, [activeSourceQuestions]);
+
+  const tfQuestionsCount = useMemo(() => {
+    return activeSourceQuestions.filter((q) => q.type === "true_false").length;
+  }, [activeSourceQuestions]);
+
+  const saQuestionsCount = useMemo(() => {
+    return activeSourceQuestions.filter((q) => q.type === "short_answer").length;
+  }, [activeSourceQuestions]);
+
+  // Tự động điều chỉnh định dạng nếu chủ đề không có dạng câu hỏi đang chọn
+  useEffect(() => {
+    if (activeQuestionFormat === "tf" && tfQuestionsCount === 0 && mcQuestionsCount > 0) {
+      setActiveQuestionFormat("mc");
+    } else if (activeQuestionFormat === "mc" && mcQuestionsCount === 0 && tfQuestionsCount > 0) {
+      setActiveQuestionFormat("tf");
+    } else if (activeQuestionFormat === "sa" && saQuestionsCount === 0 && mcQuestionsCount > 0) {
+      setActiveQuestionFormat("mc");
+    } else if (activeQuestionFormat === "mc" && mcQuestionsCount === 0 && tfQuestionsCount === 0 && saQuestionsCount > 0) {
+      setActiveQuestionFormat("sa");
+    }
+  }, [selectedTopicId, mcQuestionsCount, tfQuestionsCount, saQuestionsCount, activeQuestionFormat]);
+
+  // Danh sách câu hỏi hiển thị theo định dạng đang chọn (MC, TF hoặc trả lời ngắn), hỗ trợ đảo câu hỏi & đáp án
+  const topicQuestions = useMemo(() => {
+    let baseList: Question[] = [];
+    if (activeQuestionFormat === "mc") {
+      const mcList = activeSourceQuestions.filter((q) => q.type !== "true_false" && q.type !== "short_answer");
+      baseList = mcList.length > 0 ? mcList : activeSourceQuestions;
+    } else if (activeQuestionFormat === "tf") {
+      const tfList = activeSourceQuestions.filter((q) => q.type === "true_false");
+      baseList = tfList.length > 0 ? tfList : activeSourceQuestions;
+    } else if (activeQuestionFormat === "sa") {
+      const saList = activeSourceQuestions.filter((q) => q.type === "short_answer");
+      baseList = saList.length > 0 ? saList : activeSourceQuestions;
+    } else {
+      baseList = activeSourceQuestions;
+    }
+
+    if (!isShuffleEnabled) {
+      return baseList;
+    }
+
+    // Đảo ngẫu nhiên cả thứ tự câu hỏi và các phương án A, B, C, D (hoặc a, b, c, d)
+    return shuffleTopicQuestions(baseList, {
+      shuffleQuestions: isShuffleEnabled,
+      shuffleOptions: isShuffleEnabled,
+    });
+  }, [activeSourceQuestions, activeQuestionFormat, isShuffleEnabled, shuffleSeed]);
+
+  // Danh sách ID các câu hỏi học sinh từng trả lời sai trong chủ đề này (trong tab nguồn đang chọn)
+  const wrongQuestionIds = useMemo(() => {
+    const wrongIds = new Set<string>();
+    attempts.forEach((att) => {
+      if (activeSourceQuestions.some((q) => q.id === att.questionId)) {
+        if (!att.isCorrect) wrongIds.add(att.questionId);
+      }
+    });
+    Object.entries(sessionAnswers).forEach(([qId, s]) => {
+      if (s.answered && !s.isCorrect) wrongIds.add(qId);
+    });
+    return wrongIds;
+  }, [attempts, sessionAnswers, activeSourceQuestions]);
+
+  // Bộ câu hỏi đang luyện tập (áp dụng bộ lọc Quick 10 hoặc Sổ tay câu sai nếu có)
+  const activePracticeQuestions = useMemo(() => {
+    if (practiceFilterMode === "quick10") {
+      return topicQuestions.slice(0, 10);
+    }
+    if (practiceFilterMode === "mistakes") {
+      const mistakeList = topicQuestions.filter((q) => wrongQuestionIds.has(q.id));
+      return mistakeList.length > 0 ? mistakeList : topicQuestions;
+    }
+    return topicQuestions;
+  }, [topicQuestions, practiceFilterMode, wrongQuestionIds]);
+
+  // Reset session answers khi đổi chủ đề hoặc đổi dạng bài
+  useEffect(() => {
+    setSessionAnswers({});
+    setCurrentQuestionIndex(0);
+    setPracticeFilterMode("all");
+    setComboStreak(0);
+    setMaxComboInSession(0);
+  }, [selectedTopicId, activeQuestionFormat]);
+
+  // Về tab "Luyện tập" khi đổi chủ đề — trừ khi vừa bấm dòng con "Thử sức" trong sidebar.
+  // Topic chỉ có câu Thử sức (0 câu luyện tập, vd: Bài 1 lớp 10) thì mở thẳng tab Thử sức.
+  useEffect(() => {
+    if (pendingPracticeSourceRef.current) {
+      setActivePracticeSource(pendingPracticeSourceRef.current);
+    } else if (
+      allTopicQuestions.length > 0 &&
+      allTopicQuestions.every((q) => q.isExamQuestion === true)
+    ) {
+      setActivePracticeSource("exam");
+    } else {
+      setActivePracticeSource("practice");
+    }
+    pendingPracticeSourceRef.current = null;
+  }, [selectedTopicId]);
+
+  // Câu hỏi hiện tại
+  const currentQuestion = activePracticeQuestions[currentQuestionIndex] || activePracticeQuestions[0];
+
+  // Đồng bộ trạng thái câu hỏi khi chuyển câu, chuyển chủ đề hoặc đổi dạng bài
+  useEffect(() => {
+    const q = activePracticeQuestions[currentQuestionIndex];
+    if (q && sessionAnswers[q.id]?.answered) {
+      const state = sessionAnswers[q.id];
+      setSelectedOption(state.selectedOption || null);
+      setSelectedTF(state.selectedTF || {});
+      setShortAnswerInput(state.shortAnswer || "");
+      setHasAnswered(true);
+    } else {
+      setSelectedOption(null);
+      setSelectedTF({});
+      setShortAnswerInput("");
+      setHasAnswered(false);
+    }
+    setHintLevel(0);
+    setIsHintOpen(false);
+    setQuestionStartTime(Date.now());
+  }, [currentQuestionIndex, selectedTopicId, activeQuestionFormat, activePracticeQuestions, sessionAnswers]);
+
+  // Chọn Đúng / Sai cho từng ý câu hỏi Phần 2
+  const handleSelectTF = (itemId: string, value: boolean) => {
+    setSelectedTF((prev) => ({ ...prev, [itemId]: value }));
+  };
+
+  // Xử lý kiểm tra đáp án
+  const handleCheckAnswer = () => {
+    if (!currentQuestion || hasAnswered) return;
+
+    const timeSpent = Math.max(
+      1,
+      Math.round((Date.now() - questionStartTime) / 1000)
+    );
+
+    // 1. Kiểm tra cho dạng câu hỏi Đúng / Sai (Phần 2)
+    if (currentQuestion.type === "true_false") {
+      const items = currentQuestion.tfItems || [];
+      if (Object.keys(selectedTF).length === 0) return;
+
+      let correctCount = 0;
+      items.forEach((item) => {
+        if (selectedTF[item.id] === item.correctAnswer) {
+          correctCount++;
+        }
+      });
+
+      const isAllCorrect = correctCount === items.length;
+      if (correctCount >= 3) {
+        setComboStreak((prev) => {
+          const next = prev + 1;
+          if (next >= 3) {
+            soundManager.playCombo(next);
+          } else {
+            soundManager.playCorrect();
+          }
+          setMaxComboInSession((m) => Math.max(m, next));
+          return next;
+        });
+      } else {
+        setComboStreak(0);
+        soundManager.playIncorrect();
+      }
+
+      const newAttempt: StudentAttempt = {
+        id: "att-" + Date.now() + "-" + Math.random().toString(36).slice(2, 6),
+        studentId: user?.id || user?.username,
+        studentName: user?.fullName,
+        className: user?.className,
+        questionId: currentQuestion.id,
+        subjectId: currentQuestion.subjectId,
+        topicId: currentQuestion.topicId,
+        selectedOption: null,
+        selectedTF: selectedTF as any,
+        // Việc (18): gửi kèm bản đồ đảo để server gỡ đảo rồi chấm lại.
+        shuffleMap: currentQuestion.shuffleMap,
+        isCorrect: isAllCorrect,
+        hintsViewed: hintLevel,
+        socraticQuestionsAsked: 0,
+        timeSpentSeconds: timeSpent,
+        timestamp: Date.now(),
+      };
+
+      const updatedAttempts = [...attempts, newAttempt];
+      setAttempts(updatedAttempts);
+      setHasAnswered(true);
+
+      // Lưu kết quả vào phiên làm bài hiện tại
+      setSessionAnswers((prev) => ({
+        ...prev,
+        [currentQuestion.id]: {
+          answered: true,
+          isCorrect: isAllCorrect,
+          selectedOption: null,
+          selectedTF: { ...(selectedTF as Record<string, boolean>) },
+        },
+      }));
+
+      try {
+        localStorage.setItem("thpt_attempts", JSON.stringify(updatedAttempts));
+      } catch {
+        // Storage error handled
+      }
+
+      // Tự động đồng bộ kết quả lên máy chủ nếu học sinh đã đăng nhập
+      // (qua hàng đợi có retry: rớt mạng thì giữ lại gửi sau, không mất bài)
+      if (user) {
+        enqueueAttempts([newAttempt]);
+      }
+      return;
+    }
+
+    // 2. Kiểm tra cho dạng câu hỏi Trả lời ngắn (Phần 3: Toán/Lí/Hóa/Sinh)
+    if (currentQuestion.type === "short_answer") {
+      if (!shortAnswerInput.trim()) return;
+
+      // Quy tắc chấm dùng chung (mockExamGenerator.checkShortAnswer):
+      // chuẩn hóa dấu phẩy thập phân, số thì chấp nhận sai số ≤ 0.01
+      const isCorrect = checkShortAnswer(currentQuestion.shortAnswer, shortAnswerInput);
+      if (isCorrect) {
+        setComboStreak((prev) => {
+          const next = prev + 1;
+          if (next >= 3) {
+            soundManager.playCombo(next);
+          } else {
+            soundManager.playCorrect();
+          }
+          setMaxComboInSession((m) => Math.max(m, next));
+          return next;
+        });
+      } else {
+        setComboStreak(0);
+        soundManager.playIncorrect();
+      }
+
+      const newAttempt: StudentAttempt = {
+        id: "att-" + Date.now() + "-" + Math.random().toString(36).slice(2, 6),
+        studentId: user?.id || user?.username,
+        studentName: user?.fullName,
+        className: user?.className,
+        questionId: currentQuestion.id,
+        subjectId: currentQuestion.subjectId,
+        topicId: currentQuestion.topicId,
+        selectedOption: null,
+        shortAnswer: shortAnswerInput.trim(),
+        // Việc (18): câu trả lời ngắn không đảo được nên không có map;
+        // server chấm lại thẳng bằng checkShortAnswer.
+        shuffleMap: currentQuestion.shuffleMap,
+        isCorrect,
+        hintsViewed: hintLevel,
+        socraticQuestionsAsked: 0,
+        timeSpentSeconds: timeSpent,
+        timestamp: Date.now(),
+      };
+
+      const updatedAttempts = [...attempts, newAttempt];
+      setAttempts(updatedAttempts);
+      setHasAnswered(true);
+
+      // Lưu kết quả vào phiên làm bài hiện tại
+      setSessionAnswers((prev) => ({
+        ...prev,
+        [currentQuestion.id]: {
+          answered: true,
+          isCorrect,
+          selectedOption: null,
+          selectedTF: {},
+          shortAnswer: shortAnswerInput.trim(),
+        },
+      }));
+
+      try {
+        localStorage.setItem("thpt_attempts", JSON.stringify(updatedAttempts));
+      } catch {
+        // Storage error handled
+      }
+
+      // Tự động đồng bộ kết quả lên máy chủ nếu học sinh đã đăng nhập
+      // (qua hàng đợi có retry: rớt mạng thì giữ lại gửi sau, không mất bài)
+      if (user) {
+        enqueueAttempts([newAttempt]);
+      }
+      return;
+    }
+
+    // 3. Kiểm tra cho dạng câu hỏi Trắc nghiệm 4 lựa chọn (Phần 1)
+    if (!selectedOption) return;
+
+    const isCorrect = selectedOption === currentQuestion.correctAnswer;
+    if (isCorrect) {
+      setComboStreak((prev) => {
+        const next = prev + 1;
+        if (next >= 3) {
+          soundManager.playCombo(next);
+        } else {
+          soundManager.playCorrect();
+        }
+        setMaxComboInSession((m) => Math.max(m, next));
+        return next;
+      });
+    } else {
+      setComboStreak(0);
+      soundManager.playIncorrect();
+    }
+
+    const newAttempt: StudentAttempt = {
+      id: "att-" + Date.now() + "-" + Math.random().toString(36).slice(2, 6),
+      studentId: user?.id || user?.username,
+      studentName: user?.fullName,
+      className: user?.className,
+      questionId: currentQuestion.id,
+      subjectId: currentQuestion.subjectId,
+      topicId: currentQuestion.topicId,
+      selectedOption,
+      // Việc (18): gửi kèm bản đồ đảo để server gỡ đảo rồi chấm lại.
+      shuffleMap: currentQuestion.shuffleMap,
+      isCorrect,
+      hintsViewed: hintLevel,
+      socraticQuestionsAsked: 0,
+      timeSpentSeconds: timeSpent,
+      timestamp: Date.now(),
+    };
+
+    const updatedAttempts = [...attempts, newAttempt];
+    setAttempts(updatedAttempts);
+    setHasAnswered(true);
+
+    // Lưu kết quả vào phiên làm bài hiện tại
+    setSessionAnswers((prev) => ({
+      ...prev,
+      [currentQuestion.id]: {
+        answered: true,
+        isCorrect,
+        selectedOption,
+        selectedTF: {},
+      },
+    }));
+
+    try {
+      localStorage.setItem("thpt_attempts", JSON.stringify(updatedAttempts));
+    } catch {
+      // Storage error handled
+    }
+
+    // Tự động đồng bộ kết quả lên máy chủ nếu học sinh đã đăng nhập
+    // (qua hàng đợi có retry: rớt mạng thì giữ lại gửi sau, không mất bài)
+    if (user) {
+      enqueueAttempts([newAttempt]);
+    }
+  };
+
+  // Chuyển sang câu tiếp theo (với cơ chế kiểm tra hoàn thành chặng 10 câu)
+  const handleNextQuestion = () => {
+    soundManager.playClick();
+    ttsManager.stop();
+
+    const STAGE_SIZE = 10;
+    const isMultiStage = activePracticeQuestions.length > 12;
+    const currentStageIdx = Math.floor(currentQuestionIndex / STAGE_SIZE);
+    const stageStart = currentStageIdx * STAGE_SIZE;
+    const stageEnd = Math.min((currentStageIdx + 1) * STAGE_SIZE, activePracticeQuestions.length);
+
+    // Nếu vừa hoàn thành câu cuối của chặng (ví dụ câu 10, 20...)
+    if (isMultiStage && currentQuestionIndex === stageEnd - 1) {
+      let correctInStage = 0;
+      for (let i = stageStart; i < stageEnd; i++) {
+        const qId = activePracticeQuestions[i]?.id;
+        if (sessionAnswers[qId]?.isCorrect) correctInStage++;
+      }
+      setStageModalInfo({
+        isOpen: true,
+        stageIndex: currentStageIdx,
+        stageName: `Chặng ${currentStageIdx + 1}`,
+        totalQuestions: stageEnd - stageStart,
+        correctCount: correctInStage,
+        maxCombo: maxComboInSession,
+        hasNextStage: stageEnd < activePracticeQuestions.length,
+        nextStageStartIndex: stageEnd,
+        stageStartIndex: stageStart,
+      });
+      return;
+    }
+
+    if (currentQuestionIndex < activePracticeQuestions.length - 1) {
+      setCurrentQuestionIndex((prev) => prev + 1);
+    } else {
+      // Đã hết câu trong chủ đề -> chuyển sang tab Phân tích kết quả
+      setActiveTab("analytics");
+    }
+  };
+
+  // Bật / Tắt chế độ đảo câu hỏi & đáp án
+  const handleToggleShuffle = () => {
+    soundManager.playClick();
+    const nextState = !isShuffleEnabled;
+    setIsShuffleEnabled(nextState);
+    setShuffleSeed(Date.now());
+    setSessionAnswers({});
+    setCurrentQuestionIndex(0);
+    setComboStreak(0);
+    setMaxComboInSession(0);
+    setShuffleToastMessage(
+      nextState
+        ? "🔀 Đã BẬT xáo trộn câu hỏi & đáp án! Thứ tự câu và các phương án A,B,C,D đã được làm mới."
+        : "📋 Đã TẮT xáo trộn. Câu hỏi hiển thị theo thứ tự mặc định của tài liệu."
+    );
+    setTimeout(() => setShuffleToastMessage(null), 3500);
+  };
+
+  // Làm lại chủ đề với bộ câu hỏi & đáp án đảo hoàn toàn mới
+  const handleRetakeAndShuffleTopic = (targetTopicId?: string) => {
+    soundManager.playClick();
+    if (targetTopicId && targetTopicId !== selectedTopicId) {
+      setSelectedTopicId(targetTopicId);
+    }
+    setShuffleSeed(Date.now());
+    setSessionAnswers({});
+    setCurrentQuestionIndex(0);
+    setSelectedOption(null);
+    setSelectedTF({});
+    setHasAnswered(false);
+    setHintLevel(0);
+    setIsHintOpen(false);
+    setPracticeFilterMode("all");
+    setComboStreak(0);
+    setMaxComboInSession(0);
+    setActiveTab("practice");
+    setShuffleToastMessage("✨ Đã xáo trộn mới toàn bộ câu hỏi và đáp án! Bắt đầu lượt làm bài mới.");
+    setTimeout(() => setShuffleToastMessage(null), 3500);
+  };
+
+  // Bật chế độ luyện nhanh 10 câu ngẫu nhiên (5 phút)
+  const handleQuickSprint = () => {
+    soundManager.playClick();
+    setPracticeFilterMode("quick10");
+    setShuffleSeed(Date.now());
+    setSessionAnswers({});
+    setCurrentQuestionIndex(0);
+    setSelectedOption(null);
+    setSelectedTF({});
+    setHasAnswered(false);
+    setComboStreak(0);
+    setMaxComboInSession(0);
+    setActiveTab("practice");
+    setShuffleToastMessage("⚡ Đã kích hoạt gói Luyện Nhanh 10 câu ngẫu nhiên! Chúc em đạt 3 Sao ⭐⭐⭐");
+    setTimeout(() => setShuffleToastMessage(null), 3500);
+  };
+
+  // Bật chế độ sổ tay phục thù (chữa các câu sai)
+  const handleReviewMistakes = () => {
+    soundManager.playClick();
+    if (wrongQuestionIds.size === 0) {
+      setShuffleToastMessage("🎉 Tuyệt vời! Em chưa làm sai câu nào trong phần này.");
+      setTimeout(() => setShuffleToastMessage(null), 3000);
+      return;
+    }
+    setPracticeFilterMode("mistakes");
+    setSessionAnswers({});
+    setCurrentQuestionIndex(0);
+    setSelectedOption(null);
+    setSelectedTF({});
+    setHasAnswered(false);
+    setComboStreak(0);
+    setMaxComboInSession(0);
+    setActiveTab("practice");
+    setShuffleToastMessage(`🎯 Sổ tay phục thù: Tập trung luyện lại ${wrongQuestionIds.size} câu em từng làm sai!`);
+    setTimeout(() => setShuffleToastMessage(null), 3500);
+  };
+
+  // Tăng bậc gợi ý
+  const handleAdvanceHint = () => {
+    soundManager.playHint();
+    setHintLevel((prev) => Math.min(prev + 1, 3));
+    setIsHintOpen(true);
+  };
+
+  const handleToggleHint = () => {
+    soundManager.playHint();
+    if (hintLevel === 0) {
+      setHintLevel(1);
+      setIsHintOpen(true);
+    } else {
+      setIsHintOpen((prev) => !prev);
+    }
+  };
+
+  // Chọn môn học — mở bài đầu tiên HS được thấy (không phải bài mẫu/trống)
+  const handleSelectSubject = (subjId: string) => {
+    setSelectedSubjectId(subjId);
+    const subj = visibleSubjects.find((s) => s.id === subjId);
+    if (subj && subj.topics.length > 0) {
+      setSelectedTopicId(subj.topics[0].id);
+      setCurrentQuestionIndex(0);
+    }
+  };
+
+  // Chọn chủ đề để ôn luyện; source "exam" = mở thẳng tab Thử sức (bấm dòng con trong sidebar)
+  const handleSelectTopic = (topicId: string, source?: "practice" | "exam") => {
+    if (source) {
+      if (topicId === selectedTopicId) {
+        // Đang ở đúng topic rồi: effect đổi chủ đề không chạy nên đặt thẳng tab nguồn
+        setActivePracticeSource(source);
+      } else {
+        pendingPracticeSourceRef.current = source;
+      }
+    }
+    setSelectedTopicId(topicId);
+    setCurrentQuestionIndex(0);
+    setActiveTab("practice");
+  };
+
+  // M8: nếu môn/chủ đề đang chọn bị ẩn với HS (vd: phiên cũ, đổi vai trò),
+  // chuyển về bài đầu tiên còn hiện — tránh kẹt ở chủ đề 0 câu.
+  useEffect(() => {
+    if (isAdmin) return;
+    const subj = visibleSubjects.find((s) => s.id === selectedSubjectId);
+    const topicOk = subj?.topics.some((t) => t.id === selectedTopicId);
+    if (!subj || !topicOk) {
+      const first = visibleSubjects[0];
+      if (first && first.topics.length > 0) {
+        setSelectedSubjectId(first.id);
+        setSelectedTopicId(first.topics[0].id);
+        setCurrentQuestionIndex(0);
+      }
+    }
+  }, [isAdmin, visibleSubjects, selectedSubjectId, selectedTopicId]);
+
+  // 1. Chờ khôi phục phiên đăng nhập từ trình duyệt (tránh chớp nháy giao diện)
+  if (isAuthLoading) {
+    return (
+      <div className="min-h-screen bg-[#e6ecf5] flex flex-col items-center justify-center p-4 antialiased">
+        <div className="p-6 rounded-neu bg-[#e6ecf5] shadow-neu-flat border border-white/80 flex flex-col items-center space-y-3 max-w-xs w-full text-center animate-pulse">
+          <div className="w-12 h-12 rounded-neu-sm bg-blue-100 flex items-center justify-center text-blue-600 shadow-neu-flat-xs">
+            <BookOpen className="w-6 h-6" />
+          </div>
+          <div>
+            <h2 className="text-sm font-black text-slate-800">Đang Tải Dữ Liệu Ôn Tập...</h2>
+            <p className="text-[11px] text-slate-500 font-medium pt-0.5">Trường THPT Nguyễn Sinh Sắc</p>
+          </div>
+        </div>
+      </div>
+    );
   }
 
-  function startQuiz(m?: string) {
-    const useMode = m || mode;
-    if (!boot) return;
-    if (useMode === "sai" && wrong.length === 0) { alert("Em chưa có câu sai nào. Làm một lượt chẩn đoán trước nhé!"); return; }
-    const pool = pickPool(useMode);
-    if (pool.length === 0) { alert("Không có câu hỏi cho chế độ này."); return; }
-    setMode(useMode);
-    setQuizQs(pool); setQi(0); setChosen(null); setAnswers([]); setResult(null); setSaveErr("");
+  // 2. Bắt buộc học sinh phải đăng nhập mới được xem câu hỏi và làm bài
+  if (!isLoggedIn) {
+    return <StudentLoginGate />;
   }
 
-  function doTask(t: PlanTask) {
-    if (t.tab === "tracnghiem" && t.mode) { setTab("tracnghiem"); startQuiz(t.mode); return; }
-    if (t.tab === "baihoc" && t.lessonDomain) { setLessonOpen(t.lessonDomain); setTab("baihoc"); return; }
-    setTab(t.tab);
+  // 3. Chế độ Phòng thi Kiểm tra Trực tuyến Chống Gian Lận Nghiêm Ngặt
+  if (activeStrictExam) {
+    return (
+      <StrictExamRunner
+        exam={activeStrictExam}
+        studentName={user?.fullName || "Học sinh THPT"}
+        studentId={user?.id || user?.username || "hs-01"}
+        className={user?.className || "12A1"}
+        onFinishExam={(submission) => {
+          setActiveStrictExam(null);
+          setStrictExamResult(submission);
+          setIsStrictResultModalOpen(true);
+          try {
+            const raw = localStorage.getItem("thpt_exam_submissions") || localStorage.getItem("thpt_admin_exam_submissions");
+            const list = raw ? JSON.parse(raw) : [];
+            list.unshift(submission);
+            localStorage.setItem("thpt_exam_submissions", JSON.stringify(list));
+            localStorage.setItem("thpt_admin_exam_submissions", JSON.stringify(list));
+          } catch {
+            // Ignored
+          }
+
+          // Đồng bộ bài nộp lên Server để máy giáo viên nhận được tức thì
+          fetch("/api/exams/submissions", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(submission),
+          })
+            .then(async (res) => {
+              // Việc (18) + (19): điểm server chấm lại mới là chuẩn — client
+              // chỉ gửi đáp án HS (điểm tạm 0 vì đề đã lược đáp án nên
+              // client không chấm được). Khi server trả về thì đổi toàn bộ
+              // điểm + details sang bản server (details kèm đáp án đúng để
+              // review sau nộp — hợp lệ vì đã nộp bài), lệch điểm thì warn.
+              try {
+                const data = await res.json();
+                if (data?.success && typeof data.totalScore === "number") {
+                  if (Math.abs(data.totalScore - submission.totalScore) > 0.001) {
+                    console.warn(
+                      `[Thi nghiêm ngặt] Điểm server (${data.totalScore}) lệch điểm máy (${submission.totalScore}) — hiện điểm server.`
+                    );
+                  }
+                  setStrictExamResult({
+                    ...submission,
+                    mcScore: typeof data.mcScore === "number" ? data.mcScore : submission.mcScore,
+                    tfScore: typeof data.tfScore === "number" ? data.tfScore : submission.tfScore,
+                    saScore:
+                      typeof data.saScore === "number" ? data.saScore : submission.saScore,
+                    totalScore: data.totalScore,
+                    totalCorrectMc:
+                      typeof data.totalCorrectMc === "number"
+                        ? data.totalCorrectMc
+                        : submission.totalCorrectMc,
+                    totalCorrectTfStatements:
+                      typeof data.totalCorrectTfStatements === "number"
+                        ? data.totalCorrectTfStatements
+                        : submission.totalCorrectTfStatements,
+                    totalCorrectSa:
+                      typeof data.totalCorrectSa === "number"
+                        ? data.totalCorrectSa
+                        : submission.totalCorrectSa,
+                    details: Array.isArray(data.details) ? data.details : submission.details,
+                  });
+                }
+              } catch {
+                // Bỏ qua: giữ điểm tạm đã hiện (0) cho tới khi nộp lại được.
+              }
+            })
+            .catch((err) => console.error("Lỗi gửi bài thi lên máy chủ:", err));
+        }}
+        onCancelExam={() => setActiveStrictExam(null)}
+      />
+    );
   }
 
-  function pick(i: number) {
-    if (chosen !== null || !quizQs[qi]) return;
-    setChosen(i);
-    setAnswers((a) => [...a, { q: quizQs[qi].id, chosen: i }]);
+  // 4. Chế độ Thi thử Tốt nghiệp THPT 50 phút chuẩn Bộ GD&ĐT
+  if (activeMockExam) {
+    return (
+      <>
+        <MockExamView
+          exam={activeMockExam}
+          studentName={user?.fullName || "Học sinh THPT"}
+          className={user?.className}
+          initialReviewResult={reviewModeResult}
+          onFinishExam={handleFinishMockExam}
+          onExitExam={handleExitExam}
+        />
+        <ExamResultModal
+          isOpen={isExamResultModalOpen}
+          result={examResult}
+          onReviewExam={handleReviewExam}
+          onRetakeExam={handleRetakeExam}
+          onClose={handleExitExam}
+        />
+      </>
+    );
   }
-
-  async function next() {
-    if (qi + 1 < quizQs.length) { setQi(qi + 1); setChosen(null); return; }
-    if (!studentId) return;
-    setSubmitting(true);
-    const r = await fetch("/api/attempt", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ studentId, mode, answers }) }).then((x) => x.json()).catch(() => null);
-    setSubmitting(false);
-    if (r && typeof r.score === "number") { setResult(r); setSaveErr(""); loadWrong(studentId); loadPlan(studentId); }
-    else if (r?.error) { setSaveErr(r.error); alert(r.error); }
-    else { setSaveErr("Nộp bài chưa thành công, em bấm lại nút Nộp bài nhé."); alert("Nộp bài chưa thành công, em bấm lại nút Nộp bài nhé."); }
-  }
-
-  async function submitWorkshop() {
-    if (!student || !topicId) return;
-    const topic = boot?.workshopTopics.find((t) => t.id === topicId);
-    const before = (topic?.originalPrompt || "") + "\n\n— Vòng 1 (đã cải tiến) —\n" + round1;
-    const r = await fetch("/api/workshop", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ studentId: student.id, topicId, topicTitle: topic?.title || "", before, after: round2, improvement, risk, rubricScore: rubric.filter(Boolean).length }) }).then((x) => x.json()).catch(() => null);
-    if (r?.ok) { setWsMsg("Đã nộp bài workshop. Thầy sẽ xem bài của em ở trang quản trị."); setRound1(""); setRound2(""); setImprovement(""); setRisk(""); setRubric(rubric.map(() => false)); loadPlan(student.id); }
-    else setWsMsg(r?.error || "Nộp bài chưa thành công, em thử lại nhé.");
-  }
-
-  if (err) return <main className="wrap"><div className="card"><p>{err}</p></div></main>;
-  if (!boot) return <main className="wrap"><div className="card"><p>Đang tải bài học…</p></div></main>;
-
-  const topic = boot.workshopTopics.find((t) => t.id === topicId);
-  const avgPct = attempts.length ? Math.round(attempts.reduce((n, a) => n + a.score / Math.max(a.total, 1), 0) / attempts.length * 100) : null;
-  const grouped = [10, 11, 12].map((g) => ({ grade: g, list: boot.students.filter((s) => gradeOf(s.className) === g) })).filter((x) => x.list.length > 0);
-  const otherStudents = boot.students.filter((s) => ![10, 11, 12].includes(gradeOf(s.className)));
 
   return (
-    <>
-      <header className="topbar"><div className="topbar-in">
-        <span className="brand">AI <b>or Behind</b></span>
-        <span className="brand-year">2026–2027</span>
-        <span className="school">THPT Nguyễn Sinh Sắc</span>
-      </div></header>
-      <div className="heroband"><div className="wrap2">
-        <h1>Ôn luyện <span className="accent">AI or Behind</span></h1>
-        <p>Gmetrix Generative AI Foundations — Vòng cấp cơ sở • Trường THPT Nguyễn Sinh Sắc, An Giang</p>
-        <span className="band-chip">Mục tiêu: 700/1000 điểm — nhận chứng chỉ</span>
-      </div></div>
-      <main className="wrap">
-        <div className="notice"><strong>Lưu ý quan trọng:</strong> 30 câu trong app là câu luyện tập bám sát 5 video tập huấn của BTC. Bộ <strong>179 câu chính thức</strong> nằm trong hệ thống Gmetrix, cần mã code do BTC cấp mới mở được — xem mục Lộ trình để biết cách tìm.</div>
-        {boot.storageOk === false && (
-          <div className="alert-err"><strong>Kho dữ liệu đang lỗi:</strong> {boot.storageError || "Kết quả làm bài có thể không lưu được."} Em vẫn học và làm bài bình thường, nhưng hãy báo thầy kiểm tra trang quản trị.</div>
-        )}
+    <div className="min-h-screen bg-[#e6ecf5] flex flex-col antialiased">
+      {/* Sidebar bên trái chứa toàn bộ cấu trúc bài học */}
+      <Sidebar
+        isOpen={isSidebarOpen}
+        onClose={() => setIsSidebarOpen(false)}
+        subjects={visibleSubjects}
+        selectedSubjectId={selectedSubjectId}
+        onSelectSubject={handleSelectSubject}
+        selectedTopicId={selectedTopicId}
+        onSelectTopic={handleSelectTopic}
+        examCountByTopic={examCountByTopic}
+        activePracticeSource={activePracticeSource}
+        isCollapsed={isSidebarCollapsed}
+        onToggleCollapsed={toggleSidebarCollapsed}
+      />
 
-        {!student ? (
-          <div className="card">
-            <h2>Em là học sinh nào?</h2>
-            <p className="muted">Chọn đúng tên của em trong danh sách ({boot.totalStudents} em đã đăng ký). Kết quả làm bài sẽ lưu theo tên này để thầy theo dõi.</p>
-            <label htmlFor="student">Họ tên — Lớp (xếp theo khối 10 → 11 → 12)</label>
-            <select id="student" defaultValue="" onChange={(e) => { if (e.target.value) login(Number(e.target.value)); }}>
-              <option value="" disabled>— Chọn tên của em —</option>
-              {grouped.map((g) => (
-                <optgroup key={g.grade} label={`Khối ${g.grade}`}>
-                  {g.list.map((s) => <option key={s.id} value={s.id}>{s.name} — {s.className}</option>)}
-                </optgroup>
-              ))}
-              {otherStudents.map((s) => <option key={s.id} value={s.id}>{s.name} — {s.className}</option>)}
-            </select>
-            <p className="muted">Chưa thấy tên mình? Báo thầy để thầy thêm tên em vào danh sách.</p>
-          </div>
-        ) : (
-          <>
-            <div className="hero">
-              <div className="hero-row">
-                <Ring pct={plan?.avgPct ?? avgPct ?? 0} />
-                <div style={{ flex: 1, minWidth: 200 }}>
-                  <h2>Hôm nay của em, {student.name.split(" ").slice(-1)[0]} 👋</h2>
-                  <p className="muted" style={{ margin: "4px 0 0" }}>
-                    {student.name} ({student.className})
-                    {plan?.hasDiagnostic
-                      ? <> • Phần yếu nhất: <strong>{plan.weakestOd ? `${plan.weakestOd.odCode} (${plan.weakestOd.mastery}%)` : "đã vững hết"}</strong></>
-                      : " • Em chưa làm lượt chẩn đoán — làm ngay để mở lộ trình riêng nhé!"}
+      {/* Main Content Area */}
+      <div
+        className={`flex-1 flex flex-col transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+          isSidebarOpen
+            ? isSidebarCollapsed
+              ? "md:pl-24"
+              : "md:pl-[21rem]"
+            : "md:pl-0"
+        }`}
+      >
+        {/* Header cho mobile & desktop */}
+        <Header
+          activeTab={activeTab}
+          onChangeTab={setActiveTab}
+          subjectTitle={currentSubject?.name || "Môn học"}
+          topicTitle={currentTopic?.name || "Chủ đề"}
+          onOpenSubjectModal={() => setIsSubjectModalOpen(true)}
+          onOpenSidebar={() => setIsSidebarOpen(true)}
+          isPythonTopic={isPythonTopic}
+          isWebTopic={isWebTopic}
+          isSqlTopic={isSqlTopic}
+          onStartMockExam={handleStartMockExam}
+        />
+
+        {/* Khung nội dung chính */}
+        <main
+          className={`flex-1 w-full mx-auto p-3 sm:p-4 space-y-4 ${
+            activeTab === "ide" || activeTab === "web-ide" || activeTab === "sql-ide" ? "max-w-5xl" : "max-w-md"
+          }`}
+        >
+          {/* Tab nguồn câu hỏi trong chuyên đề: Luyện tập (câu ôn tập) | Thử sức (chỉ câu đề thi thật) — chỉ hiện khi topic có câu Thử sức */}
+          {activeTab !== "analytics" && examQuestionsCount > 0 && (
+            <div className="flex items-center gap-1.5 sm:gap-2 p-1.5 rounded-neu-sm bg-[#e6ecf5] dark:bg-[#181d24] shadow-neu-inset-sm dark:shadow-none border border-transparent dark:border-slate-800">
+              <button
+                onClick={() => {
+                  soundManager.playClick();
+                  setActivePracticeSource("practice");
+                  setActiveTab("practice");
+                  setCurrentQuestionIndex(0);
+                }}
+                className={`flex-1 flex flex-col items-center justify-center gap-1 py-2 px-1.5 rounded-neu-sm text-[11px] font-semibold transition-all ${
+                  activePracticeSource === "practice"
+                    ? "bg-[#e6ecf5] dark:bg-[#202734] text-blue-600 dark:text-blue-400 shadow-neu-inset dark:shadow-none font-bold border border-transparent dark:border-blue-600/50"
+                    : "bg-[#e6ecf5] dark:bg-[#181d24] text-slate-600 dark:text-slate-400 shadow-neu-flat-sm dark:shadow-none active:shadow-neu-inset hover:text-blue-600 dark:hover:text-blue-300"
+                }`}
+                title="Luyện tập với câu hỏi ôn tập của chuyên đề"
+              >
+                <BookOpen
+                  className={`w-4 h-4 ${
+                    activePracticeSource === "practice" ? "text-blue-600 dark:text-blue-400" : "text-blue-500 dark:text-slate-400"
+                  }`}
+                />
+                <div className="flex items-center justify-center gap-1 w-full leading-tight">
+                  <span className="truncate">Luyện tập</span>
+                  <span
+                    className={`text-[9px] px-1.5 py-0.2 rounded-full font-bold ${
+                      activePracticeSource === "practice"
+                        ? "bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300"
+                        : "bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400"
+                    }`}
+                  >
+                    {practiceQuestionsCount}
+                  </span>
+                </div>
+              </button>
+
+              <button
+                onClick={() => {
+                  soundManager.playClick();
+                  setActivePracticeSource("exam");
+                  setActiveTab("practice");
+                  setCurrentQuestionIndex(0);
+                }}
+                className={`flex-1 flex flex-col items-center justify-center gap-1 py-2 px-1.5 rounded-neu-sm text-[11px] font-semibold transition-all ${
+                  activePracticeSource === "exam"
+                    ? "bg-[#e6ecf5] dark:bg-[#202734] text-amber-600 dark:text-amber-400 shadow-neu-inset dark:shadow-none font-bold border border-transparent dark:border-amber-600/50"
+                    : "bg-[#e6ecf5] dark:bg-[#181d24] text-slate-600 dark:text-slate-400 shadow-neu-flat-sm dark:shadow-none active:shadow-neu-inset hover:text-amber-600 dark:hover:text-amber-300"
+                }`}
+                title="Thử sức với câu hỏi đề thi chính thức tốt nghiệp THPT"
+              >
+                <Award
+                  className={`w-4 h-4 ${
+                    activePracticeSource === "exam" ? "text-amber-600 dark:text-amber-400" : "text-amber-500 dark:text-slate-400"
+                  }`}
+                />
+                <div className="flex items-center justify-center gap-1 w-full leading-tight">
+                  <span className="truncate">Thử sức</span>
+                  <span
+                    className={`text-[9px] px-1.5 py-0.2 rounded-full font-bold ${
+                      activePracticeSource === "exam"
+                        ? "bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-300"
+                        : "bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400"
+                    }`}
+                  >
+                    {examQuestionsCount}
+                  </span>
+                </div>
+              </button>
+            </div>
+          )}
+
+          {/* Bộ chuyển đổi nhanh 1-chạm giữa Lý thuyết, Phần 1 (4 lựa chọn), Phần 2 (Đúng / Sai), Chạy Code Python, Web IDE & SQL Studio */}
+          {activeTab !== "analytics" && (currentHasTheory || tfQuestionsCount > 0 || saQuestionsCount > 0 || isPythonTopic || isWebTopic || isSqlTopic) && (
+            <div className="flex items-center gap-1.5 sm:gap-2 p-1.5 rounded-neu-sm bg-[#e6ecf5] dark:bg-[#181d24] shadow-neu-inset-sm dark:shadow-none border border-transparent dark:border-slate-800">
+              {currentHasTheory && (
+                <button
+                  onClick={() => {
+                    soundManager.playClick();
+                    setActiveTab("theory");
+                  }}
+                  className={`flex-1 flex flex-col items-center justify-center gap-1 py-2 px-1.5 rounded-neu-sm text-[11px] font-semibold transition-all ${
+                    activeTab === "theory"
+                      ? "bg-[#e6ecf5] dark:bg-[#202734] text-blue-600 dark:text-blue-400 shadow-neu-inset dark:shadow-none font-bold border border-transparent dark:border-blue-600/50"
+                      : "bg-[#e6ecf5] dark:bg-[#181d24] text-slate-600 dark:text-slate-400 shadow-neu-flat-sm dark:shadow-none active:shadow-neu-inset hover:text-blue-600 dark:hover:text-blue-300"
+                  }`}
+                  title="Xem tóm tắt lý thuyết trọng tâm"
+                >
+                  <BookOpen className={`w-4 h-4 ${activeTab === "theory" ? "text-blue-600 dark:text-blue-400" : "text-blue-500 dark:text-slate-400"}`} />
+                  <span className="truncate w-full text-center leading-tight">
+                    Lý thuyết
+                  </span>
+                </button>
+              )}
+
+              {mcQuestionsCount > 0 && (
+                <button
+                  onClick={() => {
+                    soundManager.playClick();
+                    setActiveTab("practice");
+                    setActiveQuestionFormat("mc");
+                    setCurrentQuestionIndex(0);
+                  }}
+                  className={`flex-1 flex flex-col items-center justify-center gap-1 py-2 px-1.5 rounded-neu-sm text-[11px] font-semibold transition-all ${
+                    activeTab === "practice" && activeQuestionFormat === "mc"
+                      ? "bg-[#e6ecf5] dark:bg-[#202734] text-blue-600 dark:text-blue-400 shadow-neu-inset dark:shadow-none font-bold border border-transparent dark:border-blue-600/50"
+                      : "bg-[#e6ecf5] dark:bg-[#181d24] text-slate-600 dark:text-slate-400 shadow-neu-flat-sm dark:shadow-none active:shadow-neu-inset hover:text-blue-600 dark:hover:text-blue-300"
+                  }`}
+                  title="Phần 1: Trắc nghiệm 4 lựa chọn"
+                >
+                  <ListOrdered
+                    className={`w-4 h-4 ${
+                      activeTab === "practice" && activeQuestionFormat === "mc"
+                        ? "text-blue-600 dark:text-blue-400"
+                        : "text-indigo-600 dark:text-slate-400"
+                    }`}
+                  />
+                  <div className="flex items-center justify-center gap-1 w-full leading-tight">
+                    <span className="truncate">Phần 1</span>
+                    <span
+                      className={`text-[9px] px-1.5 py-0.2 rounded-full font-bold ${
+                        activeTab === "practice" && activeQuestionFormat === "mc"
+                          ? "bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300"
+                          : "bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400"
+                      }`}
+                    >
+                      {mcQuestionsCount}
+                    </span>
+                  </div>
+                </button>
+              )}
+
+              {tfQuestionsCount > 0 && (
+                <button
+                  onClick={() => {
+                    soundManager.playClick();
+                    setActiveTab("practice");
+                    setActiveQuestionFormat("tf");
+                    setCurrentQuestionIndex(0);
+                  }}
+                  className={`flex-1 flex flex-col items-center justify-center gap-1 py-2 px-1.5 rounded-neu-sm text-[11px] font-semibold transition-all ${
+                    activeTab === "practice" && activeQuestionFormat === "tf"
+                      ? "bg-[#e6ecf5] dark:bg-[#202734] text-blue-600 dark:text-blue-400 shadow-neu-inset dark:shadow-none font-bold border border-transparent dark:border-blue-600/50"
+                      : "bg-[#e6ecf5] dark:bg-[#181d24] text-slate-600 dark:text-slate-400 shadow-neu-flat-sm dark:shadow-none active:shadow-neu-inset hover:text-blue-600 dark:hover:text-blue-300"
+                  }`}
+                  title="Phần 2: Trắc nghiệm Đúng / Sai"
+                >
+                  <CheckCheck
+                    className={`w-4 h-4 ${
+                      activeTab === "practice" && activeQuestionFormat === "tf"
+                        ? "text-blue-600 dark:text-blue-400"
+                        : "text-cyan-600 dark:text-slate-400"
+                    }`}
+                  />
+                  <div className="flex items-center justify-center gap-1 w-full leading-tight">
+                    <span className="truncate">Phần 2</span>
+                    <span
+                      className={`text-[9px] px-1.5 py-0.2 rounded-full font-bold ${
+                        activeTab === "practice" && activeQuestionFormat === "tf"
+                          ? "bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300"
+                          : "bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400"
+                      }`}
+                    >
+                      {tfQuestionsCount}
+                    </span>
+                  </div>
+                </button>
+              )}
+
+              {saQuestionsCount > 0 && (
+                <button
+                  onClick={() => {
+                    soundManager.playClick();
+                    setActiveTab("practice");
+                    setActiveQuestionFormat("sa");
+                    setCurrentQuestionIndex(0);
+                  }}
+                  className={`flex-1 flex flex-col items-center justify-center gap-1 py-2 px-1.5 rounded-neu-sm text-[11px] font-semibold transition-all ${
+                    activeTab === "practice" && activeQuestionFormat === "sa"
+                      ? "bg-[#e6ecf5] dark:bg-[#202734] text-blue-600 dark:text-blue-400 shadow-neu-inset dark:shadow-none font-bold border border-transparent dark:border-blue-600/50"
+                      : "bg-[#e6ecf5] dark:bg-[#181d24] text-slate-600 dark:text-slate-400 shadow-neu-flat-sm dark:shadow-none active:shadow-neu-inset hover:text-blue-600 dark:hover:text-blue-300"
+                  }`}
+                  title="Phần 3: Trả lời ngắn"
+                >
+                  <PenLine
+                    className={`w-4 h-4 ${
+                      activeTab === "practice" && activeQuestionFormat === "sa"
+                        ? "text-blue-600 dark:text-blue-400"
+                        : "text-violet-600 dark:text-slate-400"
+                    }`}
+                  />
+                  <div className="flex items-center justify-center gap-1 w-full leading-tight">
+                    <span className="truncate">Phần 3</span>
+                    <span
+                      className={`text-[9px] px-1.5 py-0.2 rounded-full font-bold ${
+                        activeTab === "practice" && activeQuestionFormat === "sa"
+                          ? "bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300"
+                          : "bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400"
+                      }`}
+                    >
+                      {saQuestionsCount}
+                    </span>
+                  </div>
+                </button>
+              )}
+
+              {isPythonTopic && (
+                <button
+                  onClick={() => {
+                    soundManager.playClick();
+                    setActiveTab("ide");
+                  }}
+                  className={`flex-1 flex flex-col items-center justify-center gap-1 py-2 px-1.5 rounded-neu-sm text-[11px] font-semibold transition-all ${
+                    activeTab === "ide"
+                      ? "bg-[#e6ecf5] dark:bg-[#202734] text-blue-600 dark:text-blue-400 shadow-neu-inset dark:shadow-none font-bold border border-transparent dark:border-blue-600/50"
+                      : "bg-[#e6ecf5] dark:bg-[#181d24] text-slate-600 dark:text-slate-400 shadow-neu-flat-sm dark:shadow-none active:shadow-neu-inset hover:text-blue-600 dark:hover:text-blue-300"
+                  }`}
+                  title="Mở trình soạn thảo & Chạy code Python"
+                >
+                  <Terminal
+                    className={`w-4 h-4 ${
+                      activeTab === "ide" ? "text-blue-600 dark:text-blue-400" : "text-emerald-600 dark:text-slate-400"
+                    }`}
+                  />
+                  <span className="truncate w-full text-center leading-tight">
+                    Chạy Code
+                  </span>
+                </button>
+              )}
+
+              {isWebTopic && (
+                <button
+                  onClick={() => {
+                    soundManager.playClick();
+                    setActiveTab("web-ide");
+                  }}
+                  className={`flex-1 flex flex-col items-center justify-center gap-1 py-2 px-1.5 rounded-neu-sm text-[11px] font-semibold transition-all ${
+                    activeTab === "web-ide"
+                      ? "bg-[#e6ecf5] dark:bg-[#202734] text-blue-600 dark:text-blue-400 shadow-neu-inset dark:shadow-none font-bold border border-transparent dark:border-blue-600/50"
+                      : "bg-[#e6ecf5] dark:bg-[#181d24] text-slate-600 dark:text-slate-400 shadow-neu-flat-sm dark:shadow-none active:shadow-neu-inset hover:text-blue-600 dark:hover:text-blue-300"
+                  }`}
+                  title="Mở trình soạn thảo & Xem trước HTML & CSS (Web IDE)"
+                >
+                  <Globe
+                    className={`w-4 h-4 ${
+                      activeTab === "web-ide" ? "text-blue-600 dark:text-blue-400" : "text-blue-500 dark:text-slate-400"
+                    }`}
+                  />
+                  <span className="truncate w-full text-center leading-tight">
+                    Web IDE
+                  </span>
+                </button>
+              )}
+
+              {isSqlTopic && (
+                <button
+                  onClick={() => {
+                    soundManager.playClick();
+                    setActiveTab("sql-ide");
+                  }}
+                  className={`flex-1 flex flex-col items-center justify-center gap-1 py-2 px-1.5 rounded-neu-sm text-[11px] font-semibold transition-all ${
+                    activeTab === "sql-ide"
+                      ? "bg-[#e6ecf5] dark:bg-[#202734] text-emerald-700 dark:text-emerald-400 shadow-neu-inset dark:shadow-none font-bold border border-transparent dark:border-emerald-600/50"
+                      : "bg-[#e6ecf5] dark:bg-[#181d24] text-slate-600 dark:text-slate-400 shadow-neu-flat-sm dark:shadow-none active:shadow-neu-inset hover:text-emerald-700 dark:hover:text-emerald-300"
+                  }`}
+                  title="Mở SQL Studio & Truy vấn Cơ sở dữ liệu mẫu"
+                >
+                  <Database
+                    className={`w-4 h-4 ${
+                      activeTab === "sql-ide" ? "text-emerald-600 dark:text-emerald-400" : "text-emerald-600 dark:text-slate-400"
+                    }`}
+                  />
+                  <span className="truncate w-full text-center leading-tight">
+                    SQL Studio
+                  </span>
+                </button>
+              )}
+            </div>
+          )}
+
+          {activeTab === "ide" ? (
+            /* Tab Trình soạn thảo & Chạy Code Python */
+            <div className="w-full pb-20 animate-fade-in">
+              <PythonIde initialCode={ideCodeToRun} />
+            </div>
+          ) : activeTab === "web-ide" ? (
+            /* Tab Trình soạn thảo & Xem trước HTML & CSS Web IDE */
+            <div className="w-full pb-20 animate-fade-in">
+              <HtmlCssIde
+                initialHtml={webIdeCodeToRun?.html}
+                initialCss={webIdeCodeToRun?.css}
+              />
+            </div>
+          ) : activeTab === "sql-ide" ? (
+            /* Tab Trực quan hóa & Truy vấn CSDL SQL Studio */
+            <div className="w-full pb-20 animate-fade-in">
+              <SqlIde
+                initialQuery={sqlCodeToRun}
+                initialDatasetId={sqlDatasetIdToRun}
+              />
+            </div>
+          ) : activeTab === "theory" ? (
+            /* Tab Tóm Tắt & Tra Cứu Lý Thuyết Trọng Tâm */
+            <TheoryViewer
+              topicId={selectedTopicId}
+              onStartPractice={(part) => {
+                setActiveTab("practice");
+                if (part === "tf" && tfQuestionsCount > 0) {
+                  setActiveQuestionFormat("tf");
+                } else {
+                  setActiveQuestionFormat("mc");
+                }
+                setCurrentQuestionIndex(0);
+              }}
+              onOpenIdeWithCode={(codeSnippet) => {
+                setIdeCodeToRun(codeSnippet);
+                setActiveTab("ide");
+              }}
+              onOpenWebIdeWithCode={(codeSnippet) => {
+                if (codeSnippet.includes("<") || codeSnippet.includes("<!DOCTYPE")) {
+                  setWebIdeCodeToRun({ html: codeSnippet, css: "" });
+                } else {
+                  setWebIdeCodeToRun({
+                    html: `<div class="box">\n  <h3>Ví dụ thực hành</h3>\n  <p>Đoạn văn được áp dụng kiểu CSS.</p>\n</div>`,
+                    css: codeSnippet,
+                  });
+                }
+                setActiveTab("web-ide");
+              }}
+              onOpenSqlIdeWithCode={(codeSnippet) => {
+                setSqlCodeToRun(codeSnippet);
+                setActiveTab("sql-ide");
+              }}
+            />
+          ) : activeTab === "practice" ? (
+            <>
+              {/* Banner / Thẻ kỳ thi kiểm tra trực tuyến đang mở do Giáo viên xuất bản (Luôn nổi bật trên điện thoại) */}
+              {publishedExams.length > 0 && (
+                <div className="space-y-3 animate-fade-in mb-4">
+                  {publishedExams.map((exam) => (
+                    <div
+                      key={exam.id}
+                      className="p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-blue-900 via-indigo-900 to-slate-900 text-white shadow-neu-blue space-y-3 border-2 border-amber-400/80"
+                    >
+                      <div className="flex items-center justify-between gap-2 flex-wrap">
+                        <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-500 text-white text-[11px] font-black tracking-wide uppercase shadow">
+                          <span className="w-2.5 h-2.5 rounded-full bg-white animate-pulse" />
+                          <span>KỲ THI TRỰC TUYẾN ĐANG MỞ</span>
+                        </div>
+                        <span className="text-xs text-amber-300 font-bold">
+                          ⏳ {exam.durationMinutes} phút • 📝 {exam.totalQuestions} câu
+                        </span>
+                      </div>
+
+                      <div>
+                        <h3 className="text-sm sm:text-base font-black text-white">{exam.title}</h3>
+                        <p className="text-xs text-blue-200 pt-0.5">
+                          Lớp được giao: <strong>{exam.targetClasses.includes("all") ? "Toàn khối 12" : exam.targetClasses.join(", ")}</strong> • Chế độ giám sát chống gian lận đa tầng
+                        </p>
+                      </div>
+
+                      <button
+                        type="button"
+                        onClick={async () => {
+                          soundManager.playClick();
+                          // Việc (19, M15): mật khẩu phòng thi kiểm tra phía
+                          // server qua POST /api/exams/unlock — client KHÔNG
+                          // còn đọc `exam.examPassword` (đề HS nhận đã lược
+                          // mật khẩu nên cũng không biết trước đề có mật khẩu
+                          // hay không). Luồng: gọi unlock không mật khẩu →
+                          // server trả 401 + requiresPassword thì hỏi mật khẩu
+                          // rồi gọi lại; sai mật khẩu → báo sai, không mở đề.
+                          const tryUnlock = async (password?: string) => {
+                            const res = await fetch("/api/exams/unlock", {
+                              method: "POST",
+                              headers: { "Content-Type": "application/json" },
+                              body: JSON.stringify({
+                                examId: exam.id,
+                                ...(password !== undefined ? { password } : {}),
+                              }),
+                            });
+                            const data = await res.json().catch(() => null);
+                            return { res, data };
+                          };
+                          try {
+                            const first = await tryUnlock();
+                            if (first.res.ok && first.data?.success && first.data.exam) {
+                              setActiveStrictExam(first.data.exam);
+                              return;
+                            }
+                            if (first.res.status === 401 && first.data?.requiresPassword) {
+                              const pass = prompt("Bài kiểm tra này có mật khẩu. Vui lòng nhập mật khẩu phòng thi do Thầy/Cô cung cấp:");
+                              if (pass === null) return;
+                              const second = await tryUnlock(pass);
+                              if (second.res.ok && second.data?.success && second.data.exam) {
+                                setActiveStrictExam(second.data.exam);
+                                return;
+                              }
+                              alert("Mật khẩu phòng thi không chính xác!");
+                              return;
+                            }
+                            alert(first.data?.message || "Không mở được phòng thi. Vui lòng thử lại.");
+                          } catch {
+                            alert("Không kết nối được máy chủ. Vui lòng thử lại.");
+                          }
+                        }}
+                        className="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 text-slate-950 font-black text-xs sm:text-sm active:scale-98 transition flex items-center justify-center gap-2 cursor-pointer shadow-lg"
+                      >
+                        <ShieldAlert className="w-4 h-4 text-slate-950" />
+                        <span>VÀO PHÒNG THI NGAY ({exam.title})</span>
+                        <ArrowRight className="w-4 h-4 text-slate-950" />
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              {currentQuestion ? (
+                <>
+
+                  {/* Nhiệm vụ học tập theo tuần chuẩn Kế hoạch GD1 */}
+                  <WeeklyGoalCard
+                    selectedTopicId={selectedTopicId}
+                    attempts={attempts}
+                    onSelectTopic={handleSelectTopic}
+                  />
+
+                  {/* Toast thông báo xáo trộn thành công */}
+                  {shuffleToastMessage && (
+                    <div className="p-2.5 rounded-neu-sm bg-gradient-to-r from-blue-600 to-indigo-600 text-white text-xs font-bold text-center shadow-lg animate-fade-in flex items-center justify-center gap-2">
+                      <Sparkles className="w-4 h-4 text-amber-300 animate-pulse flex-shrink-0" />
+                      <span>{shuffleToastMessage}</span>
+                    </div>
+                  )}
+
+
+                  {/* Bảng ma trận điều hướng câu hỏi nhanh 1-chạm chia chặng */}
+                  {activePracticeQuestions.length > 1 && (
+                    <QuestionPalette
+                      totalQuestions={activePracticeQuestions.length}
+                      currentIndex={currentQuestionIndex}
+                      onSelectIndex={(idx) => {
+                        setCurrentQuestionIndex(idx);
+                      }}
+                      isAnswered={isPracticeQuestionAnswered}
+                      isCorrect={isPracticeQuestionCorrect}
+                      isShuffled={isShuffleEnabled}
+                      onToggleShuffle={handleToggleShuffle}
+                      onRetakeTopic={() => handleRetakeAndShuffleTopic()}
+                      onQuickSprint={handleQuickSprint}
+                      wrongQuestionsCount={wrongQuestionIds.size}
+                      onReviewMistakes={handleReviewMistakes}
+                    />
+                  )}
+
+                  {/* Thẻ câu hỏi và các phương án */}
+                  <QuestionCard
+                    question={currentQuestion}
+                    currentIndex={currentQuestionIndex}
+                    totalInTopic={activePracticeQuestions.length}
+                    selectedOption={selectedOption}
+                    onSelectOption={setSelectedOption}
+                    selectedTF={selectedTF}
+                    onSelectTF={handleSelectTF}
+                    shortAnswer={shortAnswerInput}
+                    onShortAnswerChange={setShortAnswerInput}
+                    shortAnswerCorrect={
+                      hasAnswered && currentQuestion.type === "short_answer"
+                        ? sessionAnswers[currentQuestion.id]?.isCorrect ?? null
+                        : null
+                    }
+                    hasAnswered={hasAnswered}
+                    comboStreak={comboStreak}
+                    nextQuestionContent={buildQuestionSpeechText(
+                      activePracticeQuestions[currentQuestionIndex + 1]
+                    )}
+                    onOpenIde={(codeSnippet, title, defaultInput, targetAnswer, questionNumber) => {
+                      // Luôn gán lại code (kể cả undefined): nếu giữ code cũ
+                      // thì câu không có mã nguồn sẽ mở nhầm code của câu
+                      // trước đó (lỗi thầy báo 07/12/2026).
+                      setIdeDrawerCode(codeSnippet);
+                      setIdeDrawerTitle(title);
+                      setIdeDrawerStdin(defaultInput);
+                      setIdeDrawerTargetAnswer(targetAnswer);
+                      setIdeDrawerQuestionNumber(questionNumber);
+                      setIsIdeDrawerOpen(true);
+                    }}
+                    onOpenWebIde={(htmlSnippet, cssSnippet, title, targetAnswer, questionNumber) => {
+                      // Luôn gán lại (kể cả undefined) — như onOpenIde: tránh
+                      // mở nhầm mã HTML/CSS của câu trước đó.
+                      setWebIdeDrawerHtml(htmlSnippet);
+                      setWebIdeDrawerCss(cssSnippet);
+                      setWebIdeDrawerTitle(title);
+                      setWebIdeDrawerTargetAnswer(targetAnswer);
+                      setWebIdeDrawerQuestionNumber(questionNumber);
+                      setIsWebIdeDrawerOpen(true);
+                    }}
+                    onOpenSqlIde={(query, datasetId, title, targetQuestionId) => {
+                      setSqlDrawerQuery(query);
+                      setSqlDrawerDatasetId(datasetId);
+                      setSqlDrawerTitle(title);
+                      setSqlDrawerTargetQuestionId(targetQuestionId);
+                      setIsSqlDrawerOpen(true);
+                    }}
+                    onAskAiTutor={() => setIsSocraticOpen(true)}
+                  />
+
+                  {/* Bảng Gợi ý Socratic theo từng bậc */}
+                  <StepHintPanel
+                    question={currentQuestion}
+                    hintLevel={hintLevel}
+                    onAdvanceHint={handleAdvanceHint}
+                    isOpen={isHintOpen}
+                    onClose={() => setIsHintOpen(false)}
+                  />
+
+                  {/* Thông báo khi hoàn thành câu hỏi cuối cùng của chủ đề */}
+                  {currentQuestionIndex === activePracticeQuestions.length - 1 && hasAnswered && (
+                    <div className="p-4 rounded-2xl bg-gradient-to-br from-blue-50 to-indigo-50 dark:from-blue-950/40 dark:to-indigo-950/40 border border-blue-200 dark:border-blue-800 shadow-neu-flat text-center space-y-3 animate-fade-in">
+                      <div className="flex items-center justify-center gap-2 text-blue-700 dark:text-blue-300 font-bold text-sm">
+                        <Sparkles className="w-5 h-5 text-amber-500 animate-bounce" />
+                        <span>Chúc mừng! Bạn đã hoàn thành tất cả câu hỏi của chủ đề này!</span>
+                      </div>
+                      <p className="text-xs text-slate-600 dark:text-slate-400">
+                        Hãy làm lại với đề và đáp án đảo ngẫu nhiên mới để kiểm tra sự vững vàng của kiến thức.
+                      </p>
+                      <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
+                        <button
+                          type="button"
+                          onClick={() => handleRetakeAndShuffleTopic()}
+                          className="px-4 py-2 rounded-neu-sm bg-gradient-to-r from-blue-600 to-indigo-600 text-white text-xs font-bold shadow-neu-flat-xs active:shadow-neu-inset flex items-center gap-2 hover:opacity-95 transition cursor-pointer"
+                        >
+                          <RotateCcw className="w-4 h-4" />
+                          <span>Làm lại chủ đề (Đảo mới)</span>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setActiveTab("analytics")}
+                          className="px-4 py-2 rounded-neu-sm bg-[#e6ecf5] dark:bg-[#202734] text-slate-700 dark:text-slate-300 text-xs font-bold shadow-neu-flat-xs active:shadow-neu-inset border border-slate-300/60 dark:border-slate-700 transition cursor-pointer"
+                        >
+                          <span>Xem phân tích điểm yếu</span>
+                        </button>
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Khoảng đệm để không bị che bởi Fixed Bottom Bar */}
+                  <div className="h-20" />
+                </>
+              ) : (
+                <div className="p-6 rounded-neu bg-[#e6ecf5] shadow-neu-flat text-center space-y-2">
+                  <p className="text-sm font-bold text-slate-700">
+                    Chủ đề này hiện chưa có câu hỏi ôn tập
+                  </p>
+                  <p className="text-xs text-slate-500">
+                    Thầy cô quản trị viên sẽ sớm cập nhật ngân hàng câu hỏi mới từ Google Drive.
                   </p>
                 </div>
-                <button className="btn ghost" style={{ minHeight: 44, padding: "8px 14px" }} onClick={() => { setStudentId(null); localStorage.removeItem("aob-student"); setPlan(null); }}>Đổi tên</button>
-              </div>
-              <div className="hero-stats">
-                <div className="stat"><b>{plan?.avgPct ?? avgPct ?? "—"}{typeof (plan?.avgPct ?? avgPct) === "number" ? "%" : ""}</b><span>Điểm trung bình</span></div>
-                <div className="stat"><b>{plan?.totalAttempts ?? attempts.length}</b><span>Lượt đã làm</span></div>
-                <div className="stat"><b>{plan?.streak ?? 0} ngày</b><span>Học liên tiếp</span></div>
-                <div className="stat"><b>{wrong.length}</b><span>Câu đang sai</span></div>
-              </div>
-              <div className="scorebands" aria-label="Thang điểm vòng cấp cơ sở">
-                <div className="scoreband low"><b>Dưới 700 điểm</b>Cần trau dồi thêm</div>
-                <div className="scoreband pass"><b>700–999 điểm</b>Đạt chứng chỉ điện tử</div>
-                <div className="scoreband top"><b>1000 điểm</b>Điểm tuyệt đối</div>
-              </div>
-              {plan && plan.badges.some((b) => b.earned) && (
-                <p style={{ margin: "12px 0 0" }}>
-                  {plan.badges.map((b) => (
-                    <span key={b.id} className={b.earned ? "badge earned" : "badge locked"} title={b.detail}>{b.earned ? "★ " : ""}{b.label}</span>
-                  ))}
-                </p>
+              )}
+            </>
+          ) : (
+            /* Tab Thống Kê & Phân Tích Điểm Yếu */
+            <StatsDashboard
+              topics={currentSubject?.topics || []}
+              questions={questions}
+              attempts={attempts}
+              onSelectTopicToPractice={(topicId) => {
+                handleRetakeAndShuffleTopic(topicId);
+              }}
+            />
+          )}
+        </main>
+
+        {/* Khoảng trống cuối trang để nội dung không bị thanh điều hướng dưới chân che (cả điện thoại và máy tính) */}
+        {!(activeTab === "practice" && currentQuestion) && (
+          <div className="h-20 md:h-24" aria-hidden="true" />
+        )}
+      </div>
+
+      {/* Thanh nút bấm luôn cố định ở mép dưới, màu xanh dương (khi ở tab Luyện tập) */}
+      {activeTab === "practice" && currentQuestion && (
+        <FixedBottomBar
+          hasAnswered={hasAnswered}
+          selectedOption={selectedOption}
+          canSubmit={
+            currentQuestion.type === "true_false"
+              ? Object.keys(selectedTF).length > 0
+              : currentQuestion.type === "short_answer"
+              ? shortAnswerInput.trim().length > 0
+              : !!selectedOption
+          }
+          isLastQuestion={currentQuestionIndex === topicQuestions.length - 1}
+          onCheckAnswer={handleCheckAnswer}
+          onNextQuestion={handleNextQuestion}
+          onRetakeTopic={() => handleRetakeAndShuffleTopic()}
+          onToggleHint={handleToggleHint}
+          onOpenSocraticTutor={() => setIsSocraticOpen(true)}
+          hintLevel={hintLevel}
+        />
+      )}
+
+      {/* Trạng thái đồng bộ bài làm: hiện khi còn bài chưa gửi được lên máy chủ */}
+      {user && syncQueue.pending > 0 && (
+        <div
+          className={`fixed left-3 bottom-20 md:bottom-24 z-40 px-3 py-1.5 rounded-full text-[11px] font-bold shadow-lg flex items-center gap-1.5 ${
+            syncQueue.status === "failed"
+              ? "bg-rose-100 text-rose-800 border border-rose-300"
+              : "bg-amber-100 text-amber-800 border border-amber-300"
+          }`}
+          role="status"
+        >
+          <span className="relative flex h-2 w-2">
+            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75" />
+            <span className="relative inline-flex rounded-full h-2 w-2 bg-amber-500" />
+          </span>
+          {syncQueue.status === "syncing"
+            ? "Đang đồng bộ bài làm…"
+            : syncQueue.status === "failed"
+              ? `Chưa đồng bộ (${syncQueue.pending}) — kiểm tra mạng, hệ thống sẽ tự gửi lại`
+              : `Chưa đồng bộ (${syncQueue.pending}) — sẽ tự gửi lại`}
+        </div>
+      )}
+
+      {/* Thanh điều hướng dưới chân — chỉ trên điện thoại, ẩn khi đang làm bài (thanh Kiểm Tra Đáp Án hiện thay) */}
+      {!(activeTab === "practice" && currentQuestion) && (
+        <BottomNav
+          activeTab={activeTab}
+          onChangeTab={setActiveTab}
+          isSidebarOpen={isSidebarOpen}
+          onOpenSidebar={() => setIsSidebarOpen(true)}
+          onStartMockExam={handleStartMockExam}
+        />
+      )}
+
+      {/* Cửa sổ Gia sư Socratic tương tác động (Không lộ đáp án) */}
+      {currentQuestion && (
+        <SocraticTutorDrawer
+          isOpen={isSocraticOpen}
+          onClose={() => setIsSocraticOpen(false)}
+          question={currentQuestion}
+          selectedOption={selectedOption}
+          hasAnswered={hasAnswered}
+          isCorrect={
+            hasAnswered
+              ? currentQuestion.type === "true_false"
+                ? true
+                : currentQuestion.type === "short_answer"
+                ? sessionAnswers[currentQuestion.id]?.isCorrect
+                : selectedOption === currentQuestion.correctAnswer
+              : undefined
+          }
+        />
+      )}
+
+      {/* Hộp thoại chuyển đổi môn ôn tập thông minh */}
+      <SubjectSwitchModal
+        isOpen={isSubjectModalOpen}
+        onClose={() => setIsSubjectModalOpen(false)}
+        subjects={visibleSubjects}
+        selectedSubjectId={selectedSubjectId}
+        onSelectSubject={handleSelectSubject}
+      />
+
+      {/* Cửa sổ Python IDE Drawer nổi để học sinh thử nghiệm code khi đang làm bài */}
+      <PythonIdeDrawer
+        isOpen={isIdeDrawerOpen}
+        onClose={() => setIsIdeDrawerOpen(false)}
+        initialCode={ideDrawerCode}
+        initialStdin={ideDrawerStdin}
+        exerciseTitle={ideDrawerTitle}
+        exerciseTargetAnswer={ideDrawerTargetAnswer}
+        exerciseQuestionNumber={ideDrawerQuestionNumber}
+      />
+
+      {/* Cửa sổ Web IDE (HTML & CSS) Drawer nổi để học sinh xem trước trang web khi đang làm bài */}
+      <HtmlCssIdeDrawer
+        isOpen={isWebIdeDrawerOpen}
+        onClose={() => setIsWebIdeDrawerOpen(false)}
+        initialHtml={webIdeDrawerHtml}
+        initialCss={webIdeDrawerCss}
+        exerciseTitle={webIdeDrawerTitle}
+        exerciseTargetAnswer={webIdeDrawerTargetAnswer}
+        exerciseQuestionNumber={webIdeDrawerQuestionNumber}
+      />
+
+      {/* Cửa sổ SQL Studio Drawer nổi để học sinh truy vấn CSDL khi đang làm bài */}
+      <SqlIdeDrawer
+        isOpen={isSqlDrawerOpen}
+        onClose={() => setIsSqlDrawerOpen(false)}
+        initialQuery={sqlDrawerQuery}
+        initialDatasetId={sqlDrawerDatasetId}
+        exerciseTitle={sqlDrawerTitle}
+        exerciseTargetQuestionId={sqlDrawerTargetQuestionId}
+      />
+
+      {/* Cổng đăng nhập cho Học sinh & Giáo viên */}
+      <LoginModal />
+
+      {/* Modal hiển thị kết quả chấm điểm bài thi trực tuyến */}
+      {isStrictResultModalOpen && strictExamResult && (
+        <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-md flex items-center justify-center p-4 animate-fade-in">
+          <div className="max-w-md w-full p-6 rounded-2xl bg-[#e6ecf5] dark:bg-[#1a1f26] shadow-2xl border border-white/60 space-y-4 text-center">
+            <div
+              className={`w-16 h-16 rounded-full mx-auto flex items-center justify-center shadow-lg ${
+                strictExamResult.isDisqualified
+                  ? "bg-rose-100 text-rose-600 animate-bounce"
+                  : strictExamResult.totalScore >= 5.0
+                  ? "bg-emerald-100 text-emerald-600"
+                  : "bg-amber-100 text-amber-600"
+              }`}
+            >
+              {strictExamResult.isDisqualified ? (
+                <ShieldAlert className="w-8 h-8" />
+              ) : (
+                <Award className="w-8 h-8" />
               )}
             </div>
 
-            {tab === "lotrinh" && (
-              <div>
-                <div className="card">
-                  <h2>3 việc của hôm nay</h2>
-                  <p className="muted">Lộ trình riêng của em, soạn theo kết quả làm bài của em — không phải kế hoạch chung cho cả lớp.</p>
-                  {plan ? plan.today.map((t, i) => (
-                    <div key={t.id} className={"task" + (t.done ? " done" : "")}>
-                      <span className="task-no">{i + 1}</span><h3>{t.title}</h3>
-                      <p className="muted">{t.detail}</p>
-                      <div className="btnrow">
-                        {t.done
-                          ? <span className="badge earned">{t.doneLabel || "Đã xong"}</span>
-                          : <button className="btn" style={{ minHeight: 48 }} onClick={() => doTask(t)}>{t.cta}</button>}
-                      </div>
-                    </div>
-                  )) : <p className="muted">Đang soạn lộ trình riêng cho em…</p>}
+            <div className="space-y-1">
+              <span className="text-[10px] font-black uppercase tracking-wider text-slate-500">
+                Kết Quả Khảo Thí Trực Tuyến
+              </span>
+              <h2 className="text-base sm:text-lg font-black text-slate-800 dark:text-slate-100">
+                {strictExamResult.examTitle}
+              </h2>
+              <p className="text-xs text-slate-500">
+                Thí sinh: <strong>{strictExamResult.studentName}</strong> • Lớp: <strong>{strictExamResult.className}</strong>
+              </p>
+            </div>
+
+            {strictExamResult.isDisqualified ? (
+              <div className="p-3.5 rounded-neu-sm bg-rose-50 dark:bg-rose-950/60 border border-rose-300 text-rose-800 dark:text-rose-200 text-xs font-bold space-y-1">
+                <p>BÀI THI BỊ ĐÌNH CHỈ DO VI PHẠM QUY CHẾ</p>
+                <p className="text-[11px] font-normal text-rose-700 dark:text-rose-300">
+                  {strictExamResult.disqualifiedReason}
+                </p>
+              </div>
+            ) : (
+              <div className="space-y-3">
+                <div className="p-4 rounded-neu-sm bg-blue-50/80 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-900/60 space-y-1">
+                  <span className="text-xs text-blue-700 dark:text-blue-300 font-bold">Tổng điểm đạt được</span>
+                  <div className="text-4xl font-black text-blue-700 dark:text-blue-400">
+                    {strictExamResult.totalScore} <span className="text-sm font-normal text-slate-500">/ 10.0</span>
+                  </div>
+                  <p className="text-[11px] text-slate-500">
+                    {strictExamResult.totalScore >= 8.0
+                      ? "Xếp loại: Giỏi 🎉"
+                      : strictExamResult.totalScore >= 6.5
+                      ? "Xếp loại: Khá 💪"
+                      : strictExamResult.totalScore >= 5.0
+                      ? "Xếp loại: Đạt yêu cầu 📚"
+                      : "Xếp loại: Cần cố gắng ôn luyện thêm ⚠️"}
+                  </p>
                 </div>
 
-                <div className="card">
-                  <h2>3 nơi học — mỗi nơi một việc</h2>
-                  <p className="muted">Học đúng nơi, đúng việc — không học trùng, không lạc hướng. Mã chung IIG_VIETTEL / VIETTEL_02 chỉ có trong link đăng ký IIG LMS, không phải mã thi Gmetrix của em.</p>
-                  {boot.strategy.places.map((p) => (
-                    <div key={p.name} style={{ margin: "12px 0" }}>
-                      <h3 style={{ margin: "6px 0" }}>{p.name}</h3>
-                      <p style={{ margin: "4px 0" }}><strong>{p.role}.</strong> {p.doThis}</p>
-                      <p className="muted" style={{ margin: "4px 0" }}>⚠ {p.dont}</p>
-                    </div>
-                  ))}
-                </div>
-
-                <div className="card">
-                  <h2>Chiến lược 700 điểm — 4 giai đoạn</h2>
-                  <p className="muted">Mục tiêu vòng cấp cơ sở: đạt từ 700/1000 điểm để nhận giấy chứng nhận điện tử của BTC. Bài thi chính thức 40–45 câu, 50 phút, theo 4 Lĩnh vực của Certiport.</p>
-                  {boot.strategy.phases.map((ph) => (
-                    <div key={ph.step} style={{ margin: "12px 0" }}>
-                      <h3 style={{ margin: "6px 0" }}>{ph.step} — {ph.title}</h3>
-                      <p style={{ margin: "4px 0" }}>{ph.goal}</p>
-                      <p className="muted" style={{ margin: "4px 0" }}>Xong khi: {ph.doneWhen}</p>
-                    </div>
-                  ))}
-                </div>
-
-                <div className="card">
-                  <h2>Sẵn sàng dùng mã Gmetrix chưa?</h2>
-                  {plan && plan.hasDiagnostic && (plan.mockLastPct ?? 0) >= 70 && plan.stillWrongCount === 0 ? (
-                    <p className="good"><strong>Em đã sẵn sàng!</strong> Đã chẩn đoán, đề thi thử tuần đạt {plan.mockLastPct}% và không còn câu sai nào. Làm theo checklist bên dưới rồi mới nhập mã Gmetrix.</p>
-                  ) : (
-                    <div>
-                      <p><strong>Chưa — đừng vội dùng mã.</strong> Mã của em chỉ có 1 lượt, luyện chắc rồi hãy dùng:</p>
-                      <ul>
-                        {!plan?.hasDiagnostic && <li>Chưa làm lượt chẩn đoán 15 câu.</li>}
-                        {plan?.hasDiagnostic && (plan.mockLastPct ?? 0) < 70 && <li>Đề thi thử tuần chưa đạt 70%{plan.mockLastPct !== null ? ` (mới ${plan.mockLastPct}%)` : " (chưa làm)"}.</li>}
-                        {(plan?.stillWrongCount ?? 0) > 0 && <li>Còn {plan?.stillWrongCount} câu đang sai — ôn lại theo lịch 1–3–7 ngày cho tới khi sạch.</li>}
-                      </ul>
-                      <p className="muted">Làm xong 96 câu vòng cấp cơ sở + đề thi thử 1 (50 câu) trên IIG LMS trước khi dùng mã.</p>
+                <div className={`grid gap-2 text-xs ${strictExamResult.details.some((d) => d.type === "short_answer") ? "grid-cols-3" : "grid-cols-2"}`}>
+                  <div className="p-2.5 rounded-neu-sm bg-[#e6ecf5] dark:bg-[#202734] shadow-neu-inset-sm">
+                    <span className="text-[10px] text-slate-500 block">Phần 1 (Trắc nghiệm):</span>
+                    <strong className="text-sm text-slate-800 dark:text-slate-100">{strictExamResult.mcScore}đ</strong>
+                    <span className="text-[10px] text-slate-500 block">({strictExamResult.totalCorrectMc} câu đúng)</span>
+                  </div>
+                  <div className="p-2.5 rounded-neu-sm bg-[#e6ecf5] dark:bg-[#202734] shadow-neu-inset-sm">
+                    <span className="text-[10px] text-slate-500 block">Phần 2 (Đúng / Sai):</span>
+                    <strong className="text-sm text-slate-800 dark:text-slate-100">{strictExamResult.tfScore}đ</strong>
+                    <span className="text-[10px] text-slate-500 block">({strictExamResult.totalCorrectTfStatements} ý đúng)</span>
+                  </div>
+                  {strictExamResult.details.some((d) => d.type === "short_answer") && (
+                    <div className="p-2.5 rounded-neu-sm bg-[#e6ecf5] dark:bg-[#202734] shadow-neu-inset-sm">
+                      <span className="text-[10px] text-slate-500 block">Phần 3 (Trả lời ngắn):</span>
+                      <strong className="text-sm text-slate-800 dark:text-slate-100">{strictExamResult.saScore ?? 0}đ</strong>
+                      <span className="text-[10px] text-slate-500 block">({strictExamResult.totalCorrectSa ?? 0} câu đúng)</span>
                     </div>
                   )}
                 </div>
 
-                <div className="card">
-                  <h2>Checklist trước khi dùng mã Gmetrix</h2>
-                  <ul>{boot.strategy.gmetrixChecklist.map((c, i) => <li key={i}>{c}</li>)}</ul>
-                </div>
-
-                <div className="card">
-                  <h2>Đề thi thử tuần</h2>
-                  {plan?.mockEligible ? (
-                    <>
-                      <p className="muted">
-                        {plan.mockDone
-                          ? `Em đã làm đề thi thử tuần này${plan.mockLastPct !== null ? `, đạt ${plan.mockLastPct}%` : ""}. Tuần sau làm lại đề mới để kiểm tra tiến bộ.`
-                          : "Đủ 30 câu, làm 1 lần/tuần để kiểm tra xem các OD đã sai trước đó đã đúng chưa."}
-                      </p>
-                      <div className="btnrow"><button className="btn green block" onClick={() => { setTab("tracnghiem"); startQuiz("mock"); }}>Làm đề thi thử tuần (30 câu)</button></div>
-                    </>
-                  ) : (
-                    <p className="muted">Làm xong lượt chẩn đoán 15 câu thì đề thi thử tuần sẽ mở cho em.</p>
-                  )}
-                </div>
-
-                {plan && (
-                  <div className="card">
-                    <h2>Mức vững từng Lĩnh vực</h2>
-                    {plan.domainMastery.map((d) => (
-                      <div key={d.domain}>
-                        <p style={{ margin: "10px 0 4px" }}><span className={`badge d${d.domain}`}>{DOMAIN_NAME[d.domain]}</span>
-                          {d.mastery === null ? "Chưa làm câu nào" : `${d.mastery}% đúng (${d.correct}/${d.correct + d.wrong} câu)`}</p>
-                        <div className="masterybar"><div className={`d${d.domain}`} style={{ width: `${d.mastery ?? 0}%` }} /></div>
-                      </div>
-                    ))}
-                    <p className="muted">Lĩnh vực 4 (đạo đức, pháp luật) không có câu trắc nghiệm — ôn qua bài học và workshop.</p>
-                  </div>
-                )}
-
-                <details className="card">
-                  <summary style={{ cursor: "pointer", fontWeight: 700, fontSize: 17 }}>Kế hoạch tự ôn 4 bước của BTC (xem chi tiết)</summary>
-                  <p><strong>Bước 1 — Làm lượt chẩn đoán, ghi mã OD sai:</strong> làm 1 lượt trắc nghiệm ở tab Trắc nghiệm, ghi lại mã OD (ví dụ 1.1, 3.1) của từng câu sai. Chỉ ôn đúng OD đã sai, không học lan man.</p>
-                  <p><strong>Bước 2 — Đọc bài học phù hợp:</strong> mở đúng bài học tương ứng với mã OD sai trong tab Bài học.</p>
-                  <p><strong>Bước 3 — Luyện trên IIG LMS (96 câu + đề thi thử 50 câu):</strong> đăng nhập IIG LMS, làm hết 96 câu vòng cấp cơ sở trực tiếp trên Booky (chấm và phản hồi ngay, đọc PDF giải thích đáp án 12 trang để hiểu vì sao sai), rồi làm đề thi thử 1 (50 câu, “AI or Behind - Round 1 - Sample Test 1”). Lưu ý: chỉ mở xem PDF đầu tiên hệ thống đã tính tiến độ 1/6 bài (17%) — phải làm bài mới tính là đã học xong.</p>
-                  <p><strong>Bước 4 — Thử trên Gmetrix:</strong> chỉ dùng mã khi đã sẵn sàng (mục “Sẵn sàng dùng mã Gmetrix chưa?” ở trên). Đăng nhập gmetrix.net, mở Generative AI Foundations → Practice Exams, làm ở <strong>Training Mode</strong> để xem giải thích đáp án sau từng câu. Chỉ chuyển sang <strong>Testing Mode</strong> (50 phút, mô phỏng thi thật, không xem đáp án) khi đã luyện xong. Mỗi lần bấm New test tốn 1 lượt của mã.</p>
-                </details>
-                <div className="card"><h2>Các mốc thời gian</h2>
-                  <p>Đăng ký dự thi: đến hết <strong>10/01/2027</strong></p>
-                  <p>Thi vòng cấp cơ sở: đến hết <strong>21/01/2027</strong></p>
-                  <p>Thi trên máy tính (Windows 10 trở lên), không thi bằng điện thoại. Mỗi mã code Gmetrix chỉ dùng 1 lần, 1 tài khoản chỉ đăng nhập 1 thiết bị/lần.</p>
-                </div>
-                <div className="card"><h2>6 nội dung BTC dặn có trong đề thi</h2>
-                  <p>1. Kế hoạch tự ôn 4 bước (ở trên). 2. Workshop cải tiến prompt qua 2 vòng. 3. Thêm đầu vào cho prompt (few-shot, bảng thuật ngữ, mẫu tài liệu, nguồn tham chiếu, lịch sử hội thoại). 4. Bốn yếu tố CONTENT – STYLE – PERSONA – CONTEXT. 5. Câu kiểm tra Domain 1: Transformer, diffusion, GAN, VAE là bốn nhóm mô hình trong đề cương (đáp án B). 6. Sáu giới hạn của GenAI.</p>
-                  <div className="btnrow"><button className="btn" onClick={() => setTab("baihoc")}>Bắt đầu học Bài học</button></div>
+                <div className="p-2 rounded-full text-[11px] font-bold text-slate-600 dark:text-slate-400 bg-[#e6ecf5] dark:bg-[#202734] shadow-neu-flat-xs flex items-center justify-center gap-1.5">
+                  <ShieldAlert className="w-3.5 h-3.5 text-blue-600" />
+                  <span>Số lần rời màn hình: <strong>{strictExamResult.tabSwitchCount}</strong> lần</span>
                 </div>
               </div>
             )}
 
-            {tab === "baihoc" && (
-              <div>
-                {boot.lessons.map((l) => {
-                  const dm = plan?.domainMastery.find((x) => x.domain === l.domain);
-                  return (
-                    <div className="card lesson" key={l.domain}>
-                      <div className={`lesson-head d${l.domain}`} onClick={() => setLessonOpen(lessonOpen === l.domain ? null : l.domain)}>
-                        <h2>{l.title} {lessonOpen === l.domain ? "▾" : "▸"}</h2>
-                        <p>{l.subtitle}</p>
-                        {dm && dm.mastery !== null && (
-                          <>
-                            <div className="masterybar" style={{ background: "rgba(255,255,255,.35)" }}><div className={`d${l.domain}`} style={{ width: `${dm.mastery}%`, background: "#fff" }} /></div>
-                            <p style={{ margin: "6px 0 0", fontSize: 14 }}>Em đúng {dm.mastery}% ở Lĩnh vực này</p>
-                          </>
-                        )}
-                        {dm && dm.mastery === null && <p style={{ margin: "6px 0 0", fontSize: 14 }}>Em chưa làm câu nào ở Lĩnh vực này</p>}
-                      </div>
-                      {lessonOpen === l.domain && (
-                        <div className="lesson-body">
-                          {l.sections.map((s) => (
-                            <div key={s.title}><h3>{s.title}</h3>{s.body.map((p, i) => <p key={i}>{p}</p>)}</div>
-                          ))}
-                          {boot.strategy.domainTips.filter((t) => t.domain === l.domain).map((t) => (
-                            <div key={t.domain} style={{ background: "#f1f5f9", borderRadius: 10, padding: "10px 14px", margin: "12px 0" }}>
-                              <h3 style={{ margin: "4px 0" }}>{t.title}</h3>
-                              <ul style={{ margin: "6px 0" }}>{t.tips.map((tip, i) => <li key={i}>{tip}</li>)}</ul>
-                            </div>
-                          ))}
-                          <div className="btnrow"><button className="btn" onClick={() => { setTab("tracnghiem"); startQuiz(`domain-${l.domain}`); }}>Làm bài Lĩnh vực {l.domain}</button></div>
-                        </div>
-                      )}
-                    </div>
-                  );
-                })}
-              </div>
-            )}
-
-            {tab === "tracnghiem" && (
-              <div>
-                {quizQs.length === 0 || result ? (
-                  <div className="card">
-                    <h2>Trắc nghiệm — 30 câu luyện tập</h2>
-                    <p className="muted">Mỗi câu có giải thích và mã OD. Làm xong bấm nộp để lưu kết quả cho thầy xem.</p>
-                    {saveErr && <p className="bad">{saveErr}</p>}
-                    <label htmlFor="mode">Chế độ làm bài</label>
-                    <select id="mode" value={mode} onChange={(e) => setMode(e.target.value)}>
-                      <option value="chan-doan">Chẩn đoán — 15 câu (mở lộ trình riêng)</option>
-                      <option value="on-tap-yeu">Đề ngắn 5 câu — phần yếu nhất của em</option>
-                      <option value="mock">Đề thi thử tuần — 30 câu</option>
-                      <option value="all">Luyện đủ — 30 câu</option>
-                      <option value="domain-1">Chỉ Lĩnh vực 1</option>
-                      <option value="domain-2">Chỉ Lĩnh vực 2</option>
-                      <option value="domain-3">Chỉ Lĩnh vực 3</option>
-                      <option value="sai">Chỉ làm lại câu đã sai ({wrong.length} câu)</option>
-                    </select>
-                    <div className="btnrow"><button className="btn block" onClick={() => startQuiz()}>Bắt đầu làm bài</button></div>
-                    {result && (
-                      <div style={{ marginTop: 16 }}>
-                        <p className="score">Kết quả: {result.score}/{result.total} câu đúng ({Math.round(result.score / Math.max(result.total, 1) * 100)}%)</p>
-                        {result.wrong.length === 0 ? <p className="good">Xuất sắc! Em làm đúng hết.</p> : (
-                          <div>
-                            <h3>Câu em sai — ôn lại theo mã OD:</h3>
-                            {result.wrong.map((w) => (
-                              <div key={w.q} className="card" style={{ margin: "10px 0" }}>
-                                <span className="badge">{w.odCode}</span><strong>{w.stem}</strong>
-                                <p>Đáp án đúng: <strong>{LETTERS[w.correctIndex]}. {w.options[w.correctIndex]}</strong></p>
-                                <p className="muted">{w.explanation}</p>
-                              </div>
-                            ))}
-                          </div>
-                        )}
-                        <div className="btnrow"><button className="btn secondary" onClick={() => { setQuizQs([]); setResult(null); }}>Làm lượt mới</button><button className="btn ghost" onClick={() => setTab("socausai")}>Xem Sổ câu sai</button></div>
-                      </div>
-                    )}
-                  </div>
-                ) : (
-                  <div className="card">
-                    <p><span className={`badge d${quizQs[qi].domain}`}>{quizQs[qi].odCode}</span><span className="badge">Lĩnh vực {quizQs[qi].domain}</span> Câu {qi + 1}/{quizQs.length}</p>
-                    <div className="qprogress"><div style={{ width: `${((qi + (chosen !== null ? 1 : 0)) / quizQs.length) * 100}%` }} /></div>
-                    <p className="qtext">{quizQs[qi].stem}</p>
-                    {quizQs[qi].options.map((o, i) => (
-                      <button key={i} className={"opt" + (chosen === i ? " selected" : "")} disabled={chosen !== null} onClick={() => pick(i)}>
-                        {LETTERS[i]}. {o}
-                      </button>
-                    ))}
-                    {chosen !== null && (
-                      <div>
-                        <p className="muted">Đã ghi nhận đáp án của em. Đáp án đúng và giải thích sẽ hiện sau khi em nộp bài.</p>
-                        <div className="btnrow" style={{ position: "sticky", bottom: 84 }}>
-                          <button className="btn block" disabled={submitting} onClick={next}>{qi + 1 < quizQs.length ? "Câu tiếp theo" : submitting ? "Đang nộp…" : "Nộp bài"}</button>
-                        </div>
-                      </div>
-                    )}
-                  </div>
-                )}
-              </div>
-            )}
-
-            {tab === "workshop" && (
-              <div className="card">
-                <h2>Workshop — Cải tiến prompt qua 2 vòng</h2>
-                <p className="muted">Nộp prompt trước/sau, điểm cải thiện và 1 rủi ro — đúng yêu cầu nộp bài của BTC.</p>
-                <label htmlFor="topic">Đề workshop</label>
-                <select id="topic" value={topicId} onChange={(e) => setTopicId(e.target.value)}>
-                  {boot.workshopTopics.map((t) => <option key={t.id} value={t.id}>{t.title}</option>)}
-                </select>
-                {topic && <><p><strong>Prompt gốc:</strong> “{topic.originalPrompt}”</p><p className="muted">{topic.hint}</p></>}
-                <label htmlFor="r1">Vòng 1 — Prompt sau khi bổ sung người đọc, cấu trúc, độ dài</label>
-                <textarea id="r1" value={round1} onChange={(e) => setRound1(e.target.value)} placeholder="Viết lại prompt, bổ sung người đọc là ai, gồm những phần nào, dài bao nhiêu…" />
-                <label htmlFor="r2">Vòng 2 — Prompt sau khi thêm dữ liệu đã kiểm chứng</label>
-                <textarea id="r2" value={round2} onChange={(e) => setRound2(e.target.value)} placeholder="Bổ sung số liệu đã kiểm chứng từ nguồn đáng tin cậy…" />
-                <label htmlFor="imp">Điểm cải thiện so với prompt gốc</label>
-                <textarea id="imp" value={improvement} onChange={(e) => setImprovement(e.target.value)} />
-                <label htmlFor="risk">1 rủi ro còn tồn tại của bản sau cải tiến</label>
-                <textarea id="risk" value={risk} onChange={(e) => setRisk(e.target.value)} placeholder="Ví dụ: số liệu có thể lỗi thời, AI có thể bịa thêm chi tiết…" />
-                <h3>Tự chấm theo rubric (tick vào ô em đạt được)</h3>
-                {boot.rubric.map((r, i) => (
-                  <label key={i} style={{ fontWeight: 400, display: "flex", gap: 8, alignItems: "flex-start" }}>
-                    <input type="checkbox" checked={rubric[i] || false} onChange={(e) => setRubric(rubric.map((v, j) => (j === i ? e.target.checked : v)))} style={{ minHeight: 24, width: 24, marginTop: 2 }} />
-                    <span>{r}</span>
-                  </label>
-                ))}
-                <p>Tự chấm: <strong>{rubric.filter(Boolean).length}/{boot.rubric.length}</strong> tiêu chí</p>
-                <div className="btnrow"><button className="btn block" disabled={!round1.trim() || !round2.trim()} onClick={submitWorkshop}>Nộp bài workshop</button></div>
-                {wsMsg && <p className="good">{wsMsg}</p>}
-              </div>
-            )}
-
-            {tab === "socausai" && (
-              <div>
-                <div className="card"><h2>Sổ câu sai của em</h2>
-                  {wrong.length === 0 ? <p className="good">Em chưa có câu sai nào. Làm một lượt chẩn đoán để biết mình yếu OD nào nhé!</p> : (
-                    <div>
-                      <p className="muted">Em đang sai {wrong.length} câu. Câu sai sẽ tự hẹn ôn lại sau 1–3–7 ngày — ôn đúng hạn thì câu đó mới chuyển xanh.</p>
-                      {wrong.map((w) => {
-                        const due = plan?.dueWrong.find((d) => d.q === w.q);
-                        return (
-                          <div key={w.q} className="card" style={{ margin: "10px 0" }}>
-                            <span className="badge">{w.odCode}</span><span className="pill">Sai {w.count} lần</span>
-                            {due && <span className="pill" style={{ background: due.dueNow ? "#fee2e2" : "#fef3c7" }}>{due.dueLabel}</span>}
-                            <p><strong>{w.stem}</strong></p>
-                            <p>Đáp án đúng: <strong>{LETTERS[w.correctIndex]}. {w.options[w.correctIndex]}</strong></p>
-                            <p className="muted">{w.explanation}</p>
-                          </div>
-                        );
-                      })}
-                      <div className="btnrow">
-                        <button className="btn" onClick={() => { setMode("sai"); setTab("tracnghiem"); }}>Làm lại các câu đã sai</button>
-                        <button className="btn secondary" onClick={() => {
-                          const text = wrong.map((w) => `[${w.odCode}] ${w.stem}\nĐáp án đúng: ${LETTERS[w.correctIndex]}. ${w.options[w.correctIndex]}\nGiải thích: ${w.explanation}`).join("\n\n");
-                          const blob = new Blob([text], { type: "text/plain;charset=utf-8" });
-                          const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "so-cau-sai.txt"; a.click();
-                        }}>Tải sổ câu sai (.txt)</button>
-                      </div>
-                    </div>
-                  )}
-                </div>
-                <div className="card"><h2>Lịch sử làm bài</h2>
-                  {attempts.length === 0 ? <p className="muted">Chưa có lượt làm bài nào.</p> : attempts.map((a) => <p key={a.id}>{new Date(a.createdAt).toLocaleString("vi-VN")} — {a.score}/{a.total} ({Math.round(a.score / Math.max(a.total, 1) * 100)}%)</p>)}
-                </div>
-              </div>
-            )}
-          </>
-        )}
-      </main>
-      <footer className="sitefoot"><div className="foot-in">
-        <p className="foot-brand">AI <b>or Behind</b> 2026–2027</p>
-        <p>Cuộc thi AI trường học chuẩn quốc tế dành cho học sinh THPT đầu tiên tại Việt Nam — do Viettel và IIG Việt Nam phối hợp tổ chức.</p>
-        <p>Ứng dụng luyện tập này của Trường THPT Nguyễn Sinh Sắc, An Giang — không phải trang chính thức của Ban Tổ chức.</p>
-        <div className="foot-links">
-          <a href="https://aiorbehind.vn/" target="_blank" rel="noreferrer">Trang chủ BTC — aiorbehind.vn</a>
-          <a href="https://aiorbehind-onluyen.iigvn.com/" target="_blank" rel="noreferrer">Học trên IIG LMS</a>
-          <a href="https://gmetrix.net/" target="_blank" rel="noreferrer">Thi trên Gmetrix</a>
+            <button
+              type="button"
+              onClick={() => {
+                soundManager.playClick();
+                setIsStrictResultModalOpen(false);
+                setStrictExamResult(null);
+              }}
+              className="w-full py-3 rounded-neu font-bold text-sm bg-blue-600 text-white shadow-neu-blue active:shadow-neu-blue-pressed cursor-pointer"
+            >
+              Đóng &amp; Trở Về Trang Chủ
+            </button>
+          </div>
         </div>
-      </div></footer>
-      <nav className="tabbar" aria-label="Điều hướng chính">
-        {(["lotrinh", "baihoc", "tracnghiem", "workshop", "socausai"] as Tab[]).map((t) => (
-          <button key={t} className={tab === t ? "active" : ""} onClick={() => { setTab(t); if (!student) setTab("lotrinh"); }}>
-            <span className="ico">{TAB_ICON[t]}</span>{TAB_LABEL[t]}
-          </button>
-        ))}
-      </nav>
-    </>
+      )}
+
+      {/* Modal Chúc Mừng Vượt Ải Chặng Luyện Tập */}
+      {stageModalInfo && (
+        <StageCompletionModal
+          isOpen={stageModalInfo.isOpen}
+          onClose={() => setStageModalInfo(null)}
+          stageIndex={stageModalInfo.stageIndex}
+          stageName={stageModalInfo.stageName}
+          totalQuestions={stageModalInfo.totalQuestions}
+          correctCount={stageModalInfo.correctCount}
+          maxCombo={stageModalInfo.maxCombo}
+          hasNextStage={stageModalInfo.hasNextStage}
+          onNextStage={() => {
+            setCurrentQuestionIndex(stageModalInfo.nextStageStartIndex);
+            setComboStreak(0);
+            setStageModalInfo(null);
+          }}
+          onRetryStage={() => {
+            setCurrentQuestionIndex(stageModalInfo.stageStartIndex);
+            setComboStreak(0);
+            setStageModalInfo(null);
+          }}
+        />
+      )}
+    </div>
   );
 }
