@@ -191,6 +191,10 @@ export async function POST(req: NextRequest) {
       totalCorrectMc: finalSubmission.totalCorrectMc,
       totalCorrectTfStatements: finalSubmission.totalCorrectTfStatements,
       totalCorrectSa: finalSubmission.totalCorrectSa,
+      // Việc (19): trả details đã chấm lại phía server (kèm correctAnswer)
+      // để client hiện modal kết quả + review sau nộp. Trả sau khi nộp là
+      // hợp lệ — trước khi nộp HS không bao giờ thấy details này.
+      details: finalSubmission.details,
       gradedBy,
       scoreMismatch,
     });

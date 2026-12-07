@@ -33,7 +33,8 @@ import {
   VideoOff,
   RefreshCw,
 } from "lucide-react";
-import { calculateTrueFalseItemScore, isTrueFalseFullyCorrect, checkShortAnswer } from "@/data/mockExamGenerator";
+// Việc (19): không còn chấm client-side nữa (đề đã lược đáp án) nên bỏ
+// import các hàm chấm — server chấm lại khi nộp bài (việc 18).
 
 interface StrictExamRunnerProps {
   exam: ExamDefinition;
@@ -248,29 +249,25 @@ export const StrictExamRunner: React.FC<StrictExamRunnerProps> = ({
   const timerRef = useRef<NodeJS.Timeout | null>(null);
   const maxViolations = exam.antiCheatConfig.maxViolations || 3;
 
-  // Phân bổ mã đề hoán vị ngẫu nhiên cho thí sinh (101, 102, 103, 104)
-  const assignedVariant = React.useMemo(() => {
-    if (!exam.variants || exam.variants.length === 0) return null;
-    let hash = 0;
-    for (let i = 0; i < studentId.length; i++) {
-      hash = (hash << 5) - hash + studentId.charCodeAt(i);
-      hash |= 0;
-    }
-    const idx = Math.abs(hash) % exam.variants.length;
-    return exam.variants[idx];
-  }, [exam.variants, studentId]);
-
-  const activeQuestions = assignedVariant ? assignedVariant.questions : exam.questions;
-  const activeVariantCode = assignedVariant ? assignedVariant.code : "101";
+  // Việc (19, M15): mã đề do SERVER gán (`assignedVariantCode`) và câu hỏi
+  // HS nhận đã lược đáp án — client không tự băm chọn variant, không còn
+  // `exam.variants`/`answerKeyMap` trong bộ nhớ trình duyệt nữa. Đề không
+  // có variants thì server gán mặc định "101".
+  const activeVariantCode = exam.assignedVariantCode ?? "101";
+  const activeQuestions = exam.questions;
 
   // === TÍNH NĂNG MỚI: BẢO MẬT ĐÁP ÁN - BÓC TÁCH ĐÁP ÁN ĐÚNG KHỎI CLIENT ===
+  // Việc (19): đề HS nhận từ server đã lược đáp án nên bước bóc này giờ
+  // chỉ còn là phòng thủ tầng 2 (đề cũ lưu trong bộ nhớ đệm / đề chưa lược
+  // lọt vào cũng không hiện đáp án lên màn hình làm bài).
   const displayQuestions = React.useMemo(() => {
     return activeQuestions.map((q) => ({
       ...q,
       correctOptionId: undefined as any,
       correctAnswer: undefined as any,
-      // Đáp án trả lời ngắn cũng phải bóc khỏi bản hiển thị (chống gian lận) —
-      // đáp án đúng chỉ nằm ở activeQuestions để chấm điểm lúc nộp bài.
+      // Đáp án trả lời ngắn cũng phải bóc khỏi bản hiển thị (chống gian lận).
+      // Việc (19): đáp án đúng KHÔNG còn nằm ở client — server chấm lại
+      // khi nộp bài (việc 18) rồi trả điểm + details về (xem page.tsx).
       shortAnswer: undefined as any,
       explanation: undefined,
       options: q.options?.map((opt) => ({
@@ -753,118 +750,66 @@ export const StrictExamRunner: React.FC<StrictExamRunnerProps> = ({
     }));
   };
 
-  // Chấm điểm tự động chuẩn Bộ GD&ĐT
+  // Dựng khung bài nộp để gửi lên server chấm — việc (19, M15).
+  // Đề HS nhận đã lược đáp án nên client KHÔNG chấm được nữa: hàm này chỉ
+  // gom đáp án HS đã chọn/gõ theo từng câu (questionId + type +
+  // studentAnswer) để server chấm lại (việc 18, thang StrictExamRunner:
+  // MC tỉ lệ ×6.0/×4.5, TF thang Bộ, SA tỉ lệ ×1.5). Điểm trong khung này
+  // là ĐIỂM TẠM (0) — modal kết quả hiện điểm tạm rồi đổi sang điểm server
+  // trả về (xem page.tsx handler thi nghiêm ngặt); điểm server mới là
+  // chuẩn. `correctAnswer`/`isCorrect`/`earnedScore` để trống/false để
+  // server ghi đè bằng kết quả chấm lại (kèm đáp án đúng để review sau nộp).
   const calculateFinalScores = () => {
     const mcQuestions = activeQuestions.filter((q) => q.part === "mc" || q.type === "multiple_choice");
     const tfQuestions = activeQuestions.filter((q) => q.part === "tf" || q.type === "true_false");
     const saQuestions = activeQuestions.filter((q) => q.part === "sa" || q.type === "short_answer");
 
-    let totalCorrectMc = 0;
-    let totalCorrectTfStatements = 0;
-    let totalTfScore = 0;
-    let totalCorrectSa = 0;
-
     const details: ExamSubmissionDetail[] = [];
 
-    // Chấm Phần 1 (MC)
     mcQuestions.forEach((q) => {
-      const studentAns = answers.mcAnswers[q.id] || null;
-      const correctOpt = q.correctOptionId || q.correctAnswer;
-      const isCorrect = studentAns === correctOpt;
-      if (isCorrect) totalCorrectMc++;
-
       details.push({
         questionId: q.id,
         type: "multiple_choice",
-        studentAnswer: studentAns,
-        correctAnswer: correctOpt,
-        isCorrect,
-        earnedScore: isCorrect ? 0.25 : 0,
+        studentAnswer: answers.mcAnswers[q.id] || null,
+        correctAnswer: undefined,
+        isCorrect: false,
+        earnedScore: 0,
         maxScore: 0.25,
       });
     });
 
-    // Đề có Phần III thì dùng thang chuẩn Bộ (MC 4.5 + TF 4.0 + SA 1.5 = 10.0);
-    // đề không có Phần III giữ nguyên thang cũ (MC 6.0 + TF 4.0 = 10.0).
-    const hasSa = saQuestions.length > 0;
-    const mcTotalScore = (totalCorrectMc / (mcQuestions.length || 1)) * (hasSa ? 4.5 : 6.0);
-
-    // Chấm Phần 2 (TF) theo chuẩn Bộ GD&ĐT
     tfQuestions.forEach((q) => {
-      const studentTfObj = answers.tfAnswers[q.id] || {};
-      let statementCorrectCount = 0;
-
-      if (q.statements && q.statements.length > 0) {
-        q.statements.forEach((stmt) => {
-          if (studentTfObj[stmt.id] === stmt.isCorrect) {
-            statementCorrectCount++;
-            totalCorrectTfStatements++;
-          }
-        });
-      } else if (q.tfItems && q.tfItems.length > 0) {
-        q.tfItems.forEach((item) => {
-          if (studentTfObj[item.id] === item.correctAnswer) {
-            statementCorrectCount++;
-            totalCorrectTfStatements++;
-          }
-        });
-      }
-
-      const totalItems =
-        (q.statements && q.statements.length > 0
-          ? q.statements.length
-          : q.tfItems?.length) || 4;
-      const earned = calculateTrueFalseItemScore(statementCorrectCount, totalItems);
-      totalTfScore += earned;
-
       details.push({
         questionId: q.id,
         type: "true_false",
-        studentAnswer: studentTfObj,
-        correctAnswer: q.statements
-          ? q.statements.reduce((acc, st) => ({ ...acc, [st.id]: st.isCorrect }), {})
-          : (q.tfItems || []).reduce((acc, it) => ({ ...acc, [it.id]: it.correctAnswer }), {}),
-        isCorrect: isTrueFalseFullyCorrect(statementCorrectCount, totalItems),
-        earnedScore: earned,
+        studentAnswer: answers.tfAnswers[q.id] || {},
+        correctAnswer: {},
+        isCorrect: false,
+        earnedScore: 0,
         maxScore: 1.0,
       });
     });
 
-    // Chấm Phần 3 (Trả lời ngắn) — cùng quy tắc checkShortAnswer với luyện
-    // tập và thi thử. Điểm từng câu hiển thị 0.25đ/câu đúng; tổng Phần III
-    // quy về thang 1.5 chuẩn Bộ (đúng hết 6 câu = 1.5đ).
-    let totalSaScore = 0;
     saQuestions.forEach((q) => {
-      const studentAns = answers.saAnswers?.[q.id] ?? "";
-      const isCorrect = checkShortAnswer(q.shortAnswer, studentAns);
-      if (isCorrect) totalCorrectSa++;
-
       details.push({
         questionId: q.id,
         type: "short_answer",
-        studentAnswer: studentAns,
-        correctAnswer: q.shortAnswer,
-        isCorrect,
-        earnedScore: isCorrect ? 0.25 : 0,
+        studentAnswer: answers.saAnswers?.[q.id] ?? "",
+        correctAnswer: undefined,
+        isCorrect: false,
+        earnedScore: 0,
         maxScore: 0.25,
       });
     });
-    if (hasSa) {
-      totalSaScore = (totalCorrectSa / saQuestions.length) * 1.5;
-    }
-
-    // Làm tròn thang điểm 10
-    const rawTotal = mcTotalScore + totalTfScore + totalSaScore;
-    const finalTotal = Math.min(10, Math.round(rawTotal * 100) / 100);
 
     return {
-      mcScore: Math.round(mcTotalScore * 100) / 100,
-      tfScore: Math.round(totalTfScore * 100) / 100,
-      saScore: Math.round(totalSaScore * 100) / 100,
-      totalScore: finalTotal,
-      totalCorrectMc,
-      totalCorrectTfStatements,
-      totalCorrectSa,
+      mcScore: 0,
+      tfScore: 0,
+      saScore: 0,
+      totalScore: 0,
+      totalCorrectMc: 0,
+      totalCorrectTfStatements: 0,
+      totalCorrectSa: 0,
       details,
     };
   };

@@ -2,24 +2,18 @@ import { NextRequest, NextResponse } from "next/server";
 import { StorageAdapter } from "@/lib/db/storageAdapter";
 import { ExamDefinition } from "@/types/examManagement";
 import { requireAuth, requireAdmin } from "@/lib/serverAuth";
+import { stripExamForStudent } from "@/lib/examStrip";
 
 export const dynamic = "force-dynamic";
 
 /**
- * Lược bỏ trường chỉ admin mới được thấy khỏi đề thi trả cho HS (M15).
- * LƯU Ý — chưa lược được correctAnswer / examPassword / variants:
- * MockExamView + StrictExamRunner chấm điểm, kiểm tra mật khẩu phòng thi
- * và chọn mã đề NGAY TRÊN TRÌNH DUYỆT (dùng correctAnswer, examPassword,
- * variants[].answerKeyMap trong exam object). Lược các trường này sẽ gãy
- * luồng thi thử/thi nghiêm ngặt. Ẩn đáp án triệt để cần chấm điểm phía
- * server + kiểm tra mật khẩu phía server — việc còn lại, xem prosess.md
- * mục M15. Tối thiểu đã làm: HS chỉ thấy đề đã publish, đúng lớp của mình,
- * không thấy danh sách thí sinh (classRosters).
+ * Lược đề cho HS (việc 19, M15) — xem src/lib/examStrip.ts: bỏ `examPassword`,
+ * mọi đáp án/lời giải trong câu hỏi và toàn bộ `variants`/`answerKeyMap`;
+ * chỉ trả câu hỏi (đã lược) của đúng 1 variant server gán cho HS kèm
+ * `assignedVariantCode`. Admin GET giữ nguyên đầy đủ (không lược gì).
+ * Luyện tập / thi thử KHÔNG nằm trong phạm vi này (bank vẫn trong bundle
+ * client — cần thầy chốt riêng, xem prosess.md mục việc 19).
  */
-function stripExamForStudent(exam: ExamDefinition): ExamDefinition {
-  const { classRosters: _rosters, ...rest } = exam;
-  return rest;
-}
 
 export async function GET(req: NextRequest) {
   try {
@@ -51,7 +45,7 @@ export async function GET(req: NextRequest) {
             (e.targetClasses || []).includes(className)
         );
       }
-      exams = exams.map(stripExamForStudent);
+      exams = exams.map((e) => stripExamForStudent(e, auth.user.id));
     }
 
     return NextResponse.json({ success: true, exams });

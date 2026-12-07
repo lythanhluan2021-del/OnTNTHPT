@@ -79,6 +79,12 @@ export interface ExamDefinition {
   saCount?: number;
   questions: MockExamQuestion[]; // Đề gốc (hoặc mã đề chính)
   variants?: ExamVariant[]; // Các mã đề hoán vị (101, 102, 103, 104)
+  /**
+   * Mã đề server đã gán cho HS (việc 19, M15): chỉ có trong bản đề đã lược
+   * trả cho HS qua GET /api/exams / POST /api/exams/unlock. Admin không
+   * dùng trường này; đề không có variants thì mặc định "101".
+   */
+  assignedVariantCode?: string;
   classRosters?: Record<string, string[]>; // Danh sách thí sinh từng lớp
   createdAt: number;
   updatedAt: number;

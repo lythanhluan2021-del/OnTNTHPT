@@ -36,6 +36,7 @@ import { useAuth } from "@/contexts/AuthContext";
 import { LoginModal } from "@/components/Auth/LoginModal";
 import { StudentLoginGate } from "@/components/Auth/StudentLoginGate";
 import { ExamResultModal } from "@/components/Exam/ExamResultModal";
+import { stripExamForStudent } from "@/lib/examStrip";
 
 // M21 (06/12/2026): tách bundle — các component nặng chỉ hiện theo điều kiện
 // (IDE, drawer IDE, màn thi) được tải lười bằng next/dynamic, KHÔNG nằm trong
@@ -287,7 +288,11 @@ export default function AppHome() {
         console.warn("Lỗi tải đề thi từ máy chủ, chuyển sang kiểm tra bộ nhớ đệm:", err);
       }
 
-      // Dự phòng từ localStorage nếu offline
+      // Dự phòng từ localStorage nếu offline.
+      // Việc (19): bản dự phòng này là đề ĐẦY ĐỦ do admin lưu (kèm đáp án
+      // + mật khẩu) nên phải lược như server lược trước khi đưa cho HS —
+      // nếu không, mất mạng là HS lại thấy đáp án. Gán mã đề bằng cùng
+      // công thức băm server dùng (stripExamForStudent).
       try {
         const raw = localStorage.getItem("thpt_admin_exams");
         if (raw) {
@@ -297,7 +302,8 @@ export default function AppHome() {
               ex.status === "published" &&
               (ex.targetClasses.includes("all") || (!!user?.className && ex.targetClasses.includes(user.className)) || !user?.className)
           );
-          if (isMounted) setPublishedExams(filtered);
+          const studentId = user?.id || user?.username || "hs-01";
+          if (isMounted) setPublishedExams(filtered.map((ex) => stripExamForStudent(ex, studentId)));
         }
       } catch {
         // Ignored
@@ -1269,18 +1275,19 @@ export default function AppHome() {
             body: JSON.stringify(submission),
           })
             .then(async (res) => {
-              // Việc (18): điểm server chấm lại mới là chuẩn. Nếu lệch với
-              // điểm client đã hiện, đổi sang điểm server.
+              // Việc (18) + (19): điểm server chấm lại mới là chuẩn — client
+              // chỉ gửi đáp án HS (điểm tạm 0 vì đề đã lược đáp án nên
+              // client không chấm được). Khi server trả về thì đổi toàn bộ
+              // điểm + details sang bản server (details kèm đáp án đúng để
+              // review sau nộp — hợp lệ vì đã nộp bài), lệch điểm thì warn.
               try {
                 const data = await res.json();
-                if (
-                  data?.success &&
-                  typeof data.totalScore === "number" &&
-                  Math.abs(data.totalScore - submission.totalScore) > 0.001
-                ) {
-                  console.warn(
-                    `[Thi nghiêm ngặt] Điểm server (${data.totalScore}) lệch điểm máy (${submission.totalScore}) — hiện điểm server.`
-                  );
+                if (data?.success && typeof data.totalScore === "number") {
+                  if (Math.abs(data.totalScore - submission.totalScore) > 0.001) {
+                    console.warn(
+                      `[Thi nghiêm ngặt] Điểm server (${data.totalScore}) lệch điểm máy (${submission.totalScore}) — hiện điểm server.`
+                    );
+                  }
                   setStrictExamResult({
                     ...submission,
                     mcScore: typeof data.mcScore === "number" ? data.mcScore : submission.mcScore,
@@ -1300,10 +1307,11 @@ export default function AppHome() {
                       typeof data.totalCorrectSa === "number"
                         ? data.totalCorrectSa
                         : submission.totalCorrectSa,
+                    details: Array.isArray(data.details) ? data.details : submission.details,
                   });
                 }
               } catch {
-                // Bỏ qua: giữ điểm client đã hiện.
+                // Bỏ qua: giữ điểm tạm đã hiện (0) cho tới khi nộp lại được.
               }
             })
             .catch((err) => console.error("Lỗi gửi bài thi lên máy chủ:", err));
@@ -1745,16 +1753,48 @@ export default function AppHome() {
 
                       <button
                         type="button"
-                        onClick={() => {
+                        onClick={async () => {
                           soundManager.playClick();
-                          if (exam.examPassword) {
-                            const pass = prompt("Bài kiểm tra này có mật khẩu. Vui lòng nhập mật khẩu phòng thi do Thầy/Cô cung cấp:");
-                            if (pass !== exam.examPassword) {
+                          // Việc (19, M15): mật khẩu phòng thi kiểm tra phía
+                          // server qua POST /api/exams/unlock — client KHÔNG
+                          // còn đọc `exam.examPassword` (đề HS nhận đã lược
+                          // mật khẩu nên cũng không biết trước đề có mật khẩu
+                          // hay không). Luồng: gọi unlock không mật khẩu →
+                          // server trả 401 + requiresPassword thì hỏi mật khẩu
+                          // rồi gọi lại; sai mật khẩu → báo sai, không mở đề.
+                          const tryUnlock = async (password?: string) => {
+                            const res = await fetch("/api/exams/unlock", {
+                              method: "POST",
+                              headers: { "Content-Type": "application/json" },
+                              body: JSON.stringify({
+                                examId: exam.id,
+                                ...(password !== undefined ? { password } : {}),
+                              }),
+                            });
+                            const data = await res.json().catch(() => null);
+                            return { res, data };
+                          };
+                          try {
+                            const first = await tryUnlock();
+                            if (first.res.ok && first.data?.success && first.data.exam) {
+                              setActiveStrictExam(first.data.exam);
+                              return;
+                            }
+                            if (first.res.status === 401 && first.data?.requiresPassword) {
+                              const pass = prompt("Bài kiểm tra này có mật khẩu. Vui lòng nhập mật khẩu phòng thi do Thầy/Cô cung cấp:");
+                              if (pass === null) return;
+                              const second = await tryUnlock(pass);
+                              if (second.res.ok && second.data?.success && second.data.exam) {
+                                setActiveStrictExam(second.data.exam);
+                                return;
+                              }
                               alert("Mật khẩu phòng thi không chính xác!");
                               return;
                             }
+                            alert(first.data?.message || "Không mở được phòng thi. Vui lòng thử lại.");
+                          } catch {
+                            alert("Không kết nối được máy chủ. Vui lòng thử lại.");
                           }
-                          setActiveStrictExam(exam);
                         }}
                         className="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 text-slate-950 font-black text-xs sm:text-sm active:scale-98 transition flex items-center justify-center gap-2 cursor-pointer shadow-lg"
                       >
