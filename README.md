@@ -1,56 +1,117 @@
-# Web App Ôn Luyện Thi Tốt Nghiệp THPT (Neumorphic Mobile-First)
+# Ôn luyện AI or Behind — Gmetrix Generative AI Foundations
 
-Ứng dụng web ôn thi tốt nghiệp THPT được thiết kế tối ưu cho học sinh sử dụng trên điện thoại di động với phong cách **Neumorphism** đồng nhất, kết nối trực tiếp tài liệu từ **Google Drive**, hệ thống **Gợi ý Socratic đa tầng tuyệt đối không lộ đáp án**, và công cụ **thống kê & phân tích điểm yếu học sinh**.
+Web app ôn luyện cho 28 học sinh THPT Nguyễn Sinh Sắc (An Giang) thi **AI or Behind**,
+vòng cấp cơ sở, bài thi **Gmetrix Generative AI Foundations**.
+Giáo viên phụ trách: Lý Thành Luân.
 
----
+## Học sinh dùng thế nào
 
-## 🌟 Các Tính Năng Cốt Lõi
+1. Mở link web, chọn đúng tên mình trong danh sách (không cần mật khẩu).
+2. Học bài ở tab **Bài học** (Lĩnh vực 1–4, bám sát 5 video tập huấn của BTC).
+3. Làm trắc nghiệm ở tab **Trắc nghiệm**: 30 câu luyện tập có giải thích và mã OD,
+   chế độ chẩn đoán 15 câu, theo Lĩnh vực, hoặc làm lại câu đã sai.
+4. Làm workshop ở tab **Workshop**: cải tiến prompt qua 2 vòng, nộp prompt
+   trước/sau + điểm cải thiện + 1 rủi ro.
+5. Ôn lại câu sai ở tab **Sổ câu sai** (tải file .txt về được).
 
-### 1. Nguồn Tài Liệu Khép Kín Từ Google Drive
-- **Tuyệt đối không bịa đặt nguồn ngoài**: Hệ thống chỉ nạp và hiển thị các câu hỏi, lý thuyết do giáo viên/học sinh liên kết qua Google Drive.
-- Hỗ trợ định dạng Google Sheets xuất bản dạng CSV, chia theo cột tiêu chuẩn: `ID, MonHoc, ChuDe, MucDo, CauHoi, DapAnA, DapAnB, DapAnC, DapAnD, DapAnDung, GoiY_L1, GoiY_L2, GoiY_L3, GiaiThich`.
+> **Lưu ý:** 30 câu trong app là câu luyện tập bám sát tập huấn. Bộ **179 câu
+> chính thức** nằm trong hệ thống Gmetrix, cần mã code do BTC cấp mới mở được.
 
-### 2. Giao Diện Neumorphism Đồng Nhất (Mobile-First)
-- Thiết kế riêng cho tỷ lệ màn hình điện thoại (375px - 430px) và responsive sang máy tính bảng, desktop.
-- Bảng màu dịu mắt `#e6ecf5` kết hợp hiệu ứng đổ bóng kép (light & dark shadows).
-- **Sidebar bên trái** dạng trượt (drawer) chứa cây cấu trúc bài học: Môn học $\rightarrow$ Chương $\rightarrow$ Dạng bài tập $\rightarrow$ Tiến độ.
-- **Thanh nút bấm luôn được cố định ở đáy màn hình (Fixed Bottom Bar)** với màu xanh dương nổi bật (`#2563eb`), bao gồm các thao tác:
-  - *💡 Gợi ý bước làm* (3 nấc gợi mở)
-  - *💬 Gia sư Socratic* (Đối thoại phản tư)
-  - *Kiểm tra đáp án / Câu tiếp theo*
+## Thầy quản trị thế nào
 
-### 3. Cơ Chế Gợi Ý Kép & Gia Sư Socratic (Zero-Answer Leak)
-- **Tuyệt đối không đưa ra đáp án**: Dù học sinh có hỏi trực tiếp hay xin đáp án, hệ thống luôn từ chối và chỉ hướng dẫn cách tư duy.
-- **Tầng 1 (Gợi ý tĩnh từng nấc)**:
-  - Nấc 1: Lý thuyết & Khái niệm trọng tâm.
-  - Nấc 2: Công thức và phương pháp tiếp cận.
-  - Nấc 3: Dẫn dắt từng bước tính toán.
-- **Tầng 2 (Gia sư Socratic động)**:
-  - Cho phép học sinh chat và hỏi các vướng mắc trong lúc làm bài.
-  - Tích hợp bộ lọc **Guardrail Filter** tự động quét và kiểm duyệt, chặn mọi chuỗi ký tự chỉ định đáp án (A, B, C, D hay kết quả số).
+Mở `/admin`, nhập mã PIN. Lần đầu mã mặc định là **`123456`** — đổi ngay sau khi vào.
+Trang quản trị có: Tiến độ lớp (từng em, điểm trung bình, mã OD yếu nhất),
+thêm/sửa/xóa/bật-tắt câu hỏi, thêm học sinh (từng em hoặc dán cả danh sách),
+xuất dữ liệu JSON/CSV để tải lên thư mục Google Drive sao lưu.
 
-### 4. Thống Kê & Phân Tích Điểm Yếu Học Sinh
-- Lưu trữ lịch sử toàn bộ các lượt làm bài, thời gian làm và số lần cần trợ giúp.
-- Dashboard tự động tổng hợp:
-  - Tỷ lệ chính xác chung và theo từng chuyên đề.
-  - Đánh giá mức độ: *Đạt*, *Cần luyện tập*, *Chưa đạt*.
-  - **Chỉ rõ vị trí học sinh chưa đạt**: Đang bị hổng ở phần định nghĩa lý thuyết, sai biến đổi công thức hay gặp lỗi vận dụng.
-  - Nút chuyển nhanh đến dạng bài cần khắc phục.
+Thư mục Drive lưu cơ sở dữ liệu:
+https://drive.google.com/drive/folders/11unxIKklGWSGbIGd8uGF31LM2f3dfL5Q
 
-### 5. Hỗ Trợ Công Thức Toán / Lý / Hóa (KaTeX)
-- Render mượt mà mọi công thức Toán - Lý - Hóa phức tạp theo định dạng LaTeX: `\( ... \)` hoặc `$...$`.
+## Lộ trình thông minh theo từng em (mới, 07/12/2026)
 
----
+Mỗi em làm 1 lượt **chẩn đoán 15 câu** trước, app xác định mã OD yếu nhất
+của em rồi soạn lộ trình riêng, hiện ở thẻ **“Hôm nay của em”**:
 
-## 🚀 Hướng Dẫn Cài Đặt & Khởi Chạy
+- **3 việc mỗi ngày:** (1) học đúng phần yếu nhất, (2) ôn lại câu sai theo
+  lịch 1–3–7 ngày (câu sai mà chưa sửa đúng thì đến hạn ôn sau 1 ngày),
+  (3) đề ngắn 5 câu thuộc đúng OD yếu nhất.
+- Câu làm đúng liên tục thì OD đó **chuyển xanh** và không đưa lại nữa;
+  cuối tuần làm **đề thi thử 30 câu** có chấm điểm.
+- Huy hiệu: đã chẩn đoán, đúng 10 câu, sạch câu sai, học 3 ngày liên tiếp,
+  đã nộp workshop, thi thử từ 70%.
+- Trang quản trị có **bản đồ cả lớp**: Lĩnh vực nào cả lớp yếu nhất, em
+  nào chưa bắt đầu, từng em vững bao nhiêu OD, chuỗi ngày học bao nhiêu.
+
+Giao diện mới: màu theo từng Lĩnh vực, thẻ bài học có thanh mức vững,
+vòng tiến độ, ô chọn tên xếp theo khối 10 → 11 → 12.
+
+## Lưu trữ dữ liệu (quan trọng — ĐÃ SỬA LỖI MẤT BÀI LÀM 07/12/2026)
+
+Trước đây token `UPSTASH_REDIS_REST_TOKEN` copy qua API không phải token
+thật nên mọi lần ghi đều thất bại âm thầm và kết quả làm bài bị mất
+(mỗi lần đọc lại thấy DB trống, attemptId lặp lại 100). Code nay đã sửa:
+**thử PING từng cặp biến và chỉ dùng cặp nào trả lời được** — cặp UPSTASH
+sai sẽ bị bỏ qua, cặp KV thật (nối bằng Connect Store) sẽ được dùng.
+Nếu mọi cặp Redis đều không trả lời được, app rơi về file tạm và hiện
+cảnh báo rõ ở trang học lẫn trang quản trị, đồng thời API nộp bài trả
+lỗi 503 thay vì giả vờ đã lưu xong.
+
+Thầy vẫn cần sửa trên dashboard Vercel (1 lần): vào project
+`ai-or-behind-on-luyen` → **Storage → Connect Store** → chọn kho
+`upstash-kv-chestnut-planet` có sẵn, **xóa biến `UPSTASH_REDIS_REST_URL`
+và `UPSTASH_REDIS_REST_TOKEN` đang sai**, rồi **Redeploy**. Sau đó làm
+thử 1 lượt và kiểm tra `/admin` hiện `totalAttempts` tăng lên mới chắc
+là lưu được.
+
+App thử theo thứ tự:
+
+1. **Upstash Redis / Vercel KV** — cặp nào PING được thì dùng cặp đó
+   (`UPSTASH_REDIS_REST_URL` + `UPSTASH_REDIS_REST_TOKEN`, hoặc
+   `KV_REST_API_URL` + `KV_REST_API_TOKEN` do Connect Store nạp vào).
+   Khi có Redis thật, dữ liệu bền vững qua mọi lần deploy và mọi instance.
+2. **File `data/db.json`** — khi chưa có Redis. Chạy local hoặc máy chủ riêng thì
+   dữ liệu giữ được. Trên Vercel serverless, file là tạm thời theo từng
+   instance: app vẫn chạy bình thường, thầy xuất JSON/CSV ở trang quản trị rồi
+   tải lên thư mục Google Drive để sao lưu. Trang quản trị luôn hiển thị rõ
+   kho lưu trữ đang dùng là Redis hay File.
+
+## Deploy lên Vercel (thầy làm 1 lần)
+
+1. Đẩy code lên GitHub (repo `AIorBehind-OnLuyen`).
+2. Vào Vercel → Add New Project → Import repo này → Deploy.
+3. (Khuyên dùng) Vào Settings → Environment Variables của project mới, thêm:
+   - `UPSTASH_REDIS_REST_URL` và `UPSTASH_REDIS_REST_TOKEN` (copy từ dự án SINO)
+   - `ADMIN_PIN` (mã PIN quản trị riêng của thầy; nếu không đặt, mã mặc định là 123456)
+   rồi Redeploy.
+4. Mở link web, vào `/admin` đổi mã PIN, kiểm tra danh sách 23 học sinh đã có.
+
+## Chạy local
 
 ```bash
-# 1. Cài đặt dependencies (nếu chưa cài)
 npm install
-
-# 2. Khởi chạy môi trường phát triển (Development)
-npm run dev
-
-# 3. Mở trình duyệt tại:
-# http://localhost:3000
+npm run build
+npm start
 ```
+
+Mở http://localhost:3000 — học sinh chọn tên, làm thử 1–2 câu;
+mở http://localhost:3000/admin — nhập PIN 123456 để xem tiến độ lớp.
+
+## Thêm 5 học sinh còn lại
+
+Khi có em mới đăng ký qua Form, thầy vào `/admin` → mục Thêm học sinh →
+dán dòng `Họ tên - Lớp` rồi bấm Nhập danh sách. Không đưa CCCD, ngày sinh,
+số điện thoại hay email của học sinh lên web — chỉ họ tên và lớp.
+
+## Mốc thời gian
+
+- Đăng ký dự thi: đến hết 10/01/2027
+- Thi vòng cấp cơ sở: đến hết 21/01/2027
+
+## Giao diện theo style trang chủ BTC (07/12/2026)
+
+App dùng bộ nhận diện của trang chủ aiorbehind.vn để học sinh chuyển từ
+trang BTC sang app thấy quen thuộc: đỏ Viettel #ee0033 làm màu chủ đạo,
+topbar trắng dính trên cùng, hero navy đậm #031029, thẻ xanh nhạt/hồng nhạt,
+bo góc 8/12/16px, footer navy #000a1f. Chỉ lấy cảm hứng về style — không
+sao chép logo, hình ảnh hay nội dung có bản quyền của BTC; font hiển thị
+của BTC chỉ khai báo tên, máy không có sẽ dùng Roboto/system-ui.

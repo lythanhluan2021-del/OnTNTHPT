@@ -1,231 +1,180 @@
-@import "katex/dist/katex.min.css";
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
-
+/* Style theo trang chủ BTC aiorbehind.vn (Viettel × IIG Việt Nam):
+   - Màu chủ đạo: đỏ Viettel #ee0033 (hover #d4002d, đậm #bf0027)
+   - Chữ: #0c131f, chữ mờ #555c70; nền #f5f5fa, thẻ trắng, viền #ededf3
+   - Xanh dương phụ (BTC): #3a5bc7, nền xanh nhạt #e7eeff, thẻ xanh #f2f5fe
+   - Hồng nhạt BTC: #fef2f5 / #ffedee; xanh lá thành công: #17c272
+   - Navy đậm BTC (hero/footer): #031029 / #000a1f
+   - Font hiển thị BTC: "FS PF BeauSans Pro" (không copy file font của BTC,
+     chỉ khai báo tên để máy nào có thì dùng, còn lại dùng Roboto/system-ui)
+   - Bo góc BTC: 8px (nhỏ), 12px, 16px (lớn), 999px (pill)
+   Chỉ lấy cảm hứng về style, không sao chép logo/hình ảnh/nội dung của BTC. */
+* { box-sizing: border-box; }
 :root {
-  --bg-neu: #e6ecf5;
-  --text-neu: #1e293b;
-  color-scheme: light;
+  --red: #ee0033; --red-hover: #d4002d; --red-dark: #bf0027;
+  --blue: #3a5bc7; --blue-dark: #2f4aa8; --green: #17c272; --green-dark: #0e7a45;
+  --amber: #d97706; --pink: #db2777;
+  --d1: #3a5bc7; --d2: #17c272; --d3: #d97706; --d4: #db2777;
+  --bg: #f5f5fa; --bg-alt: #e8ebf7; --card: #ffffff; --text: #0c131f; --muted: #555c70; --border: #ededf3;
+  --soft-blue: #e7eeff; --chip-blue: #e6ebfa; --tile-blue: #f2f5fe; --tile-blue-border: #cad7fb;
+  --tile-pink: #fef2f5; --tile-pink-border: #fbcad7; --soft-pink: #ffedee; --soft-red: #ffdad6;
+  --success-bg: #bbf2d4; --navy: #031029; --navy-deep: #000a1f; --header-tint: #eaedfb;
+  --radius-sm: 8px; --radius: 12px; --radius-lg: 16px; --radius-pill: 999px;
+  --shadow-card: 0 1px 2px rgba(0,0,0,.05);
+  --shadow-cta: 0 8px 20px rgba(238,0,51,.3);
+  --shadow-header: 0 1px 8px rgba(15,23,42,.06);
 }
+html, body { margin: 0; padding: 0; }
+body { font-family: Roboto, system-ui, -apple-system, "Segoe UI", Arial, sans-serif; background: var(--bg); color: var(--text); font-size: 16px; line-height: 1.55; }
+h1, h2, h3 { font-family: "FS PF BeauSans Pro", Roboto, system-ui, -apple-system, "Segoe UI", Arial, sans-serif; letter-spacing: -.01em; }
+a { color: var(--blue); }
+button { font: inherit; cursor: pointer; }
+input, select, textarea { font: inherit; }
+.wrap { max-width: 860px; margin: 0 auto; padding: 16px 16px 120px; }
 
-html.dark {
-  --bg-neu: #13171e;
-  --text-neu: #f1f5f9;
-  color-scheme: dark;
-}
+/* Topbar trắng kiểu BTC: dính trên cùng, logo đỏ, điều hướng rõ ràng */
+header.topbar { background: #fff; box-shadow: var(--shadow-header); position: sticky; top: 0; z-index: 60; }
+.topbar-in { max-width: 860px; margin: 0 auto; min-height: 64px; padding: 10px 16px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.brand { font-family: "FS PF BeauSans Pro", Roboto, system-ui, sans-serif; font-size: 22px; font-weight: 800; letter-spacing: -.02em; color: var(--text); line-height: 1; }
+.brand b { color: var(--red); font-weight: 800; }
+.brand-year { background: var(--soft-pink); color: var(--red-dark); border-radius: var(--radius-pill); padding: 3px 10px; font-size: 13px; font-weight: 700; }
+.topbar-in .school { margin-left: auto; background: var(--tile-blue); color: var(--blue-dark); border: 1px solid var(--tile-blue-border); border-radius: var(--radius-pill); padding: 4px 12px; font-size: 13px; font-weight: 600; }
 
-body {
-  background-color: var(--bg-neu);
-  color: var(--text-neu);
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
-  margin: 0;
-  padding: 0;
-  -webkit-tap-highlight-color: transparent;
-  user-select: text;
-  transition: background-color 0.2s ease, color 0.2s ease;
-}
+/* Hero navy đậm kiểu BTC (surface-dark #031029) + điểm nhấn đỏ */
+.heroband { background: linear-gradient(135deg, #031029 0%, #0c1f4d 60%, #1a0b2e 100%); color: #fff; padding: 26px 16px 30px; }
+.heroband .wrap2 { max-width: 860px; margin: 0 auto; }
+.heroband h1 { margin: 0; font-size: 26px; line-height: 1.25; font-weight: 800; }
+.heroband h1 .accent { color: #ff5c7a; }
+.heroband p { margin: 8px 0 0; color: #bcc3d6; font-size: 15px; }
+.heroband .band-chip { display: inline-block; margin-top: 12px; background: var(--red); color: #fff; border-radius: var(--radius-pill); padding: 6px 14px; font-size: 14px; font-weight: 700; box-shadow: var(--shadow-cta); }
 
-html.dark body {
-  background-color: #13171e;
-  color: #f1f5f9;
-}
+.notice { background: var(--soft-pink); border: 1px solid var(--tile-pink-border); border-radius: var(--radius-lg); padding: 12px 14px; margin: 14px 0; font-size: 15px; }
+.notice strong { color: var(--red-dark); }
+.alert-err { background: #fee2e2; border: 1px solid #f87171; border-radius: var(--radius-lg); padding: 12px 14px; margin: 14px 0; font-size: 15px; }
+.alert-err strong { color: #991b1b; }
 
-/* Tối ưu thanh cuộn Neumorphism */
-::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
-}
+.card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 16px; margin: 14px 0; box-shadow: var(--shadow-card); }
+.card h2 { margin: 0 0 8px; font-size: 19px; }
+.card h3 { margin: 14px 0 6px; font-size: 17px; }
+.muted { color: var(--muted); font-size: 15px; }
+.small { font-size: 13.5px; }
 
-::-webkit-scrollbar-track {
-  background: #e6ecf5;
-}
+/* Hero "Hôm nay của em" — thẻ xanh nhạt kiểu BTC */
+.hero { background: var(--tile-blue); border: 1px solid var(--tile-blue-border); border-radius: 20px; padding: 18px; margin: 14px 0; box-shadow: var(--shadow-card); }
+.hero h2 { margin: 0 0 4px; font-size: 21px; }
+.hero-row { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+.hero-stats { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+.stat { background: #fff; border: 1px solid var(--border); border-radius: var(--radius); padding: 8px 12px; text-align: center; min-width: 86px; }
+.stat b { display: block; font-size: 20px; line-height: 1.2; color: var(--red); }
+.stat span { font-size: 12.5px; color: var(--muted); }
+.ring { flex: 0 0 auto; }
+.ring text { font-size: 15px; font-weight: 800; fill: var(--text); }
 
-::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
-  border-radius: 9999px;
-}
+/* Thang điểm kiểu trang Kết quả của BTC */
+.scorebands { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+.scoreband { flex: 1; min-width: 140px; border-radius: var(--radius); padding: 8px 10px; font-size: 13.5px; line-height: 1.4; }
+.scoreband b { display: block; font-size: 14px; }
+.scoreband.low { background: #f0f2f5; color: var(--muted); }
+.scoreband.pass { background: var(--soft-pink); color: var(--red-dark); border: 1px solid var(--tile-pink-border); }
+.scoreband.top { background: var(--success-bg); color: #14532d; }
 
-::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
-}
+/* Task cards */
+.task { border: 1px solid var(--border); border-left: 6px solid var(--red); border-radius: var(--radius-lg); padding: 14px; margin: 10px 0; background: #fff; }
+.task.done { border-left-color: var(--green); background: #f0fdf4; opacity: .92; }
+.task .task-no { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; background: var(--red); color: #fff; font-weight: 800; font-size: 14px; margin-right: 8px; }
+.task.done .task-no { background: var(--green); }
+.task h3 { display: inline; margin: 0; font-size: 17px; }
+.task p { margin: 8px 0 0; }
 
-html.dark ::-webkit-scrollbar-track {
-  background: #13171e;
-}
+/* Badges & chips */
+.badge { display: inline-block; background: var(--chip-blue); color: var(--blue-dark); border-radius: var(--radius-pill); padding: 3px 10px; font-size: 13px; font-weight: 700; margin-right: 6px; }
+.badge.d1 { background: var(--soft-blue); color: var(--blue-dark); }
+.badge.d2 { background: var(--success-bg); color: #14532d; }
+.badge.d3 { background: #ffedd5; color: #92400e; }
+.badge.d4 { background: #fce7f3; color: #9d174d; }
+.badge.earned { background: var(--success-bg); color: #14532d; }
+.badge.locked { background: #e2e8f0; color: #64748b; }
+.pill { display: inline-block; padding: 2px 8px; border-radius: var(--radius-pill); background: #e2e8f0; font-size: 13px; margin: 2px 4px 2px 0; }
 
-html.dark ::-webkit-scrollbar-thumb {
-  background: #2a3240;
-}
+/* Domain lesson cards */
+.lesson { border-radius: var(--radius-lg); overflow: hidden; padding: 0; }
+.lesson-head { padding: 16px; color: #fff; cursor: pointer; }
+.lesson-head.d1 { background: linear-gradient(135deg, #2f4aa8, #3a5bc7); }
+.lesson-head.d2 { background: linear-gradient(135deg, #0e7a45, #17c272); }
+.lesson-head.d3 { background: linear-gradient(135deg, #b45309, #f59e0b); }
+.lesson-head.d4 { background: linear-gradient(135deg, #be185d, #ec4899); }
+.lesson-head h2 { margin: 0; color: #fff; }
+.lesson-head p { margin: 6px 0 0; opacity: .92; font-size: 14.5px; }
+.lesson-body { padding: 6px 16px 16px; }
+.masterybar { height: 10px; background: #e2e8f0; border-radius: var(--radius-pill); overflow: hidden; margin-top: 10px; }
+.masterybar > div { height: 100%; border-radius: var(--radius-pill); }
+.masterybar > div.d1 { background: var(--d1); }
+.masterybar > div.d2 { background: var(--d2); }
+.masterybar > div.d3 { background: var(--d3); }
+.masterybar > div.d4 { background: var(--d4); }
 
-html.dark ::-webkit-scrollbar-thumb:hover {
-  background: #3b4659;
-}
+/* Buttons — nút chính đỏ gradient kiểu BTC, bo 12px */
+.btn { display: inline-block; min-height: 54px; padding: 12px 20px; border-radius: var(--radius); border: 1px solid transparent; background: linear-gradient(140deg, #ee0033, #bf0027); color: #fff; font-weight: 700; font-size: 16px; text-align: center; box-shadow: var(--shadow-cta); }
+.btn:hover { background: var(--red-hover); }
+.btn.secondary { background: var(--soft-blue); color: var(--text); border-color: var(--tile-blue-border); box-shadow: none; }
+.btn.secondary:hover { background: #dbe6ff; }
+.btn.ghost { background: #f0f2f5; border-color: #f0f2f5; color: var(--text); box-shadow: none; }
+.btn.green { background: var(--green); border-color: var(--green); box-shadow: none; }
+.btn.block { display: block; width: 100%; }
+.btn:disabled { opacity: .55; cursor: default; }
+.btnrow { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
 
-/* Ẩn scrollbar khi cần */
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
-}
-.no-scrollbar {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
-}
+.tabbar { position: fixed; left: 0; right: 0; bottom: 0; background: #fff; border-top: 1px solid var(--border); display: flex; z-index: 50; padding-bottom: env(safe-area-inset-bottom); box-shadow: 0 -2px 12px rgba(15,23,42,.08); }
+.tabbar button { flex: 1; border: 0; background: none; padding: 10px 2px 10px; font-size: 13px; color: var(--muted); min-height: 64px; }
+.tabbar button .ico { display: block; font-size: 19px; line-height: 1.1; }
+.tabbar button.active { color: var(--red); font-weight: 800; }
+.tabbar button.active .ico { color: var(--red); }
 
-/* ================= DARK MODE NEUMORPHISM OVERRIDES ================= */
-html.dark .shadow-neu-flat {
-  box-shadow: 6px 6px 14px #0c0f14, -6px -6px 14px #1e2633 !important;
-}
+.opt { display: block; width: 100%; text-align: left; min-height: 64px; padding: 12px 14px; margin: 8px 0; border: 2px solid var(--border); border-radius: var(--radius-lg); background: #fff; font-size: 16.5px; }
+.opt.correct { border-color: var(--green); background: #dcfce7; }
+.opt.wrong { border-color: var(--red); background: #fee2e2; }
+.opt.selected { border-color: var(--blue); background: var(--soft-blue); }
+.qtext { font-size: 18px; font-weight: 600; }
+.qprogress { height: 10px; background: #e2e8f0; border-radius: var(--radius-pill); overflow: hidden; margin: 8px 0 12px; }
+.qprogress > div { height: 100%; background: linear-gradient(90deg, #ee0033, #bf0027); }
 
-html.dark .shadow-neu-flat-sm {
-  box-shadow: 4px 4px 10px #0c0f14, -4px -4px 10px #1e2633 !important;
-}
+.score { font-size: 24px; font-weight: 800; }
+.good { color: var(--green-dark); } .bad { color: var(--red-dark); }
+table { width: 100%; border-collapse: collapse; font-size: 15px; }
+th, td { border-bottom: 1px solid var(--border); padding: 8px 6px; text-align: left; vertical-align: top; }
+th { background: #f8fafc; }
+input[type=text], input[type=password], select, textarea { width: 100%; min-height: 54px; padding: 10px 12px; border: 1px solid var(--border); border-radius: var(--radius); background: #fff; }
+textarea { min-height: 110px; }
+label { display: block; font-weight: 600; margin: 10px 0 4px; }
+.progressbar { height: 12px; background: #e2e8f0; border-radius: var(--radius-pill); overflow: hidden; }
+.progressbar > div { height: 100%; background: var(--green); }
 
-html.dark .shadow-neu-flat-xs {
-  box-shadow: 2px 2px 5px #0c0f14, -2px -2px 5px #1e2633 !important;
-}
+/* Class map bars (admin) */
+.mapbar { display: flex; align-items: center; gap: 10px; margin: 8px 0; }
+.mapbar .lbl { width: 120px; flex: 0 0 auto; font-size: 14.5px; font-weight: 600; }
+.mapbar .track { flex: 1; height: 14px; background: #e2e8f0; border-radius: var(--radius-pill); overflow: hidden; }
+.mapbar .track > div { height: 100%; }
+.mapbar .val { width: 52px; text-align: right; font-size: 14px; font-weight: 700; }
 
-html.dark .shadow-neu-inset {
-  box-shadow: inset 4px 4px 8px #0c0f14, inset -4px -4px 8px #1e2633 !important;
-}
+/* Footer navy đậm kiểu BTC */
+footer.sitefoot { background: var(--navy-deep); color: #bcc3d6; margin-top: 8px; padding: 28px 16px 130px; }
+footer.sitefoot .foot-in { max-width: 860px; margin: 0 auto; }
+footer.sitefoot .foot-brand { color: #fff; font-family: "FS PF BeauSans Pro", Roboto, system-ui, sans-serif; font-size: 18px; font-weight: 800; letter-spacing: -.01em; }
+footer.sitefoot .foot-brand b { color: #ff5c7a; }
+footer.sitefoot p { font-size: 14px; line-height: 1.6; margin: 8px 0; }
+footer.sitefoot a { color: #fff; font-weight: 600; }
+footer.sitefoot .foot-links { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 12px; }
+footer.sitefoot .foot-links a { color: #ff8ba0; }
 
-html.dark .shadow-neu-inset-sm {
-  box-shadow: inset 2px 2px 5px #0c0f14, inset -2px -2px 5px #1e2633 !important;
+@media (max-width: 760px) {
+  body { font-size: 17.5px; }
+  .heroband h1 { font-size: 23px; }
+  .brand { font-size: 20px; }
+  .qtext { font-size: 20.5px; }
+  .opt { min-height: 72px; font-size: 17.5px; }
+  .btn { min-height: 60px; font-size: 17px; }
+  .tabbar button { font-size: 12.5px; min-height: 68px; }
+  input[type=text], input[type=password], select, textarea { font-size: 17px; }
+  .wrap { padding-bottom: 132px; }
+  .hero-row { gap: 10px; }
+  .mapbar .lbl { width: 96px; }
 }
-
-html.dark .shadow-neu-blue {
-  box-shadow: 4px 4px 12px rgba(37, 99, 235, 0.45), -2px -2px 8px rgba(30, 41, 59, 0.5) !important;
-}
-
-/* Nền Neumorphic xám nhạt mặc định tự động đổi sang màu than chì sâu */
-html.dark .bg-\[\#e6ecf5\] {
-  background-color: #1a1f26 !important;
-}
-
-/* Chuyển các nền sáng sang nền tối hài hòa, tránh lóa mắt */
-html.dark .bg-blue-50,
-html.dark .bg-blue-50\/70,
-html.dark .bg-blue-50\/80 {
-  background-color: rgba(30, 58, 138, 0.4) !important;
-}
-
-html.dark .bg-blue-100,
-html.dark .bg-blue-100\/50,
-html.dark .bg-blue-100\/70 {
-  background-color: rgba(30, 58, 138, 0.5) !important;
-}
-
-html.dark .bg-emerald-50 {
-  background-color: rgba(6, 78, 59, 0.35) !important;
-}
-
-html.dark .bg-emerald-100 {
-  background-color: rgba(6, 78, 59, 0.45) !important;
-}
-
-html.dark .bg-rose-50 {
-  background-color: rgba(136, 19, 55, 0.35) !important;
-}
-
-html.dark .bg-rose-100 {
-  background-color: rgba(136, 19, 55, 0.45) !important;
-}
-
-html.dark .bg-amber-50 {
-  background-color: rgba(120, 53, 15, 0.35) !important;
-}
-
-html.dark .bg-amber-100 {
-  background-color: rgba(120, 53, 15, 0.45) !important;
-}
-
-html.dark .bg-slate-50,
-html.dark .bg-slate-100 {
-  background-color: #1e2633 !important;
-}
-
-html.dark .bg-slate-200,
-html.dark .bg-slate-200\/30,
-html.dark .bg-slate-200\/50 {
-  background-color: rgba(30, 41, 59, 0.5) !important;
-}
-
-html.dark .bg-slate-300 {
-  background-color: #242c38 !important;
-}
-
-html.dark .bg-white,
-html.dark .bg-white\/80,
-html.dark .bg-white\/90 {
-  background-color: #202732 !important;
-}
-
-/* Biểu tượng logo luôn bảo toàn nền trắng sáng để logo nổi bật rõ nét */
-.logo-badge,
-html.dark .logo-badge {
-  background-color: #ffffff !important;
-}
-
-/* Đổi màu văn bản tối sang sáng trên nền tối */
-html.dark .text-slate-800 {
-  color: #f1f5f9;
-}
-
-html.dark .text-slate-700 {
-  color: #e2e8f0;
-}
-
-html.dark .text-slate-600 {
-  color: #94a3b8;
-}
-
-html.dark .text-blue-950,
-html.dark .text-blue-900 {
-  color: #bfdbfe !important;
-}
-
-html.dark .text-blue-800,
-html.dark .text-blue-700 {
-  color: #93c5fd !important;
-}
-
-html.dark .border-slate-300\/60,
-html.dark .border-slate-300\/70,
-html.dark .border-slate-300\/80,
-html.dark .border-slate-300,
-html.dark .border-slate-200,
-html.dark .border-slate-200\/60,
-html.dark .border-slate-200\/80,
-html.dark .border-slate-200\/90 {
-  border-color: rgba(51, 65, 85, 0.6) !important;
-}
-
-@keyframes confettiFall {
-  0% {
-    transform: translateY(0) rotate(0deg);
-    opacity: 1;
-  }
-  100% {
-    transform: translateY(105vh) rotate(720deg);
-    opacity: 0;
-  }
-}
-
-.animate-confetti {
-  animation: confettiFall linear forwards;
-}
-
-@keyframes scaleUp {
-  0% {
-    transform: scale(0.92);
-    opacity: 0;
-  }
-  100% {
-    transform: scale(1);
-    opacity: 1;
-  }
-}
-
-.animate-scale-up {
-  animation: scaleUp 0.25s ease-out forwards;
-}
-
