@@ -33,7 +33,7 @@ function Ring({ pct, size = 92 }: { pct: number; size?: number }) {
   return (
     <svg className="ring" width={size} height={size} viewBox="0 0 92 92" role="img" aria-label={`Tiến độ ${pct}%`}>
       <circle cx="46" cy="46" r={r} fill="none" stroke="#e2e8f0" strokeWidth="9" />
-      <circle cx="46" cy="46" r={r} fill="none" stroke="#4f46e5" strokeWidth="9" strokeLinecap="round" strokeDasharray={c} strokeDashoffset={off} transform="rotate(-90 46 46)" />
+      <circle cx="46" cy="46" r={r} fill="none" stroke="#ee0033" strokeWidth="9" strokeLinecap="round" strokeDasharray={c} strokeDashoffset={off} transform="rotate(-90 46 46)" />
       <text x="46" y="51" textAnchor="middle">{pct}%</text>
     </svg>
   );
@@ -171,11 +171,16 @@ export default function Home() {
 
   return (
     <>
-      <header className="top"><div className="wrap2">
-        <h1>Ôn luyện AI or Behind</h1>
-        <p>Gmetrix Generative AI Foundations — Vòng cấp cơ sở</p>
-        <span className="school">THPT Nguyễn Sinh Sắc, An Giang</span>
+      <header className="topbar"><div className="topbar-in">
+        <span className="brand">AI <b>or Behind</b></span>
+        <span className="brand-year">2026–2027</span>
+        <span className="school">THPT Nguyễn Sinh Sắc</span>
       </div></header>
+      <div className="heroband"><div className="wrap2">
+        <h1>Ôn luyện <span className="accent">AI or Behind</span></h1>
+        <p>Gmetrix Generative AI Foundations — Vòng cấp cơ sở • Trường THPT Nguyễn Sinh Sắc, An Giang</p>
+        <span className="band-chip">Mục tiêu: 700/1000 điểm — nhận chứng chỉ</span>
+      </div></div>
       <main className="wrap">
         <div className="notice"><strong>Lưu ý quan trọng:</strong> 30 câu trong app là câu luyện tập bám sát 5 video tập huấn của BTC. Bộ <strong>179 câu chính thức</strong> nằm trong hệ thống Gmetrix, cần mã code do BTC cấp mới mở được — xem mục Lộ trình để biết cách tìm.</div>
         {boot.storageOk === false && (
@@ -219,6 +224,11 @@ export default function Home() {
                 <div className="stat"><b>{plan?.totalAttempts ?? attempts.length}</b><span>Lượt đã làm</span></div>
                 <div className="stat"><b>{plan?.streak ?? 0} ngày</b><span>Học liên tiếp</span></div>
                 <div className="stat"><b>{wrong.length}</b><span>Câu đang sai</span></div>
+              </div>
+              <div className="scorebands" aria-label="Thang điểm vòng cấp cơ sở">
+                <div className="scoreband low"><b>Dưới 700 điểm</b>Cần trau dồi thêm</div>
+                <div className="scoreband pass"><b>700–999 điểm</b>Đạt chứng chỉ điện tử</div>
+                <div className="scoreband top"><b>1000 điểm</b>Điểm tuyệt đối</div>
               </div>
               {plan && plan.badges.some((b) => b.earned) && (
                 <p style={{ margin: "12px 0 0" }}>
@@ -507,6 +517,16 @@ export default function Home() {
           </>
         )}
       </main>
+      <footer className="sitefoot"><div className="foot-in">
+        <p className="foot-brand">AI <b>or Behind</b> 2026–2027</p>
+        <p>Cuộc thi AI trường học chuẩn quốc tế dành cho học sinh THPT đầu tiên tại Việt Nam — do Viettel và IIG Việt Nam phối hợp tổ chức.</p>
+        <p>Ứng dụng luyện tập này của Trường THPT Nguyễn Sinh Sắc, An Giang — không phải trang chính thức của Ban Tổ chức.</p>
+        <div className="foot-links">
+          <a href="https://aiorbehind.vn/" target="_blank" rel="noreferrer">Trang chủ BTC — aiorbehind.vn</a>
+          <a href="https://aiorbehind-onluyen.iigvn.com/" target="_blank" rel="noreferrer">Học trên IIG LMS</a>
+          <a href="https://gmetrix.net/" target="_blank" rel="noreferrer">Thi trên Gmetrix</a>
+        </div>
+      </div></footer>
       <nav className="tabbar" aria-label="Điều hướng chính">
         {(["lotrinh", "baihoc", "tracnghiem", "workshop", "socausai"] as Tab[]).map((t) => (
           <button key={t} className={tab === t ? "active" : ""} onClick={() => { setTab(t); if (!student) setTab("lotrinh"); }}>

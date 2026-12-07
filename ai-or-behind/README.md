@@ -106,3 +106,12 @@ số điện thoại hay email của học sinh lên web — chỉ họ tên và
 
 - Đăng ký dự thi: đến hết 10/01/2027
 - Thi vòng cấp cơ sở: đến hết 21/01/2027
+
+## Giao diện theo style trang chủ BTC (07/12/2026)
+
+App dùng bộ nhận diện của trang chủ aiorbehind.vn để học sinh chuyển từ
+trang BTC sang app thấy quen thuộc: đỏ Viettel #ee0033 làm màu chủ đạo,
+topbar trắng dính trên cùng, hero navy đậm #031029, thẻ xanh nhạt/hồng nhạt,
+bo góc 8/12/16px, footer navy #000a1f. Chỉ lấy cảm hứng về style — không
+sao chép logo, hình ảnh hay nội dung có bản quyền của BTC; font hiển thị
+của BTC chỉ khai báo tên, máy không có sẽ dùng Roboto/system-ui.
