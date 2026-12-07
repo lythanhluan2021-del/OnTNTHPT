@@ -18498,7 +18498,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       },
       {
         "id": "C",
-        "content": "Khả năng rút kinh nghiệm từ những sai lầm."
+        "content": "Khả năng bay."
       },
       {
         "id": "D",
@@ -18511,8 +18511,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Đối chiếu từng lựa chọn với mốc lịch sử (Dartmouth 1956), ứng dụng điển hình (MYCIN, ChatGPT, trợ lí ảo) và lĩnh vực nghiên cứu AI.",
       "level3_steps": "Loại trừ phương án sai về khái niệm hoặc ví dụ, rồi chọn phương án khớp nhất với giả thiết đề bài."
     },
-    "explanation": "Đáp án đúng: C. Câu hỏi bóc tách từ tài liệu \"Chuyên đề 12A. Giới thiệu trí tuệ nhân tạo (Google Drive)\", đáp án lấy theo phần gạch chân / đáp án trong đề.",
-    "sourceDocId": "1Gvs7Qdapo7gM6fx-8OSRjJ8fPbFUltZ7",
+    "explanation": "Đáp án đúng: C. Theo mục 1.2 \"Các đặc trưng để nhận biết trí tuệ nhân tạo\" trong tài liệu \"Chuyên đề 12A. Giới thiệu trí tuệ nhân tạo (Google Drive)\", AI có đúng 5 đặc trưng: học, suy luận, nhận thức, hiểu ngôn ngữ, giải quyết vấn đề — \"rút kinh nghiệm từ sai lầm\" không nằm trong danh sách. Phương án C đã đổi từ \"Khả năng rút kinh nghiệm từ những sai lầm.\" thành \"Khả năng bay.\" (lấy từ Câu 1 cùng tài liệu: \"Khả năng nào sau đây KHÔNG phải là đặc trưng của AI?\") để tránh nhầm lẫn với đặc trưng \"khả năng học\"; khóa vẫn là C.",
     "sourceDocTitle": "Chuyên đề 12A. Giới thiệu trí tuệ nhân tạo (Google Drive)"
   },
   {
@@ -20865,8 +20864,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Đối chiếu từng lựa chọn với vai trò thật của thiết bị: Switch chuyển theo MAC, Router định tuyến theo IP, Modem điều chế/giải điều chế tín hiệu.",
       "level3_steps": "Loại trừ phương án sai về phạm vi mạng, tầng OSI hoặc chức năng thiết bị, rồi chọn phương án khớp nhất với giả thiết đề bài."
     },
-    "explanation": "Đáp án đúng: D. Câu hỏi bóc tách từ tài liệu \"Chuyên đề 12B. Kết nối mạng (Google Drive)\", đáp án lấy theo phần gạch chân / đáp án trong đề.",
-    "sourceDocId": "1z1po2n3jrSVv-yrsBSr1fJIxubNiM_mr",
+    "explanation": "Đáp án đúng: D. Câu hỏi bóc tách từ tài liệu \"Chuyên đề 12B. Kết nối mạng (Google Drive)\", đáp án lấy theo phần gạch chân / đáp án trong đề. Căn cứ giữ khóa D: Câu 24 cùng tài liệu (\"Phát biểu đúng về điện toán đám mây?\") khẳng định phát biểu đúng là truy cập dữ liệu từ bất cứ đâu có Internet, còn phát biểu \"Nó sẽ luôn rẻ hơn và an toàn hơn so với máy tính cục bộ.\" là sai — theo tài liệu, đám mây không mặc định an toàn hơn máy cục bộ, nên \"An toàn dữ liệu\" không phải ưu điểm của điện toán đám mây.",
     "sourceDocTitle": "Chuyên đề 12B. Kết nối mạng (Google Drive)"
   },
   {
@@ -30222,7 +30220,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level3_steps": "Đối chiếu từng lựa chọn: xem xét định nghĩa và thao tác chuẩn xác trong Chuyên đề 12E để chọn đáp án đúng."
     },
     "explanation": "**Đáp án đúng: C**\n\nTìm và chỉnh sửa thẻ <section> có thuộc tính class=\"display-7\"\n\n*Giải thích chi tiết*: Theo nội dung Chuyên đề 12E (Thực hành phần mềm tạo trang web), kiến thức này nằm trong phần hướng dẫn tạo trang web trực quan bằng phần mềm (Mobirise / Google Sites). Phương án C mô tả chính xác nhất nguyên lí và thao tác chuẩn xác.",
-    "sourceDocId": "1xB2B3HCvk32TGfYitSygKHHjhLF_S2OA",
+    "sourceDocId": "1xB2B3HCvk32TGfYitSygKHHjhLF_S2OA\n\nLưu ý: chỉnh sửa trực tiếp mã HTML trong Mobirise cần tiện ích Code Editor (trả phí); bản Mobirise miễn phí chỉnh sửa nội dung qua trình chỉnh sửa trực quan — chính tài liệu này (Câu 1 dạng Đ/S) khẳng định Mobirise \"sử dụng mà không cần trả phí\" và nhận định \"Mobirise là phần mềm tạo website có trả phí\" là Sai.",
     "sourceDocTitle": "Chuyên đề 12E. Thực hành phần mềm tạo trang web.docx (Google Drive)"
   },
   {

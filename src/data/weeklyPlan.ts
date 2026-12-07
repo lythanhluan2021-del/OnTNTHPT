@@ -70,7 +70,7 @@ export const WEEKLY_PLAN: WeekPlanItem[] = [
     topicIds: ["tin-chuyen-de-12f-web", "tin-chuyen-de-12e-web"],
     subjectId: "tin-hoc-12",
     semester: 1,
-    totalTargetQuestions: 22,
+    totalTargetQuestions: 43,
   },
   {
     id: "tuan-13",
@@ -83,7 +83,7 @@ export const WEEKLY_PLAN: WeekPlanItem[] = [
     topicIds: ["tin-chuyen-de-12f-web"],
     subjectId: "tin-hoc-12",
     semester: 1,
-    totalTargetQuestions: 20,
+    totalTargetQuestions: 27,
   },
   {
     id: "tuan-14",
@@ -96,7 +96,7 @@ export const WEEKLY_PLAN: WeekPlanItem[] = [
     topicIds: ["tin-chuyen-de-12f-web"],
     subjectId: "tin-hoc-12",
     semester: 1,
-    totalTargetQuestions: 30,
+    totalTargetQuestions: 41,
   },
   {
     id: "tuan-15",
@@ -109,7 +109,7 @@ export const WEEKLY_PLAN: WeekPlanItem[] = [
     topicIds: ["tin-chuyen-de-12f-web"],
     subjectId: "tin-hoc-12",
     semester: 1,
-    totalTargetQuestions: 18,
+    totalTargetQuestions: 22,
   },
   {
     id: "tuan-16",
@@ -122,7 +122,7 @@ export const WEEKLY_PLAN: WeekPlanItem[] = [
     topicIds: ["tin-chuyen-de-12f-web"],
     subjectId: "tin-hoc-12",
     semester: 1,
-    totalTargetQuestions: 15,
+    totalTargetQuestions: 22,
   },
   {
     id: "tuan-18",
@@ -135,7 +135,7 @@ export const WEEKLY_PLAN: WeekPlanItem[] = [
     topicIds: ["tin-chuyen-de-12f-web"],
     subjectId: "tin-hoc-12",
     semester: 1,
-    totalTargetQuestions: 15,
+    totalTargetQuestions: 23,
   },
 
   // =================== HỌC KỲ II (TUẦN 19 – 35) ===================
@@ -150,7 +150,7 @@ export const WEEKLY_PLAN: WeekPlanItem[] = [
     topicIds: ["tin-chuyen-de-12f-web"],
     subjectId: "tin-hoc-12",
     semester: 2,
-    totalTargetQuestions: 15,
+    totalTargetQuestions: 17,
   },
   {
     id: "tuan-20",
