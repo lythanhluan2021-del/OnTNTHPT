@@ -1,7 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import { StorageAdapter, matchStudentAttempt } from "@/lib/db/storageAdapter";
-import { StudentAttempt } from "@/types";
+import { StudentAttempt, ShuffleMap } from "@/types";
 import { requireAuth } from "@/lib/serverAuth";
+import { gradeAttempt } from "@/lib/serverGrading";
 
 export const dynamic = "force-dynamic";
 
@@ -22,11 +23,14 @@ function asNonEmptyString(v: unknown, maxLen = 128): string | null {
 }
 
 /**
- * Kiểm tra + chuẩn hóa 1 attempt client gửi (M14):
+ * Kiểm tra + chuẩn hóa 1 attempt client gửi (M14 + việc 18):
  * - Ép chủ sở hữu về phiên đăng nhập (bỏ qua studentId client gửi).
  * - Validate isCorrect/timeSpentSeconds và các trường còn lại thay vì tin
- *   mù như trước. Mục chưa làm: server tự chấm lại từ đáp án trong ngân
- *   hàng (cần tra bank + chấm TF/SA, xem prosess.md mục M14).
+ *   mù như trước.
+ * - Việc (18): validate thêm shuffleMap tùy chọn (bản đồ đảo phương án);
+ *   sau đó route chấm lại isCorrect từ ngân hàng phía server (gradeAttempt)
+ *   — isCorrect client chỉ còn là dự phòng khi server không chấm được
+ *   (câu lạ / MC-TF thiếu map để gỡ đảo).
  * Trả { attempt } khi hợp lệ, { error } khi không.
  */
 function sanitizeAttempt(
@@ -85,6 +89,42 @@ function sanitizeAttempt(
     shortAnswer = raw.shortAnswer;
   }
 
+  // Việc (18): bản đồ đảo phương án tùy chọn — mc: nhãn hiển thị → nhãn
+  // gốc (A–D), tf: id ý hiển thị → id ý gốc (a–f). Map sai định dạng thì
+  // từ chối attempt (không thể gỡ đảo đáng tin), như các trường khác.
+  let shuffleMap: ShuffleMap | undefined;
+  if (raw.shuffleMap !== undefined) {
+    if (!isPlainObject(raw.shuffleMap)) {
+      return { error: "shuffleMap phải là object." };
+    }
+    const parsed: ShuffleMap = {};
+    const mcRaw = (raw.shuffleMap as Record<string, unknown>).mc;
+    if (mcRaw !== undefined) {
+      if (!isPlainObject(mcRaw)) return { error: "shuffleMap.mc phải là object." };
+      const mc: Record<string, string> = {};
+      for (const [k, v] of Object.entries(mcRaw)) {
+        if (!/^[A-D]$/.test(k) || typeof v !== "string" || !/^[A-D]$/.test(v)) {
+          return { error: "shuffleMap.mc chỉ nhận nhãn A–D." };
+        }
+        mc[k] = v;
+      }
+      parsed.mc = mc;
+    }
+    const tfRaw = (raw.shuffleMap as Record<string, unknown>).tf;
+    if (tfRaw !== undefined) {
+      if (!isPlainObject(tfRaw)) return { error: "shuffleMap.tf phải là object." };
+      const tf: Record<string, string> = {};
+      for (const [k, v] of Object.entries(tfRaw)) {
+        if (!/^[a-f]$/.test(k) || typeof v !== "string" || !/^[a-f]$/.test(v)) {
+          return { error: "shuffleMap.tf chỉ nhận ý a–f." };
+        }
+        tf[k] = v;
+      }
+      parsed.tf = tf;
+    }
+    shuffleMap = parsed;
+  }
+
   const hintsViewed = raw.hintsViewed === undefined ? 0 : raw.hintsViewed;
   if (
     typeof hintsViewed !== "number" ||
@@ -131,7 +171,12 @@ function sanitizeAttempt(
       selectedOption: selectedOption as "A" | "B" | "C" | "D" | null,
       selectedTF,
       shortAnswer,
+      shuffleMap,
+      // isCorrect client vẫn bắt buộc gửi (tương thích + dự phòng khi
+      // server không chấm được); gradeAttempt dưới đây ghi đè bằng kết quả
+      // server khi chấm được, kèm gradedBy "server"/"client".
       isCorrect: raw.isCorrect,
+      gradedBy: "client",
       hintsViewed,
       socraticQuestionsAsked,
       timeSpentSeconds,
@@ -223,10 +268,15 @@ export async function POST(req: NextRequest) {
       }
       const valid: StudentAttempt[] = [];
       let skipped = 0;
+      let serverGraded = 0;
       for (const raw of body.attempts) {
         const { attempt, error } = sanitizeAttempt(raw, auth.user.id, ownerName, ownerClassName);
-        if (attempt) valid.push(attempt);
-        else {
+        if (attempt) {
+          // Việc (18): chấm lại phía server trước khi lưu.
+          const graded = gradeAttempt(attempt);
+          if (graded.gradedBy === "server") serverGraded++;
+          valid.push(graded.attempt);
+        } else {
           skipped += 1;
           console.warn("[attempts] Bỏ qua attempt không hợp lệ:", error);
         }
@@ -238,6 +288,8 @@ export async function POST(req: NextRequest) {
           skipped > 0
             ? `Đã lưu ${valid.length} lượt làm bài, bỏ qua ${skipped} lượt không hợp lệ.`
             : `Đã lưu ${valid.length} lượt làm bài.`,
+        serverGradedCount: serverGraded,
+        clientKeptCount: valid.length - serverGraded,
       });
     }
 
@@ -246,11 +298,15 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ success: false, message: error }, { status: 400 });
     }
 
-    await StorageAdapter.saveAttempt(attempt);
+    // Việc (18): chấm lại phía server trước khi lưu.
+    const graded = gradeAttempt(attempt);
+    await StorageAdapter.saveAttempt(graded.attempt);
 
     return NextResponse.json({
       success: true,
       message: "Đã lưu kết quả làm bài thành công!",
+      isCorrect: graded.attempt.isCorrect,
+      gradedBy: graded.gradedBy,
     });
   } catch (error: any) {
     return NextResponse.json(

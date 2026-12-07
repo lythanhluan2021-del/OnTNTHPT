@@ -19,6 +19,7 @@ import { ExamDefinition, ExamSubmission, ProctorUnlockRequest } from "@/types/ex
 import { WEEKLY_PLAN, getAllWeeklyPlans, getWeeklyPlanById } from "@/data/weeklyPlan";
 import { INITIAL_QUESTIONS } from "@/data/sampleBank";
 import { calculateTrueFalseItemScore } from "@/data/mockExamGenerator";
+import { unshuffleSelectedTF } from "@/lib/serverGrading";
 import { GoogleDriveStorage } from "./googleDriveStorage";
 import { getTopicDisplayName, getTopicChapter } from "@/lib/topicMap";
 
@@ -230,17 +231,26 @@ export function getUserAccountType(student: Partial<User>): "official" | "free" 
 }
 
 // Bản đồ tra cứu nhanh câu hỏi theo id để tính điểm ước tính theo thang Bộ
-// (07/12/2026, việc 12a): chỉ cần loại câu hỏi + đáp án đúng từng ý Đ/S.
-// Xây lười 1 lần cho mỗi instance (bank tĩnh theo bản deploy) để không dựng
-// lại Map ~2.700 câu hỏi mỗi lần tính điểm cho 1 học sinh.
+// (07/12/2026, việc 12a) và để chấm lại phía server (việc 18): loại câu hỏi
+// + đáp án đúng MC (correctAnswer) + đáp án đúng từng ý Đ/S + đáp án trả
+// lời ngắn (shortAnswer). Xây lười 1 lần cho mỗi instance (bank tĩnh theo
+// bản deploy) để không dựng lại Map ~2.700 câu hỏi mỗi lần tính điểm cho
+// 1 học sinh.
 const QUESTION_SCORE_MAP: Map<
   string,
-  { type: string | undefined; tfItems?: { id: string; correctAnswer: boolean }[] }
+  {
+    type: string | undefined;
+    correctAnswer?: "A" | "B" | "C" | "D";
+    shortAnswer?: string;
+    tfItems?: { id: string; correctAnswer: boolean }[];
+  }
 > = new Map(
   INITIAL_QUESTIONS.map((q) => [
     q.id,
     {
       type: q.type,
+      correctAnswer: q.correctAnswer,
+      shortAnswer: q.shortAnswer,
       tfItems: q.tfItems?.map((item) => ({
         id: item.id,
         correctAnswer: item.correctAnswer,
@@ -1188,9 +1198,14 @@ export class StorageAdapter {
       if (q?.type === "true_false" && q.tfItems && q.tfItems.length > 0) {
         max += 1.0;
         if (a.selectedTF) {
+          // Việc (18): selectedTF lưu theo id ý ĐÃ ĐẢO — phải gỡ đảo bằng
+          // shuffleMap của attempt rồi mới so với tfItems gốc trong bank.
+          // Attempt cũ không có map (đảo mà không gửi map) vẫn chấm như
+          // trước — có thể sai với câu TF bị đảo, không sửa được ngược.
+          const originalTF = unshuffleSelectedTF(a.shuffleMap, a.selectedTF);
           let correctItems = 0;
           for (const item of q.tfItems) {
-            if (a.selectedTF[item.id] === item.correctAnswer) correctItems++;
+            if (originalTF[item.id] === item.correctAnswer) correctItems++;
           }
           earned += calculateTrueFalseItemScore(correctItems, q.tfItems.length);
         } else {

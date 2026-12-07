@@ -9,6 +9,21 @@ export interface TrueFalseItem {
   correctAnswer: boolean; // true: Đúng, false: Sai
 }
 
+/**
+ * Bản đồ đảo phương án (việc 18, GĐ3 M14-chấm-server):
+ * - mc: nhãn hiển thị → nhãn gốc (vd sau khi đảo, phương án hiển thị "B"
+ *   vốn là phương án gốc "D" thì mc = { B: "D", ... }).
+ * - tf: id ý hiển thị → id ý gốc (vd ý hiển thị "a" vốn là ý gốc "c").
+ * Chỉ có khi câu hỏi thực sự bị đảo (shuffleQuestionOptions gắn vào); câu
+ * không đảo thì không có map. Server dùng map này để gỡ đảo rồi mới so với
+ * đáp án gốc trong ngân hàng — KHÔNG so theo nội dung phương án (câu có 2
+ * phương án trùng nội dung như Q-TIN-12F-MC-103 sẽ khớp nhầm).
+ */
+export interface ShuffleMap {
+  mc?: Record<string, string>;
+  tf?: Record<string, string>;
+}
+
 export interface MockExamOption {
   id: "A" | "B" | "C" | "D";
   content: string;
@@ -53,6 +68,13 @@ export interface Question {
   sourceDocId?: string; // ID tài liệu Google Drive cung cấp
   sourceDocTitle?: string;
   isExamQuestion?: boolean; // Câu đề thi thật ("Thử sức") — nằm chung topic cha, chỉ hiện ở tab Thử sức
+  /**
+   * Bản đồ đảo phương án của câu hỏi ĐÃ ĐẢO này (shuffleQuestionOptions gắn
+   * vào; xem ShuffleMap). Câu chưa đảo thì không có trường này. Dùng để
+   * server gỡ đảo khi chấm lại; client chấm bằng correctAnswer/tfItems đã
+   * đảo nên không cần dùng tới.
+   */
+  shuffleMap?: ShuffleMap;
 }
 
 export interface Topic {
@@ -87,6 +109,20 @@ export interface StudentAttempt {
   selectedTF?: Record<string, boolean>; // Lưu đáp án học sinh chọn cho từng ý a, b, c, d
   shortAnswer?: string; // Câu trả lời ngắn học sinh đã nhập (dạng trả lời ngắn, Phần III)
   isCorrect: boolean;
+  /**
+   * Bản đồ đảo phương án lúc học sinh làm câu này (xem ShuffleMap). Chỉ có
+   * khi câu bị đảo; không có map thì server KHÔNG chấm lại MC/TF (không phân
+   * biệt được câu không đảo với client cũ đảo mà không gửi map — chấm bừa
+   * sẽ sai), chỉ chấm lại được câu trả lời ngắn.
+   */
+  shuffleMap?: ShuffleMap;
+  /**
+   * Ai chấm ra isCorrect đang lưu: "server" = server đã chấm lại từ ngân
+   * hàng; "client" = giữ nguyên isCorrect client gửi (câu lạ không có trong
+   * bank, hoặc MC/TF không có shuffleMap để gỡ đảo). Attempt cũ không có
+   * trường này được hiểu như "client".
+   */
+  gradedBy?: "server" | "client";
   hintsViewed: number; // 0, 1, 2, 3
   socraticQuestionsAsked: number;
   timeSpentSeconds: number;
@@ -316,6 +352,10 @@ export interface ExamResult {
     isCorrect: boolean;
     earnedScore: number;
     maxScore: number;
+    // Bản đồ đảo của câu này trong đề thi thử (để server gỡ đảo khi chấm
+    // lại bài thi thử; xem ShuffleMap). Không có map thì server giữ điểm
+    // client cho câu đó.
+    shuffleMap?: ShuffleMap;
   }[];
 }
 

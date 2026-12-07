@@ -1,7 +1,11 @@
 import { NextRequest, NextResponse } from "next/server";
 import { StorageAdapter } from "@/lib/db/storageAdapter";
-import { ExamSubmission } from "@/types/examManagement";
+import { ExamSubmission, ExamVariant } from "@/types/examManagement";
 import { requireAuth, requireAdmin } from "@/lib/serverAuth";
+import {
+  gradeMockSubmissionDetails,
+  gradeStrictSubmissionDetails,
+} from "@/lib/serverGrading";
 
 export const dynamic = "force-dynamic";
 
@@ -21,6 +25,21 @@ export async function GET(req: NextRequest) {
   } catch (error: any) {
     return NextResponse.json({ success: false, message: error.message }, { status: 500 });
   }
+}
+
+/**
+ * Gán mã đề cho thí sinh — cùng công thức StrictExamRunner dùng phía client
+ * (băm studentId rồi chia dư theo số mã đề). Dự phòng khi client cũ không
+ * gửi variantCode: server vẫn tìm đúng mã đề thí sinh đã làm.
+ */
+function pickVariantByStudentId(variants: ExamVariant[], studentId: string): ExamVariant | null {
+  if (!variants || variants.length === 0) return null;
+  let hash = 0;
+  for (let i = 0; i < studentId.length; i++) {
+    hash = (hash << 5) - hash + studentId.charCodeAt(i);
+    hash |= 0;
+  }
+  return variants[Math.abs(hash) % variants.length];
 }
 
 export async function POST(req: NextRequest) {
@@ -85,11 +104,95 @@ export async function POST(req: NextRequest) {
       className: user?.className || submission.className || "",
     };
 
+    // Việc (18): chấm lại bài thi phía server — KHÔNG tin totalScore/details
+    // client tính. Client vẫn chấm trước để hiện kết quả ngay, nhưng điểm
+    // server trả về mới là chuẩn; lệch thì client hiện điểm server (xem
+    // page.tsx) và server ghi log warn để theo dõi.
+    const examKind: "mock" | "strict" =
+      (raw as { examKind?: string }).examKind === "strict" ? "strict" : "mock";
+    finalSubmission.examKind = examKind;
+    let gradedBy: "server" | "client" = "client";
+    let scoreMismatch = false;
+
+    if (finalSubmission.isDisqualified) {
+      // Bị đình chỉ: điểm giữ 0 như client đã tính, không chấm lại lên điểm.
+      finalSubmission.mcScore = 0;
+      finalSubmission.tfScore = 0;
+      finalSubmission.saScore = 0;
+      finalSubmission.totalScore = 0;
+    } else if (Array.isArray(finalSubmission.details) && finalSubmission.details.length > 0) {
+      if (examKind === "strict") {
+        const exams = await StorageAdapter.getExams();
+        const exam = exams.find((e) => e.id === finalSubmission.examId);
+        const variants = exam?.variants ?? [];
+        const variant =
+          variants.find((v) => v.code === finalSubmission.variantCode) ??
+          pickVariantByStudentId(variants, auth.user.id);
+        if (exam && variant?.answerKeyMap) {
+          const graded = gradeStrictSubmissionDetails(
+            finalSubmission.details,
+            variant.answerKeyMap as Record<string, unknown>
+          );
+          finalSubmission.details = graded.details;
+          finalSubmission.mcScore = graded.mcScore;
+          finalSubmission.tfScore = graded.tfScore;
+          finalSubmission.saScore = graded.saScore;
+          finalSubmission.totalScore = graded.totalScore;
+          finalSubmission.totalCorrectMc = graded.totalCorrectMc;
+          finalSubmission.totalCorrectTfStatements = graded.totalCorrectTfStatements;
+          finalSubmission.totalCorrectSa = graded.totalCorrectSa;
+          gradedBy = graded.gradedBy;
+          if (graded.ungradableCount > 0) {
+            console.warn(
+              `[submissions] Thi nghiêm ngặt ${finalSubmission.examId} mã ${variant.code}: ${graded.ungradableCount}/${finalSubmission.details.length} câu không chấm lại được (giữ điểm client).`
+            );
+          }
+        } else {
+          console.warn(
+            `[submissions] Không chấm lại được bài thi nghiêm ngặt ${finalSubmission.examId} (không tìm thấy đề/mã đề ${finalSubmission.variantCode ?? "?"}) — giữ điểm client.`
+          );
+        }
+      } else {
+        const graded = gradeMockSubmissionDetails(finalSubmission.details);
+        finalSubmission.details = graded.details;
+        finalSubmission.mcScore = graded.mcScore;
+        finalSubmission.tfScore = graded.tfScore;
+        finalSubmission.saScore = graded.saScore;
+        finalSubmission.totalScore = graded.totalScore;
+        finalSubmission.totalCorrectMc = graded.totalCorrectMc;
+        finalSubmission.totalCorrectTfStatements = graded.totalCorrectTfStatements;
+        finalSubmission.totalCorrectSa = graded.totalCorrectSa;
+        gradedBy = graded.gradedBy;
+        if (graded.ungradableCount > 0) {
+          console.warn(
+            `[submissions] Thi thử ${finalSubmission.examId}: ${graded.ungradableCount}/${finalSubmission.details.length} câu không chấm lại được (giữ điểm client).`
+          );
+        }
+      }
+      const clientTotal =
+        typeof submission.totalScore === "number" ? submission.totalScore : null;
+      if (clientTotal !== null && Math.abs(clientTotal - finalSubmission.totalScore) > 0.001) {
+        scoreMismatch = true;
+        console.warn(
+          `[submissions] Lệch điểm bài nộp ${finalSubmission.examId} (${examKind}) HS ${auth.user.id}: client totalScore=${clientTotal}, server=${finalSubmission.totalScore} — lưu theo server.`
+        );
+      }
+    }
+
     await StorageAdapter.saveSubmission(finalSubmission);
     return NextResponse.json({
       success: true,
       message: "Đã lưu bài thi của thí sinh lên máy chủ thành công!",
       submissionId: finalSubmission.id,
+      totalScore: finalSubmission.totalScore,
+      mcScore: finalSubmission.mcScore,
+      tfScore: finalSubmission.tfScore,
+      saScore: finalSubmission.saScore,
+      totalCorrectMc: finalSubmission.totalCorrectMc,
+      totalCorrectTfStatements: finalSubmission.totalCorrectTfStatements,
+      totalCorrectSa: finalSubmission.totalCorrectSa,
+      gradedBy,
+      scoreMismatch,
     });
   } catch (error: any) {
     return NextResponse.json(
@@ -124,6 +227,9 @@ export async function DELETE(req: NextRequest) {
       message: "Đã thu hồi bài nộp thành công, cho phép thí sinh làm lại bài thi.",
     });
   } catch (error: any) {
-    return NextResponse.json({ success: false, message: error.message }, { status: 500 });
+    return NextResponse.json(
+      { success: false, message: error.message || "Lỗi lưu bài nộp." },
+      { status: 500 }
+    );
   }
 }

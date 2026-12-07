@@ -101,9 +101,39 @@ export function hasPositionalTFReferences(tfItems: TrueFalseItem[]): boolean {
 }
 
 /**
+ * Đảo ngược một bản đồ nhãn (gốc → mới thành mới → gốc).
+ */
+function invertLabelMap(map: Record<string, string>): Record<string, string> {
+  const out: Record<string, string> = {};
+  for (const [k, v] of Object.entries(map)) out[v] = k;
+  return out;
+}
+
+/**
+ * Ghép bản đồ đảo cũ (nhãn hiện tại → nhãn gốc) với phép đảo mới
+ * (nhãn mới → nhãn hiện tại) thành bản đồ nhãn mới → nhãn gốc.
+ * Dùng khi một câu đã đảo lại bị đảo lần nữa — server chỉ cần một map
+ * duy nhất từ nhãn hiển thị cuối cùng về nhãn gốc trong ngân hàng.
+ */
+function composeShuffleMap(
+  oldMap: Record<string, string> | undefined,
+  newInverseMap: Record<string, string>
+): Record<string, string> {
+  const out: Record<string, string> = {};
+  for (const [displayed, prev] of Object.entries(newInverseMap)) {
+    out[displayed] = oldMap?.[prev] ?? prev;
+  }
+  return out;
+}
+
+/**
  * Đảo ngẫu nhiên các phương án lựa chọn trong 1 câu hỏi:
  * - Trắc nghiệm 4 lựa chọn: Hoán vị A, B, C, D và cập nhật lại correctAnswer tương ứng 100% chuẩn xác.
  * - Đúng / Sai: Hoán vị thứ tự các ý a, b, c, d mà vẫn giữ nguyên tính đúng/sai của từng ý.
+ *
+ * Việc (18): câu nào thực sự bị đảo thì gắn thêm `shuffleMap` (nhãn hiển
+ * thị → nhãn gốc, xem ShuffleMap trong types) để server gỡ đảo khi chấm
+ * lại. Câu không đảo (có tham chiếu vị trí) giữ nguyên, không gắn map.
  */
 export function shuffleQuestionOptions(question: Question): Question {
   // 1. Xử lý câu hỏi Đúng / Sai (Phần 2)
@@ -129,6 +159,11 @@ export function shuffleQuestionOptions(question: Question): Question {
       ...question,
       tfItems: reindexedItems,
       explanation: remapExplanationAnswerLabels(question.explanation, tfLabelMap),
+      // Bản đồ gỡ đảo cho server: id ý hiển thị → id ý gốc.
+      shuffleMap: {
+        ...question.shuffleMap,
+        tf: composeShuffleMap(question.shuffleMap?.tf, invertLabelMap(tfLabelMap)),
+      },
     };
   }
 
@@ -186,6 +221,11 @@ export function shuffleQuestionOptions(question: Question): Question {
         mcLabelMap,
         question.correctAnswer
       ),
+      // Bản đồ gỡ đảo cho server: nhãn hiển thị → nhãn gốc.
+      shuffleMap: {
+        ...question.shuffleMap,
+        mc: composeShuffleMap(question.shuffleMap?.mc, invertLabelMap(mcLabelMap)),
+      },
     };
   }
 

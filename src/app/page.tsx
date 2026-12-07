@@ -391,6 +391,7 @@ export default function AppHome() {
       id: `sub-mock-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
       examId: result.examId,
       examTitle: result.examTitle,
+      examKind: "mock",
       candidateNumber: user?.id || user?.username || "hs-01",
       studentId: user?.id || user?.username || "hs-01",
       studentName: result.studentName,
@@ -426,7 +427,45 @@ export default function AppHome() {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(submission),
-    }).catch((err) => console.error("Lỗi gửi bài thi thử lên máy chủ:", err));
+    })
+      .then(async (res) => {
+        // Việc (18): điểm server chấm lại mới là chuẩn. Nếu lệch với điểm
+        // client đã hiện, đổi sang điểm server (kèm log warn để theo dõi).
+        try {
+          const data = await res.json();
+          if (
+            data?.success &&
+            typeof data.totalScore === "number" &&
+            Math.abs(data.totalScore - result.totalScore) > 0.001
+          ) {
+            console.warn(
+              `[Thi thử] Điểm server (${data.totalScore}) lệch điểm máy (${result.totalScore}) — hiện điểm server.`
+            );
+            setExamResult({
+              ...result,
+              mcScore: typeof data.mcScore === "number" ? data.mcScore : result.mcScore,
+              tfScore: typeof data.tfScore === "number" ? data.tfScore : result.tfScore,
+              saScore: typeof data.saScore === "number" ? data.saScore : result.saScore,
+              totalScore: data.totalScore,
+              totalCorrectMc:
+                typeof data.totalCorrectMc === "number"
+                  ? data.totalCorrectMc
+                  : result.totalCorrectMc,
+              totalCorrectTfStatements:
+                typeof data.totalCorrectTfStatements === "number"
+                  ? data.totalCorrectTfStatements
+                  : result.totalCorrectTfStatements,
+              totalCorrectSa:
+                typeof data.totalCorrectSa === "number"
+                  ? data.totalCorrectSa
+                  : result.totalCorrectSa,
+            });
+          }
+        } catch {
+          // Bỏ qua: giữ điểm client đã hiện.
+        }
+      })
+      .catch((err) => console.error("Lỗi gửi bài thi thử lên máy chủ:", err));
   };
 
   const handleReviewExam = () => {
@@ -826,6 +865,8 @@ export default function AppHome() {
         topicId: currentQuestion.topicId,
         selectedOption: null,
         selectedTF: selectedTF as any,
+        // Việc (18): gửi kèm bản đồ đảo để server gỡ đảo rồi chấm lại.
+        shuffleMap: currentQuestion.shuffleMap,
         isCorrect: isAllCorrect,
         hintsViewed: hintLevel,
         socraticQuestionsAsked: 0,
@@ -895,6 +936,9 @@ export default function AppHome() {
         topicId: currentQuestion.topicId,
         selectedOption: null,
         shortAnswer: shortAnswerInput.trim(),
+        // Việc (18): câu trả lời ngắn không đảo được nên không có map;
+        // server chấm lại thẳng bằng checkShortAnswer.
+        shuffleMap: currentQuestion.shuffleMap,
         isCorrect,
         hintsViewed: hintLevel,
         socraticQuestionsAsked: 0,
@@ -961,6 +1005,8 @@ export default function AppHome() {
       subjectId: currentQuestion.subjectId,
       topicId: currentQuestion.topicId,
       selectedOption,
+      // Việc (18): gửi kèm bản đồ đảo để server gỡ đảo rồi chấm lại.
+      shuffleMap: currentQuestion.shuffleMap,
       isCorrect,
       hintsViewed: hintLevel,
       socraticQuestionsAsked: 0,
@@ -1221,7 +1267,46 @@ export default function AppHome() {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify(submission),
-          }).catch((err) => console.error("Lỗi gửi bài thi lên máy chủ:", err));
+          })
+            .then(async (res) => {
+              // Việc (18): điểm server chấm lại mới là chuẩn. Nếu lệch với
+              // điểm client đã hiện, đổi sang điểm server.
+              try {
+                const data = await res.json();
+                if (
+                  data?.success &&
+                  typeof data.totalScore === "number" &&
+                  Math.abs(data.totalScore - submission.totalScore) > 0.001
+                ) {
+                  console.warn(
+                    `[Thi nghiêm ngặt] Điểm server (${data.totalScore}) lệch điểm máy (${submission.totalScore}) — hiện điểm server.`
+                  );
+                  setStrictExamResult({
+                    ...submission,
+                    mcScore: typeof data.mcScore === "number" ? data.mcScore : submission.mcScore,
+                    tfScore: typeof data.tfScore === "number" ? data.tfScore : submission.tfScore,
+                    saScore:
+                      typeof data.saScore === "number" ? data.saScore : submission.saScore,
+                    totalScore: data.totalScore,
+                    totalCorrectMc:
+                      typeof data.totalCorrectMc === "number"
+                        ? data.totalCorrectMc
+                        : submission.totalCorrectMc,
+                    totalCorrectTfStatements:
+                      typeof data.totalCorrectTfStatements === "number"
+                        ? data.totalCorrectTfStatements
+                        : submission.totalCorrectTfStatements,
+                    totalCorrectSa:
+                      typeof data.totalCorrectSa === "number"
+                        ? data.totalCorrectSa
+                        : submission.totalCorrectSa,
+                  });
+                }
+              } catch {
+                // Bỏ qua: giữ điểm client đã hiện.
+              }
+            })
+            .catch((err) => console.error("Lỗi gửi bài thi lên máy chủ:", err));
         }}
         onCancelExam={() => setActiveStrictExam(null)}
       />

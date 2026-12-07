@@ -1,4 +1,4 @@
-import { Question, QuestionType, DifficultyLevel, MockExamQuestion } from "./index";
+import { Question, QuestionType, DifficultyLevel, MockExamQuestion, ShuffleMap } from "./index";
 
 export type ExamStatus = "draft" | "published" | "closed";
 export type ExamSourceType = "uploaded_file" | "matrix_bank" | "manual";
@@ -100,12 +100,20 @@ export interface ExamSubmissionDetail {
   isCorrect: boolean;
   earnedScore: number;
   maxScore: number;
+  // Bản đồ đảo của câu này (thi thử: từ gradeMockExam; xem ShuffleMap).
+  // Đề nghiêm ngặt không cần — answerKeyMap của mã đề đã ở không gian nhãn
+  // đã đảo. Không có map thì server giữ điểm client cho câu đó.
+  shuffleMap?: ShuffleMap;
 }
 
 export interface ExamSubmission {
   id: string;
   examId: string;
   examTitle: string;
+  /** Loại đề — quyết định thang chấm server dùng khi chấm lại: "mock" = thi
+   * thử (MC 0.25/câu...), "strict" = thi nghiêm ngặt (MC tỉ lệ ×6.0/×4.5,
+   * SA tỉ lệ ×1.5). Thiếu thì mặc định "mock" (tương thích client cũ). */
+  examKind?: "mock" | "strict";
   variantCode?: string; // Mã đề thí sinh làm (101, 102...)
   candidateNumber?: string; // Số báo danh (SBD)
   studentId: string;

@@ -882,6 +882,7 @@ export const StrictExamRunner: React.FC<StrictExamRunnerProps> = ({
       id: `sub-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
       examId: exam.id,
       examTitle: exam.title,
+      examKind: "strict",
       variantCode: activeVariantCode,
       candidateNumber: studentId,
       studentId,

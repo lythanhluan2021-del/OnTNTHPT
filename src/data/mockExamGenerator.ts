@@ -165,6 +165,9 @@ export function gradeMockExam(
         isCorrect,
         earnedScore: earned,
         maxScore: 0.25,
+        // Việc (18): mang theo bản đồ đảo để server gỡ đảo khi chấm lại
+        // bài thi thử (q đã đảo bởi generateMockExam qua shuffleQuestionOptions).
+        shuffleMap: q.shuffleMap,
       });
     } else if (q.part === "sa") {
       // Phần 3: Trả lời ngắn — chấm bằng checkShortAnswer (cùng quy tắc với
@@ -183,6 +186,7 @@ export function gradeMockExam(
         isCorrect,
         earnedScore: earned,
         maxScore: 0.25,
+        shuffleMap: q.shuffleMap,
       });
     } else {
       // Phần 2: Đúng / Sai
@@ -208,6 +212,7 @@ export function gradeMockExam(
         isCorrect: isTrueFalseFullyCorrect(correctInThisQuestion, tfItems.length),
         earnedScore: earned,
         maxScore: 1.0,
+        shuffleMap: q.shuffleMap,
       });
     }
   });
