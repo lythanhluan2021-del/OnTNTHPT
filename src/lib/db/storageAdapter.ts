@@ -42,6 +42,58 @@ function withAttemptsWriteLock<T>(fn: () => Promise<T>): Promise<T> {
 }
 
 /**
+ * Khóa ghi exams / submissions / users trong cùng 1 instance (chuỗi promise
+ * nối tiếp) — cùng mẫu với withAttemptsWriteLock (07/12/2026, việc 20).
+ * Trước đây saveExams/saveExam/deleteExam/saveSubmission/
+ * resetStudentSubmission/saveUsers đọc toàn bộ mảng rồi ghi đè, không khóa
+ * nào: 2 lần ghi song song đọc cùng mảng cũ -> lần ghi sau ghi đè mất dữ
+ * liệu của lần trước. Ba khóa này buộc các lần ghi cùng loại trong cùng 1
+ * tiến trình phải nối tiếp nhau.
+ * GIỚI HẠN (ghi rõ, không thổi phồng): khóa chỉ có tác dụng trong 1
+ * instance Vercel; ghi đồng thời ở 2 instance khác nhau vẫn có thể xung
+ * đột — chống triệt để cần Redis List / khóa phân tán (xem prosess.md
+ * mục việc 20, phần B). Khóa users đã khép kín cho createUser/updateUser/
+ * createUsersBatch/saveUsers (đọc-kiểm tra-ghi trong cùng 1 khóa — test
+ * việc 20 từng đo 5 PUT song song chỉ giữ được 1/5 trước khi sửa); riêng
+ * deleteUser vẫn đọc-sửa-ghi users ngoài khóa (ghi tombstone + dọn
+ * attempts/submissions xen kẽ) nên vẫn có thể xung đột với updateUser
+ * song song — chưa sửa, ghi nhận ở prosess.md.
+ * QUY TẮC CHỐNG TREO: hàm ghi lá (persistExams/persistSubmissions) KHÔNG
+ * tự bọc khóa; hàm ngoài (saveExam/deleteExam/...) bọc 1 lần duy nhất rồi
+ * gọi hàm lá — bọc lồng cùng 1 chuỗi promise sẽ treo (khóa trong đợi
+ * khóa ngoài, khóa ngoài đợi khóa trong).
+ */
+let examsWriteChain: Promise<void> = Promise.resolve();
+function withExamsWriteLock<T>(fn: () => Promise<T>): Promise<T> {
+  const run = examsWriteChain.then(fn, fn);
+  examsWriteChain = run.then(
+    () => undefined,
+    () => undefined
+  );
+  return run;
+}
+
+let submissionsWriteChain: Promise<void> = Promise.resolve();
+function withSubmissionsWriteLock<T>(fn: () => Promise<T>): Promise<T> {
+  const run = submissionsWriteChain.then(fn, fn);
+  submissionsWriteChain = run.then(
+    () => undefined,
+    () => undefined
+  );
+  return run;
+}
+
+let usersWriteChain: Promise<void> = Promise.resolve();
+function withUsersWriteLock<T>(fn: () => Promise<T>): Promise<T> {
+  const run = usersWriteChain.then(fn, fn);
+  usersWriteChain = run.then(
+    () => undefined,
+    () => undefined
+  );
+  return run;
+}
+
+/**
  * Đồng bộ attempts lên Google Drive KHÔNG còn chạy mỗi lần trả lời 1 câu.
  * Trước đây mỗi saveAttempt upload toàn bộ file ontn_attempts.json (16k+ lượt,
  * vài MB) lên Drive -> chậm, hay timeout trên Vercel, bài làm mất mà client
@@ -64,6 +116,50 @@ async function syncAttemptsToDriveThrottled(
   } catch (err) {
     console.warn("[StorageAdapter] ⚠️ Lỗi đồng bộ attempt lên Google Drive:", err);
   }
+}
+
+/**
+ * Đồng bộ users lên Google Drive tiết chế tối đa 1 lần/60 giây — đúng mẫu
+ * syncAttemptsToDriveThrottled (07/12/2026, việc 20). Trước đây saveUsers
+ * sync Drive MỖI LẦN (khác attempts đã throttle từ trước): mỗi lần HS đổi
+ * mật khẩu / đăng nhập lần đầu / admin sửa user đều upload toàn bộ file
+ * ontn_users.json, vừa chậm vừa dễ timeout trên Vercel. Redis + file vẫn
+ * ghi ngay mỗi lần; Drive chỉ là bản sao dự phòng nên chậm tối đa 60 giây
+ * là chấp nhận được. Chỉ tính thời gian khi sync THÀNH CÔNG (sync lỗi thì
+ * lần ghi sau thử lại ngay, như attempts).
+ */
+let lastDriveUsersSyncAt = 0;
+const DRIVE_USERS_SYNC_MIN_INTERVAL_MS = 60_000;
+async function syncUsersToDriveThrottled(users: User[], force = false): Promise<void> {
+  if (!GoogleDriveStorage.isConfigured()) return;
+  const now = Date.now();
+  if (!force && now - lastDriveUsersSyncAt < DRIVE_USERS_SYNC_MIN_INTERVAL_MS) return;
+  try {
+    await GoogleDriveStorage.syncUsers(users);
+    lastDriveUsersSyncAt = now;
+  } catch (err) {
+    console.warn("[StorageAdapter] ⚠️ Lỗi đồng bộ users lên Google Drive:", err);
+  }
+}
+
+/**
+ * Tài khoản + lượt làm bài mock thử nghiệm cũ (2025) — dọn khỏi kho attempts.
+ * Dùng chung 1 định nghĩa cho cả đường đọc lẫn đường ghi (trước đây Set này
+ * viết lặp lại ở getAttempts và resetMockData, dễ lệch nhau).
+ */
+const MOCK_ATTEMPT_USER_IDS = new Set([
+  "hs-12a1-01", "hs-12a1-02", "hs-12a1-03", "hs-12a1-04", "hs-12a1-05",
+  "hs-12a2-01", "hs-12a2-02", "hs-12a3-01", "hs-12a3-02",
+]);
+function isMockAttempt(a: StudentAttempt): boolean {
+  return (
+    a.id.startsWith("att-mock-") ||
+    (a.studentId ? MOCK_ATTEMPT_USER_IDS.has(a.studentId) : false)
+  );
+}
+function stripMockAttempts(attempts: StudentAttempt[]): StudentAttempt[] {
+  if (!attempts.some(isMockAttempt)) return attempts;
+  return attempts.filter((a) => !isMockAttempt(a));
 }
 
 const IS_SERVERLESS = Boolean(
@@ -553,7 +649,12 @@ export class StorageAdapter {
     return finalUsers;
   }
 
-  static async saveUsers(users: User[]): Promise<void> {
+  /**
+   * Ghi lá users: cache + Redis + Drive (tiết chế) + file. KHÔNG tự bọc
+   * khóa — caller bọc withUsersWriteLock 1 lần rồi gọi hàm này (bọc lồng
+   * cùng chuỗi sẽ treo, xem ghi chú ở withExamsWriteLock).
+   */
+  private static async persistUsers(users: User[]): Promise<void> {
     globalForStorage.ontnUsersCache = [...users];
 
     // 1. Lưu vào Đám Mây Upstash Redis nếu có kết nối
@@ -566,14 +667,8 @@ export class StorageAdapter {
       }
     }
 
-    // 2. Lưu vào Google Drive Cloud nếu có kết nối
-    if (GoogleDriveStorage.isConfigured()) {
-      try {
-        await GoogleDriveStorage.syncUsers(users);
-      } catch (err) {
-        console.warn("[StorageAdapter] ⚠️ Lỗi đồng bộ users lên Google Drive:", err);
-      }
-    }
+    // 2. Lưu vào Google Drive Cloud nếu có kết nối (tiết chế: tối đa 1 lần/60 giây)
+    await syncUsersToDriveThrottled(users);
 
     // 3. Ghi dự phòng vào /tmp
     safeWriteJson(TMP_DB_DIR, path.join(TMP_DB_DIR, "users.json"), users);
@@ -582,6 +677,12 @@ export class StorageAdapter {
     if (!IS_SERVERLESS) {
       safeWriteJson(LOCAL_DB_DIR, path.join(LOCAL_DB_DIR, "users.json"), users);
     }
+  }
+
+  static async saveUsers(users: User[]): Promise<void> {
+    // Việc (20): ghi users nối tiếp trong-instance (xem ghi chú ở
+    // withUsersWriteLock) + sync Drive tiết chế 1 lần/60s.
+    return withUsersWriteLock(() => this.persistUsers(users));
   }
 
   static async getUserByUsername(username: string): Promise<User | undefined> {
@@ -595,151 +696,165 @@ export class StorageAdapter {
   }
 
   static async createUser(user: Omit<User, "id" | "createdAt">): Promise<User> {
-    const users = await this.getUsers();
-    const existing = users.find((u) => u.username.toLowerCase() === user.username.toLowerCase());
-    if (existing) {
-      throw new Error(`Tên đăng nhập "${user.username}" đã tồn tại trên hệ thống.`);
-    }
+    // Việc (20): đọc-kiểm tra trùng-ghi TRONG CÙNG 1 khóa với saveUsers.
+    // Trước đây getUsers + kiểm trùng ở ngoài khóa: 2 lần tạo cùng username
+    // song song đều thấy "chưa tồn tại" rồi ghi đè nhau (test việc 20: 5
+    // PUT sửa song song chỉ giữ được 1/5 thay đổi). Ghi qua hàm lá, không
+    // gọi saveUsers ở đây (bọc lồng sẽ treo).
+    return withUsersWriteLock(async () => {
+      const users = await this.getUsers();
+      const existing = users.find((u) => u.username.toLowerCase() === user.username.toLowerCase());
+      if (existing) {
+        throw new Error(`Tên đăng nhập "${user.username}" đã tồn tại trên hệ thống.`);
+      }
 
-    // GĐ1: hash mật khẩu trước khi lưu; tài khoản mới có mật khẩu
-    // credentials thì bắt buộc đổi ở lần đăng nhập đầu (trừ khi caller
-    // đã chỉ định rõ mustChangePassword, vd. tài khoản Google-only
-    // không có mật khẩu thì không ép đổi).
-    const storedPassword = user.password
-      ? isHashedPassword(user.password)
-        ? user.password
-        : hashSync(user.password, 10)
-      : user.password;
-    const newUser: User = {
-      ...user,
-      password: storedPassword,
-      mustChangePassword: storedPassword
-        ? user.mustChangePassword !== undefined
-          ? user.mustChangePassword
-          : true
-        : user.mustChangePassword,
-      id: `usr-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`,
-      createdAt: Date.now(),
-      isActive: user.isActive !== undefined ? user.isActive : true,
-    };
+      // GĐ1: hash mật khẩu trước khi lưu; tài khoản mới có mật khẩu
+      // credentials thì bắt buộc đổi ở lần đăng nhập đầu (trừ khi caller
+      // đã chỉ định rõ mustChangePassword, vd. tài khoản Google-only
+      // không có mật khẩu thì không ép đổi).
+      const storedPassword = user.password
+        ? isHashedPassword(user.password)
+          ? user.password
+          : hashSync(user.password, 10)
+        : user.password;
+      const newUser: User = {
+        ...user,
+        password: storedPassword,
+        mustChangePassword: storedPassword
+          ? user.mustChangePassword !== undefined
+            ? user.mustChangePassword
+            : true
+          : user.mustChangePassword,
+        id: `usr-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`,
+        createdAt: Date.now(),
+        isActive: user.isActive !== undefined ? user.isActive : true,
+      };
 
-    users.push(newUser);
-    await this.saveUsers(users);
-    return newUser;
+      users.push(newUser);
+      await this.persistUsers(users);
+      return newUser;
+    });
   }
 
   static async createUsersBatch(
     newUsersData: Omit<User, "id" | "createdAt">[]
   ): Promise<{ created: User[]; updated: User[]; errors: string[] }> {
-    const users = await this.getUsers();
-    const created: User[] = [];
-    const updated: User[] = [];
-    const errors: string[] = [];
+    // Việc (20): như createUser — đọc-sửa-ghi trong cùng 1 khóa.
+    return withUsersWriteLock(async () => {
+      const users = await this.getUsers();
+      const created: User[] = [];
+      const updated: User[] = [];
+      const errors: string[] = [];
 
-    for (const item of newUsersData) {
-      const cleanUsername = item.username.trim().toLowerCase();
-      const existingIdx = users.findIndex((u) => u.username.toLowerCase() === cleanUsername);
+      for (const item of newUsersData) {
+        const cleanUsername = item.username.trim().toLowerCase();
+        const existingIdx = users.findIndex((u) => u.username.toLowerCase() === cleanUsername);
 
-      if (existingIdx !== -1) {
-        // Cập nhật tài khoản đã tồn tại
-        const oldUser = users[existingIdx];
-        // GĐ1: mật khẩu mới từ import phải được hash; cấp lại mật khẩu
-        // qua import thì bắt buộc đổi ở lần đăng nhập sau.
-        const incomingPassword = item.password ? item.password.trim() : "";
-        const updatedUser: User = {
-          ...oldUser,
-          fullName: item.fullName.trim(),
-          className: item.className ? item.className.trim() : oldUser.className,
-          role: item.role || oldUser.role,
-          password: incomingPassword
-            ? isHashedPassword(incomingPassword)
-              ? incomingPassword
-              : hashSync(incomingPassword, 10)
-            : oldUser.password,
-          mustChangePassword: incomingPassword ? true : oldUser.mustChangePassword,
-          isActive: item.isActive !== undefined ? item.isActive : oldUser.isActive,
-        };
-        users[existingIdx] = updatedUser;
-        updated.push(updatedUser);
-      } else {
-        // Tạo tài khoản mới
-        const incomingPassword = item.password ? item.password.trim() : "";
-        // GĐ1: không tạo tài khoản mới nếu thiếu mật khẩu (không còn
-        // mật khẩu mặc định "123"); hàng import cập nhật thì vẫn cho qua
-        // vì nhánh cập nhật giữ nguyên mật khẩu cũ khi không có mật khẩu mới.
-        if (!incomingPassword) {
-          errors.push(`Bỏ qua ${cleanUsername}: thiếu mật khẩu — tài khoản mới phải có mật khẩu.`);
-          continue;
+        if (existingIdx !== -1) {
+          // Cập nhật tài khoản đã tồn tại
+          const oldUser = users[existingIdx];
+          // GĐ1: mật khẩu mới từ import phải được hash; cấp lại mật khẩu
+          // qua import thì bắt buộc đổi ở lần đăng nhập sau.
+          const incomingPassword = item.password ? item.password.trim() : "";
+          const updatedUser: User = {
+            ...oldUser,
+            fullName: item.fullName.trim(),
+            className: item.className ? item.className.trim() : oldUser.className,
+            role: item.role || oldUser.role,
+            password: incomingPassword
+              ? isHashedPassword(incomingPassword)
+                ? incomingPassword
+                : hashSync(incomingPassword, 10)
+              : oldUser.password,
+            mustChangePassword: incomingPassword ? true : oldUser.mustChangePassword,
+            isActive: item.isActive !== undefined ? item.isActive : oldUser.isActive,
+          };
+          users[existingIdx] = updatedUser;
+          updated.push(updatedUser);
+        } else {
+          // Tạo tài khoản mới
+          const incomingPassword = item.password ? item.password.trim() : "";
+          // GĐ1: không tạo tài khoản mới nếu thiếu mật khẩu (không còn
+          // mật khẩu mặc định "123"); hàng import cập nhật thì vẫn cho qua
+          // vì nhánh cập nhật giữ nguyên mật khẩu cũ khi không có mật khẩu mới.
+          if (!incomingPassword) {
+            errors.push(`Bỏ qua ${cleanUsername}: thiếu mật khẩu — tài khoản mới phải có mật khẩu.`);
+            continue;
+          }
+          const newUser: User = {
+            ...item,
+            username: cleanUsername,
+            // GĐ1: hash mật khẩu trước khi lưu; tài khoản mới bắt buộc
+            // đổi mật khẩu ở lần đăng nhập đầu.
+            password: incomingPassword
+              ? isHashedPassword(incomingPassword)
+                ? incomingPassword
+                : hashSync(incomingPassword, 10)
+              : item.password,
+            mustChangePassword: incomingPassword
+              ? item.mustChangePassword !== undefined
+                ? item.mustChangePassword
+                : true
+              : item.mustChangePassword,
+            id: `usr-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`,
+            createdAt: Date.now(),
+            isActive: item.isActive !== undefined ? item.isActive : true,
+          };
+          users.push(newUser);
+          created.push(newUser);
         }
-        const newUser: User = {
-          ...item,
-          username: cleanUsername,
-          // GĐ1: hash mật khẩu trước khi lưu; tài khoản mới bắt buộc
-          // đổi mật khẩu ở lần đăng nhập đầu.
-          password: incomingPassword
-            ? isHashedPassword(incomingPassword)
-              ? incomingPassword
-              : hashSync(incomingPassword, 10)
-            : item.password,
-          mustChangePassword: incomingPassword
-            ? item.mustChangePassword !== undefined
-              ? item.mustChangePassword
-              : true
-            : item.mustChangePassword,
-          id: `usr-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`,
-          createdAt: Date.now(),
-          isActive: item.isActive !== undefined ? item.isActive : true,
-        };
-        users.push(newUser);
-        created.push(newUser);
       }
-    }
 
-    if (created.length > 0 || updated.length > 0) {
-      await this.saveUsers(users);
-    }
+      if (created.length > 0 || updated.length > 0) {
+        await this.persistUsers(users);
+      }
 
-    return { created, updated, errors };
+      return { created, updated, errors };
+    });
   }
 
   static async updateUser(id: string, updates: Partial<User>): Promise<User> {
-    const users = await this.getUsers();
-    const idx = users.findIndex((u) => u.id === id);
-    if (idx === -1) {
-      throw new Error(`Không tìm thấy người dùng có ID: ${id}`);
-    }
-
-    // Không cho phép trùng username
-    if (updates.username) {
-      const dup = users.find(
-        (u) => u.id !== id && u.username.toLowerCase() === updates.username!.toLowerCase()
-      );
-      if (dup) {
-        throw new Error(`Tên đăng nhập "${updates.username}" đã được sử dụng.`);
+    // Việc (20): như createUser — đọc-kiểm tra-ghi trong cùng 1 khóa.
+    // Đồng bộ attempts ở dưới chạy NGOÀI khóa (đọc/ghi kho khác).
+    const { updated, oldUser } = await withUsersWriteLock(async () => {
+      const users = await this.getUsers();
+      const idx = users.findIndex((u) => u.id === id);
+      if (idx === -1) {
+        throw new Error(`Không tìm thấy người dùng có ID: ${id}`);
       }
-    }
 
-    const oldUser = users[idx];
-
-    // GĐ1: mật khẩu trong patch phải được hash trước khi lưu. Nếu patch
-    // đổi mật khẩu mà không chỉ định rõ mustChangePassword thì mặc định
-    // ép đổi ở lần đăng nhập sau (admin reset mật khẩu). Nếu patch chỉ
-    // định rõ mustChangePassword (vd. route đổi mật khẩu tự xóa cờ, hoặc
-    // migration đăng nhập giữ nguyên cờ) thì tôn trọng giá trị đó.
-    const patch: Partial<User> = { ...updates };
-    if (patch.password !== undefined && patch.password) {
-      patch.password = isHashedPassword(patch.password)
-        ? patch.password
-        : hashSync(patch.password, 10);
-      if (!("mustChangePassword" in updates)) {
-        patch.mustChangePassword = true;
+      // Không cho phép trùng username
+      if (updates.username) {
+        const dup = users.find(
+          (u) => u.id !== id && u.username.toLowerCase() === updates.username!.toLowerCase()
+        );
+        if (dup) {
+          throw new Error(`Tên đăng nhập "${updates.username}" đã được sử dụng.`);
+        }
       }
-    }
 
-    const updated = { ...oldUser, ...patch };
-    users[idx] = updated;
-    await this.saveUsers(users);
+      const oldUser = users[idx];
 
+      // GĐ1: mật khẩu trong patch phải được hash trước khi lưu. Nếu patch
+      // đổi mật khẩu mà không chỉ định rõ mustChangePassword thì mặc định
+      // ép đổi ở lần đăng nhập sau (admin reset mật khẩu). Nếu patch chỉ
+      // định rõ mustChangePassword (vd. route đổi mật khẩu tự xóa cờ, hoặc
+      // migration đăng nhập giữ nguyên cờ) thì tôn trọng giá trị đó.
+      const patch: Partial<User> = { ...updates };
+      if (patch.password !== undefined && patch.password) {
+        patch.password = isHashedPassword(patch.password)
+          ? patch.password
+          : hashSync(patch.password, 10);
+        if (!("mustChangePassword" in updates)) {
+          patch.mustChangePassword = true;
+        }
+      }
+
+      const updated = { ...oldUser, ...patch };
+      users[idx] = updated;
+      await this.persistUsers(users);
+      return { updated, oldUser };
+    });
     // Đồng bộ thông tin học sinh trong các bài làm nếu có đổi họ tên, username hoặc lớp
     if (
       (updates.username && updates.username !== oldUser.username) ||
@@ -747,7 +862,8 @@ export class StorageAdapter {
       (updates.className && updates.className !== oldUser.className)
     ) {
       try {
-        const attempts = await this.getAttempts();
+        // Đường ghi (đồng bộ attempts khi đổi user): được dọn mock (việc 20).
+        const attempts = await this.getAttempts(undefined, { allowMockCleanup: true });
         let changed = false;
         const updatedAttempts = attempts.map((a) => {
           if (matchStudentAttempt(a, oldUser)) {
@@ -847,7 +963,8 @@ export class StorageAdapter {
     if (targetUser) {
       try {
         await withAttemptsWriteLock(async () => {
-          const attempts = await this.getAttempts();
+          // Đường ghi (dọn attempts khi xóa user): được dọn mock (việc 20).
+          const attempts = await this.getAttempts(undefined, { allowMockCleanup: true });
           const cleanedAttempts = attempts.filter((a) => !matchStudentAttempt(a, targetUser));
           if (cleanedAttempts.length !== attempts.length) {
             globalForStorage.ontnAttemptsCache = cleanedAttempts;
@@ -900,7 +1017,25 @@ export class StorageAdapter {
 
   // =================== ATTEMPTS / TIẾN ĐỘ HỌC TẬP ===================
 
-  static async getAttempts(studentId?: string): Promise<StudentAttempt[]> {
+  /**
+   * Đọc attempts. Mặc định là hàm đọc THUẦN — không ghi gì lên Redis/file.
+   * (07/12/2026, việc 20): trước đây nhánh dọn mock data ghi `redis.set`
+   * ngay trong hàm đọc, nên mỗi lần admin mở dashboard / HS tải tiến độ
+   * đều có thể ghi đè toàn bộ mảng attempts — đúng mẫu lỗi đọc-sửa-ghi
+   * toàn cục, và 2 instance đọc cùng lúc thì lần ghi sau đè mất bài của
+   * lần trước. Giờ: hàm đọc LUÔN trả về danh sách đã lọc mock (kết quả
+   * đọc không đổi), nhưng chỉ GHI mảng đã dọn lên Redis khi caller truyền
+   * `allowMockCleanup: true` — tức chỉ các đường ghi đã giữ khóa
+   * (saveAttempt/saveAttemptsBatch/...) mới dọn thật. LƯU Ý: nhánh khởi
+   * tạo key rỗng khi Redis chưa có key (`redis.set(INITIAL_ATTEMPTS)`)
+   * vẫn giữ nguyên — ghi `[]` vào key CHƯA TỒN TẠI là lũy đẳng (ghi lại
+   * cùng 1 giá trị), không mất dữ liệu nào, và chỉ xảy ra 1 lần khi kho
+   * mới tinh.
+   */
+  static async getAttempts(
+    studentId?: string,
+    opts?: { allowMockCleanup?: boolean }
+  ): Promise<StudentAttempt[]> {
     const redis = getRedisClient();
     let allAttempts: StudentAttempt[] | null = null;
 
@@ -909,28 +1044,18 @@ export class StorageAdapter {
       try {
         const remoteAttempts = await redis.get<StudentAttempt[]>("thpt:attempts");
         if (remoteAttempts && Array.isArray(remoteAttempts)) {
-          // Tự động dọn dẹp các lượt làm bài mock data cũ (CHỈ lọc các ID mock thử nghiệm)
-          const mockUserIds = new Set([
-            "hs-12a1-01", "hs-12a1-02", "hs-12a1-03", "hs-12a1-04", "hs-12a1-05",
-            "hs-12a2-01", "hs-12a2-02", "hs-12a3-01", "hs-12a3-02",
-          ]);
-          const hasMock = remoteAttempts.some(
-            (a) => a.id.startsWith("att-mock-") || (a.studentId ? mockUserIds.has(a.studentId) : false)
-          );
-          if (hasMock) {
-            const cleanedAttempts = remoteAttempts.filter(
-              (a) => !a.id.startsWith("att-mock-") && !(a.studentId && mockUserIds.has(a.studentId))
-            );
+          // Lọc các lượt làm bài mock data cũ khỏi KẾT QUẢ TRẢ VỀ (không
+          // ghi gì ở đây). Chỉ ghi mảng đã dọn lên Redis khi caller là
+          // đường ghi đã giữ khóa (allowMockCleanup) — dọn trong lúc ghi,
+          // không dọn trong lúc đọc.
+          const cleanedAttempts = stripMockAttempts(remoteAttempts);
+          if (
+            opts?.allowMockCleanup &&
+            cleanedAttempts.length !== remoteAttempts.length
+          ) {
             await redis.set("thpt:attempts", cleanedAttempts);
-            globalForStorage.ontnAttemptsCache = cleanedAttempts;
-            return studentId
-              ? cleanedAttempts.filter(
-                  (a) => a.studentId === studentId || (a.studentName && a.studentName.toLowerCase() === studentId.toLowerCase())
-                )
-              : cleanedAttempts;
           }
-
-          allAttempts = remoteAttempts;
+          allAttempts = cleanedAttempts;
         } else {
           // Khởi tạo attempts rỗng lên Redis
           await redis.set("thpt:attempts", INITIAL_ATTEMPTS);
@@ -984,17 +1109,70 @@ export class StorageAdapter {
       : allAttempts;
   }
 
+  /**
+   * Đọc tươi mảng attempts để nối + ghi — CHỈ dùng trong saveAttempt /
+   * saveAttemptsBatch, bên trong withAttemptsWriteLock (07/12/2026, việc 20).
+   * getAttempts() đã đọc Redis trước, nhưng khi Redis lỗi thoáng qua nó
+   * lặng lẽ rơi về cache RAM / file — có thể là mảng CŨ HƠN Redis. Ghi đè
+   * Redis bằng mảng đó sẽ xóa mất bài làm mới hơn đã có trên Redis. Nên:
+   * - Redis đọc được -> dùng đúng mảng tươi đó (đồng thời dọn mock — dọn
+   *   trong lúc ghi, xem ghi chú ở getAttempts), ghi Redis như thường.
+   * - Redis đọc LỖI -> dùng dữ liệu dự phòng qua getAttempts() NHƯNG bỏ
+   *   qua lần ghi Redis này (`redisWriteSafe: false`): bài mới vẫn được
+   *   lưu vào cache/file/Drive, còn mảng trên Redis được giữ nguyên thay
+   *   vì bị ghi đè bằng cache cũ. Thiệt hại giới hạn ở tối đa batch hiện
+   *   tại vắng mặt trên Redis (vẫn còn trong file/Drive), thay vì xóa
+   *   mất bài của người khác. Không throw: hành vi suy giảm như cũ (route
+   *   vẫn trả 200, client không retry vô ích khi Redis chập chờn).
+   * - Không có Redis (local/dev) -> như cũ: getAttempts() + không ghi Redis.
+   */
+  private static async readAttemptsForWrite(): Promise<{
+    attempts: StudentAttempt[];
+    redisWriteSafe: boolean;
+  }> {
+    const redis = getRedisClient();
+    if (redis) {
+      try {
+        const fresh = await redis.get<StudentAttempt[]>("thpt:attempts");
+        if (fresh && Array.isArray(fresh)) {
+          const cleaned = stripMockAttempts(fresh);
+          globalForStorage.ontnAttemptsCache = cleaned;
+          return { attempts: cleaned, redisWriteSafe: true };
+        }
+        // Key chưa có -> mảng rỗng (getAttempts cũng khởi tạo
+        // INITIAL_ATTEMPTS); lần ghi sau sẽ tạo key cùng bài mới.
+        globalForStorage.ontnAttemptsCache = [...INITIAL_ATTEMPTS];
+        return { attempts: [...INITIAL_ATTEMPTS], redisWriteSafe: true };
+      } catch (err) {
+        console.warn(
+          "[StorageAdapter] ⚠️ Đọc tươi attempts từ Redis lỗi, dùng dữ liệu dự phòng và BỎ QUA ghi Redis lần này để không ghi đè mảng mới hơn bằng cache cũ:",
+          err
+        );
+        return {
+          attempts: await this.getAttempts(undefined, { allowMockCleanup: true }),
+          redisWriteSafe: false,
+        };
+      }
+    }
+    return {
+      attempts: await this.getAttempts(undefined, { allowMockCleanup: true }),
+      redisWriteSafe: false,
+    };
+  }
+
   static async saveAttempt(attempt: StudentAttempt): Promise<void> {
     // Khóa ghi + chống trùng id: client retry (mất mạng gửi lại) không tạo 2 bản ghi.
     return withAttemptsWriteLock(async () => {
-      const attempts = await this.getAttempts();
+      // Đọc-lại-trước-khi-ghi: mảng tươi từ Redis, trong khóa (việc 20).
+      const { attempts, redisWriteSafe } = await this.readAttemptsForWrite();
       if (attempts.some((a) => a.id === attempt.id)) return;
       const updated = [...attempts, attempt];
       globalForStorage.ontnAttemptsCache = updated;
 
-      // 1. Lưu vào Upstash Redis (kho chính, ghi ngay)
+      // 1. Lưu vào Upstash Redis (kho chính, ghi ngay) — bỏ qua khi lần
+      // đọc tươi vừa lỗi, để không ghi đè mảng mới hơn bằng cache cũ.
       const redis = getRedisClient();
-      if (redis) {
+      if (redis && redisWriteSafe) {
         try {
           await redis.set("thpt:attempts", updated);
         } catch (err) {
@@ -1015,7 +1193,8 @@ export class StorageAdapter {
 
   static async saveAttemptsBatch(newAttempts: StudentAttempt[]): Promise<void> {
     return withAttemptsWriteLock(async () => {
-      const attempts = await this.getAttempts();
+      // Đọc-lại-trước-khi-ghi: mảng tươi từ Redis, trong khóa (việc 20).
+      const { attempts, redisWriteSafe } = await this.readAttemptsForWrite();
       // Chống trùng cả với dữ liệu cũ lẫn trùng nhau trong chính batch này
       // (trước đây 2 mục cùng id trong 1 batch đều được ghi -> trùng lặp)
       const seenIds = new Set(attempts.map((a) => a.id));
@@ -1029,7 +1208,7 @@ export class StorageAdapter {
         globalForStorage.ontnAttemptsCache = updated;
 
         const redis = getRedisClient();
-        if (redis) {
+        if (redis && redisWriteSafe) {
           try {
             await redis.set("thpt:attempts", updated);
           } catch (err) {
@@ -1058,7 +1237,8 @@ export class StorageAdapter {
     cutoffMs: number
   ): Promise<{ deletedCount: number; remainingCount: number }> {
     return withAttemptsWriteLock(async () => {
-      const attempts = await this.getAttempts();
+      // Đường ghi (dọn bài cũ): được dọn mock (việc 20).
+      const attempts = await this.getAttempts(undefined, { allowMockCleanup: true });
       const kept = attempts.filter((a) => !a.timestamp || a.timestamp >= cutoffMs);
       const deletedCount = attempts.length - kept.length;
       if (deletedCount === 0) {
@@ -1114,7 +1294,8 @@ export class StorageAdapter {
       finalUsers = currentUsers.filter(
         (u) => u.role === "admin" || !mockIds.has(u.id)
       );
-      const allAttempts = await this.getAttempts();
+      // Đường ghi (reset/dọn mock): được dọn mock (việc 20).
+      const allAttempts = await this.getAttempts(undefined, { allowMockCleanup: true });
       finalAttempts = allAttempts.filter(
         (a) => !a.id.startsWith("att-mock-") && !(a.studentId && mockIds.has(a.studentId))
       );
@@ -1738,7 +1919,12 @@ export class StorageAdapter {
     return globalForStorage.ontnExamsCache || [];
   }
 
-  static async saveExams(exams: ExamDefinition[]): Promise<void> {
+  /**
+   * Ghi lá exams: cache + Redis + file. KHÔNG tự bọc khóa — caller bọc
+   * withExamsWriteLock 1 lần rồi gọi hàm này (bọc lồng cùng chuỗi sẽ treo,
+   * xem ghi chú ở withExamsWriteLock).
+   */
+  private static async persistExams(exams: ExamDefinition[]): Promise<void> {
     globalForStorage.ontnExamsCache = [...exams];
     const redis = getRedisClient();
     if (redis) {
@@ -1754,22 +1940,34 @@ export class StorageAdapter {
     }
   }
 
+  static async saveExams(exams: ExamDefinition[]): Promise<void> {
+    // Việc (20): ghi nối tiếp trong-instance (xem ghi chú ở withExamsWriteLock).
+    return withExamsWriteLock(() => this.persistExams(exams));
+  }
+
   static async saveExam(exam: ExamDefinition): Promise<void> {
-    const current = await this.getExams();
-    const idx = current.findIndex((e) => e.id === exam.id);
-    let updated: ExamDefinition[];
-    if (idx >= 0) {
-      updated = current.map((e) => (e.id === exam.id ? exam : e));
-    } else {
-      updated = [exam, ...current];
-    }
-    await this.saveExams(updated);
+    // Việc (20): đọc-sửa-ghi TRONG CÙNG 1 khóa với saveExams, rồi ghi qua
+    // hàm lá — không gọi saveExams ở đây (bọc lồng sẽ treo).
+    return withExamsWriteLock(async () => {
+      const current = await this.getExams();
+      const idx = current.findIndex((e) => e.id === exam.id);
+      let updated: ExamDefinition[];
+      if (idx >= 0) {
+        updated = current.map((e) => (e.id === exam.id ? exam : e));
+      } else {
+        updated = [exam, ...current];
+      }
+      await this.persistExams(updated);
+    });
   }
 
   static async deleteExam(examId: string): Promise<void> {
-    const current = await this.getExams();
-    const updated = current.filter((e) => e.id !== examId);
-    await this.saveExams(updated);
+    // Việc (20): như saveExam — đọc-sửa-ghi trong khóa, ghi qua hàm lá.
+    return withExamsWriteLock(async () => {
+      const current = await this.getExams();
+      const updated = current.filter((e) => e.id !== examId);
+      await this.persistExams(updated);
+    });
   }
 
   static async getSubmissions(examId?: string): Promise<ExamSubmission[]> {
@@ -1807,18 +2005,12 @@ export class StorageAdapter {
     return [];
   }
 
-  static async saveSubmission(submission: ExamSubmission): Promise<void> {
-    const all = await this.getSubmissions();
-    const existingIdx = all.findIndex(
-      (s) => s.id === submission.id || (s.examId === submission.examId && s.studentId === submission.studentId)
-    );
-    let updated: ExamSubmission[];
-    if (existingIdx >= 0) {
-      updated = all.map((s, i) => (i === existingIdx ? submission : s));
-    } else {
-      updated = [submission, ...all];
-    }
-
+  /**
+   * Ghi lá submissions: cache + Redis + file. KHÔNG tự bọc khóa — caller
+   * bọc withSubmissionsWriteLock 1 lần rồi gọi hàm này (bọc lồng cùng
+   * chuỗi sẽ treo, xem ghi chú ở withExamsWriteLock).
+   */
+  private static async persistSubmissions(updated: ExamSubmission[]): Promise<void> {
     globalForStorage.ontnSubmissionsCache = updated;
 
     const redis = getRedisClient();
@@ -1836,23 +2028,30 @@ export class StorageAdapter {
     }
   }
 
-  static async resetStudentSubmission(examId: string, studentId: string): Promise<void> {
-    const all = await this.getSubmissions();
-    const updated = all.filter((s) => !(s.examId === examId && s.studentId === studentId));
-    globalForStorage.ontnSubmissionsCache = updated;
-
-    const redis = getRedisClient();
-    if (redis) {
-      try {
-        await redis.set("thpt:submissions", updated);
-      } catch (err) {
-        console.warn("[StorageAdapter] ⚠️ Lỗi xóa submission trên Redis:", err);
+  static async saveSubmission(submission: ExamSubmission): Promise<void> {
+    // Việc (20): đọc-sửa-ghi trong khóa nối tiếp trong-instance (trước đây
+    // 2 HS nộp cùng lúc có thể đọc cùng mảng cũ rồi ghi đè mất bài nhau).
+    return withSubmissionsWriteLock(async () => {
+      const all = await this.getSubmissions();
+      const existingIdx = all.findIndex(
+        (s) => s.id === submission.id || (s.examId === submission.examId && s.studentId === submission.studentId)
+      );
+      let updated: ExamSubmission[];
+      if (existingIdx >= 0) {
+        updated = all.map((s, i) => (i === existingIdx ? submission : s));
+      } else {
+        updated = [submission, ...all];
       }
-    }
+      await this.persistSubmissions(updated);
+    });
+  }
 
-    safeWriteJson(TMP_DB_DIR, path.join(TMP_DB_DIR, "submissions.json"), updated);
-    if (!IS_SERVERLESS) {
-      safeWriteJson(LOCAL_DB_DIR, path.join(LOCAL_DB_DIR, "submissions.json"), updated);
-    }
+  static async resetStudentSubmission(examId: string, studentId: string): Promise<void> {
+    // Việc (20): như saveSubmission — đọc-sửa-ghi trong khóa, ghi qua hàm lá.
+    return withSubmissionsWriteLock(async () => {
+      const all = await this.getSubmissions();
+      const updated = all.filter((s) => !(s.examId === examId && s.studentId === studentId));
+      await this.persistSubmissions(updated);
+    });
   }
 }
