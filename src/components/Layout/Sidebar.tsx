@@ -37,23 +37,34 @@ import type { LucideIcon } from "lucide-react";
 // Thêm môn mới chỉ cần thêm 1 dòng vào bảng này (khớp theo id môn, vd "lich-su-12",
 // "dia-ly-12", "gdcd-12", "sinh-hoc-12", "hoa-hoc-12", "ngu-van-12", "cong-nghe-12").
 // Môn chưa có mục riêng dùng Atom.
-const SUBJECT_ICONS: { match: string[]; Icon: LucideIcon; color: string }[] = [
-  { match: ["tin"], Icon: Laptop, color: "text-indigo-600 dark:text-indigo-300" },
-  { match: ["toan"], Icon: Calculator, color: "text-blue-600 dark:text-blue-300" },
-  { match: ["anh", "tieng-anh"], Icon: Languages, color: "text-amber-600 dark:text-amber-300" },
-  { match: ["dia"], Icon: Globe, color: "text-teal-600 dark:text-teal-300" },
-  { match: ["hoa"], Icon: FlaskConical, color: "text-violet-600 dark:text-violet-300" },
-  { match: ["sinh"], Icon: Leaf, color: "text-emerald-600 dark:text-emerald-300" },
-  { match: ["su", "lich-su"], Icon: Landmark, color: "text-stone-600 dark:text-stone-300" },
-  { match: ["gd", "giao-duc", "cong-dan"], Icon: Scale, color: "text-rose-600 dark:text-rose-300" },
-  { match: ["van", "ngu-van"], Icon: BookOpen, color: "text-orange-600 dark:text-orange-300" },
-  { match: ["cong-nghe", "cnnn"], Icon: Cpu, color: "text-slate-600 dark:text-slate-300" },
-  { match: ["ly", "vat-ly"], Icon: Atom, color: "text-cyan-600 dark:text-cyan-300" },
+// Tên ngắn hiển thị trên ô chọn môn: Tin, Toán, Lý, Hoá, Sinh, GD, Sử, Địa...
+const SUBJECT_ICONS: { match: string[]; Icon: LucideIcon; color: string; short: string }[] = [
+  { match: ["tin"], Icon: Laptop, color: "text-indigo-600 dark:text-indigo-300", short: "Tin" },
+  { match: ["toan"], Icon: Calculator, color: "text-blue-600 dark:text-blue-300", short: "Toán" },
+  { match: ["anh", "tieng-anh"], Icon: Languages, color: "text-amber-600 dark:text-amber-300", short: "Anh" },
+  { match: ["dia"], Icon: Globe, color: "text-teal-600 dark:text-teal-300", short: "Địa" },
+  { match: ["hoa"], Icon: FlaskConical, color: "text-violet-600 dark:text-violet-300", short: "Hoá" },
+  { match: ["sinh"], Icon: Leaf, color: "text-emerald-600 dark:text-emerald-300", short: "Sinh" },
+  { match: ["su", "lich-su"], Icon: Landmark, color: "text-stone-600 dark:text-stone-300", short: "Sử" },
+  { match: ["gd", "giao-duc", "cong-dan"], Icon: Scale, color: "text-rose-600 dark:text-rose-300", short: "GD" },
+  { match: ["van", "ngu-van"], Icon: BookOpen, color: "text-orange-600 dark:text-orange-300", short: "Văn" },
+  { match: ["cong-nghe"], Icon: Cpu, color: "text-slate-600 dark:text-slate-300", short: "CN" },
+  { match: ["cnnn"], Icon: Cpu, color: "text-slate-600 dark:text-slate-300", short: "CNNN" },
+  { match: ["ly", "vat-ly"], Icon: Atom, color: "text-cyan-600 dark:text-cyan-300", short: "Lý" },
 ];
 
-function getSubjectIcon(subjectId: string): { Icon: LucideIcon; color: string } {
-  const found = SUBJECT_ICONS.find((e) => e.match.some((m) => subjectId.includes(m)));
-  return found ?? { Icon: Atom, color: "text-cyan-600 dark:text-cyan-300" };
+function getSubjectDisplay(subj: { id: string; name: string }): {
+  Icon: LucideIcon;
+  color: string;
+  short: string;
+} {
+  const found = SUBJECT_ICONS.find((e) => e.match.some((m) => subj.id.includes(m)));
+  if (found) return found;
+  return {
+    Icon: Atom,
+    color: "text-cyan-600 dark:text-cyan-300",
+    short: subj.name.replace(" học", "").replace("Tiếng ", "").replace(" 12", ""),
+  };
 }
 
 /**
@@ -394,7 +405,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
             {/* Chọn môn học: icon */}
             {subjects.map((subj) => {
               const isSelected = subj.id === selectedSubjectId;
-              const subjIcon = getSubjectIcon(subj.id);
+              const subjDisplay = getSubjectDisplay(subj);
               return (
                 <button
                   key={subj.id}
@@ -409,7 +420,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                   }`}
                   title={subj.name}
                 >
-                  <subjIcon.Icon className={`h-4 w-4 ${subjIcon.color}`} />
+                  <subjDisplay.Icon className={`h-4 w-4 ${subjDisplay.color}`} />
                 </button>
               );
             })}
@@ -487,7 +498,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
               <div className="grid grid-cols-4 gap-1.5">
                 {subjects.map((subj) => {
                   const isSelected = subj.id === selectedSubjectId;
-              const subjIcon = getSubjectIcon(subj.id);
+              const subjDisplay = getSubjectDisplay(subj);
                   return (
                     <button
                       key={subj.id}
@@ -501,11 +512,11 @@ export const Sidebar: React.FC<SidebarProps> = ({
                           : "border-slate-200 bg-white/60 text-slate-600 hover:-translate-y-0.5 hover:bg-white hover:text-slate-900 hover:shadow-[0_6px_16px_rgba(139,92,246,0.25)] dark:border-white/10 dark:bg-white/5 dark:text-slate-300 dark:hover:bg-white/10 dark:hover:text-white"
                       }`}
                     >
-                      <subjIcon.Icon
-                        className={`h-4 w-4 transition-transform group-hover:scale-110 ${subjIcon.color}`}
+                      <subjDisplay.Icon
+                        className={`h-4 w-4 transition-transform group-hover:scale-110 ${subjDisplay.color}`}
                       />
                       <span className="w-full truncate text-center leading-tight">
-                        {subj.name.replace(" học", "").replace("Tiếng ", "")}
+                        {subjDisplay.short}
                       </span>
                     </button>
                   );
