@@ -1,16 +1,17 @@
 // Lớp lưu trữ của app AI or Behind.
 //
-// Thứ tự ưu tiên (ĐÃ SỬA 07/12/2026 — sửa lỗi mất kết quả làm bài):
-//  1. Upstash Redis / Vercel KV qua REST API. Code THỬ TỪNG cặp biến và chỉ dùng
-//     cặp nào trả lời được lệnh PING. Trước đây code chỉ lấy cặp UPSTASH đầu
-//     tiên và tin rằng nó đúng, trong khi token copy qua API thực ra là chuỗi
-//     mã hóa của Vercel (không phải token thật) nên mọi lần ghi đều thất bại
-//     âm thầm, mỗi lần đọc lại thấy DB trống và sinh attemptId 100 lặp lại.
-//     Bây giờ: cặp nào PING không được sẽ bị bỏ qua, cặp KV thật (nối bằng
-//     Connect Store trên dashboard Vercel) sẽ được dùng thay thế.
-//  2. File JSON data/db.json — chỉ khi KHÔNG có biến Redis nào, hoặc khi mọi
-//     cặp Redis đều không trả lời được. Trên Vercel serverless, file là tạm
-//     thời theo từng instance nên trang quản trị sẽ hiện cảnh báo rõ ràng.
+// Thứ tự ưu tiên (ĐÃ ĐỔI 07/12/2026 — sang Google Apps Script, miễn phí):
+//  1. Google Apps Script (biến APPS_SCRIPT_URL + APPS_SCRIPT_SECRET):
+//     script chạy bằng tài khoản Google của thầy, ghi cơ sở dữ liệu thành
+//     file JSON "aiorbehind_db.json" trong thư mục Drive AI or Behind và
+//     ghi thêm 1 dòng mỗi lượt làm bài vào Google Sheet "Ket qua AI or
+//     Behind". Không cần Service Account, không cần khóa, không tốn phí
+//     Vercel KV. Code script ở apps-script/Code.gs, hướng dẫn ở
+//     apps-script/HUONG-DAN.md. Đây là kho chính.
+//  2. Upstash Redis / Vercel KV qua REST API — chỉ là dự phòng khi chưa
+//     có Apps Script. Code THỬ TỪNG cặp biến và chỉ dùng cặp nào PING được.
+//  3. File JSON data/db.json — chỉ khi không có kho nào, chạy local.
+//     Trên Vercel serverless file là tạm thời theo từng instance.
 //  Không bao giờ mất dữ liệu âm thầm: saveDb trả về true/false, các API nộp
 //  bài trả lỗi 503 khi không lưu được, và trang quản trị luôn hiển thị trạng
 //  thái kho lưu trữ thật (đang dùng backend nào, có ghi được không).
@@ -19,6 +20,7 @@ import fs from "fs";
 import path from "path";
 import crypto from "crypto";
 import { QUESTIONS, SEED_STUDENTS, DRIVE_FOLDER_URL, compareStudentsByClass, type Question } from "./data";
+import { appsScriptConfigured, loadDbFromScript, saveDbToScript, logRowToSheet, pingScript } from "./appsScript";
 
 export interface Student { id: number; name: string; className: string; }
 export interface AttemptAnswer { q: number; chosen: number; correct: boolean; odCode: string; }
@@ -54,11 +56,41 @@ export function redisConfigured(): boolean {
 const REDIS_KEY = "aiorbehind:db:v1";
 const DB_PATH = path.join(process.cwd(), "data", "db.json");
 
-export function storageKind(): "redis" | "file" {
+export function storageKind(): "apps-script" | "redis" | "file" {
+  if (appsScriptConfigured()) return "apps-script";
   return redisConfigured() ? "redis" : "file";
 }
 
 let lastStorageError = "";
+let lastScriptError = "";
+// Cache DB đọc từ Apps Script 15 giây để 1 lượt tải trang không gọi
+// script nhiều lần; saveDb luôn xóa cache này.
+let scriptDbCache: { db: Db; at: number } | null = null;
+
+function validDb(db: unknown): db is Db {
+  return Boolean(
+    db && typeof db === "object" &&
+    Array.isArray((db as Db).students) && Array.isArray((db as Db).questions)
+  );
+}
+
+async function loadDbFromAppsScript(): Promise<Db | null> {
+  const now = Date.now();
+  if (scriptDbCache && now - scriptDbCache.at < 15_000) return scriptDbCache.db;
+  const raw = await loadDbFromScript();
+  if (validDb(raw)) {
+    scriptDbCache = { db: raw, at: now };
+    lastScriptError = "";
+    return raw;
+  }
+  if (raw === null) {
+    // Script trả db null = chưa có file trên Drive: DB mới, sẽ ghi ở saveDb.
+    lastScriptError = "";
+    return null;
+  }
+  lastScriptError = "Apps Script trả dữ liệu không đúng định dạng.";
+  return null;
+}
 let healthyCache: { client: RedisClient | null; at: number } | null = null;
 
 async function pingRedis(c: RedisClient): Promise<boolean> {
@@ -95,9 +127,14 @@ export async function getRedisClient(): Promise<RedisClient | null> {
   return found;
 }
 
-export interface StorageInfo { kind: "redis" | "file"; backend: "upstash" | "kv" | "file"; ok: boolean; error: string; }
+export interface StorageInfo { kind: "apps-script" | "redis" | "file"; backend: "apps-script" | "upstash" | "kv" | "file"; ok: boolean; error: string; }
 
 export async function storageInfo(): Promise<StorageInfo> {
+  if (appsScriptConfigured()) {
+    const alive = await pingScript();
+    if (alive) return { kind: "apps-script", backend: "apps-script", ok: true, error: "" };
+    return { kind: "apps-script", backend: "apps-script", ok: false, error: "Apps Script không trả lời. Thầy kiểm tra lại APPS_SCRIPT_URL / APPS_SCRIPT_SECRET trên Vercel và Deploy lại Web App (xem apps-script/HUONG-DAN.md)." };
+  }
   const client = await getRedisClient();
   if (client) return { kind: "redis", backend: client.name, ok: true, error: "" };
   if (redisConfigured()) return { kind: "file", backend: "file", ok: false, error: lastStorageError || "Redis đã cấu hình nhưng không kết nối được." };
@@ -174,6 +211,15 @@ function writeFileDb(db: Db): boolean {
 }
 
 export async function loadDb(): Promise<Db> {
+  if (appsScriptConfigured()) {
+    const db = await loadDbFromAppsScript();
+    if (db) return db;
+    // Chưa có file trên Drive, hoặc script tạm không trả lời: dùng DB
+    // mặc định; saveDb sẽ ghi lên Drive và báo lỗi nếu ghi không được.
+    const fresh = defaultDb();
+    writeFileDb(fresh);
+    return fresh;
+  }
   const client = await getRedisClient();
   if (client) {
     const db = await redisGet(client);
@@ -196,14 +242,21 @@ export async function loadDb(): Promise<Db> {
 }
 
 // Ghi nối tiếp để 2 lần nộp bài cùng lúc không ghi đè mất bài của nhau.
-// Trả về true khi dữ liệu đã vào kho bền vững (Redis khi đã cấu hình,
-// file khi chạy local không có Redis). Trả về false khi Redis đã cấu hình
-// nhưng ghi không được — lúc đó caller phải báo lỗi, không được giả vờ
-// là đã lưu xong.
+// Trả về true khi dữ liệu đã vào kho bền vững (Apps Script khi đã cấu hình,
+// Redis khi đã cấu hình, file khi chạy local không có kho nào). Trả về false
+// khi kho đã cấu hình nhưng ghi không được — lúc đó caller phải báo lỗi,
+// không được giả vờ là đã lưu xong.
 let writeChain: Promise<boolean> = Promise.resolve(true);
 
 export async function saveDb(db: Db): Promise<boolean> {
   const run = writeChain.then(async (): Promise<boolean> => {
+    scriptDbCache = { db, at: Date.now() };
+    if (appsScriptConfigured()) {
+      const ok = await saveDbToScript(db);
+      if (ok) return true;
+      writeFileDb(db); // giữ bản sao tạm trong instance
+      return false;
+    }
     const client = await getRedisClient();
     if (client) {
       const ok = await redisSet(client, db);
@@ -229,4 +282,24 @@ export function verifyPin(db: Db, pin: string): boolean {
 
 export function isDefaultPin(db: Db): boolean {
   return db.adminPinHash === null;
+}
+
+// Ghi 1 dòng nhật ký vào Google Sheet qua Apps Script (không chặn, không
+// làm hỏng lần lưu chính). Dòng: Ngày | Họ tên | Lớp | Loại bài | Điểm |
+// Tổng | % | OD yếu / Ghi chú. Chỉ họ tên + lớp + kết quả.
+export async function logResultRow(
+  student: Student,
+  mode: string,
+  score: number,
+  total: number,
+  note: string
+): Promise<void> {
+  if (!appsScriptConfigured()) return;
+  const pct = total ? Math.round((score / total) * 100) : 0;
+  const day = new Date().toLocaleString("vi-VN", { timeZone: "Asia/Ho_Chi_Minh" });
+  try {
+    await logRowToSheet([day, student.name, student.className, mode, score, total, pct, note]);
+  } catch {
+    /* nhật ký Sheet là phụ, bỏ qua lỗi */
+  }
 }

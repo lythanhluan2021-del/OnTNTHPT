@@ -18,26 +18,29 @@ Vào project mới → Settings → Environment Variables, thêm:
 | Biến | Giá trị | Bắt buộc? |
 |---|---|---|
 | `ADMIN_PIN` | Mã PIN quản trị riêng của thầy (ví dụ mã 6 số) | Nên đặt — nếu không đặt, mã mặc định là `123456` |
+| `APPS_SCRIPT_URL` | URL Web App của Google Apps Script (xem `apps-script/HUONG-DAN.md`) | **Bắt buộc để lưu kết quả** |
+| `APPS_SCRIPT_SECRET` | Đúng chuỗi SECRET thầy đặt trong code Apps Script | **Bắt buộc để lưu kết quả** |
+
+**Kho lưu trữ mới: Google Apps Script (miễn phí, thay cho Redis).**
+App lưu kết quả qua Apps Script chạy bằng tài khoản Google của thầy:
+cơ sở dữ liệu thành file `aiorbehind_db.json` trong thư mục Drive AI or
+Behind, mỗi lượt làm bài ghi thêm 1 dòng vào Google Sheet
+"Kết quả AI or Behind" trong thời gian thực. Làm theo từng bước ngắn
+trong `apps-script/HUONG-DAN.md` (tạo script → Deploy Web App → đặt 2
+biến trên → Redeploy). **Không cần Service Account, không cần khóa.**
 
 **Đừng copy tay biến Upstash từ project SINO nữa.** Token copy qua API
-không phải token thật nên app sẽ không lưu được kết quả làm bài. Làm
-đúng cách này:
-
-1. Vào project mới → **Storage → Connect Store** → chọn kho
-   `upstash-kv-chestnut-planet` có sẵn trên cùng tài khoản. Vercel sẽ tự
-   nạp biến `KV_REST_API_URL` và `KV_REST_API_TOKEN` thật vào project.
-2. Nếu project đã có biến `UPSTASH_REDIS_REST_URL` /
-   `UPSTASH_REDIS_REST_TOKEN` (copy tay từ trước), **xóa cả 2 biến đó** —
-   code ưu tiên thử cặp UPSTASH trước, để lại token hỏng thì app vẫn
-   dùng token hỏng.
-3. Bấm **Redeploy** (Deployments → ⋯ → Redeploy).
+không phải token thật nên app sẽ không lưu được kết quả làm bài. Khi đã
+có Apps Script thì không cần Redis nữa — thầy có thể xóa biến
+`UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN` đang sai.
+(Redis chỉ còn là dự phòng khi chưa có Apps Script.)
 
 Sau khi thêm biến, bấm **Redeploy** (Deployments → ⋯ → Redeploy).
 
-Không có Redis thì app vẫn chạy, nhưng dữ liệu lưu trong file tạm của máy chủ:
+Không có Apps Script thì app vẫn chạy, nhưng dữ liệu lưu trong file tạm của máy chủ:
 thầy phải xuất JSON/CSV ở trang quản trị rồi tải lên thư mục Google Drive để
 sao lưu. Trang quản trị luôn hiển thị rõ kho lưu trữ đang dùng và có ghi
-được không — nếu hiện cảnh báo Redis lỗi thì làm lại các bước trên.
+được không — nếu hiện cảnh báo kho lỗi thì làm theo `apps-script/HUONG-DAN.md`.
 
 ## Bước 3 — Kiểm tra sau deploy
 

@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { loadDb, saveDb } from "@/lib/store";
+import { loadDb, saveDb, logResultRow } from "@/lib/store";
 
 // BẮT BUỘC dynamic: đọc/ghi DB theo từng request, không được cache.
 export const dynamic = "force-dynamic";
@@ -37,6 +37,11 @@ export async function POST(req: Request) {
     const q = byId.get(a.q)!;
     return { q: a.q, odCode: a.odCode, stem: q.stem, correctIndex: q.correctIndex, options: q.options, explanation: q.explanation };
   });
+  const wrongOd: Record<string, number> = {};
+  for (const a of answers) if (!a.correct) wrongOd[a.odCode] = (wrongOd[a.odCode] || 0) + 1;
+  const weakest = Object.entries(wrongOd).sort((x, y) => y[1] - x[1])[0]?.[0] || "";
+  // Ghi 1 dòng vào Google Sheet qua Apps Script (phụ, không chặn trả kết quả).
+  void logResultRow(student, attempt.mode, score, answers.length, weakest || "Không còn câu sai");
   return NextResponse.json({ attemptId: attempt.id, score, total: answers.length, wrong });
 }
 

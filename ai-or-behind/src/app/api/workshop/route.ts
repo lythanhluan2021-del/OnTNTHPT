@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { loadDb, saveDb } from "@/lib/store";
+import { loadDb, saveDb, logResultRow } from "@/lib/store";
 
 // Nộp bài workshop cải tiến prompt 2 vòng.
 export async function POST(req: Request) {
@@ -22,5 +22,6 @@ export async function POST(req: Request) {
   db.workshops.push(ws);
   const saved = await saveDb(db);
   if (!saved) return NextResponse.json({ error: "Không lưu được bài workshop — kho dữ liệu đang lỗi." }, { status: 503 });
+  void logResultRow(student, "workshop", ws.rubricScore, 10, ws.topicTitle);
   return NextResponse.json({ ok: true, id: ws.id });
 }

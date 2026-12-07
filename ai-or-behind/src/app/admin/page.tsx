@@ -72,8 +72,8 @@ export default function Admin() {
         ) : dash ? (
           <div>
             <div className="notice">
-              <strong>Kho lưu trữ đang dùng: {dash.storageKind === "redis" ? `Redis (${dash.storageBackend}) — bền vững, dùng chung mọi lần deploy` : "File tạm trên máy chủ — thầy nhớ xuất dữ liệu ra file rồi tải lên thư mục Google Drive để sao lưu"}</strong>
-              {dash.storageOk === false && <p className="bad" style={{ margin: "8px 0 0" }}>Cảnh báo: {dash.storageError || "Redis đã cấu hình nhưng không ghi được — kết quả làm bài có thể bị mất."} Thầy vào Vercel → project ai-or-behind-on-luyen → Storage → Connect Store, chọn kho upstash-kv-chestnut-planet, xóa biến UPSTASH_REDIS_REST_URL và UPSTASH_REDIS_REST_TOKEN đang sai, rồi Redeploy.</p>}
+              <strong>Kho lưu trữ đang dùng: {dash.storageKind === "apps-script" ? "Google Apps Script (Drive + Sheets) — miễn phí, bền vững, thầy xem được trên Sheet" : dash.storageKind === "redis" ? `Redis (${dash.storageBackend}) — bền vững, dùng chung mọi lần deploy` : "File tạm trên máy chủ — thầy nhớ xuất dữ liệu ra file rồi tải lên thư mục Google Drive để sao lưu"}</strong>
+              {dash.storageOk === false && <p className="bad" style={{ margin: "8px 0 0" }}>Cảnh báo: {dash.storageError || "Kho dữ liệu không ghi được — kết quả làm bài có thể bị mất."} {dash.storageKind === "apps-script" ? "Thầy kiểm tra lại APPS_SCRIPT_URL / APPS_SCRIPT_SECRET trên Vercel và Deploy lại Web App (xem apps-script/HUONG-DAN.md)." : "Thầy làm theo hướng dẫn trong apps-script/HUONG-DAN.md để chuyển sang lưu bằng Google Apps Script miễn phí."}</p>}
             </div>
             <div className="card"><h2>Bản đồ cả lớp</h2>
               <p className="muted">Lĩnh vực nào cả lớp yếu nhất — thầy dạy lại phần đó trước. Lĩnh vực 4 không có câu trắc nghiệm nên không có số liệu ở đây.</p>
@@ -136,7 +136,7 @@ export default function Admin() {
             </div>
             <div className="card"><h2>Drive &amp; Sao lưu</h2>
               <p>Thư mục Google Drive lưu cơ sở dữ liệu: <a href={dash.driveFolderUrl} target="_blank" rel="noreferrer">Mở thư mục Drive</a></p>
-              <p className="muted">App không tự ghi trực tiếp vào Drive. Thầy bấm xuất file bên dưới rồi tải file lên thư mục Drive đó để sao lưu. Khi cập nhật câu hỏi: sửa file câu hỏi trên Drive rồi nhập lại vào trang quản trị.</p>
+              <p className="muted">{dash.storageKind === "apps-script" ? "App đang tự lưu trực tiếp lên Drive (file aiorbehind_db.json) và ghi thêm từng lượt làm bài vào Google Sheet \"Ket qua AI or Behind\" trong thời gian thực — thầy mở thư mục Drive là thấy. Nút xuất bên dưới chỉ để sao lưu thêm." : "App chưa nối Google Apps Script nên không tự ghi vào Drive. Thầy bấm xuất file bên dưới rồi tải file lên thư mục Drive đó để sao lưu, hoặc làm theo apps-script/HUONG-DAN.md để app tự lưu."} Khi cập nhật câu hỏi: sửa file câu hỏi trên Drive rồi nhập lại vào trang quản trị.</p>
               <div className="btnrow">
                 <a className="btn" href={`/api/admin?action=export&format=json&pin=${encodeURIComponent(pin)}`}>Xuất toàn bộ dữ liệu (JSON)</a>
                 <a className="btn secondary" href={`/api/admin?action=export&format=csv&pin=${encodeURIComponent(pin)}`}>Xuất kết quả (CSV)</a>

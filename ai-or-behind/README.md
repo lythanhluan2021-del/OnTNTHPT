@@ -45,35 +45,33 @@ của em rồi soạn lộ trình riêng, hiện ở thẻ **“Hôm nay của e
 Giao diện mới: màu theo từng Lĩnh vực, thẻ bài học có thanh mức vững,
 vòng tiến độ, ô chọn tên xếp theo khối 10 → 11 → 12.
 
-## Lưu trữ dữ liệu (quan trọng — ĐÃ SỬA LỖI MẤT BÀI LÀM 07/12/2026)
+## Lưu trữ dữ liệu (quan trọng — ĐÃ ĐỔI SANG GOOGLE APPS SCRIPT 07/12/2026)
 
-Trước đây token `UPSTASH_REDIS_REST_TOKEN` copy qua API không phải token
-thật nên mọi lần ghi đều thất bại âm thầm và kết quả làm bài bị mất
-(mỗi lần đọc lại thấy DB trống, attemptId lặp lại 100). Code nay đã sửa:
-**thử PING từng cặp biến và chỉ dùng cặp nào trả lời được** — cặp UPSTASH
-sai sẽ bị bỏ qua, cặp KV thật (nối bằng Connect Store) sẽ được dùng.
-Nếu mọi cặp Redis đều không trả lời được, app rơi về file tạm và hiện
-cảnh báo rõ ở trang học lẫn trang quản trị, đồng thời API nộp bài trả
+App lưu kết quả qua **Google Apps Script (miễn phí)**, thay cho Redis trên
+Vercel: script chạy bằng tài khoản Google của thầy, ghi cơ sở dữ liệu
+thành file `aiorbehind_db.json` trong thư mục Drive AI or Behind và ghi
+thêm 1 dòng mỗi lượt làm bài vào Google Sheet "Ket qua AI or Behind"
+trong thời gian thực. Thầy xem được tiến độ cả lớp trực tiếp trên Sheet.
+
+Làm theo `apps-script/HUONG-DAN.md`: tạo script → Deploy Web App →
+đặt 2 biến `APPS_SCRIPT_URL` và `APPS_SCRIPT_SECRET` lên Vercel →
+Redeploy. Không cần Service Account, không cần khóa. Khi chưa có Apps
+Script, app dùng Redis (nếu có) rồi rơi về file tạm, và API nộp bài trả
 lỗi 503 thay vì giả vờ đã lưu xong.
-
-Thầy vẫn cần sửa trên dashboard Vercel (1 lần): vào project
-`ai-or-behind-on-luyen` → **Storage → Connect Store** → chọn kho
-`upstash-kv-chestnut-planet` có sẵn, **xóa biến `UPSTASH_REDIS_REST_URL`
-và `UPSTASH_REDIS_REST_TOKEN` đang sai**, rồi **Redeploy**. Sau đó làm
-thử 1 lượt và kiểm tra `/admin` hiện `totalAttempts` tăng lên mới chắc
-là lưu được.
 
 App thử theo thứ tự:
 
-1. **Upstash Redis / Vercel KV** — cặp nào PING được thì dùng cặp đó
+1. **Google Apps Script** — `APPS_SCRIPT_URL` + `APPS_SCRIPT_SECRET`.
+   Khi có Apps Script, dữ liệu bền vững qua mọi lần deploy và thầy xem
+   được ngay trên Drive/Sheet.
+2. **Upstash Redis / Vercel KV** — dự phòng khi chưa có Apps Script
    (`UPSTASH_REDIS_REST_URL` + `UPSTASH_REDIS_REST_TOKEN`, hoặc
    `KV_REST_API_URL` + `KV_REST_API_TOKEN` do Connect Store nạp vào).
-   Khi có Redis thật, dữ liệu bền vững qua mọi lần deploy và mọi instance.
-2. **File `data/db.json`** — khi chưa có Redis. Chạy local hoặc máy chủ riêng thì
+3. **File `data/db.json`** — khi chưa có kho nào. Chạy local hoặc máy chủ riêng thì
    dữ liệu giữ được. Trên Vercel serverless, file là tạm thời theo từng
    instance: app vẫn chạy bình thường, thầy xuất JSON/CSV ở trang quản trị rồi
    tải lên thư mục Google Drive để sao lưu. Trang quản trị luôn hiển thị rõ
-   kho lưu trữ đang dùng là Redis hay File.
+   kho lưu trữ đang dùng là Apps Script, Redis hay File.
 
 ## Deploy lên Vercel (thầy làm 1 lần)
 
@@ -106,12 +104,3 @@ số điện thoại hay email của học sinh lên web — chỉ họ tên và
 
 - Đăng ký dự thi: đến hết 10/01/2027
 - Thi vòng cấp cơ sở: đến hết 21/01/2027
-
-## Giao diện theo style trang chủ BTC (07/12/2026)
-
-App dùng bộ nhận diện của trang chủ aiorbehind.vn để học sinh chuyển từ
-trang BTC sang app thấy quen thuộc: đỏ Viettel #ee0033 làm màu chủ đạo,
-topbar trắng dính trên cùng, hero navy đậm #031029, thẻ xanh nhạt/hồng nhạt,
-bo góc 8/12/16px, footer navy #000a1f. Chỉ lấy cảm hứng về style — không
-sao chép logo, hình ảnh hay nội dung có bản quyền của BTC; font hiển thị
-của BTC chỉ khai báo tên, máy không có sẽ dùng Roboto/system-ui.
