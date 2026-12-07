@@ -42,8 +42,8 @@ export const INITIAL_SUBJECTS: Subject[] = [
         "name": "Bài 3: Một số thiết bị Mạng thông dụng",
         "subjectId": "tin-hoc-12",
         "chapter": "Chủ đề 2: Mạng máy tính và Internet (Tuần 8 – 10)",
-        "totalQuestions": 388,
-        "mcCount": 324,
+        "totalQuestions": 390,
+        "mcCount": 326,
         "tfCount": 64,
         "hasTheory": true
       },
@@ -72,9 +72,9 @@ export const INITIAL_SUBJECTS: Subject[] = [
         "name": "Chuyên đề 12F: Tạo trang web với HTML & CSS",
         "subjectId": "tin-hoc-12",
         "chapter": "Chủ đề 4: Tạo trang web với HTML & CSS (Tuần 12 – 20)",
-        "totalQuestions": 382,
-        "mcCount": 353,
-        "tfCount": 29,
+        "totalQuestions": 385,
+        "mcCount": 355,
+        "tfCount": 30,
         "hasTheory": true
       },
       {
@@ -73061,5 +73061,216 @@ export const INITIAL_QUESTIONS: Question[] = [
     "explanation": "Đáp án do Muse xác định theo SGK (đề gốc không có bảng đáp án): a) Sai; b) Sai; c) Đúng; d) Sai. a) Ô văn bản cho phép nhập chuỗi dài, không giới hạn ở một số ký tự hạn chế. b) Nút chọn (radio) chỉ cho chọn một mục. c) Hộp kiểm cho phép chọn nhiều mục. d) Nút submit gửi dữ liệu được ngay cả khi không có thuộc tính value (value chỉ đặt nhãn nút).",
     "sourceDocTitle": "Bộ 20 đề thi thử TN THPT 2025 — Đề 9 — Phần II Câu 6"
   },
-  ...ENGLISH_12_QUESTIONS
+  ...ENGLISH_12_QUESTIONS,
+  {
+    "id": "Q-TIN-TS25-B20-D02-MC-09",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-cd3-thiet-bi-mang",
+    "isExamQuestion": true,
+    "topicName": "Bài 3: Một số thiết bị Mạng thông dụng",
+    "chapterName": "Chủ đề 2: Mạng máy tính và Internet (Tuần 8 – 10)",
+    "difficulty": "NhanBiet",
+    "content": "Loại dây nào sau đây cho phép kết nối máy tính với Switch?",
+    "options": [
+      {
+        "id": "A",
+        "content": "<image>",
+        "imageUrl": "/images/thu-suc-2025/b20-d02-mc09-opt-a.jpg"
+      },
+      {
+        "id": "B",
+        "content": "<image>",
+        "imageUrl": "/images/thu-suc-2025/b20-d02-mc09-opt-b.jpg"
+      },
+      {
+        "id": "C",
+        "content": "<image>",
+        "imageUrl": "/images/thu-suc-2025/b20-d02-mc09-opt-c.jpg"
+      },
+      {
+        "id": "D",
+        "content": "<image>",
+        "imageUrl": "/images/thu-suc-2025/b20-d02-mc09-opt-d.jpg"
+      }
+    ],
+    "correctAnswer": "B",
+    "hints": {
+      "level1_concept": "Máy tính kết nối với Switch bằng dây cáp mạng có đầu nối RJ45.",
+      "level2_formula": "Cáp mạng với đầu RJ45 là loại cáp chuẩn để nối máy tính vào mạng LAN.",
+      "level3_steps": "Loại dây nào có đầu nối RJ45 dùng cho mạng máy tính?"
+    },
+    "explanation": "Đáp án chính thức: B.",
+    "sourceDocTitle": "Bộ 20 đề thi thử TN THPT 2025 — Đề 2 — Phần I Câu 9"
+  },
+  {
+    "id": "Q-TIN-TS25-B20-D06-MC-09",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-cd3-thiet-bi-mang",
+    "isExamQuestion": true,
+    "topicName": "Bài 3: Một số thiết bị Mạng thông dụng",
+    "chapterName": "Chủ đề 2: Mạng máy tính và Internet (Tuần 8 – 10)",
+    "difficulty": "NhanBiet",
+    "content": "Biểu tượng nào sau đây cho phép thiết lập kết nối không dây giữa Mode Access point với máy tính?",
+    "options": [
+      {
+        "id": "A",
+        "content": "<image>",
+        "imageUrl": "/images/thu-suc-2025/b20-d06-mc09-opt-a.jpg"
+      },
+      {
+        "id": "B",
+        "content": "<image>",
+        "imageUrl": "/images/thu-suc-2025/b20-d06-mc09-opt-b.jpg"
+      },
+      {
+        "id": "C",
+        "content": "ENG"
+      },
+      {
+        "id": "D",
+        "content": "<image>",
+        "imageUrl": "/images/thu-suc-2025/b20-d06-mc09-opt-d.jpg"
+      }
+    ],
+    "correctAnswer": "D",
+    "hints": {
+      "level1_concept": "Kết nối không dây giữa máy tính và Access Point được thiết lập qua biểu tượng mạng trên thanh tác vụ.",
+      "level2_formula": "Biểu tượng quả địa cầu thể hiện máy tính đang kết nối mạng/Internet.",
+      "level3_steps": "Trong 4 biểu tượng, biểu tượng nào cho thấy máy tính đang kết nối mạng không dây?"
+    },
+    "explanation": "Đáp án chính thức: D.",
+    "sourceDocTitle": "Bộ 20 đề thi thử TN THPT 2025 — Đề 6 — Phần I Câu 9"
+  },
+  {
+    "id": "Q-TIN-TS25-B20-D06-MC-18",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-chuyen-de-12f-web",
+    "isExamQuestion": true,
+    "topicName": "Chuyên đề 12F: Tạo trang web với HTML & CSS",
+    "chapterName": "Chủ đề 4: Tạo trang web với HTML & CSS (Tuần 12 – 20)",
+    "difficulty": "VanDung",
+    "content": "Cho đoạn mã sau:\n<ul>\n<li>Tài liệu thiết kế trang web\n<ol>\n<li>Tài liệu HTML</1i>\n<li>Tài liệu CSS</li>\n<li>Tài liệu Javascript</1i>\n</ol>\n</1i>\n<li>Tài liệu tin học văn phòng\n<ol>\n<li>Tài liệu Word</li>\n<li>Tài liệu Excel</li>\n<li>Tài liệu PowerPoint</1i>\n</ol>\n</1i>\n</ul>\nTrên trình duyệt sẽ hiển thị kết quả nào dưới đây nếu thay cặp thẻ <ul></ul> thành <ol></ol> và ngược lại",
+    "options": [
+      {
+        "id": "A",
+        "content": "1. Tài liệu thiết kế trang web\no Tài liệu HTML\no Tài liệu CSS\no Tài liệu Javascript\n2. Tài liệu tin học văn phòng\no Tài liệu Word\no Tài liệu Excel\no Tài liệu PowerPoint"
+      },
+      {
+        "id": "B",
+        "content": "1. Tài liệu thiết kế trang web\n1. Tài liệu HTML\n2. Tài liệu CSS\n3. Tài liệu Javascript\n2. Tài liệu tin học văn phòng\n1. Tài liệu Word\n2. Tài liệu Excel\n3. Tài liệu PowerPoint"
+      },
+      {
+        "id": "C",
+        "content": "• Tài liệu thiết kế trang web\no Tài liệu HTML\no Tài liệu CSS\no Tài liệu Javascript\n• Tài liệu tin học văn phòng\no Tài liệu Word\no Tài liệu Excel\no Tài liệu PowerPoint"
+      },
+      {
+        "id": "D",
+        "content": "• Tài liệu thiết kế trang web\n1. Tài liệu HTML\n2. Tài liệu CSS\n3. Tài liệu Javascript\n• Tài liệu tin học văn phòng\n1. Tài liệu Word\n2. Tài liệu Excel\n3. Tài liệu PowerPoint"
+      }
+    ],
+    "correctAnswer": "A",
+    "hints": {
+      "level1_concept": "Thẻ <ul> tạo danh sách không có thứ tự (dấu đầu dòng), thẻ <ol> tạo danh sách có thứ tự (đánh số).",
+      "level2_formula": "Đổi <ul> thành <ol> thì mức ngoài thành danh sách có thứ tự, mức trong thành danh sách không có thứ tự.",
+      "level3_steps": "Sau khi đổi, mức ngoài đánh số hay dùng dấu đầu dòng? Mức trong thì sao?"
+    },
+    "explanation": "Đáp án chính thức: A.",
+    "sourceDocTitle": "Bộ 20 đề thi thử TN THPT 2025 — Đề 6 — Phần I Câu 18"
+  },
+  {
+    "id": "Q-TIN-TS25-B20-D12-MC-20",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-chuyen-de-12f-web",
+    "isExamQuestion": true,
+    "topicName": "Chuyên đề 12F: Tạo trang web với HTML & CSS",
+    "chapterName": "Chủ đề 4: Tạo trang web với HTML & CSS (Tuần 12 – 20)",
+    "difficulty": "VanDung",
+    "content": "Phương án nào dưới đây cho kết quả hiển thị như Hình 1?",
+    "images": [
+      {
+        "src": "/images/thu-suc-2025/b20-d12-mc20-hinh1.png",
+        "alt": "Hình 1: bảng một hàng, hai ô tiêu đề nền cam ghi Name 1 và Name 2"
+      }
+    ],
+    "options": [
+      {
+        "id": "A",
+        "content": "<table border=\"1\" width=100%>\n<td>\n<th bgcolor=\"orange\" align=\"right\">Name 1</th>\n<th bgcolor=\"orange\" align=\"right\">Name 2</th>\n</td>\n</table>"
+      },
+      {
+        "id": "B",
+        "content": "<table border=\"1\" width=100%>\n<tr>\n<td bgcolor=\"orange\" align=\"center\">Name 1</td>\n<td bgcolor=\"orange\" align=\"center\">Name 2</td>\n</tr>\n</table>"
+      },
+      {
+        "id": "C",
+        "content": "<table border=\"1\" width=100%>\n<tr>\n<th bgcolor=\"orange\" align=\"right\">Name 1</th>\n<th bgcolor=\"orange\" align=\"right\">Name 2</th>\n</tr>\n</table>"
+      },
+      {
+        "id": "D",
+        "content": "<table border=\"1\" width=100%>\n<tr>\n<th bgcolor=\"orange\" align=\"center\">Name 1</th>\n<th bgcolor=\"orange\" align=\"center\">Name 2</th>\n</tr>\n</table>"
+      }
+    ],
+    "correctAnswer": "C",
+    "hints": {
+      "level1_concept": "Hình 1 là một hàng gồm hai ô tiêu đề <th> nền cam, căn phải; các ô tiêu đề phải đặt trong một hàng <tr>.",
+      "level2_formula": "Ô tiêu đề dùng thẻ <th>, ô dữ liệu dùng <td>; căn phải là align=\"right\".",
+      "level3_steps": "Hình gồm mấy hàng, ô trong hình là ô tiêu đề hay ô dữ liệu, căn lề nào?"
+    },
+    "explanation": "Đáp án chính thức: C.",
+    "sourceDocTitle": "Bộ 20 đề thi thử TN THPT 2025 — Đề 12 — Phần I Câu 20"
+  },
+  {
+    "id": "Q-TIN-TS25-B20-D14-TF-04",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-chuyen-de-12f-web",
+    "isExamQuestion": true,
+    "topicName": "Chuyên đề 12F: Tạo trang web với HTML & CSS",
+    "chapterName": "Chủ đề 4: Tạo trang web với HTML & CSS (Tuần 12 – 20)",
+    "difficulty": "ThongHieu",
+    "type": "true_false",
+    "content": "Để quản lí danh mục sản phẩm của một cửa hàng, người lập trình đã tạo một trang HTML để thực hiện như sau:\n<div> Thói quen hằng ngày: </div>\n<ol>\n<li> Thể dục buổi sáng</li>\n<li> Nghe nhạc thư giãn</li>\n<li> Đọc sách</li>\n<li> Mua sắm</li>\n<li> Thể thao</li>\n</ol>\nĐoạn mã HTML nói trên có những nhận xét như sau:",
+    "images": [
+      {
+        "src": "/images/thu-suc-2025/b20-d14-tf04-stem.png",
+        "alt": "Đoạn mã HTML: div Thói quen hằng ngày, danh sách có thứ tự ol gồm Thể dục buổi sáng, Nghe nhạc thư giãn, Đọc sách, Mua sắm, Thể thao"
+      },
+      {
+        "src": "/images/thu-suc-2025/b20-d14-tf04-item-b.png",
+        "alt": "Đoạn mã thêm mục mới: li Xem phim"
+      },
+      {
+        "src": "/images/thu-suc-2025/b20-d14-tf04-item-d.png",
+        "alt": "Đoạn mã thêm liên kết: mỗi mục li chứa thẻ a href tới trang chi tiết từng thói quen"
+      }
+    ],
+    "tfItems": [
+      {
+        "id": "a",
+        "content": "Danh sách thói quen hằng ngày là danh sách có thứ tự tăng dần, bắt đầu từ 1.",
+        "correctAnswer": true
+      },
+      {
+        "id": "b",
+        "content": "Có thể thêm một thói quen nữa bằng thẻ <li> vào danh sách đã có.",
+        "correctAnswer": true
+      },
+      {
+        "id": "c",
+        "content": "Không thể chỉnh in đậm được nội dung các thói quen hàng ngày.",
+        "correctAnswer": false
+      },
+      {
+        "id": "d",
+        "content": "Để thêm các liên kết cho từng thói quen dẫn đến nội dung chi tiết từng hoạt động ta thêm các thẻ <a> vào từng mục <li>.",
+        "correctAnswer": true
+      }
+    ],
+    "hints": {
+      "level1_concept": "Danh sách có thứ tự <ol> mặc định bắt đầu từ 1 và tăng dần; thêm mục mới dùng thẻ <li>, in đậm nội dung dùng thẻ <b> hoặc <strong>, thêm liên kết dùng thẻ <a>.",
+      "level2_formula": "Nội dung trong danh sách vẫn định dạng được bằng các thẻ in đậm và thẻ liên kết.",
+      "level3_steps": "Muốn thêm một mục vào danh sách có thứ tự thì dùng thẻ nào?"
+    },
+    "explanation": "Đáp án chính thức: a) Đúng, b) Đúng, c) Sai, d) Đúng.",
+    "sourceDocTitle": "Bộ 20 đề thi thử TN THPT 2025 — Đề 14 — Phần II Câu 4"
+  }
 ];
