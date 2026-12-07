@@ -69,8 +69,22 @@ export const isTfQuestion = (q: any): boolean => {
 };
 
 export const isMcQuestion = (q: any): boolean => {
+  // Câu trả lời ngắn (Phần III) KHÔNG phải MC: trước đây !isTfQuestion(q)
+  // tính cả câu SA vào MC, làm mcCount/số câu TN hiển thị sai khi đề có SA.
+  if (!q) return false;
+  if (q.part === "sa" || q.type === "short_answer") return false;
   return !isTfQuestion(q);
 };
+
+/** Câu trả lời ngắn (Phần III: Toán/Lí/Hóa/Sinh), chấm 0,25đ/câu. */
+export const isSaQuestion = (q: any): boolean => {
+  if (!q) return false;
+  return q.part === "sa" || q.type === "short_answer";
+};
+
+/** Hiển thị điểm tối đa từng phần theo dấu phẩy kiểu Việt: 4.5 → "4,5", 6 → "6". */
+export const formatPartMax = (n: number): string =>
+  String(Math.round(n * 100) / 100).replace(".", ",");
 
 interface ExamManagementViewProps {
   subjects: Subject[];
@@ -145,6 +159,7 @@ export const ExamManagementView: React.FC<ExamManagementViewProps> = ({
         totalQuestions: 28,
         mcCount: 24,
         tfCount: 4,
+        saCount: 0,
         questions: sampleQuestions,
         variants: sampleVariants,
         createdAt: Date.now() - 86400000 * 2,
@@ -189,9 +204,11 @@ export const ExamManagementView: React.FC<ExamManagementViewProps> = ({
         isAutoSubmitted: false,
         mcScore: 5.5,
         tfScore: 3.5,
+        saScore: 0,
         totalScore: 9.0,
         totalCorrectMc: 22,
         totalCorrectTfStatements: 14,
+        totalCorrectSa: 0,
         details: [],
       },
       {
@@ -217,9 +234,11 @@ export const ExamManagementView: React.FC<ExamManagementViewProps> = ({
         isAutoSubmitted: false,
         mcScore: 4.5,
         tfScore: 2.5,
+        saScore: 0,
         totalScore: 7.0,
         totalCorrectMc: 18,
         totalCorrectTfStatements: 10,
+        totalCorrectSa: 0,
         details: [],
       },
       {
@@ -245,9 +264,11 @@ export const ExamManagementView: React.FC<ExamManagementViewProps> = ({
         isAutoSubmitted: true,
         mcScore: 0.0,
         tfScore: 0.0,
+        saScore: 0,
         totalScore: 0.0,
         totalCorrectMc: 2,
         totalCorrectTfStatements: 1,
+        totalCorrectSa: 0,
         details: [],
       },
     ];
@@ -383,11 +404,16 @@ export const ExamManagementView: React.FC<ExamManagementViewProps> = ({
   });
   const [matrixMcLevels, setMatrixMcLevels] = useState({ NhanBiet: 8, ThongHieu: 8, VanDung: 6, VanDungCao: 2 });
   const [matrixTfLevels, setMatrixTfLevels] = useState({ NhanBiet: 1, ThongHieu: 1, VanDung: 1, VanDungCao: 1 });
+  // Phần III — Trả lời ngắn: mặc định 0 (ma trận Tin mặc định không có SA;
+  // môn Vật lí chuẩn Bộ: 6 câu — nhập ở khối Phần III bên dưới).
+  const [matrixSaLevels, setMatrixSaLevels] = useState({ NhanBiet: 0, ThongHieu: 0, VanDung: 0, VanDungCao: 0 });
 
   const totalMcCount =
     matrixMcLevels.NhanBiet + matrixMcLevels.ThongHieu + matrixMcLevels.VanDung + matrixMcLevels.VanDungCao;
   const totalTfCount =
     matrixTfLevels.NhanBiet + matrixTfLevels.ThongHieu + matrixTfLevels.VanDung + matrixTfLevels.VanDungCao;
+  const totalSaCount =
+    matrixSaLevels.NhanBiet + matrixSaLevels.ThongHieu + matrixSaLevels.VanDung + matrixSaLevels.VanDungCao;
 
   // Cấu hình thủ công tổng số câu Phần I (Tự động phân bổ theo tỷ lệ 4-3-2-1)
   const handleSetTotalMc = (total: number) => {
@@ -426,20 +452,41 @@ export const ExamManagementView: React.FC<ExamManagementViewProps> = ({
     }
   };
 
+  // Cấu hình thủ công tổng số câu Phần III Trả lời ngắn (chia đều 4 mức độ;
+  // nếu mức độ nào thiếu câu SA thật, generator tự bù từ mức độ khác).
+  const handleSetTotalSa = (total: number) => {
+    const safe = Math.max(0, Math.floor(total || 0));
+    if (safe === 0) {
+      setMatrixSaLevels({ NhanBiet: 0, ThongHieu: 0, VanDung: 0, VanDungCao: 0 });
+      return;
+    }
+    const base = Math.floor(safe / 4);
+    const rem = safe % 4;
+    setMatrixSaLevels({
+      NhanBiet: base + (rem > 0 ? 1 : 0),
+      ThongHieu: base + (rem > 1 ? 1 : 0),
+      VanDung: base + (rem > 2 ? 1 : 0),
+      VanDungCao: base,
+    });
+  };
+
   // Áp dụng các mẫu đề thi chuẩn nhanh
   const applyExamPreset = (preset: "15p" | "45p" | "50p") => {
     if (preset === "15p") {
       setExamDurationInput(15);
       setMatrixMcLevels({ NhanBiet: 4, ThongHieu: 4, VanDung: 2, VanDungCao: 0 });
       setMatrixTfLevels({ NhanBiet: 0, ThongHieu: 0, VanDung: 0, VanDungCao: 0 });
+      setMatrixSaLevels({ NhanBiet: 0, ThongHieu: 0, VanDung: 0, VanDungCao: 0 });
     } else if (preset === "45p") {
       setExamDurationInput(45);
       setMatrixMcLevels({ NhanBiet: 8, ThongHieu: 7, VanDung: 4, VanDungCao: 1 });
       setMatrixTfLevels({ NhanBiet: 1, ThongHieu: 1, VanDung: 0, VanDungCao: 0 });
+      setMatrixSaLevels({ NhanBiet: 0, ThongHieu: 0, VanDung: 0, VanDungCao: 0 });
     } else if (preset === "50p") {
       setExamDurationInput(50);
       setMatrixMcLevels({ NhanBiet: 8, ThongHieu: 8, VanDung: 6, VanDungCao: 2 });
       setMatrixTfLevels({ NhanBiet: 1, ThongHieu: 1, VanDung: 1, VanDungCao: 1 });
+      setMatrixSaLevels({ NhanBiet: 0, ThongHieu: 0, VanDung: 0, VanDungCao: 0 });
     }
     soundManager.playClick();
   };
@@ -466,8 +513,11 @@ export const ExamManagementView: React.FC<ExamManagementViewProps> = ({
     const total = selected.reduce((sum, t) => sum + t.totalQuestions, 0);
     const totalMc = selected.reduce((sum, t) => sum + t.mcCount, 0);
     const totalTf = selected.reduce((sum, t) => sum + t.tfCount, 0);
-    return { total, totalMc, totalTf };
-  }, [allTopics, matrixTopicIds]);
+    // Câu SA không có trong mcCount/tfCount của topic (isMcQuestion đã loại SA)
+    // nên đếm trực tiếp từ ngân hàng theo chủ đề đã chọn.
+    const totalSa = questions.filter((q) => matrixTopicIds.includes(q.topicId) && isSaQuestion(q)).length;
+    return { total, totalMc, totalTf, totalSa };
+  }, [allTopics, matrixTopicIds, questions]);
 
   // Nguồn 3: Tự chọn từng câu hỏi từ ngân hàng
   const [pickerSelectedTopicId, setPickerSelectedTopicId] = useState<string>(
@@ -601,6 +651,7 @@ export const ExamManagementView: React.FC<ExamManagementViewProps> = ({
       selectedTopicIds: matrixTopicIds,
       mcCountByLevel: matrixMcLevels,
       tfCountByLevel: matrixTfLevels,
+      saCountByLevel: matrixSaLevels,
       shuffleQuestions: true,
       shuffleOptions: true,
     };
@@ -661,6 +712,7 @@ export const ExamManagementView: React.FC<ExamManagementViewProps> = ({
       totalQuestions: workingQuestions.length,
       mcCount: workingQuestions.filter((q) => isMcQuestion(q)).length,
       tfCount: workingQuestions.filter((q) => isTfQuestion(q)).length,
+      saCount: workingQuestions.filter((q) => isSaQuestion(q)).length,
       questions: workingQuestions,
       variants,
       createdAt: currentExam?.createdAt || Date.now(),
@@ -699,6 +751,7 @@ export const ExamManagementView: React.FC<ExamManagementViewProps> = ({
       totalQuestions: 0,
       mcCount: 0,
       tfCount: 0,
+      saCount: 0,
       questions: [],
       createdAt: Date.now(),
       updatedAt: Date.now(),
@@ -879,7 +932,7 @@ export const ExamManagementView: React.FC<ExamManagementViewProps> = ({
       alert("Chưa có dữ liệu bài thi để xuất file!");
       return;
     }
-    const headers = ["STT", "SoBaoDanh", "HoVaTen", "Lop", "MaDe", "DiemPhan1", "DiemPhan2", "TongDiem", "ViPham", "TrangThai"];
+    const headers = ["STT", "SoBaoDanh", "HoVaTen", "Lop", "MaDe", "DiemPhan1", "DiemPhan2", "DiemPhan3", "TongDiem", "ViPham", "TrangThai"];
     const rows = currentExamSubmissions.map((s, idx) => [
       idx + 1,
       s.candidateNumber || s.studentId,
@@ -888,6 +941,7 @@ export const ExamManagementView: React.FC<ExamManagementViewProps> = ({
       s.variantCode || "101",
       s.mcScore.toFixed(2),
       s.tfScore.toFixed(2),
+      (s.saScore ?? 0).toFixed(2),
       s.totalScore.toFixed(2),
       s.violations.length,
       s.isDisqualified ? "DinhChi" : "HoanThanh",
@@ -902,6 +956,13 @@ export const ExamManagementView: React.FC<ExamManagementViewProps> = ({
     link.click();
     soundManager.playSuccess();
   };
+
+  // Điểm tối đa từng phần của kỳ thi đang xem (đề Tin 24/4/0 → 6đ/4đ/0đ;
+  // đề Lí chuẩn Bộ 18/4/6 → 4,5đ/4đ/1,5đ). Đề lưu từ trước không có saCount
+  // thì coi như 0 — cột Phần III vẫn hiện 0,00 chứ không trống/lỗi.
+  const partMcMax = (currentExam?.mcCount ?? 24) * 0.25;
+  const partTfMax = (currentExam?.tfCount ?? 4) * 1.0;
+  const partSaMax = (currentExam?.saCount ?? 0) * 0.25;
 
   return (
     <div className="space-y-6">
@@ -1223,7 +1284,7 @@ export const ExamManagementView: React.FC<ExamManagementViewProps> = ({
                           <span>Tích chọn các chuyên đề / chủ đề làm nguồn tạo đề:</span>
                         </span>
                         <p className="text-[11px] text-slate-500 mt-0.5">
-                          Đã chọn: <strong className="text-blue-700">{matrixTopicIds.length}</strong> / {allTopics.length} chủ đề • Khả dụng: <strong className="text-emerald-700">{selectedTopicsAvailableQuestions.total} câu</strong> ({selectedTopicsAvailableQuestions.totalMc} MC + {selectedTopicsAvailableQuestions.totalTf} TF)
+                          Đã chọn: <strong className="text-blue-700">{matrixTopicIds.length}</strong> / {allTopics.length} chủ đề • Khả dụng: <strong className="text-emerald-700">{selectedTopicsAvailableQuestions.total} câu</strong> ({selectedTopicsAvailableQuestions.totalMc} MC + {selectedTopicsAvailableQuestions.totalTf} TF{selectedTopicsAvailableQuestions.totalSa > 0 ? ` + ${selectedTopicsAvailableQuestions.totalSa} TLN` : ""})
                         </p>
                       </div>
 
@@ -1302,7 +1363,7 @@ export const ExamManagementView: React.FC<ExamManagementViewProps> = ({
                           type="button"
                           onClick={() => applyExamPreset("15p")}
                           className={`px-2.5 py-1 rounded-neu-sm text-[11px] font-bold transition flex items-center gap-1 ${
-                            totalMcCount === 10 && totalTfCount === 0
+                            totalMcCount === 10 && totalTfCount === 0 && totalSaCount === 0
                               ? "bg-blue-600 text-white shadow-neu-blue"
                               : "bg-[#e6ecf5] text-slate-600 shadow-neu-flat-xs hover:bg-white"
                           }`}
@@ -1313,7 +1374,7 @@ export const ExamManagementView: React.FC<ExamManagementViewProps> = ({
                           type="button"
                           onClick={() => applyExamPreset("45p")}
                           className={`px-2.5 py-1 rounded-neu-sm text-[11px] font-bold transition flex items-center gap-1 ${
-                            totalMcCount === 20 && totalTfCount === 2
+                            totalMcCount === 20 && totalTfCount === 2 && totalSaCount === 0
                               ? "bg-blue-600 text-white shadow-neu-blue"
                               : "bg-[#e6ecf5] text-slate-600 shadow-neu-flat-xs hover:bg-white"
                           }`}
@@ -1324,7 +1385,7 @@ export const ExamManagementView: React.FC<ExamManagementViewProps> = ({
                           type="button"
                           onClick={() => applyExamPreset("50p")}
                           className={`px-2.5 py-1 rounded-neu-sm text-[11px] font-bold transition flex items-center gap-1 ${
-                            totalMcCount === 24 && totalTfCount === 4
+                            totalMcCount === 24 && totalTfCount === 4 && totalSaCount === 0
                               ? "bg-blue-600 text-white shadow-neu-blue"
                               : "bg-[#e6ecf5] text-slate-600 shadow-neu-flat-xs hover:bg-white"
                           }`}
@@ -1468,27 +1529,94 @@ export const ExamManagementView: React.FC<ExamManagementViewProps> = ({
                           </div>
                         </div>
                       </div>
+
+                      {/* Phần III: Trả lời ngắn (chỉ môn có Phần III, vd Vật lí chuẩn Bộ 6 câu; Tin/Anh để 0) */}
+                      <div className="p-3 rounded-neu-sm bg-white border border-slate-200/90 shadow-neu-flat-xs space-y-2.5">
+                        <div className="flex items-center justify-between">
+                          <div className="flex items-center gap-1.5">
+                            <span className="w-2 h-2 rounded-full bg-violet-500"></span>
+                            <span className="font-bold text-xs text-slate-800">Phần III: Trả lời ngắn (0,25đ/câu)</span>
+                          </div>
+                          <div className="flex items-center gap-2">
+                            <span className="text-[11px] text-slate-500">Tổng câu:</span>
+                            <input
+                              type="number"
+                              min={0}
+                              value={totalSaCount}
+                              onChange={(e) => handleSetTotalSa(Number(e.target.value))}
+                              className="w-16 px-2 py-0.5 rounded bg-[#e6ecf5] shadow-neu-inset font-black text-violet-700 text-xs text-center border-0 outline-none"
+                            />
+                          </div>
+                        </div>
+
+                        <div className="text-[11px] text-slate-500">
+                          Chỉ môn có Phần III (Vật lí: chuẩn Bộ 6 câu) — Tin/Anh không có câu trả lời ngắn nên để 0. Phân bổ 4 mức độ nhận thức (có thể chỉnh số lượng từng ô):
+                        </div>
+
+                        <div className="grid grid-cols-4 gap-2 text-center">
+                          <div>
+                            <span className="text-[10px] text-slate-500 block mb-0.5 font-semibold">Nhận biết</span>
+                            <input
+                              type="number"
+                              value={matrixSaLevels.NhanBiet}
+                              onChange={(e) => setMatrixSaLevels({ ...matrixSaLevels, NhanBiet: Math.max(0, Number(e.target.value)) })}
+                              min={0}
+                              className="w-full p-1 rounded bg-[#e6ecf5] shadow-neu-inset text-center font-bold text-xs"
+                            />
+                          </div>
+                          <div>
+                            <span className="text-[10px] text-slate-500 block mb-0.5 font-semibold">Thông hiểu</span>
+                            <input
+                              type="number"
+                              value={matrixSaLevels.ThongHieu}
+                              onChange={(e) => setMatrixSaLevels({ ...matrixSaLevels, ThongHieu: Math.max(0, Number(e.target.value)) })}
+                              min={0}
+                              className="w-full p-1 rounded bg-[#e6ecf5] shadow-neu-inset text-center font-bold text-xs"
+                            />
+                          </div>
+                          <div>
+                            <span className="text-[10px] text-slate-500 block mb-0.5 font-semibold">Vận dụng</span>
+                            <input
+                              type="number"
+                              value={matrixSaLevels.VanDung}
+                              onChange={(e) => setMatrixSaLevels({ ...matrixSaLevels, VanDung: Math.max(0, Number(e.target.value)) })}
+                              min={0}
+                              className="w-full p-1 rounded bg-[#e6ecf5] shadow-neu-inset text-center font-bold text-xs"
+                            />
+                          </div>
+                          <div>
+                            <span className="text-[10px] text-slate-500 block mb-0.5 font-semibold">Vận dụng cao</span>
+                            <input
+                              type="number"
+                              value={matrixSaLevels.VanDungCao}
+                              onChange={(e) => setMatrixSaLevels({ ...matrixSaLevels, VanDungCao: Math.max(0, Number(e.target.value)) })}
+                              min={0}
+                              className="w-full p-1 rounded bg-[#e6ecf5] shadow-neu-inset text-center font-bold text-xs"
+                            />
+                          </div>
+                        </div>
+                      </div>
                     </div>
 
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2">
                       <div className="text-xs text-slate-600 font-semibold flex items-center gap-2">
                         <span>Quy mô đề dự kiến:</span>
                         <span className="px-2 py-0.5 rounded bg-blue-100 text-blue-800 font-black">
-                          {totalMcCount + totalTfCount} câu
+                          {totalMcCount + totalTfCount + totalSaCount} câu
                         </span>
                         <span className="text-[11px] text-slate-500">
-                          ({totalMcCount} câu Phần I + {totalTfCount} câu Phần II [{totalTfCount * 4} ý])
+                          ({totalMcCount} câu Phần I + {totalTfCount} câu Phần II [{totalTfCount * 4} ý]{totalSaCount > 0 ? ` + ${totalSaCount} câu Phần III` : ""})
                         </span>
                       </div>
 
                       <button
                         type="button"
-                        disabled={matrixTopicIds.length === 0 || (totalMcCount + totalTfCount === 0)}
+                        disabled={matrixTopicIds.length === 0 || (totalMcCount + totalTfCount + totalSaCount === 0)}
                         onClick={handleGenerateFromMatrix}
                         className="px-5 py-2.5 rounded-neu-sm bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs shadow-neu-blue flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50 transition"
                       >
                         <Sparkles className="w-3.5 h-3.5" />
-                        <span>Sinh Đề Tự Động ({totalMcCount + totalTfCount} Câu Từ {matrixTopicIds.length} Chủ Đề Đã Chọn)</span>
+                        <span>Sinh Đề Tự Động ({totalMcCount + totalTfCount + totalSaCount} Câu Từ {matrixTopicIds.length} Chủ Đề Đã Chọn)</span>
                       </button>
                     </div>
                   </div>
@@ -1663,7 +1791,7 @@ export const ExamManagementView: React.FC<ExamManagementViewProps> = ({
                 <div className="flex items-center gap-2">
                   <FileText className="w-4 h-4 text-blue-600" />
                   <h3 className="text-xs font-black uppercase tracking-wider text-slate-800">
-                    Rà Soát Câu Hỏi ({workingQuestions.length} câu: {workingQuestions.filter(isMcQuestion).length} TN + {workingQuestions.filter(isTfQuestion).length} Đ/S)
+                    Rà Soát Câu Hỏi ({workingQuestions.length} câu: {workingQuestions.filter(isMcQuestion).length} TN + {workingQuestions.filter(isTfQuestion).length} Đ/S{workingQuestions.filter(isSaQuestion).length > 0 ? ` + ${workingQuestions.filter(isSaQuestion).length} TLN` : ""})
                   </h3>
                   {currentExam?.variants && currentExam.variants.length > 0 && (
                     <span className="text-[10px] font-black bg-indigo-100 text-indigo-800 px-2 py-0.5 rounded-full">
@@ -1706,6 +1834,7 @@ export const ExamManagementView: React.FC<ExamManagementViewProps> = ({
                   workingQuestions.map((q, idx) => {
                     const isMc = isMcQuestion(q);
                     const isTf = isTfQuestion(q);
+                    const isSa = isSaQuestion(q);
                     const tfStatements = (q.statements && q.statements.length > 0)
                       ? q.statements
                       : (q.tfItems?.map((it: any) => ({
@@ -1722,7 +1851,11 @@ export const ExamManagementView: React.FC<ExamManagementViewProps> = ({
                         <div className="flex items-start justify-between gap-2">
                           <div className="flex items-center gap-2">
                             <span className="font-black text-slate-800">Câu {idx + 1}:</span>
-                            {isMc ? (
+                            {isSa ? (
+                              <span className="px-2 py-0.5 rounded text-[10px] font-black bg-violet-100 text-violet-800">
+                                Phần III (TLN)
+                              </span>
+                            ) : isMc ? (
                               <span className="px-2 py-0.5 rounded text-[10px] font-black bg-blue-100 text-blue-800">
                                 Phần I (MC)
                               </span>
@@ -1811,6 +1944,14 @@ export const ExamManagementView: React.FC<ExamManagementViewProps> = ({
                                 </div>
                               );
                             })}
+                          </div>
+                        )}
+                        {/* Hiển thị đáp án câu trả lời ngắn Phần III */}
+                        {isSa && (
+                          <div className="pl-1 text-[11px]">
+                            <span className="px-2 py-1 rounded border bg-violet-50 border-violet-200 text-violet-900">
+                              Đáp án: <strong>{q.shortAnswer || "(chưa có đáp án)"}</strong> • 0,25đ
+                            </span>
                           </div>
                         )}
                       </div>
@@ -2405,8 +2546,9 @@ export const ExamManagementView: React.FC<ExamManagementViewProps> = ({
                     <th className="py-2.5 px-3">Họ và Tên</th>
                     <th className="py-2.5 px-3 text-center">Lớp</th>
                     <th className="py-2.5 px-3 text-center">Mã Đề</th>
-                    <th className="py-2.5 px-3 text-center">Phần I (6đ)</th>
-                    <th className="py-2.5 px-3 text-center">Phần II (4đ)</th>
+                    <th className="py-2.5 px-3 text-center">Phần I ({formatPartMax(partMcMax)}đ)</th>
+                    <th className="py-2.5 px-3 text-center">Phần II ({formatPartMax(partTfMax)}đ)</th>
+                    <th className="py-2.5 px-3 text-center">Phần III ({formatPartMax(partSaMax)}đ)</th>
                     <th className="py-2.5 px-3 text-center">Tổng Điểm</th>
                     <th className="py-2.5 px-3 text-center">Vi Phạm</th>
                     <th className="py-2.5 px-3 text-center">Trạng Thái</th>
@@ -2415,7 +2557,7 @@ export const ExamManagementView: React.FC<ExamManagementViewProps> = ({
                 <tbody className="divide-y divide-slate-300/40">
                   {currentExamSubmissions.length === 0 ? (
                     <tr>
-                      <td colSpan={10} className="py-8 text-center text-slate-500 font-medium">
+                      <td colSpan={11} className="py-8 text-center text-slate-500 font-medium">
                         Chưa có dữ liệu bài nộp.
                       </td>
                     </tr>
@@ -2433,6 +2575,7 @@ export const ExamManagementView: React.FC<ExamManagementViewProps> = ({
                           <td className="py-2 px-3 text-center font-mono font-bold">{sub.variantCode || "101"}</td>
                           <td className="py-2 px-3 text-center">{sub.mcScore.toFixed(2)}</td>
                           <td className="py-2 px-3 text-center">{sub.tfScore.toFixed(2)}</td>
+                          <td className="py-2 px-3 text-center">{(sub.saScore ?? 0).toFixed(2)}</td>
                           <td className="py-2 px-3 text-center font-black text-sm text-blue-900">
                             {sub.isDisqualified ? "0.0 đ" : `${sub.totalScore.toFixed(2)} đ`}
                           </td>

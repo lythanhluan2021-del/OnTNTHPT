@@ -13,6 +13,7 @@ import {
   User as UserIcon,
   LogIn,
   LogOut,
+  Trash2,
   ShieldCheck,
   LayoutDashboard,
   GraduationCap,
@@ -26,6 +27,8 @@ import {
 import { soundManager } from "@/lib/audioEffects";
 import { useAuth } from "@/contexts/AuthContext";
 import { useTheme } from "@/contexts/ThemeContext";
+import { FontSizeControl } from "@/components/Layout/FontSizeControl";
+import { DeleteAccountModal } from "@/components/Auth/DeleteAccountModal";
 
 interface HeaderProps {
   activeTab: "practice" | "analytics" | "theory" | "ide" | "web-ide" | "sql-ide";
@@ -56,6 +59,8 @@ export const Header: React.FC<HeaderProps> = ({
   const { theme, toggleTheme } = useTheme();
   const [isSoundOn, setIsSoundOn] = useState(soundManager.isEnabled());
   const [isUserMenuOpen, setIsUserMenuOpen] = useState(false);
+  // N14: mở modal học sinh tự xóa tài khoản của chính mình.
+  const [isDeleteAccountOpen, setIsDeleteAccountOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
 
   const handleToggleSound = () => {
@@ -251,6 +256,9 @@ export const Header: React.FC<HeaderProps> = ({
             </button>
           </div>
 
+          {/* N4: nút chỉnh cỡ chữ A−/A+ toàn app — thanh Header dính trên cùng, HS luôn với tới */}
+          <FontSizeControl />
+
           {/* Nút Thi thử 50p chuẩn Bộ GD&ĐT */}
           {onStartMockExam && (
             <button
@@ -394,11 +402,35 @@ export const Header: React.FC<HeaderProps> = ({
                   <LogOut className="w-3.5 h-3.5" />
                   <span>Đăng Xuất</span>
                 </button>
+
+                {/* N14: Học sinh tự xóa tài khoản của chính mình (không hiện với admin) */}
+                {!isAdmin && (
+                  <button
+                    onClick={() => {
+                      soundManager.playClick();
+                      setIsUserMenuOpen(false);
+                      setIsDeleteAccountOpen(true);
+                    }}
+                    className="w-full flex items-center gap-2 px-2.5 py-2 rounded-neu-sm bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-xs shadow-neu-flat-xs active:shadow-neu-inset transition"
+                  >
+                    <Trash2 className="w-3.5 h-3.5" />
+                    <span>Xóa tài khoản của tôi</span>
+                  </button>
+                )}
               </div>
             )}
           </div>
         </div>
       </div>
+
+      {/* N14: Modal tự xóa tài khoản (chỉ mở khi học sinh bấm nút trên menu) */}
+      {user && (
+        <DeleteAccountModal
+          open={isDeleteAccountOpen}
+          onClose={() => setIsDeleteAccountOpen(false)}
+          user={user}
+        />
+      )}
     </header>
   );
 };

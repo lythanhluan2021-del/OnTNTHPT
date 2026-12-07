@@ -29,6 +29,7 @@ import {
 } from "lucide-react";
 import { soundManager } from "@/lib/audioEffects";
 import { User, StudentProgressSummary, UserRole } from "@/types";
+import { RetentionCleanupCard } from "@/components/Admin/RetentionCleanupCard";
 
 interface UserManagementViewProps {
   users: User[];
@@ -1540,6 +1541,9 @@ export function UserManagementView({
           </div>
         </div>
       )}
+
+      {/* N14: Chính sách lưu trữ + dọn bài làm cũ (admin bấm xác nhận mới xóa) */}
+      <RetentionCleanupCard />
 
       {/* ========================================================================= */}
       {/* MODAL 4: IN PHIẾU TÀI KHOẢN (PRINT ACCOUNT CARDS) */}

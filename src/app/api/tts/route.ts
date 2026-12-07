@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { synthesizeEdgeTTS } from "@/lib/edgeTts";
 import { checkRateLimit } from "@/lib/rateLimit";
+import { requireAuth } from "@/lib/serverAuth";
 import {
   GEMINI_VOICE_GENDERS,
   convertWavToMp3,
@@ -113,6 +114,16 @@ function browserFallbackResponse(message: string) {
 }
 
 export async function POST(req: NextRequest) {
+  // M18: yêu cầu đăng nhập — người lạ không dùng được quota/key của thầy
+  // (trước đây mở hoàn toàn, key máy chủ đứng đầu danh sách thử).
+  const auth = await requireAuth(req);
+  if (!auth.ok) {
+    return NextResponse.json(
+      { success: false, message: auth.message },
+      { status: auth.status }
+    );
+  }
+
   // Chống dùng chùa quota: 30 yêu cầu/phút/IP
   const rl = checkRateLimit(req, TTS_RATE_LIMIT, 60_000);
   if (!rl.allowed) {
@@ -123,6 +134,20 @@ export async function POST(req: NextRequest) {
         retryAfterSeconds: rl.retryAfterSeconds,
       },
       { status: 429, headers: { "Retry-After": String(rl.retryAfterSeconds) } }
+    );
+  }
+
+  // M18: thêm giới hạn theo từng HS (30 yêu cầu/phút/user) — trường dùng
+  // chung một IP NAT thì mỗi em vẫn có hạn mức riêng, không khóa chéo nhau.
+  const userRl = checkRateLimit(req, TTS_RATE_LIMIT, 60_000, `user:${auth.user.id}`);
+  if (!userRl.allowed) {
+    return NextResponse.json(
+      {
+        success: false,
+        message: `Bạn đã gửi quá nhiều yêu cầu đọc đề. Vui lòng đợi ${userRl.retryAfterSeconds} giây rồi thử lại.`,
+        retryAfterSeconds: userRl.retryAfterSeconds,
+      },
+      { status: 429, headers: { "Retry-After": String(userRl.retryAfterSeconds) } }
     );
   }
 

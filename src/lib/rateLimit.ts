@@ -24,9 +24,12 @@ function getClientIp(req: NextRequest): string {
 export function checkRateLimit(
   req: NextRequest,
   limit = 30,
-  windowMs = 60_000
+  windowMs = 60_000,
+  // Khóa phụ (vd `user:<id>`) để giới hạn theo người dùng thay vì chỉ theo
+  // IP — trường dùng chung một IP NAT thì mỗi HS vẫn có hạn mức riêng.
+  keySuffix?: string
 ): { allowed: boolean; retryAfterSeconds: number } {
-  const key = getClientIp(req);
+  const key = keySuffix ? `${getClientIp(req)}:${keySuffix}` : getClientIp(req);
   const now = Date.now();
 
   // Dọn dẹp định kỳ để Map không phình vô hạn (khi vượt 10.000 IP)

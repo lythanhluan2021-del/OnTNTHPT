@@ -22,6 +22,7 @@ import {
 } from "lucide-react";
 import { LatexRenderer } from "@/components/UI/LatexRenderer";
 import { ImageZoomModal } from "@/components/UI/ImageZoomModal";
+import { FontSizeControl } from "@/components/Layout/FontSizeControl";
 
 interface MockExamViewProps {
   exam: MockExam;
@@ -50,6 +51,10 @@ export const MockExamView: React.FC<MockExamViewProps> = ({
   // reset về đủ 50 phút, và đáp án đã làm không bị mất.
   const deadlineStorageKey = `thpt_mock_exam_deadline_${exam.id}`;
   const answersStorageKey = `thpt_mock_exam_answers_${exam.id}`;
+  // M11: số lần rời màn hình cũng phải bền qua lần tải lại trang (deadline +
+  // đáp án đã lưu localStorage từ trước, nhưng tabSwitchCount chỉ ở useState
+  // nên tải lại trang là mất về 0 — HS rời tab rồi F5 sẽ "sạch" biên bản).
+  const tabSwitchStorageKey = `thpt_mock_exam_tabswitches_${exam.id}`;
   const ACTIVE_MOCK_EXAM_KEY = "thpt_mock_exam_active";
 
   const readStoredDeadline = (): { deadline: number; startTime: number } | null => {
@@ -71,6 +76,7 @@ export const MockExamView: React.FC<MockExamViewProps> = ({
     try {
       localStorage.removeItem(deadlineStorageKey);
       localStorage.removeItem(answersStorageKey);
+      localStorage.removeItem(tabSwitchStorageKey);
       localStorage.removeItem(ACTIVE_MOCK_EXAM_KEY);
     } catch {
       // Bỏ qua lỗi ghi storage
@@ -112,7 +118,37 @@ export const MockExamView: React.FC<MockExamViewProps> = ({
     readStoredDeadline()?.deadline ?? Date.now() + exam.durationMinutes * 60 * 1000
   );
   const submittedRef = useRef(false);
-  const [tabSwitchCount, setTabSwitchCount] = useState(0);
+  // M11: khôi phục số lần rời màn hình đã đếm trước khi tải lại trang.
+  const readStoredTabSwitchCount = (): number => {
+    if (typeof window === "undefined" || initialReviewResult) return 0;
+    try {
+      const n = parseInt(localStorage.getItem(tabSwitchStorageKey) || "0", 10);
+      return Number.isFinite(n) && n > 0 ? n : 0;
+    } catch {
+      return 0;
+    }
+  };
+  const [tabSwitchCount, setTabSwitchCount] = useState(readStoredTabSwitchCount);
+  const tabSwitchCountRef = useRef(tabSwitchCount);
+  const lastLeaveAtRef = useRef(0);
+  // Ghi nhận 1 lần rời màn hình: tăng đếm + lưu ngay vào localStorage để tải
+  // lại trang không mất. Chống đếm trùng: khi chuyển tab, `blur` và
+  // `visibilitychange` thường cùng bắn trong vài ms — lần thứ 2 trong 1,5 giây
+  // bị bỏ qua, vẫn tính là 1 lần rời. Chỉ đếm lúc RỜI (không đếm lúc quay lại),
+  // không reset khi chuyển câu, không trừ điểm, không tự nộp bài (tự luyện).
+  const recordLeave = () => {
+    const now = Date.now();
+    if (now - lastLeaveAtRef.current < 1500) return;
+    lastLeaveAtRef.current = now;
+    const next = tabSwitchCountRef.current + 1;
+    tabSwitchCountRef.current = next;
+    setTabSwitchCount(next);
+    try {
+      localStorage.setItem(tabSwitchStorageKey, String(next));
+    } catch {
+      // Bỏ qua lỗi ghi storage
+    }
+  };
   const [showTabWarning, setShowTabWarning] = useState(false);
 
   // --- Hiển thị ảnh trong câu hỏi (giống QuestionCard) ---
@@ -213,26 +249,41 @@ export const MockExamView: React.FC<MockExamViewProps> = ({
     };
   }, [isReviewMode]);
 
-  // Giám sát chuyển tab / rời màn hình thi (Anti-Cheat)
+  // Giám sát chuyển tab / rời màn hình thi (Anti-Cheat, chế độ tự luyện:
+  // chỉ đếm + cảnh báo, KHÔNG trừ điểm, KHÔNG nộp bài, KHÔNG giới hạn).
   useEffect(() => {
     if (isReviewMode) return;
 
     const handleVisibilityChange = () => {
       if (document.hidden) {
-        setTabSwitchCount((prev) => {
-          const next = prev + 1;
-          return next;
-        });
+        recordLeave();
       } else {
         setShowTabWarning(true);
         soundManager.playError();
       }
     };
 
+    // M11: thêm `window.blur` (chỉ desktop) để bắt trường hợp rời cửa sổ
+    // nhưng tab vẫn "visible" — vd Alt+Tab sang ứng dụng khác, bấm sang màn
+    // hình thứ hai — mà `visibilitychange` không bắn. Trên mobile bỏ qua blur
+    // vì mở bàn phím ảo / thanh địa chỉ co giãn cũng gây blur giả (cùng lý do
+    // như StrictExamRunner); mobile chỉ dựa vào `visibilitychange`.
+    const isMobileDevice =
+      /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(
+        navigator.userAgent
+      ) ||
+      (typeof navigator.maxTouchPoints === "number" && navigator.maxTouchPoints > 1);
+    const handleWindowBlur = () => {
+      if (!isMobileDevice) recordLeave();
+    };
+
     document.addEventListener("visibilitychange", handleVisibilityChange);
+    if (!isMobileDevice) window.addEventListener("blur", handleWindowBlur);
     return () => {
       document.removeEventListener("visibilitychange", handleVisibilityChange);
+      if (!isMobileDevice) window.removeEventListener("blur", handleWindowBlur);
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isReviewMode]);
 
   // Xử lý nộp bài
@@ -408,6 +459,8 @@ export const MockExamView: React.FC<MockExamViewProps> = ({
 
           {/* Đồng hồ đếm ngược / Trạng thái nộp bài */}
           <div className="flex items-center gap-2 flex-shrink-0">
+            {/* N4: nút chỉnh cỡ chữ A−/A+ (Header luyện tập không hiện trong lúc thi) */}
+            <FontSizeControl />
             {!isReviewMode ? (
               <div
                 className={`flex items-center gap-1.5 px-3 py-1.5 rounded-neu-sm shadow-neu-inset font-mono font-bold text-xs sm:text-sm transition-all ${

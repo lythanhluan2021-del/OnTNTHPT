@@ -41,6 +41,13 @@ export interface ExamMatrixConfig {
   subjectId?: string;
   mcCountByLevel: ExamMatrixLevelConfig;
   tfCountByLevel: ExamMatrixLevelConfig;
+  /**
+   * Suất câu trả lời ngắn (Phần III) theo 4 mức độ. Không bắt buộc: cấu hình
+   * ma trận đã lưu từ trước không có trường này vẫn chạy (coi như 0 suất SA).
+   * Chỉ nhập > 0 cho môn có Phần III (Vật lí: chuẩn Bộ 6 câu); môn Tin/Anh
+   * không có câu trả lời ngắn trong ngân hàng nên để 0.
+   */
+  saCountByLevel?: ExamMatrixLevelConfig;
   shuffleQuestions: boolean;
   shuffleOptions: boolean;
 }
@@ -68,6 +75,8 @@ export interface ExamDefinition {
   totalQuestions: number;
   mcCount: number;
   tfCount: number;
+  /** Số câu trả lời ngắn (Phần III). Không bắt buộc: đề đã lưu từ trước không có trường này (coi như 0). */
+  saCount?: number;
   questions: MockExamQuestion[]; // Đề gốc (hoặc mã đề chính)
   variants?: ExamVariant[]; // Các mã đề hoán vị (101, 102, 103, 104)
   classRosters?: Record<string, string[]>; // Danh sách thí sinh từng lớp

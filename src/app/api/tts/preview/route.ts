@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { checkRateLimit } from "@/lib/rateLimit";
+import { requireAuth } from "@/lib/serverAuth";
 import {
   convertWavToMp3,
   resolveGeminiKeys,
@@ -28,6 +29,16 @@ const SAMPLE_TEXT =
   "Xin chào! Đây là giọng đọc mẫu của SINO. Chúc em ôn thi thật tốt và đạt kết quả cao trong kỳ thi tốt nghiệp trung học phổ thông.";
 
 export async function POST(req: NextRequest) {
+  // M18: nghe thử cũng dùng key máy chủ nên yêu cầu đăng nhập như /api/tts
+  // (trước đây mở hoàn toàn).
+  const auth = await requireAuth(req);
+  if (!auth.ok) {
+    return NextResponse.json(
+      { success: false, message: auth.message },
+      { status: auth.status }
+    );
+  }
+
   const rl = checkRateLimit(req, TTS_PREVIEW_RATE_LIMIT, 60_000);
   if (!rl.allowed) {
     return NextResponse.json(
@@ -37,6 +48,18 @@ export async function POST(req: NextRequest) {
         retryAfterSeconds: rl.retryAfterSeconds,
       },
       { status: 429, headers: { "Retry-After": String(rl.retryAfterSeconds) } }
+    );
+  }
+
+  const userRl = checkRateLimit(req, TTS_PREVIEW_RATE_LIMIT, 60_000, `user:${auth.user.id}`);
+  if (!userRl.allowed) {
+    return NextResponse.json(
+      {
+        success: false,
+        message: `Bạn đã nghe thử quá nhiều lần. Vui lòng đợi ${userRl.retryAfterSeconds} giây rồi thử lại.`,
+        retryAfterSeconds: userRl.retryAfterSeconds,
+      },
+      { status: 429, headers: { "Retry-After": String(userRl.retryAfterSeconds) } }
     );
   }
 

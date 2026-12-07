@@ -6,6 +6,7 @@ export interface MatrixGenerationResult {
   questions: MockExamQuestion[];
   totalMc: number;
   totalTf: number;
+  totalSa: number;
   warnings: string[];
 }
 
@@ -21,6 +22,7 @@ export function generateExamFromMatrix(
     selectedTopicIds,
     mcCountByLevel,
     tfCountByLevel,
+    saCountByLevel,
     shuffleQuestions = true,
     shuffleOptions = true,
   } = config;
@@ -38,11 +40,16 @@ export function generateExamFromMatrix(
     (q.tfItems && q.tfItems.length > 0) ||
     (q.statements && q.statements.length > 0);
 
-  // Câu trả lời ngắn (short_answer, Phần III) KHÔNG vào đề thi chính thức
-  // tạo từ ma trận: ExamMatrixConfig chưa có suất SA theo mức độ nên chưa
-  // bốc được (đề thi thử theo môn ở generateMockExamForSubject đã có Phần III).
-  // isValidMcQuestion cũng đã chặn (câu trả lời ngắn không có phương án),
-  // đây là lớp lọc rõ ràng.
+  // Câu trả lời ngắn (short_answer, Phần III) bốc theo suất SA của ma trận
+  // (config.saCountByLevel). Không có suất SA trong cấu hình (ma trận cũ đã
+  // lưu, hoặc môn Tin/Anh không có Phần III) thì không bốc câu nào — hành vi
+  // cũ được giữ nguyên. Câu SA chỉ hợp lệ khi có đáp án ngắn rõ ràng.
+  const saPool = pool.filter(
+    (q) =>
+      q.type === "short_answer" &&
+      typeof q.shortAnswer === "string" &&
+      q.shortAnswer.trim() !== ""
+  );
   const mcPool = pool.filter((q) => !isTfQuestion(q) && q.type !== "short_answer");
   const tfPool = pool.filter((q) => isTfQuestion(q));
 
@@ -69,9 +76,11 @@ export function generateExamFromMatrix(
 
   const mcByLevel = groupQuestionsByLevel(mcPool);
   const tfByLevel = groupQuestionsByLevel(tfPool);
+  const saByLevel = groupQuestionsByLevel(saPool);
 
   const selectedMcQuestions: Question[] = [];
   const selectedTfQuestions: Question[] = [];
+  const selectedSaQuestions: Question[] = [];
 
   const levels: DifficultyLevel[] = ["NhanBiet", "ThongHieu", "VanDung", "VanDungCao"];
 
@@ -86,6 +95,13 @@ export function generateExamFromMatrix(
     (tfCountByLevel.ThongHieu || 0) +
     (tfCountByLevel.VanDung || 0) +
     (tfCountByLevel.VanDungCao || 0);
+
+  // Suất SA: cấu hình cũ không có trường này thì = 0 (không bốc câu SA).
+  const totalSaRequested =
+    (saCountByLevel?.NhanBiet || 0) +
+    (saCountByLevel?.ThongHieu || 0) +
+    (saCountByLevel?.VanDung || 0) +
+    (saCountByLevel?.VanDungCao || 0);
 
   // Bốc câu hỏi Trắc nghiệm nhiều lựa chọn (Phần 1) theo từng mức độ
   levels.forEach((lvl) => {
@@ -135,9 +151,52 @@ export function generateExamFromMatrix(
     }
   }
 
+  // Bốc câu trả lời ngắn (Phần III) theo từng mức độ — cùng cơ chế như MC/TF.
+  // Ngân hàng Vật lí hiện chỉ có 6 câu SA (tuần 13: 1 Thông hiểu + 5 Vận dụng)
+  // nên suất SA phải nằm trong topic có câu SA thật; cơ chế bù chỉ lấy từ
+  // mức độ khác, không bao giờ bịa câu hỏi mới.
+  levels.forEach((lvl) => {
+    const needed = saCountByLevel?.[lvl] || 0;
+    if (needed <= 0) return;
+
+    const available = shuffleArray(saByLevel[lvl]);
+    const taken = available.slice(0, needed);
+    selectedSaQuestions.push(...taken);
+  });
+
+  // Cơ chế bù thông minh cho Phần III nếu một mức độ bị thiếu câu
+  if (selectedSaQuestions.length < totalSaRequested) {
+    const pickedIds = new Set(selectedSaQuestions.map((q) => q.id));
+    const remaining = shuffleArray(saPool.filter((q) => !pickedIds.has(q.id)));
+    const needed = totalSaRequested - selectedSaQuestions.length;
+    const backup = remaining.slice(0, needed);
+    selectedSaQuestions.push(...backup);
+    if (backup.length > 0) {
+      warnings.push(
+        `Đã tự động lấy thêm ${backup.length} câu trả lời ngắn từ mức độ khả dụng khác để đảm bảo đủ ${totalSaRequested} câu theo yêu cầu.`
+      );
+    }
+  }
+  if (selectedSaQuestions.length < totalSaRequested) {
+    warnings.push(
+      `Ngân hàng chỉ đủ ${selectedSaQuestions.length}/${totalSaRequested} câu trả lời ngắn — đề thi sẽ thiếu câu Phần III, cần bổ sung ngân hàng.`
+    );
+  }
+
+  // Cảnh báo khi cấu trúc ma trận chưa đủ thang 10 chuẩn Bộ
+  // (MC 0,25đ + TF 1,0đ + SA 0,25đ): vd đề Lí chuẩn 18×0,25 + 4×1,0 + 6×0,25 = 10,0.
+  const maxScore =
+    totalMcRequested * 0.25 + totalTfRequested * 1.0 + totalSaRequested * 0.25;
+  if (totalMcRequested + totalTfRequested + totalSaRequested > 0 && Math.abs(maxScore - 10) > 0.001) {
+    warnings.push(
+      `Cấu trúc ma trận hiện tại tối đa ${maxScore.toFixed(2).replace(".", ",")} điểm (MC ${totalMcRequested}×0,25 + Đ/S ${totalTfRequested}×1,0 + TLN ${totalSaRequested}×0,25), chưa đủ thang 10 chuẩn Bộ — kiểm tra lại số câu mỗi phần.`
+    );
+  }
+
   // Đảo thứ tự câu hỏi nếu bật shuffleQuestions
   const finalMc = shuffleQuestions ? shuffleArray(selectedMcQuestions) : selectedMcQuestions;
   const finalTf = shuffleQuestions ? shuffleArray(selectedTfQuestions) : selectedTfQuestions;
+  const finalSa = shuffleQuestions ? shuffleArray(selectedSaQuestions) : selectedSaQuestions;
 
   // Gán examIndex và xáo trộn các phương án A,B,C,D nếu bật shuffleOptions
   const examQuestions: MockExamQuestion[] = [];
@@ -168,10 +227,22 @@ export function generateExamFromMatrix(
     });
   });
 
+  // Phần III: câu trả lời ngắn không có phương án để đảo, chỉ đảo thứ tự câu.
+  const tfEndIndex = examQuestions.length;
+  finalSa.forEach((q, idx) => {
+    examQuestions.push({
+      ...q,
+      examIndex: tfEndIndex + idx + 1,
+      part: "sa",
+      type: "short_answer",
+    });
+  });
+
   return {
     questions: examQuestions,
     totalMc: finalMc.length,
     totalTf: finalTf.length,
+    totalSa: finalSa.length,
     warnings,
   };
 }
@@ -209,9 +280,8 @@ export function getTopicStatsMatrix(
     const diff = (q.difficulty as DifficultyLevel) || "ThongHieu";
     result[q.topicId].total++;
     const isTf = q.type === "true_false" || (q.tfItems && q.tfItems.length > 0) || (q.statements && q.statements.length > 0);
-    // Câu trả lời ngắn tính riêng vào sa (đề thi chính thức tạo từ ma trận
-    // chưa có suất SA — xem generateExamFromMatrix — nhưng số lượng khả dụng
-    // vẫn cần hiển thị đúng để giáo viên biết).
+    // Câu trả lời ngắn tính riêng vào sa (đề tạo từ ma trận bốc theo suất
+    // saCountByLevel — xem generateExamFromMatrix).
     if (q.type === "short_answer") {
       result[q.topicId].sa[diff] = (result[q.topicId].sa[diff] || 0) + 1;
       return;

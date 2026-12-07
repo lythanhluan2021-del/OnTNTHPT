@@ -48,7 +48,7 @@ import {
   FileUp,
   Download,
 } from "lucide-react";
-import * as XLSX from "xlsx";
+import dynamic from "next/dynamic";
 import { soundManager } from "@/lib/audioEffects";
 import { useAuth } from "@/contexts/AuthContext";
 import {
@@ -69,11 +69,38 @@ import { INITIAL_QUESTIONS, INITIAL_SUBJECTS } from "@/data/sampleBank";
 import { DriveSyncModal } from "@/components/Drive/DriveSyncModal";
 import { DriveStorageSyncModal } from "@/components/Admin/DriveStorageSyncModal";
 import { PrintableReportModal } from "@/components/Admin/PrintableReportModal";
-import { ExamManagementView } from "@/components/Admin/ExamManagementView";
-import { UserManagementView } from "@/components/Admin/UserManagementView";
-import { StudentProgressReportView } from "@/components/Admin/StudentProgressReportView";
 import { StudentProgressItem } from "@/lib/db/googleSheetsSync";
 import { getTopicDisplayName } from "@/lib/topicMap";
+
+// M21 (06/12/2026): tách bundle trang admin — 3 panel nặng chỉ hiện khi admin
+// mở đúng tab nên tải lười bằng next/dynamic (ssr: false vì dùng browser API);
+// 3 modal (DriveSyncModal, DriveStorageSyncModal, PrintableReportModal) được
+// mount thường trực nên dynamic không giảm First Load — giữ import tĩnh.
+// Thư viện xlsx cũng không còn import tĩnh: chỉ nạp khi admin thật sự đọc/ghi
+// file Excel (xem handleProcessExcelFile / handleDownloadSampleExcel).
+function AdminLazyLoading({ label }: { label: string }) {
+  return (
+    <div className="flex min-h-[40vh] items-center justify-center py-16">
+      <div className="animate-pulse text-sm font-semibold text-slate-500">{label}</div>
+    </div>
+  );
+}
+
+const ExamManagementView = dynamic(
+  () => import("@/components/Admin/ExamManagementView").then((m) => m.ExamManagementView),
+  { ssr: false, loading: () => <AdminLazyLoading label="Đang tải Quản lý thi…" /> }
+);
+const UserManagementView = dynamic(
+  () => import("@/components/Admin/UserManagementView").then((m) => m.UserManagementView),
+  { ssr: false, loading: () => <AdminLazyLoading label="Đang tải Quản lý người dùng…" /> }
+);
+const StudentProgressReportView = dynamic(
+  () =>
+    import("@/components/Admin/StudentProgressReportView").then(
+      (m) => m.StudentProgressReportView
+    ),
+  { ssr: false, loading: () => <AdminLazyLoading label="Đang tải Báo cáo tiến trình…" /> }
+);
 
 /** Yêu cầu cấp tài khoản — khớp type trong src/lib/db/accountRequests.ts */
 interface AccountRequestItem {
@@ -857,8 +884,10 @@ export default function AdminDashboardPage() {
     setFormNotification(null);
 
     const reader = new FileReader();
-    reader.onload = (e) => {
+    reader.onload = async (e) => {
       try {
+        // M21: xlsx chỉ nạp khi admin thật sự đọc file Excel (không nằm trong chunk trang admin).
+        const XLSX = await import("xlsx");
         const buffer = e.target?.result as ArrayBuffer;
         const workbook = XLSX.read(buffer, { type: "array" });
         if (!workbook.SheetNames || workbook.SheetNames.length === 0) {
@@ -884,8 +913,10 @@ export default function AdminDashboardPage() {
   };
 
   // Tải về file Excel mẫu
-  const handleDownloadSampleExcel = () => {
+  const handleDownloadSampleExcel = async () => {
     soundManager.playClick();
+    // M21: xlsx chỉ nạp khi admin thật sự tải file mẫu.
+    const XLSX = await import("xlsx");
     const sampleData = [
       ["STT", "Tên", "TK đăng nhập", "Lớp", "Mật khẩu"],
       [1, "Nguyễn Tấn Đạt", "ntdat12a1", "12A1", ""],

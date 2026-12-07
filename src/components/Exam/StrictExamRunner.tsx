@@ -13,6 +13,7 @@ import { soundManager } from "@/lib/audioEffects";
 import { LatexRenderer } from "@/components/UI/LatexRenderer";
 import { ImageZoomModal } from "@/components/UI/ImageZoomModal";
 import { QuestionPalette } from "@/components/Practice/QuestionPalette";
+import { FontSizeControl } from "@/components/Layout/FontSizeControl";
 import {
   Clock,
   ShieldAlert,
@@ -994,6 +995,8 @@ export const StrictExamRunner: React.FC<StrictExamRunnerProps> = ({
           </div>
 
           <div className="flex items-center gap-2 sm:gap-3 flex-shrink-0">
+            {/* N4: nút chỉnh cỡ chữ A−/A+ (Header luyện tập không hiện trong lúc thi nghiêm ngặt) */}
+            <FontSizeControl />
             {/* Cảnh báo số lần chuyển Tab vi phạm */}
             <div
               className={`px-2.5 py-1 rounded-full text-xs font-black flex items-center gap-1.5 border transition ${

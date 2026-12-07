@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useMemo, useRef } from "react";
+import dynamic from "next/dynamic";
 import { Question, StudentAttempt, Subject, Topic, MockExam, ExamResult } from "@/types";
 import { INITIAL_QUESTIONS, INITIAL_SUBJECTS } from "@/data/sampleBank";
 import { Sidebar } from "@/components/Layout/Sidebar";
@@ -34,14 +35,66 @@ import {
 import { useAuth } from "@/contexts/AuthContext";
 import { LoginModal } from "@/components/Auth/LoginModal";
 import { StudentLoginGate } from "@/components/Auth/StudentLoginGate";
-import { PythonIde } from "@/components/PythonIde/PythonIde";
-import { PythonIdeDrawer } from "@/components/PythonIde/PythonIdeDrawer";
-import { HtmlCssIde } from "@/components/HtmlCssIde/HtmlCssIde";
-import { HtmlCssIdeDrawer } from "@/components/HtmlCssIde/HtmlCssIdeDrawer";
-import { SqlIde } from "@/components/SqlStudio/SqlIde";
-import { SqlIdeDrawer } from "@/components/SqlStudio/SqlIdeDrawer";
-import { MockExamView } from "@/components/Exam/MockExamView";
 import { ExamResultModal } from "@/components/Exam/ExamResultModal";
+
+// M21 (06/12/2026): tách bundle — các component nặng chỉ hiện theo điều kiện
+// (IDE, drawer IDE, màn thi) được tải lười bằng next/dynamic, KHÔNG nằm trong
+// chunk trang chủ nữa. Tất cả đều dùng browser API (localStorage/window) nên
+// ssr: false; mỗi cái có fallback "Đang tải…" để không trắng màn hình.
+function LazyLoading({ label }: { label: string }) {
+  return (
+    <div className="flex min-h-[40vh] items-center justify-center py-16">
+      <div className="animate-pulse text-sm font-semibold text-slate-500">{label}</div>
+    </div>
+  );
+}
+
+function LazyExamLoading() {
+  return (
+    <div className="flex min-h-screen items-center justify-center bg-[#e6ecf5]">
+      <div className="animate-pulse text-sm font-semibold text-slate-500">Đang tải bài thi…</div>
+    </div>
+  );
+}
+
+function LazyDrawerLoading({ label }: { label: string }) {
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40">
+      <div className="rounded-lg bg-white px-4 py-3 text-sm font-semibold text-slate-600 shadow-lg">
+        {label}
+      </div>
+    </div>
+  );
+}
+
+const PythonIde = dynamic(
+  () => import("@/components/PythonIde/PythonIde").then((m) => m.PythonIde),
+  { ssr: false, loading: () => <LazyLoading label="Đang tải Python IDE…" /> }
+);
+const PythonIdeDrawer = dynamic(
+  () => import("@/components/PythonIde/PythonIdeDrawer").then((m) => m.PythonIdeDrawer),
+  { ssr: false, loading: () => <LazyDrawerLoading label="Đang tải Python IDE…" /> }
+);
+const HtmlCssIde = dynamic(
+  () => import("@/components/HtmlCssIde/HtmlCssIde").then((m) => m.HtmlCssIde),
+  { ssr: false, loading: () => <LazyLoading label="Đang tải Web IDE…" /> }
+);
+const HtmlCssIdeDrawer = dynamic(
+  () => import("@/components/HtmlCssIde/HtmlCssIdeDrawer").then((m) => m.HtmlCssIdeDrawer),
+  { ssr: false, loading: () => <LazyDrawerLoading label="Đang tải Web IDE…" /> }
+);
+const SqlIde = dynamic(
+  () => import("@/components/SqlStudio/SqlIde").then((m) => m.SqlIde),
+  { ssr: false, loading: () => <LazyLoading label="Đang tải SQL Studio…" /> }
+);
+const SqlIdeDrawer = dynamic(
+  () => import("@/components/SqlStudio/SqlIdeDrawer").then((m) => m.SqlIdeDrawer),
+  { ssr: false, loading: () => <LazyDrawerLoading label="Đang tải SQL Studio…" /> }
+);
+const MockExamView = dynamic(
+  () => import("@/components/Exam/MockExamView").then((m) => m.MockExamView),
+  { ssr: false, loading: () => <LazyExamLoading /> }
+);
 import { QuestionPalette } from "@/components/Practice/QuestionPalette";
 import { WeeklyGoalCard } from "@/components/Practice/WeeklyGoalCard";
 import { StageCompletionModal } from "@/components/Practice/StageCompletionModal";
@@ -56,7 +109,10 @@ import {
   type SyncQueueStatus,
 } from "@/lib/attemptSyncQueue";
 import { ExamDefinition, ExamSubmission } from "@/types/examManagement";
-import { StrictExamRunner } from "@/components/Exam/StrictExamRunner";
+const StrictExamRunner = dynamic(
+  () => import("@/components/Exam/StrictExamRunner").then((m) => m.StrictExamRunner),
+  { ssr: false, loading: () => <LazyExamLoading /> }
+);
 
 export default function AppHome() {
   const { user, isLoggedIn, isAuthLoading, isAdmin } = useAuth();
@@ -273,6 +329,7 @@ export default function AppHome() {
           localStorage.removeItem("thpt_mock_exam_active");
           localStorage.removeItem(`thpt_mock_exam_deadline_${savedExam.id}`);
           localStorage.removeItem(`thpt_mock_exam_answers_${savedExam.id}`);
+          localStorage.removeItem(`thpt_mock_exam_tabswitches_${savedExam.id}`);
         }
       }
     } catch { /* ignore */ }
@@ -320,6 +377,56 @@ export default function AppHome() {
     } catch {
       // Ignored
     }
+
+    // M11: lưu bài thi thử lên máy chủ để giáo viên xem được số lần rời màn
+    // hình (trước đây chỉ lưu localStorage trên máy học sinh nên admin không
+    // bao giờ thấy). Thi thử tự luyện: KHÔNG trừ điểm, KHÔNG đình chỉ —
+    // chỉ ghi nhận số lần rời màn hình vào bài nộp, giống bài thi nghiêm ngặt
+    // (isDisqualified: false, isAutoSubmitted: false). Admin xem ở
+    // ExamManagementView (poll /api/exams/submissions 3 giây/lần, cột
+    // tabSwitchCount). Lưu ý: examId thi thử là id duy nhất theo lần làm
+    // ("exam-<ts>-...") nên bài này chỉ hiện trong danh sách "tất cả bài nộp",
+    // không gắn vào một kỳ thi đã phát hành nào.
+    const submission: ExamSubmission = {
+      id: `sub-mock-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+      examId: result.examId,
+      examTitle: result.examTitle,
+      candidateNumber: user?.id || user?.username || "hs-01",
+      studentId: user?.id || user?.username || "hs-01",
+      studentName: result.studentName,
+      className: result.className || user?.className || "",
+      startTime: result.startTime,
+      submitTime: result.endTime,
+      timeSpentSeconds: result.timeSpentSeconds,
+      tabSwitchCount: result.tabSwitchCount,
+      violations: [],
+      isDisqualified: false,
+      isAutoSubmitted: false,
+      mcScore: result.mcScore,
+      tfScore: result.tfScore,
+      saScore: result.saScore,
+      totalScore: result.totalScore,
+      totalCorrectMc: result.totalCorrectMc,
+      totalCorrectTfStatements: result.totalCorrectTfStatements,
+      totalCorrectSa: result.totalCorrectSa,
+      details: result.details,
+    };
+    try {
+      const raw =
+        localStorage.getItem("thpt_exam_submissions") ||
+        localStorage.getItem("thpt_admin_exam_submissions");
+      const list = raw ? JSON.parse(raw) : [];
+      list.unshift(submission);
+      localStorage.setItem("thpt_exam_submissions", JSON.stringify(list));
+      localStorage.setItem("thpt_admin_exam_submissions", JSON.stringify(list));
+    } catch {
+      // Ignored
+    }
+    fetch("/api/exams/submissions", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(submission),
+    }).catch((err) => console.error("Lỗi gửi bài thi thử lên máy chủ:", err));
   };
 
   const handleReviewExam = () => {
@@ -355,7 +462,7 @@ export default function AppHome() {
   // Nạp lịch sử và dữ liệu đã đồng bộ từ localStorage với cơ chế kiểm soát phiên bản chuẩn KH GD1
   useEffect(() => {
     try {
-      const STRUCTURE_VERSION = "2026_GD1_V15_TIENG_ANH_TUAN_5_6_FULL";
+      const STRUCTURE_VERSION = "2026_GD3_M7_WEEKLYPLAN_REMAP";
       const currentVer = localStorage.getItem("thpt_structure_version");
 
       if (currentVer !== STRUCTURE_VERSION) {

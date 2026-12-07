@@ -1,29 +1,31 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getGoogleAccessToken, ServiceAccountCredentials, getDefaultServiceAccount } from "@/lib/googleAuth";
+import { getGoogleAccessToken, getDefaultServiceAccount } from "@/lib/googleAuth";
 import { scanOnTNTHPTRootFolder } from "@/lib/driveFolderScanner";
+import { requireAdmin } from "@/lib/serverAuth";
+
+// M19: thư mục gốc OnTNTHPT cố định phía máy chủ — KHÔNG nhận folderId
+// từ client (trước đây ai cũng quét được thư mục Drive bất kỳ bằng token SA).
+const ROOT_FOLDER_ID = "19toY6VB5iERD2D9-tirycSjEz_YQbowL";
 
 export async function POST(req: NextRequest) {
   try {
-    const body = await req.json();
-    const folderId = body.folderId || "19toY6VB5iERD2D9-tirycSjEz_YQbowL";
-    let serviceAccount: ServiceAccountCredentials | null = null;
-
-    // 1. Lấy thông tin Service Account từ payload hoặc từ hệ thống (env / file / base64)
-    if (body.serviceAccount) {
-      if (typeof body.serviceAccount === "string") {
-        serviceAccount = JSON.parse(body.serviceAccount);
-      } else {
-        serviceAccount = body.serviceAccount;
-      }
-    } else {
-      serviceAccount = getDefaultServiceAccount();
+    // M19: chỉ admin được quét thư mục Drive (trước đây mở hoàn toàn).
+    const auth = await requireAdmin(req);
+    if (!auth.ok) {
+      return NextResponse.json({ success: false, message: auth.message }, { status: auth.status });
     }
+
+    // M19: KHÔNG nhận folderId / serviceAccount từ body nữa — chỉ dùng
+    // thư mục gốc cố định + Service Account cấu hình phía máy chủ (env /
+    // file / runtime). Các trường client gửi kèm (nếu có) bị bỏ qua.
+    const folderId = ROOT_FOLDER_ID;
+    const serviceAccount = getDefaultServiceAccount();
 
     if (!serviceAccount || !serviceAccount.client_email || !serviceAccount.private_key) {
       return NextResponse.json(
         {
           error:
-            "Vui lòng cung cấp khóa xác thực Google Service Account (file JSON key) hoặc cấu hình biến môi trường GOOGLE_SERVICE_ACCOUNT_KEY!",
+            "Máy chủ chưa cấu hình khóa xác thực Google Service Account (biến môi trường GOOGLE_SERVICE_ACCOUNT_KEY). Vui lòng liên hệ giáo viên quản trị.",
           requiresCredentials: true,
         },
         { status: 400 }

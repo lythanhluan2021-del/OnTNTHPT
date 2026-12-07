@@ -70,6 +70,14 @@ export default function RootLayout({
   return (
     <html lang="vi" suppressHydrationWarning>
       <body className="bg-[#e6ecf5] dark:bg-[#13171e] min-h-screen text-slate-800 dark:text-slate-100 antialiased selection:bg-blue-200">
+        {/* N4: áp dụng cỡ chữ đã lưu (localStorage thpt_font_size_level) ngay khi
+            trang tải, trước khi React hydrate — tránh nháy cỡ chữ mặc định.
+            Logic đồng bộ với src/lib/fontSize.ts (4 mức 87,5 / 100 / 112,5 / 125%). */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var k="thpt_font_size_level";var l=[87.5,100,112.5,125];var i=parseInt(localStorage.getItem(k)||"1",10);if(isNaN(i)||i<0||i>l.length-1)i=1;document.documentElement.style.fontSize=l[i]+"%";}catch(e){}})();`,
+          }}
+        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

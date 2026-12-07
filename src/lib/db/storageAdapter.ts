@@ -751,9 +751,13 @@ export class StorageAdapter {
 
   static async deleteUser(id: string): Promise<boolean> {
     const cleanId = id.trim().toLowerCase();
-    // 1. Ghi nhận xóa vĩnh viễn (Tombstone) ngay lập tức để không bao giờ bị merge lại
-    this.recordDeletedUser(cleanId);
 
+    // N14 — Lấy thông tin user TRƯỚC khi ghi tombstone: getUsers() lọc bỏ
+    // user đã tombstone, nên ghi tombstone trước sẽ làm targetUser luôn
+    // undefined và khối dọn attempts phía dưới không bao giờ chạy (phát
+    // hiện khi test thật ngày 06/12/2026: xóa user xong attempts vẫn còn
+    // nguyên trong file). Tombstone vẫn được ghi ngay sau đó, trước mọi
+    // lần ghi danh sách user, nên user đã xóa không bị merge lại.
     const users = await this.getUsers();
     const targetUser = users.find(
       (u) =>
@@ -761,6 +765,9 @@ export class StorageAdapter {
         u.username.toLowerCase() === cleanId ||
         (u.email && u.email.toLowerCase() === cleanId)
     );
+
+    // 1. Ghi nhận xóa vĩnh viễn (Tombstone) ngay lập tức để không bao giờ bị merge lại
+    this.recordDeletedUser(cleanId);
 
     if (targetUser) {
       this.recordDeletedUser(targetUser.id);
@@ -976,6 +983,44 @@ export class StorageAdapter {
           safeWriteJson(LOCAL_DB_DIR, path.join(LOCAL_DB_DIR, "attempts.json"), updated);
         }
       }
+    });
+  }
+
+  /**
+   * N14 — Xóa các bài làm cũ hơn mốc thời gian cho trước (chính sách lưu trữ:
+   * attempts giữ trong suốt năm học, tối đa 12 tháng kể từ lần làm bài cuối).
+   * CHỈ chạy khi admin bấm xác nhận ở trang quản trị — không có job tự động
+   * nào gọi hàm này. Bài làm không có timestamp được giữ lại (phòng thủ).
+   * Trả về số bài đã xóa + số bài còn lại.
+   */
+  static async deleteAttemptsOlderThan(
+    cutoffMs: number
+  ): Promise<{ deletedCount: number; remainingCount: number }> {
+    return withAttemptsWriteLock(async () => {
+      const attempts = await this.getAttempts();
+      const kept = attempts.filter((a) => !a.timestamp || a.timestamp >= cutoffMs);
+      const deletedCount = attempts.length - kept.length;
+      if (deletedCount === 0) {
+        return { deletedCount: 0, remainingCount: attempts.length };
+      }
+      globalForStorage.ontnAttemptsCache = kept;
+
+      const redis = getRedisClient();
+      if (redis) {
+        try {
+          await redis.set("thpt:attempts", kept);
+        } catch (err) {
+          console.warn("[StorageAdapter] ⚠️ Lỗi lưu attempts sau dọn bài cũ lên Redis:", err);
+        }
+      }
+
+      await syncAttemptsToDriveThrottled(kept, true);
+
+      safeWriteJson(TMP_DB_DIR, path.join(TMP_DB_DIR, "attempts.json"), kept);
+      if (!IS_SERVERLESS) {
+        safeWriteJson(LOCAL_DB_DIR, path.join(LOCAL_DB_DIR, "attempts.json"), kept);
+      }
+      return { deletedCount, remainingCount: kept.length };
     });
   }
 

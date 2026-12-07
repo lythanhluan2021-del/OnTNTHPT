@@ -43,6 +43,16 @@ export function ExamReportPrintModal({
     return "Kém (Liệt)";
   };
 
+  // Điểm tối đa từng phần của kỳ thi (đề Tin 24/4/0 → 6đ/4đ/0đ; đề Lí chuẩn
+  // Bộ 18/4/6 → 4,5đ/4đ/1,5đ). Cột Phần III luôn hiện: môn không có Phần III
+  // (Tin) thì điểm tối đa 0đ và từng bài nộp hiện 0,00 thay vì trống/lỗi.
+  // Tổng điểm hiển thị là sub.totalScore — đã = mc + tf + sa do gradeMockExam
+  // (mockExamGenerator.ts) và StrictExamRunner cộng đủ cả 3 phần khi chấm.
+  const fmtPartMax = (n: number) => String(Math.round(n * 100) / 100).replace(".", ",");
+  const partMcMax = (exam.mcCount ?? 24) * 0.25;
+  const partTfMax = (exam.tfCount ?? 4) * 1.0;
+  const partSaMax = (exam.saCount ?? 0) * 0.25;
+
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-slate-900/60 backdrop-blur-sm animate-in fade-in">
       <div className="w-full max-w-4xl max-h-[92vh] bg-[#e6ecf5] rounded-neu shadow-neu-flat border border-white/80 flex flex-col overflow-hidden">
@@ -167,8 +177,9 @@ export function ExamReportPrintModal({
                     <th className="border border-black p-1.5 text-left pl-2">Họ và Tên Thí Sinh</th>
                     <th className="border border-black p-1.5 w-14">Lớp</th>
                     <th className="border border-black p-1.5 w-16">Mã Đề</th>
-                    <th className="border border-black p-1.5 w-16">Phần I (6đ)</th>
-                    <th className="border border-black p-1.5 w-16">Phần II (4đ)</th>
+                    <th className="border border-black p-1.5 w-16">Phần I ({fmtPartMax(partMcMax)}đ)</th>
+                    <th className="border border-black p-1.5 w-16">Phần II ({fmtPartMax(partTfMax)}đ)</th>
+                    <th className="border border-black p-1.5 w-16">Phần III ({fmtPartMax(partSaMax)}đ)</th>
                     <th className="border border-black p-1.5 w-20">Tổng Điểm</th>
                     <th className="border border-black p-1.5 w-20">Xếp Loại</th>
                     <th className="border border-black p-1.5 w-24">Ghi Chú</th>
@@ -177,7 +188,7 @@ export function ExamReportPrintModal({
                 <tbody>
                   {filteredSubmissions.length === 0 ? (
                     <tr>
-                      <td colSpan={10} className="p-4 italic text-slate-500">
+                      <td colSpan={11} className="p-4 italic text-slate-500">
                         Chưa có bài thi nào được ghi nhận.
                       </td>
                     </tr>
@@ -191,6 +202,7 @@ export function ExamReportPrintModal({
                         <td className="border border-black p-1 font-mono">{sub.variantCode || "101"}</td>
                         <td className="border border-black p-1">{sub.mcScore.toFixed(2)}</td>
                         <td className="border border-black p-1">{sub.tfScore.toFixed(2)}</td>
+                        <td className="border border-black p-1">{(sub.saScore ?? 0).toFixed(2)}</td>
                         <td className="border border-black p-1 font-black text-sm">
                           {sub.isDisqualified ? "0.0 (ĐH)" : sub.totalScore.toFixed(2)}
                         </td>

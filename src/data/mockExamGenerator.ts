@@ -117,7 +117,9 @@ export function checkShortAnswer(expected: string | undefined | null, given: str
   const expNum = Number(exp);
   const gotNum = Number(got);
   if (Number.isFinite(expNum) && Number.isFinite(gotNum)) {
-    return Math.abs(gotNum - expNum) <= 0.01;
+    // +1e-9: tranh sai so so thuc nhi phan (vd |2.68 - 2.67| = 0.010000000000000009
+    // vuot 0.01 neu so thang) — dung sai cho phep van la 0.01 nhu thay da chot.
+    return Math.abs(gotNum - expNum) <= 0.01 + 1e-9;
   }
   return got === exp;
 }

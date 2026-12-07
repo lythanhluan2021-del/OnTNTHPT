@@ -3,6 +3,7 @@ import { generateSocraticGuidance, sanitizeTutorResponse } from "@/lib/socraticE
 import { resolveSocraticKeys, noteSocraticServerKeyQuotaExhausted, isQuotaOrAuthError, getServerGeminiKeys } from "@/lib/geminiTts";
 import { Question } from "@/types";
 import { checkRateLimit } from "@/lib/rateLimit";
+import { requireAuth } from "@/lib/serverAuth";
 
 // Trả lời stream (SSE) có thể chạy tới ~1 phút (tạo câu trả lời dài).
 export const maxDuration = 60;
@@ -417,6 +418,16 @@ const OFFLINE_NOTE =
   "Đang dùng phân tích ngoại tuyến (bộ máy nội bộ theo gợi ý 3 tầng của câu hỏi) vì Gemini hết lượt miễn phí hoặc chưa có key — nạp key miễn phí để dùng phân tích AI.";
 
 export async function POST(req: NextRequest) {
+  // M18: yêu cầu đăng nhập — người lạ không dùng được quota/key của thầy
+  // (trước đây mở hoàn toàn, key máy chủ đứng đầu danh sách thử).
+  const auth = await requireAuth(req);
+  if (!auth.ok) {
+    return NextResponse.json(
+      { error: auth.message },
+      { status: auth.status }
+    );
+  }
+
   // Chống dùng chùa quota: 30 yêu cầu/phút/IP
   const rl = checkRateLimit(req, 30, 60_000);
   if (!rl.allowed) {
@@ -429,12 +440,26 @@ export async function POST(req: NextRequest) {
     );
   }
 
+  // M18: thêm giới hạn theo từng HS (30 yêu cầu/phút/user).
+  const userRl = checkRateLimit(req, 30, 60_000, `user:${auth.user.id}`);
+  if (!userRl.allowed) {
+    return NextResponse.json(
+      {
+        error: `Bạn đã gửi quá nhiều yêu cầu. Vui lòng đợi ${userRl.retryAfterSeconds} giây rồi thử lại.`,
+        retryAfterSeconds: userRl.retryAfterSeconds,
+      },
+      { status: 429, headers: { "Retry-After": String(userRl.retryAfterSeconds) } }
+    );
+  }
+
   try {
     const body = await req.json();
 
     // 1. CHẾ ĐỘ KIỂM TRA KẾT NỐI (TEST CONNECTION)
     if (body.testConnection) {
-      const apiKey = body.customApiKey?.trim() || process.env.GEMINI_API_KEY || "";
+      // M18: chỉ kiểm tra bằng key RIÊNG của HS — không dùng key máy chủ
+      // để test (trước đây không có key riêng thì rơi sang key env của thầy).
+      const apiKey = body.customApiKey?.trim() || "";
       const model = body.model?.trim() || DEFAULT_TEXT_MODEL;
 
       if (!apiKey) {

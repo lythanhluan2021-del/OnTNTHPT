@@ -2615,3 +2615,221 @@ TOPIC_THEORY_MAP["anh-tuan-06-gioi-tu"] = {
     }
   ]
 };
+
+TOPIC_THEORY_MAP["anh-tuan-09-luong-tu-lien-tu"] = {
+  subjectId: "tieng-anh-12",
+  subjectName: "Tiếng Anh 12",
+  topicName: "Bài 9: Lượng từ (another, some...) & Liên từ (Tuần 9)",
+  chapterName: "Chủ đề 3: Dạng bài đục lỗ 2 (Form tờ rơi) (Tuần 9 – 12)",
+  docTitle: "week-15.docx (Lượng từ) + week-14.docx (PART 3 — Đục lỗ tổng hợp) & tiet-7-8.docx (Tổ Tiếng Anh)",
+  objectives: [
+    "Phân biệt được lượng từ đi với danh từ đếm được và danh từ không đếm được (number of / amount of, many / much, few / little...).",
+    "Dùng đúng another / other / others / the other(s) tùy theo sau là danh từ hay đứng một mình.",
+    "Phân biệt giới từ + danh từ/V-ing (due to, despite, besides...) với trạng từ nối + mệnh đề (moreover, therefore, as a result...) và liên từ + mệnh đề (since, though, so that...).",
+    "Vận dụng các điểm trên để làm bài đục lỗ dạng quảng cáo / tờ rơi trong đề thi tốt nghiệp THPT."
+  ],
+  sections: [
+    {
+      id: "quantifiers-countable-uncountable",
+      topicId: "anh-tuan-09-luong-tu-lien-tu",
+      title: "1. Lượng từ với danh từ đếm được và không đếm được",
+      icon: "BookOpen",
+      tag: "Trọng tâm",
+      summary: "Quy tắc vàng: number/many/few đi với danh từ đếm được; amount/much/little đi với danh từ không đếm được. Hệ thống hóa từ 35 câu Lượng từ (week-15.docx) trong tuần 9.",
+      keyTerms: ["a number of", "a great deal of", "a certain amount of", "many / much", "few / a few", "little / a little", "a wide range of", "a large majority of"],
+      content: [
+        {
+          heading: "a number of / a large number of / a vast number of + danh từ đếm được số nhiều",
+          text: "Dùng với danh từ đếm được số nhiều, nghĩa là 'nhiều...'. Ví dụ trong bank: 'a small number of children are educated at home' (Q-ENG-T09-01); 'a large number of passionate and talented individuals' (Q-ENG-T09-17); 'a vast number of benefits' (Q-ENG-T09-19); 'a number of job opportunities' (Q-ENG-T09-16). Lưu ý: 'many' không đứng sau mạo từ 'a(n)' nên không nói 'a many opportunities' (Q-ENG-T09-16)."
+        },
+        {
+          heading: "a great deal of / a certain amount of / a considerable amount of + danh từ không đếm được",
+          text: "Dùng với danh từ không đếm được, nghĩa là 'rất nhiều / một lượng...'. Ví dụ: 'A great deal of effort has gone into making the software reliable' (Q-ENG-T09-05); 'a certain amount of freedom to explore new techniques' (Q-ENG-T09-06); 'a considerable amount of experience' (Q-ENG-T09-20). Bẫy: 'a great deal' thiếu 'of' thì KHÔNG đứng trước danh từ (Q-ENG-T09-06)."
+        },
+        {
+          heading: "many / much — few / a few — little / a little",
+          text: "many + danh từ đếm được số nhiều ('many students are interested', Q-ENG-T09-31); much + danh từ không đếm được. few = rất ít, hầu như không (nghĩa phủ định); a few = một vài, vẫn có (nghĩa khẳng định): 'a (few) are for individuals' — một vài sự kiện dành cho cá nhân (Q-ENG-T09-33). little = hầu như không ('there's little chance of getting bored', Q-ENG-T09-27); a little = một chút, vẫn có. quite a few = khá nhiều ('quite a few entertainment choices', Q-ENG-T09-22); a good many = khá nhiều ('a good many positions', Q-ENG-T09-21)."
+        },
+        {
+          heading: "some / each / both / most / a lot of / no",
+          text: "some + danh từ số nhiều trong câu khẳng định, nghĩa 'một số': 'Some cinemas offer discounts on weekdays!' (Q-ENG-T09-23). each + danh từ số ít, nhấn mạnh từng cái: 'Each experience is unique' (Q-ENG-T09-26). both + danh từ số nhiều khi nói về đúng hai thứ: 'Both indoor and outdoor activities ensure all tastes are covered' (Q-ENG-T09-28). most + danh từ (không có 'of' khi sau đó là danh từ không có 'the'): 'Most events require teams' — còn 'most of' cần 'the/these/those' hoặc tính từ sở hữu sau 'of' (Q-ENG-T09-32). a lot of + cả danh từ đếm được và không đếm được: 'a lot of thrilling competitions' (Q-ENG-T09-29); 'lot of' thiếu 'a' là sai. No + danh từ (phủ định trực tiếp): 'No experience required' — không yêu cầu kinh nghiệm (Q-ENG-T09-51)."
+        },
+        {
+          heading: "a wide variety of / a wide range of / a large majority of / a wealth of / an abundance of",
+          text: "a wide variety of + danh từ (nhiều loại khác nhau): 'mix with a wide variety of people' (Q-ENG-T09-02). a wide range of + danh từ đếm được số nhiều (phạm vi rộng, nhiều loại): 'a wide range of industrial uses' (Q-ENG-T09-04). a large majority of + danh từ đếm được số nhiều (phần lớn): 'A large majority of people approve...' (Q-ENG-T09-03). a (great) wealth of + danh từ trừu tượng (sự phong phú, dồi dào): 'a great wealth of professional development' (Q-ENG-T09-18); 'a wealth of fun and excitement' (Q-ENG-T09-35). an abundance of + danh từ (rất nhiều, dồi dào): 'an abundance of prizes' (Q-ENG-T09-30)."
+        }
+      ]
+    },
+    {
+      id: "another-other-others",
+      topicId: "anh-tuan-09-luong-tu-lien-tu",
+      title: "2. Phân biệt another / other / others / the other(s)",
+      icon: "BookOpen",
+      tag: "Trọng tâm",
+      summary: "another + danh từ số ít; other + danh từ số nhiều/không đếm được; others là đại từ đứng một mình; the other chỉ cái còn lại trong hai cái. Hệ thống hóa từ 9 câu Q-ENG-T09-07 đến Q-ENG-T09-15 và các câu đục lỗ Q-ENG-T09-24, Q-ENG-T09-25, Q-ENG-T09-34.",
+      keyTerms: ["another", "other", "others", "the other", "another one", "other ones"],
+      content: [
+        {
+          heading: "another + danh từ đếm được số ít (một... khác nữa)",
+          text: "'You've met Linda, but I have another sister...' (Q-ENG-T09-07); 'If you need another reason to go out...' (Q-ENG-T09-24); 'you can join another group' (Q-ENG-T09-34). another + số đếm + danh từ số nhiều (thêm ... nữa): 'For another £50 you can buy the model with a touchscreen' (Q-ENG-T09-09)."
+        },
+        {
+          heading: "another làm đại từ (đứng một mình, thay cho another + danh từ số ít)",
+          text: "'Do you want to exchange this book for another...?' — đổi lấy một cuốn sách khác (Q-ENG-T09-08); 'found herself another one' — another one = một người khác nữa (Q-ENG-T09-10)."
+        },
+        {
+          heading: "other + danh từ số nhiều / danh từ không đếm được (những... khác)",
+          text: "'The plan has been opposed by schools and other local organizations' (Q-ENG-T09-11); 'There is no other work available at the moment' (Q-ENG-T09-12). other ones = những cái khác (số nhiều, chưa xác định): 'We don't need those books, we need other ones' (Q-ENG-T09-13)."
+        },
+        {
+          heading: "others — đại từ số nhiều, đứng một mình làm chủ ngữ/tân ngữ",
+          text: "'Some people prefer a vegetarian diet, while others prefer a meat-based diet' (Q-ENG-T09-14); 'Let's ask for others' — xin những tấm bưu thiếp khác (Q-ENG-T09-15); 'Few places offer free entry, but others have student discounts' (Q-ENG-T09-25). Phân biệt: the others = những cái còn lại ĐÃ XÁC ĐỊNH trong một nhóm kín; others = những cái khác nói chung (Q-ENG-T09-25). Lưu ý: trong 51 câu tuần 9, 'the other' / 'the others' chỉ xuất hiện làm phương án nhiễu, không có câu nào lấy chúng làm đáp án đúng."
+        }
+      ]
+    },
+    {
+      id: "conjunctions-connectors",
+      topicId: "anh-tuan-09-luong-tu-lien-tu",
+      title: "3. Liên từ và từ nối trong bài đục lỗ",
+      icon: "AlertTriangle",
+      tag: "Bẫy đề thi",
+      summary: "Ba nhóm cần phân biệt: giới từ + danh từ/V-ing; trạng từ nối + mệnh đề; liên từ + mệnh đề. Hệ thống hóa từ 15 câu week-14.docx PART 3 (Q-ENG-T09-36 đến Q-ENG-T09-50).",
+      keyTerms: ["in addition to", "due to", "despite", "besides + V-ing", "as a result", "therefore", "since", "so that", "though", "otherwise"],
+      content: [
+        {
+          heading: "Giới từ + danh từ / V-ing (không đi với mệnh đề đầy đủ)",
+          text: "in addition to + danh từ (ngoài ra, thêm vào đó): 'In addition to economic struggles, people also face discrimination...' (Q-ENG-T09-36). due to + danh từ (do, bởi vì — chỉ nguyên nhân): 'Due to financial instability, many families struggle...' (Q-ENG-T09-37). apart from + danh từ (ngoài... ra): 'Apart from economic issues, environmental pollution is another alarming concern' (Q-ENG-T09-40). despite + danh từ (mặc dù — chỉ nhượng bộ): 'Despite various efforts to reduce pollution, industrial activities... continue to harm the planet' (Q-ENG-T09-42). besides + V-ing (bên cạnh việc...): 'Besides creating more job opportunities, governments should implement stricter environmental policies' (Q-ENG-T09-43). Đối chiếu: because / although / though đi với MỆNH ĐỀ, không đi trực tiếp với danh từ (Q-ENG-T09-37, Q-ENG-T09-42)."
+        },
+        {
+          heading: "Trạng từ nối + mệnh đề đầy đủ (đứng đầu câu, sau dấu phẩy)",
+          text: "as a result = kết quả là: 'As a result, children from low-income backgrounds often lack educational opportunities' (Q-ENG-T09-38). furthermore = hơn nữa (bổ sung ý cùng chiều): 'Furthermore, unemployment continues to rise...' (Q-ENG-T09-39). therefore = do đó, vì vậy (kết quả suy ra): 'Therefore, we are launching a Green Earth Initiative...' (Q-ENG-T09-46). in addition = thêm vào đó: 'In addition, workshops on recycling... will be held' (Q-ENG-T09-48). otherwise = nếu không thì (hậu quả nếu không hành động): 'Otherwise, future generations will suffer the consequences' (Q-ENG-T09-50). Phân biệt: 'in addition to' là giới từ đi với danh từ (Q-ENG-T09-36), còn 'in addition' là trạng từ nối đứng trước mệnh đề (Q-ENG-T09-48)."
+        },
+        {
+          heading: "Liên từ + mệnh đề",
+          text: "both... and... = cả... và... (nối hai thành phần tương đương): 'threatening both wildlife and human health' (Q-ENG-T09-41). but = nhưng (nối hai ý đối lập): 'social problems are complex but not impossible to overcome' (Q-ENG-T09-44). since = bởi vì (chỉ nguyên nhân, đi với mệnh đề): 'Since climate change and deforestation are threatening our environment, we must take immediate action...' (Q-ENG-T09-45). so that = để mà (mệnh đề chỉ mục đích): 'volunteers will plant trees in urban areas so that we can improve air quality' (Q-ENG-T09-47). though = mặc dù (nhượng bộ, đi với mệnh đề): 'Though some may find conservation efforts challenging, the benefits are undeniable' (Q-ENG-T09-49)."
+        },
+        {
+          heading: "Bẫy: 'All are correct' không phải lúc nào cũng đúng",
+          text: "Ở Q-ENG-T09-43, 'Moreover' và 'Furthermore' là trạng từ nối đứng trước mệnh đề đầy đủ nên KHÔNG đi với V-ing 'creating...' — chỉ 'Besides' đi được với V-ing, vì vậy đáp án 'All are correct' là sai. Khi gặp phương án 'All are correct', phải kiểm tra từng lựa chọn: chỉ cần một lựa chọn sai cấu trúc thì cả phương án này sai."
+        }
+      ]
+    }
+  ]
+};
+
+TOPIC_THEORY_MAP["anh-tuan-10-cum-dong-tu"] = {
+  subjectId: "tieng-anh-12",
+  subjectName: "Tiếng Anh 12",
+  topicName: "Bài 10: Cụm động từ (Phrasal Verbs) (Tuần 10)",
+  chapterName: "Chủ đề 3: Dạng bài đục lỗ 2 (Form tờ rơi) (Tuần 9 – 12)",
+  docTitle: "week-13.docx (Giới từ & Cụm động từ) & tiet-7-8.docx (PRACTICE — Tiết 7, 8) (Tổ Tiếng Anh)",
+  objectives: [
+    "Nhớ 2 cụm động từ duy nhất mà ngân hàng câu hỏi tuần 10 kiểm tra: nhóm 'tuân thủ' (comply with / adhere to / abide by) và 'sign up (for)' (đăng ký tham gia).",
+    "Lưu ý: tuần 10 chỉ có 2 câu nguồn trong ngân hàng (Q-ENG-T10-01, Q-ENG-T10-02) nên mục lý thuyết này chỉ gồm đúng 2 cụm trên — lý thuyết đầy đủ về cụm động từ chờ thầy gửi file nguồn (giáo án Tiết 9–16 / kế hoạch tổ Anh)."
+  ],
+  sections: [
+    {
+      id: "phrasal-verbs-week10",
+      topicId: "anh-tuan-10-cum-dong-tu",
+      title: "1. Hai cụm động từ trong 2 câu nguồn của tuần 10",
+      icon: "BookOpen",
+      tag: "Tối thiểu — 2 câu nguồn",
+      summary: "Tuần 10 chỉ có 2 câu hỏi thật trong ngân hàng nên mục này chỉ hệ thống hóa đúng 2 cụm động từ đó, không mở rộng thêm. Nội dung đầy đủ chờ file nguồn từ thầy.",
+      keyTerms: ["comply with", "adhere to", "abide by", "sign up"],
+      content: [
+        {
+          heading: "comply with = adhere to = abide by (tuân thủ quy tắc)",
+          text: "Cả ba cụm đều có nghĩa 'tuân thủ' và đều đi với danh từ chỉ quy tắc. Câu nguồn: 'The importance of (34) ______ digital safety rules' — đáp án D 'All are correct' vì cả ba phương án complying with / adhering to / abiding by đều đúng (Q-ENG-T10-01, nguồn week-13.docx). Bẫy: đừng chọn chỉ một cụm khi cả ba đều đúng nghĩa — phải đọc hết phương án 'All are correct'."
+        },
+        {
+          heading: "sign up (for sth) — đăng ký tham gia",
+          text: "Cụm cố định 'sign up (for sth)' nghĩa là đăng ký tham gia (khóa học, hoạt động...). Câu nguồn: 'Sign (9) ______ for our Korean cooking course for foreigners today!' — đáp án 'up' (Q-ENG-T10-02, nguồn tiet-7-8.docx). Phân biệt: 'sign in' = đăng nhập; 'sign at' và 'sign on' không tạo cụm có nghĩa 'đăng ký' trong ngữ cảnh này."
+        }
+      ]
+    }
+  ]
+};
+
+TOPIC_THEORY_MAP["anh-tuan-16-on-tap-tong-hop-hk1"] = {
+  subjectId: "tieng-anh-12",
+  subjectName: "Tiếng Anh 12",
+  topicName: "Bài 16: Ôn tập kiến thức tổng hợp HK1 (Revision) (Tuần 16)",
+  chapterName: "Chủ đề 4: Cấu trúc câu & Kỹ năng sắp xếp văn bản (Tuần 13 – 20)",
+  docTitle: "week-16.docx (Exercise 1–7 — Đục lỗ tổng hợp) (Tổ Tiếng Anh)",
+  objectives: [
+    "Ôn lại lượng từ number of / amount of qua 2 câu đục lỗ (điểm đã học ở tuần 9).",
+    "Nắm danh động từ (V-ing) làm chủ ngữ và sau 'start', cùng các cấu trúc động từ + giới từ (enroll on, steal from, remind sb about).",
+    "Thuộc các cụm từ cố định (collocations) mà 36 câu đục lỗ tổng hợp của tuần 16 kiểm tra, theo đúng ngữ cảnh từng bài đọc (du lịch, sức khỏe, mục tiêu, dấu chân số, căng thẳng, kỹ năng đại học)."
+  ],
+  sections: [
+    {
+      id: "revision-quantifiers",
+      topicId: "anh-tuan-16-on-tap-tong-hop-hk1",
+      title: "1. Ôn lượng từ: number of / amount of",
+      icon: "BookOpen",
+      tag: "Ôn tập",
+      summary: "Ôn lại quy tắc tuần 9 qua 2 câu duy nhất của tuần 16 kiểm tra lượng từ: number đi với danh từ đếm được, amount đi với danh từ không đếm được.",
+      keyTerms: ["an increasing number of", "the amount of"],
+      content: [
+        {
+          heading: "an increasing number of + danh từ đếm được số nhiều",
+          text: "'The reason for the rapid development of tourism is an increasing number of foreign visitors coming to Vietnam every year' — 'visitors' đếm được nên dùng 'number', không dùng 'amount' (Q-ENG-T16-02, Exercise 1)."
+        },
+        {
+          heading: "the amount of + danh từ không đếm được",
+          text: "'limiting the amount you eat by 20–30% can extend your life' — thức ăn nói chung không đếm được nên dùng 'amount' (Q-ENG-T16-07, Exercise 2). Đây là 2 câu duy nhất trong 36 câu tuần 16 kiểm tra lượng từ; các điểm lượng từ khác xem lại lý thuyết tuần 9."
+        }
+      ]
+    },
+    {
+      id: "revision-gerund-verb-preposition",
+      topicId: "anh-tuan-16-on-tap-tong-hop-hk1",
+      title: "2. Danh động từ (V-ing) và động từ + giới từ",
+      icon: "BookOpen",
+      tag: "Trọng tâm",
+      summary: "V-ing làm chủ ngữ, V-ing sau 'start', cụm 'the ability to + V', và 3 cấu trúc động từ + giới từ mà các câu đục lỗ tuần 16 kiểm tra.",
+      keyTerms: ["avoiding alcohol is best", "start + V-ing", "the ability to", "enroll on", "steal from", "remind sb about"],
+      content: [
+        {
+          heading: "Danh động từ (V-ing) làm chủ ngữ: V-ing + ... is best",
+          text: "'However, avoiding alcohol is best' — 'avoiding' là danh động từ làm chủ ngữ, nghĩa 'việc tránh rượu là tốt nhất' (Q-ENG-T16-08, Exercise 2). Các phương án 'adopting / agreeing / accepting' đều sai nghĩa trong ngữ cảnh này."
+        },
+        {
+          heading: "start + V-ing (bắt đầu làm việc gì)",
+          text: "'Start following these tips from today to live longer and healthier!' — sau 'start' dùng V-ing 'following' (làm theo các lời khuyên) (Q-ENG-T16-11, Exercise 2)."
+        },
+        {
+          heading: "the ability to + động từ nguyên mẫu (khả năng, năng lực)",
+          text: "'A good skill you can develop is the ability to react calmly in a crisis' — 'ability' chỉ năng lực của con người, có thể rèn luyện được; còn 'likelihood / possibility / probability' chỉ khả năng một sự việc xảy ra, không phải năng lực rèn luyện được (Q-ENG-T16-27, Exercise 6)."
+        },
+        {
+          heading: "Động từ + giới từ: enroll on / steal from / remind sb about",
+          text: "enroll on a course = đăng ký tham gia khóa học: 'Will you join a class or enroll on an online course?' — 'attend' không đi với 'on', 'apply'/'register' đi với 'for' (Q-ENG-T16-16, Exercise 4). steal from sb = ăn cắp của ai: 'Some of them want to steal from you' — 'rob' đi trực tiếp với người bị cướp ('rob you', không dùng 'from') (Q-ENG-T16-23, Exercise 5). remind sb about/of sth = nhắc ai về việc gì: 'Plan ahead and remind yourself about tasks that need to be finished' — 'remember yourself about' sai cấu trúc (Q-ENG-T16-33, Exercise 7)."
+        }
+      ]
+    },
+    {
+      id: "revision-collocations",
+      topicId: "anh-tuan-16-on-tap-tong-hop-hk1",
+      title: "3. Cụm từ cố định (collocations) trong bài đục lỗ tổng hợp",
+      icon: "CheckCircle2",
+      tag: "Trọng tâm",
+      summary: "Các cụm từ cố định mà 36 câu đục lỗ tuần 16 kiểm tra, nhóm theo chủ đề từng bài đọc. Mỗi cụm lấy đúng ngữ cảnh câu hỏi trong bank, kèm mã câu nguồn. 36 câu tuần 16 đều là đục lỗ từ vựng/cụm từ — không có câu riêng về thì, câu bị động hay mệnh đề quan hệ nên lý thuyết chỉ hệ thống hóa đúng những gì 36 câu kiểm tra.",
+      keyTerms: ["personal development goal", "mental and physical health", "in preparation for", "focus on the moment", "building relationships", "share an interest", "bank details"],
+      content: [
+        {
+          heading: "Bài đọc du lịch & sức khỏe (Exercise 1–2)",
+          text: "- 'one of the fastest-growing industries in Vietnam' — du lịch là một ngành (industry), không phải một công ty hay nhà máy cụ thể (Q-ENG-T16-01).\n- 'make a list of the locations' — liệt kê các địa điểm du lịch rồi viết mô tả thu hút khách (Q-ENG-T16-03).\n- 'arrange the activities to create a perfect schedule' — schedule = lịch trình chuyến đi; timetable thường dùng cho tàu xe/lớp học, routine = thói quen hằng ngày (Q-ENG-T16-04).\n- 'if your company succeeds, it will... help to boost Vietnamese tourism' — succeeds = thành công; bankrupts/withdraws/vanishes đều mang nghĩa tiêu cực (Q-ENG-T16-05).\n- 'health experts' — chuyên gia sức khỏe, đối tượng để hỏi bí quyết sống lâu (Q-ENG-T16-06).\n- 'one of the most important aspects of your mental and physical health' — aspect of = khía cạnh của...; cặp cố định 'mental and physical health' = sức khỏe tinh thần và thể chất (Q-ENG-T16-09, Q-ENG-T16-10)."
+        },
+        {
+          heading: "Bài đọc mục tiêu học ngôn ngữ & dấu chân số (Exercise 4–5)",
+          text: "- 'too broad' (quá chung chung) ↔ 'specific short-term goal' (mục tiêu ngắn hạn cụ thể) — mục tiêu phải cụ thể mới biết khi nào đạt được (Q-ENG-T16-14, Q-ENG-T16-15).\n- 'evidence for success' — bằng chứng/dấu hiệu cho thấy đã thành công (như vượt qua bài kiểm tra); 'instead of failure' — failure là trái nghĩa trực tiếp của success (Q-ENG-T16-17, Q-ENG-T16-18).\n- 'send you adverts for things they want you to buy' — adverts = quảng cáo (Q-ENG-T16-19); 'other reasons why...' — cụm cố định 'reasons why' (Q-ENG-T16-20).\n- 'assume you are good – or bad' — assume = cho rằng, suy đoán từ ít thông tin (Q-ENG-T16-21).\n- 'make the same decisions' — make decisions = đưa ra quyết định (Q-ENG-T16-22).\n- 'Bank details, card numbers, passwords... none of them should be written in emails' — bank details = thông tin tài khoản ngân hàng (Q-ENG-T16-24)."
+        },
+        {
+          heading: "Bài đọc môi trường, căng thẳng & kỹ năng đại học (Exercise 3, 6–7)",
+          text: "- 'They produce the oxygen we breathe' — cây cối tạo ra ô-xi qua quang hợp; 'absorb' (hấp thụ) thì ngược nghĩa — cây hấp thụ CO2 chứ không hấp thụ ô-xi để cho ta thở (Q-ENG-T16-12, Exercise 3).\n- 'alarm signals' — tín hiệu báo động não gửi đến cơ thể khi căng thẳng; 'in preparation for immediate action' — cụm giới từ cố định 'in preparation for' (Q-ENG-T16-25, Q-ENG-T16-26).\n- 'alarmed or enraged' — hốt hoảng hoặc giận dữ, trạng thái căng thẳng khiến ta quên thở (Q-ENG-T16-28).\n- 'focus on the moment' — tập trung vào hiện tại, đừng nghĩ về những gì lẽ ra nên làm khác đi (Q-ENG-T16-29).\n- 'overcome your fear' — vượt qua nỗi sợ (Q-ENG-T16-30).\n- 'domestic skills' — kỹ năng việc nhà (nấu ăn, giặt giũ, sửa chữa lặt vặt) (Q-ENG-T16-31); 'have deadlines to complete your essays' — deadlines = hạn chót nộp bài (Q-ENG-T16-32); 'budgeting' — lập ngân sách/quản lý chi tiêu cá nhân (Q-ENG-T16-34).\n- 'building relationships' — xây dựng các mối quan hệ (Q-ENG-T16-35); 'share an interest such as sport or drama' — có chung sở thích (Q-ENG-T16-36)."
+        }
+      ]
+    }
+  ]
+};

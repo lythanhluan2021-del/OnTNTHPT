@@ -2,26 +2,47 @@ import { Question, Subject, Topic } from "../types";
 
 /**
  * Tự động chuẩn hóa đường dẫn Google Sheets
- * Chuyển đổi link chia sẻ / xem thông thường thành link xuất CSV trực tiếp
+ * Chuyển đổi link chia sẻ / xem thông thường thành link xuất CSV trực tiếp.
+ *
+ * CHỐNG SSRF (M17, 06/12/2026): chỉ chấp nhận link Google Sheets thật trên
+ * 2 host `docs.google.com` / `drive.google.com`, bắt buộc https. Mọi URL
+ * khác (kể cả URL nội bộ/metadata như 169.254.169.254, localhost, file://)
+ * trả về null để route từ chối — KHÔNG bao giờ fetch nguyên trạng URL lạ
+ * phía máy chủ như trước đây.
  */
-export function normalizeGoogleSheetUrl(url: string): string {
+const ALLOWED_SHEET_HOSTS = new Set(["docs.google.com", "drive.google.com"]);
+
+export function normalizeGoogleSheetUrl(url: string): string | null {
   const trimmed = url.trim();
+  let parsed: URL;
+  try {
+    parsed = new URL(trimmed);
+  } catch {
+    return null;
+  }
+  if (parsed.protocol !== "https:" || !ALLOWED_SHEET_HOSTS.has(parsed.hostname)) {
+    return null;
+  }
 
   // Trường hợp 1: Link xem/sửa thông thường: https://docs.google.com/spreadsheets/d/<ID>/edit...
-  const match = trimmed.match(/\/spreadsheets\/d\/([a-zA-Z0-9-_]+)/);
-  if (match && !trimmed.includes("/d/e/")) {
+  const match = parsed.pathname.match(/\/spreadsheets\/d\/([a-zA-Z0-9-_]+)/);
+  if (match && !parsed.pathname.includes("/d/e/")) {
     const sheetId = match[1];
-    const gidMatch = trimmed.match(/[#&?]gid=([0-9]+)/);
-    const gid = gidMatch ? `&gid=${gidMatch[1]}` : "";
-    return `https://docs.google.com/spreadsheets/d/${sheetId}/export?format=csv${gid}`;
+    const gid = parsed.searchParams.get("gid") || parsed.hash.match(/gid=([0-9]+)/)?.[1] || "";
+    return `https://docs.google.com/spreadsheets/d/${sheetId}/export?format=csv${gid ? `&gid=${gid}` : ""}`;
   }
 
-  // Trường hợp 2: Link xuất bản HTML: https://docs.google.com/spreadsheets/d/e/.../pubhtml
-  if (trimmed.includes("/pubhtml")) {
-    return trimmed.replace("/pubhtml", "/pub?output=csv");
+  // Trường hợp 2: Link xuất bản: https://docs.google.com/spreadsheets/d/e/<ID>/pubhtml
+  // hoặc /pub?output=csv — chuẩn hóa về /pub?output=csv (giữ gid nếu có).
+  const pubMatch = parsed.pathname.match(/\/spreadsheets\/d\/e\/([a-zA-Z0-9-_]+)\/pub(html)?$/);
+  if (pubMatch) {
+    const gid = parsed.searchParams.get("gid") || "";
+    return `https://docs.google.com/spreadsheets/d/e/${pubMatch[1]}/pub?output=csv${gid ? `&gid=${gid}` : ""}`;
   }
 
-  return trimmed;
+  // Mọi dạng link khác (kể cả link drive.google.com/file/d/... — không phải
+  // Sheets CSV) đều từ chối thay vì fetch nguyên trạng.
+  return null;
 }
 
 /**
