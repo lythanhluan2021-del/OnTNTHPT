@@ -66779,13 +66779,13 @@ export const INITIAL_QUESTIONS: Question[] = [
         "content": "3 → 1 → 2."
       }
     ],
-    "correctAnswer": "A",
+    "correctAnswer": "D",
     "hints": {
       "level1_concept": "Để máy trạm truy cập máy chủ cần nối mạng LAN, tạo thư mục chia sẻ trên máy chủ và cấu hình IP cho máy trạm.",
-      "level2_formula": "Thứ tự trong đáp án chính thức đặt việc tạo thư mục chia sẻ trước khi cấu hình IP cho máy trạm.",
-      "level3_steps": "Theo đáp án của đề, bước nào được làm trước: tạo thư mục chia sẻ hay cấu hình IP?"
+      "level2_formula": "Thư mục chia sẻ phải được tạo sẵn trên máy chủ trước khi máy trạm truy cập; máy trạm kết nối mạng LAN trước rồi mới cấu hình địa chỉ IP.",
+      "level3_steps": "Bước nào phải làm trên máy chủ trước, rồi mới đến việc kết nối và cấu hình máy trạm?"
     },
-    "explanation": "Đáp án chính thức: A.",
+    "explanation": "Đáp án chính thức của Đề 5 là A (1→3→2), nhưng Đề 6 cho cùng câu hỏi này lại chốt B (3→1→2). Đã thống nhất cả hai câu về 3→1→2 (phương án D): thư mục chia sẻ phải được tạo sẵn trên máy chủ trước khi máy trạm truy cập; máy trạm kết nối vào mạng LAN trước rồi mới cấu hình địa chỉ IP.",
     "sourceDocTitle": "Bộ 10 đề thi thử TN THPT 2025 — Đề 5 — Phần I Câu 13"
   },
   {
@@ -67525,7 +67525,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Thư mục chia sẻ phải được tạo trên máy chủ trước khi máy trạm truy cập vào nó.",
       "level3_steps": "Bước nào phải làm trên máy chủ trước, rồi mới đến việc kết nối và cấu hình máy trạm?"
     },
-    "explanation": "Đáp án chính thức: B.",
+    "explanation": "Đáp án chính thức: B (3→1→2). Lưu ý: cùng câu hỏi này ở Đề 5 có đáp án A (1→3→2), mâu thuẫn với Đề 6. Đã thống nhất cả hai câu về 3→1→2: thư mục chia sẻ phải được tạo sẵn trên máy chủ trước khi máy trạm truy cập; máy trạm kết nối vào mạng LAN trước rồi mới cấu hình địa chỉ IP.",
     "sourceDocTitle": "Bộ 10 đề thi thử TN THPT 2025 — Đề 6 — Phần I Câu 3"
   },
   {

@@ -1715,3 +1715,8 @@ Nếu phiên sau thấy `main` lệch remote: `git fetch` + `git log HEAD..origi
 - Quyết định khác: D11 TF-06 nhập với b=Đ, d=Đ (key inline gốc tự mâu thuẫn b=Sai/d=Đúng cho cùng phát biểu start="2" type="A" → "B"; cả 2 lượt + ngữ nghĩa HTML đều cho Đúng). D04 TF-01 đầy đủ 4 ý — ghi chú held cũ nói ý b bị mất là SAI (ý b ở dòng đầu trang 18 PDF). D11 MC-12 đánh lại nhãn A–D (đề gốc in nhầm phương án thứ ba thành "B.").
 - Số liệu: 12A 221→235, Bài 3 390→398, Bài 4 167→170, 11D/12D 177→187, 12F 385→427, 12E 136→140; weeklyPlan tuan-07 221→235, tuan-08-10 557→568, tuan-11 177→187. Tuần 12–20 không đổi (chỉ tiêu theo từng bài; +42 câu 12F +4 câu 12E chờ thầy quyết phân bổ).
 - File: thu-suc/work/thithu2025/d04-import.json, d08-import.json, d11-import.json, d04-d08-d11-import.md (+ file lượt 1/2 và câu hỏi nguyên văn dXX-questions.json, dXX-answers-luot1/2.json).
+
+## 07/12/2026 ~11:40 — Thống nhất key câu LAN mâu thuẫn (Đề 5 Câu 13 vs Đề 6 Câu 3)
+- Vấn đề: cùng câu "phòng máy tính kết nối LAN, 3 bước truy cập máy chủ" — Đề 5 chốt A (1→3→2), Đề 6 chốt B (3→1→2). Đã đối chiếu ảnh render PDF cả hai đề: Đề 6 in các bước 4,5,6 (lỗi đánh số của đề gốc, không phải lỗi bốc tách); Đề 5 in 1,2,3. Bank nhập trung thực cả hai nên HS thấy cùng một câu mà hai đáp án khác nhau.
+- Thầy quyết 11:39 thống nhất cả hai về 3→1→2 (key Đề 6): thư mục chia sẻ chuẩn bị sẵn trên máy chủ trước; máy trạm nối LAN trước rồi mới cấu hình IP. Đề 5 đặt bước tạo thư mục ở giữa không có cơ sở phụ thuộc kỹ thuật.
+- Đã sửa: Q-TIN-TS25-B10-D05-MC-13 key A→D + gợi ý tầng 2/3 viết lại theo lý do thống nhất; Q-TIN-TS25-B10-D06-MC-03 key B giữ nguyên. Cả hai lời giải đều ghi rõ hai đề gốc mâu thuẫn nhau và lý do thống nhất.
