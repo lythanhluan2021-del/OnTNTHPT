@@ -1742,9 +1742,10 @@ export default function AppHome() {
                       activePracticeQuestions[currentQuestionIndex + 1]
                     )}
                     onOpenIde={(codeSnippet, title, defaultInput, targetAnswer, questionNumber) => {
-                      if (codeSnippet) {
-                        setIdeDrawerCode(codeSnippet);
-                      }
+                      // Luôn gán lại code (kể cả undefined): nếu giữ code cũ
+                      // thì câu không có mã nguồn sẽ mở nhầm code của câu
+                      // trước đó (lỗi thầy báo 07/12/2026).
+                      setIdeDrawerCode(codeSnippet);
                       setIdeDrawerTitle(title);
                       setIdeDrawerStdin(defaultInput);
                       setIdeDrawerTargetAnswer(targetAnswer);
@@ -1752,12 +1753,10 @@ export default function AppHome() {
                       setIsIdeDrawerOpen(true);
                     }}
                     onOpenWebIde={(htmlSnippet, cssSnippet, title, targetAnswer, questionNumber) => {
-                      if (htmlSnippet !== undefined) {
-                        setWebIdeDrawerHtml(htmlSnippet);
-                      }
-                      if (cssSnippet !== undefined) {
-                        setWebIdeDrawerCss(cssSnippet);
-                      }
+                      // Luôn gán lại (kể cả undefined) — như onOpenIde: tránh
+                      // mở nhầm mã HTML/CSS của câu trước đó.
+                      setWebIdeDrawerHtml(htmlSnippet);
+                      setWebIdeDrawerCss(cssSnippet);
                       setWebIdeDrawerTitle(title);
                       setWebIdeDrawerTargetAnswer(targetAnswer);
                       setWebIdeDrawerQuestionNumber(questionNumber);

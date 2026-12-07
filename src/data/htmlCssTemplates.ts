@@ -963,85 +963,7 @@ h3 {
 }`,
   },
 
-  "Q-TIN-12F-MC-45": {
-    questionId: "Q-TIN-12F-MC-45",
-    questionNumber: 45,
-    title: "Câu 45: Ý nghĩa viết tắt của CSS (Cascading Style Sheets)",
-    category: "Định kiểu CSS",
-    summary: "CSS viết tắt của Cascading Style Sheets - Tập hợp các bảng kiểu xếp chồng dùng để tạo kiểu dáng giao diện.",
-    targetAnswer: "Đáp án C: Cascading Style Sheets.",
-    expectedResult: "Minh họa sức mạnh thay đổi diện mạo của CSS trên cùng một khung HTML.",
-    html: `<div class="styled-box">
-  <h2>Chào mừng đến với CSS!</h2>
-  <p><strong>Cascading Style Sheets (CSS)</strong> giúp tách biệt hoàn toàn nội dung (HTML) và phong cách trang trí giao diện.</p>
-  <div class="color-palette">
-    <div class="badge primary">Màu chủ đạo: Xanh</div>
-    <div class="badge secondary">Màu bổ trợ: Cam</div>
-  </div>
-</div>`,
-    css: `.styled-box {
-  background: linear-gradient(135deg, #eff6ff, #dbeafe);
-  padding: 24px;
-  border-radius: 12px;
-  border: 2px solid #93c5fd;
-  font-family: 'Segoe UI', sans-serif;
-}
-h2 {
-  color: #1d4ed8;
-  margin-top: 0;
-}
-.badge {
-  display: inline-block;
-  padding: 6px 12px;
-  border-radius: 20px;
-  font-size: 13px;
-  font-weight: 600;
-  margin-right: 8px;
-}
-.primary {
-  background: #2563eb;
-  color: white;
-}
-.secondary {
-  background: #f97316;
-  color: white;
-}`,
-  },
 
-  "Q-TIN-12F-MC-46": {
-    questionId: "Q-TIN-12F-MC-46",
-    questionNumber: 46,
-    title: "Câu 46: Thuộc tính font-size trong CSS",
-    category: "Định kiểu CSS",
-    summary: "Thuộc tính font-size dùng để thiết lập kích thước phông chữ (px, pt, rem, em).",
-    targetAnswer: "Đáp án A: font-size.",
-    expectedResult: "Ba cấp độ kích thước phông chữ hiển thị rõ rệt (14px, 18px, 24px).",
-    html: `<div class="font-demo">
-  <p class="small-text">Dòng chữ nhỏ: font-size: 13px</p>
-  <p class="medium-text">Dòng chữ vừa: font-size: 18px</p>
-  <p class="large-text">Dòng chữ lớn: font-size: 26px</p>
-</div>`,
-    css: `.font-demo {
-  font-family: sans-serif;
-  padding: 16px;
-  background: white;
-}
-.small-text {
-  font-size: 13px;
-  color: #64748b;
-}
-.medium-text {
-  font-size: 18px;
-  color: #0284c7;
-  font-weight: 500;
-}
-.large-text {
-  font-size: 26px;
-  color: #0f172a;
-  font-weight: 700;
-  margin-bottom: 0;
-}`,
-  },
 
   "Q-TIN-12F-MC-69": {
     questionId: "Q-TIN-12F-MC-69",
@@ -1077,32 +999,6 @@ h2 {
 }`,
   },
 
-  "Q-TIN-12F-MC-90": {
-    questionId: "Q-TIN-12F-MC-90",
-    questionNumber: 90,
-    title: "Câu 90: Gom nhóm bộ chọn trong CSS (h1, h2, h3)",
-    category: "Định kiểu CSS",
-    summary: "Khi dùng dấu phẩy giữa các bộ chọn h1, h2, h3, quy tắc viền sẽ được áp dụng cho cả 3 thẻ tiêu đề này.",
-    targetAnswer: "Đáp án A: Cả h1, h2 và h3 đều nhận định dạng viền nét đứt màu đỏ",
-    expectedResult: "Cả 3 tiêu đề đều có viền nét đứt màu đỏ đồng nhất.",
-    html: `<div class="demo">
-  <h1>Tiêu đề H1: Tin học THPT</h1>
-  <h2>Tiêu đề H2: Chuyên đề 12F Thiết kế Web</h2>
-  <h3>Tiêu đề H3: Ngôn ngữ định kiểu CSS</h3>
-</div>`,
-    css: `.demo {
-  font-family: sans-serif;
-  padding: 16px;
-  background: white;
-}
-h1, h2, h3 {
-  border: 2px dashed #ef4444;
-  padding: 8px 12px;
-  margin: 12px 0;
-  border-radius: 6px;
-  color: #1f2937;
-}`,
-  },
 
   "Q-TIN-12F-TF-04": {
     questionId: "Q-TIN-12F-TF-04",

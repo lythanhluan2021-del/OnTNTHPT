@@ -492,6 +492,153 @@ else:
     print(f"=> Học sinh {ten_hs} chưa đủ điều kiện học bổng.")
 `,
   },
+
+  // --- Bổ sung 07/12/2026 (sửa lỗi nút IDE mở nhầm code mẫu) ---
+  // Các câu này có code trong đề nhưng KHÔNG chạy được nguyên văn: dùng
+  // input() mà không có dữ liệu mẫu, tham số chỉ cho bằng chữ, hoặc đề gốc
+  // đánh máy sai tên biến. Entry ghi rõ dữ liệu mẫu / chỗ sửa để HS chạy thử.
+
+  "Q-TIN-TS25-B20-D12-TF-04": {
+    questionId: "Q-TIN-TS25-B20-D12-TF-04",
+    questionNumber: "Đúng/Sai 4",
+    title: "Phần 2 - Câu 4 (Bộ 20 đề — Đề 12): Cộng phần tử mảng 2 chiều theo chỉ số nhập từ bàn phím",
+    category: "Bài toán thực tế",
+    summary: "Nhập i, j rồi lấy a[i][j] và a[i][j] + a[j][i]; chỉ số âm trong Python đếm từ cuối mảng nên cả 4 phát biểu đều Đúng.",
+    defaultInput: "1\n2",
+    targetAnswer: "Cả 4 phát biểu đều Đúng (chỉ số âm đếm từ cuối mảng)",
+    expectedResult: "Với i=1, j=2: b = 6, c = 14.",
+    runnableCode: `# [Phần 2 - Câu 4 (Bộ 20 đề — Đề 12): Cộng phần tử mảng 2 chiều]
+# Đề bài nhập i, j từ bàn phím; dữ liệu mẫu dưới đây là trường hợp kiểm thử
+# đầu tiên trong đề (nhập 1 và 2). Thử đổi thành 0 1 / 1 -1 / -1 -1 để
+# kiểm chứng 3 phát biểu còn lại.
+a = [[1,2,3], [4,5,6], [7,8,9]]
+i = int(input("Nhập i = "))
+j = int(input("Nhập j = "))
+b = a[i][j]
+c = a[i][j] + a[j][i]
+
+print(f"a[{i}][{j}] = {b}  => b = {b}")
+print(f"a[{i}][{j}] + a[{j}][{i}] = {a[i][j]} + {a[j][i]} = {c}  => c = {c}")
+`,
+  },
+
+  "Q-TIN-TS25-B20-D13-TF-04": {
+    questionId: "Q-TIN-TS25-B20-D13-TF-04",
+    questionNumber: "Đúng/Sai 4",
+    title: "Phần 2 - Câu 4 (Bộ 20 đề — Đề 13): Tìm kiếm số k trong danh sách (tìm từ cuối lên)",
+    category: "Bài toán thực tế",
+    summary: "Hàm search() duyệt từ cuối danh sách về đầu nên trả về vị trí xuất hiện CUỐI CÙNG của k; không thấy thì trả về n.",
+    defaultInput: "7",
+    targetAnswer: "Nhập 7 thì i = 5 (Đúng); nhập 6 thì i = 4, không phải 2 (Sai)",
+    expectedResult: "Với k=7: i = 5.",
+    runnableCode: `# [Phần 2 - Câu 4 (Bộ 20 đề — Đề 13): Tìm kiếm số k trong danh sách]
+# Hàm tìm từ cuối danh sách về đầu (vị trí trả về là lần xuất hiện CUỐI).
+# Dữ liệu mẫu: nhập 7 (có trong danh sách). Thử đổi thành 5 / 6 / 8 để
+# kiểm chứng các phát biểu còn lại trong đề.
+def search(a, k):
+  n = len(a)
+  i = n - 1
+  while i >= 0:
+   if a[i] == k:
+     return i
+   else:
+     i = i - 1
+  return n
+
+a = [4,2,6,3,6,7,1]
+k = int(input("Nhập k = "))
+i = search(a, k)
+
+print(f"Danh sách a = {a}")
+print(f"Tìm k = {k}  => i = {i}")
+`,
+  },
+
+  "Q-TIN-TS25-B20-D18-MC-18": {
+    questionId: "Q-TIN-TS25-B20-D18-MC-18",
+    questionNumber: 18,
+    title: "Câu 18 (Bộ 20 đề — Đề 18): Cộng hai số thực rồi đổi sang xâu ký tự",
+    category: "Biểu thức số học",
+    summary: "a + b với a, b là số thực cho ra số thực 8.0; str(8.0) thành xâu '8.0' nên print(c) in ra 8.0.",
+    defaultInput: "3\n5",
+    targetAnswer: "Đáp án C: 8.0",
+    expectedResult: "Với a=3, b=5: in ra 8.0 (dạng xâu).",
+    runnableCode: `# [Câu 18 (Bộ 20 đề — Đề 18): Cộng hai số thực rồi đổi sang xâu]
+# Đề bài chạy với a = 3 và b = 5 (ghi sẵn trong dữ liệu mẫu bên dưới).
+a = float(input("Nhập số a: "))
+b = float(input("Nhập số b: "))
+c = str(a + b)
+print(c)
+print("Kiểu dữ liệu của c là:", type(c))
+`,
+  },
+
+  "Q-TIN-TS26-L1-MC-16": {
+    questionId: "Q-TIN-TS26-L1-MC-16",
+    questionNumber: 16,
+    title: "Câu 16 (Đề chính thức Lần 1): Số nguyên dương nhỏ nhất chia hết cho a hoặc b",
+    category: "Cấu trúc lặp",
+    summary: "Vòng while dừng ngay khi n chia hết cho a HOẶC cho b, nên n là số nhỏ nhất chia hết cho a hoặc b.",
+    defaultInput: "",
+    targetAnswer: "Đáp án A: Nhỏ nhất và chia hết cho a hoặc b",
+    expectedResult: "Với a=4, b=6: n = 4.",
+    runnableCode: `# [Câu 16 (Đề chính thức Lần 1): n nhỏ nhất chia hết cho a hoặc b]
+# Đề bài chỉ cho a, b bằng chữ (hai số nguyên dương khác nhau) nên code
+# dưới đây chạy với ví dụ a = 4, b = 6. Thử đổi a, b thành cặp số khác
+# (vd a = 6, b = 10) để kiểm chứng quy luật.
+a, b = 4, 6
+n = 1
+while n % a != 0 and n % b != 0:
+    n = n + 1
+
+print(f"a = {a}, b = {b}  => n = {n}")
+print("Kiểm tra: n chia hết cho a hay b?", n % a == 0 or n % b == 0)
+`,
+  },
+
+  "Q-TIN-TS26-L2-MC-09": {
+    questionId: "Q-TIN-TS26-L2-MC-09",
+    questionNumber: 9,
+    title: "Câu 9 (Đề chính thức Lần 2): Kiểm tra dãy có phải cấp số cộng không",
+    category: "Danh sách & Xâu",
+    summary: "d = A[1] - A[0] rồi kiểm tra mọi hiệu liên tiếp đều bằng d: t đúng khi A là cấp số cộng.",
+    defaultInput: "",
+    targetAnswer: "Đáp án B: Là một cấp số cộng",
+    expectedResult: "Với A = [2, 4, 6, 8]: t = True.",
+    runnableCode: `# [Câu 9 (Đề chính thức Lần 2): Kiểm tra dãy có phải cấp số cộng]
+# Đề bài chỉ cho A bằng chữ (dãy n số nguyên dương) nên code dưới đây chạy
+# với ví dụ A = [2, 4, 6, 8] (cấp số cộng công sai 2). Thử đổi A thành
+# [2, 4, 7, 8] để thấy t trở thành False.
+A = [2, 4, 6, 8]
+n = len(A)
+d = A[1] - A[0]
+t = True
+for i in range(1, n):
+    t = t and (A[i] - A[i - 1] == d)
+
+print(f"Dãy A = {A}, hiệu đầu d = {d}  => t = {t}")
+`,
+  },
+
+  "Q-TIN-TS25-B10-D10-MC-18": {
+    questionId: "Q-TIN-TS25-B10-D10-MC-18",
+    questionNumber: 18,
+    title: "Câu 18 (Bộ 10 đề — Đề 10): Tính 1² + 2² + 3² bằng vòng lặp",
+    category: "Cấu trúc lặp",
+    summary: "Vòng lặp cộng bình phương 1, 2, 3 vào s: 1 + 4 + 9 = 14.",
+    defaultInput: "",
+    targetAnswer: "Đáp án C: 14",
+    expectedResult: "14",
+    runnableCode: `# [Câu 18 (Bộ 10 đề — Đề 10): Tính 1² + 2² + 3²]
+# LƯU Ý LỖI ĐÁNH MÁY CỦA ĐỀ GỐC: đề in "print(S)" (chữ S hoa) trong cả
+# bản Python lẫn C++, nhưng biến trong chương trình là "s" thường — chạy
+# nguyên văn sẽ báo lỗi NameError. Code dưới đây đã sửa thành print(s).
+s = 0
+for i in range(1, 4):
+    s += i * i
+print(s)
+`,
+  },
 };
 
 export const PYTHON_QUESTION_EXERCISES_LIST = Object.values(PYTHON_QUESTION_EXERCISES);
