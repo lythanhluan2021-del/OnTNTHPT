@@ -205,6 +205,40 @@ export const GMETRIX_CHECKLIST: string[] = [
   "Trong phòng thi không dùng điện thoại hay AI bên ngoài để tra đáp án — đó là gian lận, có thể bị hủy kết quả.",
 ];
 
+// 3 đề tự luyện trong Phòng luyện IIG LMS — phân tích chủ đề từ mẫu 61/275 câu
+// lúc 23:20 ngày 07/12/2026. Đây là ƯỚC LƯỢNG TỪ MẪU, không phải đếm toàn bộ.
+// Không sao chép nguyên văn câu hỏi hay đáp án của BTC.
+export interface PracticeTest { id: string; name: string; short: string; detail: string; }
+export const PRACTICE_TESTS: PracticeTest[] = [
+  { id: "co-so", name: "Đề cấp cơ sở — 96 câu", short: "Nặng prompt 33% + đạo đức 21%. Đi theo Giai đoạn 2–3.", detail: "Tỉ lệ mẫu: prompt 33%, nền tảng 25%, đạo đức 21%, công cụ 17%, kiểm chứng 4%. Luyện prompt và đạo đức trước, giống đề thi thử Sample Test 1." },
+  { id: "round3", name: "Đề Round 3 Form C — 100 câu, tiếng Việt", short: "Nặng học máy kỹ thuật nhất: nền tảng 48% + kiểm chứng 33%.", detail: "Tỉ lệ mẫu: nền tảng học máy 48% (chia train/test, hồi quy tuyến tính vs logistic, quá khớp/thiếu khớp, học có/không giám sát), kiểm chứng 33% (chọn thước đo RMSE, độ chính xác), đạo đức 19%, gần như không có prompt. Đề này khác hẳn 2 đề kia — học phần kỹ thuật ở mục “10 cặp dễ nhầm” bên dưới." },
+  { id: "round2", name: "Đề Round 2 Test 2 — 79 câu", short: "Nặng prompt 37,5% + đạo đức 31%. Đi theo Giai đoạn 2–3.", detail: "Tỉ lệ mẫu: prompt 37,5%, đạo đức 31%, công cụ 12,5%, nền tảng 12,5%, kiểm chứng 6%. Giống đề cấp cơ sở: ưu tiên prompt và đạo đức." },
+];
+export const PRACTICE_TESTS_NOTE = "Tổng mẫu 61/275 câu: nền tảng 30%, prompt 23%, đạo đức 23%, kiểm chứng 15%, công cụ 10%. Đây là ước lượng từ mẫu, không phải đếm toàn bộ 275 câu.";
+
+// 10 cặp khái niệm dễ nhầm — mỗi cặp chỉ 1 dòng giải thích.
+export interface Confusable { pair: string; oneLine: string; }
+export const CONFUSABLES: Confusable[] = [
+  { pair: "Tạo sinh vs dự đoán", oneLine: "Tạo sinh sinh nội dung mới; dự đoán chỉ đoán kết quả từ dữ liệu có sẵn." },
+  { pair: "Hồi quy tuyến tính vs logistic", oneLine: "Tuyến tính đoán số liên tục; logistic phân loại (đúng/sai, có/không)." },
+  { pair: "Học có giám sát vs không giám sát", oneLine: "Có giám sát học từ dữ liệu đã gán nhãn; không giám sát tự tìm nhóm/mẫu." },
+  { pair: "Quá khớp vs thiếu khớp", oneLine: "Quá khớp học thuộc cả nhiễu, kém trên dữ liệu mới; thiếu khớp học chưa đủ, sai cả trên dữ liệu cũ." },
+  { pair: "Ảo giác vs thông tin sai lệch", oneLine: "Ảo giác là AI tự bịa nghe hợp lý; thông tin sai lệch là nội dung sai được lan truyền." },
+  { pair: "Thiên lệch qua biến đại diện", oneLine: "Bỏ giới tính nhưng giữ biến tương quan thì thiên lệch vẫn lọt qua." },
+  { pair: "Persona vs giọng điệu", oneLine: "Persona là vai trò AI đóng; giọng điệu là cách nói (trang trọng, thân thiện)." },
+  { pair: "Zero / one / few-shot", oneLine: "Đếm ví dụ mẫu: 0 = zero-shot, 1 = one-shot, 2+ = few-shot." },
+  { pair: "Chọn thước đo RMSE", oneLine: "RMSE đo sai số dự đoán số; độ chính xác đo tỉ lệ phân loại đúng." },
+  { pair: "Bản quyền AI", oneLine: "AI tạo ra chưa chắc thuộc về em — kiểm tra điều khoản, đừng sao chép tác phẩm có bản quyền." },
+];
+
+// Dạng câu dễ mất điểm — mỗi dạng 1 dòng.
+export const TRAP_FORMS: string[] = [
+  "Chọn 2–3 đáp án: phải chọn đủ số đáp án, thiếu 1 cũng sai.",
+  "Đúng/Sai từng ý: 1 ý sai là mất cả câu — đọc kỹ từng ý một.",
+  "Kéo-thả nối cặp: kiểm tra lại thứ tự trước khi nộp.",
+  "Câu phủ định: gạch chân chữ “không đúng / không phải / không nên” rồi mới chọn.",
+];
+
 export interface WorkshopTopic { id: string; title: string; originalPrompt: string; hint: string; }
 export const WORKSHOP_TOPICS: WorkshopTopic[] = [
   { id: "tiet-kiem-dien", title: "Bản tin tiết kiệm điện", originalPrompt: "Viết bản tin ngắn về tiết kiệm điện.", hint: "Vòng 1: thêm người đọc, cấu trúc, độ dài. Vòng 2: thêm số liệu đã kiểm chứng và kiểm tra kết quả." },

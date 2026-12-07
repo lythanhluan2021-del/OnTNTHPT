@@ -7,7 +7,7 @@ interface Lesson { domain: number; title: string; subtitle: string; short: strin
 interface Topic { id: string; title: string; originalPrompt: string; hint: string; }
 interface WrongItem { q: number; odCode: string; stem: string; correctIndex: number; options: string[]; explanation: string; count: number; }
 interface AttemptRow { id: number; mode: string; score: number; total: number; createdAt: string; }
-interface Strategy { places: { name: string; url: string; role: string; short: string; doThis: string; dont: string }[]; phases: { step: string; title: string; short: string; goal: string; doneWhen: string }[]; domainTips: { domain: number; title: string; tips: string[] }[]; gmetrixChecklist: string[]; sampleGroups: { rank: number; name: string; count: number; pct: number; domains: string; oneLine: string; skills: string; forms: string; trap: string }[]; sampleTestNote: string; drills: { id: string; group: string; title: string; goal: string; steps: string[]; example: string; check: string }[]; }
+interface Strategy { places: { name: string; url: string; role: string; short: string; doThis: string; dont: string }[]; phases: { step: string; title: string; short: string; goal: string; doneWhen: string }[]; domainTips: { domain: number; title: string; tips: string[] }[]; gmetrixChecklist: string[]; sampleGroups: { rank: number; name: string; count: number; pct: number; domains: string; oneLine: string; skills: string; forms: string; trap: string }[]; sampleTestNote: string; drills: { id: string; group: string; title: string; goal: string; steps: string[]; example: string; check: string }[]; practiceTests: { id: string; name: string; short: string; detail: string }[]; practiceTestsNote: string; confusables: { pair: string; oneLine: string }[]; trapForms: string[]; }
 interface Boot { students: Student[]; questions: Q[]; lessons: Lesson[]; workshopTopics: Topic[]; rubric: string[]; strategy: Strategy; driveFolderUrl: string; totalStudents: number; storageOk: boolean; storageError: string; storageBackend: string; }
 interface PlanTask { id: string; title: string; detail: string; cta: string; tab: "tracnghiem" | "baihoc" | "workshop" | "socausai"; mode?: string; lessonDomain?: number; done: boolean; doneLabel: string; }
 interface SmartPlan {
@@ -290,6 +290,40 @@ export default function Home() {
                       </details>
                     </div>
                   ))}
+                </div>
+
+                <div className="card">
+                  <h2>Ôn theo từng đề — chọn đúng luồng</h2>
+                  <p className="muted">3 đề tự luyện trong Phòng luyện IIG LMS, mỗi đề nặng một nhóm khác nhau.</p>
+                  {boot.strategy.practiceTests.map((t) => (
+                    <div key={t.id} style={{ margin: "12px 0" }}>
+                      <h3 style={{ margin: "4px 0" }}>{t.name}</h3>
+                      <p className="shortline" style={{ margin: "2px 0" }}>{t.short}</p>
+                      <details className="more"><summary>Xem tỉ lệ chi tiết</summary>
+                        <p style={{ margin: "6px 0" }}>{t.detail}</p>
+                      </details>
+                    </div>
+                  ))}
+                  <p className="muted">{boot.strategy.practiceTestsNote}</p>
+                </div>
+
+                <div className="card">
+                  <h2>10 cặp dễ nhầm — 1 dòng mỗi cặp</h2>
+                  <ol className="mini-list">
+                    {boot.strategy.confusables.slice(0, 5).map((c) => <li key={c.pair}><strong>{c.pair}:</strong> {c.oneLine}</li>)}
+                  </ol>
+                  <details className="more"><summary>Xem thêm 5 cặp nữa</summary>
+                    <ol className="mini-list" start={6}>
+                      {boot.strategy.confusables.slice(5).map((c) => <li key={c.pair}><strong>{c.pair}:</strong> {c.oneLine}</li>)}
+                    </ol>
+                  </details>
+                </div>
+
+                <div className="card">
+                  <h2>Dạng câu dễ mất điểm</h2>
+                  <ol className="mini-list">
+                    {boot.strategy.trapForms.map((f, i) => <li key={i}>{f}</li>)}
+                  </ol>
                 </div>
 
                 <div className="card">
