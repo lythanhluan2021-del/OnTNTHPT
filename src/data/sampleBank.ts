@@ -72,8 +72,8 @@ export const INITIAL_SUBJECTS: Subject[] = [
         "name": "Chuyên đề 12F: Tạo trang web với HTML & CSS",
         "subjectId": "tin-hoc-12",
         "chapter": "Chủ đề 4: Tạo trang web với HTML & CSS (Tuần 12 – 20)",
-        "totalQuestions": 427,
-        "mcCount": 394,
+        "totalQuestions": 428,
+        "mcCount": 395,
         "tfCount": 33,
         "hasTheory": true
       },
@@ -875,14 +875,14 @@ export const INITIAL_SUBJECTS: Subject[] = [
     ]
   },
   {
-    "id": "cong-nghe-12",
-    "name": "Công nghệ 12",
+    "id": "cncn-12",
+    "name": "Công nghệ công nghiệp 12",
     "icon": "Cpu",
     "topics": [
       {
-        "id": "cn-dang-cap-nhat",
+        "id": "cncn-dang-cap-nhat",
         "name": "Đang cập nhật câu hỏi",
-        "subjectId": "cong-nghe-12",
+        "subjectId": "cncn-12",
         "chapter": "Đang cập nhật",
         "totalQuestions": 0,
         "mcCount": 0,
@@ -73312,6 +73312,46 @@ export const INITIAL_QUESTIONS: Question[] = [
     },
     "explanation": "Đáp án chính thức: A.",
     "sourceDocTitle": "Bộ 20 đề thi thử TN THPT 2025 — Đề 6 — Phần I Câu 18"
+  },
+  {
+    "id": "Q-TIN-TS25-B20-D12-MC-19",
+    "subjectId": "tin-hoc-12",
+    "topicId": "tin-chuyen-de-12f-web",
+    "isExamQuestion": true,
+    "topicName": "Chuyên đề 12F: Tạo trang web với HTML & CSS",
+    "chapterName": "Chủ đề 4: Tạo trang web với HTML & CSS (Tuần 12 – 20)",
+    "difficulty": "VanDung",
+    "content": "Phương án nào dưới đây nêu đúng kết quả hiển thị trên trình duyệt của đoạn lệnh sau?\n<form>\n<p>Chọn câu lạc bộ bạn đang tham gia:</p>\n<input type=\"checkbox\" id=\"clbbongda\" name=\"caulacbo\">\n<label for=\"clbbongda\">CLB Bóng đá</label>\n<input type=\"checkbox\" id=\"clbvovinam\" name=\"caulacbo\">\n<label for=\"clbvovinam\">CLB Vovinam</label>\n<form>",
+    "options": [
+      {
+        "id": "A",
+        "content": "<image>",
+        "imageUrl": "/images/thu-suc-2025/b20-d12-mc19-opt-a.png"
+      },
+      {
+        "id": "B",
+        "content": "<image>",
+        "imageUrl": "/images/thu-suc-2025/b20-d12-mc19-opt-b.png"
+      },
+      {
+        "id": "C",
+        "content": "<image>",
+        "imageUrl": "/images/thu-suc-2025/b20-d12-mc19-opt-c.png"
+      },
+      {
+        "id": "D",
+        "content": "<image>",
+        "imageUrl": "/images/thu-suc-2025/b20-d12-mc19-opt-d.png"
+      }
+    ],
+    "correctAnswer": "A",
+    "hints": {
+      "level1_concept": "Thuộc tính type=\"checkbox\" tạo ô chọn dạng hộp vuông cho phép chọn nhiều mục; nhãn của hai ô đều hiển thị đầy đủ.",
+      "level2_formula": "Checkbox khác radio ở hình dạng ô chọn và ở chỗ cho phép chọn nhiều mục cùng lúc.",
+      "level3_steps": "Hai ô nhập trong đoạn lệnh thuộc loại nào?"
+    },
+    "explanation": "Đáp án chính thức: A.",
+    "sourceDocTitle": "Bộ 20 đề thi thử TN THPT 2025 — Đề 12 — Phần I Câu 19"
   },
   {
     "id": "Q-TIN-TS25-B20-D12-MC-20",

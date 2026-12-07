@@ -17,7 +17,8 @@ import {
   Scale,
   Leaf,
   FlaskConical,
-  Cpu,
+  Factory,
+  Tractor,
   ChevronRight,
   ChevronDown,
   X,
@@ -48,8 +49,8 @@ const SUBJECT_ICONS: { match: string[]; Icon: LucideIcon; color: string; short: 
   { match: ["su", "lich-su"], Icon: Landmark, color: "text-stone-600 dark:text-stone-300", short: "Sử" },
   { match: ["gd", "giao-duc", "cong-dan"], Icon: Scale, color: "text-rose-600 dark:text-rose-300", short: "GD" },
   { match: ["van", "ngu-van"], Icon: BookOpen, color: "text-orange-600 dark:text-orange-300", short: "Văn" },
-  { match: ["cong-nghe"], Icon: Cpu, color: "text-slate-600 dark:text-slate-300", short: "CN" },
-  { match: ["cnnn"], Icon: Cpu, color: "text-slate-600 dark:text-slate-300", short: "CNNN" },
+  { match: ["cncn"], Icon: Factory, color: "text-zinc-600 dark:text-zinc-300", short: "CNCN" },
+  { match: ["cnnn"], Icon: Tractor, color: "text-lime-600 dark:text-lime-300", short: "CNNN" },
   { match: ["ly", "vat-ly"], Icon: Atom, color: "text-cyan-600 dark:text-cyan-300", short: "Lý" },
 ];
 

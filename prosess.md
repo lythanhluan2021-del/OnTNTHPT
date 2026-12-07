@@ -1748,3 +1748,14 @@ Nhóm 5 — lớn, kỹ thuật toàn hệ thống: (18) Chấm điểm phía se
 - Thầy yêu cầu tạo môn trước để xem. Đã thêm vào INITIAL_SUBJECTS: Lịch sử, Địa lí, GDCD, Sinh học, Hóa học, Ngữ văn, Công nghệ, Công nghệ nông nghiệp (CNNN) — mỗi môn 1 topic "Đang cập nhật câu hỏi", 0 câu.
 - Quan trọng: nhờ quy tắc M8 (ẩn topic 0 câu thật khỏi HS), 8 môn này CHỈ admin/giáo viên thấy; HS không thấy cho tới khi nhập câu thật vào topic — lúc đó môn tự hiện lại với HS mà không cần sửa code. Tên ngắn + biểu tượng lấy từ bảng SUBJECT_ICONS trong Sidebar.tsx (Sử, Địa, GD, Sinh, Hoá, Văn, CN, CNNN).
 - Khi thầy gửi đề lên Drive: nhập câu hỏi vào đúng topic của môn đó (đổi tên topic theo cây bài học thật), số câu > 0 là HS thấy môn.
+
+## 07/12/2026 ~12:20 — TS25 đợt 2 (nốt): nhập Q-TIN-TS25-B20-D12-MC-19 (câu cuối chờ hình)
+- Vấn đề: PDF gốc (Bộ 20, Đề 12, trang 61–62) không có ảnh thật cho 4 phương án, chỉ có chữ "[Hình ảnh...]". Phải tự tạo 4 ảnh bằng cách chạy HTML thật rồi chụp màn hình.
+- Cách tạo ảnh: HTML từng phương án (form y nguyên đề bài) → Playwright Chromium 159 (chromium-headless-shell, deviceScaleFactor 2, chụp đúng phần tử <form>, nền trắng, kiểu trình duyệt mặc định). Chromium sẵn có trên máy (/opt/meta-chromium) không chạy được headless (chính sách WebGL + renderer không xuất ảnh) nên đã cài Playwright Chromium riêng (~414 MB trong ~/.cache/ms-playwright). Kiểm chứng bằng mắt cả 4 ảnh: A = 2 checkbox (key A), B = 2 radio, C = 1 checkbox + chữ "CLB Vovinam" (không ô chọn), D = chỉ dòng chữ. Ảnh C chụp lại lần 2 để thêm 1 khoảng trắng giữa hai nhãn cho dễ đọc.
+- Ảnh (bản gốc trong ~/workspace/thu-suc/work/thithu2025/images/): b20-d12-mc19-opt-a.png (13.200 byte, 1368x110), -opt-b.png (13.999 byte, 1368x110), -opt-c.png (13.162 byte, 1368x110), -opt-d.png (6.395 byte, 1368x36).
+- Nhập bank: 4 options đều content "<image>" + imageUrl /images/thu-suc-2025/b20-d12-mc19-opt-X.png; stem/hints/lời giải giữ nguyên văn từ cho-hinh.json (kể cả "<form>" cuối stem — đúng như đề gốc in). Chuyên đề 12F: 427→428 (mc 394→395, tf 33). TS25: 839→840. Không đụng weeklyPlan tuần 12–20.
+- tsc 0 lỗi, npm run build đạt. Commit local sẵn (chưa push): chờ 4 ảnh được tải lên GitHub qua giao diện web (subagent không dùng được trình duyệt live; push-files chỉ nhận file chữ, git push thường không có tài khoản) rồi mới push code + deploy + kiểm chứng live.
+
+## 07/12/2026 ~12:26 — Đổi CN thành CNCN + icon riêng CNCN/CNNN (thầy yêu cầu)
+- Thầy: môn CN sửa thành CNCN (Công nghệ công nghiệp). Đã đổi: subject cong-nghe-12 → cncn-12 "Công nghệ công nghiệp 12", topic cncn-dang-cap-nhat; bảng SUBJECT_ICONS: short "CN" → "CNCN".
+- Thầy: sửa icon CNCN/CNNN cho phù hợp. Đã đổi: CNCN dùng Factory (nhà máy, xám), CNNN dùng Tractor (máy kéo, xanh lá nhạt); bỏ Cpu (trước đây cả hai dùng chung Cpu, trùng nhau và không rõ nghĩa). Sinh vẫn Leaf (xanh ngọc) — khác với Tractor.
