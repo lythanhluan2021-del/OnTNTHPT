@@ -104,7 +104,7 @@ export const Week24AdminPanel: React.FC<{ questions: Question[] }> = ({ question
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h3 className="text-sm font-black uppercase tracking-wider text-slate-800 dark:text-slate-100">
-          Thi thử Tuần 24–25 · 6 đề 2026
+          Thi thử Tuần 24–25 · 2 đề 2026
         </h3>
         <button
           type="button"

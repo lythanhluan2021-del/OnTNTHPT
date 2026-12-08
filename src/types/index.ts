@@ -256,7 +256,7 @@ export interface WeekPlanItem {
   subjectId: string; // 'tin-hoc-12'
   semester: 1 | 2;
   totalTargetQuestions: number; // Tổng số câu hỏi chỉ tiêu của tuần
-  /** Mã các đề thi thật giao cho tuần này (vd Tuần 24–25: 6 đề 2026). Không có = tuần luyện tập thường. */
+  /** Mã các đề thi thật giao cho tuần này (vd Tuần 24–25: 2 đề 2026). Không có = tuần luyện tập thường. */
   paperIds?: string[];
 }
 

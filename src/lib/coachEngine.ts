@@ -607,9 +607,8 @@ export function buildPaperExam(
 }
 
 /**
- * 6 đề Tuần 24–25 theo bảng đăng ký (WEEK24_PAPERS): đếm thật số câu MC/TF
- * trong bank, ghi rõ đề thiếu mấy câu so với đề gốc. Chỉ trả đúng 6 đề đã
- * đăng ký — đề mảnh ngoài bảng không lọt vào đây.
+ * 2 đề Tuần 24–25 theo bảng đăng ký (WEEK24_PAPERS): đếm thật số câu MC/TF
+ * trong bank. Chỉ trả đúng 2 đề đã đăng ký — đề mảnh ngoài bảng không lọt vào đây.
  */
 export function listWeek24Papers(questions: Question[]): CoachPaper[] {
   return WEEK24_PAPERS.map((def: Week24PaperDef) => {

@@ -144,7 +144,7 @@ export default function AppHome() {
 
   // M8 (06/12/2026): cây bài học HS thấy — ẩn môn/chủ đề mẫu hoặc chưa có
   // câu hỏi thật (đếm từ bank); admin/giáo viên vẫn thấy toàn bộ để kiểm tra.
-  // Tuần 24–25: topic có 0 câu lẻ nhưng có 6 đề đăng ký nên vẫn hiện với HS.
+  // Tuần 24–25: topic có 0 câu lẻ nhưng có 2 đề đăng ký nên vẫn hiện với HS.
   const visibleSubjects = useMemo(
     () =>
       isAdmin
@@ -2191,7 +2191,7 @@ export default function AppHome() {
             </div>
           ) : activeTab === "practice" ? (
             selectedTopicId === WEEK24_TOPIC_ID ? (
-              /* Tuần 24–25: màn thi thử 6 đề 2026 thay cho luyện câu lẻ
+              /* Tuần 24–25: màn thi thử 2 đề 2026 thay cho luyện câu lẻ
                  (topic này có 0 câu lẻ — đề đăng ký trong week24Papers). */
               <div className="animate-fade-in">
                 <Week24TopicView

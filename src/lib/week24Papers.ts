@@ -1,17 +1,11 @@
 /**
- * Đăng ký đề thi thử Tuần 24–25 (08/12/2026) — 6 đề năm 2026 có đáp án.
+ * Đăng ký đề thi thử Tuần 24–25 (08/12/2026) — CHỈ 2 đề chính thức 2026.
  *
- * Vấn đề gốc: đề chỉ được gom bằng cách đọc mã trong ID câu hỏi
- * (paperKeyFromId), nên các câu đợt A/B không hiện thành đề trong Thi thử.
- * Bảng này đăng ký tường minh 6 đề thầy đã chọn — tiêu đề, nguồn, số câu
- * chuẩn — để Tuần 24–25 giao đúng 6 đề đó, không phụ thuộc vào việc đọc
- * sourceDocTitle (đã kiểm chứng: có câu ghi sai nguồn, vd câu đầu đề L1
- * ghi "TUẦN 13 - AZOTA.docx").
- *
- * Số câu đã đếm thật từ bank ở HEAD 6430dc0 (đợt C đã live):
- * - L1/L2: đủ 28 (24 MC + 4 TF). - Đà Nẵng: 29 (thiếu 1 TF).
- * - Lâm Đồng: 26 (thiếu 4). - An Giang: 24 (thiếu 6). - Cà Mau: 28 (thiếu 2).
- * Đề thiếu câu vẫn dùng nguyên số câu hiện có, KHÔNG tự thêm câu.
+ * Thầy quyết 08/12 (sau khi xem ảnh màn hình): thi thử phải giống thật —
+ * chỉ dùng đề đủ câu và đáp án đảm bảo chính xác. 4 đề tỉnh 2026 (Đà Nẵng
+ * 29, Lâm Đồng 26, An Giang 24, Cà Mau 28) ĐÃ GỠ khỏi danh sách vì thiếu
+ * 1–6 câu so với đề gốc; chừng nào bổ sung đủ câu với đáp án đã kiểm chứng
+ * mới đưa lại. 2 đề chính thức đủ 28 câu (24 MC + 4 TF), đáp án chính thức.
  */
 
 export const WEEK24_TOPIC_ID = "tin-giai-de-tong-hop";
@@ -45,38 +39,6 @@ export const WEEK24_PAPERS: Week24PaperDef[] = [
     expectedMc: 24,
     expectedTf: 4,
     expectedTotal: 28,
-  },
-  {
-    id: "TS25-2026-DaNang-D01",
-    title: "Đề thi thử 2026 — Đà Nẵng",
-    source: "Sở GD&ĐT Đà Nẵng 2026",
-    expectedMc: 24,
-    expectedTf: 6,
-    expectedTotal: 30,
-  },
-  {
-    id: "TS25-2026-LamDong-D01",
-    title: "Đề thi thử 2026 — Lâm Đồng",
-    source: "Sở GD&ĐT Lâm Đồng 2026",
-    expectedMc: 24,
-    expectedTf: 6,
-    expectedTotal: 30,
-  },
-  {
-    id: "TS25-2026-AnGiang-D01",
-    title: "Đề thi thử 2026 — An Giang",
-    source: "Sở GD&ĐT An Giang 2026",
-    expectedMc: 24,
-    expectedTf: 6,
-    expectedTotal: 30,
-  },
-  {
-    id: "TS25-TH26-Camau-D01",
-    title: "Đề thi thử 2026 — Cà Mau",
-    source: "Thi thử tổng hợp 2026",
-    expectedMc: 24,
-    expectedTf: 6,
-    expectedTotal: 30,
   },
 ];
 

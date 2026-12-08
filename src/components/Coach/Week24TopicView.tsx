@@ -19,7 +19,7 @@ export interface Week24PaperBoard {
 }
 
 /**
- * Màn Tuần 24–25 cho học sinh: 6 đề thi thật 2026, tự chọn thứ tự làm.
+ * Màn Tuần 24–25 cho học sinh: 2 đề thi thật 2026 (chỉ đề chính thức đủ câu), tự chọn thứ tự làm.
  * Chữ giữ ngắn theo quy tắc thầy dặn — chi tiết dài giấu sau "Xem thêm".
  */
 export const Week24TopicView: React.FC<{
@@ -51,13 +51,13 @@ export const Week24TopicView: React.FC<{
   const doneCount = papers.filter((p) => statusByPaper[p.id]?.attempted).length;
 
   return (
-    <div className="space-y-3">
+    <div className="space-y-3 pb-40">
       <div className="rounded-2xl border border-violet-200 bg-violet-50/70 p-4 dark:border-violet-400/30 dark:bg-violet-950/20">
         <h3 className="text-sm font-extrabold text-slate-800 dark:text-slate-100">
-          Thi thử Tuần 24–25 · 6 đề 2026
+          Thi thử Tuần 24–25 · 2 đề 2026
         </h3>
         <p className="mt-1 text-xs text-slate-600 dark:text-slate-300">
-          Mỗi đề 50 phút, làm 1 lần duy nhất. Đã xong {doneCount}/6 đề.
+          Mỗi đề 50 phút, làm 1 lần duy nhất. Đã xong {doneCount}/2 đề.
         </p>
         <button
           type="button"

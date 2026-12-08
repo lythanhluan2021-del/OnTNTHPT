@@ -202,15 +202,11 @@ export const WEEKLY_PLAN: WeekPlanItem[] = [
     topicIds: ["tin-giai-de-tong-hop"],
     subjectId: "tin-hoc-12",
     semester: 2,
-    // 6 đề 2026 (2 chính thức 28 câu + Đà Nẵng 29 + Lâm Đồng 26 + An Giang 24 + Cà Mau 28 = 163 câu).
-    totalTargetQuestions: 163,
+    // 2 đề chính thức 2026 (28 câu mỗi đề = 56 câu). 4 đề tỉnh đã gỡ 08/12 vì thiếu câu so với đề gốc.
+    totalTargetQuestions: 56,
     paperIds: [
       "TS26-L1",
       "TS26-L2",
-      "TS25-2026-DaNang-D01",
-      "TS25-2026-LamDong-D01",
-      "TS25-2026-AnGiang-D01",
-      "TS25-TH26-Camau-D01",
     ],
   },
   {
