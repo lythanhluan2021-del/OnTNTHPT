@@ -28,12 +28,21 @@ export const INITIAL_SUBJECTS: Subject[] = [
         "hasTheory": false
       },
       {
+        "id": "tin-11-cd7-chinh-sua-anh-video",
+        "name": "Tin 11 – Chủ đề 7: Phần mềm chỉnh sửa ảnh và làm video",
+        "subjectId": "tin-hoc-12",
+        "chapter": "Ôn tập lớp 10/11",
+        "totalQuestions": 2,
+        "mcCount": 0,
+        "tfCount": 2
+      },
+      {
         "id": "tin-ai-tri-tue-nhan-tao",
         "name": "Chuyên đề 12A: Giới thiệu Trí tuệ Nhân tạo",
         "subjectId": "tin-hoc-12",
         "chapter": "Chủ đề 1: Giới thiệu Trí tuệ nhân tạo (Tuần 7)",
-        "totalQuestions": 349,
-        "mcCount": 276,
+        "totalQuestions": 350,
+        "mcCount": 277,
         "tfCount": 73,
         "hasTheory": true
       },
@@ -72,9 +81,9 @@ export const INITIAL_SUBJECTS: Subject[] = [
         "name": "Chuyên đề 12F: Tạo trang web với HTML & CSS",
         "subjectId": "tin-hoc-12",
         "chapter": "Chủ đề 4: Tạo trang web với HTML & CSS (Tuần 12 – 20)",
-        "totalQuestions": 650,
+        "totalQuestions": 649,
         "mcCount": 603,
-        "tfCount": 47,
+        "tfCount": 46,
         "hasTheory": true
       },
       {
@@ -82,9 +91,9 @@ export const INITIAL_SUBJECTS: Subject[] = [
         "name": "Chuyên đề 12E: Thực hành phần mềm tạo trang web",
         "subjectId": "tin-hoc-12",
         "chapter": "Chủ đề 4: Thực hành phần mềm tạo trang web (Tuần 12 – 20)",
-        "totalQuestions": 52,
-        "mcCount": 36,
-        "tfCount": 16,
+        "totalQuestions": 50,
+        "mcCount": 35,
+        "tfCount": 15,
         "hasTheory": true
       },
       {
@@ -7106,9 +7115,9 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-12F-TF-01",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-chuyen-de-12f-web",
-    "topicName": "Chuyên đề 12F: Tạo trang web với HTML & CSS",
-    "chapterName": "Chủ đề 4: Tạo trang web với HTML & CSS (Tuần 12 – 20)",
+    "topicId": "tin-11-cd7-chinh-sua-anh-video",
+    "topicName": "Tin 11 – Chủ đề 7: Phần mềm chỉnh sửa ảnh và làm video",
+    "chapterName": "Ôn tập lớp 10/11",
     "difficulty": "VanDung",
     "type": "true_false",
     "content": "Bạn Lan cần chỉnh sửa một bức ảnh gia đình được chụp trong chuyến du lịch. Trong bức ảnh đó gia đình Lan đứng phía trước và có một vườn hoa ở phía sau. Bạn Lan muốn tăng sáng và điều chỉnh màu sắc cho bức ảnh. Sau đây là một số ý kiến của các bạn trong lớp để giúp Lan chỉnh sửa ảnh:",
@@ -97640,10 +97649,10 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-TS25-2025a-Sonla-D01-MC-18",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-chuyen-de-12e-web",
+    "topicId": "tin-ai-tri-tue-nhan-tao",
     "isExamQuestion": true,
-    "topicName": "Chuyên đề 12E: Thực hành phần mềm tạo trang web",
-    "chapterName": "Chủ đề 4: Thực hành phần mềm tạo trang web (Tuần 12 – 20)",
+    "topicName": "Chuyên đề 12A: Giới thiệu Trí tuệ Nhân tạo",
+    "chapterName": "Chủ đề 1: Giới thiệu Trí tuệ nhân tạo (Tuần 7)",
     "difficulty": "VanDung",
     "content": "Phần mềm máy tính nào của Google đã đánh bại nhà vô địch cờ vây Lee Sedol vào năm 2016?",
     "options": [
@@ -100312,10 +100321,10 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-TS25-2025a-Bacgiang-D01-TF-03",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-chuyen-de-12e-web",
+    "topicId": "tin-11-cd7-chinh-sua-anh-video",
     "isExamQuestion": true,
-    "topicName": "Chuyên đề 12E: Thực hành phần mềm tạo trang web",
-    "chapterName": "Chủ đề 4: Thực hành phần mềm tạo trang web (Tuần 12 – 20)",
+    "topicName": "Tin 11 – Chủ đề 7: Phần mềm chỉnh sửa ảnh và làm video",
+    "chapterName": "Ôn tập lớp 10/11",
     "difficulty": "ThongHieu",
     "type": "true_false",
     "content": "Câu 27. Bạn Nam sử dụng phần mềm chỉnh sửa ảnh để tạo một bức ảnh chân dung. An thêm một hiệu ứng ánh sáng để làm cho bức ảnh trở nên rõ ràng và đẹp hơn. Sau đó, thêm một lớp văn bản để ghi chú về người trong bức ảnh. Ngoài ra, Nan muốn áp dụng một hiệu ứng màu sắc chỉ cho phần của bức ảnh mà không ảnh hưởng đến lớp văn bản. Nhận xét của Mạnh về sản phẩm chỉnh sửa ảnh của bạn Nam như sau:",
