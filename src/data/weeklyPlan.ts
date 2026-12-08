@@ -189,7 +189,7 @@ export const WEEKLY_PLAN: WeekPlanItem[] = [
     topicIds: ["tin-bai-22-thiet-bi-so", "tin-bai-23-28-tao-trang-web"],
     subjectId: "tin-hoc-12",
     semester: 2,
-    totalTargetQuestions: 0,
+    totalTargetQuestions: 119,
   },
   {
     id: "tuan-24-25",
