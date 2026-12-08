@@ -98,12 +98,20 @@ export const INITIAL_SUBJECTS: Subject[] = [
         "hasTheory": true
       },
       {
-        "id": "tin-huong-nghiep-ict",
-        "name": "Ôn tập chủ đề 6,7 _ICT (Tin học 12) (Tuần 22 – 23)",
+        "id": "tin-bai-22-thiet-bi-so",
+        "name": "Thực hành kết nối thiết bị số (Bài 22)",
         "subjectId": "tin-hoc-12",
-        "chapter": "Chủ đề 5: Hướng nghiệp với tin học (Tuần 21 – 23)",
-        "totalQuestions": 4,
-        "mcCount": 4
+        "chapter": "Chủ đề 6: Máy tính và xã hội tri thức (Tuần 22 – 23)",
+        "totalQuestions": 0,
+        "mcCount": 0
+      },
+      {
+        "id": "tin-bai-23-28-tao-trang-web",
+        "name": "Thực hành tạo trang web (Bài 23 – 28)",
+        "subjectId": "tin-hoc-12",
+        "chapter": "Chủ đề 7: Ứng dụng tin học (Tuần 22 – 23)",
+        "totalQuestions": 0,
+        "mcCount": 0
       },
       {
         "id": "tin-giai-de-tong-hop",
