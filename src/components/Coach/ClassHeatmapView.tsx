@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { Users, Target, Activity, AlertTriangle, Lightbulb } from "lucide-react";
+import { Users, AlertTriangle, Lightbulb } from "lucide-react";
 import { StudentProgressSummary, AdminDashboardOverview } from "@/types";
 import { buildClassHeatmap, masteryCellClass, masteryLabel } from "@/lib/coachEngine";
 
@@ -75,8 +75,7 @@ export const ClassHeatmapView: React.FC = () => {
         </select>
       </div>
       <p className="mt-1 text-[11px] text-slate-500 dark:text-slate-400">
-        Hàng là học sinh, cột là điểm kiến thức, màu là mức nắm vững. Nhìn một
-        cái là biết tiết sau cần dạy lại phần nào.
+        Hàng là học sinh, cột là điểm kiến thức, màu là mức nắm vững.
       </p>
 
       {loading && (
@@ -131,8 +130,7 @@ export const ClassHeatmapView: React.FC = () => {
             </p>
           ) : topics.length === 0 ? (
             <p className="mt-3 text-xs text-slate-500">
-              Lớp chưa có dữ liệu làm bài ở môn này nên chưa vẽ được bản đồ —
-              cần học sinh làm bài thêm.
+              Lớp chưa có dữ liệu làm bài ở môn này.
             </p>
           ) : (
             <div className="mt-3 overflow-x-auto rounded-xl border border-slate-200/80 dark:border-white/10">
@@ -219,9 +217,8 @@ export const ClassHeatmapView: React.FC = () => {
             {weakestTopicName && heatmap.weakestTopicAccuracy !== null ? (
               <p className="text-xs leading-relaxed text-slate-700 dark:text-slate-200">
                 <strong>{weakestTopicName}: {100 - heatmap.weakestTopicAccuracy}% cả lớp làm sai</strong>{" "}
-                — điểm yếu chung nhất của lớp. Gợi ý mở đầu tiết sau bằng một câu
-                hỏi gợi mở ở phần này trước khi dạy tiếp, rồi cho cả lớp làm lại 5
-                câu ngắn ở phần đó.
+                — điểm yếu chung nhất. Mở đầu tiết sau bằng 1 câu hỏi gợi mở ở
+                phần này, rồi cho cả lớp làm lại 5 câu ngắn.
               </p>
             ) : (
               <p className="text-xs text-slate-500">
@@ -238,18 +235,10 @@ export const ClassHeatmapView: React.FC = () => {
                     .map((s) => s.fullName)
                     .join(", ")}
                   {heatmap.atRiskStudents.length > 6 ? "..." : ""}: quá 5 ngày chưa
-                  học và điểm ước lượng dưới 5,0. Thầy/cô có thể nhắc riêng hoặc
-                  giao phiên luyện ngắn 5 câu cho các em bắt nhịp lại.
+                  học, điểm ước lượng dưới 5,0.
                 </span>
               </p>
             )}
-            <p className="flex items-start gap-1.5 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
-              <Target className="mt-0.5 h-3.5 w-3.5 flex-shrink-0" />
-              <span>
-                Các màn hình quản lý câu hỏi và tiến độ từng em của trang quản trị
-                hiện tại vẫn giữ nguyên — bản mới chỉ thêm bản đồ này.
-              </span>
-            </p>
           </div>
         </>
       )}

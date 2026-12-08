@@ -31,16 +31,14 @@ export const MockPaperPicker: React.FC<{
             Thi thử đúng chuẩn
           </h3>
           <p className="text-[11px] text-slate-500 dark:text-slate-400">
-            Làm nguyên một đề thi thật, có đồng hồ đếm ngược và bảng câu hỏi — như
-            phòng thi thật.
+            Nguyên đề thi thật · đếm ngược · bảng câu hỏi.
           </p>
         </div>
       </div>
 
       {papers.length === 0 ? (
         <p className="rounded-xl border border-slate-200 bg-white/70 p-4 text-xs text-slate-500 dark:border-white/10 dark:bg-white/5">
-          Môn này chưa có đề thi thật trong Thử sức. Em luyện theo kế hoạch hôm
-          nay trước nhé.
+          Môn này chưa có đề thi thật trong Thử sức.
         </p>
       ) : (
         papers.map((paper) => {

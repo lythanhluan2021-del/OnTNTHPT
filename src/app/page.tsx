@@ -2349,7 +2349,7 @@ export default function AppHome() {
       {/* Trạng thái đồng bộ bài làm: hiện khi còn bài chưa gửi được lên máy chủ */}
       {user && syncQueue.pending > 0 && (
         <div
-          className={`fixed left-3 bottom-20 md:bottom-24 z-40 px-3 py-1.5 rounded-full text-[11px] font-bold shadow-lg flex items-center gap-1.5 ${
+          className={`fixed left-3 bottom-28 md:bottom-32 z-40 px-3 py-1.5 rounded-full text-[11px] font-bold shadow-lg flex items-center gap-1.5 ${
             syncQueue.status === "failed"
               ? "bg-rose-100 text-rose-800 border border-rose-300"
               : "bg-amber-100 text-amber-800 border border-amber-300"
@@ -2362,9 +2362,7 @@ export default function AppHome() {
           </span>
           {syncQueue.status === "syncing"
             ? "Đang đồng bộ bài làm…"
-            : syncQueue.status === "failed"
-              ? `Chưa đồng bộ (${syncQueue.pending}) — kiểm tra mạng, hệ thống sẽ tự gửi lại`
-              : `Chưa đồng bộ (${syncQueue.pending}) — sẽ tự gửi lại`}
+            : `Chưa đồng bộ (${syncQueue.pending}) — sẽ tự gửi lại`}
         </div>
       )}
 
