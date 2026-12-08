@@ -23,7 +23,7 @@ import { Question, Subject } from "@/types";
  * Danh sách ẩn đã kiểm chứng ngày 06/12/2026 (đếm thật từ bank, xem prosess.md):
  *  - Toán (toan-12): 3 topic, 0 câu thật → ẩn cả môn.
  *  - Vật lí (vat-ly-12): 35/36 tuần 0 câu thật → chỉ giữ tuần 13 (28 câu).
- *  - Tin: tin-huong-nghiep-ict, tin-giai-de-tong-hop, tin-giai-de-mau (0 câu).
+ *  - Tin: tin-bai-22-thiet-bi-so, tin-bai-23-28-tao-trang-web, tin-giai-de-tong-hop, tin-giai-de-mau (0 câu).
  *  - Anh: 5 topic bổ trợ mẫu (2–4 câu) + 24 tuần chưa có câu thật nào
  *    (T07, T08, T12–T15, T18–T27, T28–T33, T35 — khai 10–40 câu nhưng 0 câu thật).
  *
