@@ -82,9 +82,9 @@ export const INITIAL_SUBJECTS: Subject[] = [
         "name": "Chuyên đề 12E: Thực hành phần mềm tạo trang web",
         "subjectId": "tin-hoc-12",
         "chapter": "Chủ đề 4: Thực hành phần mềm tạo trang web (Tuần 12 – 20)",
-        "totalQuestions": 166,
-        "mcCount": 95,
-        "tfCount": 71,
+        "totalQuestions": 52,
+        "mcCount": 36,
+        "tfCount": 16,
         "hasTheory": true
       },
       {
@@ -102,16 +102,18 @@ export const INITIAL_SUBJECTS: Subject[] = [
         "name": "Thực hành kết nối thiết bị số (Bài 22)",
         "subjectId": "tin-hoc-12",
         "chapter": "Chủ đề 6: Máy tính và xã hội tri thức (Tuần 22 – 23)",
-        "totalQuestions": 0,
-        "mcCount": 0
+        "totalQuestions": 5,
+        "mcCount": 4,
+        "tfCount": 1
       },
       {
         "id": "tin-bai-23-28-tao-trang-web",
-        "name": "Thực hành tạo trang web (Bài 23 – 28)",
+        "name": "Thực hành tạo trang web bằng Google Sites",
         "subjectId": "tin-hoc-12",
         "chapter": "Chủ đề 7: Ứng dụng tin học (Tuần 22 – 23)",
-        "totalQuestions": 0,
-        "mcCount": 0
+        "totalQuestions": 114,
+        "mcCount": 59,
+        "tfCount": 55
       },
       {
         "id": "tin-giai-de-tong-hop",
@@ -28939,11 +28941,11 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-12E-MC-01",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-chuyen-de-12e-web",
-    "topicName": "Chuyên đề 12E: Thực hành phần mềm tạo trang web",
-    "chapterName": "Chủ đề 4: Tạo trang web với phần mềm và HTML/CSS (Tuần 12 – 20)",
+    "topicId": "tin-bai-23-28-tao-trang-web",
+    "topicName": "Thực hành tạo trang web bằng Google Sites",
+    "chapterName": "Chủ đề 7: Ứng dụng tin học (Tuần 22 – 23)",
     "type": "multiple_choice",
-    "content": "Trong các phương án sau phương án nào cho biết phần mềm nào dùng để tạo website?",
+    "content": "Trong các phương án sau, phương án nào cho biết phần mềm miễn phí của Google dùng để tạo trang web?",
     "options": [
       {
         "id": "A",
@@ -28959,7 +28961,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       },
       {
         "id": "D",
-        "content": "Mobirise"
+        "content": "Google Sites"
       }
     ],
     "correctAnswer": "D",
@@ -28969,22 +28971,22 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Nhớ lại kiến thức về cấu trúc trang web và phần mềm tạo website trực quan. Loại trừ các phương án sai về kỹ thuật hoặc không phù hợp với ngữ cảnh.",
       "level3_steps": "Đối chiếu từng lựa chọn: xem xét định nghĩa và thao tác chuẩn xác trong Chuyên đề 12E để chọn đáp án đúng."
     },
-    "explanation": "**Đáp án đúng: D**\n\nMobirise\n\n*Giải thích chi tiết*: Theo nội dung Chuyên đề 12E (Thực hành phần mềm tạo trang web), kiến thức này nằm trong phần hướng dẫn tạo trang web trực quan bằng phần mềm (Mobirise / Google Sites). Phương án D mô tả chính xác nhất nguyên lí và thao tác chuẩn xác.",
+    "explanation": "**Đáp án đúng: D**\n\nGoogle Sites\n\n*Giải thích chi tiết*: Theo SGK Tin học 12 (Bài 23: Chuẩn bị xây dựng trang web), Google cung cấp miễn phí phần mềm Google Sites để làm trang web với giao diện hoàn toàn trực quan.",
     "sourceDocId": "1xB2B3HCvk32TGfYitSygKHHjhLF_S2OA",
     "sourceDocTitle": "Chuyên đề 12E. Thực hành phần mềm tạo trang web.docx (Google Drive)"
   },
   {
     "id": "Q-TIN-12E-MC-02",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-chuyen-de-12e-web",
-    "topicName": "Chuyên đề 12E: Thực hành phần mềm tạo trang web",
-    "chapterName": "Chủ đề 4: Tạo trang web với phần mềm và HTML/CSS (Tuần 12 – 20)",
+    "topicId": "tin-bai-23-28-tao-trang-web",
+    "topicName": "Thực hành tạo trang web bằng Google Sites",
+    "chapterName": "Chủ đề 7: Ứng dụng tin học (Tuần 22 – 23)",
     "type": "multiple_choice",
-    "content": "Hãy chọn phương án đúng trong các phương án sau cho biết phần mềm nào là phần mềm tạo website trực tuyến?",
+    "content": "Hãy chọn phương án đúng trong các phương án sau cho biết phần mềm nào là phần mềm tạo website trực tuyến miễn phí của Google?",
     "options": [
       {
         "id": "A",
-        "content": "wix"
+        "content": "Google Sites"
       },
       {
         "id": "B",
@@ -29006,18 +29008,18 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Nhớ lại kiến thức về cấu trúc trang web và phần mềm tạo website trực quan. Loại trừ các phương án sai về kỹ thuật hoặc không phù hợp với ngữ cảnh.",
       "level3_steps": "Đối chiếu từng lựa chọn: xem xét định nghĩa và thao tác chuẩn xác trong Chuyên đề 12E để chọn đáp án đúng."
     },
-    "explanation": "**Đáp án đúng: A**\n\nwix\n\n*Giải thích chi tiết*: Theo nội dung Chuyên đề 12E (Thực hành phần mềm tạo trang web), kiến thức này nằm trong phần hướng dẫn tạo trang web trực quan bằng phần mềm (Mobirise / Google Sites). Phương án A mô tả chính xác nhất nguyên lí và thao tác chuẩn xác.",
+    "explanation": "**Đáp án đúng: A**\n\nGoogle Sites\n\n*Giải thích chi tiết*: Theo SGK Tin học 12 (Bài 23: Chuẩn bị xây dựng trang web), Google Sites là phần mềm tạo website trực tuyến miễn phí của Google, làm trang web với giao diện hoàn toàn trực quan.",
     "sourceDocId": "1xB2B3HCvk32TGfYitSygKHHjhLF_S2OA",
     "sourceDocTitle": "Chuyên đề 12E. Thực hành phần mềm tạo trang web.docx (Google Drive)"
   },
   {
     "id": "Q-TIN-12E-MC-03",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-chuyen-de-12e-web",
-    "topicName": "Chuyên đề 12E: Thực hành phần mềm tạo trang web",
-    "chapterName": "Chủ đề 4: Tạo trang web với phần mềm và HTML/CSS (Tuần 12 – 20)",
+    "topicId": "tin-bai-23-28-tao-trang-web",
+    "topicName": "Thực hành tạo trang web bằng Google Sites",
+    "chapterName": "Chủ đề 7: Ứng dụng tin học (Tuần 22 – 23)",
     "type": "multiple_choice",
-    "content": "Hãy chọn phương án đúng trong các phương án sau cho biết phần mềm nào là phần mềm tạo website ngoại tuyến?",
+    "content": "Hãy chọn phương án đúng trong các phương án sau cho biết phần mềm nào của Google dùng để tạo website bằng giao diện hoàn toàn trực quan?",
     "options": [
       {
         "id": "A",
@@ -29025,7 +29027,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       },
       {
         "id": "B",
-        "content": "Sites"
+        "content": "Google Sites"
       },
       {
         "id": "C",
@@ -29036,23 +29038,23 @@ export const INITIAL_QUESTIONS: Question[] = [
         "content": "Mobirise"
       }
     ],
-    "correctAnswer": "D",
+    "correctAnswer": "B",
     "difficulty": "ThongHieu",
     "hints": {
       "level1_concept": "Đọc kỹ yêu cầu câu hỏi và xác định chức năng/đặc điểm của phần mềm tạo trang web (Mobirise, Google Sites...) hoặc thành phần trang web (Header, Menu, Body, Footer, Form).",
       "level2_formula": "Nhớ lại kiến thức về cấu trúc trang web và phần mềm tạo website trực quan. Loại trừ các phương án sai về kỹ thuật hoặc không phù hợp với ngữ cảnh.",
       "level3_steps": "Đối chiếu từng lựa chọn: xem xét định nghĩa và thao tác chuẩn xác trong Chuyên đề 12E để chọn đáp án đúng."
     },
-    "explanation": "**Đáp án đúng: D**\n\nMobirise\n\n*Giải thích chi tiết*: Theo nội dung Chuyên đề 12E (Thực hành phần mềm tạo trang web), kiến thức này nằm trong phần hướng dẫn tạo trang web trực quan bằng phần mềm (Mobirise / Google Sites). Phương án D mô tả chính xác nhất nguyên lí và thao tác chuẩn xác.",
+    "explanation": "**Đáp án đúng: B**\n\nGoogle Sites\n\n*Giải thích chi tiết*: Theo SGK Tin học 12 (Bài 23: Chuẩn bị xây dựng trang web), Google Sites là phần mềm của Google dùng để tạo website bằng giao diện hoàn toàn trực quan, không cần viết mã. Mobirise là phần mềm tạo website ngoại tuyến, cần cài đặt trên máy tính.",
     "sourceDocId": "1xB2B3HCvk32TGfYitSygKHHjhLF_S2OA",
     "sourceDocTitle": "Chuyên đề 12E. Thực hành phần mềm tạo trang web.docx (Google Drive)"
   },
   {
     "id": "Q-TIN-12E-MC-04",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-chuyen-de-12e-web",
-    "topicName": "Chuyên đề 12E: Thực hành phần mềm tạo trang web",
-    "chapterName": "Chủ đề 4: Tạo trang web với phần mềm và HTML/CSS (Tuần 12 – 20)",
+    "topicId": "tin-bai-23-28-tao-trang-web",
+    "topicName": "Thực hành tạo trang web bằng Google Sites",
+    "chapterName": "Chủ đề 7: Ứng dụng tin học (Tuần 22 – 23)",
     "type": "multiple_choice",
     "content": "Hãy chọn phương án đúng trong các phương án sau cho biết chức năng nào KHÔNG phải chức năng của phần mềm tạo website?",
     "options": [
@@ -29087,9 +29089,9 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-12E-MC-05",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-chuyen-de-12e-web",
-    "topicName": "Chuyên đề 12E: Thực hành phần mềm tạo trang web",
-    "chapterName": "Chủ đề 4: Tạo trang web với phần mềm và HTML/CSS (Tuần 12 – 20)",
+    "topicId": "tin-bai-23-28-tao-trang-web",
+    "topicName": "Thực hành tạo trang web bằng Google Sites",
+    "chapterName": "Chủ đề 7: Ứng dụng tin học (Tuần 22 – 23)",
     "type": "multiple_choice",
     "content": "Thanh điều hướng của website thường chứa những thông tin gì?",
     "options": [
@@ -29124,9 +29126,9 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-12E-MC-06",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-chuyen-de-12e-web",
-    "topicName": "Chuyên đề 12E: Thực hành phần mềm tạo trang web",
-    "chapterName": "Chủ đề 4: Tạo trang web với phần mềm và HTML/CSS (Tuần 12 – 20)",
+    "topicId": "tin-bai-23-28-tao-trang-web",
+    "topicName": "Thực hành tạo trang web bằng Google Sites",
+    "chapterName": "Chủ đề 7: Ứng dụng tin học (Tuần 22 – 23)",
     "type": "multiple_choice",
     "content": "Chọn phát biểu đúng nhất:",
     "options": [
@@ -29161,9 +29163,9 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-12E-MC-07",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-chuyen-de-12e-web",
-    "topicName": "Chuyên đề 12E: Thực hành phần mềm tạo trang web",
-    "chapterName": "Chủ đề 4: Tạo trang web với phần mềm và HTML/CSS (Tuần 12 – 20)",
+    "topicId": "tin-bai-23-28-tao-trang-web",
+    "topicName": "Thực hành tạo trang web bằng Google Sites",
+    "chapterName": "Chủ đề 7: Ứng dụng tin học (Tuần 22 – 23)",
     "type": "multiple_choice",
     "content": "Để them hình ảnh, video vào trang web ta thực hiện?",
     "options": [
@@ -29198,9 +29200,9 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-12E-MC-08",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-chuyen-de-12e-web",
-    "topicName": "Chuyên đề 12E: Thực hành phần mềm tạo trang web",
-    "chapterName": "Chủ đề 4: Tạo trang web với phần mềm và HTML/CSS (Tuần 12 – 20)",
+    "topicId": "tin-bai-23-28-tao-trang-web",
+    "topicName": "Thực hành tạo trang web bằng Google Sites",
+    "chapterName": "Chủ đề 7: Ứng dụng tin học (Tuần 22 – 23)",
     "type": "multiple_choice",
     "content": "Biểu mẫu trên trang web cho phép người dùng làm gì?",
     "options": [
@@ -29235,9 +29237,9 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-12E-MC-09",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-chuyen-de-12e-web",
-    "topicName": "Chuyên đề 12E: Thực hành phần mềm tạo trang web",
-    "chapterName": "Chủ đề 4: Tạo trang web với phần mềm và HTML/CSS (Tuần 12 – 20)",
+    "topicId": "tin-bai-23-28-tao-trang-web",
+    "topicName": "Thực hành tạo trang web bằng Google Sites",
+    "chapterName": "Chủ đề 7: Ứng dụng tin học (Tuần 22 – 23)",
     "type": "multiple_choice",
     "content": "Bộ sưu tập (gallery) là gì ?",
     "options": [
@@ -29272,9 +29274,9 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-12E-MC-10",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-chuyen-de-12e-web",
-    "topicName": "Chuyên đề 12E: Thực hành phần mềm tạo trang web",
-    "chapterName": "Chủ đề 4: Tạo trang web với phần mềm và HTML/CSS (Tuần 12 – 20)",
+    "topicId": "tin-bai-23-28-tao-trang-web",
+    "topicName": "Thực hành tạo trang web bằng Google Sites",
+    "chapterName": "Chủ đề 7: Ứng dụng tin học (Tuần 22 – 23)",
     "type": "multiple_choice",
     "content": "Thanh trượt (slider) là gì ?",
     "options": [
@@ -29309,9 +29311,9 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-12E-MC-11",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-chuyen-de-12e-web",
-    "topicName": "Chuyên đề 12E: Thực hành phần mềm tạo trang web",
-    "chapterName": "Chủ đề 4: Tạo trang web với phần mềm và HTML/CSS (Tuần 12 – 20)",
+    "topicId": "tin-bai-23-28-tao-trang-web",
+    "topicName": "Thực hành tạo trang web bằng Google Sites",
+    "chapterName": "Chủ đề 7: Ứng dụng tin học (Tuần 22 – 23)",
     "type": "multiple_choice",
     "content": "Em có thể tạo biểu mẫu bằng ứng dụng nào của Google?",
     "options": [
@@ -29346,9 +29348,9 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-12E-MC-12",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-chuyen-de-12e-web",
-    "topicName": "Chuyên đề 12E: Thực hành phần mềm tạo trang web",
-    "chapterName": "Chủ đề 4: Tạo trang web với phần mềm và HTML/CSS (Tuần 12 – 20)",
+    "topicId": "tin-bai-23-28-tao-trang-web",
+    "topicName": "Thực hành tạo trang web bằng Google Sites",
+    "chapterName": "Chủ đề 7: Ứng dụng tin học (Tuần 22 – 23)",
     "type": "multiple_choice",
     "content": "Em sử dụng bảng chọn nào để nhúng biểu mẫu đã tạo vào cuối trang chủ?",
     "options": [
@@ -29383,9 +29385,9 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-12E-MC-13",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-chuyen-de-12e-web",
-    "topicName": "Chuyên đề 12E: Thực hành phần mềm tạo trang web",
-    "chapterName": "Chủ đề 4: Tạo trang web với phần mềm và HTML/CSS (Tuần 12 – 20)",
+    "topicId": "tin-bai-23-28-tao-trang-web",
+    "topicName": "Thực hành tạo trang web bằng Google Sites",
+    "chapterName": "Chủ đề 7: Ứng dụng tin học (Tuần 22 – 23)",
     "type": "multiple_choice",
     "content": "Mỗi trang web đầy đủ nhất bao gồm mấy phần chính?",
     "options": [
@@ -29605,9 +29607,9 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-12E-MC-20",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-chuyen-de-12e-web",
-    "topicName": "Chuyên đề 12E: Thực hành phần mềm tạo trang web",
-    "chapterName": "Chủ đề 4: Tạo trang web với phần mềm và HTML/CSS (Tuần 12 – 20)",
+    "topicId": "tin-bai-23-28-tao-trang-web",
+    "topicName": "Thực hành tạo trang web bằng Google Sites",
+    "chapterName": "Chủ đề 7: Ứng dụng tin học (Tuần 22 – 23)",
     "type": "multiple_choice",
     "content": "Phần mềm tạo website thường cung cấp chức năng tạo thanh điều hướng với:",
     "options": [
@@ -29642,9 +29644,9 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-12E-MC-21",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-chuyen-de-12e-web",
-    "topicName": "Chuyên đề 12E: Thực hành phần mềm tạo trang web",
-    "chapterName": "Chủ đề 4: Tạo trang web với phần mềm và HTML/CSS (Tuần 12 – 20)",
+    "topicId": "tin-bai-23-28-tao-trang-web",
+    "topicName": "Thực hành tạo trang web bằng Google Sites",
+    "chapterName": "Chủ đề 7: Ứng dụng tin học (Tuần 22 – 23)",
     "type": "multiple_choice",
     "content": "Để nhập đường dẫn tới video khi thay đổi video trên trang web, sau khi chọn phần chữ và chỉnh sửa nội dung hoặc chọn phần video để thay đổi video mới với các tuỳ chọn:",
     "options": [
@@ -29679,9 +29681,9 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-12E-MC-22",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-chuyen-de-12e-web",
-    "topicName": "Chuyên đề 12E: Thực hành phần mềm tạo trang web",
-    "chapterName": "Chủ đề 4: Tạo trang web với phần mềm và HTML/CSS (Tuần 12 – 20)",
+    "topicId": "tin-bai-23-28-tao-trang-web",
+    "topicName": "Thực hành tạo trang web bằng Google Sites",
+    "chapterName": "Chủ đề 7: Ứng dụng tin học (Tuần 22 – 23)",
     "type": "multiple_choice",
     "content": "Tại sao việc xuất bản website là quan trọng?",
     "options": [
@@ -29790,9 +29792,9 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-12E-MC-25",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-chuyen-de-12e-web",
-    "topicName": "Chuyên đề 12E: Thực hành phần mềm tạo trang web",
-    "chapterName": "Chủ đề 4: Tạo trang web với phần mềm và HTML/CSS (Tuần 12 – 20)",
+    "topicId": "tin-bai-23-28-tao-trang-web",
+    "topicName": "Thực hành tạo trang web bằng Google Sites",
+    "chapterName": "Chủ đề 7: Ứng dụng tin học (Tuần 22 – 23)",
     "type": "multiple_choice",
     "content": "Phát biểu nào sau đây sai?",
     "options": [
@@ -29827,9 +29829,9 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-12E-MC-26",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-chuyen-de-12e-web",
-    "topicName": "Chuyên đề 12E: Thực hành phần mềm tạo trang web",
-    "chapterName": "Chủ đề 4: Tạo trang web với phần mềm và HTML/CSS (Tuần 12 – 20)",
+    "topicId": "tin-bai-23-28-tao-trang-web",
+    "topicName": "Thực hành tạo trang web bằng Google Sites",
+    "chapterName": "Chủ đề 7: Ứng dụng tin học (Tuần 22 – 23)",
     "type": "multiple_choice",
     "content": "Khi xây dựng trang web, em cần làm gì để định hình ý tưởng?",
     "options": [
@@ -29901,9 +29903,9 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-12E-MC-28",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-chuyen-de-12e-web",
-    "topicName": "Chuyên đề 12E: Thực hành phần mềm tạo trang web",
-    "chapterName": "Chủ đề 4: Tạo trang web với phần mềm và HTML/CSS (Tuần 12 – 20)",
+    "topicId": "tin-bai-23-28-tao-trang-web",
+    "topicName": "Thực hành tạo trang web bằng Google Sites",
+    "chapterName": "Chủ đề 7: Ứng dụng tin học (Tuần 22 – 23)",
     "type": "multiple_choice",
     "content": "Hãy sắp xếp các bước sau theo thứ tự cần thực hiện trong quá trình tạo website bằng phần mềm.\n\n1) Chuẩn bị nội dung và tư liệu hình ảnh, video,...\n\n2) Tạo dự án website và các trang web cần có trong website.\n\n3) Phác thảo và thiết kế cấu trúc của một website: những trang web cần có và cách sắp xếp nội dung trên mỗi trang web đó.\n\n4) Xem trước và xuất bản website.\n\n5) Tạo và chỉnh sửa các thành phần trên các trang web.",
     "options": [
@@ -30012,9 +30014,9 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-12E-MC-31",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-chuyen-de-12e-web",
-    "topicName": "Chuyên đề 12E: Thực hành phần mềm tạo trang web",
-    "chapterName": "Chủ đề 4: Tạo trang web với phần mềm và HTML/CSS (Tuần 12 – 20)",
+    "topicId": "tin-bai-23-28-tao-trang-web",
+    "topicName": "Thực hành tạo trang web bằng Google Sites",
+    "chapterName": "Chủ đề 7: Ứng dụng tin học (Tuần 22 – 23)",
     "type": "multiple_choice",
     "content": "Khi xuất bản website, tại sao chúng ta nên sử dụng FTP?",
     "options": [
@@ -30086,9 +30088,9 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-12E-MC-33",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-chuyen-de-12e-web",
-    "topicName": "Chuyên đề 12E: Thực hành phần mềm tạo trang web",
-    "chapterName": "Chủ đề 4: Tạo trang web với phần mềm và HTML/CSS (Tuần 12 – 20)",
+    "topicId": "tin-bai-23-28-tao-trang-web",
+    "topicName": "Thực hành tạo trang web bằng Google Sites",
+    "chapterName": "Chủ đề 7: Ứng dụng tin học (Tuần 22 – 23)",
     "type": "multiple_choice",
     "content": "Khi tạo biểu mẫu liên hệ trên website, điều nào sau đây là quan trọng?",
     "options": [
@@ -30160,9 +30162,9 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-12E-MC-35",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-chuyen-de-12e-web",
-    "topicName": "Chuyên đề 12E: Thực hành phần mềm tạo trang web",
-    "chapterName": "Chủ đề 4: Tạo trang web với phần mềm và HTML/CSS (Tuần 12 – 20)",
+    "topicId": "tin-bai-23-28-tao-trang-web",
+    "topicName": "Thực hành tạo trang web bằng Google Sites",
+    "chapterName": "Chủ đề 7: Ứng dụng tin học (Tuần 22 – 23)",
     "type": "multiple_choice",
     "content": "Khi thiết kế website về \"Bảo vệ môi trường và chống biến đổi khí hậu\", cách nào sau đây là hiệu quả nhất để truyền tải thông điệp?",
     "options": [
@@ -30234,9 +30236,9 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-12E-MC-37",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-chuyen-de-12e-web",
-    "topicName": "Chuyên đề 12E: Thực hành phần mềm tạo trang web",
-    "chapterName": "Chủ đề 4: Tạo trang web với phần mềm và HTML/CSS (Tuần 12 – 20)",
+    "topicId": "tin-bai-23-28-tao-trang-web",
+    "topicName": "Thực hành tạo trang web bằng Google Sites",
+    "chapterName": "Chủ đề 7: Ứng dụng tin học (Tuần 22 – 23)",
     "type": "multiple_choice",
     "content": "Em nên chọn các phông chữ loại nào cho các bảng chọn trên thanh điều hướng?",
     "options": [
@@ -30271,9 +30273,9 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-12E-MC-38",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-chuyen-de-12e-web",
-    "topicName": "Chuyên đề 12E: Thực hành phần mềm tạo trang web",
-    "chapterName": "Chủ đề 4: Tạo trang web với phần mềm và HTML/CSS (Tuần 12 – 20)",
+    "topicId": "tin-bai-23-28-tao-trang-web",
+    "topicName": "Thực hành tạo trang web bằng Google Sites",
+    "chapterName": "Chủ đề 7: Ứng dụng tin học (Tuần 22 – 23)",
     "type": "multiple_choice",
     "content": "Tại giao diện thiết lập phần đầu trang, em nhập tên tệp lưu trữ trang web ở đâu?",
     "options": [
@@ -30308,9 +30310,9 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-12E-MC-39",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-chuyen-de-12e-web",
-    "topicName": "Chuyên đề 12E: Thực hành phần mềm tạo trang web",
-    "chapterName": "Chủ đề 4: Tạo trang web với phần mềm và HTML/CSS (Tuần 12 – 20)",
+    "topicId": "tin-bai-23-28-tao-trang-web",
+    "topicName": "Thực hành tạo trang web bằng Google Sites",
+    "chapterName": "Chủ đề 7: Ứng dụng tin học (Tuần 22 – 23)",
     "type": "multiple_choice",
     "content": "Phương án nào sau đây là chức năng của phần mềm tạo trang web?",
     "options": [
@@ -30345,9 +30347,9 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-12E-MC-40",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-chuyen-de-12e-web",
-    "topicName": "Chuyên đề 12E: Thực hành phần mềm tạo trang web",
-    "chapterName": "Chủ đề 4: Tạo trang web với phần mềm và HTML/CSS (Tuần 12 – 20)",
+    "topicId": "tin-bai-23-28-tao-trang-web",
+    "topicName": "Thực hành tạo trang web bằng Google Sites",
+    "chapterName": "Chủ đề 7: Ứng dụng tin học (Tuần 22 – 23)",
     "type": "multiple_choice",
     "content": "Phương án nào sau đây thể hiện ưu điểm lớn nhất của phần mềm tạo trang web trực tuyến?",
     "options": [
@@ -30382,9 +30384,9 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-12E-MC-41",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-chuyen-de-12e-web",
-    "topicName": "Chuyên đề 12E: Thực hành phần mềm tạo trang web",
-    "chapterName": "Chủ đề 4: Tạo trang web với phần mềm và HTML/CSS (Tuần 12 – 20)",
+    "topicId": "tin-bai-23-28-tao-trang-web",
+    "topicName": "Thực hành tạo trang web bằng Google Sites",
+    "chapterName": "Chủ đề 7: Ứng dụng tin học (Tuần 22 – 23)",
     "type": "multiple_choice",
     "content": "Chức năng nào sau đây không phải là chức năng cơ bản của phần mềm tạo trang web?",
     "options": [
@@ -30419,9 +30421,9 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-12E-MC-42",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-chuyen-de-12e-web",
-    "topicName": "Chuyên đề 12E: Thực hành phần mềm tạo trang web",
-    "chapterName": "Chủ đề 4: Tạo trang web với phần mềm và HTML/CSS (Tuần 12 – 20)",
+    "topicId": "tin-bai-23-28-tao-trang-web",
+    "topicName": "Thực hành tạo trang web bằng Google Sites",
+    "chapterName": "Chủ đề 7: Ứng dụng tin học (Tuần 22 – 23)",
     "type": "multiple_choice",
     "content": "Phần mềm Google Sites thuộc loại phần mềm tạo trang web nào sau đây?",
     "options": [
@@ -30456,9 +30458,9 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-12E-MC-43",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-chuyen-de-12e-web",
-    "topicName": "Chuyên đề 12E: Thực hành phần mềm tạo trang web",
-    "chapterName": "Chủ đề 4: Tạo trang web với phần mềm và HTML/CSS (Tuần 12 – 20)",
+    "topicId": "tin-bai-23-28-tao-trang-web",
+    "topicName": "Thực hành tạo trang web bằng Google Sites",
+    "chapterName": "Chủ đề 7: Ứng dụng tin học (Tuần 22 – 23)",
     "type": "multiple_choice",
     "content": "Phát biểu nào sau đây đúng nhất khi người dùng sử dụng phần mềm tạo trang web?",
     "options": [
@@ -30493,9 +30495,9 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-12E-MC-44",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-chuyen-de-12e-web",
-    "topicName": "Chuyên đề 12E: Thực hành phần mềm tạo trang web",
-    "chapterName": "Chủ đề 4: Tạo trang web với phần mềm và HTML/CSS (Tuần 12 – 20)",
+    "topicId": "tin-bai-23-28-tao-trang-web",
+    "topicName": "Thực hành tạo trang web bằng Google Sites",
+    "chapterName": "Chủ đề 7: Ứng dụng tin học (Tuần 22 – 23)",
     "type": "multiple_choice",
     "content": "Khi sử dụng phần mềm tạo trang web trực tuyến, yếu tố nào sau đây có thể ảnh hưởng đến quá trình làm việc?",
     "options": [
@@ -30530,9 +30532,9 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-12E-MC-45",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-chuyen-de-12e-web",
-    "topicName": "Chuyên đề 12E: Thực hành phần mềm tạo trang web",
-    "chapterName": "Chủ đề 4: Tạo trang web với phần mềm và HTML/CSS (Tuần 12 – 20)",
+    "topicId": "tin-bai-23-28-tao-trang-web",
+    "topicName": "Thực hành tạo trang web bằng Google Sites",
+    "chapterName": "Chủ đề 7: Ứng dụng tin học (Tuần 22 – 23)",
     "type": "multiple_choice",
     "content": "Bước nào sau đây không phải là một phần của quy trình xuất bản trang web?",
     "options": [
@@ -30567,9 +30569,9 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-12E-MC-46",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-chuyen-de-12e-web",
-    "topicName": "Chuyên đề 12E: Thực hành phần mềm tạo trang web",
-    "chapterName": "Chủ đề 4: Tạo trang web với phần mềm và HTML/CSS (Tuần 12 – 20)",
+    "topicId": "tin-bai-23-28-tao-trang-web",
+    "topicName": "Thực hành tạo trang web bằng Google Sites",
+    "chapterName": "Chủ đề 7: Ứng dụng tin học (Tuần 22 – 23)",
     "type": "multiple_choice",
     "content": "Khi tạo thêm một trang mới trong dự án website đã có, công việc đầu tiên là gì?",
     "options": [
@@ -30604,9 +30606,9 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-12E-MC-47",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-chuyen-de-12e-web",
-    "topicName": "Chuyên đề 12E: Thực hành phần mềm tạo trang web",
-    "chapterName": "Chủ đề 4: Tạo trang web với phần mềm và HTML/CSS (Tuần 12 – 20)",
+    "topicId": "tin-bai-23-28-tao-trang-web",
+    "topicName": "Thực hành tạo trang web bằng Google Sites",
+    "chapterName": "Chủ đề 7: Ứng dụng tin học (Tuần 22 – 23)",
     "type": "multiple_choice",
     "content": "Phát biểu nào sau đây nêu đúng bước kế tiếp của bước chọn mẫu trang web trong quy trình tạo trang web bằng phần mềm?",
     "options": [
@@ -30641,9 +30643,9 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-12E-MC-48",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-chuyen-de-12e-web",
-    "topicName": "Chuyên đề 12E: Thực hành phần mềm tạo trang web",
-    "chapterName": "Chủ đề 4: Tạo trang web với phần mềm và HTML/CSS (Tuần 12 – 20)",
+    "topicId": "tin-bai-23-28-tao-trang-web",
+    "topicName": "Thực hành tạo trang web bằng Google Sites",
+    "chapterName": "Chủ đề 7: Ứng dụng tin học (Tuần 22 – 23)",
     "type": "multiple_choice",
     "content": "Trong phần mềm tạo trang web, chức năng “Xem trước” (Preview) được sử dụng với mục đích nào sau đây?",
     "options": [
@@ -30678,9 +30680,9 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-12E-MC-49",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-chuyen-de-12e-web",
-    "topicName": "Chuyên đề 12E: Thực hành phần mềm tạo trang web",
-    "chapterName": "Chủ đề 4: Tạo trang web với phần mềm và HTML/CSS (Tuần 12 – 20)",
+    "topicId": "tin-bai-23-28-tao-trang-web",
+    "topicName": "Thực hành tạo trang web bằng Google Sites",
+    "chapterName": "Chủ đề 7: Ứng dụng tin học (Tuần 22 – 23)",
     "type": "multiple_choice",
     "content": "Khi hoàn thành chỉnh sửa nội dung trang web, ta cần thực hiện công việc nào sau đây trước khi xuất bản?",
     "options": [
@@ -30715,9 +30717,9 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-12E-MC-50",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-chuyen-de-12e-web",
-    "topicName": "Chuyên đề 12E: Thực hành phần mềm tạo trang web",
-    "chapterName": "Chủ đề 4: Tạo trang web với phần mềm và HTML/CSS (Tuần 12 – 20)",
+    "topicId": "tin-bai-23-28-tao-trang-web",
+    "topicName": "Thực hành tạo trang web bằng Google Sites",
+    "chapterName": "Chủ đề 7: Ứng dụng tin học (Tuần 22 – 23)",
     "type": "multiple_choice",
     "content": "Để thêm một bản đồ Google Maps vào trang web, ta cần thực hiện công việc nào sau đây?",
     "options": [
@@ -30752,9 +30754,9 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-12E-MC-51",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-chuyen-de-12e-web",
-    "topicName": "Chuyên đề 12E: Thực hành phần mềm tạo trang web",
-    "chapterName": "Chủ đề 4: Tạo trang web với phần mềm và HTML/CSS (Tuần 12 – 20)",
+    "topicId": "tin-bai-23-28-tao-trang-web",
+    "topicName": "Thực hành tạo trang web bằng Google Sites",
+    "chapterName": "Chủ đề 7: Ứng dụng tin học (Tuần 22 – 23)",
     "type": "multiple_choice",
     "content": "Để tạo một website mới, ta cần thực hiện bước đầu tiên nào sau đây?",
     "options": [
@@ -30789,9 +30791,9 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-12E-MC-52",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-chuyen-de-12e-web",
-    "topicName": "Chuyên đề 12E: Thực hành phần mềm tạo trang web",
-    "chapterName": "Chủ đề 4: Tạo trang web với phần mềm và HTML/CSS (Tuần 12 – 20)",
+    "topicId": "tin-bai-23-28-tao-trang-web",
+    "topicName": "Thực hành tạo trang web bằng Google Sites",
+    "chapterName": "Chủ đề 7: Ứng dụng tin học (Tuần 22 – 23)",
     "type": "multiple_choice",
     "content": "Phần nào sau đây của website thường chứa tiêu đề, logo và thanh điều hướng?",
     "options": [
@@ -30826,9 +30828,9 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-12E-MC-53",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-chuyen-de-12e-web",
-    "topicName": "Chuyên đề 12E: Thực hành phần mềm tạo trang web",
-    "chapterName": "Chủ đề 4: Tạo trang web với phần mềm và HTML/CSS (Tuần 12 – 20)",
+    "topicId": "tin-bai-23-28-tao-trang-web",
+    "topicName": "Thực hành tạo trang web bằng Google Sites",
+    "chapterName": "Chủ đề 7: Ứng dụng tin học (Tuần 22 – 23)",
     "type": "multiple_choice",
     "content": "Phương án nào dưới đây là chức năng chính của Thanh điều hướng?",
     "options": [
@@ -30863,9 +30865,9 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-12E-MC-54",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-chuyen-de-12e-web",
-    "topicName": "Chuyên đề 12E: Thực hành phần mềm tạo trang web",
-    "chapterName": "Chủ đề 4: Tạo trang web với phần mềm và HTML/CSS (Tuần 12 – 20)",
+    "topicId": "tin-bai-23-28-tao-trang-web",
+    "topicName": "Thực hành tạo trang web bằng Google Sites",
+    "chapterName": "Chủ đề 7: Ứng dụng tin học (Tuần 22 – 23)",
     "type": "multiple_choice",
     "content": "Khi tạo một trang mới, ta có thể chọn từ các loại trang nào sau đây?",
     "options": [
@@ -30900,9 +30902,9 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-12E-MC-55",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-chuyen-de-12e-web",
-    "topicName": "Chuyên đề 12E: Thực hành phần mềm tạo trang web",
-    "chapterName": "Chủ đề 4: Tạo trang web với phần mềm và HTML/CSS (Tuần 12 – 20)",
+    "topicId": "tin-bai-23-28-tao-trang-web",
+    "topicName": "Thực hành tạo trang web bằng Google Sites",
+    "chapterName": "Chủ đề 7: Ứng dụng tin học (Tuần 22 – 23)",
     "type": "multiple_choice",
     "content": "Phần thân của trang web thường chứa những loại nội dung nào sau đây?",
     "options": [
@@ -30937,9 +30939,9 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-12E-MC-56",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-chuyen-de-12e-web",
-    "topicName": "Chuyên đề 12E: Thực hành phần mềm tạo trang web",
-    "chapterName": "Chủ đề 4: Tạo trang web với phần mềm và HTML/CSS (Tuần 12 – 20)",
+    "topicId": "tin-bai-23-28-tao-trang-web",
+    "topicName": "Thực hành tạo trang web bằng Google Sites",
+    "chapterName": "Chủ đề 7: Ứng dụng tin học (Tuần 22 – 23)",
     "type": "multiple_choice",
     "content": "Khi thay đổi tên của một trang web, mục liên kết tương ứng trên thanh điều hướng sẽ hoạt động như thế nào?\n\nChọn phương án đúng:",
     "options": [
@@ -30974,9 +30976,9 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-12E-MC-57",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-chuyen-de-12e-web",
-    "topicName": "Chuyên đề 12E: Thực hành phần mềm tạo trang web",
-    "chapterName": "Chủ đề 4: Tạo trang web với phần mềm và HTML/CSS (Tuần 12 – 20)",
+    "topicId": "tin-bai-23-28-tao-trang-web",
+    "topicName": "Thực hành tạo trang web bằng Google Sites",
+    "chapterName": "Chủ đề 7: Ứng dụng tin học (Tuần 22 – 23)",
     "type": "multiple_choice",
     "content": "Thông tin nào sau đây thường chứa trong phần chân trang?",
     "options": [
@@ -31011,9 +31013,9 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-12E-MC-58",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-chuyen-de-12e-web",
-    "topicName": "Chuyên đề 12E: Thực hành phần mềm tạo trang web",
-    "chapterName": "Chủ đề 4: Tạo trang web với phần mềm và HTML/CSS (Tuần 12 – 20)",
+    "topicId": "tin-bai-23-28-tao-trang-web",
+    "topicName": "Thực hành tạo trang web bằng Google Sites",
+    "chapterName": "Chủ đề 7: Ứng dụng tin học (Tuần 22 – 23)",
     "type": "multiple_choice",
     "content": "Khi tạo một trang web, việc chia phần thân thành các khối (block) nhằm mục đích nào sau đây?",
     "options": [
@@ -31048,9 +31050,9 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-12E-MC-59",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-chuyen-de-12e-web",
-    "topicName": "Chuyên đề 12E: Thực hành phần mềm tạo trang web",
-    "chapterName": "Chủ đề 4: Tạo trang web với phần mềm và HTML/CSS (Tuần 12 – 20)",
+    "topicId": "tin-bai-23-28-tao-trang-web",
+    "topicName": "Thực hành tạo trang web bằng Google Sites",
+    "chapterName": "Chủ đề 7: Ứng dụng tin học (Tuần 22 – 23)",
     "type": "multiple_choice",
     "content": "Để thêm hình ảnh vào trang web, ta sử dụng chức năng nào sau đây?",
     "options": [
@@ -31085,9 +31087,9 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-12E-MC-60",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-chuyen-de-12e-web",
-    "topicName": "Chuyên đề 12E: Thực hành phần mềm tạo trang web",
-    "chapterName": "Chủ đề 4: Tạo trang web với phần mềm và HTML/CSS (Tuần 12 – 20)",
+    "topicId": "tin-bai-23-28-tao-trang-web",
+    "topicName": "Thực hành tạo trang web bằng Google Sites",
+    "chapterName": "Chủ đề 7: Ứng dụng tin học (Tuần 22 – 23)",
     "type": "multiple_choice",
     "content": "Khi chèn hình ảnh, ta có thể tùy chỉnh những yếu tố nào sau đây?",
     "options": [
@@ -31122,9 +31124,9 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-12E-MC-61",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-chuyen-de-12e-web",
-    "topicName": "Chuyên đề 12E: Thực hành phần mềm tạo trang web",
-    "chapterName": "Chủ đề 4: Tạo trang web với phần mềm và HTML/CSS (Tuần 12 – 20)",
+    "topicId": "tin-bai-23-28-tao-trang-web",
+    "topicName": "Thực hành tạo trang web bằng Google Sites",
+    "chapterName": "Chủ đề 7: Ứng dụng tin học (Tuần 22 – 23)",
     "type": "multiple_choice",
     "content": "Phương án nào sau đây dùng để hiển thị nhiều hình ảnh liên tiếp trên một trang?",
     "options": [
@@ -31159,9 +31161,9 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-12E-MC-62",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-chuyen-de-12e-web",
-    "topicName": "Chuyên đề 12E: Thực hành phần mềm tạo trang web",
-    "chapterName": "Chủ đề 4: Tạo trang web với phần mềm và HTML/CSS (Tuần 12 – 20)",
+    "topicId": "tin-bai-23-28-tao-trang-web",
+    "topicName": "Thực hành tạo trang web bằng Google Sites",
+    "chapterName": "Chủ đề 7: Ứng dụng tin học (Tuần 22 – 23)",
     "type": "multiple_choice",
     "content": "Để chèn tệp âm thanh vào trang web, cách làm nào sau đây là phổ biến nhất?",
     "options": [
@@ -31196,9 +31198,9 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-12E-MC-63",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-chuyen-de-12e-web",
-    "topicName": "Chuyên đề 12E: Thực hành phần mềm tạo trang web",
-    "chapterName": "Chủ đề 4: Tạo trang web với phần mềm và HTML/CSS (Tuần 12 – 20)",
+    "topicId": "tin-bai-23-28-tao-trang-web",
+    "topicName": "Thực hành tạo trang web bằng Google Sites",
+    "chapterName": "Chủ đề 7: Ứng dụng tin học (Tuần 22 – 23)",
     "type": "multiple_choice",
     "content": "Khi tạo nội dung văn bản, ta có thể sử dụng các mẫu có sẵn dạng nào sau đây?",
     "options": [
@@ -31233,9 +31235,9 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-12E-MC-64",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-chuyen-de-12e-web",
-    "topicName": "Chuyên đề 12E: Thực hành phần mềm tạo trang web",
-    "chapterName": "Chủ đề 4: Tạo trang web với phần mềm và HTML/CSS (Tuần 12 – 20)",
+    "topicId": "tin-bai-23-28-tao-trang-web",
+    "topicName": "Thực hành tạo trang web bằng Google Sites",
+    "chapterName": "Chủ đề 7: Ứng dụng tin học (Tuần 22 – 23)",
     "type": "multiple_choice",
     "content": "Phương án nào sau đây là đúng nhất khi nói về vai trò của biểu mẫu trong một website?",
     "options": [
@@ -31270,9 +31272,9 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-12E-MC-65",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-chuyen-de-12e-web",
-    "topicName": "Chuyên đề 12E: Thực hành phần mềm tạo trang web",
-    "chapterName": "Chủ đề 4: Tạo trang web với phần mềm và HTML/CSS (Tuần 12 – 20)",
+    "topicId": "tin-bai-23-28-tao-trang-web",
+    "topicName": "Thực hành tạo trang web bằng Google Sites",
+    "chapterName": "Chủ đề 7: Ứng dụng tin học (Tuần 22 – 23)",
     "type": "multiple_choice",
     "content": "Thành phần nào sau đây thường thấy trong một biểu mẫu?",
     "options": [
@@ -31307,9 +31309,9 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-12E-MC-66",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-chuyen-de-12e-web",
-    "topicName": "Chuyên đề 12E: Thực hành phần mềm tạo trang web",
-    "chapterName": "Chủ đề 4: Tạo trang web với phần mềm và HTML/CSS (Tuần 12 – 20)",
+    "topicId": "tin-bai-23-28-tao-trang-web",
+    "topicName": "Thực hành tạo trang web bằng Google Sites",
+    "chapterName": "Chủ đề 7: Ứng dụng tin học (Tuần 22 – 23)",
     "type": "multiple_choice",
     "content": "Để nhúng nội dung từ YouTube vào trang web, ta sử dụng chức năng nào sau đây?",
     "options": [
@@ -31344,9 +31346,9 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-12E-MC-67",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-chuyen-de-12e-web",
-    "topicName": "Chuyên đề 12E: Thực hành phần mềm tạo trang web",
-    "chapterName": "Chủ đề 4: Tạo trang web với phần mềm và HTML/CSS (Tuần 12 – 20)",
+    "topicId": "tin-bai-23-28-tao-trang-web",
+    "topicName": "Thực hành tạo trang web bằng Google Sites",
+    "chapterName": "Chủ đề 7: Ứng dụng tin học (Tuần 22 – 23)",
     "type": "multiple_choice",
     "content": "Trước khi xuất bản trang web, ta nên thực hiện bước nào sau đây?",
     "options": [
@@ -31381,9 +31383,9 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-12E-MC-68",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-chuyen-de-12e-web",
-    "topicName": "Chuyên đề 12E: Thực hành phần mềm tạo trang web",
-    "chapterName": "Chủ đề 4: Tạo trang web với phần mềm và HTML/CSS (Tuần 12 – 20)",
+    "topicId": "tin-bai-23-28-tao-trang-web",
+    "topicName": "Thực hành tạo trang web bằng Google Sites",
+    "chapterName": "Chủ đề 7: Ứng dụng tin học (Tuần 22 – 23)",
     "type": "multiple_choice",
     "content": "Phương án nào sau đây chỉ ra nghĩa của việc xuất bản trang web?",
     "options": [
@@ -31418,9 +31420,9 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-12E-MC-69",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-chuyen-de-12e-web",
-    "topicName": "Chuyên đề 12E: Thực hành phần mềm tạo trang web",
-    "chapterName": "Chủ đề 4: Tạo trang web với phần mềm và HTML/CSS (Tuần 12 – 20)",
+    "topicId": "tin-bai-23-28-tao-trang-web",
+    "topicName": "Thực hành tạo trang web bằng Google Sites",
+    "chapterName": "Chủ đề 7: Ứng dụng tin học (Tuần 22 – 23)",
     "type": "multiple_choice",
     "content": "Khi nhúng nội dung từ trang web khác, ta cần lưu ý điều gì sau đây?",
     "options": [
@@ -31862,9 +31864,9 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-12E-MC-81",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-chuyen-de-12e-web",
-    "topicName": "Chuyên đề 12E: Thực hành phần mềm tạo trang web",
-    "chapterName": "Chủ đề 4: Tạo trang web với phần mềm và HTML/CSS (Tuần 12 – 20)",
+    "topicId": "tin-bai-23-28-tao-trang-web",
+    "topicName": "Thực hành tạo trang web bằng Google Sites",
+    "chapterName": "Chủ đề 7: Ứng dụng tin học (Tuần 22 – 23)",
     "type": "multiple_choice",
     "content": "Siêu văn bản là gì?",
     "options": [
@@ -32238,9 +32240,9 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-12E-TF-03",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-chuyen-de-12e-web",
-    "topicName": "Chuyên đề 12E: Thực hành phần mềm tạo trang web",
-    "chapterName": "Chủ đề 4: Tạo trang web với phần mềm và HTML/CSS (Tuần 12 – 20)",
+    "topicId": "tin-bai-23-28-tao-trang-web",
+    "topicName": "Thực hành tạo trang web bằng Google Sites",
+    "chapterName": "Chủ đề 7: Ứng dụng tin học (Tuần 22 – 23)",
     "type": "true_false",
     "content": "Trong các câu sau, câu nào đúng, câu nào sai?",
     "tfItems": [
@@ -32278,9 +32280,9 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-12E-TF-04",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-chuyen-de-12e-web",
-    "topicName": "Chuyên đề 12E: Thực hành phần mềm tạo trang web",
-    "chapterName": "Chủ đề 4: Tạo trang web với phần mềm và HTML/CSS (Tuần 12 – 20)",
+    "topicId": "tin-bai-23-28-tao-trang-web",
+    "topicName": "Thực hành tạo trang web bằng Google Sites",
+    "chapterName": "Chủ đề 7: Ứng dụng tin học (Tuần 22 – 23)",
     "type": "true_false",
     "content": "Trong các câu sau, câu nào đúng, câu nào sai về thanh điều hướng?",
     "tfItems": [
@@ -32318,9 +32320,9 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-12E-TF-05",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-chuyen-de-12e-web",
-    "topicName": "Chuyên đề 12E: Thực hành phần mềm tạo trang web",
-    "chapterName": "Chủ đề 4: Tạo trang web với phần mềm và HTML/CSS (Tuần 12 – 20)",
+    "topicId": "tin-bai-23-28-tao-trang-web",
+    "topicName": "Thực hành tạo trang web bằng Google Sites",
+    "chapterName": "Chủ đề 7: Ứng dụng tin học (Tuần 22 – 23)",
     "type": "true_false",
     "content": "Trong các câu sau, câu nào đúng, câu nào sai?",
     "tfItems": [
@@ -32478,9 +32480,9 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-12E-TF-09",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-chuyen-de-12e-web",
-    "topicName": "Chuyên đề 12E: Thực hành phần mềm tạo trang web",
-    "chapterName": "Chủ đề 4: Tạo trang web với phần mềm và HTML/CSS (Tuần 12 – 20)",
+    "topicId": "tin-bai-23-28-tao-trang-web",
+    "topicName": "Thực hành tạo trang web bằng Google Sites",
+    "chapterName": "Chủ đề 7: Ứng dụng tin học (Tuần 22 – 23)",
     "type": "true_false",
     "content": "Để xây dựng văn hóa đọc cho các bạn học sinh, nhà trường có tổ chức một câu lạc bộ đọc sách và giao cho ban điều hành xây dựng website đưa thông tin về hoạt động của câu lạc bộ. Một số yêu cầu đối với website: tại trang chủ có tiêu đề “Sách hay hàng tháng, tiếp đó là hình ảnh trang bìa của khoảng 4-6 quyên sách, khi nguời xem nháy chuột vào một quyển sách đó. Một số trang giới thiệu chi tiết sách có thể chèn một số hình ảnh chụp từ sách, có thể chèn video giới thiệu do các thành viên của câu lạc bộ tự biên tập, có thể chứa một số liên kết đến các website có bán sách đó.\n\nBan điều hành đã cùng thảo luận và đưa ra ý kiến để xây dựng website như sau:",
     "tfItems": [
@@ -32518,9 +32520,9 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-12E-TF-10",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-chuyen-de-12e-web",
-    "topicName": "Chuyên đề 12E: Thực hành phần mềm tạo trang web",
-    "chapterName": "Chủ đề 4: Tạo trang web với phần mềm và HTML/CSS (Tuần 12 – 20)",
+    "topicId": "tin-bai-23-28-tao-trang-web",
+    "topicName": "Thực hành tạo trang web bằng Google Sites",
+    "chapterName": "Chủ đề 7: Ứng dụng tin học (Tuần 22 – 23)",
     "type": "true_false",
     "content": "Đoàn thanh niên tỉnh/thành phố nơi em sinh sống phát động cuộc thi  “Giải cứu Trái Đất”. Ban tổ chức cuộc thi muốn xây dựng một website có màu chủ đạo là màu xanh lá cây. Trang chủ sẽ có một poster phát động cuộc thi và một liên kết đến tệp văn bản dạng .pdf về thể lệ của cuộc thi. Thanh điều hướng sẽ có các mục tương ứng với ba hình thức bài dự thi “Tranh vẽ”, “Video”, “Bài viết”. Khi nháy chuột vào các mục này sẽ chuyển đến trang web đăng tải các bài thi tương ứng. Ngoài ra, có một mục “Ý kiến” để ban tổ chức nhận các ý kiến đóng góp về thể lệ của cuộc thi. Nội dung góp ý có thể gồm nhiều ý kiến đề xuất hoặc kiến nghị khác nhau.\n\nMột số ý kiến về xây dựng website khi họp ban tổ chức được nêu ra nhu sau:",
     "tfItems": [
@@ -32558,9 +32560,9 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-12E-TF-11",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-chuyen-de-12e-web",
-    "topicName": "Chuyên đề 12E: Thực hành phần mềm tạo trang web",
-    "chapterName": "Chủ đề 4: Tạo trang web với phần mềm và HTML/CSS (Tuần 12 – 20)",
+    "topicId": "tin-bai-23-28-tao-trang-web",
+    "topicName": "Thực hành tạo trang web bằng Google Sites",
+    "chapterName": "Chủ đề 7: Ứng dụng tin học (Tuần 22 – 23)",
     "type": "true_false",
     "content": "Bắt đầu năm học mới, trường em có phát động cuộc thi “Sáng tạo đồ dùng học tập từ phế liệu”. Ban tổ chức đã tạo một website để đưa thông tin về cuộc thi. Phần đầu trang có logo của trường, tiêu đề tương ứng tên gọi cuộc thi. Phần nội dung sẽ chia thành các phần: Thể lệ cuộc thi, Khối 10, Khối 11, Khối 12. Trang chủ đưa thông tin về thể lệ cuộc thi gồm có 1 poster, tệp văn bản dạng .pdf. Các thành phần Khối 10, Khối 11, Khối 12 sẽ đăng sản phầm các sản phâm dự thi theo khối. Mỗi sản phẩm gồm có một số hình ảnh chụp lại trong quá trình làm sản phẩm và lời thuyết minh.\n\nCác bạn lớp em vào website xem thông tin và có nêu một số ý kiến",
     "tfItems": [
@@ -32598,9 +32600,9 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-12E-TF-12",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-chuyen-de-12e-web",
-    "topicName": "Chuyên đề 12E: Thực hành phần mềm tạo trang web",
-    "chapterName": "Chủ đề 4: Tạo trang web với phần mềm và HTML/CSS (Tuần 12 – 20)",
+    "topicId": "tin-bai-23-28-tao-trang-web",
+    "topicName": "Thực hành tạo trang web bằng Google Sites",
+    "chapterName": "Chủ đề 7: Ứng dụng tin học (Tuần 22 – 23)",
     "type": "true_false",
     "content": "Đoàn thanh niên địa phương em đã xây dựng một website để đưa thông tin về các hoạt động ban chấp hành muốn bổ sung thêm 1 số thông tin về các hoạt động trong hoạt động trọng tâm trong mùa hè này. Trang chủ sẽ đăng tải một số hình ảnh và tên các dự án sắp thực hiện. Khi nháy chuột vào một hình ảnh sẽ chuyển đến trang web có thông tin chi tiết về dự án đó.",
     "tfItems": [
@@ -32638,9 +32640,9 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-12E-TF-13",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-chuyen-de-12e-web",
-    "topicName": "Chuyên đề 12E: Thực hành phần mềm tạo trang web",
-    "chapterName": "Chủ đề 4: Tạo trang web với phần mềm và HTML/CSS (Tuần 12 – 20)",
+    "topicId": "tin-bai-23-28-tao-trang-web",
+    "topicName": "Thực hành tạo trang web bằng Google Sites",
+    "chapterName": "Chủ đề 7: Ứng dụng tin học (Tuần 22 – 23)",
     "type": "true_false",
     "content": "Em và một số bạn có sở thích làm các chuỗi vòng đeo tay, đeo cổ. Nhóm của em muốn lập một website để giới thiệu sản phẩm và bán hàng để gây quỹ ủng hộ trẻ em khuyết tật website cần có trang web giới thiệu nhóm và dự án gây quỹ. Các sản phẩm được chia thành các nhóm “Vòng đeo tay”, “vòng đeo cổ” và các “Sản phẩm khác”. Tại mỗi trang giới thiệu về mỗi loại sản phẩm, có nhiều hình ảnh về các sản phẩm, dưới mỗi hình ảnh có kèm theo tên và giá. Khi người xem nhấp chuột vào hình ảnh hoặc tên sản phẩm thì chuyển sang trang giới thiệu chi tiết về sản phẩm đó.\n\nEm đã tham khảo ý kiến của một chuyên gia thiết kế website và nhận được các lời khuyên như sau:",
     "tfItems": [
@@ -32678,9 +32680,9 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-12E-TF-14",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-chuyen-de-12e-web",
-    "topicName": "Chuyên đề 12E: Thực hành phần mềm tạo trang web",
-    "chapterName": "Chủ đề 4: Tạo trang web với phần mềm và HTML/CSS (Tuần 12 – 20)",
+    "topicId": "tin-bai-23-28-tao-trang-web",
+    "topicName": "Thực hành tạo trang web bằng Google Sites",
+    "chapterName": "Chủ đề 7: Ứng dụng tin học (Tuần 22 – 23)",
     "type": "true_false",
     "content": "Một trường trung học phổ thông đang hướng đến kỷ niệm 50 năm ngày thành lập. Do đó, tại trang chủ của một poster đưa thông tin về thời gian, địa điểm tổ chức, thông tin người liên hệ. Tại trang “Giới thiệu” về trường có đăng tải một video khoảng 10 phút về lịch sử hình thành, quá trình phát triển của nhà trường. Phía dưới video có một số liên lạc kết đến các trang giới thiệu về Ban giám hiệu qua các thời kỳ, Các thành tích nổi bật đội ngũ nhà giáo và Cơ sở vật chất.\n\nEm và các bạn thảo luận vì cách xây dựng các nội dung phía trên như sau:",
     "tfItems": [
@@ -32758,9 +32760,9 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-12E-TF-16",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-chuyen-de-12e-web",
-    "topicName": "Chuyên đề 12E: Thực hành phần mềm tạo trang web",
-    "chapterName": "Chủ đề 4: Tạo trang web với phần mềm và HTML/CSS (Tuần 12 – 20)",
+    "topicId": "tin-bai-23-28-tao-trang-web",
+    "topicName": "Thực hành tạo trang web bằng Google Sites",
+    "chapterName": "Chủ đề 7: Ứng dụng tin học (Tuần 22 – 23)",
     "type": "true_false",
     "content": "Mẹ em và bạn bè cùng làm các món ăn truyền thống của Việt Nam để bán. Em hāy giúp mẹ tạo một website giới thiệu về nhóm đầu bếp tham gia, các món ăn và thực hiện nhận đơn đặt hàng trên web.\n\nEm đã tham khảo ý kiến của một chuyên gia thiết kế website và nhận được các lòi khuyên nhu sau:",
     "tfItems": [
@@ -32998,9 +33000,9 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-12E-TF-22",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-chuyen-de-12e-web",
-    "topicName": "Chuyên đề 12E: Thực hành phần mềm tạo trang web",
-    "chapterName": "Chủ đề 4: Tạo trang web với phần mềm và HTML/CSS (Tuần 12 – 20)",
+    "topicId": "tin-bai-23-28-tao-trang-web",
+    "topicName": "Thực hành tạo trang web bằng Google Sites",
+    "chapterName": "Chủ đề 7: Ứng dụng tin học (Tuần 22 – 23)",
     "type": "true_false",
     "content": "Bạn Hoa muốn tạo trang web giới thiệu sản phẩm nông nghiệp của địa phương. Trang web sẽ bao gồm ba trang chính là Giới thiệu, Sản phẩm và Liên hệ. Hoa cần tạo phần đầu trang cho tất cả các trang của website có thanh điều hướng (Menu), trong đó mỗi mục liên kết tới một trang web trong website.\n\nVới tình huống trên, một số bạn đã đưa ra các phát biểu dưới đây:",
     "tfItems": [
@@ -33038,9 +33040,9 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-12E-TF-23",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-chuyen-de-12e-web",
-    "topicName": "Chuyên đề 12E: Thực hành phần mềm tạo trang web",
-    "chapterName": "Chủ đề 4: Tạo trang web với phần mềm và HTML/CSS (Tuần 12 – 20)",
+    "topicId": "tin-bai-23-28-tao-trang-web",
+    "topicName": "Thực hành tạo trang web bằng Google Sites",
+    "chapterName": "Chủ đề 7: Ứng dụng tin học (Tuần 22 – 23)",
     "type": "true_false",
     "content": "Mai muốn tạo một trang web cá nhân để chia sẻ những bài viết về du lịch mà cô đã thực hiện. Tuy nhiên, cô ấy chưa có nhiều kinh nghiệm trong lập trình web. Một số bạn đã đưa ra những lời khuyên như sau:",
     "tfItems": [
@@ -33078,9 +33080,9 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-12E-TF-24",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-chuyen-de-12e-web",
-    "topicName": "Chuyên đề 12E: Thực hành phần mềm tạo trang web",
-    "chapterName": "Chủ đề 4: Tạo trang web với phần mềm và HTML/CSS (Tuần 12 – 20)",
+    "topicId": "tin-bai-23-28-tao-trang-web",
+    "topicName": "Thực hành tạo trang web bằng Google Sites",
+    "chapterName": "Chủ đề 7: Ứng dụng tin học (Tuần 22 – 23)",
     "type": "true_false",
     "content": "Một bạn học sinh muốn làm website chia sẻ CLB ngoại khóa ở trường. Website có một trang Giới thiệu để giới thiệu các CLB bạn yêu thích, trong đó các môn được phân theo các danh mục như Bơi lội, Cầu lông, bóng bàn, nghệ thuật… .Với mỗi môn, bạn đó muốn giới thiệu về thời gian và quy định khi tha gia CLB .\n\nSau đây là một số nhận xét của bạn đó về quá trình tạo website:",
     "tfItems": [
@@ -42196,10 +42198,10 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-TS26-L1-TF-06",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-chuyen-de-12e-web",
+    "topicId": "tin-bai-23-28-tao-trang-web",
     "isExamQuestion": true,
-    "topicName": "Chuyên đề 12E: Thực hành phần mềm tạo trang web",
-    "chapterName": "Chủ đề 4: Thực hành phần mềm tạo trang web (Tuần 12 – 20)",
+    "topicName": "Thực hành tạo trang web bằng Google Sites",
+    "chapterName": "Chủ đề 7: Ứng dụng tin học (Tuần 22 – 23)",
     "difficulty": "VanDung",
     "type": "true_false",
     "content": "Khoa Mắt của một bệnh viện muốn xây dựng một trang web để giới thiệu các gói phẫu thuật tật khúc xạ mắt. Trang web này cần có một thư viện đa phương tiện gồm ảnh các trang thiết bị hỗ trợ phẫu thuật và video phỏng vấn bệnh nhân đã phục hồi thị lực. Ngoài ra, trang web cũng cần có một biểu mẫu đặt lịch khám trực tuyến để người dùng nhập họ tên, số điện thoại và ngày giờ muốn khám. Phòng công nghệ thông tin của bệnh viện dự định sử dụng một phần mềm để tạo trang web này. Có một số nhận xét sau:",
@@ -43302,10 +43304,10 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-TS26-L2-TF-06",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-chuyen-de-12e-web",
+    "topicId": "tin-bai-23-28-tao-trang-web",
     "isExamQuestion": true,
-    "topicName": "Chuyên đề 12E: Thực hành phần mềm tạo trang web",
-    "chapterName": "Chủ đề 4: Thực hành phần mềm tạo trang web (Tuần 12 – 20)",
+    "topicName": "Thực hành tạo trang web bằng Google Sites",
+    "chapterName": "Chủ đề 7: Ứng dụng tin học (Tuần 22 – 23)",
     "difficulty": "VanDung",
     "type": "true_false",
     "content": "Một học sinh sử dụng phần mềm tạo trang web để xây dựng một website chia sẻ quá trình tự học đàn ghi-ta của cá nhân. Website gồm ba trang: Trang chủ, Video luyện tập, Gợi ý và có thanh điều hướng chứa các mục dẫn đến các trang đó. Trang Video luyện tập chứa các video được nhúng từ YouTube mà học sinh đã tải lên trước đó. Trang Gợi ý có biểu mẫu để người dùng điền thông tin bài hát muốn đề xuất. Để tiết kiệm thời gian dàn dựng bố cục, học sinh này sử dụng một mẫu có sẵn. Có một số ý kiến về việc tạo website này như sau:",
@@ -45335,10 +45337,10 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-TS25-B20-D02-TF-05",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-chuyen-de-12e-web",
+    "topicId": "tin-bai-23-28-tao-trang-web",
     "isExamQuestion": true,
-    "topicName": "Chuyên đề 12E: Thực hành phần mềm tạo trang web",
-    "chapterName": "Chủ đề 4: Thực hành phần mềm tạo trang web (Tuần 12 – 20)",
+    "topicName": "Thực hành tạo trang web bằng Google Sites",
+    "chapterName": "Chủ đề 7: Ứng dụng tin học (Tuần 22 – 23)",
     "difficulty": "ThongHieu",
     "type": "true_false",
     "content": "Trong dự án thiết kế trang web giới thiệu về trường THPT X, cần thiết kế thanh điều hướng gồm các mục Giới thiệu, Tin tức - Sự kiện, Hoạt động đoàn thể, Lịch công tác. Trong mục Giới thiệu có các trang con Lịch sử nhà trường, Thành tích nhà trường, Cơ cấu tổ chức. Trang web cũng có các bài viết chi tiết cho các nội dung tương ứng. Xem xét các công việc mà người thiết kế phải thực hiện.",
@@ -46494,10 +46496,10 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-TS25-B20-D03-TF-05",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-chuyen-de-12e-web",
+    "topicId": "tin-bai-23-28-tao-trang-web",
     "isExamQuestion": true,
-    "topicName": "Chuyên đề 12E: Thực hành phần mềm tạo trang web",
-    "chapterName": "Chủ đề 4: Thực hành phần mềm tạo trang web (Tuần 12 – 20)",
+    "topicName": "Thực hành tạo trang web bằng Google Sites",
+    "chapterName": "Chủ đề 7: Ứng dụng tin học (Tuần 22 – 23)",
     "difficulty": "ThongHieu",
     "type": "true_false",
     "content": "Học sinh tạo website từ thiện với 3 trang: Giới thiệu, Dự án, Sự kiện. Chọn các nhận xét đúng:",
@@ -47594,10 +47596,10 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-TS25-B20-D04-TF-03",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-chuyen-de-12e-web",
+    "topicId": "tin-bai-23-28-tao-trang-web",
     "isExamQuestion": true,
-    "topicName": "Chuyên đề 12E: Thực hành phần mềm tạo trang web",
-    "chapterName": "Chủ đề 4: Thực hành phần mềm tạo trang web (Tuần 12 – 20)",
+    "topicName": "Thực hành tạo trang web bằng Google Sites",
+    "chapterName": "Chủ đề 7: Ứng dụng tin học (Tuần 22 – 23)",
     "difficulty": "ThongHieu",
     "type": "true_false",
     "content": "Bạn là trưởng nhóm của một dự án phát triển website cho cửa hàng trực tuyến mới của một doanh nghiệp nhỏ. Doanh nghiệp này muốn xây dựng một trang web đơn giản với các tính năng cơ bản như trang chủ giới thiệu, trang sản phẩm, và trang liên hệ. Bạn và nhóm của mình đã thảo luận về cấu trúc và các bước cần thực hiện để xây dựng trang web này.",
@@ -47653,10 +47655,10 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-TS25-B20-D04-TF-04",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-chuyen-de-12e-web",
+    "topicId": "tin-bai-23-28-tao-trang-web",
     "isExamQuestion": true,
-    "topicName": "Chuyên đề 12E: Thực hành phần mềm tạo trang web",
-    "chapterName": "Chủ đề 4: Thực hành phần mềm tạo trang web (Tuần 12 – 20)",
+    "topicName": "Thực hành tạo trang web bằng Google Sites",
+    "chapterName": "Chủ đề 7: Ứng dụng tin học (Tuần 22 – 23)",
     "difficulty": "ThongHieu",
     "type": "true_false",
     "content": "Một nhà thiết kế web đang xem xét các yếu tố liên quan đến liên kết, thanh điều hướng và biểu mẫu trên trang web của mình. Họ muốn đảm bảo rằng người dùng có thể dễ dàng điều hướng và tương tác với các biểu mẫu một cách hiệu quả.",
@@ -49863,10 +49865,10 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-TS25-B20-D06-TF-05",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-chuyen-de-12e-web",
+    "topicId": "tin-bai-23-28-tao-trang-web",
     "isExamQuestion": true,
-    "topicName": "Chuyên đề 12E: Thực hành phần mềm tạo trang web",
-    "chapterName": "Chủ đề 4: Thực hành phần mềm tạo trang web (Tuần 12 – 20)",
+    "topicName": "Thực hành tạo trang web bằng Google Sites",
+    "chapterName": "Chủ đề 7: Ứng dụng tin học (Tuần 22 – 23)",
     "difficulty": "ThongHieu",
     "type": "true_false",
     "content": "Trước khi xuất bản trang web cần thực hiện thao tác sau đây.",
@@ -54568,10 +54570,10 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-TS25-B20-D12-TF-05",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-chuyen-de-12e-web",
+    "topicId": "tin-bai-23-28-tao-trang-web",
     "isExamQuestion": true,
-    "topicName": "Chuyên đề 12E: Thực hành phần mềm tạo trang web",
-    "chapterName": "Chủ đề 4: Thực hành phần mềm tạo trang web (Tuần 12 – 20)",
+    "topicName": "Thực hành tạo trang web bằng Google Sites",
+    "chapterName": "Chủ đề 7: Ứng dụng tin học (Tuần 22 – 23)",
     "difficulty": "ThongHieu",
     "type": "true_false",
     "content": "Trong dự án thiết kế trang web giới thiệu về trường THPT X, cần thiết kế thanh điều hướng gồm các mục Giới thiệu, Tin tức – Sự kiện, Hoạt động đoàn thể, Lịch công tác. Trong mục Giới thiệu có các trang con Lịch sử nhà trường, Thành tích nhà trường, Cơ cấu tổ chức. Trang web cũng có các bài viết chi tiết cho các nội dung tương ứng. Được giao nhiệm vụ thiết kế trang web này, giáo viên Nam nêu một số công việc cần thực hiện.",
@@ -55786,10 +55788,10 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-TS25-B20-D13-TF-05",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-chuyen-de-12e-web",
+    "topicId": "tin-bai-23-28-tao-trang-web",
     "isExamQuestion": true,
-    "topicName": "Chuyên đề 12E: Thực hành phần mềm tạo trang web",
-    "chapterName": "Chủ đề 4: Thực hành phần mềm tạo trang web (Tuần 12 – 20)",
+    "topicName": "Thực hành tạo trang web bằng Google Sites",
+    "chapterName": "Chủ đề 7: Ứng dụng tin học (Tuần 22 – 23)",
     "difficulty": "ThongHieu",
     "type": "true_false",
     "content": "Sau khi tự tìm hiểu về cấu trúc của một website, Bình rất hào hứng khoe với các bạn những nội dung mình học được như sau:",
@@ -57927,10 +57929,10 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-TS25-B20-D15-TF-05",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-chuyen-de-12e-web",
+    "topicId": "tin-bai-23-28-tao-trang-web",
     "isExamQuestion": true,
-    "topicName": "Chuyên đề 12E: Thực hành phần mềm tạo trang web",
-    "chapterName": "Chủ đề 4: Thực hành phần mềm tạo trang web (Tuần 12 – 20)",
+    "topicName": "Thực hành tạo trang web bằng Google Sites",
+    "chapterName": "Chủ đề 7: Ứng dụng tin học (Tuần 22 – 23)",
     "difficulty": "ThongHieu",
     "type": "true_false",
     "content": "Một học sinh thiết kế một website cho cửa hàng sách với 3 trang web: Trang giới thiệu cửa hàng, Trang danh mục sách, và Trang liên hệ. Học sinh đó đưa ra một số ý kiến sau:",
@@ -59027,10 +59029,10 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-TS25-B20-D16-TF-05",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-chuyen-de-12e-web",
+    "topicId": "tin-bai-23-28-tao-trang-web",
     "isExamQuestion": true,
-    "topicName": "Chuyên đề 12E: Thực hành phần mềm tạo trang web",
-    "chapterName": "Chủ đề 4: Thực hành phần mềm tạo trang web (Tuần 12 – 20)",
+    "topicName": "Thực hành tạo trang web bằng Google Sites",
+    "chapterName": "Chủ đề 7: Ứng dụng tin học (Tuần 22 – 23)",
     "difficulty": "VanDung",
     "type": "true_false",
     "content": "Một học sinh thiết kế một website cho quán cà phê với 3 trang web: Trang giới thiệu quán, Trang thực đơn, và Trang liên hệ. Học sinh đó đưa ra một số ý kiến sau:",
@@ -60186,10 +60188,10 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-TS25-B20-D17-TF-05",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-chuyen-de-12e-web",
+    "topicId": "tin-bai-23-28-tao-trang-web",
     "isExamQuestion": true,
-    "topicName": "Chuyên đề 12E: Thực hành phần mềm tạo trang web",
-    "chapterName": "Chủ đề 4: Thực hành phần mềm tạo trang web (Tuần 12 – 20)",
+    "topicName": "Thực hành tạo trang web bằng Google Sites",
+    "chapterName": "Chủ đề 7: Ứng dụng tin học (Tuần 22 – 23)",
     "difficulty": "VanDung",
     "type": "true_false",
     "content": "Một bạn học sinh thực hiện tạo website cá nhân gồm các trang web sau: Trang Giới thiệu cung cấp thông tin cá nhân gồm tên, ảnh đại diện và mô tả ngắn gọn về bản thân; Trang Dự án cung cấp danh sách dự án mà bạn đã tham gia, trong đó có hình ảnh và video minh họa cho mỗi dự án; Trang Blog chia sẻ những suy nghĩ, trải nghiệm về các lĩnh vực mà bạn quan tâm. Các trang đều có liên kết tới trang mạng xã hội của bạn.\nBạn học sinh đó có một số nhận xét sau đây:",
@@ -61273,10 +61275,10 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-TS25-B20-D18-TF-05",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-chuyen-de-12e-web",
+    "topicId": "tin-bai-23-28-tao-trang-web",
     "isExamQuestion": true,
-    "topicName": "Chuyên đề 12E: Thực hành phần mềm tạo trang web",
-    "chapterName": "Chủ đề 4: Thực hành phần mềm tạo trang web (Tuần 12 – 20)",
+    "topicName": "Thực hành tạo trang web bằng Google Sites",
+    "chapterName": "Chủ đề 7: Ứng dụng tin học (Tuần 22 – 23)",
     "difficulty": "VanDung",
     "type": "true_false",
     "content": "Một nhóm học sinh đang phát triển một trang web bán hàng trực tuyến với các trang chính gồm:\n• Trang Chủ: Hiển thị các sản phẩm nổi bật và thông tin khuyến mãi.\n• Trang Sản phẩm: Liệt kê danh mục sản phẩm kèm theo hình ảnh và mô tả chi tiết.\n• Trang Giỏ hàng: Cho phép người dùng xem các sản phẩm đã thêm vào giỏ và tiến hành thanh toán.\n• Trang Liên hệ: Cung cấp thông tin hỗ trợ khách hàng và biểu mẫu để gửi yêu cầu.\nNhóm học sinh đưa ra một số nhận xét sau về trang web của mình:",
@@ -62831,10 +62833,10 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-TS25-B20-D20-MC-17",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-cd3-thiet-bi-mang",
+    "topicId": "tin-bai-22-thiet-bi-so",
     "isExamQuestion": true,
-    "topicName": "Bài 3: Một số thiết bị Mạng thông dụng",
-    "chapterName": "Chủ đề 2: Mạng máy tính và Internet (Tuần 8 – 10)",
+    "topicName": "Thực hành kết nối thiết bị số (Bài 22)",
+    "chapterName": "Chủ đề 6: Máy tính và xã hội tri thức (Tuần 22 – 23)",
     "difficulty": "NhanBiet",
     "content": "Bluetooth là gì?",
     "options": [
@@ -62867,10 +62869,10 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-TS25-B20-D20-MC-18",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-cd3-thiet-bi-mang",
+    "topicId": "tin-bai-22-thiet-bi-so",
     "isExamQuestion": true,
-    "topicName": "Bài 3: Một số thiết bị Mạng thông dụng",
-    "chapterName": "Chủ đề 2: Mạng máy tính và Internet (Tuần 8 – 10)",
+    "topicName": "Thực hành kết nối thiết bị số (Bài 22)",
+    "chapterName": "Chủ đề 6: Máy tính và xã hội tri thức (Tuần 22 – 23)",
     "difficulty": "ThongHieu",
     "content": "Cổng USB thường được sử dụng để làm gì?",
     "options": [
@@ -62903,10 +62905,10 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-TS25-B20-D20-MC-19",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-cd3-thiet-bi-mang",
+    "topicId": "tin-bai-22-thiet-bi-so",
     "isExamQuestion": true,
-    "topicName": "Bài 3: Một số thiết bị Mạng thông dụng",
-    "chapterName": "Chủ đề 2: Mạng máy tính và Internet (Tuần 8 – 10)",
+    "topicName": "Thực hành kết nối thiết bị số (Bài 22)",
+    "chapterName": "Chủ đề 6: Máy tính và xã hội tri thức (Tuần 22 – 23)",
     "difficulty": "NhanBiet",
     "content": "HDMI là viết tắt của cụm từ nào?",
     "options": [
@@ -62939,10 +62941,10 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-TS25-B20-D20-MC-20",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-cd3-thiet-bi-mang",
+    "topicId": "tin-bai-22-thiet-bi-so",
     "isExamQuestion": true,
-    "topicName": "Bài 3: Một số thiết bị Mạng thông dụng",
-    "chapterName": "Chủ đề 2: Mạng máy tính và Internet (Tuần 8 – 10)",
+    "topicName": "Thực hành kết nối thiết bị số (Bài 22)",
+    "chapterName": "Chủ đề 6: Máy tính và xã hội tri thức (Tuần 22 – 23)",
     "difficulty": "NhanBiet",
     "content": "NFC (Near Field Communication) chủ yếu được ứng dụng ở đâu?",
     "options": [
@@ -64242,10 +64244,10 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-TS25-B10-D01-TF-04",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-chuyen-de-12e-web",
+    "topicId": "tin-bai-23-28-tao-trang-web",
     "isExamQuestion": true,
-    "topicName": "Chuyên đề 12E: Thực hành phần mềm tạo trang web",
-    "chapterName": "Chủ đề 4: Thực hành phần mềm tạo trang web (Tuần 12 – 20)",
+    "topicName": "Thực hành tạo trang web bằng Google Sites",
+    "chapterName": "Chủ đề 7: Ứng dụng tin học (Tuần 22 – 23)",
     "difficulty": "ThongHieu",
     "type": "true_false",
     "content": "Một bạn học sinh làm trang web giới thiệu về đặc sản địa phương với trên khắp thế giới gồm Trang chủ, Đặc sản và Liên hệ. Trang Đặc sản chứa danh sách các sản phẩm, mỗi sản phẩm được giới thiệu trong một bài riêng biệt, với mô tả chi tiết về sản phẩm, nguồn gốc, cách sử dụng và các tin liên quan khác. Địa phương có rất nhiều đặc sản và bạn cũng thu thập nhiều hình ảnh giới thiệu về mỗi đặc sản. Bạn học sinh đó đã đưa ra các nhận xét sau đây:",
@@ -65283,10 +65285,10 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-TS25-B10-D02-TF-05",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-chuyen-de-12e-web",
+    "topicId": "tin-bai-23-28-tao-trang-web",
     "isExamQuestion": true,
-    "topicName": "Chuyên đề 12E: Thực hành phần mềm tạo trang web",
-    "chapterName": "Chủ đề 4: Thực hành phần mềm tạo trang web (Tuần 12 – 20)",
+    "topicName": "Thực hành tạo trang web bằng Google Sites",
+    "chapterName": "Chủ đề 7: Ứng dụng tin học (Tuần 22 – 23)",
     "difficulty": "ThongHieu",
     "type": "true_false",
     "content": "Một công ti du lịch nội địa muốn xây dựng một trang web để quảng cáo các sản phẩm du lịch của họ cũng như quảng bá văn hóa vùng miền Việt Nam. Khi người xem có thông tin chi tiết về các sản phẩm, danh lam thắng cảnh và văn hóa trên các vùng miền của Việt Nam thì sẽ quan tâm đến sản phẩm du lịch của họ.",
@@ -66347,10 +66349,10 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-TS25-B10-D03-TF-05",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-chuyen-de-12e-web",
+    "topicId": "tin-bai-23-28-tao-trang-web",
     "isExamQuestion": true,
-    "topicName": "Chuyên đề 12E: Thực hành phần mềm tạo trang web",
-    "chapterName": "Chủ đề 4: Thực hành phần mềm tạo trang web (Tuần 12 – 20)",
+    "topicName": "Thực hành tạo trang web bằng Google Sites",
+    "chapterName": "Chủ đề 7: Ứng dụng tin học (Tuần 22 – 23)",
     "difficulty": "ThongHieu",
     "type": "true_false",
     "content": "Một bạn thực hiện tạo website cho một cửa hàng trực tuyến gồm 3 trang web sau: Trang chủ, Sản phẩm, Liên hệ. Bạn học sinh đó có một số nhận xét sau đây:",
@@ -67506,10 +67508,10 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-TS25-B10-D05-TF-06",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-chuyen-de-12e-web",
+    "topicId": "tin-bai-23-28-tao-trang-web",
     "isExamQuestion": true,
-    "topicName": "Chuyên đề 12E: Thực hành phần mềm tạo trang web",
-    "chapterName": "Chủ đề 4: Thực hành phần mềm tạo trang web (Tuần 12 – 20)",
+    "topicName": "Thực hành tạo trang web bằng Google Sites",
+    "chapterName": "Chủ đề 7: Ứng dụng tin học (Tuần 22 – 23)",
     "difficulty": "ThongHieu",
     "type": "true_false",
     "content": "Một học sinh thực hiện tạo website cho câu lạc bộ thể thao gồm 3 trang web: Giới thiệu câu lạc bộ, Lịch thi đấu, và Hình ảnh hoạt động. Học sinh đó có một số nhận xét sau đây:",
@@ -68547,10 +68549,10 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-TS25-B10-D06-TF-05",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-chuyen-de-12e-web",
+    "topicId": "tin-bai-23-28-tao-trang-web",
     "isExamQuestion": true,
-    "topicName": "Chuyên đề 12E: Thực hành phần mềm tạo trang web",
-    "chapterName": "Chủ đề 4: Thực hành phần mềm tạo trang web (Tuần 12 – 20)",
+    "topicName": "Thực hành tạo trang web bằng Google Sites",
+    "chapterName": "Chủ đề 7: Ứng dụng tin học (Tuần 22 – 23)",
     "difficulty": "ThongHieu",
     "type": "true_false",
     "content": "Một học sinh thực hiện tạo website cho câu lạc bộ thể thao gồm 3 trang web: Giới thiệu câu lạc bộ, Lịch thi đấu, và Hình ảnh hoạt động. Học sinh đó có một số nhận xét sau đây:",
@@ -70888,10 +70890,10 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-TS25-B10-D09-TF-05",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-chuyen-de-12e-web",
+    "topicId": "tin-bai-23-28-tao-trang-web",
     "isExamQuestion": true,
-    "topicName": "Chuyên đề 12E: Thực hành phần mềm tạo trang web",
-    "chapterName": "Chủ đề 4: Thực hành phần mềm tạo trang web (Tuần 12 – 20)",
+    "topicName": "Thực hành tạo trang web bằng Google Sites",
+    "chapterName": "Chủ đề 7: Ứng dụng tin học (Tuần 22 – 23)",
     "difficulty": "ThongHieu",
     "type": "true_false",
     "content": "Một bạn sử dụng phần mềm tạo trang web để tạo website giới thiệu về các địa điểm du lịch nổi tiếng của địa phương gồm 3 trang: Trang chủ, Danh lam thắng cảnh và Liên hệ. Bạn muốn tạo phần đầu trang có biểu ngữ, logo và thanh điều hướng đế liên kết các trang web trong website với nhau. Bạn có một vài nhận xét như sau:",
@@ -71988,10 +71990,10 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-TS25-B10-D10-TF-05",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-chuyen-de-12e-web",
+    "topicId": "tin-bai-23-28-tao-trang-web",
     "isExamQuestion": true,
-    "topicName": "Chuyên đề 12E: Thực hành phần mềm tạo trang web",
-    "chapterName": "Chủ đề 4: Thực hành phần mềm tạo trang web (Tuần 12 – 20)",
+    "topicName": "Thực hành tạo trang web bằng Google Sites",
+    "chapterName": "Chủ đề 7: Ứng dụng tin học (Tuần 22 – 23)",
     "difficulty": "ThongHieu",
     "type": "true_false",
     "content": "Một học sinh thực hiện tạo vvebsite cho một tổ chức từ thiện gồm 3 trang web sau: Giới thiệu về tổ chức, Thông tin dự án, Sự kiện. Bạn học sinh đó có một số nhận xét sau đây:",
@@ -73088,10 +73090,10 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-TS25-B20-D09-TF-05",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-chuyen-de-12e-web",
+    "topicId": "tin-bai-23-28-tao-trang-web",
     "isExamQuestion": true,
-    "topicName": "Chuyên đề 12E: Thực hành phần mềm tạo trang web",
-    "chapterName": "Chủ đề 4: Thực hành phần mềm tạo trang web (Tuần 12 – 20)",
+    "topicName": "Thực hành tạo trang web bằng Google Sites",
+    "chapterName": "Chủ đề 7: Ứng dụng tin học (Tuần 22 – 23)",
     "difficulty": "ThongHieu",
     "type": "true_false",
     "content": "Một học sinh thực hiện tạo website cho một tổ chức từ thiện gồm 3 trang web sau: Giới thiệu về tổ chức, Thông tin dự án, Sự kiện. Bạn học sinh đó có một số nhận xét sau đây:",
@@ -73602,10 +73604,10 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-TS25-B10-D04-MC-05",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-chuyen-de-12e-web",
+    "topicId": "tin-bai-23-28-tao-trang-web",
     "isExamQuestion": true,
-    "topicName": "Chuyên đề 12E: Thực hành phần mềm tạo trang web",
-    "chapterName": "Chủ đề 4: Thực hành phần mềm tạo trang web (Tuần 12 – 20)",
+    "topicName": "Thực hành tạo trang web bằng Google Sites",
+    "chapterName": "Chủ đề 7: Ứng dụng tin học (Tuần 22 – 23)",
     "difficulty": "NhanBiet",
     "content": "Trang web cần có ít nhất bao nhiêu trang chính theo bài học?",
     "options": [
@@ -73998,10 +74000,10 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-TS25-B10-D04-MC-16",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-chuyen-de-12e-web",
+    "topicId": "tin-bai-23-28-tao-trang-web",
     "isExamQuestion": true,
-    "topicName": "Chuyên đề 12E: Thực hành phần mềm tạo trang web",
-    "chapterName": "Chủ đề 4: Thực hành phần mềm tạo trang web (Tuần 12 – 20)",
+    "topicName": "Thực hành tạo trang web bằng Google Sites",
+    "chapterName": "Chủ đề 7: Ứng dụng tin học (Tuần 22 – 23)",
     "difficulty": "ThongHieu",
     "content": "Để mọi người đăng ký tham gia các câu lạc bộ, trang web cần có thêm trang nào?",
     "options": [
@@ -74440,10 +74442,10 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-TS25-B10-D04-TF-05",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-chuyen-de-12e-web",
+    "topicId": "tin-bai-23-28-tao-trang-web",
     "isExamQuestion": true,
-    "topicName": "Chuyên đề 12E: Thực hành phần mềm tạo trang web",
-    "chapterName": "Chủ đề 4: Thực hành phần mềm tạo trang web (Tuần 12 – 20)",
+    "topicName": "Thực hành tạo trang web bằng Google Sites",
+    "chapterName": "Chủ đề 7: Ứng dụng tin học (Tuần 22 – 23)",
     "difficulty": "ThongHieu",
     "type": "true_false",
     "content": "Khi xây dựng trang web theo chủ đề đã chọn, các yêu cầu sau là đúng hay sai?",
@@ -75540,10 +75542,10 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-TS25-B10-D08-TF-05",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-chuyen-de-12e-web",
+    "topicId": "tin-bai-23-28-tao-trang-web",
     "isExamQuestion": true,
-    "topicName": "Chuyên đề 12E: Thực hành phần mềm tạo trang web",
-    "chapterName": "Chủ đề 4: Thực hành phần mềm tạo trang web (Tuần 12 – 20)",
+    "topicName": "Thực hành tạo trang web bằng Google Sites",
+    "chapterName": "Chủ đề 7: Ứng dụng tin học (Tuần 22 – 23)",
     "difficulty": "ThongHieu",
     "type": "true_false",
     "content": "Một học sinh thực hiện tạo website cho một tổ chức từ thiện gồm 3 trang web sau: Giới thiệu về tổ chức, Thông tin dự án, Sự kiện. Bạn học sinh đó có một số nhận xét sau đây:",
@@ -77374,10 +77376,10 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-TS25-B20-D19-TF-05",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-cd3-thiet-bi-mang",
+    "topicId": "tin-bai-22-thiet-bi-so",
     "isExamQuestion": true,
-    "topicName": "Bài 3: Một số thiết bị Mạng thông dụng",
-    "chapterName": "Chủ đề 2: Mạng máy tính và Internet (Tuần 8 – 10)",
+    "topicName": "Thực hành kết nối thiết bị số (Bài 22)",
+    "chapterName": "Chủ đề 6: Máy tính và xã hội tri thức (Tuần 22 – 23)",
     "difficulty": "ThongHieu",
     "type": "true_false",
     "content": "Trong một giờ học, các bạn trong lớp cần kết nối laptop để chiếu nội dung thuyết trình lên màn hình tivi. Các bạn có một số nhận xét về việc kết nối các thiết bị với máy tính như sau:",
@@ -78756,10 +78758,10 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-TS25-2026-LamDong-D01-TF-06",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-chuyen-de-12e-web",
+    "topicId": "tin-bai-23-28-tao-trang-web",
     "isExamQuestion": true,
-    "topicName": "Chuyên đề 12E: Thực hành phần mềm tạo trang web",
-    "chapterName": "Chủ đề 4: Thực hành phần mềm tạo trang web (Tuần 12 – 20)",
+    "topicName": "Thực hành tạo trang web bằng Google Sites",
+    "chapterName": "Chủ đề 7: Ứng dụng tin học (Tuần 22 – 23)",
     "difficulty": "ThongHieu",
     "type": "true_false",
     "content": "Một nhóm học sinh xây dựng website bằng phần mềm để giới thiệu các sản phẩm tái chế nhằm bảo vệ môi trường. Mỗi trang web gồm các nội dung như văn bản giới thiệu, hình ảnh sản phẩm, video hướng dẫn tái chế và các liên kết đến những trang thông tin về môi trường. Nhóm cũng sử dụng phần mềm chỉnh sửa ảnh để thiết kế banner và tạo ảnh động. Một học sinh đưa ra các nhận định sau:",
@@ -79856,10 +79858,10 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-TS25-2026-DaNang-D01-TF-05",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-chuyen-de-12e-web",
+    "topicId": "tin-bai-23-28-tao-trang-web",
     "isExamQuestion": true,
-    "topicName": "Chuyên đề 12E: Thực hành phần mềm tạo trang web",
-    "chapterName": "Chủ đề 4: Thực hành phần mềm tạo trang web (Tuần 12 – 20)",
+    "topicName": "Thực hành tạo trang web bằng Google Sites",
+    "chapterName": "Chủ đề 7: Ứng dụng tin học (Tuần 22 – 23)",
     "difficulty": "ThongHieu",
     "type": "true_false",
     "content": "Một nhóm học sinh đang thiết kế website giới thiệu câu lạc bộ Tin học của trường bằng phần mềm tạo trang web. Website gồm các trang: Trang chủ, Hoạt động, Thành viên, Đăng kí và Liên hệ. Để thuận tiện cho việc sử dụng, trên mỗi trang đều có phần đầu trang chứa thanh điều hướng giúp người dùng dễ dàng chuyển đến các trang khác. Trong quá trình thảo luận xây dựng website, các bạn học sinh đã đưa ra một số ý kiến sau:",
@@ -80894,10 +80896,10 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-TS25-2026-AnGiang-D01-TF-06",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-chuyen-de-12e-web",
+    "topicId": "tin-bai-23-28-tao-trang-web",
     "isExamQuestion": true,
-    "topicName": "Chuyên đề 12E: Thực hành phần mềm tạo trang web",
-    "chapterName": "Chủ đề 4: Thực hành phần mềm tạo trang web (Tuần 12 – 20)",
+    "topicName": "Thực hành tạo trang web bằng Google Sites",
+    "chapterName": "Chủ đề 7: Ứng dụng tin học (Tuần 22 – 23)",
     "difficulty": "ThongHieu",
     "type": "true_false",
     "content": "Nhân dịp Tết Nguyên đán, nhà trường tổ chức một hội chợ Tết nhằm gây quỹ từ thiện, trong đó mỗi lớp phụ trách một gian hàng riêng. Em và một số bạn trong lớp 12A được giao nhiệm vụ xây dựng một website để giới thiệu gian hàng của lớp, đồng thời hỗ trợ mọi người đặt trước các sản phẩm như đồ ăn, đồ trang trí, bao lì xì, … Sau khi tìm hiểu, nhóm đưa ra các nhận định sau:",
@@ -82901,10 +82903,10 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-TS25-TH-Gialai-D02-TF-05",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-chuyen-de-12e-web",
+    "topicId": "tin-bai-23-28-tao-trang-web",
     "isExamQuestion": true,
-    "topicName": "Chuyên đề 12E: Thực hành phần mềm tạo trang web",
-    "chapterName": "Chủ đề 4: Thực hành phần mềm tạo trang web (Tuần 12 – 20)",
+    "topicName": "Thực hành tạo trang web bằng Google Sites",
+    "chapterName": "Chủ đề 7: Ứng dụng tin học (Tuần 22 – 23)",
     "difficulty": "ThongHieu",
     "type": "true_false",
     "content": "Một học sinh sử dụng công cụ tạo website trực tuyến (như Google Sites) để làm trang web giới thiệu Câu lạc bộ Tin học của trường. Website dự kiến có các trang: Trang chủ, Thành viên, Sản phẩm và Tài liệu. Trong phần Sản phẩm, bạn muốn đăng các bài viết hướng dẫn lập trình kèm hình ảnh minh họa và video bài giảng từ kênh YouTube của Câu lạc bộ. Dưới đây là các nhận xét của bạn học sinh đó:",
@@ -87285,10 +87287,10 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-TS25-TH-Vinhlong-D01-TF-06",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-chuyen-de-12e-web",
+    "topicId": "tin-bai-23-28-tao-trang-web",
     "isExamQuestion": true,
-    "topicName": "Chuyên đề 12E: Thực hành phần mềm tạo trang web",
-    "chapterName": "Chủ đề 4: Thực hành phần mềm tạo trang web (Tuần 12 – 20)",
+    "topicName": "Thực hành tạo trang web bằng Google Sites",
+    "chapterName": "Chủ đề 7: Ứng dụng tin học (Tuần 22 – 23)",
     "difficulty": "ThongHieu",
     "type": "true_false",
     "content": "Bạn C được giáo viên chủ nhiệm giao nhiệm vụ làm website cho lớp. Website dùng để vinh danh các bạn trong lớp đạt thành tích tốt khi tham gia hoạt động phong trào. Nội dung vinh danh gồm hình ảnh học sinh và thành tích đạt được (dạng văn bản). Một số bạn trong lớp có các nhận xét như sau:",
@@ -88349,10 +88351,10 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-TS25-TH-Quangtri-D01-TF-05",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-chuyen-de-12e-web",
+    "topicId": "tin-bai-23-28-tao-trang-web",
     "isExamQuestion": true,
-    "topicName": "Chuyên đề 12E: Thực hành phần mềm tạo trang web",
-    "chapterName": "Chủ đề 4: Thực hành phần mềm tạo trang web (Tuần 12 – 20)",
+    "topicName": "Thực hành tạo trang web bằng Google Sites",
+    "chapterName": "Chủ đề 7: Ứng dụng tin học (Tuần 22 – 23)",
     "difficulty": "ThongHieu",
     "type": "true_false",
     "content": "Để giới thiệu vẻ đẹp và các di tích lịch sử của quê hương đến bạn bè quốc tế, một nhóm học sinh muốn sử dụng phần mềm tạo trang web để xây dựng website mang tên \"Du lịch Quảng Trị\". Website được dự kiến có cấu trúc như sau: - Phần đầu trang (Header): Chứa tiêu đề website và hình ảnh biểu tượng (logo) của tỉnh. - Thanh Banner: Sử dụng hiệu ứng trình chiếu (slider) các hình ảnh tiêu biểu về Thành cổ Quảng Trị, Địa đạo Vịnh Mốc, Đảo Cồn Cỏ, Động Phong Nha, Thành Đồng Hới. - Thanh điều hướng (Navigation Bar): Gồm các mục chính: Di tích lịch sử, Danh lam thắng cảnh và Ẩm thực địa phương. - Nội dung: Tại mục Ẩm thực địa phương, nhóm dự kiến tạo các trang con chi tiết cho từng món đặc sản như: Bánh lọc, Cháo bột, Gà Cùa... có kèm theo video hướng dẫn chế biến. Trong quá trình thảo luận xây dựng website này, các bạn học sinh đã đưa ra các ý kiến sau:",
@@ -90474,10 +90476,10 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-TS25-TH-Travinh-D01-TF-06",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-chuyen-de-12e-web",
+    "topicId": "tin-bai-23-28-tao-trang-web",
     "isExamQuestion": true,
-    "topicName": "Chuyên đề 12E: Thực hành phần mềm tạo trang web",
-    "chapterName": "Chủ đề 4: Thực hành phần mềm tạo trang web (Tuần 12 – 20)",
+    "topicName": "Thực hành tạo trang web bằng Google Sites",
+    "chapterName": "Chủ đề 7: Ứng dụng tin học (Tuần 22 – 23)",
     "difficulty": "ThongHieu",
     "type": "true_false",
     "content": "Một nhóm học sinh muốn tạo một website quảng bá du lịch cho tỉnh/thành phố quê hương mình. Nội dung cần giới thiệu bao gồm danh lam thắng cảnh, ảm thực, văn hóa truyền thống, tin tức sự kiện. Website cần có một hình ảnh dạng logo đặt tại góc trên bên trái trang chủ và hình ảnh này cần được xuất hiện ở mọi trang web trong toàn bộ website. Sau đây, nhóm học sinh đưa ra các ý kiến về thiết kế website nói trên:",
@@ -92720,10 +92722,10 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-TS25-TH26-Camau-D01-TF-06",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-chuyen-de-12e-web",
+    "topicId": "tin-bai-23-28-tao-trang-web",
     "isExamQuestion": true,
-    "topicName": "Chuyên đề 12E: Thực hành phần mềm tạo trang web",
-    "chapterName": "Chủ đề 4: Thực hành phần mềm tạo trang web (Tuần 12 – 20)",
+    "topicName": "Thực hành tạo trang web bằng Google Sites",
+    "chapterName": "Chủ đề 7: Ứng dụng tin học (Tuần 22 – 23)",
     "difficulty": "ThongHieu",
     "type": "true_false",
     "content": "Một nhóm học sinh thực hiện dự án xây dựng website \"Việt Nam – Vẻ đẹp tiềm ẩn\" bằng công cụ Google Sites để giới thiệu danh lam thắng cảnh các vùng miền. Trong quá trình thiết kế và hoàn thiện, các thành viên có đưa ra các nhận xét sau:",
@@ -93915,10 +93917,10 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-TS25-2025a-Nghean-D01-TF-06",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-chuyen-de-12e-web",
+    "topicId": "tin-bai-23-28-tao-trang-web",
     "isExamQuestion": true,
-    "topicName": "Chuyên đề 12E: Thực hành phần mềm tạo trang web",
-    "chapterName": "Chủ đề 4: Thực hành phần mềm tạo trang web (Tuần 12 – 20)",
+    "topicName": "Thực hành tạo trang web bằng Google Sites",
+    "chapterName": "Chủ đề 7: Ứng dụng tin học (Tuần 22 – 23)",
     "difficulty": "ThongHieu",
     "type": "true_false",
     "content": "Ba mẹ của học sinh Dung sở hữu một cơ sở sản xuất thủ công mỹ nghệ mây tre đan. Để tìm kiếm và mở rộng thị trường tiêu thụ, ba mẹ nhờ Dung và một số bạn cùng lớp sử dụng phần mềm tạo trang web để tạo một website giới thiệu quảng bá về sản phẩm gồm 3 trang: Trang chủ, trang giới thiêu, trang liên hệ. Dung và các bạn muốn tạo phần đầu trang có biểu ngữ, logo và thanh điều hướng để liên kết 3 trang web trong website lại với nhau. Các bạn học sinh đưa ra các nhận định như sau:",
@@ -94835,10 +94837,10 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-TS25-2025a-Kiengiang-D01-TF-05",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-chuyen-de-12e-web",
+    "topicId": "tin-bai-23-28-tao-trang-web",
     "isExamQuestion": true,
-    "topicName": "Chuyên đề 12E: Thực hành phần mềm tạo trang web",
-    "chapterName": "Chủ đề 4: Thực hành phần mềm tạo trang web (Tuần 12 – 20)",
+    "topicName": "Thực hành tạo trang web bằng Google Sites",
+    "chapterName": "Chủ đề 7: Ứng dụng tin học (Tuần 22 – 23)",
     "difficulty": "ThongHieu",
     "type": "true_false",
     "content": "Nhà trường tổ chức cuộc thi thiết kế website cho các lớp khối 12. Mỗi lớp gồm 3 trang web sau: Giới thiệu về tổ chức lớp, Sở thích của các thành viên, Hình ảnh về buổi học tập trải nghiệm. Một số học sinh đưa ra các nhận xét như sau:",
@@ -95909,10 +95911,10 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-TS25-2025a-Haugiang-D01-TF-06",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-chuyen-de-12e-web",
+    "topicId": "tin-bai-23-28-tao-trang-web",
     "isExamQuestion": true,
-    "topicName": "Chuyên đề 12E: Thực hành phần mềm tạo trang web",
-    "chapterName": "Chủ đề 4: Thực hành phần mềm tạo trang web (Tuần 12 – 20)",
+    "topicName": "Thực hành tạo trang web bằng Google Sites",
+    "chapterName": "Chủ đề 7: Ứng dụng tin học (Tuần 22 – 23)",
     "difficulty": "ThongHieu",
     "type": "true_false",
     "content": "Một nhóm học sinh đã tạo website cung cấp tài liệu tự ôn tập môn Tin học cấp trung học phổ thông. Website sẽ bao gồm năm trang chính là Giới thiệu, Lớp 10, Lớp 11, Lớp 12, Liên hệ. Nhóm thống nhất tạo thanh điều hướng ở đầu trang cho tất cả các trang của website, với mỗi mục sẽ liên kết tới một trang web trong website. Với cách làm trên, các bạn ở nhóm khác đã đưa ra ý kiến như sau:",
@@ -100546,10 +100548,10 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-TS25-2025a-Vungtau-D01-TF-05",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-chuyen-de-12e-web",
+    "topicId": "tin-bai-23-28-tao-trang-web",
     "isExamQuestion": true,
-    "topicName": "Chuyên đề 12E: Thực hành phần mềm tạo trang web",
-    "chapterName": "Chủ đề 4: Thực hành phần mềm tạo trang web (Tuần 12 – 20)",
+    "topicName": "Thực hành tạo trang web bằng Google Sites",
+    "chapterName": "Chủ đề 7: Ứng dụng tin học (Tuần 22 – 23)",
     "difficulty": "ThongHieu",
     "type": "true_false",
     "content": "Một học sinh sử dụng phần mềm thiết kế website giới thiệu câu lạc bộ thể thao của trường, gồm có 3 trang: Giới thiệu CLB, Lịch tập luyện, Hình ảnh hoạt động. Trước khi thiết kế, học sinh này đã có một số nhận định sau:",
@@ -103375,10 +103377,10 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-TS25-2025a-De47-D01-TF-06",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-chuyen-de-12e-web",
+    "topicId": "tin-bai-23-28-tao-trang-web",
     "isExamQuestion": true,
-    "topicName": "Chuyên đề 12E: Thực hành phần mềm tạo trang web",
-    "chapterName": "Chủ đề 4: Thực hành phần mềm tạo trang web (Tuần 12 – 20)",
+    "topicName": "Thực hành tạo trang web bằng Google Sites",
+    "chapterName": "Chủ đề 7: Ứng dụng tin học (Tuần 22 – 23)",
     "difficulty": "ThongHieu",
     "type": "true_false",
     "content": "Các bạn lớp 12/12 trường THPT Đặng Huy Trứ muốn xây dựng website để giúp người dân trên địa bàn Hương Trà quảng bá và bán nông sản của địa phương mình. Trang Web sẽ gồm ba trang chính là Trang chủ, Nông sản và Liên hệ. Một số bạn học sinh đưa ra các phát biểu sau:",
@@ -104259,10 +104261,10 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-TS25-2025a-De49-D01-TF-06",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-chuyen-de-12e-web",
+    "topicId": "tin-bai-23-28-tao-trang-web",
     "isExamQuestion": true,
-    "topicName": "Chuyên đề 12E: Thực hành phần mềm tạo trang web",
-    "chapterName": "Chủ đề 4: Thực hành phần mềm tạo trang web (Tuần 12 – 20)",
+    "topicName": "Thực hành tạo trang web bằng Google Sites",
+    "chapterName": "Chủ đề 7: Ứng dụng tin học (Tuần 22 – 23)",
     "difficulty": "ThongHieu",
     "type": "true_false",
     "content": "Thùy Linh muốn tạo 1 trang Web cung cấp tài liệu cho học sinh tự học môn Tin học. Trang Web sẽ gồm 3 trang chính là giới thiệu, tài liệu và liên hệ. Thùy Linh cần tạo phần đầu trang cho tất cả các trang của website có thanh điều hướng, trong đó 1 mục liên kết tới 1 trang Web trong website. Với tình huống trên, một số bạn đưa ra các phát biểu như sau:",
@@ -104750,10 +104752,10 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-TS25-2025a-De52-D01-MC-16",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-chuyen-de-12e-web",
+    "topicId": "tin-bai-23-28-tao-trang-web",
     "isExamQuestion": true,
-    "topicName": "Chuyên đề 12E: Thực hành phần mềm tạo trang web",
-    "chapterName": "Chủ đề 4: Thực hành phần mềm tạo trang web (Tuần 12 – 20)",
+    "topicName": "Thực hành tạo trang web bằng Google Sites",
+    "chapterName": "Chủ đề 7: Ứng dụng tin học (Tuần 22 – 23)",
     "difficulty": "ThongHieu",
     "content": "Chọn phương án mô tả đúng quy trình của việc hoàn thiện và xuất trang Web?",
     "options": [
@@ -105310,10 +105312,10 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-TS25-2025a-De52-D01-TF-06",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-chuyen-de-12e-web",
+    "topicId": "tin-bai-23-28-tao-trang-web",
     "isExamQuestion": true,
-    "topicName": "Chuyên đề 12E: Thực hành phần mềm tạo trang web",
-    "chapterName": "Chủ đề 4: Thực hành phần mềm tạo trang web (Tuần 12 – 20)",
+    "topicName": "Thực hành tạo trang web bằng Google Sites",
+    "chapterName": "Chủ đề 7: Ứng dụng tin học (Tuần 22 – 23)",
     "difficulty": "ThongHieu",
     "type": "true_false",
     "content": "Thầy Linh muốn tạo một website cung cấp tài liệu cho học sinh tự học môn Tin học. Website này sẽ bao gồm ba trang chính: Giới thiệu, Tài liệu và Liên hệ. Thầy Linh cần tạo phần đầu trang cho tất cả các trang của website có thanh điều hướng, trong đó mỗi mục sẽ liên kết tới một trang trong cùng website. Với tình huống trên, một số bạn đưa ra các phát biểu sau đây:",
@@ -105664,10 +105666,10 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-TS25-2025a-De56-D01-TF-02",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-chuyen-de-12e-web",
+    "topicId": "tin-bai-23-28-tao-trang-web",
     "isExamQuestion": true,
-    "topicName": "Chuyên đề 12E: Thực hành phần mềm tạo trang web",
-    "chapterName": "Chủ đề 4: Thực hành phần mềm tạo trang web (Tuần 12 – 20)",
+    "topicName": "Thực hành tạo trang web bằng Google Sites",
+    "chapterName": "Chủ đề 7: Ứng dụng tin học (Tuần 22 – 23)",
     "difficulty": "ThongHieu",
     "type": "true_false",
     "content": "Bạn A thực hiện tạo website cá nhân gồm các trang web sau: Trang Giới thiệu cung cấp thông tin cá nhân gồm tên, ngày sinh, địa chỉ và mô tả ngắn về bản thân; Trang Dự án cung cấp danh sách dự án tình nguyện mà bạn đã tham gia, trong đó có tên dự án, mô tả nội dung dự án; Trang Blog chia sẻ những suy nghĩ, trải nghiệm về các lĩnh vực mà bạn quan tâm. Các trang đều có liên kết tới trang mạng xã hội của bạn. Bạn học sinh đó có một số nhận xét sau đây:",
@@ -106810,10 +106812,10 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-TS25-2025a-De58-D01-TF-05",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-chuyen-de-12e-web",
+    "topicId": "tin-bai-23-28-tao-trang-web",
     "isExamQuestion": true,
-    "topicName": "Chuyên đề 12E: Thực hành phần mềm tạo trang web",
-    "chapterName": "Chủ đề 4: Thực hành phần mềm tạo trang web (Tuần 12 – 20)",
+    "topicName": "Thực hành tạo trang web bằng Google Sites",
+    "chapterName": "Chủ đề 7: Ứng dụng tin học (Tuần 22 – 23)",
     "difficulty": "VanDung",
     "type": "true_false",
     "content": "Trong tiết Tin học, cô giáo yêu cầu học sinh thực hành thiết kế một trang web đơn giản bằng phần mềm hỗ trợ tạo trang web trực tuyến. Linh chọn một công cụ phù hợp để tạo trang web giới thiệu câu lạc bộ học tập của lớp. Cô sử dụng các tính năng có sẵn để chèn hình ảnh, văn bản, liên kết và chọn bố cục phù hợp. Sau khi hoàn thành, Linh chia sẻ trang web cho bạn bè xem thử, nhưng một số bạn không thể truy cập. Lúc đó, Linh mới nhận ra mình chưa thiết lập đúng chế độ chia sẻ. Một số ý kiến như sau:",
@@ -107933,10 +107935,10 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-TS25-2025a-De59-D01-TF-05",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-chuyen-de-12e-web",
+    "topicId": "tin-bai-23-28-tao-trang-web",
     "isExamQuestion": true,
-    "topicName": "Chuyên đề 12E: Thực hành phần mềm tạo trang web",
-    "chapterName": "Chủ đề 4: Thực hành phần mềm tạo trang web (Tuần 12 – 20)",
+    "topicName": "Thực hành tạo trang web bằng Google Sites",
+    "chapterName": "Chủ đề 7: Ứng dụng tin học (Tuần 22 – 23)",
     "difficulty": "ThongHieu",
     "type": "true_false",
     "content": "Huy được chủ nhiệm CLB Tin của trường giao nhiệm vụ thiết kế một trang web giới thiệu về CLB, sử dụng phần mềm tạo trang web trực tuyến. Huy tạo một dự án trang web, chọn các mẫu giao diện có sẵn để thiết kế các trang: Trang chủ, Hoạt động và Đăng ký thành viên. Sau đó, cậu sử dụng các tiện ích có sẵn của phần mềm thêm vào văn bản, hình ảnh, liên kết và biểu mẫu đăng kí thành viên. Sau khi quan sát trang web, các bạn của Huy đưa ra các ý kiến như sau:",
@@ -108228,10 +108230,10 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-TS25-2025a-De64-D01-TF-05",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-chuyen-de-12e-web",
+    "topicId": "tin-bai-23-28-tao-trang-web",
     "isExamQuestion": true,
-    "topicName": "Chuyên đề 12E: Thực hành phần mềm tạo trang web",
-    "chapterName": "Chủ đề 4: Thực hành phần mềm tạo trang web (Tuần 12 – 20)",
+    "topicName": "Thực hành tạo trang web bằng Google Sites",
+    "chapterName": "Chủ đề 7: Ứng dụng tin học (Tuần 22 – 23)",
     "difficulty": "ThongHieu",
     "type": "true_false",
     "content": "Trong dự án thiết kế trang web giới thiệu về trường THPT, cần thiết kế thanh điều hướng gồm các mục Giới thiệu, Tin tức – Sự kiện, Hoạt động đoàn thể, Lịch công tác. Trong mục Giới thiệu có các mục con Lịch sử nhà trường, Thành tích nhà trường, Cơ cấu tổ chức. Trang web cũng có các bài viết chi tiết cho các nội dung tương ứng. Các công việc mà người thiết kế cần phải thực hiện như sau:",
