@@ -51,8 +51,11 @@ export function countQuestionsByTopic(
 
 export function isTopicVisibleForStudent(
   topicId: string,
-  counts: Map<string, number>
+  counts: Map<string, number>,
+  /** Topic có đề thi thật đăng ký (vd Tuần 24–25) thì hiện dù 0 câu lẻ — HS làm đề, không luyện câu lẻ. */
+  paperTopicIds?: ReadonlySet<string>
 ): boolean {
+  if (paperTopicIds?.has(topicId)) return true;
   const realCount = counts.get(topicId) ?? 0;
   if (realCount === 0) return false;
   if (SAMPLE_ONLY_TOPIC_IDS.has(topicId)) return false;
@@ -62,13 +65,14 @@ export function isTopicVisibleForStudent(
 /** Lọc cây môn học cho HS: bỏ topic mẫu/trống; bỏ luôn môn không còn topic nào. */
 export function filterSubjectsForStudent(
   subjects: Subject[],
-  questions: Question[]
+  questions: Question[],
+  paperTopicIds?: ReadonlySet<string>
 ): Subject[] {
   const counts = countQuestionsByTopic(questions);
   const visible: Subject[] = [];
   for (const subj of subjects) {
     const topics = subj.topics.filter((t) =>
-      isTopicVisibleForStudent(t.id, counts)
+      isTopicVisibleForStudent(t.id, counts, paperTopicIds)
     );
     if (topics.length > 0) visible.push({ ...subj, topics });
   }

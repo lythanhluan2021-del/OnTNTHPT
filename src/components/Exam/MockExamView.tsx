@@ -31,6 +31,17 @@ interface MockExamViewProps {
   initialReviewResult?: ExamResult | null;
   onFinishExam: (result: ExamResult) => void;
   onExitExam: () => void;
+  /**
+   * Chế độ thi nghiêm (Tuần 24–25): rời màn hình quá số lần này thì TỰ NỘP
+   * bài. Không truyền = chế độ tự luyện cũ (chỉ đếm + cảnh báo, không nộp).
+   */
+  strictLeaveLimit?: number;
+  /**
+   * Đáp án đã được thầy mở cho đề này chưa. Mặc định true (đề luyện thường
+   * xem lại đáp án ngay). false = xem lại chỉ thấy đúng/sai từng câu + điểm,
+   * KHÔNG thấy đáp án đúng và lời giải.
+   */
+  answersRevealed?: boolean;
 }
 
 export const MockExamView: React.FC<MockExamViewProps> = ({
@@ -40,6 +51,8 @@ export const MockExamView: React.FC<MockExamViewProps> = ({
   initialReviewResult = null,
   onFinishExam,
   onExitExam,
+  strictLeaveLimit,
+  answersRevealed = true,
 }) => {
   const isReviewMode = !!initialReviewResult;
 
@@ -131,11 +144,16 @@ export const MockExamView: React.FC<MockExamViewProps> = ({
   const [tabSwitchCount, setTabSwitchCount] = useState(readStoredTabSwitchCount);
   const tabSwitchCountRef = useRef(tabSwitchCount);
   const lastLeaveAtRef = useRef(0);
+  // Lý do nộp tự động (để page.tsx ghi vào bài nộp): "timeout" hết giờ,
+  // "leaves" rời màn hình quá giới hạn. Nộp tay thì không có.
+  const autoSubmitReasonRef = useRef<"timeout" | "leaves" | undefined>(undefined);
   // Ghi nhận 1 lần rời màn hình: tăng đếm + lưu ngay vào localStorage để tải
   // lại trang không mất. Chống đếm trùng: khi chuyển tab, `blur` và
   // `visibilitychange` thường cùng bắn trong vài ms — lần thứ 2 trong 1,5 giây
   // bị bỏ qua, vẫn tính là 1 lần rời. Chỉ đếm lúc RỜI (không đếm lúc quay lại),
-  // không reset khi chuyển câu, không trừ điểm, không tự nộp bài (tự luyện).
+  // không reset khi chuyển câu, không trừ điểm. Chế độ nghiêm (Tuần 24–25):
+  // quá strictLeaveLimit lần thì TỰ NỘP BÀI ngay (điểm giữ nguyên, thầy xem
+  // được số lần rời trong biên bản).
   const recordLeave = () => {
     const now = Date.now();
     if (now - lastLeaveAtRef.current < 1500) return;
@@ -148,7 +166,13 @@ export const MockExamView: React.FC<MockExamViewProps> = ({
     } catch {
       // Bỏ qua lỗi ghi storage
     }
+    // Chế độ nghiêm: quá giới hạn thì tự nộp bài (effect bên dưới sẽ nộp).
+    if (strictLeaveLimit !== undefined && next > strictLeaveLimit) {
+      autoSubmitReasonRef.current = "leaves";
+      setLeaveLimitExceeded(true);
+    }
   };
+  const [leaveLimitExceeded, setLeaveLimitExceeded] = useState(false);
   const [showTabWarning, setShowTabWarning] = useState(false);
 
   // --- Hiển thị ảnh trong câu hỏi (giống QuestionCard) ---
@@ -302,13 +326,21 @@ export const MockExamView: React.FC<MockExamViewProps> = ({
     );
     clearExamStorage();
     soundManager.playSuccess();
-    onFinishExam(result);
+    onFinishExam({ ...result, autoSubmittedReason: autoSubmitReasonRef.current });
   };
 
   const handleAutoSubmit = () => {
+    autoSubmitReasonRef.current = "timeout";
     soundManager.playSuccess();
     handleSubmitExam();
   };
+
+  // Rời màn hình quá giới hạn (chế độ nghiêm) thì tự nộp bài.
+  useEffect(() => {
+    if (isReviewMode || !leaveLimitExceeded || submittedRef.current) return;
+    handleSubmitExam();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [leaveLimitExceeded, isReviewMode]);
 
   // Hết giờ thì tự nộp. Đặt trong useEffect để closure luôn thấy đáp án mới
   // nhất (gọi nộp bài trong updater của setRemainingSeconds sẽ chấm bằng
@@ -510,6 +542,11 @@ export const MockExamView: React.FC<MockExamViewProps> = ({
               <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
                 Bạn vừa chuyển sang tab khác hoặc rời màn hình làm bài! Hệ thống đã ghi nhận{" "}
                 <strong className="text-rose-600">{tabSwitchCount} lần rời tab</strong> vào biên bản thi.
+                {strictLeaveLimit !== undefined && (
+                  <span className="block mt-1 font-bold text-rose-600">
+                    Rời màn hình quá {strictLeaveLimit} lần sẽ tự nộp bài.
+                  </span>
+                )}
               </p>
             </div>
             <button
@@ -610,6 +647,13 @@ export const MockExamView: React.FC<MockExamViewProps> = ({
 
       {/* 5. Khung nội dung chính */}
       <main className="flex-1 max-w-3xl w-full mx-auto p-3 sm:p-4 space-y-4">
+        {/* Chưa mở đáp án: chỉ xem đúng/sai từng câu + điểm, đáp án mở sau khi cả lớp thi xong. */}
+        {isReviewMode && !answersRevealed && (
+          <div className="p-3 rounded-neu-sm bg-amber-50 dark:bg-amber-950/40 border border-amber-300 dark:border-amber-800 text-xs text-amber-800 dark:text-amber-200 leading-relaxed">
+            Đáp án sẽ mở sau khi cả lớp thi xong — thầy sẽ bấm mở. Hiện em chỉ xem được
+            câu nào đúng/sai và điểm từng phần.
+          </div>
+        )}
         {/* Bảng ma trận điều hướng câu hỏi */}
         <QuestionPalette
           totalQuestions={exam.totalQuestions}
@@ -730,7 +774,9 @@ export const MockExamView: React.FC<MockExamViewProps> = ({
                   let keyBadge = "bg-[#e6ecf5] dark:bg-[#1a1f26] text-slate-600 dark:text-slate-300 shadow-neu-flat-xs";
 
                   if (isReviewMode) {
-                    if (isCorrect) {
+                    // Khóa đáp án (Tuần 24–25, chưa mở): chỉ tô đỏ phương án
+                    // em chọn sai, KHÔNG tô xanh đáp án đúng.
+                    if (isCorrect && answersRevealed) {
                       cardStyle = "bg-emerald-50 dark:bg-emerald-950/60 border-2 border-emerald-500 text-emerald-900 dark:text-emerald-200 font-bold shadow-md";
                       keyBadge = "bg-emerald-500 text-white";
                     } else if (isSelected && !isCorrect) {
@@ -775,7 +821,7 @@ export const MockExamView: React.FC<MockExamViewProps> = ({
                         />
                       )}
                       </div>
-                      {isReviewMode && isCorrect && (
+                      {isReviewMode && isCorrect && answersRevealed && (
                         <CheckCircle2 className="w-5 h-5 text-emerald-600 flex-shrink-0 mt-0.5" />
                       )}
                       {isReviewMode && isSelected && !isCorrect && (
@@ -821,9 +867,11 @@ export const MockExamView: React.FC<MockExamViewProps> = ({
                           className={`px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1 ${
                             studentChoice === true
                               ? isReviewMode
-                                ? item.correctAnswer === true
-                                  ? "bg-emerald-600 text-white font-black"
-                                  : "bg-rose-600 text-white font-black"
+                                ? answersRevealed
+                                  ? item.correctAnswer === true
+                                    ? "bg-emerald-600 text-white font-black"
+                                    : "bg-rose-600 text-white font-black"
+                                  : "bg-blue-600 text-white shadow-neu-inset"
                                 : "bg-blue-600 text-white shadow-neu-inset"
                               : "bg-[#e6ecf5] dark:bg-[#1a1f26] text-slate-600 dark:text-slate-300 shadow-neu-flat-xs hover:text-blue-600"
                           }`}
@@ -840,9 +888,11 @@ export const MockExamView: React.FC<MockExamViewProps> = ({
                           className={`px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1 ${
                             studentChoice === false
                               ? isReviewMode
-                                ? item.correctAnswer === false
-                                  ? "bg-emerald-600 text-white font-black"
-                                  : "bg-rose-600 text-white font-black"
+                                ? answersRevealed
+                                  ? item.correctAnswer === false
+                                    ? "bg-emerald-600 text-white font-black"
+                                    : "bg-rose-600 text-white font-black"
+                                  : "bg-blue-600 text-white shadow-neu-inset"
                                 : "bg-blue-600 text-white shadow-neu-inset"
                               : "bg-[#e6ecf5] dark:bg-[#1a1f26] text-slate-600 dark:text-slate-300 shadow-neu-flat-xs hover:text-blue-600"
                           }`}
@@ -852,8 +902,8 @@ export const MockExamView: React.FC<MockExamViewProps> = ({
                         </button>
                       </div>
 
-                      {/* Hiển thị đáp án đúng khi ở chế độ Review */}
-                      {isReviewMode && (
+                      {/* Hiển thị đáp án đúng khi ở chế độ Review và thầy đã mở đáp án. Chưa mở thì ẩn hẳn (câu Đúng/Sai là nhị phân — tô đúng/sai từng ý sẽ lộ đáp án). */}
+                      {isReviewMode && answersRevealed && (
                         <div className="mt-1 pt-1 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between text-[11px]">
                           <span className="text-slate-500">
                             Đáp án chuẩn: <strong>{item.correctAnswer ? "Đúng" : "Sai"}</strong>
@@ -895,22 +945,24 @@ export const MockExamView: React.FC<MockExamViewProps> = ({
                 <p className="text-[11px] text-slate-500 dark:text-slate-400">
                   Gõ số thập phân bằng dấu phẩy (,) hoặc dấu chấm (.) đều được — hệ thống tự đổi dấu phẩy thành dấu chấm khi chấm.
                 </p>
-                {/* Hiển thị đáp án khi ở chế độ Review */}
+                {/* Hiển thị đáp án khi ở chế độ Review và thầy đã mở đáp án */}
                 {isReviewMode && currentDetail && (
                   <div className="p-3 rounded-neu-sm bg-[#e6ecf5] dark:bg-[#212730] shadow-neu-flat-xs space-y-1 text-xs">
                     <p className="text-slate-600 dark:text-slate-300">
                       Bạn đã nhập: <strong>{currentDetail.studentAnswer || "(chưa nhập)"}</strong>
                     </p>
-                    <p className="text-slate-600 dark:text-slate-300">
-                      Đáp án đúng: <strong className="text-emerald-600">{String(currentDetail.correctAnswer ?? "")}</strong>
-                    </p>
+                    {answersRevealed && (
+                      <p className="text-slate-600 dark:text-slate-300">
+                        Đáp án đúng: <strong className="text-emerald-600">{String(currentDetail.correctAnswer ?? "")}</strong>
+                      </p>
+                    )}
                   </div>
                 )}
               </div>
             )}
 
-            {/* Hộp giải thích chi tiết khi ở chế độ Review */}
-            {isReviewMode && currentQ.explanation && (
+            {/* Hộp giải thích chi tiết khi ở chế độ Review và thầy đã mở đáp án */}
+            {isReviewMode && answersRevealed && currentQ.explanation && (
               <div className="mt-4 p-4 rounded-neu-sm bg-blue-50/80 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-900/60 space-y-1.5 animate-fade-in">
                 <div className="flex items-center gap-1.5 text-xs font-bold text-blue-700 dark:text-blue-300">
                   <BookOpen className="w-4 h-4" />

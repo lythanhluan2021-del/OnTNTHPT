@@ -22,6 +22,12 @@ interface ExamResultModalProps {
   onReviewExam: () => void;
   onRetakeExam: () => void;
   onClose: () => void;
+  /** Đề Tuần 24–25 chỉ làm 1 lần: false = ẩn nút làm lại. Mặc định true. */
+  allowRetake?: boolean;
+  /** Đáp án đã được thầy mở cho đề này chưa. false = nút xem lại chỉ xem đúng/sai, không xem đáp án. Mặc định true. */
+  answersRevealed?: boolean;
+  /** Điểm trung bình lớp ở đề này (để HS so điểm mình). Không có thì không hiện. */
+  classAverage?: number | null;
 }
 
 export const ExamResultModal: React.FC<ExamResultModalProps> = ({
@@ -30,6 +36,9 @@ export const ExamResultModal: React.FC<ExamResultModalProps> = ({
   onReviewExam,
   onRetakeExam,
   onClose,
+  allowRetake = true,
+  answersRevealed = true,
+  classAverage = null,
 }) => {
   if (!isOpen || !result) return null;
 
@@ -182,6 +191,17 @@ export const ExamResultModal: React.FC<ExamResultModalProps> = ({
           </div>
         )}
 
+        {/* So với trung bình lớp (Tuần 24–25) */}
+        {classAverage !== null && (
+          <p className="text-xs text-slate-600 dark:text-slate-300">
+            Điểm trung bình lớp ở đề này: <strong>{classAverage.toFixed(2)}</strong>
+            {result.totalScore > classAverage
+              ? ` — em cao hơn lớp ${(result.totalScore - classAverage).toFixed(2)} điểm.`
+              : result.totalScore < classAverage
+                ? ` — em thấp hơn lớp ${(classAverage - result.totalScore).toFixed(2)} điểm.`
+                : " — em bằng trung bình lớp."}
+          </p>
+        )}
         {/* Nút hành động */}
         <div className="space-y-2 pt-2">
           {/* Xem lại chi tiết */}
@@ -194,22 +214,31 @@ export const ExamResultModal: React.FC<ExamResultModalProps> = ({
             className="w-full py-2.5 px-4 rounded-neu-sm bg-blue-600 hover:bg-blue-700 text-white font-black text-sm shadow-neu-blue active:shadow-neu-blue-pressed transition flex items-center justify-center gap-2"
           >
             <BookOpenCheck className="w-4 h-4" />
-            <span>Xem Lại Đáp Án & Lời Giải Chi Tiết</span>
+            <span>
+              {answersRevealed ? "Xem Lại Đáp Án & Lời Giải Chi Tiết" : "Xem Lại Bài Làm (chưa mở đáp án)"}
+            </span>
           </button>
+          {!answersRevealed && (
+            <p className="text-[11px] text-center text-amber-700 dark:text-amber-300">
+              Đáp án sẽ mở sau khi cả lớp thi xong.
+            </p>
+          )}
 
           <div className="flex gap-2">
-            {/* Thi lại */}
-            <button
-              type="button"
-              onClick={() => {
-                soundManager.playClick();
-                onRetakeExam();
-              }}
-              className="flex-1 py-2 px-3 rounded-neu-sm bg-[#e6ecf5] dark:bg-[#212730] hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold text-xs shadow-neu-flat-xs active:shadow-neu-inset transition flex items-center justify-center gap-1.5"
-            >
-              <RotateCcw className="w-3.5 h-3.5" />
-              <span>Làm Đề Khác</span>
-            </button>
+            {/* Thi lại — đề Tuần 24–25 chỉ làm 1 lần nên ẩn nút này */}
+            {allowRetake && (
+              <button
+                type="button"
+                onClick={() => {
+                  soundManager.playClick();
+                  onRetakeExam();
+                }}
+                className="flex-1 py-2 px-3 rounded-neu-sm bg-[#e6ecf5] dark:bg-[#212730] hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold text-xs shadow-neu-flat-xs active:shadow-neu-inset transition flex items-center justify-center gap-1.5"
+              >
+                <RotateCcw className="w-3.5 h-3.5" />
+                <span>Làm Đề Khác</span>
+              </button>
+            )}
 
             {/* Thoát */}
             <button
@@ -220,7 +249,7 @@ export const ExamResultModal: React.FC<ExamResultModalProps> = ({
               }}
               className="flex-1 py-2 px-3 rounded-neu-sm bg-[#e6ecf5] dark:bg-[#212730] hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold text-xs shadow-neu-flat-xs active:shadow-neu-inset transition flex items-center justify-center gap-1.5"
             >
-              <span>Về Luyện Tập</span>
+              <span>{allowRetake ? "Về Luyện Tập" : "Về Danh Sách Đề"}</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </button>
           </div>

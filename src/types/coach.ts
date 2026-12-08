@@ -92,6 +92,8 @@ export interface CoachPaper {
   durationMinutes: number;
   /** Các topic có trong đề (để gợi ý đề theo điểm yếu). */
   topicIds: string[];
+  /** Số câu còn thiếu so với đề gốc (0 = đủ chuẩn). Chỉ có với đề Tuần 24–25. */
+  missingCount?: number;
 }
 
 export interface ClassHeatmapCell {

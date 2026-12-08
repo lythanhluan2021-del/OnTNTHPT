@@ -54,6 +54,34 @@ export async function POST(req: NextRequest) {
     // Chống map phình vô hạn trên instance sống lâu (mỗi user 1 mục).
 
     const stored = await StorageAdapter.recordPresenceHeartbeat(user.id);
+
+    // Tuần 24–25 (08/12/2026): HS đang làm đề thì nhịp tim kèm theo đề đang
+    // làm để thầy giám sát trực tiếp (ai đang thi, đề nào, rời màn hình mấy
+    // lần). Body có thể rỗng (nhịp thường / sendBeacon lúc đóng trang) — đọc
+    // lỗi thì bỏ qua, không chặn nhịp hiện diện chính.
+    try {
+      const body = await req.json().catch(() => null);
+      const activeExam = body?.activeExam as
+        | { paperId?: string; examId?: string; startedAt?: number; tabSwitchCount?: number }
+        | undefined;
+      if (
+        activeExam &&
+        typeof activeExam.paperId === "string" &&
+        typeof activeExam.examId === "string"
+      ) {
+        await StorageAdapter.recordExamPresence(user.id, {
+          paperId: activeExam.paperId,
+          examId: activeExam.examId,
+          startedAt: typeof activeExam.startedAt === "number" ? activeExam.startedAt : now,
+          tabSwitchCount:
+            typeof activeExam.tabSwitchCount === "number" ? activeExam.tabSwitchCount : 0,
+          fullName: user.fullName || user.username,
+          className: user.className || "",
+        });
+      }
+    } catch {
+      // Bỏ qua: nhịp hiện diện chính vẫn ghi ở trên.
+    }
     return NextResponse.json({ success: true, presence: stored });
   } catch (error: any) {
     return NextResponse.json(

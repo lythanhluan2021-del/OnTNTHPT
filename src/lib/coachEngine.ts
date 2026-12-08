@@ -25,8 +25,13 @@ import {
   MasteryStatus,
   WeaknessRow,
 } from "@/types/coach";
-import { shuffleQuestionOptions } from "./questionShuffler";
-import { MockExam, MockExamQuestion } from "@/types";
+import { shuffleArray, shuffleQuestionOptions, rebuildShuffledQuestion } from "./questionShuffler";
+import { ExamResult, MockExam, MockExamQuestion } from "@/types";
+import {
+  WEEK24_PAPERS,
+  week24MissingCount,
+  type Week24PaperDef,
+} from "./week24Papers";
 
 // ---------- Ngưỡng + màu (khớp bản xem trước đã duyệt) ----------
 export const MASTERY_GREEN = "#16a34a";
@@ -504,6 +509,13 @@ function paperKeyFromId(questionId: string): string | null {
   if (m) return `TS25-${m[1]}`;
   const m2 = questionId.match(/^Q-TIN-TS26-(L\d+)-/);
   if (m2) return `TS26-${m2[1]}`;
+  // Tuần 24–25 (08/12/2026): đề tỉnh 2026 đợt A + Cà Mau đợt B.
+  // Q-TIN-TS25-2026-DaNang-D01-MC-01 → TS25-2026-DaNang-D01
+  const m3 = questionId.match(/^Q-TIN-TS25-2026-([A-Za-z]+-D\d+)-/);
+  if (m3) return `TS25-2026-${m3[1]}`;
+  // Q-TIN-TS25-TH26-Camau-D01-MC-01 → TS25-TH26-Camau-D01
+  const m4 = questionId.match(/^Q-TIN-TS25-TH26-([A-Za-z]+-D\d+)-/);
+  if (m4) return `TS25-TH26-${m4[1]}`;
   return null;
 }
 
@@ -521,6 +533,10 @@ export function listPapers(questions: Question[], subjectId: string): CoachPaper
 
   const papers: CoachPaper[] = [];
   groups.forEach((list, key) => {
+    // Đề mảnh (vd: 3–4 câu Đúng/Sai còn sót lại của 1 tỉnh) không đủ làm
+    // đề thi thử nguyên đề — bỏ khỏi danh sách để HS không bấm vào đề 3 câu.
+    // Đề nhỏ nhất đang có trong danh sách là 27 câu nên ngưỡng 20 câu an toàn.
+    if (list.length < 20) return;
     const mcCount = list.filter((q) => q.type !== "true_false").length;
     const tfCount = list.filter((q) => q.type === "true_false").length;
     const title = paperTitleFromSource(list[0]?.sourceDocTitle) || `Đề thi thử ${key}`;
@@ -580,12 +596,138 @@ export function buildPaperExam(
 
   return {
     id: `coach-paper-${paper.id}-${Date.now()}`,
+    paperId: paper.id,
     title: `${paper.title} — Thi thử đúng chuẩn`,
     subjectId: list[0]?.subjectId || "tin-hoc-12",
     durationMinutes: paper.durationMinutes,
     totalQuestions: examQuestions.length,
     questions: examQuestions,
     createdAt: Date.now(),
+  };
+}
+
+/**
+ * 6 đề Tuần 24–25 theo bảng đăng ký (WEEK24_PAPERS): đếm thật số câu MC/TF
+ * trong bank, ghi rõ đề thiếu mấy câu so với đề gốc. Chỉ trả đúng 6 đề đã
+ * đăng ký — đề mảnh ngoài bảng không lọt vào đây.
+ */
+export function listWeek24Papers(questions: Question[]): CoachPaper[] {
+  return WEEK24_PAPERS.map((def: Week24PaperDef) => {
+    const list = questions.filter(
+      (q) => q.isExamQuestion === true && paperKeyFromId(q.id) === def.id
+    );
+    const mcCount = list.filter((q) => q.type !== "true_false").length;
+    const tfCount = list.filter((q) => q.type === "true_false").length;
+    return {
+      id: def.id,
+      title: def.title,
+      mcCount,
+      tfCount,
+      total: list.length,
+      durationMinutes: 50,
+      topicIds: [...new Set(list.map((q) => q.topicId))],
+      missingCount: week24MissingCount(def, list.length),
+    };
+  });
+}
+
+/**
+ * Dựng 1 đề Tuần 24–25: TRỘN thứ tự câu hỏi TRONG TỪNG PHẦN (MC trộn với
+ * nhau, Đ/S trộn với nhau — Phần I vẫn trước, Phần II vẫn sau, giữ đúng cấu
+ * trúc đề thi thật), phương án cũng trộn như buildPaperExam. Mỗi lần bấm vào
+ * phòng thi là 1 lần trộn mới nên mỗi học sinh một thứ tự khác nhau.
+ *
+ * Chấm điểm không bị ảnh hưởng: server chấm theo questionId + shuffleMap
+ * của từng câu (xem serverGrading), không phụ thuộc thứ tự câu. Xem lại bài
+ * sau nộp dùng đúng thứ tự đã trộn (đề đã lưu trong phiên); xem lại từ lịch
+ * sử thì dựng lại theo thứ tự gốc (shuffle = false).
+ */
+export function buildWeek24Exam(
+  questions: Question[],
+  paper: CoachPaper,
+  subjectName: string,
+  opts?: { shuffle?: boolean }
+): MockExam | null {
+  const shuffle = opts?.shuffle !== false;
+  const list = questions
+    .filter((q) => q.isExamQuestion === true && paperKeyFromId(q.id) === paper.id)
+    .sort((a, b) => examOrderIndex(a) - examOrderIndex(b));
+  if (list.length === 0) return null;
+
+  const mcList = list.filter((q) => q.type !== "true_false");
+  const tfList = list.filter((q) => q.type === "true_false");
+  const ordered = shuffle
+    ? [...shuffleArray(mcList), ...shuffleArray(tfList)]
+    : [...mcList, ...tfList];
+
+  const examQuestions: MockExamQuestion[] = ordered.map((q, idx) => {
+    // shuffle: false (xem lại từ lịch sử) thì giữ nguyên cả thứ tự câu lẫn
+    // phương án gốc — đảo lại bằng Math.random sẽ lệch chữ cái đáp án đã lưu.
+    // Xem lại từ lịch sử phải dùng buildWeek24ExamFromResult (khôi phục đúng
+    // thứ tự phương án lúc thi từ shuffleMap đã lưu trong details).
+    const shuffled = shuffle ? shuffleQuestionOptions(q) : q;
+    return {
+      ...shuffled,
+      examIndex: idx + 1,
+      part: q.type === "true_false" ? "tf" : "mc",
+      type: q.type === "true_false" ? "true_false" : "multiple_choice",
+    };
+  });
+
+  return {
+    id: `coach-paper-${paper.id}-${Date.now()}`,
+    paperId: paper.id,
+    title: `${paper.title} — Thi thử Tuần 24–25`,
+    subjectId: list[0]?.subjectId || "tin-hoc-12",
+    durationMinutes: paper.durationMinutes,
+    totalQuestions: examQuestions.length,
+    questions: examQuestions,
+    createdAt: Date.now(),
+  };
+}
+
+/**
+ * Dựng lại đề Tuần 24–25 để XEM LẠI từ lịch sử làm bài: thứ tự câu gốc
+ * (MC trước, Đ/S sau) + phương án khôi phục ĐÚNG như lúc thi nhờ shuffleMap
+ * đã lưu trong từng detail của kết quả (xem rebuildShuffledQuestion).
+ * Không dùng buildWeek24Exam với shuffle:false cho việc này — đảo lại bằng
+ * Math.random sẽ lệch chữ cái đáp án đã lưu trong details.
+ */
+export function buildWeek24ExamFromResult(
+  questions: Question[],
+  paper: CoachPaper,
+  subjectName: string,
+  result: ExamResult
+): MockExam | null {
+  const list = questions
+    .filter((q) => q.isExamQuestion === true && paperKeyFromId(q.id) === paper.id)
+    .sort((a, b) => examOrderIndex(a) - examOrderIndex(b));
+  if (list.length === 0) return null;
+
+  const mapById = new Map(result.details.map((d) => [d.questionId, d]));
+  const mcList = list.filter((q) => q.type !== "true_false");
+  const tfList = list.filter((q) => q.type === "true_false");
+  const ordered = [...mcList, ...tfList];
+
+  const examQuestions: MockExamQuestion[] = ordered.map((q, idx) => {
+    const rebuilt = rebuildShuffledQuestion(q, mapById.get(q.id)?.shuffleMap);
+    return {
+      ...rebuilt,
+      examIndex: idx + 1,
+      part: q.type === "true_false" ? "tf" : "mc",
+      type: q.type === "true_false" ? "true_false" : "multiple_choice",
+    };
+  });
+
+  return {
+    id: result.examId,
+    paperId: paper.id,
+    title: result.examTitle || `${paper.title} — Thi thử Tuần 24–25`,
+    subjectId: list[0]?.subjectId || "tin-hoc-12",
+    durationMinutes: paper.durationMinutes,
+    totalQuestions: examQuestions.length,
+    questions: examQuestions,
+    createdAt: result.startTime,
   };
 }
 

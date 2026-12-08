@@ -256,6 +256,8 @@ export interface WeekPlanItem {
   subjectId: string; // 'tin-hoc-12'
   semester: 1 | 2;
   totalTargetQuestions: number; // Tổng số câu hỏi chỉ tiêu của tuần
+  /** Mã các đề thi thật giao cho tuần này (vd Tuần 24–25: 6 đề 2026). Không có = tuần luyện tập thường. */
+  paperIds?: string[];
 }
 
 export interface StudentWeeklyProgress {
@@ -322,6 +324,8 @@ export interface MockExam {
   totalQuestions: number;
   questions: MockExamQuestion[];
   createdAt: number;
+  /** Mã đề gốc (CoachPaper id) khi dựng từ 1 đề thi thật; không có với đề trộn ngẫu nhiên. Dùng để kiểm tra 1 lần làm/đề và tra trạng thái mở đáp án (Tuần 24–25). */
+  paperId?: string;
 }
 
 export interface ExamAnswerState {
@@ -335,6 +339,10 @@ export interface ExamAnswerState {
 export interface ExamResult {
   examId: string;
   examTitle: string;
+  /** Mã đề gốc (CoachPaper id) khi thi 1 đề thi thật; không có với đề trộn ngẫu nhiên. */
+  paperId?: string;
+  /** Nộp tự động: "timeout" = hết giờ, "leaves" = rời màn hình quá giới hạn. Không có = nộp tay. */
+  autoSubmittedReason?: "timeout" | "leaves";
   studentName: string;
   className?: string;
   startTime: number;

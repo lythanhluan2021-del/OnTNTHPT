@@ -1,4 +1,4 @@
-import { Question, TrueFalseItem } from "@/types";
+import { Question, ShuffleMap, TrueFalseItem } from "@/types";
 
 const MC_KEYS: ("A" | "B" | "C" | "D")[] = ["A", "B", "C", "D"];
 const TF_KEYS: ("a" | "b" | "c" | "d" | "e" | "f")[] = ["a", "b", "c", "d", "e", "f"];
@@ -235,6 +235,88 @@ export function shuffleQuestionOptions(question: Question): Question {
 export interface ShuffleOptionsConfig {
   shuffleQuestions?: boolean;
   shuffleOptions?: boolean;
+}
+
+/**
+ * Dựng lại ĐÚNG câu hỏi như học sinh đã thấy trong phòng thi, từ câu gốc
+ * trong bank + shuffleMap đã lưu trong chi tiết bài làm (nhãn hiển thị →
+ * nhãn gốc, xem ShuffleMap trong types).
+ *
+ * Dùng khi xem lại bài thi từ lịch sử (Tuần 24–25): đề lúc thi đã đảo
+ * phương án bằng Math.random nên không thể đảo lại giống y hệt — chỉ có
+ * shuffleMap đã lưu mới khôi phục đúng thứ tự phương án/ý và chữ cái đáp
+ * án, để đáp án học sinh đã chọn và đáp án đúng hiển thị đúng chỗ. Câu nào
+ * không có shuffleMap (không bị đảo vì tham chiếu vị trí, hoặc bài cũ)
+ * thì trả nguyên câu gốc. Map thiếu nhãn thì cũng trả nguyên câu gốc để
+ * không hiển thị sai.
+ */
+export function rebuildShuffledQuestion(
+  question: Question,
+  shuffleMap?: ShuffleMap
+): Question {
+  if (!shuffleMap) return { ...question };
+
+  // Đúng / Sai: shuffleMap.tf là id ý hiển thị → id ý gốc.
+  if (
+    question.type === "true_false" &&
+    question.tfItems &&
+    question.tfItems.length > 0 &&
+    shuffleMap.tf
+  ) {
+    const byOrig: Map<string, TrueFalseItem> = new Map(
+      question.tfItems.map((it) => [it.id, it])
+    );
+    const rebuilt: TrueFalseItem[] = [];
+    for (let i = 0; i < question.tfItems.length; i++) {
+      const displayId = TF_KEYS[i] || question.tfItems[i].id;
+      const origId = shuffleMap.tf[displayId];
+      const item = origId ? byOrig.get(origId) : undefined;
+      if (!item) return { ...question };
+      rebuilt.push({ ...item, id: displayId as TrueFalseItem["id"] });
+    }
+    // Lời giải ghi "Ý a)" theo nhãn gốc — đổi sang nhãn hiển thị như lúc thi.
+    return {
+      ...question,
+      tfItems: rebuilt,
+      explanation: remapExplanationAnswerLabels(
+        question.explanation,
+        invertLabelMap(shuffleMap.tf)
+      ),
+      shuffleMap,
+    };
+  }
+
+  // Trắc nghiệm: shuffleMap.mc là nhãn hiển thị → nhãn gốc.
+  if (question.options && question.options.length > 0 && shuffleMap.mc) {
+    const byOrig: Map<string, { id: "A" | "B" | "C" | "D"; content: string }> = new Map(
+      question.options.map((o) => [o.id, o])
+    );
+    const rebuilt: { id: "A" | "B" | "C" | "D"; content: string }[] = [];
+    for (let i = 0; i < question.options.length; i++) {
+      const displayId = MC_KEYS[i] || question.options[i].id;
+      const origId = shuffleMap.mc[displayId];
+      const opt = origId ? byOrig.get(origId) : undefined;
+      if (!opt) return { ...question };
+      rebuilt.push({ ...opt, id: displayId });
+    }
+    // Nhãn hiển thị của đáp án đúng = nhãn mà map trỏ về nhãn gốc đúng.
+    const displayCorrect = (Object.entries(shuffleMap.mc).find(
+      ([, orig]) => orig === question.correctAnswer
+    )?.[0] || question.correctAnswer) as "A" | "B" | "C" | "D";
+    return {
+      ...question,
+      options: rebuilt,
+      correctAnswer: displayCorrect,
+      explanation: remapExplanationAnswerLabels(
+        question.explanation,
+        invertLabelMap(shuffleMap.mc),
+        question.correctAnswer
+      ),
+      shuffleMap,
+    };
+  }
+
+  return { ...question };
 }
 
 /**

@@ -23,6 +23,7 @@ import { PaperExamPrintModal } from "@/components/Exam/PaperExamPrintModal";
 import { ClassRosterModal } from "@/components/Exam/ClassRosterModal";
 import { QuestionEditModal } from "@/components/Exam/QuestionEditModal";
 import { ExamReportPrintModal } from "@/components/Exam/ExamReportPrintModal";
+import { Week24AdminPanel } from "@/components/Admin/Week24AdminPanel";
 import {
   FileText,
   Upload,
@@ -56,6 +57,7 @@ import {
   Award,
   Video,
   ShieldCheck,
+  GraduationCap,
 } from "lucide-react";
 
 export const isTfQuestion = (q: any): boolean => {
@@ -97,8 +99,8 @@ export const ExamManagementView: React.FC<ExamManagementViewProps> = ({
   questions,
   allClasses: initialClasses,
 }) => {
-  // 1. Quản lý 3 Trụ Cột Nghiệp Vụ Tinh Gọn
-  const [activePillar, setActivePillar] = useState<"design" | "proctoring" | "analytics">("design");
+  // 1. Quản lý 3 Trụ Cột Nghiệp Vụ Tinh Gọn + trụ Thi thử Tuần 24–25 (08/12/2026)
+  const [activePillar, setActivePillar] = useState<"design" | "proctoring" | "analytics" | "week24">("design");
 
   // Danh sách các lớp học
   const [classList, setClassList] = useState<string[]>(() => {
@@ -1031,7 +1033,7 @@ export const ExamManagementView: React.FC<ExamManagementViewProps> = ({
       {/* ===================================================================== */}
       {/* THANH ĐIỀU HƯỚNG 3 TRỤ CỘT NGHIỆP VỤ (3 PILLARS TABS) */}
       {/* ===================================================================== */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 p-1.5 bg-[#e6ecf5] rounded-neu shadow-neu-inset-sm">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 p-1.5 bg-[#e6ecf5] rounded-neu shadow-neu-inset-sm">
         <button
           onClick={() => {
             soundManager.playClick();
@@ -1075,6 +1077,21 @@ export const ExamManagementView: React.FC<ExamManagementViewProps> = ({
         >
           <BarChart3 className="w-4 h-4" />
           <span>3. BÁO CÁO, CẢNH BÁO &amp; IN ẤN (SAU THI)</span>
+        </button>
+
+        <button
+          onClick={() => {
+            soundManager.playClick();
+            setActivePillar("week24");
+          }}
+          className={`py-3 px-4 rounded-neu-sm text-xs font-black transition flex items-center justify-center gap-2 cursor-pointer ${
+            activePillar === "week24"
+              ? "bg-violet-600 text-white shadow-neu-flat"
+              : "text-slate-600 hover:text-slate-900 hover:bg-white/40"
+          }`}
+        >
+          <GraduationCap className="w-4 h-4" />
+          <span>4. THI THỬ TUẦN 24–25 (6 ĐỀ 2026)</span>
         </button>
       </div>
 
@@ -2624,6 +2641,13 @@ export const ExamManagementView: React.FC<ExamManagementViewProps> = ({
           availableClasses={classList}
           onAddClass={handleAddClass}
         />
+      )}
+
+      {/* ===================================================================== */}
+      {/* TRỤ CỘT 4: THI THỬ TUẦN 24–25 (6 ĐỀ 2026) — 08/12/2026 */}
+      {/* ===================================================================== */}
+      {activePillar === "week24" && (
+        <Week24AdminPanel questions={questions} />
       )}
 
       {/* 3. Modal rà soát & chỉnh sửa câu hỏi */}

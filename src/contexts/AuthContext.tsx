@@ -90,17 +90,66 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   useEffect(() => {
     if (!user) return;
     let cancelled = false;
+    // Tuần 24–25: nếu đang làm đề thi thử thì nhịp tim kèm theo đề đang làm
+    // (đọc từ localStorage do MockExamView lưu) để thầy giám sát trực tiếp.
+    // Không có đề đang làm thì nhịp như cũ (không body).
+    const readActiveExam = (): {
+      paperId: string;
+      examId: string;
+      startedAt: number;
+      tabSwitchCount: number;
+    } | null => {
+      try {
+        const raw = localStorage.getItem("thpt_mock_exam_active");
+        if (!raw) return null;
+        const exam = JSON.parse(raw);
+        if (!exam?.paperId || !exam?.id) return null;
+        const dlRaw = localStorage.getItem(`thpt_mock_exam_deadline_${exam.id}`);
+        const dl = dlRaw ? JSON.parse(dlRaw) : null;
+        if (!dl || typeof dl.deadline !== "number" || dl.deadline <= Date.now()) return null;
+        const switches = parseInt(
+          localStorage.getItem(`thpt_mock_exam_tabswitches_${exam.id}`) || "0",
+          10
+        );
+        return {
+          paperId: exam.paperId,
+          examId: exam.id,
+          startedAt: typeof dl.startTime === "number" ? dl.startTime : Date.now(),
+          tabSwitchCount: Number.isFinite(switches) && switches > 0 ? switches : 0,
+        };
+      } catch {
+        return null;
+      }
+    };
     const beat = () => {
       if (cancelled) return;
       if (typeof document !== "undefined" && document.visibilityState !== "visible") return;
-      fetch("/api/auth/heartbeat", { method: "POST", credentials: "same-origin" }).catch(() => {});
+      const activeExam = readActiveExam();
+      fetch("/api/auth/heartbeat", {
+        method: "POST",
+        credentials: "same-origin",
+        ...(activeExam
+          ? {
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ activeExam }),
+            }
+          : {}),
+      }).catch(() => {});
     };
     beat(); // nhịp đầu ngay khi đăng nhập/khôi phục phiên — admin thấy online trong vài giây
     const timer = setInterval(beat, 60_000);
     const onPageHide = () => {
       try {
         if (typeof navigator !== "undefined" && navigator.sendBeacon) {
-          navigator.sendBeacon("/api/auth/heartbeat");
+          const activeExam = readActiveExam();
+          if (activeExam) {
+            navigator.sendBeacon(
+              "/api/auth/heartbeat",
+              new Blob([JSON.stringify({ activeExam })], { type: "application/json" })
+            );
+          } else {
+            navigator.sendBeacon("/api/auth/heartbeat");
+          }
         }
       } catch {
         // Bỏ qua lặng lẽ: nhịp cuối là best-effort

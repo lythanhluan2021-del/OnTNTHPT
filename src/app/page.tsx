@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect, useMemo, useRef } from "react";
+import React, { useState, useEffect, useMemo, useRef, useCallback } from "react";
 import dynamic from "next/dynamic";
 import { Question, StudentAttempt, Subject, Topic, MockExam, ExamResult } from "@/types";
 import { INITIAL_QUESTIONS, INITIAL_SUBJECTS } from "@/data/sampleBank";
@@ -109,11 +109,19 @@ import {
   applyCoachAnswer,
   buildDailyPlan,
   buildPaperExam,
+  buildWeek24Exam,
+  buildWeek24ExamFromResult,
+  listWeek24Papers,
   markTaskDone,
   recomputeMasteredTopics,
   selectDiagnosticQuestions,
   todayDateString,
 } from "@/lib/coachEngine";
+import { WEEK24_PAPERS, WEEK24_TOPIC_ID, isWeek24PaperId } from "@/lib/week24Papers";
+import {
+  Week24TopicView,
+  type Week24PaperBoard,
+} from "@/components/Coach/Week24TopicView";
 import {
   enqueueAttempts,
   subscribeSyncQueue,
@@ -136,10 +144,105 @@ export default function AppHome() {
 
   // M8 (06/12/2026): cây bài học HS thấy — ẩn môn/chủ đề mẫu hoặc chưa có
   // câu hỏi thật (đếm từ bank); admin/giáo viên vẫn thấy toàn bộ để kiểm tra.
+  // Tuần 24–25: topic có 0 câu lẻ nhưng có 6 đề đăng ký nên vẫn hiện với HS.
   const visibleSubjects = useMemo(
-    () => (isAdmin ? subjects : filterSubjectsForStudent(subjects, questions)),
+    () =>
+      isAdmin
+        ? subjects
+        : filterSubjectsForStudent(subjects, questions, new Set([WEEK24_TOPIC_ID])),
     [subjects, questions, isAdmin]
   );
+
+  // Thi thử Tuần 24–25 (08/12/2026): trạng thái đề đã làm + đáp án thầy đã
+  // mở + điểm trung bình lớp từng đề + bảng xếp hạng công khai.
+  const [week24Status, setWeek24Status] = useState<{
+    attempted: Record<string, { score: number; submitTime: number; tabSwitchCount: number }>;
+    revealedPaperIds: string[];
+    classAverage: Record<string, number | null>;
+  } | null>(null);
+  const [week24Leaderboard, setWeek24Leaderboard] = useState<
+    Record<string, Week24PaperBoard>
+  >({});
+  const [week24History, setWeek24History] = useState<ExamResult[]>([]);
+  const week24Papers = useMemo(() => listWeek24Papers(questions), [questions]);
+  const week24StatusByPaper = useMemo(() => {
+    const out: Record<string, { attempted: boolean; score?: number }> = {};
+    for (const [paperId, a] of Object.entries(week24Status?.attempted || {})) {
+      out[paperId] = { attempted: true, score: a.score };
+    }
+    return out;
+  }, [week24Status]);
+  const week24RevealedByPaper = useMemo(() => {
+    const out: Record<string, boolean> = {};
+    for (const id of week24Status?.revealedPaperIds || []) out[id] = true;
+    return out;
+  }, [week24Status]);
+
+  const refreshWeek24Status = useCallback(async () => {
+    try {
+      const res = await fetch("/api/exams/week24?view=status", {
+        credentials: "same-origin",
+      });
+      const data = await res.json().catch(() => null);
+      if (data?.success) {
+        setWeek24Status({
+          attempted: data.attempted || {},
+          revealedPaperIds: data.revealedPaperIds || [],
+          classAverage: data.classAverage || {},
+        });
+      }
+      const boards: Record<string, Week24PaperBoard> = {};
+      await Promise.all(
+        WEEK24_PAPERS.map(async (p) => {
+          try {
+            const r = await fetch(
+              `/api/exams/week24?view=leaderboard&paperId=${p.id}`,
+              { credentials: "same-origin" }
+            );
+            const d = await r.json().catch(() => null);
+            if (d?.success) {
+              boards[p.id] = {
+                average: d.average ?? null,
+                participants: d.participants ?? 0,
+                top: (d.rows || []).map((row: { studentName: string; score: number }) => ({
+                  studentName: row.studentName,
+                  score: row.score,
+                })),
+              };
+            }
+          } catch {
+            // Bỏ qua từng đề: bảng của đề đó chỉ trống.
+          }
+        })
+      );
+      setWeek24Leaderboard(boards);
+    } catch {
+      // Bỏ qua: màn Tuần 24–25 vẫn mở được, chỉ thiếu trạng thái.
+    }
+  }, []);
+
+  const loadWeek24History = useCallback(() => {
+    try {
+      const raw = localStorage.getItem("thpt_mock_exam_results");
+      const list: ExamResult[] = raw ? JSON.parse(raw) : [];
+      setWeek24History(
+        list.filter((r) => r.paperId && isWeek24PaperId(r.paperId))
+      );
+    } catch {
+      setWeek24History([]);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (!user) {
+      setWeek24Status(null);
+      setWeek24Leaderboard({});
+      setWeek24History([]);
+      return;
+    }
+    refreshWeek24Status();
+    loadWeek24History();
+  }, [user, refreshWeek24Status, loadWeek24History]);
 
   // Trạng thái đồng bộ bài làm lên máy chủ (hàng đợi có retry, xem attemptSyncQueue.ts)
   const [syncQueue, setSyncQueue] = useState<{ pending: number; status: SyncQueueStatus }>(
@@ -433,6 +536,8 @@ export default function AppHome() {
       id: `sub-mock-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
       examId: result.examId,
       examTitle: result.examTitle,
+      // Tuần 24–25: gắn mã đề để server kiểm tra 1 lần làm/đề + thống kê theo đề.
+      paperId: result.paperId,
       examKind: "mock",
       candidateNumber: user?.id || user?.username || "hs-01",
       studentId: user?.id || user?.username || "hs-01",
@@ -444,7 +549,8 @@ export default function AppHome() {
       tabSwitchCount: result.tabSwitchCount,
       violations: [],
       isDisqualified: false,
-      isAutoSubmitted: false,
+      // Nộp tự động (hết giờ / rời màn hình quá 3 lần) thì ghi lại lý do.
+      isAutoSubmitted: result.autoSubmittedReason !== undefined,
       mcScore: result.mcScore,
       tfScore: result.tfScore,
       saScore: result.saScore,
@@ -508,6 +614,11 @@ export default function AppHome() {
         }
       })
       .catch((err) => console.error("Lỗi gửi bài thi thử lên máy chủ:", err));
+    // Tuần 24–25: nộp xong thì làm mới trạng thái đề đã làm + bảng xếp hạng.
+    if (result.paperId && isWeek24PaperId(result.paperId)) {
+      refreshWeek24Status();
+      loadWeek24History();
+    }
   };
 
   const handleReviewExam = () => {
@@ -517,7 +628,36 @@ export default function AppHome() {
 
   const handleRetakeExam = () => {
     setIsExamResultModalOpen(false);
+    // Đề Tuần 24–25 chỉ làm 1 lần (nút làm lại đã ẩn trong modal; đây là
+    // chặn dự phòng nếu HS gọi thẳng handler).
+    if (examResult?.paperId && isWeek24PaperId(examResult.paperId)) {
+      alert("Đề này mỗi em chỉ làm 1 lần. Thầy mở lại lượt làm thì mới làm tiếp được.");
+      return;
+    }
     handleStartMockExam();
+  };
+
+  // Xem lại bài Tuần 24–25 từ lịch sử: dựng lại đúng đề như lúc thi
+  // (thứ tự câu gốc + phương án khôi phục từ shuffleMap đã lưu).
+  const handleReviewWeek24History = (result: ExamResult) => {
+    if (!result.paperId) return;
+    const paper = week24Papers.find((p) => p.id === result.paperId);
+    if (!paper) return;
+    const exam = buildWeek24ExamFromResult(
+      questions,
+      paper,
+      currentSubject?.name || "Tin học",
+      result
+    );
+    if (!exam) {
+      alert("Không dựng lại được đề này để xem lại.");
+      return;
+    }
+    soundManager.playClick();
+    setActiveMockExam(exam);
+    setReviewModeResult(result);
+    setExamResult(result);
+    setIsExamResultModalOpen(false);
   };
 
   const handleExitExam = () => {
@@ -664,6 +804,25 @@ export default function AppHome() {
 
   // Việc 3: thi thử đúng chuẩn — nguyên 1 đề thi thật (50 phút, chấm server).
   const handleStartCoachMock = (paper: CoachPaper) => {
+    // Tuần 24–25: mỗi đề chỉ làm 1 lần; trộn thứ tự câu trong từng phần +
+    // trộn phương án (mỗi HS một thứ tự khác nhau).
+    if (isWeek24PaperId(paper.id)) {
+      if (week24Status?.attempted[paper.id]) {
+        alert("Đề này em đã làm rồi. Thầy mở lại lượt làm thì mới làm tiếp được.");
+        return;
+      }
+      const exam24 = buildWeek24Exam(questions, paper, currentSubject?.name || "Tin học");
+      if (!exam24) {
+        alert("Chưa dựng được đề thi này. Vui lòng thử đề khác.");
+        return;
+      }
+      soundManager.playClick();
+      setActiveMockExam(exam24);
+      setReviewModeResult(null);
+      setExamResult(null);
+      setIsExamResultModalOpen(false);
+      return;
+    }
     const exam = buildPaperExam(questions, paper, currentSubject?.name || "Tin học");
     if (!exam) {
       alert("Chưa dựng được đề thi này. Vui lòng thử đề khác.");
@@ -1579,6 +1738,18 @@ export default function AppHome() {
   }
 
   // 4. Chế độ Thi thử Tốt nghiệp THPT 50 phút chuẩn Bộ GD&ĐT
+  // Tuần 24–25: đề đang mở / đang xem lại có phải đề Tuần 24–25 không, và
+  // thầy đã mở đáp án đề đó chưa (mặc định khóa).
+  const week24ActivePaperId = reviewModeResult?.paperId || activeMockExam?.paperId;
+  const week24ActiveAnswersRevealed =
+    !week24ActivePaperId ||
+    !isWeek24PaperId(week24ActivePaperId) ||
+    (week24Status?.revealedPaperIds.includes(week24ActivePaperId) ?? false);
+  const week24ActiveClassAverage =
+    week24ActivePaperId && week24Status
+      ? week24Status.classAverage[week24ActivePaperId] ?? null
+      : null;
+
   if (activeMockExam) {
     return (
       <>
@@ -1589,6 +1760,13 @@ export default function AppHome() {
           initialReviewResult={reviewModeResult}
           onFinishExam={handleFinishMockExam}
           onExitExam={handleExitExam}
+          // Đề Tuần 24–25: rời màn hình quá 3 lần thì tự nộp bài.
+          strictLeaveLimit={
+            activeMockExam.paperId && isWeek24PaperId(activeMockExam.paperId)
+              ? 3
+              : undefined
+          }
+          answersRevealed={week24ActiveAnswersRevealed}
         />
         <ExamResultModal
           isOpen={isExamResultModalOpen}
@@ -1596,6 +1774,12 @@ export default function AppHome() {
           onReviewExam={handleReviewExam}
           onRetakeExam={handleRetakeExam}
           onClose={handleExitExam}
+          // Đề Tuần 24–25 chỉ làm 1 lần nên ẩn nút làm lại.
+          allowRetake={
+            !examResult?.paperId || !isWeek24PaperId(examResult.paperId)
+          }
+          answersRevealed={week24ActiveAnswersRevealed}
+          classAverage={week24ActiveClassAverage}
         />
       </>
     );
@@ -2006,7 +2190,22 @@ export default function AppHome() {
               />
             </div>
           ) : activeTab === "practice" ? (
-            <>
+            selectedTopicId === WEEK24_TOPIC_ID ? (
+              /* Tuần 24–25: màn thi thử 6 đề 2026 thay cho luyện câu lẻ
+                 (topic này có 0 câu lẻ — đề đăng ký trong week24Papers). */
+              <div className="animate-fade-in">
+                <Week24TopicView
+                  papers={week24Papers}
+                  statusByPaper={week24StatusByPaper}
+                  revealedByPaper={week24RevealedByPaper}
+                  leaderboardByPaper={week24Leaderboard}
+                  history={week24History}
+                  onPickPaper={handleStartCoachMock}
+                  onReviewResult={handleReviewWeek24History}
+                />
+              </div>
+            ) : (
+              <>
               {/* Banner / Thẻ kỳ thi kiểm tra trực tuyến đang mở do Giáo viên xuất bản (Luôn nổi bật trên điện thoại) */}
               {publishedExams.length > 0 && (
                 <div className="space-y-3 animate-fade-in mb-4">
@@ -2302,7 +2501,8 @@ export default function AppHome() {
                   </p>
                 </div>
               )}
-            </>
+              </>
+            )
           ) : (
             /* Tab Thống Kê & Phân Tích Điểm Yếu */
             <StatsDashboard

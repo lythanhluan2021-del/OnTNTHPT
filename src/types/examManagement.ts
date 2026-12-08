@@ -116,6 +116,8 @@ export interface ExamSubmission {
   id: string;
   examId: string;
   examTitle: string;
+  /** Mã đề gốc (CoachPaper id) khi bài nộp là 1 đề thi thật (thi thử Tuần 24–25). Dùng để kiểm tra 1 lần làm/đề và thống kê theo đề. */
+  paperId?: string;
   /** Loại đề — quyết định thang chấm server dùng khi chấm lại: "mock" = thi
    * thử (MC 0.25/câu...), "strict" = thi nghiêm ngặt (MC tỉ lệ ×6.0/×4.5,
    * SA tỉ lệ ×1.5). Thiếu thì mặc định "mock" (tương thích client cũ). */

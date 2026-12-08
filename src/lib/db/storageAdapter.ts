@@ -178,6 +178,7 @@ const globalForStorage = globalThis as unknown as {
   ontnExamsCache?: ExamDefinition[];
   ontnSubmissionsCache?: ExamSubmission[];
   ontnUnlockRequestsCache?: ProctorUnlockRequest[];
+  ontnWeek24SettingsCache?: { revealedPaperIds: string[] };
   ontnRedisClient?: Redis | null;
 };
 
@@ -1464,6 +1465,131 @@ export class StorageAdapter {
       return new Map();
     }
     return presence;
+  }
+
+  // =================== THI THỬ TUẦN 24–25 (08/12/2026) ===================
+  // Cài đặt nhỏ của kỳ thi thử: đề nào đã được thầy mở đáp án (mặc định khóa).
+  // Kho: Redis `thpt:week24:settings` + cache toàn cục + file tmp (cùng mẫu
+  // submissions — không đồng bộ Drive vì chỉ có vài id đề).
+  static async getWeek24Settings(): Promise<{ revealedPaperIds: string[] }> {
+    const fallback = { revealedPaperIds: [] as string[] };
+    if (globalForStorage.ontnWeek24SettingsCache) {
+      return globalForStorage.ontnWeek24SettingsCache;
+    }
+    const redis = getRedisClient();
+    if (redis) {
+      try {
+        const remote = await redis.get<{ revealedPaperIds: string[] }>("thpt:week24:settings");
+        if (remote && Array.isArray(remote.revealedPaperIds)) {
+          globalForStorage.ontnWeek24SettingsCache = remote;
+          return remote;
+        }
+      } catch (e) {
+        console.warn("[StorageAdapter] ⚠️ Lỗi đọc week24 settings từ Redis:", (e as Error)?.message || e);
+      }
+    }
+    const tmp = safeReadJson<{ revealedPaperIds: string[] }>(
+      path.join(TMP_DB_DIR, "week24-settings.json")
+    );
+    if (tmp && Array.isArray(tmp.revealedPaperIds)) {
+      globalForStorage.ontnWeek24SettingsCache = tmp;
+      return tmp;
+    }
+    return fallback;
+  }
+
+  static async saveWeek24Settings(settings: { revealedPaperIds: string[] }): Promise<void> {
+    const clean = {
+      revealedPaperIds: [...new Set((settings.revealedPaperIds || []).filter(Boolean))],
+    };
+    globalForStorage.ontnWeek24SettingsCache = clean;
+    const redis = getRedisClient();
+    if (redis) {
+      try {
+        await redis.set("thpt:week24:settings", clean);
+      } catch (e) {
+        console.warn("[StorageAdapter] ⚠️ Lỗi lưu week24 settings lên Redis:", (e as Error)?.message || e);
+      }
+    }
+    safeWriteJson(TMP_DB_DIR, path.join(TMP_DB_DIR, "week24-settings.json"), clean);
+    if (!IS_SERVERLESS) {
+      safeWriteJson(LOCAL_DB_DIR, path.join(LOCAL_DB_DIR, "week24-settings.json"), clean);
+    }
+  }
+
+  /**
+   * Phiên thi đang diễn ra (giám sát trực tiếp, việc 4): heartbeat của HS
+   * đang làm đề Tuần 24–25 ghi thêm 1 key riêng
+   * `thpt:exam-live:<userId>` = {paperId, examId, startedAt, tabSwitchCount,
+   * fullName, className, updatedAt} EX 180s. Key tự hết hạn khi HS rời phòng
+   * thi >3 phút. Không có Redis -> trả false, màn giám sát hiện "chưa có dữ
+   * liệu trực tiếp" (không vỡ).
+   */
+  static async recordExamPresence(
+    userId: string,
+    info: {
+      paperId: string;
+      examId: string;
+      startedAt: number;
+      tabSwitchCount: number;
+      fullName: string;
+      className: string;
+    }
+  ): Promise<boolean> {
+    const redis = getRedisClient();
+    if (!redis) return false;
+    try {
+      await redis.set(
+        `thpt:exam-live:${userId}`,
+        { ...info, userId, updatedAt: Date.now() },
+        { ex: PRESENCE_TTL_SECONDS }
+      );
+      return true;
+    } catch (e) {
+      console.warn("[StorageAdapter] ⚠️ Ghi exam-live thất bại (bỏ qua):", (e as Error)?.message || e);
+      return false;
+    }
+  }
+
+  /** Liệt kê mọi phiên thi đang diễn ra (admin poll màn giám sát). */
+  static async getExamLiveSessions(): Promise<
+    {
+      userId: string;
+      paperId: string;
+      examId: string;
+      startedAt: number;
+      tabSwitchCount: number;
+      fullName: string;
+      className: string;
+      updatedAt: number;
+    }[]
+  > {
+    const redis = getRedisClient();
+    if (!redis) return [];
+    try {
+      const keys = await redis.keys("thpt:exam-live:*");
+      if (!keys || keys.length === 0) return [];
+      const values = await redis.mget<any[]>(...keys);
+      const out = [];
+      for (const v of values) {
+        if (v && typeof v === "object" && v.userId && v.paperId) out.push(v);
+      }
+      return out;
+    } catch (e) {
+      console.warn("[StorageAdapter] ⚠️ Đọc exam-live thất bại (bỏ qua):", (e as Error)?.message || e);
+      return [];
+    }
+  }
+
+  /** Thầy mở lại lượt làm: xóa mọi bài nộp thi thử của HS ở 1 đề Tuần 24–25. */
+  static async resetStudentPaperSubmission(paperId: string, studentId: string): Promise<void> {
+    return withSubmissionsWriteLock(async () => {
+      const all = await this.getSubmissions();
+      const updated = all.filter(
+        (s) => !(s.paperId === paperId && s.studentId === studentId)
+      );
+      await this.persistSubmissions(updated);
+    });
   }
 
   /**

@@ -6,6 +6,7 @@ import {
   gradeMockSubmissionDetails,
   gradeStrictSubmissionDetails,
 } from "@/lib/serverGrading";
+import { isWeek24PaperId } from "@/lib/week24Papers";
 
 export const dynamic = "force-dynamic";
 
@@ -111,6 +112,31 @@ export async function POST(req: NextRequest) {
     const examKind: "mock" | "strict" =
       (raw as { examKind?: string }).examKind === "strict" ? "strict" : "mock";
     finalSubmission.examKind = examKind;
+
+    // Tuần 24–25 (08/12/2026): mỗi đề mỗi HS chỉ làm 1 lần. Server chặn bài
+    // nộp thứ 2 cùng đề (client cũng chặn trước khi vào phòng, nhưng chặn
+    // server mới chắc — xóa localStorage không qua được). Thầy mở lại bằng
+    // DELETE ?paperId=...&studentId=... (xóa bài cũ) thì làm tiếp được.
+    const isWeek24 = examKind === "mock" && isWeek24PaperId(finalSubmission.paperId);
+    if (isWeek24 && finalSubmission.paperId) {
+      const existing = await StorageAdapter.getSubmissions();
+      const done = existing.some(
+        (s) =>
+          s.paperId === finalSubmission.paperId &&
+          s.studentId === auth.user.id &&
+          (s.examKind ?? "mock") === "mock"
+      );
+      if (done) {
+        return NextResponse.json(
+          {
+            success: false,
+            message: "Đề này em đã làm rồi. Thầy mở lại lượt làm thì mới làm tiếp được.",
+            code: "ALREADY_ATTEMPTED",
+          },
+          { status: 409 }
+        );
+      }
+    }
     let gradedBy: "server" | "client" = "client";
     let scoreMismatch = false;
 
@@ -180,6 +206,21 @@ export async function POST(req: NextRequest) {
     }
 
     await StorageAdapter.saveSubmission(finalSubmission);
+    // Tuần 24–25: đáp án chỉ trả về khi thầy đã mở đáp án đề đó. Chưa mở
+    // thì lược correctAnswer khỏi details trả về (điểm + đúng/sai từng câu
+    // vẫn trả để HS xem điểm ngay). Lưu ý: đây là lớp chống lộ ở phía
+    // server; bản review ở client cũng tự khóa hiển thị đáp án (xem
+    // MockExamView) vì đáp án client đã chấm vẫn nằm trong state cục bộ.
+    let responseDetails = finalSubmission.details;
+    if (isWeek24 && finalSubmission.paperId) {
+      const settings = await StorageAdapter.getWeek24Settings();
+      if (!settings.revealedPaperIds.includes(finalSubmission.paperId)) {
+        responseDetails = finalSubmission.details.map((d) => ({
+          ...d,
+          correctAnswer: d.type === "true_false" ? {} : null,
+        }));
+      }
+    }
     return NextResponse.json({
       success: true,
       message: "Đã lưu bài thi của thí sinh lên máy chủ thành công!",
@@ -194,7 +235,7 @@ export async function POST(req: NextRequest) {
       // Việc (19): trả details đã chấm lại phía server (kèm correctAnswer)
       // để client hiện modal kết quả + review sau nộp. Trả sau khi nộp là
       // hợp lệ — trước khi nộp HS không bao giờ thấy details này.
-      details: finalSubmission.details,
+      details: responseDetails,
       gradedBy,
       scoreMismatch,
     });
@@ -217,10 +258,26 @@ export async function DELETE(req: NextRequest) {
     const { searchParams } = new URL(req.url);
     const examId = searchParams.get("examId");
     const studentId = searchParams.get("studentId");
+    // Tuần 24–25: mở lại lượt làm theo mã đề (paperId) thay vì examId theo
+    // lần làm (examId thi thử là duy nhất mỗi lần, không dùng để tra lại).
+    const paperId = searchParams.get("paperId");
 
-    if (!examId || !studentId) {
+    if (!studentId) {
       return NextResponse.json(
-        { success: false, message: "Thiếu thông tin examId hoặc studentId." },
+        { success: false, message: "Thiếu thông tin studentId." },
+        { status: 400 }
+      );
+    }
+    if (paperId) {
+      await StorageAdapter.resetStudentPaperSubmission(paperId, studentId);
+      return NextResponse.json({
+        success: true,
+        message: "Đã mở lại lượt làm cho học sinh ở đề này.",
+      });
+    }
+    if (!examId) {
+      return NextResponse.json(
+        { success: false, message: "Thiếu thông tin examId hoặc paperId." },
         { status: 400 }
       );
     }

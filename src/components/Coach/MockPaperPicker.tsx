@@ -14,7 +14,11 @@ export const MockPaperPicker: React.FC<{
   suggestedPaperId: string | null;
   onPick: (paper: CoachPaper) => void;
   onBack: () => void;
-}> = ({ papers, suggestedPaperId, onPick, onBack }) => {
+  /** Trạng thái đã làm từng đề (Tuần 24–25): đề đã làm thì khóa nút vào phòng. */
+  statusByPaper?: Record<string, { attempted: boolean; score?: number }>;
+  /** Ghi chú ngắn từng đề (vd "Thiếu 1 câu so với đề gốc"). */
+  noteByPaper?: Record<string, string>;
+}> = ({ papers, suggestedPaperId, onPick, onBack, statusByPaper, noteByPaper }) => {
   return (
     <section className="space-y-3">
       <div className="flex items-center gap-2">
@@ -43,6 +47,9 @@ export const MockPaperPicker: React.FC<{
       ) : (
         papers.map((paper) => {
           const isSuggested = paper.id === suggestedPaperId;
+          const status = statusByPaper?.[paper.id];
+          const note = noteByPaper?.[paper.id];
+          const attempted = status?.attempted === true;
           return (
             <article
               key={paper.id}
@@ -56,11 +63,17 @@ export const MockPaperPicker: React.FC<{
                 <h4 className="text-sm font-extrabold text-slate-800 dark:text-slate-100">
                   {paper.title}
                 </h4>
-                {isSuggested && (
-                  <span className="inline-flex flex-shrink-0 items-center gap-1 rounded-full bg-violet-600 px-2 py-0.5 text-[10px] font-bold text-white">
-                    <Sparkles className="h-3 w-3" />
-                    Gợi ý cho em
+                {attempted ? (
+                  <span className="inline-flex flex-shrink-0 items-center rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-bold text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">
+                    Đã làm{typeof status?.score === "number" ? ` — ${status.score.toFixed(2)}đ` : ""}
                   </span>
+                ) : (
+                  isSuggested && (
+                    <span className="inline-flex flex-shrink-0 items-center gap-1 rounded-full bg-violet-600 px-2 py-0.5 text-[10px] font-bold text-white">
+                      <Sparkles className="h-3 w-3" />
+                      Gợi ý cho em
+                    </span>
+                  )
                 )}
               </div>
               <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] font-semibold text-slate-500 dark:text-slate-400">
@@ -77,12 +90,20 @@ export const MockPaperPicker: React.FC<{
                   Thang điểm Bộ · chấm phía máy chủ
                 </span>
               </p>
+              {note && (
+                <p className="mt-1 text-[11px] text-amber-700 dark:text-amber-300">{note}</p>
+              )}
               <button
                 type="button"
+                disabled={attempted}
                 onClick={() => onPick(paper)}
-                className="mt-3 w-full rounded-xl bg-violet-600 py-2.5 text-xs font-bold text-white shadow-sm transition hover:bg-violet-700 active:scale-[0.99]"
+                className={`mt-3 w-full rounded-xl py-2.5 text-xs font-bold shadow-sm transition active:scale-[0.99] ${
+                  attempted
+                    ? "cursor-not-allowed bg-slate-200 text-slate-500 dark:bg-white/10 dark:text-slate-400"
+                    : "bg-violet-600 text-white hover:bg-violet-700"
+                }`}
               >
-                Vào phòng thi
+                {attempted ? "Đã làm đề này" : "Vào phòng thi"}
               </button>
             </article>
           );
