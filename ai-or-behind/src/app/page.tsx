@@ -258,11 +258,11 @@ export default function Home() {
                 </div>
 
                 <div className="card">
-                  <h2>Bản đồ đề thi thử Sample Test 1 — 50 câu, 50 phút</h2>
+                  <h2>Bản đồ 250 câu — 5 đề thi thử (Test 1–5)</h2>
                   <p className="muted">{boot.strategy.sampleTestNote}</p>
                   {boot.strategy.sampleGroups.map((g) => (
                     <div key={g.rank} style={{ margin: "12px 0" }}>
-                      <h3 style={{ margin: "6px 0" }}>Ưu tiên {g.rank} — {g.name} ({g.count}/50 câu, {g.pct}%)</h3>
+                      <h3 style={{ margin: "6px 0" }}>Ưu tiên {g.rank} — {g.name} ({g.count}/250 câu, {g.pct}%)</h3>
                       <p className="shortline" style={{ margin: "4px 0" }}>{g.oneLine}</p>
                       <div className="masterybar"><div className={`d${g.rank === 1 ? 2 : g.rank === 2 ? 4 : g.rank === 3 ? 1 : g.rank === 4 ? 3 : 1}`} style={{ width: `${g.pct * 2}%` }} /></div>
                       <details className="more"><summary>Xem thêm về nhóm này</summary>
@@ -415,7 +415,7 @@ export default function Home() {
                   <summary style={{ cursor: "pointer", fontWeight: 700, fontSize: 17 }}>Kế hoạch tự ôn 4 bước của BTC (xem chi tiết)</summary>
                   <p><strong>Bước 1 — Chẩn đoán:</strong> làm 1 lượt trắc nghiệm, ghi mã OD của câu sai. Chỉ ôn đúng OD đã sai.</p>
                   <p><strong>Bước 2 — Đọc bài học:</strong> mở đúng bài học tương ứng với mã OD sai.</p>
-                  <p><strong>Bước 3 — Luyện trên IIG LMS:</strong> làm 96 câu vòng cấp cơ sở (đọc PDF giải thích 12 trang), rồi đề thi thử 1 (50 câu). Lưu ý: chỉ mở PDF thôi hệ thống đã tính 17% — phải làm bài mới tính xong.</p>
+                  <p><strong>Bước 3 — Luyện trên IIG LMS:</strong> làm 96 câu vòng cấp cơ sở (đọc PDF giải thích 12 trang), rồi 1 đề thi thử trong 5 đề (50 câu). Lưu ý: chỉ mở PDF thôi hệ thống đã tính 17% — phải làm bài mới tính xong.</p>
                   <p><strong>Bước 4 — Thử trên Gmetrix:</strong> chỉ dùng mã khi đã sẵn sàng. Làm <strong>Training Mode</strong> trước (xem giải thích), rồi mới <strong>Testing Mode</strong> (50 phút). Mỗi lần bấm New test tốn 1 lượt.</p>
                 </details>
                 <div className="card"><h2>Các mốc thời gian</h2>
