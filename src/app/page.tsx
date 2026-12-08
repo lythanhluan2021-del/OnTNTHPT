@@ -1800,10 +1800,6 @@ export default function AppHome() {
         activePracticeSource={activePracticeSource}
         isCollapsed={isSidebarCollapsed}
         onToggleCollapsed={toggleSidebarCollapsed}
-        onOpenToday={() => {
-          setActiveTab("today");
-          setIsSidebarOpen(false);
-        }}
       />
 
       {/* Main Content Area */}

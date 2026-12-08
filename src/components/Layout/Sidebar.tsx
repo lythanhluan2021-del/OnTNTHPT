@@ -136,8 +136,9 @@ interface SidebarProps {
   activePracticeSource?: "practice" | "exam";
   isCollapsed?: boolean;
   onToggleCollapsed?: () => void;
-  // Mở tab "Hôm nay" (huấn luyện viên cá nhân) — thẻ tím trong panel.
-  onOpenToday?: () => void;
+  // (Prop onOpenToday đã gỡ 08/12/2026: thẻ "Hôm nay của em" bỏ khỏi sidebar
+  // theo ý thầy — cây bài học là hiển thị chính. Tab "Hôm nay" ở BottomNav
+  // và màn Coach vẫn giữ nguyên.)
 }
 
 export const Sidebar: React.FC<SidebarProps> = ({
@@ -152,7 +153,6 @@ export const Sidebar: React.FC<SidebarProps> = ({
   activePracticeSource = "practice",
   isCollapsed = false,
   onToggleCollapsed,
-  onOpenToday,
 }) => {
   const { theme } = useTheme();
   const isDark = theme === "dark";
@@ -165,6 +165,9 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
   // Trạng thái thu gọn / mở rộng từng chương (mặc định mở chương có topic đang chọn)
   const [expandedChapters, setExpandedChapters] = useState<Record<string, boolean>>({});
+
+  // Thu gọn / mở rộng lưới chọn môn học — mặc định MỞ RỘNG như trước (08/12/2026).
+  const [subjectsCollapsed, setSubjectsCollapsed] = useState(false);
 
   // Trên điện thoại luôn hiển thị dạng mở rộng (drawer), chỉ thu gọn trên máy tính
   const [isMobile, setIsMobile] = useState(false);
@@ -442,20 +445,6 @@ export const Sidebar: React.FC<SidebarProps> = ({
               <Search className="h-4 w-4" />
             </button>
 
-            {/* Hôm nay: mở tab huấn luyện viên cá nhân (thanh thu gọn) */}
-            {onOpenToday && (
-              <button
-                onClick={() => {
-                  soundManager.playClick();
-                  onOpenToday();
-                }}
-                className="rounded-xl bg-violet-600 p-2.5 text-white transition-all duration-200 hover:scale-110 hover:bg-violet-500 hover:shadow-lg"
-                title="Hôm nay của em — huấn luyện viên cá nhân"
-              >
-                <Calendar className="h-4 w-4" />
-              </button>
-            )}
-
             <div className="my-1 h-px w-10 bg-slate-900/10 dark:bg-white/10" />
 
             {/* Các chương: icon thư mục */}
@@ -508,11 +497,27 @@ export const Sidebar: React.FC<SidebarProps> = ({
             transition={{ duration: 0.35, delay: 0.12 }}
             className="relative flex min-h-0 flex-1 flex-col"
           >
-            {/* Chọn môn học */}
+            {/* Chọn môn học — bấm tiêu đề để thu gọn / mở rộng lưới môn (08/12/2026).
+                Mặc định mở rộng như trước; trạng thái chỉ lưu trong phiên. */}
             <div className="relative pb-2 pl-3 pr-10 pt-3">
-              <div className="mb-1.5 px-1 text-[11px] font-bold uppercase tracking-wider text-violet-600/80 dark:text-violet-300/80">
-                Chọn môn học
-              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  soundManager.playClick();
+                  setSubjectsCollapsed((v) => !v);
+                }}
+                className="mb-1.5 flex w-full items-center justify-between px-1 text-[11px] font-bold uppercase tracking-wider text-violet-600/80 transition hover:text-violet-600 dark:text-violet-300/80 dark:hover:text-violet-300"
+                title={subjectsCollapsed ? "Mở rộng chọn môn học" : "Thu gọn chọn môn học"}
+                aria-expanded={!subjectsCollapsed}
+              >
+                <span>Chọn môn học</span>
+                <ChevronDown
+                  className={`h-3.5 w-3.5 transition-transform duration-200 ${
+                    subjectsCollapsed ? "-rotate-90" : ""
+                  }`}
+                />
+              </button>
+              {!subjectsCollapsed && (
               <div className="grid grid-cols-4 gap-1.5">
                 {subjects.map((subj) => {
                   const isSelected = subj.id === selectedSubjectId;
@@ -540,6 +545,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                   );
                 })}
               </div>
+              )}
             </div>
 
             {/* Ô tìm kiếm */}
@@ -564,30 +570,6 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 )}
               </div>
             </div>
-
-            {/* Thẻ "Hôm nay của em" — mở tab huấn luyện viên cá nhân (07/12/2026).
-                Tab thêm: cây Bài học vẫn là trang chính, thẻ này chỉ là lối vào. */}
-            {onOpenToday && (
-              <div className="relative pb-2 pl-3 pr-10">
-                <button
-                  onClick={() => {
-                    soundManager.playClick();
-                    onOpenToday();
-                  }}
-                  className="group w-full rounded-2xl border border-violet-300/70 bg-gradient-to-br from-violet-600 to-violet-500 p-3 text-left text-white shadow-sm transition hover:from-violet-500 hover:to-violet-400 active:scale-[0.99] dark:border-violet-400/40"
-                >
-                  <span className="flex items-center gap-2">
-                    <span className="text-xs font-extrabold">Hôm nay của em</span>
-                    <span className="rounded-full bg-white/25 px-1.5 py-0.5 text-[9px] font-black tracking-wide">
-                      MỚI
-                    </span>
-                  </span>
-                  <span className="mt-1 block text-[11px] leading-snug text-violet-100">
-                    Kế hoạch học máy soạn sẵn cho hôm nay — đúng phần em đang yếu.
-                  </span>
-                </button>
-              </div>
-            )}
 
             {/* Tiêu đề danh sách bài học + Mở tất cả / Thu gọn */}
             <div className="relative flex items-center justify-between border-t border-slate-200/70 py-1 pl-3 pr-10 text-[11px] font-semibold text-slate-500 dark:border-white/10 dark:text-slate-300">
