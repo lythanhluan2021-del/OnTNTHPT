@@ -516,6 +516,10 @@ function paperKeyFromId(questionId: string): string | null {
   // Q-TIN-TS25-TH26-Camau-D01-MC-01 → TS25-TH26-Camau-D01
   const m4 = questionId.match(/^Q-TIN-TS25-TH26-([A-Za-z]+-D\d+)-/);
   if (m4) return `TS25-TH26-${m4[1]}`;
+  // Tuần 24–25 (09/12/2026, thầy duyệt bản THUD): đề TKN 2025.
+  // Q-TIN-TS25-TKN-D51-MC-01 → TS25-TKN-D51
+  const m5 = questionId.match(/^Q-TIN-TS25-TKN-(D\d+)-/);
+  if (m5) return `TS25-TKN-${m5[1]}`;
   return null;
 }
 
@@ -607,8 +611,8 @@ export function buildPaperExam(
 }
 
 /**
- * 2 đề Tuần 24–25 theo bảng đăng ký (WEEK24_PAPERS): đếm thật số câu MC/TF
- * trong bank. Chỉ trả đúng 2 đề đã đăng ký — đề mảnh ngoài bảng không lọt vào đây.
+ * Các đề Tuần 24–25 theo bảng đăng ký (WEEK24_PAPERS): đếm thật số câu MC/TF
+ * trong bank. Chỉ trả các đề đã đăng ký — đề mảnh ngoài bảng không lọt vào đây.
  */
 export function listWeek24Papers(questions: Question[]): CoachPaper[] {
   return WEEK24_PAPERS.map((def: Week24PaperDef) => {

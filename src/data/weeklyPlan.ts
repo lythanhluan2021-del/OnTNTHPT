@@ -202,11 +202,20 @@ export const WEEKLY_PLAN: WeekPlanItem[] = [
     topicIds: ["tin-giai-de-tong-hop"],
     subjectId: "tin-hoc-12",
     semester: 2,
-    // 2 đề chính thức 2026 (28 câu mỗi đề = 56 câu). 4 đề tỉnh đã gỡ 08/12 vì thiếu câu so với đề gốc.
-    totalTargetQuestions: 56,
+    // 2 đề chính thức 2026 + 8 đề TKN 2025 bản THUD (28 câu mỗi đề = 280 câu).
+    // 4 đề tỉnh 2026 đã gỡ 08/12 vì thiếu câu so với đề gốc.
+    totalTargetQuestions: 280,
     paperIds: [
       "TS26-L1",
       "TS26-L2",
+      "TS25-TKN-D51",
+      "TS25-TKN-D52",
+      "TS25-TKN-D53",
+      "TS25-TKN-D54",
+      "TS25-TKN-D55",
+      "TS25-TKN-D59",
+      "TS25-TKN-D72",
+      "TS25-TKN-D91",
     ],
   },
   {

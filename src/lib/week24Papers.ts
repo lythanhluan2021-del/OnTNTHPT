@@ -1,11 +1,18 @@
 /**
- * Đăng ký đề thi thử Tuần 24–25 (08/12/2026) — CHỈ 2 đề chính thức 2026.
+ * Đăng ký đề thi thử Tuần 24–25 — 2 đề chính thức 2026 + 8 đề TKN 2025 bản THUD.
  *
  * Thầy quyết 08/12 (sau khi xem ảnh màn hình): thi thử phải giống thật —
  * chỉ dùng đề đủ câu và đáp án đảm bảo chính xác. 4 đề tỉnh 2026 (Đà Nẵng
- * 29, Lâm Đồng 26, An Giang 24, Cà Mau 28) ĐÃ GỠ khỏi danh sách vì thiếu
- * 1–6 câu so với đề gốc; chừng nào bổ sung đủ câu với đáp án đã kiểm chứng
+ * 29, Lâm Đồng 26, An Giang 24, Cà Mau 28 sai tỉ lệ) ĐÃ GỠ khỏi danh sách vì
+ * thiếu câu so với đề gốc; chừng nào bổ sung đủ câu với đáp án đã kiểm chứng
  * mới đưa lại. 2 đề chính thức đủ 28 câu (24 MC + 4 TF), đáp án chính thức.
+ *
+ * Thầy quyết 09/12: thêm 8 đề TKN 2025 bản THUD (D51–D54 Thái Nguyên, D55
+ * Hòa Bình, D59 Cần Thơ, D72 Bình Phước, D91 Chuyên Lê Quý Đôn Bình Định).
+ * Đề gốc mỗi đề có 30 câu (24 MC + 6 TF); bản THUD trong bank đủ 28 câu
+ * (24 MC + 4 TF: 01, 02, 05, 06), key từ bản sao "*" đã kiểm chứng 224/224.
+ * 2 câu TF-03/04 thiếu đều là câu KHMT, ngoài định hướng THUD trường dạy.
+ * Các đề này là đề 2025, không phải 2026 — thầy đã biết và chấp nhận.
  */
 
 export const WEEK24_TOPIC_ID = "tin-giai-de-tong-hop";
@@ -36,6 +43,70 @@ export const WEEK24_PAPERS: Week24PaperDef[] = [
     id: "TS26-L2",
     title: "Đề chính thức TN THPT 2026 — Lần 2",
     source: "Bộ GD&ĐT · mã 0501",
+    expectedMc: 24,
+    expectedTf: 4,
+    expectedTotal: 28,
+  },
+  {
+    id: "TS25-TKN-D51",
+    title: "Đề thi thử TN THPT 2025 — Thái Nguyên (Đề 51)",
+    source: "Sở GD&ĐT Thái Nguyên · 2025 · bản THUD",
+    expectedMc: 24,
+    expectedTf: 4,
+    expectedTotal: 28,
+  },
+  {
+    id: "TS25-TKN-D52",
+    title: "Đề thi thử TN THPT 2025 — Thái Nguyên (Đề 52)",
+    source: "Sở GD&ĐT Thái Nguyên · 2025 · bản THUD",
+    expectedMc: 24,
+    expectedTf: 4,
+    expectedTotal: 28,
+  },
+  {
+    id: "TS25-TKN-D53",
+    title: "Đề thi thử TN THPT 2025 — Thái Nguyên (Đề 53)",
+    source: "Sở GD&ĐT Thái Nguyên · 2025 · bản THUD",
+    expectedMc: 24,
+    expectedTf: 4,
+    expectedTotal: 28,
+  },
+  {
+    id: "TS25-TKN-D54",
+    title: "Đề thi thử TN THPT 2025 — Thái Nguyên (Đề 54)",
+    source: "Sở GD&ĐT Thái Nguyên · 2025 · bản THUD",
+    expectedMc: 24,
+    expectedTf: 4,
+    expectedTotal: 28,
+  },
+  {
+    id: "TS25-TKN-D55",
+    title: "Đề thi thử TN THPT 2025 — Hòa Bình (Đề 55)",
+    source: "Sở GD&ĐT Hòa Bình · 2025 · bản THUD",
+    expectedMc: 24,
+    expectedTf: 4,
+    expectedTotal: 28,
+  },
+  {
+    id: "TS25-TKN-D59",
+    title: "Đề thi thử TN THPT 2025 — Cần Thơ (Đề 59)",
+    source: "Sở GD&ĐT Cần Thơ · mã 5426 · 2025 · bản THUD",
+    expectedMc: 24,
+    expectedTf: 4,
+    expectedTotal: 28,
+  },
+  {
+    id: "TS25-TKN-D72",
+    title: "Đề thi thử TN THPT 2025 — Bình Phước (Đề 72)",
+    source: "Sở GD&ĐT Bình Phước · 2025 · bản THUD",
+    expectedMc: 24,
+    expectedTf: 4,
+    expectedTotal: 28,
+  },
+  {
+    id: "TS25-TKN-D91",
+    title: "Đề chính thức TN THPT 2025 Đợt 1 — Chuyên Lê Quý Đôn, Bình Định",
+    source: "THPT Chuyên Lê Quý Đôn · 2025 · bản THUD",
     expectedMc: 24,
     expectedTf: 4,
     expectedTotal: 28,
