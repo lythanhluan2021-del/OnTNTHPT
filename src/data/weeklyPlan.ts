@@ -18,7 +18,7 @@ export const WEEKLY_PLAN: WeekPlanItem[] = [
     topicIds: ["tin-lap-trinh-python"],
     subjectId: "tin-hoc-12",
     semester: 1,
-    totalTargetQuestions: 88,
+    totalTargetQuestions: 94,
   },
   {
     id: "tuan-07",
@@ -31,7 +31,7 @@ export const WEEKLY_PLAN: WeekPlanItem[] = [
     topicIds: ["tin-ai-tri-tue-nhan-tao"],
     subjectId: "tin-hoc-12",
     semester: 1,
-    totalTargetQuestions: 242,
+    totalTargetQuestions: 256,
   },
   {
     id: "tuan-08-10",
@@ -44,7 +44,7 @@ export const WEEKLY_PLAN: WeekPlanItem[] = [
     topicIds: ["tin-cd3-thiet-bi-mang", "tin-12b-bai-4-giao-thuc-mang"],
     subjectId: "tin-hoc-12",
     semester: 1,
-    totalTargetQuestions: 575,
+    totalTargetQuestions: 588,
   },
   {
     id: "tuan-11",
@@ -57,7 +57,7 @@ export const WEEKLY_PLAN: WeekPlanItem[] = [
     topicIds: ["tin-dao-duc-phap-luat-so"],
     subjectId: "tin-hoc-12",
     semester: 1,
-    totalTargetQuestions: 187,
+    totalTargetQuestions: 195,
   },
   {
     id: "tuan-12",
@@ -176,7 +176,7 @@ export const WEEKLY_PLAN: WeekPlanItem[] = [
     topicIds: ["tin-huong-nghiep-dich-vu"],
     subjectId: "tin-hoc-12",
     semester: 2,
-    totalTargetQuestions: 138,
+    totalTargetQuestions: 146,
   },
   {
     id: "tuan-22-23",
@@ -215,7 +215,7 @@ export const WEEKLY_PLAN: WeekPlanItem[] = [
     topicIds: ["tin-co-so-du-lieu-sql"],
     subjectId: "tin-hoc-12",
     semester: 2,
-    totalTargetQuestions: 170,
+    totalTargetQuestions: 176,
   },
   {
     id: "tuan-30-35",
