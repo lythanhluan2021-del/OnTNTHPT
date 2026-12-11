@@ -145,11 +145,17 @@ export default function AppHome() {
   // M8 (06/12/2026): cây bài học HS thấy — ẩn môn/chủ đề mẫu hoặc chưa có
   // câu hỏi thật (đếm từ bank); admin/giáo viên vẫn thấy toàn bộ để kiểm tra.
   // Tuần 24–25: topic có 0 câu lẻ nhưng có 2 đề đăng ký nên vẫn hiện với HS.
+  // Tuần 30–35 (11/12/2026, theo ý thầy): topic chưa có câu/đề nhưng vẫn hiện
+  // để HS thấy đủ lộ trình tới tuần 35; bấm vào chưa có nội dung để làm.
   const visibleSubjects = useMemo(
     () =>
       isAdmin
         ? subjects
-        : filterSubjectsForStudent(subjects, questions, new Set([WEEK24_TOPIC_ID])),
+        : filterSubjectsForStudent(
+            subjects,
+            questions,
+            new Set([WEEK24_TOPIC_ID, "tin-giai-de-mau"])
+          ),
     [subjects, questions, isAdmin]
   );
 
