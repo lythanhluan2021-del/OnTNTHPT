@@ -1,16 +1,22 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { X, Volume2, VolumeX, Square, Sliders, ChevronDown } from "lucide-react";
+import { X, Volume2, VolumeX, Square, Sliders, ChevronDown, Flag } from "lucide-react";
 import { ttsManager, TTSState, TtsLang } from "@/lib/ttsManager";
 import { soundManager } from "@/lib/audioEffects";
 import { VoiceSettingsModal } from "./VoiceSettingsModal";
+import { FeedbackModal } from "./FeedbackModal";
 
 interface PracticeSlimBarProps {
   currentIndex: number;
   total: number;
   currentQuestionText?: string;
   currentQuestionLang?: TtsLang;
+  /** Câu hiện tại — cho nút 🚩 báo lỗi (mốc 2). */
+  questionId: string;
+  topicId?: string;
+  topicName?: string;
+  subjectName?: string;
   /** ✕ — thoát màn luyện, mở cây bài học để chọn chuyên đề khác. */
   onExit: () => void;
   /** Bấm vào tiến độ — mở/đóng bảng điều hướng câu + nhiệm vụ tuần. */
@@ -20,21 +26,26 @@ interface PracticeSlimBarProps {
 
 /**
  * Thanh mỏng màn luyện tối giản (phương án D mốc 1, thầy chốt 11/12/2026):
- * ✕ | tiến độ | 🔊. Hàng giọng đọc cũ trong thẻ câu hỏi đã bỏ; chọn
- * giọng/tốc độ nằm trong nút cài đặt nhỏ cạnh 🔊. Nút 🚩 báo lỗi sẽ gắn
- * thêm ở mốc 2 cùng biểu mẫu góp ý.
+ * ✕ | tiến độ | 🔊 | 🚩. Hàng giọng đọc cũ trong thẻ câu hỏi đã bỏ; chọn
+ * giọng/tốc độ nằm trong nút cài đặt nhỏ cạnh 🔊. Nút 🚩 mở biểu mẫu báo
+ * lỗi từng câu (mốc 2).
  */
 export const PracticeSlimBar: React.FC<PracticeSlimBarProps> = ({
   currentIndex,
   total,
   currentQuestionText,
   currentQuestionLang = "vi",
+  questionId,
+  topicId,
+  topicName,
+  subjectName,
   onExit,
   expanded,
   onToggleExpanded,
 }) => {
   const [ttsState, setTtsState] = useState<TTSState>(ttsManager.getState());
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
+  const [isFeedbackOpen, setIsFeedbackOpen] = useState(false);
 
   useEffect(() => {
     const unsubscribe = ttsManager.subscribe((newState) => {
@@ -130,6 +141,19 @@ export const PracticeSlimBar: React.FC<PracticeSlimBarProps> = ({
           type="button"
           onClick={() => {
             soundManager.playClick();
+            setIsFeedbackOpen(true);
+          }}
+          className="w-8 h-8 shrink-0 rounded-full flex items-center justify-center bg-white/70 dark:bg-slate-800 text-rose-500 hover:text-rose-600 shadow-neu-flat-xs transition cursor-pointer"
+          title="Báo lỗi câu này cho thầy"
+          aria-label="Báo lỗi câu này"
+        >
+          <Flag className="w-3.5 h-3.5" />
+        </button>
+
+        <button
+          type="button"
+          onClick={() => {
+            soundManager.playClick();
             setIsSettingsOpen(true);
           }}
           className="w-8 h-8 shrink-0 rounded-full flex items-center justify-center bg-white/70 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 shadow-neu-flat-xs transition cursor-pointer"
@@ -162,6 +186,15 @@ export const PracticeSlimBar: React.FC<PracticeSlimBarProps> = ({
         onClose={() => setIsSettingsOpen(false)}
         currentQuestionText={currentQuestionText}
         currentQuestionLang={currentQuestionLang}
+      />
+
+      <FeedbackModal
+        isOpen={isFeedbackOpen}
+        onClose={() => setIsFeedbackOpen(false)}
+        questionId={questionId}
+        topicId={topicId}
+        topicName={topicName}
+        subjectName={subjectName}
       />
     </div>
   );

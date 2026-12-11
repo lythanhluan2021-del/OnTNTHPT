@@ -2308,6 +2308,10 @@ export default function AppHome() {
                       currentQuestion.subjectId,
                       currentQuestion.topicId
                     )}
+                    questionId={currentQuestion.id}
+                    topicId={currentQuestion.topicId}
+                    topicName={currentQuestion.topicName}
+                    subjectName={currentSubject?.name}
                     onExit={() => setIsSidebarOpen(true)}
                     expanded={isPracticePanelExpanded}
                     onToggleExpanded={() =>
