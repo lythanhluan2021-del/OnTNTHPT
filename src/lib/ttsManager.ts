@@ -17,6 +17,10 @@
  */
 
 import { buildEnglishGeminiStyle, buildGeminiStyle } from "@/lib/geminiTts";
+import {
+  getAudio as getIdbAudio,
+  putAudio as putIdbAudio,
+} from "@/lib/ttsAudioIdb";
 
 export type TTSProvider = "edge" | "free" | "gemini" | "fpt" | "openai" | "google" | "browser";
 export type VoiceGender = "female" | "male";
@@ -27,6 +31,17 @@ export type VoiceGender = "female" | "male";
 // Mọi giọng dự phòng (Gemini style, Edge, Google Stream, giọng trình duyệt)
 // đều đi theo ngôn ngữ này để câu tiếng Anh không bị đọc bằng giọng Việt.
 export type TtsLang = "vi" | "en";
+
+// Kết quả 1 lần lấy âm thanh máy chủ: url phát được + blob gốc (nếu có).
+// blob chỉ có khi server trả file trực tiếp (không phải JSON audioUrl);
+// dùng để lưu cache bền vững IndexedDB mà không cần tải lại. Đường
+// waitForInFlightAudio chỉ trả url (cache RAM không giữ blob) nên blob
+// là tùy chọn — nơi nào cần blob thì kiểm tra có mới dùng.
+export type ServerAudioResult = {
+  url: string;
+  quotaNotice: string | null;
+  blob?: Blob | null;
+};
 
 export function getQuestionLanguage(subjectId?: string, topicId?: string): TtsLang {
   if (subjectId === "tieng-anh-12") return "en";
@@ -1380,7 +1395,7 @@ class TTSManager {
     controller: AbortController,
     isPrefetch: boolean,
     opts?: { onResponse?: (res: Response) => void }
-  ): Promise<{ url: string; quotaNotice: string | null } | null> {
+  ): Promise<ServerAudioResult | null> {
     try {
       const res = await this.postTts(body, controller.signal, isPrefetch);
       if (!res) return null;
@@ -1436,7 +1451,7 @@ class TTSManager {
         return null;
       }
       const blob = await res.blob();
-      return { url: URL.createObjectURL(blob), quotaNotice };
+      return { url: URL.createObjectURL(blob), quotaNotice, blob };
     } catch (err: any) {
       if (err.name === "AbortError" || controller.signal.aborted) return null;
       return null;
@@ -1454,7 +1469,7 @@ class TTSManager {
   private async waitForInFlightAudio(
     cacheKey: string,
     fuseGeneration: number
-  ): Promise<{ url: string; quotaNotice: string | null } | null> {
+  ): Promise<ServerAudioResult | null> {
     for (;;) {
       if (this.audioCache.has(cacheKey)) {
         return { url: this.audioCache.get(cacheKey)!, quotaNotice: null };
@@ -1594,6 +1609,26 @@ class TTSManager {
       return;
     }
 
+    // 2b. Cache BỀN VỮNG trên thiết bị (IndexedDB — kế hoạch "Thanh Âm
+    // Studio" §3.4): câu đã nghe rồi thì phát ngay, 0 lượt Gemini, kể cả
+    // sau khi tắt app hay máy chủ khởi động lạnh (cache RAM máy chủ mất
+    // khi cold start, cache bền vững Redis đang ngưng). Giới hạn 500ms:
+    // IDB chậm/kẹt thì coi như trượt, đi tiếp đường fetch máy chủ, không
+    // làm chậm việc đọc. speechGeneration: lần đọc mới hơn (hoặc stop())
+    // làm lần đọc này hết hiệu lực thì bỏ qua kết quả IDB về muộn, tránh
+    // phát nhầm câu cũ đè lên câu mới.
+    const idbGeneration = this.speechGeneration;
+    const idbHit = await Promise.race([
+      getIdbAudio(cacheKey),
+      new Promise<null>((resolve) => setTimeout(() => resolve(null), 500)),
+    ]);
+    if (idbHit && idbGeneration === this.speechGeneration) {
+      const idbUrl = URL.createObjectURL(idbHit.blob);
+      this.audioCache.set(cacheKey, idbUrl);
+      this.playAudioUrl(idbUrl, activeVoice.gender, activeVoice.apiVoiceKey);
+      return;
+    }
+
     // 3. Đua âm thanh máy chủ với cầu chì 2 GIAI ĐOẠN (xem chú thích ở đầu hàm).
     this.currentSpeechCacheKey = cacheKey;
     this.isLoadingState = true;
@@ -1653,7 +1688,7 @@ class TTSManager {
       // Nếu câu này đang được tải trước (prefetch) thì đợi lượt đó xong
       // thay vì gửi thêm 1 request trùng cho cùng 1 câu+giọng: prefetch
       // đã tốn quota, tải trùng vừa phí lượt vừa dễ 429.
-      let result: { url: string; quotaNotice: string | null } | null = null;
+      let result: ServerAudioResult | null = null;
       if (this.inFlightCacheKeys.has(cacheKey)) {
         result = await this.waitForInFlightAudio(cacheKey, fuseGeneration);
       }
@@ -1684,6 +1719,13 @@ class TTSManager {
         // key đã có lượt lại (kiểm chứng live 04/12/2026).
         if (!result.quotaNotice) {
           this.audioCache.set(cacheKey, result.url);
+          // Lưu bền vững vào IndexedDB trên thiết bị để đọc lại phát ngay,
+          // 0 lượt (xem 2b). Chỉ lưu âm thanh THẬT có blob (đường JSON
+          // audioUrl không có blob nên không lưu được; âm thanh dự phòng
+          // hết lượt cũng không lưu — xem chú thích ở trên).
+          if (result.blob) {
+            void putIdbAudio(cacheKey, result.blob, result.blob.type || "audio/mpeg");
+          }
         }
         // Chỉ phát/nhắc khi lần đọc này vẫn là câu hiện tại: học sinh đã
         // chuyển câu khác thì chỉ lưu cache (để bấm nghe lại vẫn có giọng
