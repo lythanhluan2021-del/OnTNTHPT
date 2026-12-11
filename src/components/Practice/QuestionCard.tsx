@@ -9,7 +9,6 @@ import { soundManager } from "@/lib/audioEffects";
 import { getQuestionLanguage, ttsManager } from "@/lib/ttsManager";
 import { buildQuestionSpeechText } from "@/lib/questionSpeech";
 import { calculateTrueFalseItemScore } from "@/data/mockExamGenerator";
-import { VoiceToggleSwitch } from "./VoiceToggleSwitch";
 import { PYTHON_QUESTION_EXERCISES } from "@/data/pythonQuestionCodes";
 import { HTML_CSS_QUESTION_EXERCISES } from "@/data/htmlCssTemplates";
 import { SQL_QUESTION_EXERCISES } from "@/data/sqlDatasets";
@@ -306,14 +305,8 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
             </div>
 
             <div className="flex items-center gap-2 flex-wrap sm:flex-nowrap">
-              {/* Nút gạt Đọc đề bài thông minh (Giọng Nam / Nữ) — đọc đề + phương án/ý */}
-              <VoiceToggleSwitch
-                currentQuestionText={buildQuestionSpeechText(question)}
-                currentQuestionLang={questionLang}
-                questionNumber={currentIndex + 1}
-              />
-
-              {/* Nút Trợ lý AI tinh gọn dạng icon 🤖 duy nhất */}
+              {/* Hàng giọng đọc đã chuyển lên thanh mỏng màn luyện
+                  (phương án D mốc 1) — thẻ câu hỏi chỉ còn nút Trợ lý AI. */}
               {onAskAiTutor && (
                 <button
                   type="button"

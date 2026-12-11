@@ -98,6 +98,8 @@ const MockExamView = dynamic(
 );
 import { QuestionPalette } from "@/components/Practice/QuestionPalette";
 import { WeeklyGoalCard } from "@/components/Practice/WeeklyGoalCard";
+import { PracticeSlimBar } from "@/components/Practice/PracticeSlimBar";
+import { getQuestionLanguage } from "@/lib/ttsManager";
 import { StageCompletionModal } from "@/components/Practice/StageCompletionModal";
 import { generateMockExamForSubject } from "@/lib/matrixExamGenerator";
 import { checkShortAnswer } from "@/data/mockExamGenerator";
@@ -267,6 +269,9 @@ export default function AppHome() {
   );
   const [activeTab, setActiveTab] = useState<"practice" | "analytics" | "theory" | "ide" | "web-ide" | "sql-ide" | "today">("practice");
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+  // Màn luyện tối giản (phương án D mốc 1): bảng điều hướng câu + nhiệm vụ
+  // tuần thu gọn sau thanh mỏng, bấm vào tiến độ mới mở.
+  const [isPracticePanelExpanded, setIsPracticePanelExpanded] = useState(false);
   // Sidebar thu gọn thành thanh icon (nhớ theo máy, chỉ áp dụng trên máy tính)
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(() => {
     try {
@@ -2292,12 +2297,56 @@ export default function AppHome() {
               {currentQuestion ? (
                 <>
 
-                  {/* Nhiệm vụ học tập theo tuần chuẩn Kế hoạch GD1 */}
-                  <WeeklyGoalCard
-                    selectedTopicId={selectedTopicId}
-                    attempts={attempts}
-                    onSelectTopic={handleSelectTopic}
+                  {/* Thanh mỏng màn luyện tối giản (phương án D mốc 1):
+                      ✕ | tiến độ | 🔊 — bấm tiến độ mở bảng điều hướng +
+                      nhiệm vụ tuần thu gọn bên dưới. */}
+                  <PracticeSlimBar
+                    currentIndex={currentQuestionIndex}
+                    total={activePracticeQuestions.length}
+                    currentQuestionText={buildQuestionSpeechText(currentQuestion)}
+                    currentQuestionLang={getQuestionLanguage(
+                      currentQuestion.subjectId,
+                      currentQuestion.topicId
+                    )}
+                    onExit={() => setIsSidebarOpen(true)}
+                    expanded={isPracticePanelExpanded}
+                    onToggleExpanded={() =>
+                      setIsPracticePanelExpanded((prev) => !prev)
+                    }
                   />
+
+                  {isPracticePanelExpanded && (
+                    <>
+                      {/* Nhiệm vụ học tập theo tuần chuẩn Kế hoạch GD1 */}
+                      <WeeklyGoalCard
+                        selectedTopicId={selectedTopicId}
+                        attempts={attempts}
+                        onSelectTopic={handleSelectTopic}
+                      />
+
+                      {/* Bảng ma trận điều hướng câu hỏi nhanh 1-chạm chia chặng */}
+                      {activePracticeQuestions.length > 1 && (
+                        <QuestionPalette
+                          totalQuestions={activePracticeQuestions.length}
+                          currentIndex={currentQuestionIndex}
+                          onSelectIndex={(idx) => {
+                            setCurrentQuestionIndex(idx);
+                          }}
+                          isAnswered={isPracticeQuestionAnswered}
+                          isCorrect={isPracticeQuestionCorrect}
+                          isShuffled={isShuffleEnabled}
+                          // "Hôm nay": phiên huấn luyện có danh sách riêng — ẩn các
+                          // nút đảo/làm lại/luyện nhanh/luyện câu sai của chuyên
+                          // đề (bấm vào sẽ thoát phiên giữa chừng).
+                          onToggleShuffle={practiceFilterMode === "coach" ? undefined : handleToggleShuffle}
+                          onRetakeTopic={practiceFilterMode === "coach" ? undefined : () => handleRetakeAndShuffleTopic()}
+                          onQuickSprint={practiceFilterMode === "coach" ? undefined : handleQuickSprint}
+                          wrongQuestionsCount={wrongQuestionIds.size}
+                          onReviewMistakes={practiceFilterMode === "coach" ? undefined : handleReviewMistakes}
+                        />
+                      )}
+                    </>
+                  )}
 
                   {/* Toast thông báo xáo trộn thành công */}
                   {shuffleToastMessage && (
@@ -2305,29 +2354,6 @@ export default function AppHome() {
                       <Sparkles className="w-4 h-4 text-amber-300 animate-pulse flex-shrink-0" />
                       <span>{shuffleToastMessage}</span>
                     </div>
-                  )}
-
-
-                  {/* Bảng ma trận điều hướng câu hỏi nhanh 1-chạm chia chặng */}
-                  {activePracticeQuestions.length > 1 && (
-                    <QuestionPalette
-                      totalQuestions={activePracticeQuestions.length}
-                      currentIndex={currentQuestionIndex}
-                      onSelectIndex={(idx) => {
-                        setCurrentQuestionIndex(idx);
-                      }}
-                      isAnswered={isPracticeQuestionAnswered}
-                      isCorrect={isPracticeQuestionCorrect}
-                      isShuffled={isShuffleEnabled}
-                      // "Hôm nay": phiên huấn luyện có danh sách riêng — ẩn các
-                      // nút đảo/làm lại/luyện nhanh/luyện câu sai của chuyên
-                      // đề (bấm vào sẽ thoát phiên giữa chừng).
-                      onToggleShuffle={practiceFilterMode === "coach" ? undefined : handleToggleShuffle}
-                      onRetakeTopic={practiceFilterMode === "coach" ? undefined : () => handleRetakeAndShuffleTopic()}
-                      onQuickSprint={practiceFilterMode === "coach" ? undefined : handleQuickSprint}
-                      wrongQuestionsCount={wrongQuestionIds.size}
-                      onReviewMistakes={practiceFilterMode === "coach" ? undefined : handleReviewMistakes}
-                    />
                   )}
 
                   {/* Banner "Vì sao máy chọn câu này" — chỉ trong phiên huấn luyện */}
