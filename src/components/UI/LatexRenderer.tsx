@@ -2,6 +2,8 @@
 
 import React, { useMemo } from "react";
 import katex from "katex";
+import { splitCodeSegments } from "@/lib/codeSegments";
+import { CodeBlock } from "@/components/UI/CodeBlock";
 
 interface LatexRendererProps {
   content: string;
@@ -12,7 +14,37 @@ export const LatexRenderer: React.FC<LatexRendererProps> = ({
   content,
   className = "",
 }) => {
-  const renderedHtml = useMemo(() => {
+  const segments = useMemo(() => splitCodeSegments(content || ""), [content]);
+  const hasCode = segments.some((s) => s.type === "code");
+
+  if (!hasCode) {
+    return (
+      <span
+        className={`leading-relaxed inline-block ${className}`}
+        dangerouslySetInnerHTML={{ __html: renderTextHtml(content || "") }}
+      />
+    );
+  }
+
+  return (
+    <span className={`leading-relaxed inline-block w-full ${className}`}>
+      {segments.map((seg, i) =>
+        seg.type === "code" ? (
+          <CodeBlock key={i} code={seg.code} language={seg.language} />
+        ) : (
+          <span
+            key={i}
+            dangerouslySetInnerHTML={{
+              __html: renderTextHtml(seg.text.replace(/^\n+|\n+$/g, "")),
+            }}
+          />
+        )
+      )}
+    </span>
+  );
+};
+
+function renderTextHtml(content: string): string {
     if (!content) return "";
 
     let text = content;
@@ -188,12 +220,4 @@ export const LatexRenderer: React.FC<LatexRendererProps> = ({
       .replace(/\n/g, "<br />");
 
     return text;
-  }, [content]);
-
-  return (
-    <span
-      className={`leading-relaxed inline-block ${className}`}
-      dangerouslySetInnerHTML={{ __html: renderedHtml }}
-    />
-  );
-};
+}
