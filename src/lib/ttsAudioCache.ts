@@ -30,6 +30,7 @@
 
 import { createHash } from "crypto";
 import { Redis } from "@upstash/redis";
+import { getAppsScriptTtsStore } from "./db/appsScriptBridge";
 
 // ---------------------------------------------------------------------------
 // Client Redis (lười khởi tạo, singleton theo instance) — cùng cách dò biến
@@ -253,23 +254,42 @@ export function getTtsQuotaKey(dateStr = getTtsQuotaDateString()): string {
 }
 
 // Tăng 1 mỗi lần tạo audio Gemini thành công. Lỗi -> no-op, không ném.
+// Thứ tự: Redis trước (khi sống lại); Redis lỗi/không có -> rơi xuống bộ
+// đếm Apps Script (tab TTSQuota). Chỉ là số liệu HIỂN THỊ, không chặn TTS.
+// Lưu ý: client Redis vẫn được tạo khi biến môi trường còn (dù DB đang bị
+// tạm ngưng) nên phải thử Redis rồi bắt lỗi rơi xuống, không chỉ kiểm null.
 export async function recordGeminiTtsSuccess(
   client?: TtsCacheStore | null
 ): Promise<void> {
+  const explicitClient = client !== undefined;
   const store = resolveStore(client);
-  if (!store) return;
-  try {
-    const key = getTtsQuotaKey();
-    const count = await store.incr(key);
-    // Lượt đầu tiên trong ngày: đặt hạn 48h để khóa cũ tự dọn (ngày mai
-    // dùng khóa mới; hạn 48h thay vì 24h để không xóa nhầm khi lệch múi giờ).
-    if (count === 1) {
-      try {
-        await store.expire(key, 48 * 3600);
-      } catch {
-        // bỏ qua
+  if (store) {
+    try {
+      const key = getTtsQuotaKey();
+      const count = await store.incr(key);
+      // Lượt đầu tiên trong ngày: đặt hạn 48h để khóa cũ tự dọn (ngày mai
+      // dùng khóa mới; hạn 48h thay vì 24h để không xóa nhầm khi lệch múi giờ).
+      if (count === 1) {
+        try {
+          await store.expire(key, 48 * 3600);
+        } catch {
+          // bỏ qua
+        }
       }
+      return;
+    } catch (e) {
+      console.warn(
+        "[TTS Quota] Tăng bộ đếm lượt Gemini trên Redis lỗi, thử Apps Script:",
+        e
+      );
+      if (explicitClient) return;
     }
+  }
+  // Fallback: bộ đếm Apps Script (không có Redis hoặc Redis lỗi).
+  try {
+    const scriptStore = getAppsScriptTtsStore();
+    if (!scriptStore) return;
+    await scriptStore.incr(getTtsQuotaKey());
   } catch (e) {
     console.warn("[TTS Quota] Tăng bộ đếm lượt Gemini lỗi (bỏ qua):", e);
   }
@@ -279,10 +299,28 @@ export async function recordGeminiTtsSuccess(
 export async function readGeminiTtsDailyCount(
   client?: TtsCacheStore | null
 ): Promise<number | null> {
+  const explicitClient = client !== undefined;
   const store = resolveStore(client);
-  if (!store) return null;
+  if (store) {
+    try {
+      const raw = await store.get(getTtsQuotaKey());
+      if (raw == null) return 0;
+      const n = typeof raw === "number" ? raw : parseInt(String(raw), 10);
+      if (Number.isFinite(n) && n >= 0) return n;
+      if (explicitClient) return null;
+    } catch (e) {
+      console.warn(
+        "[TTS Quota] Đọc bộ đếm lượt Gemini trên Redis lỗi, thử Apps Script:",
+        e
+      );
+      if (explicitClient) return null;
+    }
+  }
+  // Fallback: bộ đếm Apps Script (tab TTSQuota).
   try {
-    const raw = await store.get(getTtsQuotaKey());
+    const scriptStore = getAppsScriptTtsStore();
+    if (!scriptStore) return null;
+    const raw = await scriptStore.get(getTtsQuotaKey());
     if (raw == null) return 0;
     const n = typeof raw === "number" ? raw : parseInt(String(raw), 10);
     return Number.isFinite(n) && n >= 0 ? n : null;

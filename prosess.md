@@ -2096,3 +2096,68 @@ Nhóm 5 — lớn, kỹ thuật toàn hệ thống: (18) Chấm điểm phía se
 - Lịch: mở cả 6 đề trong 2 tuần 24–25, HS tự chọn thứ tự. Topic tin-giai-de-tong-hop có 0 câu lẻ — giải quyết bằng đăng ký đề (WEEK24_PAPERS + listWeek24Papers), topic hiện với HS nhờ paperTopicIds trong filterSubjectsForStudent.
 - Xem lại từ lịch sử: dựng lại đúng đề như lúc thi nhờ shuffleMap đã lưu trong details (rebuildShuffledQuestion trong questionShuffler.ts + buildWeek24ExamFromResult) — đảo lại bằng Math.random sẽ lệch chữ cái đáp án đã lưu. Đã kiểm chứng bằng script tsx (31/31 đạt): đủ 6 đề đúng số câu, topic hiện với HS, khôi phục MC/TF 5 vòng khớp 100%, đề xem lại khớp 100% đề lúc thi, chấm đúng hết = 10đ.
 - LƯU Ý ĐẨY: lần này KHÔNG sửa sampleBank.ts (không chạm ngưỡng 413). File đẩy: 18 file sửa + 6 file mới (2 route api/exams/live + week24, Week24AdminPanel, Week24TopicView, week24Papers.ts, week24Report.ts). Tuyệt đối không đẩy file lạc chat AI or Behind (ai-or-behind/*, src/lib/store.ts, src/lib/data.ts, src/app/api/admin/, src/app/api/bootstrap/, data/).
+
+## Cầu nối Apps Script thay Redis — ĐÃ CHUẨN BỊ CODE, CHƯA ĐẨY (08/12/2026)
+- Bối cảnh: Redis Upstash Free (upstash-kv-chestnut-planet) bị tạm ngưng vì vượt băng thông tháng; Vercel không còn gói Free cho Redis mới. Thầy quyết làm cầu nối Apps Script + Sheets cho phần thay được.
+- Phạm vi LÀM: (1) bài nộp thi submissions (kể cả đề Tuần 24–25) — file ontn_submissions.json + tab BaiNop; (2) đề thi đã phát hành exams — ontn_exams.json; (3) cài đặt Tuần 24–25 — ontn_week24_settings.json; (4) bộ đếm lượt đọc Gemini theo ngày — tab TTSQuota. Bảng xếp hạng + báo cáo lớp KHÔNG cần cầu nối riêng: tính từ submissions qua getSubmissions.
+- Phạm vi KHÔNG LÀM: giám sát trực tiếp theo giây (presence/exam-live), cache audio giọng đọc, trạng thái coach (Drive ontn_coach.json đã đủ tốt — bỏ mục này, ghi rõ lý do), tài khoản HS/attempts (đã có ontn_users.json/ontn_attempts.json).
+- File tạo: ~/workspace/thu-suc/work/apps-script-bridge/Code.gs (kiểm tra cú pháp OK) + HUONG-DAN-SINO.md (các bước trình duyệt theo thứ tự). File code: src/lib/db/appsScriptBridge.ts (mới) + nối vào storageAdapter.ts (persist/get submissions, exams, week24 settings) + ttsAudioCache.ts (chỉ bộ đếm lượt ngày; cache audio không đụng). Thứ tự fallback: Redis → Apps Script → file /tmp. Ghi qua Apps Script là fire-and-forget (không chặn HS nộp bài); nạp lại chỉ khi cache trống (cold start).
+- Kiểm tra: npx tsc --noEmit 0 lỗi; script kiểm tra runtime 13/13 đạt (bridge là no-op an toàn khi chưa có biến môi trường; dòng log BaiNop 13 cột đúng vị trí, không chứa CCCD/email; bộ đếm lượt không ném lỗi).
+- Giới hạn đã biết: file JSON ghi-đè toàn bộ mảng mỗi lần nộp (last-writer-wins giữa các instance); tab BaiNop append-only nên không mất dòng — Sheet là nguồn đối chiếu. Bộ đếm TTS dùng LockService nên không đếm trùng.
+- CHƯA ĐẨY. Paths-file: ~/workspace/thu-suc/work/scripts/paths-apps-script-bridge.txt (4 file: appsScriptBridge.ts, storageAdapter.ts, ttsAudioCache.ts, prosess.md). Sau khi đẩy phải làm các bước trình duyệt theo HUONG-DAN-SINO.md: tạo project Apps Script → dán Code.gs → đặt SECRET → Deploy Web App (Anyone) → thêm 2 biến Vercel APPS_SCRIPT_URL + APPS_SCRIPT_SECRET (Production) → Redeploy → kiểm chứng (nộp thử 1 bài → Sheet có dòng mới; /api/tts/status trả số lượt còn lại thay vì null).
+
+## 08/12/2026 ~13:45 — Tạo 2 topic con Tuần 22–23 thay topic rỗng "Ôn tập chủ đề 6,7 _ICT"
+- Thầy quyết: tạo 2 mục con — "Thực hành kết nối thiết bị số (Bài 22)" và "Thực hành tạo trang web (Bài 23–28)" — thay cho topic cũ tin-huong-nghiep-ict (khung xương từ commit 40c1dff, 0 câu thật, M8 đã ẩn khỏi HS).
+- Theo SGK Tin 12 THUD KNTT: Chủ đề 6 = Bài 22 (thực hành kết nối các thiết bị số); Chủ đề 7 = Bài 23–28 (xây dựng trang web). Topic cũ xếp nhầm dưới chương Chủ đề 5 Hướng nghiệp.
+- Đổi: sampleBank.ts — xóa topic cũ, thêm 2 topic mới (tin-bai-22-thiet-bi-so, tin-bai-23-28-tao-trang-web), totalQuestions 0 (chưa chuyển câu nào, không bịa số); weeklyPlan.ts tuan-22-23 — title "Chủ đề 6–7: Thực hành kết nối thiết bị số và tạo trang web (Tin học 12)", topicIds 2 id mới, totalTargetQuestions 0; competencyEngine.ts — Bài 22 vào NLa (mạng/thiết bị), Bài 23–28 vào NLd (AI & Web), gỡ id cũ khỏi NLe; studentVisibleSubjects.ts — cập nhật ghi chú danh sách ẩn.
+- Phân loại câu hiện có (đọc nội dung từng câu, KHÔNG đổi topicId trong lần này — chờ thầy chốt): Bài 22: 5 câu (D20-MC-17 Bluetooth, MC-18 USB, MC-19 HDMI, MC-20 NFC + D19-TF-05 laptop→tivi), đều đang ở tin-cd3-thiet-bi-mang; đã loại 22 câu mạng (WLAN/Switch/LAN/cáp). Bài 23–28: 138 câu (12E: 136 = 71 MC + 65 TF; 12F: 2 MC về quản lý tệp khi làm web); 12E giữ lại 30 câu lý thuyết HTML/CSS (MC-70..89 trừ 82, TF-17..21, 6 câu TS: Sublime x3, AlphaGo, chỉnh sửa ảnh, phần mềm soạn HTML). Danh sách đầy đủ: ~/workspace/thu-suc/work/phan-loai-bai22-28.md.
+- Phát hiện ngoài: Sonla-MC-18 (AlphaGo) thuộc AI, Bacgiang-TF-03 (chỉnh sửa ảnh) thuộc Tin 11 CĐ7 — đều đang đặt nhầm trong 12E; MC-36 Mobirise (trong danh sách chuyển) vẫn chờ thầy quyết xóa/giữ.
+- Nếu thầy duyệt chuyển hết: Bài 22: 0→5 câu; Bài 23–28: 0→138 câu; 12E: 166→30; 12F: 650→648; tuần 22–23: 0→143.
+- Kiểm tra: npx tsc --noEmit 0 lỗi; không còn tham chiếu tin-huong-nghiep-ict / "6,7 _ICT" trong src/.
+- Đẩy: sampleBank.ts 5.330.335 byte — connector push-files sẽ lỗi 413 (như đợt C), cần trình duyệt tải lên GitHub. Paths-file: ~/workspace/thu-suc/work/scripts/paths-topic-bai22-28.txt (4 file, chưa đẩy).
+
+## 08/12/2026 ~13:50 — Sửa tiêu chí phân loại Bài 23–28 theo chốt của thầy (chỉ Google Sites, không HTML/CSS)
+- Thầy chốt: Bài 23–28 "Thực hành tạo trang web" là chủ đề mới riêng xây dựng bằng Google Sites, KHÔNG liên quan HTML/CSS.
+  Câu nhắc thẻ HTML (kể cả dạng escape &lt;tag&gt;), thuộc tính/bộ chọn CSS, cú pháp/mã HTML/CSS, hoặc nhắc Mobirise/Sublime
+  làm công cụ chính thì thuộc Chủ đề 4 (Bài 7–18), ở lại 12E/12F.
+- Rà lại đủ 166 câu 12E chỉ theo đề bài + phương án/ý (KHÔNG tính gợi ý/lời giải — gợi ý là văn bản mẫu chung
+  "(Mobirise, Google Sites...)" nên đếm cả gợi ý ra 97 câu nhắc Google Sites, không phản ánh nội dung câu hỏi).
+  Kết quả: nhóm Google Sites CHUYỂN 93 câu (59 MC + 34 TF); nhóm HTML/CSS + công cụ khác Ở LẠI 50 câu (35 MC + 15 TF);
+  cần thầy quyết 23 câu (1 MC + 22 TF — đề bài là dự án/quy trình làm web nhưng có ý nhắc tệp .html, mã HTML hoặc công cụ khác).
+  Đối chiếu 97: trong 97 câu nhắc Google Sites ở toàn bộ khối (kể cả gợi ý) thì 61 thuộc nhóm chuyển, 4 thuộc nhóm cần quyết,
+  32 thuộc nhóm ở lại (gợi ý nhắc Google Sites nhưng đề bài kiểm tra HTML/CSS hoặc Mobirise — vd MC-70..89).
+- 12F đóng góp 0 câu cho Bài 23–28 (đã rà hết ứng viên; tất cả đều là lý thuyết HTML/CSS hoặc về tệp HTML).
+  Bài 22 giữ nguyên 5 câu. Chỉ 6 câu nhắc thẳng tên Google Sites trong đề bài/phương án: 12E-MC-42, B10-D04-TF-05,
+  Gialai-D02-TF-05, Camau-D01-TF-06 (nhóm chuyển); Kiengiang-D01-TF-05, De47-D01-TF-06 (nhóm cần quyết).
+- Lưu ý: MC-01/02/03 (nhóm chuyển) hỏi "phần mềm nào dùng để tạo website?" — đáp án đúng hiện là Mobirise/Wix,
+  không phải Google Sites; muốn topic mới thuần Google Sites thì 3 câu này cần viết lại đáp án, không chỉ chuyển topic.
+- Nếu thầy duyệt chuyển nhóm 1: Bài 23–28: 0→93 câu; 12E: 166→73; tuần 22–23: 0→98 (93+5 Bài 22). Duyệt thêm mục 3: Bài 23–28 lên 116, 12E còn 50.
+- Danh sách đầy đủ (3 nhóm + lý do từng câu mục 3): ~/workspace/thu-suc/work/phan-loai-bai22-28.md (bản sửa, ghi đè bản cũ).
+- Code không đổi trong lần sửa tiêu chí này (2 topic mới vẫn totalQuestions 0, chưa chuyển câu nào); tsc đã 0 lỗi ở lần trước.
+  Đẩy vẫn tắc 413 (sampleBank.ts 5.330.335 byte) — chờ trình duyệt tải lên GitHub như đợt C.
+
+## 08/12/2026 — Chuyển câu vào 2 topic con Tuần 22–23 (thầy duyệt "Đồng ý")
+- Chuyển 114 câu sang `tin-bai-23-28-tao-trang-web` (59 MC + 55 TF): nhóm 1 (93) TRỪ 2 câu đặt nhầm chỗ + nhóm 3 (23) — cả 2 nhóm đều theo bảng ~/workspace/thu-suc/work/phan-loai-bai22-28.md, đối chiếu từng mã câu, không chuyển câu ngoài danh sách.
+- Chuyển 5 câu sang `tin-bai-22-thiet-bi-so` (4 MC + 1 TF): Q-TIN-TS25-B20-D20-MC-17 (Bluetooth), MC-18 (USB), MC-19 (HDMI), MC-20 (NFC) + Q-TIN-TS25-B20-D19-TF-05 (laptop→tivi); cả 5 trước đó ở `tin-cd3-thiet-bi-mang`.
+- 2 câu đặt nhầm chỗ KHÔNG chuyển, vẫn ở 12E: Q-TIN-TS25-2025a-Sonla-D01-MC-18 (AlphaGo — thuộc AI), Q-TIN-TS25-2025a-Bacgiang-D01-TF-03 (chỉnh sửa ảnh — thuộc Tin 11 CĐ7). Vì vậy số thật khác dự kiến 121: Bài 23–28 = 114 (không phải 116), 12E còn 52 (không phải 50), tuần 22–23 totalTargetQuestions = 119 (không phải 121).
+- Viết lại MC-01/02/03 thành câu về Google Sites (đề + phương án + đáp án + lời giải, theo SGK Bài 23): MC-01 đáp án D (phần mềm miễn phí của Google), MC-02 đáp án A (website trực tuyến miễn phí của Google), MC-03 đáp án B (của Google, giao diện hoàn toàn trực quan). Gợi ý Socratic level1 (mẫu chung "(Mobirise, Google Sites...)") giữ nguyên vì không lộ đáp án.
+- Số lượng thật sau chuyển (đếm từ bank, khớp số khai báo): Bài 23–28 114 (59 MC + 55 TF), Bài 22 5 (4 MC + 1 TF), 12E 52 (36 MC + 16 TF). tsc 0 lỗi.
+- CHƯA đẩy: sampleBank.ts ~5,3 MB sẽ lỗi 413 — chờ trình duyệt tải lên GitHub như đợt C; weeklyPlan.ts (totalTargetQuestions 0→119) chờ đẩy chung sau, paths-file: ~/workspace/thu-suc/work/scripts/paths-move-bai22-28-small.txt.
+
+## Sidebar: thu gọn/mở rộng chọn môn học + bỏ thẻ "Hôm nay của em" (08/12/2026, theo ý thầy)
+- Sidebar.tsx: tiêu đề "Chọn môn học" thành nút bấm có chevron (ChevronDown xoay -90° khi thu gọn); bấm để ẩn/hiện lưới 12 môn. Mặc định MỞ RỘNG như trước; trạng thái `subjectsCollapsed` chỉ lưu trong phiên (useState).
+- Xóa hẳn thẻ tím "Hôm nay của em" khỏi sidebar (cả dạng mở rộng và nút Calendar ở thanh icon thu gọn); gỡ prop `onOpenToday` khỏi SidebarProps và khỏi page.tsx. Tab "Hôm nay" ở BottomNav và màn Coach KHÔNG động vào — cây bài học là hiển thị chính.
+- tsc 0 lỗi. Chỉ đẩy Sidebar.tsx + page.tsx (file nhỏ); KHÔNG deploy (deploy gộp sau khi file ngân hàng lên).
+
+## 08/12/2026 — Đưa 2 câu đặt nhầm chỗ về đúng chủ đề (thầy quyết, chưa đẩy)
+- Sonla-MC-18 (AlphaGo, Lee Sedol 2016) ĐÃ CHUYỂN từ 12E sang 12A (`tin-ai-tri-tue-nhan-tao`): đổi topicId/topicName/chapterName, giữ nguyên isExamQuestion=true, stem/phương án/đáp án không đổi. 12A: 349→350 câu (MC 276→277, Thử sức 255→256 tự động qua examCountByTopic); 12E: 52→51 câu (MC 36→35, Thử sức 10→9); weeklyPlan tuan-07: 349→350. Không cần tạo mục Thử sức mới cho 12A (đã có sẵn).
+- Bacgiang-TF-03 (chỉnh sửa ảnh) CHƯA CHUYỂN: không có topic Tin 11 CĐ7 "Phần mềm chỉnh sửa ảnh và làm video" trong bank (không có subjectId tin-hoc-11 nào) — đã báo lại cho thầy kèm đề xuất tạo topic mới trong chương "Ôn tập lớp 10/11".
+- Rà 52 câu còn lại của 12E: còn lại 50 câu đều đúng web (Mobirise, thẻ HTML, biểu mẫu, Sublime Text, dự án web) — không còn câu đặt nhầm chủ đề rõ ràng. Ghi nhận thêm: B20-D08-MC-23 và B10-D07-MC-23 trùng stem (cài đặt Sublime Text) — chờ rà trùng; 12F-TF-01 (chỉnh sửa ảnh gia đình) cũng nằm sai chỗ trong 12F nhưng ngoài phạm vi rà lần này.
+- Lưu ý: gợi ý Socratic của cả 2 câu đặt nhầm vẫn là mẫu chung về web (không khớp nội dung) — chưa sửa, chờ thầy quyết.
+- tsc 0 lỗi. CHƯA đẩy: sampleBank.ts qua trình duyệt, weeklyPlan.ts qua connector (paths-file: thu-suc/work/scripts/paths-move-sonla-bacgiang-small.txt).
+- 08/12 (chiều) — Thầy duyệt ("Ok"): tạo topic mới Tin 11 CĐ7 để chứa câu chỉnh sửa ảnh, đặt ngoài kế hoạch tuần. ĐÃ LÀM (chưa đẩy): tạo topic `tin-11-cd7-chinh-sua-anh-video` "Tin 11 – Chủ đề 7: Phần mềm chỉnh sửa ảnh và làm video", subjectId tin-hoc-12, chapter "Ôn tập lớp 10/11" (y hệt 2 topic 10F Python và Bài 1 lớp 10), totalQuestions 2 (MC 0, TF 2), KHÔNG gắn weeklyPlan. Chuyển 2 câu: Bacgiang-D01-TF-03 (từ 12E, giữ isExamQuestion=true — Thử sức topic mới tự hiện 1 câu qua examCountByTopic) và Q-TIN-12F-TF-01 (từ 12F, không có isExamQuestion — câu luyện thường). Stem/phương án/đáp án cả 2 câu không đổi. Số lượng mới (đếm thật): topic mới 2 câu; 12E 51→50 (TF 16→15); 12F 650→649 (TF 47→46); 12A giữ 350 (AlphaGo đã chuyển từ trước). M8: topic có 2 câu thật nên tự hiện với HS (không nằm trong SAMPLE_ONLY_TOPIC_IDS). tsc 0 lỗi. CHƯA đẩy: sampleBank.ts qua trình duyệt, weeklyPlan.ts qua connector (paths-file cũ: thu-suc/work/scripts/paths-move-sonla-bacgiang-small.txt — vẫn chỉ 1 file weeklyPlan.ts, gồm tuần 7 của lần AlphaGo; lần này không sửa weeklyPlan).
+
+## Đợt D — 2 file nhỏ ĐÃ LÊN WEB (08/12/2026 ~17:54, kiểm chứng 18:38)
+- Thầy duyệt "Đẩy 2 file nhỏ" lúc 17:54: commit d0102a3 (weeklyPlan.ts + page.tsx, STRUCTURE_VERSION → 2026_GD2_DOT_D). HEAD == origin/main, đã push.
+- Deploy: buildId live mới XCUxu5ArrDOxI4cmnVi6c (không trùng buildId đợt C bk86JbURDLcTNi0Qd_TIH). Kiểm chứng live trên bundle: chunk page app/page-726e922ffa0cc83e.js chứa 2026_GD2_DOT_D; chunk bank 693-954e84db1b94f65a.js đếm đủ 4.077 mã Q-TIN duy nhất (khớp local), trong đó TS25 2.965, TS26 56; spot-check Đà Nẵng 2026 đủ 29, TKN-D12 đủ 30.
+- CHƯA đẩy: cầu nối Apps Script (4 file: appsScriptBridge.ts mới + storageAdapter.ts + ttsAudioCache.ts + prosess.md này) và các ghi chú tuần 22–23/Tin 11 CĐ7 trong prosess.md.

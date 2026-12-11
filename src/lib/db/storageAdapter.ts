@@ -21,6 +21,12 @@ import { INITIAL_QUESTIONS } from "@/data/sampleBank";
 import { calculateTrueFalseItemScore } from "@/data/mockExamGenerator";
 import { unshuffleSelectedTF } from "@/lib/serverGrading";
 import { GoogleDriveStorage } from "./googleDriveStorage";
+import {
+  saveKindToScript,
+  loadKindFromScript,
+  logSubmissionRow,
+  buildSubmissionLogRow,
+} from "./appsScriptBridge";
 import { getTopicDisplayName, getTopicChapter } from "@/lib/topicMap";
 
 /**
@@ -1488,6 +1494,21 @@ export class StorageAdapter {
         console.warn("[StorageAdapter] ⚠️ Lỗi đọc week24 settings từ Redis:", (e as Error)?.message || e);
       }
     }
+    // Cầu nối Apps Script (08/12/2026): nạp lại từ file JSON trên Drive
+    // khi cache + Redis đều không có (cold start). Lỗi thì rơi xuống
+    // file /tmp, không ném.
+    try {
+      const scriptSettings = await loadKindFromScript<{ revealedPaperIds: string[] }>("week24");
+      if (scriptSettings && Array.isArray(scriptSettings.revealedPaperIds)) {
+        globalForStorage.ontnWeek24SettingsCache = scriptSettings;
+        return scriptSettings;
+      }
+    } catch (e) {
+      console.warn(
+        "[StorageAdapter] ⚠️ Lỗi đọc week24 settings từ Apps Script (bỏ qua):",
+        (e as Error)?.message || e
+      );
+    }
     const tmp = safeReadJson<{ revealedPaperIds: string[] }>(
       path.join(TMP_DB_DIR, "week24-settings.json")
     );
@@ -1511,6 +1532,8 @@ export class StorageAdapter {
         console.warn("[StorageAdapter] ⚠️ Lỗi lưu week24 settings lên Redis:", (e as Error)?.message || e);
       }
     }
+    // Cầu nối Apps Script: ghi bền vững lên Drive (fire-and-forget).
+    void saveKindToScript("week24", clean);
     safeWriteJson(TMP_DB_DIR, path.join(TMP_DB_DIR, "week24-settings.json"), clean);
     if (!IS_SERVERLESS) {
       safeWriteJson(LOCAL_DB_DIR, path.join(LOCAL_DB_DIR, "week24-settings.json"), clean);
@@ -2105,6 +2128,24 @@ export class StorageAdapter {
       return globalForStorage.ontnExamsCache;
     }
 
+    // Cầu nối Apps Script (08/12/2026): nạp lại từ file JSON trên Drive
+    // khi cache trống (cold start) — chỉ gọi khi Redis + cache đều không
+    // có, nên lần xem đầu sau deploy có thể chậm 1–3 giây, các lần sau
+    // dùng cache. Lỗi thì rơi xuống file /tmp, không ném.
+    try {
+      const scriptExams = await loadKindFromScript<ExamDefinition[]>("exams");
+      if (scriptExams && Array.isArray(scriptExams)) {
+        globalForStorage.ontnExamsCache = scriptExams;
+        safeWriteJson(TMP_DB_DIR, path.join(TMP_DB_DIR, "exams.json"), scriptExams);
+        return scriptExams;
+      }
+    } catch (e) {
+      console.warn(
+        "[StorageAdapter] ⚠️ Lỗi đọc exams từ Apps Script (bỏ qua):",
+        (e as Error)?.message || e
+      );
+    }
+
     const tmpExams = safeReadJson<ExamDefinition[]>(path.join(TMP_DB_DIR, "exams.json"));
     if (tmpExams && Array.isArray(tmpExams)) {
       globalForStorage.ontnExamsCache = tmpExams;
@@ -2136,6 +2177,10 @@ export class StorageAdapter {
         console.warn("[StorageAdapter] ⚠️ Lỗi lưu exams lên Redis:", err);
       }
     }
+    // Cầu nối Apps Script: ghi bền vững lên Drive (fire-and-forget —
+    // không chờ, không chặn luồng ghi chính; lỗi chỉ ghi cảnh báo trong
+    // module cầu nối, không ném ra ngoài).
+    void saveKindToScript("exams", exams);
     safeWriteJson(TMP_DB_DIR, path.join(TMP_DB_DIR, "exams.json"), exams);
     if (!IS_SERVERLESS) {
       safeWriteJson(LOCAL_DB_DIR, path.join(LOCAL_DB_DIR, "exams.json"), exams);
@@ -2191,6 +2236,23 @@ export class StorageAdapter {
       return examId ? list.filter((s) => s.examId === examId) : list;
     }
 
+    // Cầu nối Apps Script (08/12/2026): nạp lại từ file JSON trên Drive
+    // khi cache trống (cold start) — chỉ gọi khi Redis + cache đều không
+    // có. Lỗi thì rơi xuống file /tmp, không ném.
+    try {
+      const scriptSubs = await loadKindFromScript<ExamSubmission[]>("submissions");
+      if (scriptSubs && Array.isArray(scriptSubs)) {
+        globalForStorage.ontnSubmissionsCache = scriptSubs;
+        safeWriteJson(TMP_DB_DIR, path.join(TMP_DB_DIR, "submissions.json"), scriptSubs);
+        return examId ? scriptSubs.filter((s) => s.examId === examId) : scriptSubs;
+      }
+    } catch (e) {
+      console.warn(
+        "[StorageAdapter] ⚠️ Lỗi đọc submissions từ Apps Script (bỏ qua):",
+        (e as Error)?.message || e
+      );
+    }
+
     const tmpSubs = safeReadJson<ExamSubmission[]>(path.join(TMP_DB_DIR, "submissions.json"));
     if (tmpSubs && Array.isArray(tmpSubs)) {
       globalForStorage.ontnSubmissionsCache = tmpSubs;
@@ -2224,6 +2286,11 @@ export class StorageAdapter {
       }
     }
 
+    // Cầu nối Apps Script: ghi toàn bộ mảng lên Drive (fire-and-forget —
+    // không chờ, không chặn luồng ghi chính). Tab BaiNop (append-only) là
+    // nguồn đối chiếu khi file JSON ghi đè khác instance.
+    void saveKindToScript("submissions", updated);
+
     safeWriteJson(TMP_DB_DIR, path.join(TMP_DB_DIR, "submissions.json"), updated);
     if (!IS_SERVERLESS) {
       safeWriteJson(LOCAL_DB_DIR, path.join(LOCAL_DB_DIR, "submissions.json"), updated);
@@ -2245,6 +2312,10 @@ export class StorageAdapter {
         updated = [submission, ...all];
       }
       await this.persistSubmissions(updated);
+      // Cầu nối Apps Script: ghi 1 dòng log vào tab BaiNop để thầy xem
+      // trực tiếp trên Sheet (fire-and-forget — không chờ, không chặn
+      // học sinh nộp bài).
+      void logSubmissionRow(buildSubmissionLogRow(submission));
     });
   }
 
