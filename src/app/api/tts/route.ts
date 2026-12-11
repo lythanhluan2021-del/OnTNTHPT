@@ -20,6 +20,64 @@ export const maxDuration = 30;
 // tối ưu tạm thời, không dựa vào để lưu trạng thái.
 const serverAudioCache = new Map<string, Buffer>();
 
+// Microsoft ngắt kết nối (WebSocket đóng 1006) khi cùng một IP máy chủ mở
+// 2 kết nối tổng hợp song song — đã xảy ra 21:12 ngày 11/12/2026 khi câu
+// hiện tại và câu tải trước cùng gọi một lúc, cả hai đều lỗi. Vì vậy mỗi
+// instance chỉ tổng hợp MỘT câu tại một thời điểm, các yêu cầu sau xếp hàng;
+// hai yêu cầu trùng nội dung dùng chung một lượt tổng hợp.
+let edgeQueue: Promise<unknown> = Promise.resolve();
+const inFlight = new Map<string, Promise<Buffer>>();
+
+function synthesizeQueued(
+  cacheKey: string,
+  text: string,
+  voice: string,
+  rate: number
+): Promise<Buffer> {
+  const existing = inFlight.get(cacheKey);
+  if (existing) return existing;
+
+  const job = edgeQueue.then(async () => {
+    const cached = serverAudioCache.get(cacheKey);
+    if (cached) return cached;
+
+    // Thử tối đa 3 lần, nghỉ ngắn giữa các lần: IP máy chủ dùng chung
+    // thỉnh thoảng bị Microsoft ngắt kết nối, lần thử lại thường qua được.
+    let lastError: unknown = null;
+    for (let attempt = 0; attempt < 3; attempt++) {
+      try {
+        const audioBuffer = await synthesizeEdgeTTS(text, { voice, rate });
+        if (serverAudioCache.size > 1000) {
+          const firstKey = serverAudioCache.keys().next().value;
+          if (firstKey) serverAudioCache.delete(firstKey);
+        }
+        serverAudioCache.set(cacheKey, audioBuffer);
+        return audioBuffer;
+      } catch (err) {
+        lastError = err;
+        console.warn(
+          `[TTS] Microsoft Edge lỗi (lần ${attempt + 1}):`,
+          err instanceof Error ? err.message : err
+        );
+        if (attempt < 2) {
+          await new Promise((r) => setTimeout(r, attempt === 0 ? 500 : 1200));
+        }
+      }
+    }
+    console.error("[TTS] Microsoft Edge thất bại cả 3 lần:", lastError);
+    throw lastError instanceof Error ? lastError : new Error("Edge TTS failed");
+  });
+
+  inFlight.set(cacheKey, job);
+  edgeQueue = job.catch(() => undefined);
+  void job
+    .catch(() => undefined)
+    .finally(() => {
+      if (inFlight.get(cacheKey) === job) inFlight.delete(cacheKey);
+    });
+  return job;
+}
+
 const EDGE_VOICES = new Set([
   "vi-VN-HoaiMyNeural",
   "vi-VN-NamMinhNeural",
@@ -117,23 +175,10 @@ export async function POST(req: NextRequest) {
       });
     }
 
-    // Thử tối đa 2 lần: IP máy chủ dùng chung thỉnh thoảng bị Microsoft
-    // từ chối bắt tay, lần thử lại thường qua được.
-    let audioBuffer: Buffer | null = null;
-    let lastError: unknown = null;
-    for (let attempt = 0; attempt < 2 && !audioBuffer; attempt++) {
-      try {
-        audioBuffer = await synthesizeEdgeTTS(text, { voice: edgeVoice, rate });
-      } catch (err) {
-        lastError = err;
-        console.warn(
-          `[TTS] Microsoft Edge lỗi (lần ${attempt + 1}):`,
-          err instanceof Error ? err.message : err
-        );
-      }
-    }
-    if (!audioBuffer) {
-      console.error("[TTS] Microsoft Edge thất bại cả 2 lần:", lastError);
+    let audioBuffer: Buffer;
+    try {
+      audioBuffer = await synthesizeQueued(cacheKey, text, edgeVoice, rate);
+    } catch {
       return NextResponse.json(
         {
           success: false,
@@ -142,12 +187,6 @@ export async function POST(req: NextRequest) {
         { status: 502 }
       );
     }
-
-    if (serverAudioCache.size > 1000) {
-      const firstKey = serverAudioCache.keys().next().value;
-      if (firstKey) serverAudioCache.delete(firstKey);
-    }
-    serverAudioCache.set(cacheKey, audioBuffer);
 
     return new NextResponse(new Uint8Array(audioBuffer), {
       headers: {
