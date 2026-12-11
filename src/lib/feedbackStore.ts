@@ -23,6 +23,8 @@ export interface FeedbackEntry {
   role: string;
   handled: boolean;
   handledAt?: number;
+  /** Ghi chú cách xử lý khi rà soát tự động hoặc thầy xử lý tay. */
+  resolution?: string;
 }
 
 const FEEDBACK_FILE_NAME = "ontn_feedback.json";

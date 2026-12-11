@@ -47,6 +47,7 @@ import {
   Upload,
   FileUp,
   Download,
+  Flag,
 } from "lucide-react";
 import dynamic from "next/dynamic";
 import { soundManager } from "@/lib/audioEffects";
@@ -86,6 +87,10 @@ function AdminLazyLoading({ label }: { label: string }) {
   );
 }
 
+const FeedbackAdminView = dynamic(
+  () => import("@/components/Admin/FeedbackAdminView").then((m) => m.FeedbackAdminView),
+  { ssr: false, loading: () => <AdminLazyLoading label="Đang tải Góp ý / Cờ đỏ…" /> }
+);
 const ExamManagementView = dynamic(
   () => import("@/components/Admin/ExamManagementView").then((m) => m.ExamManagementView),
   { ssr: false, loading: () => <AdminLazyLoading label="Đang tải Quản lý thi…" /> }
@@ -187,7 +192,7 @@ export default function AdminDashboardPage() {
   const [isResetting, setIsResetting] = useState(false);
 
   // 6. Weekly Plan & Matrix States
-  const [activeTab, setActiveTab] = useState<"overview" | "users" | "progress" | "weekly" | "matrix" | "exams">("overview");
+  const [activeTab, setActiveTab] = useState<"overview" | "users" | "progress" | "weekly" | "matrix" | "exams" | "feedback">("overview");
   const [progressStudents, setProgressStudents] = useState<StudentProgressItem[]>([]);
   const [isProgressLoading, setIsProgressLoading] = useState(false);
   const [isSyncingGoogleSheet, setIsSyncingGoogleSheet] = useState(false);
@@ -1949,6 +1954,21 @@ export default function AdminDashboardPage() {
             <ShieldAlert className="w-3.5 h-3.5" />
             <span>Khảo Thí &amp; Chống Gian Lận</span>
           </button>
+
+          <button
+            onClick={() => {
+              soundManager.playClick();
+              setActiveTab("feedback");
+            }}
+            className={`px-4 py-2 rounded-neu-sm text-xs font-bold transition flex items-center gap-2 cursor-pointer whitespace-nowrap ${
+              activeTab === "feedback"
+                ? "bg-blue-600 text-white shadow-neu-blue"
+                : "text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white shadow-none hover:bg-white/40"
+            }`}
+          >
+            <Flag className="w-3.5 h-3.5" />
+            <span>Góp Ý / Cờ Đỏ</span>
+          </button>
         </div>
 
         {/* ======================================================== */}
@@ -3364,6 +3384,11 @@ export default function AdminDashboardPage() {
           allClasses={overview?.classes || ["12A1", "12A2", "12A3", "12A4"]}
         />
       )}
+
+      {/* ======================================================== */}
+      {/* TAB 6: GÓP Ý / CỜ ĐỎ BÁO LỖI CÂU HỎI */}
+      {/* ======================================================== */}
+      {activeTab === "feedback" && <FeedbackAdminView />}
       </div>
 
       {/* ======================================================== */}
