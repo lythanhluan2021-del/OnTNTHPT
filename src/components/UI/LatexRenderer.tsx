@@ -181,8 +181,11 @@ export const LatexRenderer: React.FC<LatexRendererProps> = ({
       text = text.replace(id, html);
     }
 
-    // 10. Chuyển ký tự xuống dòng thành <br />
-    text = text.replace(/\n/g, "<br />");
+    // 10. Chuyển ký tự xuống dòng thành <br />, giữ thụt lề đầu dòng
+    // (mã Python trong đề bài cần thụt lề mới đọc đúng khối lệnh)
+    text = text
+      .replace(/\n( +)/g, (_, spaces: string) => "<br />" + "&nbsp;".repeat(spaces.length))
+      .replace(/\n/g, "<br />");
 
     return text;
   }, [content]);
