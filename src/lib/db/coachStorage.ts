@@ -110,8 +110,38 @@ async function syncCoachToDriveThrottled(
   const now = Date.now();
   if (!force && now - lastDriveCoachSyncAt < DRIVE_COACH_SYNC_MIN_INTERVAL_MS) return;
   try {
-    await GoogleDriveStorage.syncCoachStates(states);
-    lastDriveCoachSyncAt = now;
+    // Hợp nhất với bản trên Drive trước khi ghi: cache của instance này có
+    // thể chỉ chứa vài HS (đọc trúng Redis từng HS), ghi thẳng toàn mảng sẽ
+    // xóa bản sao coach của mọi HS còn lại. Lỗi đọc Drive -> bỏ qua lần sync
+    // này, không ghi đè mù.
+    const token = await GoogleDriveStorage.getAccessToken();
+    if (!token) return;
+    const onDrive =
+      (await GoogleDriveStorage.readJsonFileStrict<CoachState[]>(
+        token,
+        "ontn_coach.json"
+      )) || [];
+    const byId = new Map<string, CoachState>();
+    for (const st of onDrive) {
+      if (st?.studentId) byId.set(st.studentId, sanitizeState(st, st.studentId));
+    }
+    for (const st of states) {
+      const prev = byId.get(st.studentId);
+      if (!prev || (st.updatedAt || 0) >= (prev.updatedAt || 0)) {
+        byId.set(st.studentId, st);
+      }
+    }
+    const merged = [...byId.values()];
+    // Nạp ngược vào cache để file dự phòng cục bộ cũng không bị thu hẹp.
+    const cache = cacheAll();
+    for (const st of merged) {
+      const prev = cache[st.studentId];
+      if (!prev || (st.updatedAt || 0) >= (prev.updatedAt || 0)) {
+        cache[st.studentId] = st;
+      }
+    }
+    const ok = await GoogleDriveStorage.syncCoachStates(merged);
+    if (ok) lastDriveCoachSyncAt = now;
   } catch (err) {
     console.warn("[CoachStorage] ⚠️ Lỗi đồng bộ coach lên Google Drive:", err);
   }

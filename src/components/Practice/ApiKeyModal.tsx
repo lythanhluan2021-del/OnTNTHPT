@@ -285,10 +285,9 @@ export const ApiKeyModal: React.FC<ApiKeyModalProps> = ({
               <strong className="text-amber-800 dark:text-amber-200">
                 Khi nào cần key, khi nào không?
               </strong>{" "}
-              Giọng đọc mặc định (Edge: Hoài My nữ, Nam Minh nam){" "}
-              <strong>KHÔNG cần key</strong> — vẫn đọc đề bình thường. Key chỉ cần cho:
-              giọng Gemini (5 giọng tên Việt + vùng miền) và Trợ lý Sino AI phân tích
-              đáp án. App thử <strong>key máy chủ trước</strong>, không có mới dùng key
+              Giọng đọc đề (Microsoft: Hoài My nữ, Nam Minh nam){" "}
+              <strong>KHÔNG cần key</strong> — vẫn đọc đề bình thường. Key chỉ cần cho
+              Trợ lý Sino AI phân tích đáp án. App thử <strong>key máy chủ trước</strong>, không có mới dùng key
               của em.
             </p>
             <p>

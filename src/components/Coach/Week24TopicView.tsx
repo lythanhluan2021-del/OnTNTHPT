@@ -54,10 +54,10 @@ export const Week24TopicView: React.FC<{
     <div className="space-y-3 pb-40">
       <div className="rounded-2xl border border-violet-200 bg-violet-50/70 p-4 dark:border-violet-400/30 dark:bg-violet-950/20">
         <h3 className="text-sm font-extrabold text-slate-800 dark:text-slate-100">
-          Thi thử Tuần 24–25 · 2 đề 2026
+          Thi thử Tuần 24–25 · {WEEK24_PAPERS.length} đề
         </h3>
         <p className="mt-1 text-xs text-slate-600 dark:text-slate-300">
-          Mỗi đề 50 phút, làm 1 lần duy nhất. Đã xong {doneCount}/2 đề.
+          Mỗi đề 50 phút, làm 1 lần duy nhất. Đã xong {doneCount}/{WEEK24_PAPERS.length} đề.
         </p>
         <button
           type="button"

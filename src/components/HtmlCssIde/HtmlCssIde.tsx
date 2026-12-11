@@ -763,9 +763,6 @@ ${html}
                       <p className="text-xs text-gray-500 mt-0.5 line-clamp-2">
                         {exercise.summary}
                       </p>
-                      <div className="mt-1.5 text-[11px] text-blue-600 font-medium">
-                        🎯 {exercise.targetAnswer}
-                      </div>
                     </div>
 
                     <button

@@ -428,8 +428,19 @@ export async function POST(req: NextRequest) {
     );
   }
 
-  // Chống dùng chùa quota: 30 yêu cầu/phút/IP
-  const rl = checkRateLimit(req, 30, 60_000);
+  // Giới hạn theo user trước (30/phút/user), IP nới 120/phút với bucket
+  // riêng: cả trường chung IP NAT không khóa chéo nhau (cùng mẫu /api/tts).
+  const userRlFirst = checkRateLimit(req, 30, 60_000, `socratic-user:${auth.user.id}`);
+  if (!userRlFirst.allowed) {
+    return NextResponse.json(
+      {
+        error: `Bạn đã gửi quá nhiều yêu cầu. Vui lòng đợi ${userRlFirst.retryAfterSeconds} giây rồi thử lại.`,
+        retryAfterSeconds: userRlFirst.retryAfterSeconds,
+      },
+      { status: 429, headers: { "Retry-After": String(userRlFirst.retryAfterSeconds) } }
+    );
+  }
+  const rl = checkRateLimit(req, 120, 60_000, "socratic-ip");
   if (!rl.allowed) {
     return NextResponse.json(
       {
@@ -437,18 +448,6 @@ export async function POST(req: NextRequest) {
         retryAfterSeconds: rl.retryAfterSeconds,
       },
       { status: 429, headers: { "Retry-After": String(rl.retryAfterSeconds) } }
-    );
-  }
-
-  // M18: thêm giới hạn theo từng HS (30 yêu cầu/phút/user).
-  const userRl = checkRateLimit(req, 30, 60_000, `user:${auth.user.id}`);
-  if (!userRl.allowed) {
-    return NextResponse.json(
-      {
-        error: `Bạn đã gửi quá nhiều yêu cầu. Vui lòng đợi ${userRl.retryAfterSeconds} giây rồi thử lại.`,
-        retryAfterSeconds: userRl.retryAfterSeconds,
-      },
-      { status: 429, headers: { "Retry-After": String(userRl.retryAfterSeconds) } }
     );
   }
 

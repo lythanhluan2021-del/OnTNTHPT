@@ -119,6 +119,45 @@ export class GoogleDriveStorage {
   }
 
   /**
+   * Đọc JSON phân biệt "file chưa tồn tại" (null) với "lỗi đọc" (ném lỗi).
+   * Dùng cho đường đọc-sửa-ghi (góp ý cờ đỏ): lỗi đọc thoáng qua mà coi như
+   * mảng rỗng rồi ghi đè sẽ xóa sạch dữ liệu cũ.
+   */
+  static async readJsonFileStrict<T>(
+    token: string,
+    fileName: string,
+    folderId: string = this.getFolderId()
+  ): Promise<T | null> {
+    const q = encodeURIComponent(
+      `'${folderId}' in parents and name = '${fileName}' and trashed = false`
+    );
+    const listRes = await fetch(
+      `https://www.googleapis.com/drive/v3/files?q=${q}&fields=files(id,name,modifiedTime)&pageSize=5&orderBy=modifiedTime desc`,
+      {
+        headers: { Authorization: `Bearer ${token}` },
+        signal: AbortSignal.timeout(15000),
+      }
+    );
+    if (!listRes.ok) {
+      throw new Error(`Drive list "${fileName}" failed (${listRes.status})`);
+    }
+    const listData = await listRes.json();
+    const fileId = listData.files?.[0]?.id;
+    if (!fileId) return null;
+    const res = await fetch(
+      `https://www.googleapis.com/drive/v3/files/${fileId}?alt=media`,
+      {
+        headers: { Authorization: `Bearer ${token}` },
+        signal: AbortSignal.timeout(15000),
+      }
+    );
+    if (!res.ok) {
+      throw new Error(`Drive read "${fileName}" failed (${res.status})`);
+    }
+    return (await res.json()) as T;
+  }
+
+  /**
    * Ghi hoặc cập nhật tệp JSON lên Google Drive
    */
   static async writeJsonFile(

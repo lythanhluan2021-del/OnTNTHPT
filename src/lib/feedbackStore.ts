@@ -41,8 +41,8 @@ function enqueue<T>(job: () => Promise<T>): Promise<T> {
 
 export async function loadFeedback(): Promise<FeedbackEntry[]> {
   const token = await GoogleDriveStorage.getAccessToken();
-  if (!token) return [];
-  const data = await GoogleDriveStorage.readJsonFile<FeedbackEntry[]>(
+  if (!token) throw new Error("Drive storage not configured");
+  const data = await GoogleDriveStorage.readJsonFileStrict<FeedbackEntry[]>(
     token,
     FEEDBACK_FILE_NAME
   );
@@ -56,7 +56,7 @@ export async function appendFeedback(
     const token = await GoogleDriveStorage.getAccessToken();
     if (!token) throw new Error("Drive storage not configured");
     const current =
-      (await GoogleDriveStorage.readJsonFile<FeedbackEntry[]>(
+      (await GoogleDriveStorage.readJsonFileStrict<FeedbackEntry[]>(
         token,
         FEEDBACK_FILE_NAME
       )) || [];
@@ -80,7 +80,7 @@ export async function setFeedbackHandled(
     const token = await GoogleDriveStorage.getAccessToken();
     if (!token) return false;
     const current =
-      (await GoogleDriveStorage.readJsonFile<FeedbackEntry[]>(
+      (await GoogleDriveStorage.readJsonFileStrict<FeedbackEntry[]>(
         token,
         FEEDBACK_FILE_NAME
       )) || [];
@@ -88,7 +88,7 @@ export async function setFeedbackHandled(
     const next = current.map((e) => {
       if (e.id !== id) return e;
       found = true;
-      return { ...e, handled, handledAt: handled ? Date.now() : undefined };
+      return { ...e, handled, handledAt: handled ? Date.now() : undefined, resolution: handled ? e.resolution : undefined };
     });
     if (!found) return false;
     await GoogleDriveStorage.writeJsonFile(token, FEEDBACK_FILE_NAME, next);

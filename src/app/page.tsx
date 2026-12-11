@@ -1262,7 +1262,9 @@ export default function AppHome() {
     // 1. Kiểm tra cho dạng câu hỏi Đúng / Sai (Phần 2)
     if (currentQuestion.type === "true_false") {
       const items = currentQuestion.tfItems || [];
-      if (Object.keys(selectedTF).length === 0) return;
+      // Phải chọn đủ mọi ý mới kiểm tra: nộp thiếu ý sẽ lộ đáp án cả câu
+      // và ghi attempt sai không sửa lại được trong phiên.
+      if (items.some((item) => selectedTF[item.id] === undefined)) return;
 
       let correctCount = 0;
       items.forEach((item) => {
@@ -2561,7 +2563,9 @@ export default function AppHome() {
           selectedOption={selectedOption}
           canSubmit={
             currentQuestion.type === "true_false"
-              ? Object.keys(selectedTF).length > 0
+              ? (currentQuestion.tfItems || []).every(
+                  (item) => selectedTF[item.id] !== undefined
+                )
               : currentQuestion.type === "short_answer"
               ? shortAnswerInput.trim().length > 0
               : !!selectedOption
@@ -2622,7 +2626,7 @@ export default function AppHome() {
           isCorrect={
             hasAnswered
               ? currentQuestion.type === "true_false"
-                ? true
+                ? sessionAnswers[currentQuestion.id]?.isCorrect
                 : currentQuestion.type === "short_answer"
                 ? sessionAnswers[currentQuestion.id]?.isCorrect
                 : selectedOption === currentQuestion.correctAnswer

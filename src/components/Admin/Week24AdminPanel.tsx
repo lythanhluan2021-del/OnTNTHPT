@@ -104,7 +104,7 @@ export const Week24AdminPanel: React.FC<{ questions: Question[] }> = ({ question
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h3 className="text-sm font-black uppercase tracking-wider text-slate-800 dark:text-slate-100">
-          Thi thử Tuần 24–25 · 2 đề 2026
+          Thi thử Tuần 24–25 · {WEEK24_PAPERS.length} đề
         </h3>
         <button
           type="button"
@@ -228,7 +228,7 @@ export const Week24AdminPanel: React.FC<{ questions: Question[] }> = ({ question
             {stats.weakestTopic && (
               <p className="text-xs text-slate-600">
                 Chuyên đề yếu nhất: <strong>{stats.weakestTopic.topicName}</strong> (đúng{" "}
-                {(stats.weakestTopic.accuracy * 100).toFixed(0)}%).
+                {stats.weakestTopic.accuracy.toFixed(0)}%).
               </p>
             )}
             {stats.mostMissed.length > 0 && (
@@ -237,7 +237,7 @@ export const Week24AdminPanel: React.FC<{ questions: Question[] }> = ({ question
                 <ol className="mt-1 list-decimal space-y-1 pl-5 text-xs text-slate-600">
                   {stats.mostMissed.slice(0, 5).map((q) => (
                     <li key={q.questionId}>
-                      {q.content} — sai {(q.wrongRate * 100).toFixed(0)}% ({q.totalAttempts} lượt)
+                      {q.content} — sai {q.wrongRate.toFixed(0)}% ({q.totalAttempts} lượt)
                     </li>
                   ))}
                 </ol>

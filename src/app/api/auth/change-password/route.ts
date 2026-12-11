@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { StorageAdapter } from "@/lib/db/storageAdapter";
 import { hashPassword, verifyPassword } from "@/lib/passwords";
 import { signSessionToken, setSessionCookie } from "@/lib/serverAuth";
+import { checkLoginRateLimit } from "@/lib/loginRateLimit";
 
 /**
  * POST /api/auth/change-password
@@ -27,11 +28,22 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const user = await StorageAdapter.getUserById(String(userId));
-    if (!user) {
+    // Chống dò mật khẩu hiện tại qua đường đổi mật khẩu (cùng giới hạn
+    // đăng nhập, khóa theo IP + userId).
+    const limit = await checkLoginRateLimit(req, `change-password:${String(userId)}`);
+    if (!limit.allowed) {
       return NextResponse.json(
-        { success: false, message: "Không tìm thấy người dùng." },
-        { status: 404 }
+        { success: false, message: "Thử quá nhiều lần, vui lòng đợi ít phút rồi thử lại." },
+        { status: 429 }
+      );
+    }
+
+    const user = await StorageAdapter.getUserById(String(userId));
+    if (!user || user.isActive === false) {
+      // Thông báo chung, không phân biệt tài khoản không tồn tại / bị khóa.
+      return NextResponse.json(
+        { success: false, message: "Mật khẩu hiện tại không đúng." },
+        { status: 401 }
       );
     }
 

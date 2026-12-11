@@ -56,6 +56,15 @@ function renderTextHtml(content: string): string {
       return id;
     };
 
+    // Nội dung bên trong thẻ định dạng/markdown phải escape trước khi chèn
+    // vào HTML (chống XSS từ câu hỏi nhập ngoài: <b><img onerror=...>).
+    const esc = (v: string) =>
+      String(v)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+
     // 1. Display math: $$ ... $$ hoặc \[ ... \]
     text = text.replace(/\$\$([\s\S]*?)\$\$/g, (_, math) => {
       try {
@@ -127,26 +136,26 @@ function renderTextHtml(content: string): string {
 
     // 5. Bảo toàn các thẻ định dạng văn bản hợp lệ và hỗ trợ markdown: <sup>, <sub>, <b>, <strong>, **, *, `
     text = text.replace(/<sup>([\s\S]*?)<\/sup>/gi, (_, inner) => {
-      return stash(`<sup class="font-semibold text-[0.8em] relative -top-1">${inner}</sup>`);
+      return stash(`<sup class="font-semibold text-[0.8em] relative -top-1">${esc(inner)}</sup>`);
     });
     text = text.replace(/<sub>([\s\S]*?)<\/sub>/gi, (_, inner) => {
-      return stash(`<sub class="font-semibold text-[0.8em] relative -bottom-1">${inner}</sub>`);
+      return stash(`<sub class="font-semibold text-[0.8em] relative -bottom-1">${esc(inner)}</sub>`);
     });
     text = text.replace(/<b>([\s\S]*?)<\/b>/gi, (_, inner) => {
-      return stash(`<strong class="font-bold text-slate-900 dark:text-white">${inner}</strong>`);
+      return stash(`<strong class="font-bold text-slate-900 dark:text-white">${esc(inner)}</strong>`);
     });
     text = text.replace(/<strong>([\s\S]*?)<\/strong>/gi, (_, inner) => {
-      return stash(`<strong class="font-bold text-slate-900 dark:text-white">${inner}</strong>`);
+      return stash(`<strong class="font-bold text-slate-900 dark:text-white">${esc(inner)}</strong>`);
     });
 
     // 5.1 Inline code markdown: `...`
     text = text.replace(/`([^`\n]+)`/g, (_, code) => {
-      return stash(`<code class="font-mono text-blue-700 dark:text-blue-300 bg-blue-50 dark:bg-blue-950/60 px-1 py-0.5 rounded text-[0.88em] border border-blue-200 dark:border-blue-800">${code}</code>`);
+      return stash(`<code class="font-mono text-blue-700 dark:text-blue-300 bg-blue-50 dark:bg-blue-950/60 px-1 py-0.5 rounded text-[0.88em] border border-blue-200 dark:border-blue-800">${esc(code)}</code>`);
     });
 
     // 5.2 Bold markdown: **...**
     text = text.replace(/\*\*([^*\n]+)\*\*/g, (_, inner) => {
-      return stash(`<strong class="font-bold text-slate-900 dark:text-white">${inner}</strong>`);
+      return stash(`<strong class="font-bold text-slate-900 dark:text-white">${esc(inner)}</strong>`);
     });
 
     // 5.3 Italic markdown: *...* — chỉ khi dấu * đứng tách riêng: mở sau đầu
@@ -155,12 +164,12 @@ function renderTextHtml(content: string): string {
     // in nghiêng — giữ nguyên để công thức Python hiển thị đúng (PY-48, PY-49).
     // Tiêu đề tiếng Anh dạng *...* đứng riêng dòng vẫn in nghiêng như cũ.
     text = text.replace(/(?<![\p{L}\p{N}_*])\*([^*\n]+?)\*(?![\p{L}\p{N}_*])/gu, (_, inner) => {
-      return stash(`<em class="italic text-slate-800 dark:text-slate-200">${inner}</em>`);
+      return stash(`<em class="italic text-slate-800 dark:text-slate-200">${esc(inner)}</em>`);
     });
 
     // 6. Tự động nhận diện ký hiệu số mũ dạng X^2, R^2, x^n khi không ở trong KaTeX
     text = text.replace(/([a-zA-Z0-9)\]])\^([0-9a-zA-Z+-]+)/g, (_, base, exp) => {
-      return stash(`${base}<sup class="font-semibold text-[0.8em] relative -top-1">${exp}</sup>`);
+      return stash(`${esc(base)}<sup class="font-semibold text-[0.8em] relative -top-1">${esc(exp)}</sup>`);
     });
 
     // 6.5. Nhận diện ảnh markdown: ![alt](src) hoặc ảnh minh họa inline/block
@@ -176,7 +185,12 @@ function renderTextHtml(content: string): string {
       /!\[([^\]]*)\]\(([^)]+)\)/g,
       (match, alt, src, offset, fullText) => {
         const safeAlt = String(alt || "Hình minh họa").replace(/"/g, "&quot;");
-        const safeSrc = String(src || "").trim().replace(/"/g, "&quot;");
+        const rawSrc = String(src || "").trim();
+        // Chỉ cho ảnh nội bộ hoặc https; chặn javascript:/data: từ nội dung nhập ngoài.
+        const safeSrc = (/^\//.test(rawSrc) || /^https:\/\//i.test(rawSrc)
+          ? rawSrc
+          : ""
+        ).replace(/"/g, "&quot;");
         const before = fullText.slice(0, offset);
         const after = fullText.slice(offset + match.length);
         const standalone =
@@ -210,7 +224,7 @@ function renderTextHtml(content: string): string {
 
     // 9. Khôi phục toàn bộ các token an toàn (KaTeX, Code badge HTML, Formatting)
     for (const { id, html } of placeholders) {
-      text = text.replace(id, html);
+      text = text.replace(id, () => html);
     }
 
     // 10. Chuyển ký tự xuống dòng thành <br />, giữ thụt lề đầu dòng

@@ -392,7 +392,7 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
                       pythonExercise.runnableCode,
                       pythonExercise.title,
                       pythonExercise.defaultInput,
-                      pythonExercise.targetAnswer,
+                      hasAnswered ? pythonExercise.targetAnswer : undefined,
                       pythonExercise.questionNumber
                     );
                   } else if (extractedPythonCode) {
@@ -440,7 +440,7 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
                       webExercise.html,
                       webExercise.css,
                       webExercise.title,
-                      webExercise.targetAnswer,
+                      hasAnswered ? webExercise.targetAnswer : undefined,
                       webExercise.questionNumber
                     );
                   } else if (extractedWebCode) {

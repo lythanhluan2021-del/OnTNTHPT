@@ -40,6 +40,7 @@ export const VoiceSettingsModal: React.FC<VoiceSettingsModalProps> = ({
   const [ttsState, setTtsState] = useState<TTSState>(ttsManager.getState());
   const [selectedVoiceId, setSelectedVoiceId] = useState<string>(ttsState.voiceId);
   const [speed, setSpeed] = useState<number>(ttsState.speed);
+  const [enabled, setEnabled] = useState<boolean>(ttsState.isEnabled);
   const [isTesting, setIsTesting] = useState<boolean>(false);
   const [testMessage, setTestMessage] = useState<{
     type: "success" | "error" | "info";
@@ -63,6 +64,7 @@ export const VoiceSettingsModal: React.FC<VoiceSettingsModalProps> = ({
       const curState = ttsManager.getState();
       setSelectedVoiceId(curState.voiceId);
       setSpeed(curState.speed);
+      setEnabled(curState.isEnabled);
       setTestMessage(null);
     }
   }, [isOpen]);
@@ -105,9 +107,10 @@ export const VoiceSettingsModal: React.FC<VoiceSettingsModalProps> = ({
     ttsManager.saveAndApplyConfig({
       voiceId: selectedVoiceId,
       speed,
-      enabled: true,
+      enabled,
     });
-    if (currentQuestionText) {
+    if (!enabled) ttsManager.stop();
+    if (enabled && currentQuestionText) {
       ttsManager.speakQuestion(currentQuestionText, undefined, currentQuestionLang);
     }
     onClose();
@@ -271,6 +274,28 @@ export const VoiceSettingsModal: React.FC<VoiceSettingsModalProps> = ({
           </div>
         )}
 
+        {/* Bật/tắt đọc đề tự động (mặc định Tắt; tắt hẳn được tại đây) */}
+        <div className="mt-4 flex items-center justify-between gap-3 rounded-xl bg-white/60 dark:bg-slate-800/60 px-4 py-3">
+          <div>
+            <p className="text-sm font-bold text-slate-800 dark:text-slate-100">Đọc đề tự động</p>
+            <p className="text-[11px] text-slate-500 dark:text-slate-400">
+              Bật: chuyển câu là tự đọc đề. Tắt: chỉ đọc khi bấm nút loa.
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => { soundManager.playClick(); setEnabled((v) => !v); }}
+            className={`shrink-0 px-4 py-2 rounded-full text-xs font-black transition cursor-pointer ${
+              enabled
+                ? "bg-gradient-to-r from-blue-600 to-indigo-600 text-white"
+                : "bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300"
+            }`}
+            aria-pressed={enabled}
+          >
+            {enabled ? "Đang Bật" : "Đang Tắt"}
+          </button>
+        </div>
+
         {/* Lưu / Hủy */}
         <div className="mt-5 flex items-center gap-2">
           <button
@@ -290,7 +315,7 @@ export const VoiceSettingsModal: React.FC<VoiceSettingsModalProps> = ({
             className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-full bg-gradient-to-r from-blue-600 to-indigo-600 px-5 py-2.5 text-sm font-black text-white shadow-neu-flat-xs shadow-blue-500/20 hover:from-blue-700 hover:to-indigo-700 transition cursor-pointer"
           >
             <Check className="w-4 h-4" />
-            Lưu &amp; Bật Giọng Đọc Này
+            Lưu Cài Đặt Giọng Đọc
           </button>
         </div>
       </div>

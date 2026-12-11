@@ -776,7 +776,7 @@ export const PythonIde: React.FC<PythonIdeProps> = ({
                     </p>
                     <div className="flex items-center justify-between text-[10px] pt-0.5 border-t border-slate-200/60 text-slate-500">
                       <span className="font-mono text-emerald-700 font-semibold truncate max-w-[320px]">
-                        🎯 {item.targetAnswer}
+                        Chạy thử để đối chiếu kết quả
                       </span>
                       <span className="text-blue-600 font-bold group-hover:underline">
                         Nạp vào IDE ➔

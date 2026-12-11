@@ -90,11 +90,19 @@ export async function GET(req: NextRequest) {
       { status: auth.status }
     );
   }
-  const items = await loadFeedback();
-  return NextResponse.json({
-    success: true,
-    items: [...items].sort((a, b) => b.createdAt - a.createdAt),
-  });
+  try {
+    const items = await loadFeedback();
+    return NextResponse.json({
+      success: true,
+      items: [...items].sort((a, b) => b.createdAt - a.createdAt),
+    });
+  } catch (err) {
+    console.error("[Feedback] Lỗi tải góp ý:", err);
+    return NextResponse.json(
+      { success: false, message: "Chưa tải được góp ý từ Drive, thử lại sau nhé." },
+      { status: 500 }
+    );
+  }
 }
 
 export async function PATCH(req: NextRequest) {
