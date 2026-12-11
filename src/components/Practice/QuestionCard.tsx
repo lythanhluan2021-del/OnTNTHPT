@@ -222,26 +222,24 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
         ttsManager.speakQuestion(buildQuestionSpeechText(question), undefined, questionLang);
       }, 25);
 
-      // TẢI TRƯỚC (chỉ lấy từ cache, KHÔNG tạo mới tốn lượt — 07/12/2026):
-      // sau 60ms, "chạm" cache câu HIỆN TẠI để khi học sinh đọc xong đề rồi
-      // bấm nghe, âm thanh ĐÃ CÓ SẴN trong RAM thì phát ngay giọng Gemini.
-      // KHÔNG tải trước câu tiếp theo (N+1) nữa: mỗi câu N+1 tốn thêm 1 lượt
-      // Gemini, quota chung 5 key ≈ 50 lượt/ngày chỉ đủ ~25 câu cho toàn
-      // trường. Trade-off: câu sau không còn đọc ngay lần đầu khi chuyển
-      // tới — bấm "Đọc lại" hoặc chờ lượt đọc chính của câu đó tải xong.
-      // prefetchQuestion tự bỏ qua khi câu đã trong cache hoặc đang được đọc
-      // chính (xem inFlightCacheKeys / currentSpeechCacheKey).
+      // TẢI TRƯỚC CÂU TIẾP THEO (11/12/2026): giọng Microsoft miễn phí
+      // không giới hạn lượt nên tải trước thoải mái trong lúc học sinh
+      // đang làm câu hiện tại — chuyển câu là phát ngay từ cache máy,
+      // không chờ tạo âm thanh. Chờ 400ms để lượt đọc câu hiện tại đi
+      // trước. prefetchQuestion tự bỏ qua khi câu đã trong cache/đang tải.
       let prefetchTimer: NodeJS.Timeout | null = null;
-      prefetchTimer = setTimeout(() => {
-        ttsManager.prefetchQuestion(buildQuestionSpeechText(question), undefined, questionLang);
-      }, 60);
+      if (nextQuestionContent) {
+        prefetchTimer = setTimeout(() => {
+          ttsManager.prefetchQuestion(nextQuestionContent, undefined, questionLang);
+        }, 400);
+      }
 
       return () => {
         clearTimeout(timer);
         if (prefetchTimer) clearTimeout(prefetchTimer);
-        // 07/12/2026: stop(false) — KHÔNG hủy fetch máy chủ đang chạy của
-        // câu cũ: lượt đó đã tốn quota từ lúc gửi, cứ để tải xong vào cache
-        // để bấm nghe lại vẫn có giọng máy chủ (xem ttsManager.stop()).
+        // stop(false) — KHÔNG hủy fetch máy chủ đang chạy của câu cũ: cứ
+        // để tải xong vào cache để bấm nghe lại vẫn phát ngay
+        // (xem ttsManager.stop()).
         ttsManager.stop(false);
       };
     } else {

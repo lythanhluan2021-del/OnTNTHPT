@@ -408,6 +408,8 @@ class TTSManager {
   private audioCache: Map<string, string> = new Map();
   private listeners: Set<TTSListener> = new Set();
   private currentAbortController: AbortController | null = null;
+  // Lượt tải trước câu tiếp theo đang chạy (chỉ 1 lượt tại một thời điểm).
+  private prefetchAbortController: AbortController | null = null;
   // Số thế hệ lần đọc: tăng mỗi lần stop() để kết quả về muộn của câu cũ
   // không phát đè lên câu mới.
   private speechGeneration = 0;
@@ -586,6 +588,10 @@ class TTSManager {
     this.isEnabled = enabled;
     if (!enabled) {
       this.stop();
+    } else {
+      // Bật đọc đề: đánh thức hàm máy chủ ngay để câu đầu không chờ khởi
+      // động lại (xem warmupTts).
+      this.warmupTts();
     }
     if (typeof window !== "undefined") {
       try {
@@ -689,7 +695,8 @@ class TTSManager {
    */
   private async fetchServerAudio(
     body: Record<string, unknown>,
-    controller: AbortController
+    controller: AbortController,
+    opts?: { silent?: boolean }
   ): Promise<ServerAudioResult | null> {
     try {
       const res = await fetch("/api/tts", {
@@ -700,6 +707,8 @@ class TTSManager {
       });
       if (!res.ok) {
         const errData = await res.json().catch(() => ({}));
+        // Tải trước (chạy nền) không hiện banner để khỏi làm phiền lúc học.
+        if (opts?.silent) return null;
         if (res.status === 401) {
           this.errorMessageState = "Phiên đăng nhập đã hết hạn, em đăng nhập lại nhé.";
         } else if (res.status === 429) {
@@ -780,14 +789,14 @@ class TTSManager {
     }
 
     // 2. Cache bền vững trên thiết bị (IndexedDB): câu đã nghe rồi thì phát
-    // ngay kể cả sau khi tắt app. Giới hạn 500ms: IDB chậm/kẹt thì coi như
+    // ngay kể cả sau khi tắt app. Giới hạn 150ms: IDB chậm/kẹt thì coi như
     // trượt, đi tiếp đường fetch máy chủ. speechGeneration: lần đọc mới hơn
     // (hoặc stop()) làm lần đọc này hết hiệu lực thì bỏ qua kết quả IDB về
     // muộn, tránh phát nhầm câu cũ đè lên câu mới.
     const generation = this.speechGeneration;
     const idbHit = await Promise.race([
       getIdbAudio(cacheKey),
-      new Promise<null>((resolve) => setTimeout(() => resolve(null), 500)),
+      new Promise<null>((resolve) => setTimeout(() => resolve(null), 150)),
     ]);
     if (idbHit && generation === this.speechGeneration) {
       const idbUrl = URL.createObjectURL(idbHit.blob);
@@ -867,15 +876,60 @@ class TTSManager {
   }
 
   /**
-   * Tải trước âm thanh của câu hỏi: hiện không gửi request mới (giữ chữ ký
-   * để QuestionCard không phải sửa). Câu đã có trong cache thì speakQuestion
-   * tự phát ngay; câu mới chờ máy chủ khoảng 1 giây như thầy đã chấp nhận.
+   * Tải trước âm thanh câu TIẾP THEO trong lúc học sinh đang làm câu hiện
+   * tại: giọng Microsoft miễn phí không giới hạn lượt nên tải trước thoải
+   * mái — chuyển câu là phát ngay từ cache máy, không chờ tạo âm thanh
+   * (thầy chốt không khoảng chờ, 11/12/2026). Chạy nền im lặng: lỗi thì
+   * bỏ qua, câu đó khi tới lượt vẫn tải như thường. Chỉ 1 lượt tải trước
+   * tại một thời điểm; lượt mới hủy lượt cũ chưa xong.
    */
   public async prefetchQuestion(rawContent: string, questionPrefix?: string, lang: TtsLang = "vi") {
-    void rawContent;
-    void questionPrefix;
-    void lang;
-    return;
+    if (typeof window === "undefined" || !this.isEnabled) return;
+    const normalizedContent = normalizeTextForSpeech(rawContent, lang);
+    if (!normalizedContent) return;
+    const fullText = questionPrefix
+      ? `${questionPrefix} . ${normalizedContent}`
+      : normalizedContent;
+    const activeVoice = this.getActiveVoice();
+    const cacheKey = `${lang}_${activeVoice.id}_${this.speed}_${fullText}`;
+    if (this.audioCache.has(cacheKey) || this.inFlightCacheKeys.has(cacheKey)) return;
+
+    // Đã có trong IndexedDB thì nạp sẵn vào cache phiên, khỏi gọi máy chủ.
+    const idbHit = await Promise.race([
+      getIdbAudio(cacheKey),
+      new Promise<null>((resolve) => setTimeout(() => resolve(null), 500)),
+    ]);
+    if (idbHit) {
+      this.audioCache.set(cacheKey, URL.createObjectURL(idbHit.blob));
+      return;
+    }
+    if (this.audioCache.has(cacheKey) || this.inFlightCacheKeys.has(cacheKey)) return;
+
+    if (this.prefetchAbortController) {
+      this.prefetchAbortController.abort();
+    }
+    const controller = new AbortController();
+    this.prefetchAbortController = controller;
+    this.inFlightCacheKeys.add(cacheKey);
+    try {
+      const edgeVoice = resolveEdgeVoice(activeVoice.apiVoiceKey, activeVoice.gender, lang);
+      const result = await this.fetchServerAudio(
+        { text: fullText, voice: edgeVoice, speed: this.speed, lang },
+        controller,
+        { silent: true }
+      );
+      if (result) {
+        this.audioCache.set(cacheKey, result.url);
+        if (result.blob) {
+          void putIdbAudio(cacheKey, result.blob, result.blob.type || "audio/mpeg");
+        }
+      }
+    } finally {
+      this.inFlightCacheKeys.delete(cacheKey);
+      if (this.prefetchAbortController === controller) {
+        this.prefetchAbortController = null;
+      }
+    }
   }
 
   private getSharedAudio(): HTMLAudioElement {
