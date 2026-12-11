@@ -320,28 +320,28 @@ print("=> Kết quả chính xác là:", ket_qua)
   "Q-TIN-PY-54": {
     questionId: "Q-TIN-PY-54",
     questionNumber: 54,
-    title: "Câu 54: Cấu trúc rẽ nhánh if - else với y = 4",
+    title: "Câu 54: Cấu trúc rẽ nhánh if - else kiểm tra số chẵn/lẻ với y = 4",
     category: "Cấu trúc rẽ nhánh",
-    summary: "Với y = 4, điều kiện y > 5 nhận giá trị False, nhánh else được thực hiện: in ra 'Nhỏ hơn hoặc bằng 5'.",
+    summary: "Với y = 4, điều kiện y % 2 == 0 nhận giá trị True, nhánh if được thực hiện: in ra 'Là số chẵn'.",
     defaultInput: "",
-    targetAnswer: "Nhỏ hơn hoặc bằng 5",
-    expectedResult: "Nhỏ hơn hoặc bằng 5",
-    runnableCode: `# [Câu 54 - Đề ôn tập Tin học 12]
-# Đoạn mã:
+    targetAnswer: "Đáp án A: \"Là số chẵn\"",
+    expectedResult: "Là số chẵn",
+    runnableCode: `# [Câu 54 - Chuyên đề 10F: Luyện tập NNLT Python]
+# Đoạn mã trong đề bài:
 # y = 4
-# if y > 5:
-#     print("Lớn hơn 5")
+# if y % 2 == 0:
+#     print("Là số chẵn")
 # else:
-#     print("Nhỏ hơn hoặc bằng 5")
+#     print("Là số lẻ")
 
 y = 4
 print(f"Giá trị biến y = {y}")
-print(f"Kiểm tra điều kiện (y > 5): {y > 5}")
+print(f"Kiểm tra điều kiện (y % 2 == 0): {y % 2 == 0}")
 
-if y > 5:
-    print("Kết quả in ra: Lớn hơn 5")
+if y % 2 == 0:
+    print("Là số chẵn")
 else:
-    print("Kết quả in ra: Nhỏ hơn hoặc bằng 5")
+    print("Là số lẻ")
 `,
   },
 
@@ -350,26 +350,25 @@ else:
     questionNumber: "Đúng/Sai 1",
     title: "Phần 2 - Câu 1: Bài toán tính tiền lương nhân viên",
     category: "Bài toán thực tế",
-    summary: "Mô phỏng chương trình tính tổng lương theo giờ làm việc tiêu chuẩn và làm thêm giờ.",
-    defaultInput: "45\n50000",
+    summary: "Nhập số giờ làm việc và mức lương theo giờ (ép kiểu float), tính tổng tiền lương; try/except bắt lỗi nhập sai.",
+    defaultInput: "40\n50000",
     targetAnswer: "Đúng / Sai theo 4 phát biểu đề bài",
-    expectedResult: "Tính lương cơ bản 40 giờ và làm thêm 5 giờ nhân hệ số 1.5.",
-    runnableCode: `# [Phần 2 - Câu 1: Bài toán tính lương nhân viên]
-gio_lam = float(input("Nhập số giờ làm việc trong tuần: "))
-luong_gio = float(input("Nhập mức lương theo giờ (VNĐ): "))
+    expectedResult: "Với 40 giờ và 50.000 VNĐ/giờ: tổng tiền lương 2.000.000 VNĐ.",
+    runnableCode: `# [Phần 2 - Câu 1: Bài toán tính tiền lương nhân viên]
+# input() luôn trả về xâu ký tự nên phải ép kiểu float trước khi tính.
+try:
+    so_gio_lam = float(input("Nhập số giờ làm việc: "))
+    luong_theo_gio = float(input("Nhập mức lương theo giờ (VNĐ): "))
 
-# Giờ tiêu chuẩn: 40 giờ; Giờ vượt quá tính hệ số 1.5
-if gio_lam <= 40:
-    tong_luong = gio_lam * luong_gio
-else:
-    gio_thuong = 40
-    gio_vuot = gio_lam - 40
-    tong_luong = (gio_thuong * luong_gio) + (gio_vuot * luong_gio * 1.5)
+    tong_tien_luong = so_gio_lam * luong_theo_gio
 
-print("\n--- BẢNG LƯƠNG NHÂN VIÊN ---")
-print(f"Số giờ làm: {gio_lam} giờ")
-print(f"Mức lương/giờ: {luong_gio:,.0f} VNĐ")
-print(f"Tổng tiền lương thực nhận: {tong_luong:,.0f} VNĐ")
+    print()
+    print("--- BẢNG LƯƠNG NHÂN VIÊN ---")
+    print(f"Số giờ làm: {so_gio_lam} giờ")
+    print(f"Mức lương/giờ: {luong_theo_gio:,.0f} VNĐ")
+    print(f"Tổng tiền lương: {tong_tien_luong:,.0f} VNĐ")
+except ValueError:
+    print("Dữ liệu nhập vào không phải là số, vui lòng nhập lại!")
 `,
   },
 
