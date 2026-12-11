@@ -1742,7 +1742,7 @@ export const INITIAL_QUESTIONS: Question[] = [
     "topicName": "Phần 1: Trắc nghiệm 4 lựa chọn Python (Tuần 2 – 6)",
     "chapterName": "Phần 1: Lập trình cơ bản Python (Tin học 10)",
     "difficulty": "ThongHieu",
-    "content": "Khi chạy đoạn mã sau, kết quả nào sẽ được in ra màn hình?\nx=6 y=2 print(x//y)",
+    "content": "Khi chạy đoạn mã sau, kết quả nào sẽ được in ra màn hình?\nx=6\ny=2\nprint(x//y)",
     "options": [
       {
         "id": "A",
@@ -1847,7 +1847,7 @@ export const INITIAL_QUESTIONS: Question[] = [
     "topicName": "Phần 1: Trắc nghiệm 4 lựa chọn Python (Tuần 2 – 6)",
     "chapterName": "Phần 1: Lập trình cơ bản Python (Tin học 10)",
     "difficulty": "ThongHieu",
-    "content": "Cho đoạn chương trình sau:\ns=0 for i in range(6): s=s+i Sau khi thực hiện đoạn chương trình trên giá trị của s là:",
+    "content": "Cho đoạn chương trình sau:\ns=0\nfor i in range(6):\n    s=s+i\nSau khi thực hiện đoạn chương trình trên giá trị của s là:",
     "options": [
       {
         "id": "A",
@@ -2582,7 +2582,7 @@ export const INITIAL_QUESTIONS: Question[] = [
     "topicName": "Phần 1: Trắc nghiệm 4 lựa chọn Python (Tuần 2 – 6)",
     "chapterName": "Phần 1: Lập trình cơ bản Python (Tin học 10)",
     "difficulty": "ThongHieu",
-    "content": "Trong đoạn mã sau, nếu giá trị của biến y là 4, kết quả in ra sẽ là gì?\ny = 4 if y % 2 == 0: print(\"Là số chẵn\") else: print(\"Là số lẻ\")",
+    "content": "Trong đoạn mã sau, nếu giá trị của biến y là 4, kết quả in ra sẽ là gì?\ny = 4\nif y % 2 == 0:\n    print(\"Là số chẵn\")\nelse:\n    print(\"Là số lẻ\")",
     "options": [
       {
         "id": "A",
