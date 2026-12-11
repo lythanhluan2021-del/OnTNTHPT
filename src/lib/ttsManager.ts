@@ -1903,14 +1903,21 @@ class TTSManager {
     if (typeof window === "undefined") return;
     try {
       const el = this.getSharedAudio();
-      el.src = this.getSilentWavUrl();
+      const silentUrl = this.getSilentWavUrl();
+      el.src = silentUrl;
       void el
         .play()
         .then(() => {
-          try {
-            el.pause();
-            el.currentTime = 0;
-          } catch {}
+          // Chỉ tạm dừng đoạn im lặng nếu element VẪN đang giữ nó: khi cache
+          // trúng (RAM/IndexedDB), playAudioUrl phát file thật ngay sau
+          // unlock — pause() mù ở đây sẽ tắt tiếng file thật, nghe im hẳn
+          // dù máy chủ đã trả âm thanh (thầy báo 11/12/2026).
+          if (el.src === silentUrl) {
+            try {
+              el.pause();
+              el.currentTime = 0;
+            } catch {}
+          }
         })
         .catch(() => {});
     } catch {}
@@ -1954,6 +1961,13 @@ class TTSManager {
     audio.play().catch((err) => {
       console.warn("[TTS Audio Autoplay Prevented]:", err);
       this.isSpeakingState = false;
+      // Tự đọc khi mở câu (không có cú bấm) có thể bị trình duyệt chặn
+      // phát: hiện rõ để học sinh bấm Đọc lại (cú bấm mở khóa được) thay
+      // vì im lặng không biết vì sao (thầy báo im hẳn 11/12/2026).
+      if (err?.name === "NotAllowedError") {
+        this.errorMessageState =
+          "Trình duyệt chặn tự phát tiếng — em bấm nút Đọc lại để nghe nhé.";
+      }
       this.notify();
     });
   }
