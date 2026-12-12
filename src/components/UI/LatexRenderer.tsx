@@ -16,6 +16,11 @@ export const LatexRenderer: React.FC<LatexRendererProps> = ({
 }) => {
   const segments = useMemo(() => splitCodeSegments(content || ""), [content]);
   const hasCode = segments.some((s) => s.type === "code");
+  // Câu code hai ngôn ngữ Python/C++: hiện 2 tab để học sinh chọn một
+  // ngôn ngữ xem, thay vì xếp cả hai đoạn code dài phải kéo lên xuống
+  // (thầy yêu cầu 12/12/2026). Hook phải đứng trước mọi return sớm,
+  // nếu không chuyển câu code <-> câu thường sẽ sập trang (12/12/2026).
+  const grouped = useMemo(() => groupDualCode(segments), [segments]);
 
   if (!hasCode) {
     return (
@@ -25,11 +30,6 @@ export const LatexRenderer: React.FC<LatexRendererProps> = ({
       />
     );
   }
-
-  // Câu code hai ngôn ngữ Python/C++: hiện 2 tab để học sinh chọn một
-  // ngôn ngữ xem, thay vì xếp cả hai đoạn code dài phải kéo lên xuống
-  // (thầy yêu cầu 12/12/2026).
-  const grouped = useMemo(() => groupDualCode(segments), [segments]);
 
   return (
     <span className={`leading-relaxed inline-block w-full ${className}`}>
