@@ -108,15 +108,20 @@ import { filterSubjectsForStudent } from "@/lib/studentVisibleSubjects";
 import { TodayView } from "@/components/Coach/TodayView";
 import { CoachPaper, CoachState, CoachTargetLevel, CoachTaskId, emptyCoachState } from "@/types/coach";
 import {
+  RoadmapStage,
+  applyCheckpointResult,
   applyCoachAnswer,
   buildDailyPlan,
   buildPaperExam,
+  buildRoadmap,
   buildWeek24Exam,
   buildWeek24ExamFromResult,
   listWeek24Papers,
   markTaskDone,
   recomputeMasteredTopics,
-  selectDiagnosticQuestions,
+  roadmapOf,
+  selectCheckpointQuestions,
+  selectDiagnostic28,
   todayDateString,
 } from "@/lib/coachEngine";
 import { WEEK24_PAPERS, WEEK24_TOPIC_ID, isWeek24PaperId } from "@/lib/week24Papers";
@@ -387,7 +392,7 @@ export default function AppHome() {
   // cũ không đổi gì.
   const [coachState, setCoachState] = useState<CoachState | null>(null);
   const [coachSession, setCoachSession] = useState<{
-    kind: "weak" | "review" | "diagnostic";
+    kind: "weak" | "review" | "diagnostic" | "checkpoint";
     questions: Question[];
     reasons: Record<string, { reason: string; sourceLabel: string }>;
   } | null>(null);
@@ -523,6 +528,21 @@ export default function AppHome() {
     if (result.examId.startsWith("coach-paper-") && coachState) {
       persistCoachState(markTaskDone(coachState, "mock", todayDateString()));
       setCoachNotice("Đã xong bài thi thử hôm nay — điểm đã chấm phía máy chủ.");
+    }
+    // Điểm thi thử cập nhật thang điểm lộ trình (mọi đề thi thử có điểm).
+    if (coachState && typeof result.totalScore === "number") {
+      const rm = roadmapOf(coachState);
+      persistCoachState({
+        ...coachState,
+        roadmap: {
+          ...rm,
+          lastMockAt: result.endTime || Date.now(),
+          lastMockScore: result.totalScore,
+          bestScore: Math.max(rm.bestScore ?? 0, result.totalScore),
+        },
+        updatedAt: Date.now(),
+      });
+      loadWeek24History();
     }
     // Lưu lịch sử thi thử
     try {
@@ -714,7 +734,7 @@ export default function AppHome() {
 
   // Mở 1 phiên luyện của huấn luyện viên trên luồng luyện tập hiện có.
   const startCoachSession = (
-    kind: "weak" | "review" | "diagnostic",
+    kind: "weak" | "review" | "diagnostic" | "checkpoint",
     sessionQuestions: Question[],
     reasons: Record<string, { reason: string; sourceLabel: string }>
   ) => {
@@ -789,9 +809,9 @@ export default function AppHome() {
     startCoachSession("review", sessionQuestions, reasons);
   };
 
-  // Bài chẩn đoán đầu khóa: 15 câu lấy đều các chuyên đề của môn đang chọn.
+  // Chẩn đoán đầu vào đúng cấu trúc Bộ: 24 MC + 4 TF, đều các chuyên đề.
   const handleStartDiagnostic = () => {
-    const sessionQuestions = selectDiagnosticQuestions(questions, selectedSubjectId, 15);
+    const sessionQuestions = selectDiagnostic28(questions, selectedSubjectId);
     const reasons: Record<string, { reason: string; sourceLabel: string }> = {};
     sessionQuestions.forEach((q) => {
       reasons[q.id] = {
@@ -800,6 +820,26 @@ export default function AppHome() {
       };
     });
     startCoachSession("diagnostic", sessionQuestions, reasons);
+  };
+
+  // Mốc kiểm tra cuối chặng: đề mini 14 câu từ chuyên đề của chặng.
+  const handleStartCheckpoint = (stage: RoadmapStage) => {
+    const state = coachState || emptyCoachState(user?.id || "");
+    const sessionQuestions = selectCheckpointQuestions(
+      questions,
+      state,
+      stage,
+      selectedSubjectId,
+      14
+    );
+    const reasons: Record<string, { reason: string; sourceLabel: string }> = {};
+    sessionQuestions.forEach((q) => {
+      reasons[q.id] = {
+        reason: `Mốc kiểm tra chặng ${stage.index + 1} — phần ${q.topicName}.`,
+        sourceLabel: "Mốc kiểm tra cuối chặng",
+      };
+    });
+    startCoachSession("checkpoint", sessionQuestions, reasons);
   };
 
   // Chạm vào 1 dòng trong bản đồ điểm yếu → luyện ngay phần đó (tối đa 10
@@ -1291,7 +1331,23 @@ export default function AppHome() {
         };
         persistCoachState(finalState);
         setCoachNotice(
-          "Đã lưu kết quả chẩn đoán — bản đồ điểm yếu đã cập nhật theo 15 câu vừa làm."
+          "Đã lưu kết quả chẩn đoán 28 câu — thang điểm và bản đồ điểm yếu đã cập nhật."
+        );
+      } else if (coachSession.kind === "checkpoint") {
+        const correct = sessionQIds.filter((qid) => sessionAnswers[qid]?.isCorrect).length;
+        const scorePct = sessionQIds.length
+          ? (correct / sessionQIds.length) * 100
+          : 0;
+        const roadmap = buildRoadmap(questions, attempts, finalState, selectedSubjectId);
+        const result = applyCheckpointResult(finalState, scorePct, roadmap.totalStages);
+        finalState = result.state;
+        persistCoachState(finalState);
+        setCoachNotice(
+          result.advanced
+            ? `Đạt mốc ${Math.round(scorePct)}% lần 2 liên tiếp — em đã qua chặng ${roadmap.currentStageIndex + 1}, bắt đầu chặng mới.`
+            : result.passed
+              ? `Đạt mốc ${Math.round(scorePct)}% — đạt thêm 1 lần nữa là qua chặng.`
+              : `Chưa đạt mốc (${Math.round(scorePct)}%) — máy giảm độ khó 3 ngày và quay lại chuyên đề yếu nhất để em chắc nền.`
         );
       } else {
         const task: CoachTaskId = coachSession.kind === "weak" ? "weak" : "review";
@@ -2259,6 +2315,8 @@ export default function AppHome() {
                 onPracticeTopic={handlePracticeTopicFromMap}
                 onStartMock={handleStartCoachMock}
                 onSelectTargetLevel={handleSelectTargetLevel}
+                mockHistory={week24History}
+                onStartCheckpoint={handleStartCheckpoint}
               />
             </div>
           ) : activeTab === "practice" ? (

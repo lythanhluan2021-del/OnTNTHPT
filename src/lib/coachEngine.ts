@@ -6,7 +6,7 @@
 //   rồi 7 ngày; đúng đủ 3 lần liên tiếp → "tốt nghiệp", rời khỏi hàng đợi.
 // - "Tốt nghiệp" topic: tỉ lệ đúng ≥80% với ≥5 câu đã làm và 3 câu gần nhất
 //   đều đúng — máy ngừng đưa câu ở phần đó (rớt xuống <70% thì đưa lại).
-// - Chẩn đoán: ~15 câu lấy đều các chuyên đề của môn đang chọn.
+// - Chẩn đoán: 28 câu đúng cấu trúc Bộ (24 MC + 4 TF), đều chuyên đề.
 // Mọi hàm ở đây đều thuần (dễ test), dữ liệu thật từ ngân hàng + attempts.
 
 import {
@@ -20,11 +20,13 @@ import {
   CoachPaper,
   CoachPlanItem,
   CoachReviewItem,
+  CoachRoadmapState,
   CoachState,
   CoachTargetLevel,
   CoachTaskId,
   MasteryStatus,
   WeaknessRow,
+  emptyRoadmapState,
 } from "@/types/coach";
 import { shuffleArray, shuffleQuestionOptions, rebuildShuffledQuestion } from "./questionShuffler";
 import { ExamResult, MockExam, MockExamQuestion } from "@/types";
@@ -258,6 +260,56 @@ export function selectDiagnosticQuestions(
   return picked;
 }
 
+
+/**
+ * Chẩn đoán đầu vào đúng cấu trúc Bộ: 24 MC (Phần I) + 4 TF (Phần II),
+ * lấy đều các chuyên đề, trộn độ khó NB/TH/VD. Môn không đủ TF thì lấp
+ * bằng MC (ghi rõ ở báo cáo, không thổi phồng).
+ */
+export function selectDiagnostic28(
+  questions: Question[],
+  subjectId: string
+): Question[] {
+  const pool = questions.filter((q) => q.subjectId === subjectId);
+  const mcPool = pool.filter((q) => q.type !== "true_false");
+  const tfPool = pool.filter((q) => q.type === "true_false");
+  const pickAcrossTopics = (list: Question[], count: number, seed: string) => {
+    const byTopic = new Map<string, Question[]>();
+    seededShuffle(list, seed).forEach((q) => {
+      const arr = byTopic.get(q.topicId) || [];
+      arr.push(q);
+      byTopic.set(q.topicId, arr);
+    });
+    const topicIds = [...byTopic.keys()].sort(
+      (a, b) => (byTopic.get(b)?.length || 0) - (byTopic.get(a)?.length || 0)
+    );
+    const out: Question[] = [];
+    let round = 0;
+    while (out.length < count) {
+      let added = false;
+      for (const tid of topicIds) {
+        if (out.length >= count) break;
+        const q = (byTopic.get(tid) || [])[round];
+        if (q) { out.push(q); added = true; }
+      }
+      if (!added) break;
+      round++;
+    }
+    return out;
+  };
+  const mc = pickAcrossTopics(mcPool, 24, `diag28-mc-${Date.now()}`);
+  const tf = pickAcrossTopics(tfPool, 4, `diag28-tf-${Date.now()}`);
+  const picked = [...mc, ...tf];
+  if (picked.length < 28) {
+    const ids = new Set(picked.map((q) => q.id));
+    for (const q of seededShuffle(pool, `diag28-fill-${Date.now()}`)) {
+      if (picked.length >= 28) break;
+      if (!ids.has(q.id)) picked.push(q);
+    }
+  }
+  return picked;
+}
+
 // ---------- Nguồn đề (nhãn hiện cho HS) ----------
 export function paperTitleFromSource(sourceDocTitle?: string): string {
   if (!sourceDocTitle) return "";
@@ -293,6 +345,10 @@ export interface TargetLevelConfig {
   label: string;
   /** Điểm sàn của mức — điểm ước lượng chạm mốc này thì gợi ý nâng mức. */
   minScore: number;
+  /** Điểm trần của vùng mục tiêu trên thang 0–10. */
+  maxScore: number;
+  /** Ngưỡng đạt mốc kiểm tra cuối chặng (% đúng của đề mini 14 câu). */
+  checkpointPct: number;
   dailyCount: number;
   /** Tỉ lệ độ khó cho phần câu mới (tổng = 1). */
   mix: Record<string, number>;
@@ -305,6 +361,8 @@ export const TARGET_LEVELS: TargetLevelConfig[] = [
     level: "5-6",
     label: "5–6 điểm",
     minScore: 5,
+    maxScore: 6,
+    checkpointPct: 60,
     dailyCount: 15,
     mix: { NhanBiet: 0.4, ThongHieu: 0.5, VanDung: 0.1, VanDungCao: 0 },
     preferExam: false,
@@ -313,6 +371,8 @@ export const TARGET_LEVELS: TargetLevelConfig[] = [
     level: "7-8",
     label: "7–8 điểm",
     minScore: 7,
+    maxScore: 8,
+    checkpointPct: 70,
     dailyCount: 25,
     mix: { NhanBiet: 0.2, ThongHieu: 0.4, VanDung: 0.4, VanDungCao: 0 },
     preferExam: true,
@@ -321,6 +381,8 @@ export const TARGET_LEVELS: TargetLevelConfig[] = [
     level: "9-10",
     label: "9–10 điểm",
     minScore: 9,
+    maxScore: 10,
+    checkpointPct: 80,
     dailyCount: 40,
     mix: { NhanBiet: 0.1, ThongHieu: 0.3, VanDung: 0.5, VanDungCao: 0.1 },
     preferExam: true,
@@ -335,6 +397,237 @@ export function targetConfig(level: CoachTargetLevel | null | undefined): Target
 export function nextTargetLevel(level: CoachTargetLevel): CoachTargetLevel | null {
   const idx = TARGET_LEVELS.findIndex((t) => t.level === level);
   return idx >= 0 && idx < TARGET_LEVELS.length - 1 ? TARGET_LEVELS[idx + 1].level : null;
+}
+
+// ---------- Lộ trình theo chặng (thầy duyệt kế hoạch 12/12/2026) ----------
+// Chặng = 1–2 chuyên đề trọng tâm. Thứ tự chặng: chuyên đề yếu + dễ ăn
+// điểm trước (điểm ưu tiên = độ yếu × 0,7 + tỉ lệ câu NB/TH × 30), chuyên
+// đề đã "tốt nghiệp" không vào lộ trình. Mỗi chặng có mốc kiểm tra cuối
+// chặng: đề mini 14 câu từ chuyên đề của chặng; đạt ngưỡng của mức
+// (60/70/80%) 2 lần liên tiếp thì qua chặng; dưới mốc thì quay lại chuyên
+// đề yếu nhất + giảm độ khó một bậc trong 3 ngày.
+export interface RoadmapStage {
+  index: number;
+  topicIds: string[];
+  topicNames: string[];
+  /** Độ chính xác trung bình của chặng (null = chưa có dữ liệu). */
+  accuracy: number | null;
+  answered: number;
+  /** Tiến độ chặng 0–100: nửa theo số câu đã làm (mục tiêu 30 câu/chặng),
+   *  nửa theo độ chính xác so với ngưỡng mốc của mức. */
+  progressPct: number;
+  status: "done" | "current" | "upcoming";
+}
+
+export interface Roadmap {
+  stages: RoadmapStage[];
+  currentStageIndex: number;
+  totalStages: number;
+  /** Chuyên đề kéo điểm xuống nhiều nhất (yếu nhất có dữ liệu). */
+  dragTopicName: string | null;
+  dragAccuracy: number | null;
+  /** Đang trong thời gian giảm độ khó sau khi dưới mốc. */
+  easeActive: boolean;
+  checkpointPassStreak: number;
+  checkpointPct: number;
+}
+
+export function roadmapOf(state: CoachState): CoachRoadmapState {
+  return state.roadmap && typeof state.roadmap === "object"
+    ? { ...emptyRoadmapState(), ...state.roadmap }
+    : emptyRoadmapState();
+}
+
+function easyShareByTopic(questions: Question[], subjectId: string): Map<string, number> {
+  const total = new Map<string, number>();
+  const easy = new Map<string, number>();
+  questions
+    .filter((q) => q.subjectId === subjectId)
+    .forEach((q) => {
+      total.set(q.topicId, (total.get(q.topicId) || 0) + 1);
+      if (q.difficulty === "NhanBiet" || q.difficulty === "ThongHieu") {
+        easy.set(q.topicId, (easy.get(q.topicId) || 0) + 1);
+      }
+    });
+  const out = new Map<string, number>();
+  total.forEach((n, tid) => out.set(tid, (easy.get(tid) || 0) / n));
+  return out;
+}
+
+export function buildRoadmap(
+  questions: Question[],
+  attempts: StudentAttempt[],
+  coachState: CoachState,
+  subjectId: string,
+  now = Date.now()
+): Roadmap {
+  const cfg = targetConfig(coachState.targetLevel);
+  const rm = roadmapOf(coachState);
+  const rows = buildWeaknessMap(
+    questions,
+    attempts,
+    coachState.diagnostic,
+    coachState.masteredTopicIds,
+    subjectId
+  );
+  const easy = easyShareByTopic(questions, subjectId);
+  const candidates = rows.filter((r) => !r.isMastered);
+  const priority = (r: WeaknessRow) => {
+    const weakness = r.accuracy === null ? 55 : 100 - r.accuracy;
+    return weakness * 0.7 + (easy.get(r.topicId) || 0) * 30;
+  };
+  const ordered = [...candidates].sort((a, b) => priority(b) - priority(a));
+
+  const stages: RoadmapStage[] = [];
+  for (let i = 0; i < ordered.length; i += 2) {
+    const group = ordered.slice(i, i + 2);
+    const answered = group.reduce((s, r) => s + r.answered, 0);
+    const correct = group.reduce((s, r) => s + r.correct, 0);
+    const accuracy = answered > 0 ? Math.round((correct / answered) * 100) : null;
+    const volumePct = Math.min(100, (answered / 30) * 100);
+    const qualityPct =
+      accuracy === null ? 0 : Math.min(100, (accuracy / cfg.checkpointPct) * 100);
+    stages.push({
+      index: stages.length,
+      topicIds: group.map((r) => r.topicId),
+      topicNames: group.map((r) => r.topicName),
+      accuracy,
+      answered,
+      progressPct: Math.round(volumePct * 0.5 + qualityPct * 0.5),
+      status: "upcoming",
+    });
+  }
+  const currentStageIndex =
+    stages.length === 0 ? 0 : Math.min(rm.stageIndex, stages.length - 1);
+  stages.forEach((st) => {
+    st.status =
+      st.index < currentStageIndex
+        ? "done"
+        : st.index === currentStageIndex
+          ? "current"
+          : "upcoming";
+  });
+  const drag = rows.find((r) => !r.isMastered && r.accuracy !== null) || null;
+  return {
+    stages,
+    currentStageIndex,
+    totalStages: stages.length,
+    dragTopicName: drag?.topicName || null,
+    dragAccuracy: drag?.accuracy ?? null,
+    easeActive: rm.easeUntil > now,
+    checkpointPassStreak: rm.checkpointPassStreak,
+    checkpointPct: cfg.checkpointPct,
+  };
+}
+
+/** Đề mini mốc cuối chặng: 14 câu từ chuyên đề của chặng, phân tầng theo mức. */
+export function selectCheckpointQuestions(
+  questions: Question[],
+  coachState: CoachState,
+  stage: RoadmapStage,
+  subjectId: string,
+  count = 14
+): Question[] {
+  const cfg = targetConfig(coachState.targetLevel);
+  const pool = questions.filter(
+    (q) => q.subjectId === subjectId && stage.topicIds.includes(q.topicId)
+  );
+  const picked: Question[] = [];
+  const pickedIds = new Set<string>();
+  const difficulties = ["NhanBiet", "ThongHieu", "VanDung", "VanDungCao"];
+  difficulties.forEach((d) => {
+    const quota = Math.round((cfg.mix[d] || 0) * count);
+    const candidates = seededShuffle(
+      pool.filter((q) => q.difficulty === d),
+      `checkpoint-${stage.index}-${d}-${Date.now()}`
+    ).sort((a, b) => Number(b.isExamQuestion || false) - Number(a.isExamQuestion || false));
+    for (const q of candidates) {
+      if (picked.filter((p) => p.difficulty === d).length >= quota) break;
+      if (!pickedIds.has(q.id)) {
+        picked.push(q);
+        pickedIds.add(q.id);
+      }
+    }
+  });
+  if (picked.length < count) {
+    for (const q of seededShuffle(pool, `checkpoint-fill-${Date.now()}`)) {
+      if (picked.length >= count) break;
+      if (!pickedIds.has(q.id)) {
+        picked.push(q);
+        pickedIds.add(q.id);
+      }
+    }
+  }
+  return picked.slice(0, count);
+}
+
+/**
+ * Áp dụng kết quả mốc kiểm tra: đạt 2 lần liên tiếp → qua chặng (không tự
+ * đổi mức điểm); dưới mốc → streak về 0, giảm độ khó một bậc 3 ngày và
+ * kế hoạch ngày quay về chuyên đề yếu nhất (chặng hiện tại giữ nguyên,
+ * buildDailyPlan ưu tiên chuyên đề kéo điểm khi easeActive).
+ */
+export function applyCheckpointResult(
+  prev: CoachState,
+  scorePct: number,
+  totalStages: number,
+  now = Date.now()
+): { state: CoachState; passed: boolean; advanced: boolean } {
+  const cfg = targetConfig(prev.targetLevel);
+  const rm = roadmapOf(prev);
+  const passed = scorePct >= cfg.checkpointPct;
+  const streak = passed ? rm.checkpointPassStreak + 1 : 0;
+  const advanced = passed && streak >= 2 && rm.stageIndex < Math.max(0, totalStages - 1);
+  const nextRoadmap: CoachRoadmapState = {
+    ...rm,
+    stageIndex: advanced ? rm.stageIndex + 1 : rm.stageIndex,
+    checkpointPassStreak: advanced ? 0 : streak,
+    checkpointHistory: [
+      ...rm.checkpointHistory,
+      { at: now, stageIndex: rm.stageIndex, scorePct: Math.round(scorePct), passed },
+    ].slice(-50),
+    easeUntil: passed ? rm.easeUntil : now + 3 * DAY_MS,
+  };
+  return {
+    state: { ...prev, roadmap: nextRoadmap, updatedAt: now },
+    passed,
+    advanced,
+  };
+}
+
+/** Chuỗi ngày học liên tục tính tới hôm nay (hoặc hôm qua nếu hôm nay chưa học). */
+export function studyStreak(studyDays: string[], todayStr: string): number {
+  const set = new Set(studyDays);
+  const cursor = new Date(`${todayStr}T00:00:00Z`);
+  if (!set.has(todayStr)) cursor.setUTCDate(cursor.getUTCDate() - 1);
+  let streak = 0;
+  while (set.has(cursor.toISOString().slice(0, 10))) {
+    streak++;
+    cursor.setUTCDate(cursor.getUTCDate() - 1);
+  }
+  return streak;
+}
+
+/** Thông tin thang điểm 0–10 cho màn Hôm nay. */
+export interface ScoreBand {
+  score: number | null;
+  targetMin: number;
+  targetMax: number;
+  /** Còn thiếu bao nhiêu điểm tới sàn mục tiêu (≤0 = đã chạm). */
+  gap: number | null;
+  reached: boolean;
+}
+
+export function scoreBand(score: number | null, level: CoachTargetLevel | null | undefined): ScoreBand {
+  const cfg = targetConfig(level);
+  const gap = score === null ? null : Math.round((cfg.minScore - score) * 10) / 10;
+  return {
+    score,
+    targetMin: cfg.minScore,
+    targetMax: cfg.maxScore,
+    gap,
+    reached: gap !== null && gap <= 0,
+  };
 }
 
 // ---------- Kế hoạch hôm nay ----------
@@ -354,6 +647,13 @@ export interface DailyPlan {
   difficultyCounts: Record<string, number>;
   /** Số câu đề thật (Thử sức) trong phần câu mới. */
   examCount: number;
+  /** Cấu trúc việc ngày: ôn câu sai + chuyên đề chặng + đề thật trộn. */
+  sections: { review: number; stage: number; examMixed: number };
+  /** Chặng hiện tại trong lộ trình (null khi chưa có chặng). */
+  stage: RoadmapStage | null;
+  totalStages: number;
+  /** Đang giảm độ khó một bậc sau khi dưới mốc kiểm tra. */
+  easeActive: boolean;
 }
 
 export function buildDailyPlan(
@@ -364,6 +664,13 @@ export function buildDailyPlan(
   dateStr: string
 ): DailyPlan {
   const cfg = targetConfig(coachState.targetLevel);
+  const roadmap = buildRoadmap(questions, attempts, coachState, subjectId);
+  const currentStage = roadmap.stages[roadmap.currentStageIndex] || null;
+  // Dưới mốc kiểm tra: giảm độ khó một bậc (dùng tỉ lệ của mức thấp hơn).
+  const easeActive = roadmap.easeActive;
+  const levelIdx = TARGET_LEVELS.findIndex((t) => t.level === cfg.level);
+  const effectiveMix =
+    easeActive && levelIdx > 0 ? TARGET_LEVELS[levelIdx - 1].mix : cfg.mix;
   const rows = buildWeaknessMap(
     questions,
     attempts,
@@ -417,6 +724,18 @@ export function buildDailyPlan(
     .filter((r) => cfg.level === "9-10" || !r.isMastered)
     .map((r) => r.topicId);
   topicOrder = [...topicOrder, ...restTopics];
+  // Chặng hiện tại lên đầu; đang giảm độ khó thì chuyên đề kéo điểm nhất
+  // lên đầu tiên để quay lại đúng chỗ yếu nhất.
+  if (currentStage) {
+    const stageIds = currentStage.topicIds.filter((t) => topicOrder.includes(t));
+    topicOrder = [...stageIds, ...topicOrder.filter((t) => !stageIds.includes(t))];
+  }
+  if (easeActive) {
+    const dragId = rows.find((r) => !r.isMastered && r.accuracy !== null)?.topicId;
+    if (dragId && topicOrder.includes(dragId)) {
+      topicOrder = [dragId, ...topicOrder.filter((t) => t !== dragId)];
+    }
+  }
   const topicRank = new Map(topicOrder.map((tid, i) => [tid, i]));
 
   const reviewIds = new Set(coachState.reviewQueue.map((r) => r.questionId));
@@ -484,11 +803,11 @@ export function buildDailyPlan(
   const quota: Record<string, number> = {};
   let quotaSum = 0;
   difficulties.forEach((d) => {
-    quota[d] = Math.round((cfg.mix[d] || 0) * newCount);
+    quota[d] = Math.round((effectiveMix[d] || 0) * newCount);
     quotaSum += quota[d];
   });
   const mainDifficulty = difficulties.reduce((a, b) =>
-    (cfg.mix[a] || 0) >= (cfg.mix[b] || 0) ? a : b
+    (effectiveMix[a] || 0) >= (effectiveMix[b] || 0) ? a : b
   );
   quota[mainDifficulty] += newCount - quotaSum;
 
@@ -497,17 +816,27 @@ export function buildDailyPlan(
   const difficultyCounts: Record<string, number> = {};
   let examCount = 0;
   const focusCount = new Map<string, number>();
+  // Cấu trúc việc ngày (thầy duyệt 12/12/2026): ôn câu sai đến hạn (đã
+  // tính ở dueReviewItems) + chuyên đề của chặng (~60% câu mới) + câu đề
+  // thật trộn (~40% câu mới). Mức 5–6 phần trộn vẫn lấy đề thật nhưng ở
+  // độ khó NB/TH theo tỉ lệ mức.
+  const stageTopicSet = new Set(currentStage?.topicIds || []);
+  const stageQuota = currentStage ? Math.ceil(newCount * 0.6) : 0;
+  let stageTaken = 0;
+  let examMixedTaken = 0;
 
-  const take = (q: Question) => {
+  const take = (q: Question, section: "stage" | "examMixed") => {
     pickedIds.add(q.id);
     difficultyCounts[q.difficulty] = (difficultyCounts[q.difficulty] || 0) + 1;
     if (q.isExamQuestion) examCount++;
+    if (section === "stage") stageTaken++;
+    else examMixedTaken++;
     focusCount.set(q.topicId, (focusCount.get(q.topicId) || 0) + 1);
     const acc = accuracyOf(q.topicId);
     const reason =
-      acc !== null && acc !== undefined
-        ? `Điểm yếu của em: ${topicNameOf(q.topicId)} (${acc}% đúng) · mục tiêu ${cfg.label}.`
-        : `Luyện theo mục tiêu ${cfg.label}: ${topicNameOf(q.topicId)}.`;
+      section === "stage"
+        ? `Chặng ${roadmap.currentStageIndex + 1}/${roadmap.totalStages}: ${topicNameOf(q.topicId)}${acc !== null && acc !== undefined ? ` (${acc}% đúng)` : ""} · mục tiêu ${cfg.label}.`
+        : `Câu đề thật trộn để quen cấu trúc đề · mục tiêu ${cfg.label}.`;
     weakItems.push({
       questionId: q.id,
       reason,
@@ -515,26 +844,50 @@ export function buildDailyPlan(
     });
   };
 
-  // Vòng 1: lấy đúng hạn mức từng độ khó. Vòng 2: độ khó nào thiếu câu
-  // (vd VanDungCao chưa có trong bank) thì lấp bằng độ khó còn lại,
-  // ưu tiên độ khó gần nhất theo thứ tự VD → TH → NB.
-  difficulties.forEach((d) => {
-    const candidates = sortCandidates(pool.filter((q) => q.difficulty === d));
-    for (const q of candidates) {
-      if ((difficultyCounts[d] || 0) >= quota[d] || weakItems.length >= newCount) break;
-      if (!pickedIds.has(q.id)) take(q);
-    }
-  });
-  if (weakItems.length < newCount) {
-    const fillOrder = ["VanDungCao", "VanDung", "ThongHieu", "NhanBiet"];
-    for (const d of fillOrder) {
-      if (weakItems.length >= newCount) break;
-      const candidates = sortCandidates(pool.filter((q) => q.difficulty === d));
+  // Lấy theo hạn mức độ khó trong một tập ứng viên, tối đa `limit` câu.
+  const takeByQuota = (candidatesPool: Question[], limit: number, section: "stage" | "examMixed") => {
+    const startCount = weakItems.length;
+    difficulties.forEach((d) => {
+      const candidates = sortCandidates(candidatesPool.filter((q) => q.difficulty === d));
       for (const q of candidates) {
-        if (weakItems.length >= newCount) break;
-        if (!pickedIds.has(q.id)) take(q);
+        if (weakItems.length - startCount >= limit) break;
+        if ((difficultyCounts[d] || 0) >= quota[d]) break;
+        if (!pickedIds.has(q.id)) take(q, section);
+      }
+    });
+    if (weakItems.length - startCount < limit) {
+      const fillOrder = ["VanDungCao", "VanDung", "ThongHieu", "NhanBiet"];
+      for (const d of fillOrder) {
+        if (weakItems.length - startCount >= limit) break;
+        const candidates = sortCandidates(candidatesPool.filter((q) => q.difficulty === d));
+        for (const q of candidates) {
+          if (weakItems.length - startCount >= limit) break;
+          if (!pickedIds.has(q.id)) take(q, section);
+        }
       }
     }
+  };
+
+  // Phần 1: chuyên đề của chặng hiện tại.
+  if (stageQuota > 0) {
+    takeByQuota(pool.filter((q) => stageTopicSet.has(q.topicId)), stageQuota, "stage");
+  }
+  // Phần 2: câu đề thật trộn (ưu tiên ngoài chặng để đa dạng, thiếu thì
+  // lấy cả trong chặng).
+  const examMixedQuota = newCount - weakItems.length;
+  if (examMixedQuota > 0) {
+    takeByQuota(
+      pool.filter((q) => q.isExamQuestion && !stageTopicSet.has(q.topicId)),
+      examMixedQuota,
+      "examMixed"
+    );
+  }
+  if (weakItems.length < newCount) {
+    takeByQuota(pool.filter((q) => q.isExamQuestion), newCount - weakItems.length, "examMixed");
+  }
+  // Lấp đầy cuối cùng bằng bất kỳ câu nào còn lại (chặng thiếu câu...).
+  if (weakItems.length < newCount) {
+    takeByQuota(pool, newCount - weakItems.length, stageTaken < stageQuota ? "stage" : "examMixed");
   }
 
   const focusTopicNames = [...focusCount.entries()]
@@ -567,6 +920,14 @@ export function buildDailyPlan(
     focusTopicNames,
     difficultyCounts,
     examCount,
+    sections: {
+      review: dueReviewItems.length,
+      stage: stageTaken,
+      examMixed: examMixedTaken,
+    },
+    stage: currentStage,
+    totalStages: roadmap.totalStages,
+    easeActive,
   };
 }
 
@@ -584,7 +945,13 @@ export function applyCoachAnswer(
     updatedAt: now,
     reviewQueue: [...prev.reviewQueue],
     masteredTopicIds: [...prev.masteredTopicIds],
+    roadmap: { ...roadmapOf(prev) },
   };
+  // Động lực: ghi ngày học (chuỗi ngày liên tục) ngay khi trả lời 1 câu.
+  const todayStr = todayDateString(new Date(now));
+  if (!next.roadmap!.studyDays.includes(todayStr)) {
+    next.roadmap!.studyDays = [...next.roadmap!.studyDays, todayStr].slice(-120);
+  }
 
   // 1. Hàng đợi ôn: sai → hẹn sau 1 ngày; ôn đúng → 3 ngày, rồi 7 ngày,
   // đúng đủ 3 lần liên tiếp → tốt nghiệp (rời khỏi hàng đợi).
@@ -617,8 +984,9 @@ export function applyCoachAnswer(
     item.reviewCount += 1;
     item.lastReviewedAt = now;
     if (item.correctStreak >= 3) {
-      // Tốt nghiệp câu này.
+      // Tốt nghiệp câu này — tính là 1 câu sai đã sửa xong.
       next.reviewQueue.splice(idx, 1);
+      next.roadmap!.fixedWrongCount += 1;
     } else {
       item.intervalDays = item.correctStreak === 1 ? 3 : 7;
       item.dueAt = now + item.intervalDays * DAY_MS;

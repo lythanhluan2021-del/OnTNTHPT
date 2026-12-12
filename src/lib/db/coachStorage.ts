@@ -13,7 +13,7 @@ import fs from "fs";
 import path from "path";
 import os from "os";
 import { Redis } from "@upstash/redis";
-import { CoachState, emptyCoachState } from "@/types/coach";
+import { CoachRoadmapState, CoachState, emptyCoachState, emptyRoadmapState } from "@/types/coach";
 import { GoogleDriveStorage } from "./googleDriveStorage";
 
 const COACH_KEY_PREFIX = "thpt:coach:";
@@ -167,6 +167,43 @@ function sanitizeState(raw: unknown, studentId: string): CoachState {
     targetLevel:
       s.targetLevel === "5-6" || s.targetLevel === "7-8" || s.targetLevel === "9-10"
         ? s.targetLevel
+        : null,
+    roadmap: sanitizeRoadmap(s.roadmap),
+  };
+}
+
+function sanitizeRoadmap(raw: unknown): CoachRoadmapState {
+  const base = emptyRoadmapState();
+  if (!raw || typeof raw !== "object") return base;
+  const r = raw as Partial<CoachRoadmapState>;
+  const num = (v: unknown, d: number) => (typeof v === "number" && Number.isFinite(v) ? v : d);
+  return {
+    stageIndex: Math.max(0, Math.floor(num(r.stageIndex, 0))),
+    checkpointPassStreak: Math.max(0, Math.floor(num(r.checkpointPassStreak, 0))),
+    checkpointHistory: Array.isArray(r.checkpointHistory)
+      ? r.checkpointHistory
+          .filter((h) => h && typeof h === "object")
+          .slice(-50)
+          .map((h) => ({
+            at: num(h.at, 0),
+            stageIndex: Math.max(0, Math.floor(num(h.stageIndex, 0))),
+            scorePct: Math.min(100, Math.max(0, num(h.scorePct, 0))),
+            passed: h.passed === true,
+          }))
+      : [],
+    easeUntil: num(r.easeUntil, 0),
+    studyDays: Array.isArray(r.studyDays)
+      ? r.studyDays.filter((d): d is string => typeof d === "string").slice(-120)
+      : [],
+    fixedWrongCount: Math.max(0, Math.floor(num(r.fixedWrongCount, 0))),
+    bestScore:
+      typeof r.bestScore === "number" && Number.isFinite(r.bestScore)
+        ? Math.min(10, Math.max(0, r.bestScore))
+        : null,
+    lastMockAt: num(r.lastMockAt, 0),
+    lastMockScore:
+      typeof r.lastMockScore === "number" && Number.isFinite(r.lastMockScore)
+        ? Math.min(10, Math.max(0, r.lastMockScore))
         : null,
   };
 }
