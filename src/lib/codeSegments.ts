@@ -29,7 +29,7 @@ const CPP_STRONG =
   /(?:#include|using\s+namespace|\bcout\b|\bcin\b|\bendl\b|^\s*(?:int|char|float|double|void|long|short|unsigned|bool|string)\s+[A-Za-z_]\w*\s*(?:[=;,\[\(]|$)|^\s*for\s*\(\s*(?:int|char|auto)\b|^\s*while\s*\(.*\)\s*\{?\s*$|^\s*[{}]\s*$|^\s*\}\s*else\b|;\s*$)/;
 
 const HTML_TAGS =
-  "html|head|body|title|meta|link|style|script|div|span|p|a|img|ul|ol|li|table|thead|tbody|tr|td|th|form|input|button|select|option|textarea|label|h[1-6]|br|hr|strong|em|b|i|u|section|article|header|footer|nav|main|figure|figcaption|video|audio|source|iframe|dl|dt|dd";
+  "html|head|body|title|meta|link|style|script|div|span|p|a|img|ul|ol|li|table|thead|tbody|tr|td|th|form|input|button|select|option|textarea|label|h[1-6]|br|hr|strong|em|b|i|u|section|article|header|footer|nav|main|figure|figcaption|video|audio|source|iframe|dl|dt|dd|tt|il|strike|photo|hl|mark|del|sub|sup";
 const HTML_LINE = new RegExp(`</?(?:${HTML_TAGS})\\b[^>]*>`, "i");
 
 const CSS_PROPERTIES =
@@ -117,6 +117,9 @@ function blockLanguage(kinds: CodeLanguage[]): CodeLanguage {
 
 export function splitCodeSegments(content: string): ContentSegment[] {
   if (!content) return [{ type: "text", text: content }];
+  // Một số đề gốc bóc tách HTML dạng &lt;form&gt; — đưa về thẻ thật để
+  // nhận diện khối/chip như các câu khác (rà 12/12/2026 tối).
+  content = content.replace(/&lt;(\/?[a-zA-Z][^&]*?)&gt;/g, "<$1>");
 
   // 1. Khối có rào ```lang ... ``` tách trước.
   const fenceParts: ContentSegment[] = [];
@@ -218,33 +221,98 @@ function extractInlineHtmlRuns(text: string): ContentSegment[] {
   // HTML đã xuống dòng sẵn thì để bộ nhận diện theo dòng xử lý cả khối,
   // tránh tách nửa chip nửa khối (câu form CLB, thầy chụp 12/12/2026).
   if (text.includes("\n")) return [{ type: "text", text }];
+  // Toàn bộ nội dung là HTML (phương án chỉ chứa mã, kể cả thẻ sai có
+  // chủ đích như <il>, <tt>, <type...>) thì thành khối luôn để 4
+  // phương án đồng nhất, không phương án đúng/sai nào nổi bật vì định
+  // dạng (rà 12/12/2026 tối).
+  const trimmed = text.trim();
+  const watermark = /\s*Trang \d+\/\d+\s*[–-]\s*Mã đề \d+\s*$/.exec(trimmed);
+  const htmlWhole = watermark ? trimmed.slice(0, watermark.index).trim() : trimmed;
+  if (/^</.test(htmlWhole) && />\.?$/.test(htmlWhole)) {
+    const tagLike = htmlWhole.match(/<\/?[a-zA-Z][^>]*>/g) || [];
+    const outside = htmlWhole.replace(/<[^>]*>/g, " ");
+    const outsideWords = outside.trim().split(/\s+/).filter(Boolean).length;
+    // Từ 4 thẻ trở lên, hoặc cặp thẻ có nội dung chữ thật
+    // (<th>Sản phẩm - Loại hàng</th>), mới thành khối: cặp thẻ rỗng
+    // một dòng (<textarea></textarea>) giữ chip như phương án một thẻ
+    // (<input...>) để đồng nhất trong cùng câu.
+    if (
+      (tagLike.length >= 4 || (tagLike.length >= 2 && outsideWords >= 3)) &&
+      outsideWords <= 8 &&
+      !/thẻ/i.test(outside)
+    ) {
+      return [{ type: "code", language: "html", code: reflowHtml(htmlWhole.replace(/\.$/, "")) }];
+    }
+  }
   const tags = [...text.matchAll(HTML_TAG_RE)];
   if (tags.length < 4) return [{ type: "text", text }];
 
   // Gom các thẻ gần nhau thành dãy: khoảng chữ giữa hai thẻ phải ngắn và
   // không phải câu văn tiếng Việt (không dấu, không dấu câu kết thúc).
-  interface Run { start: number; end: number; count: number }
+  interface Run { start: number; end: number; count: number; viWords: number }
   const runs: Run[] = [];
   let cur: Run | null = null;
   for (const t of tags) {
     const start = t.index ?? 0;
     const end = start + t[0].length;
     if (!cur) {
-      cur = { start, end, count: 1 };
+      cur = { start, end, count: 1, viWords: 0 };
       continue;
     }
     const gap = text.slice(cur.end, start);
-    if (gap.length <= 60 && !VI_DIACRITICS.test(gap) && !/[.!?]\s/.test(gap)) {
+    // Chữ tiếng Việt ngắn nằm trong thẻ ("<td>Dòng 1</td>") là nội dung
+    // HTML thật, vẫn thuộc dãy code; câu văn nhắc thẻ ("3 cặp thẻ <tr>")
+    // hoặc đoạn chữ dài thì không (rà 12/12/2026 tối: phương án bảng
+    // HTML chỉ 1/4 thành khối vì chữ "Dòng" có dấu).
+    const gapWords = gap.trim().split(/\s+/).filter(Boolean).length;
+    // Khoảng giữa <style> và </style> là CSS (kèm số dòng của bảng
+    // gốc) — vẫn thuộc dãy code HTML.
+    const gapIsCss =
+      /^[\s\d]*([.#*]?[\w-]+(\s*,\s*[.#]?[\w-]+)*\s*\{[^{}]*\}\s*(\/\*[^*]*\*\/\s*)?[\d\s]*)+$/.test(gap);
+    const gapIsCodeContent =
+      gapIsCss ||
+      (!/[{}]/.test(gap) &&
+        !/thẻ/i.test(gap) &&
+        (!VI_DIACRITICS.test(gap) || gapWords <= 6));
+    if (
+      gap.length <= (gapIsCss ? 240 : 60) &&
+      gapIsCodeContent &&
+      (gapIsCss || !/[.!?]\s/.test(gap))
+    ) {
       cur.end = end;
       cur.count++;
+      if (VI_DIACRITICS.test(gap)) cur.viWords += gapWords;
     } else {
       runs.push(cur);
-      cur = { start, end, count: 1 };
+      cur = { start, end, count: 1, viWords: 0 };
     }
   }
   if (cur) runs.push(cur);
 
-  const bigRuns = runs.filter((r) => r.count >= 4);
+  // Câu văn nhắc nhiều thẻ ("Chỉ phần tử <li> đầu tiên trong danh sách
+  // <ul> nằm trong <div>...") toàn thẻ mở, nằm giữa câu văn — không
+  // phải khối code. Đoạn HTML thật có thẻ đóng, hoặc đứng đầu/sau dấu
+  // hai chấm của câu dẫn. Dãy toàn thẻ định dạng chữ (<u>, <i>, <em>)
+  // trong câu văn cũng không phải khối code.
+  const bigRuns = runs.filter((r) => {
+    if (r.count < 4) return false;
+    const runText = text.slice(r.start, r.end);
+    const names = [...runText.matchAll(/<\/?\s*([a-zA-Z][\w-]*)/g)].map((m) =>
+      m[1].toLowerCase()
+    );
+    const formattingOnly = names.every((n) =>
+      ["u", "i", "em", "strong", "b", "mark", "del", "strike", "sub", "sup"].includes(n)
+    );
+    if (formattingOnly) return false;
+    const closing = (runText.match(/<\//g) || []).length;
+    const before = text.slice(0, r.start).trimEnd();
+    if (r.start <= 2 || before.endsWith(":")) return true;
+    // Dãy thẻ nằm giữa câu văn (phương án "Hợp kim <i>titan</i> cứng
+    // nhất... <h3>...</h3>") là câu văn có thẻ, không phải khối code,
+    // trừ khi chữ giữa các thẻ rất ít. Dãy dài từ 8 thẻ là đoạn mã
+    // thật dù câu dẫn không có dấu hai chấm.
+    return closing >= 2 && (r.viWords <= 4 || r.count >= 8);
+  });
   if (bigRuns.length === 0) return [{ type: "text", text }];
 
   const segments: ContentSegment[] = [];
@@ -271,7 +339,7 @@ function extractInlineHtmlRuns(text: string): ContentSegment[] {
 // chắn: có tiêu đề Python/C++ hoặc >= 3 lệnh Python liền mạch.
 
 const TRAILING_PROSE =
-  /\s+(Phương án|Kết quả|Đáp án|Sau khi|Sau đây|Hãy|Em hãy|Một học sinh|Một số|Các ý|Khi nhập|Giá trị|Đoạn chương trình trên|Đoạn mã trên|Chương trình trên|Giả sử|Với mảng|sum nhận|Biên soạn bởi)/;
+  /\s+(Phương án|Kết quả|Đáp án|Sau khi|Sau đây|Hãy|Em hãy|Một học sinh|Một số|Các ý|Khi nhập|Giá trị|Đoạn chương trình trên|Đoạn mã trên|Chương trình trên|Giả sử|Với mảng|sum nhận|Biên soạn bởi|Dòng lệnh nào|Câu lệnh nào|Dòng nào|Ý nào|Phát biểu nào|Nhận xét nào)/;
 
 interface Stmt { lang: "python" | "cpp"; text: string }
 
@@ -285,7 +353,7 @@ const CPP_STMT = new RegExp(
     ")[^;])*;|[A-Za-z_]\\w*\\.[A-Za-z_]\\w*\\s*\\([^)]*\\)\\s*;|printf\\b[^;]*;)"
 );
 const PY_STMT =
-  /^(import\s+[\w.]+|def\s+\w+\s*\([^)]*\)\s*:|for\s+.+?:|while\s+.+?:|if\s+.+?:|elif\s+.+?:|else\s*:|print\s*\((?:[^()]|\([^()]*\))*\)|return\s+\S+(?:\s*[+\-*/%–]\s*\S+)*|break|continue|[\w,\s]+(?:\+=|-=|\*=|\/=|=)\s*(?:\[[^\]]*\]|\{[^}]*\}|"(?:[^"]*)"|'(?:[^']*)'|[^\s,]*\("[^"]*"\)[^\s,]*|[^\s,]+(?:\s*,\s*[^\s,]+)*(?:\s*(?:\*\*|\/\/|[+\-*/%<>]=?)\s*[^\s,]+)*))/;
+  /^(import\s+[\w.]+|def\s+\w+\s*\([^)]*\)\s*:|for\s+.+?:|while\s+.+?:|if\s+.+?:|elif\s+.+?:|else\s*:|print\s*\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\)|[A-Za-z_]\w*(?:\.[A-Za-z_]\w*)+\s*\((?:[^()]|\([^()]*\))*\)|return\s+\S+(?:\s*[+\-*/%–]\s*\S+)*|break|continue|[\w,\s]+(?:\+=|-=|\*=|\/=|=)\s*(?:\[[^\]]*\]|\{[^}]*\}|"(?:[^"]*)"|'(?:[^']*)'|[^\s,]*\("[^"]*"\)[^\s,]*|[^\s,]+(?:\s*,\s*[^\s,]+)*(?:\s*(?:\*\*|\/\/|[+\-*/%<>]=?)\s*[^\s,]+)*))/;
 
 function tokenizeCrammed(region: string): Stmt[] {
   const stmts: Stmt[] = [];
@@ -302,8 +370,15 @@ function tokenizeCrammed(region: string): Stmt[] {
     }
     const cpp = CPP_STMT.exec(rest);
     const py = PY_STMT.exec(rest);
+    // "if (i % 3 == 0) and (i % 9 != 0):" là Python, không phải C++
+    // (Thamkhao3-TF-04 bị mất cụm "and (i % 9 != 0)").
+    const pyIfAnd =
+      py &&
+      cpp &&
+      /^(if|while)\s*\(/.test(cpp[1]) &&
+      /^\s*(and|or)\b/.test(rest.slice(cpp[1].length));
     // Ưu tiên C++ khi lệnh có dấu hiệu C++ rõ (; << khai báo kiểu { }).
-    if (cpp && (!py || /[;{]|<<|>>|#include|^(int|double|float|char|bool|long|string|vector|cout|cin|using)\b/.test(cpp[1]) || (/^(for|while|if)\s*\(/.test(cpp[1]) && !/:\s*$/.test(cpp[1])))) {
+    if (!pyIfAnd && cpp && (!py || /[;{]|<<|>>|#include|^(int|double|float|char|bool|long|string|vector|cout|cin|using)\b/.test(cpp[1]) || (/^(for|while|if)\s*\(/.test(cpp[1]) && !/:\s*$/.test(cpp[1])))) {
       stmts.push({ lang: "cpp", text: cpp[1].trim() });
       rest = rest.slice(cpp[1].length);
       continue;
@@ -349,6 +424,10 @@ function indentCpp(stmts: string[]): string {
 }
 
 function extractCrammedCode(text: string): ContentSegment[] | null {
+  // Đoạn HTML dài (form nhiều thuộc tính action=/method=/for=) không
+  // phải code Python dồn dòng — để bộ nhận diện HTML xử lý
+  // (D63-TF-05 bị tách thành khối Python mất thẻ, rà 12/12/2026 tối).
+  if ((text.match(HTML_TAG_RE) || []).length >= 4) return null;
   const hasDualHeader =
     (/python/i.test(text) && /C\+\+/.test(text)) ||
     ((text.match(/C\+\+/g) || []).length >= 2 && /\bcout\b|\bint\s+\w+\s*=/.test(text));
@@ -378,9 +457,12 @@ function extractCrammedCode(text: string): ContentSegment[] | null {
     const start = searchFrom + cs.index + (cs[0].startsWith(" ") ? 1 : 0);
     let intro = text.slice(0, start).replace(/\s+\d{1,2}\s*$/, "").trim();
     if (hasDualHeader) {
-      intro = intro
-        .replace(/(?:Đoạn chương trình|Chương trình|Đoạn mã|Mã|Dòng|VIẾT BẰNG NNLT|Viết bằng ngôn ngữ|Ngôn ngữ|Python|C\+\+|Pytho)[^:]*?(?:Python|C\+\+|Py thon)?\s*:?\s*$/i, "")
-        .trim();
+      // Chỉ cắt nhãn ngôn ngữ ở cuối phần dẫn, không cắt qua dấu ?/. của
+      // câu hỏi (trước đây nuốt mất "hoặc C++ để tìm hiểu... dưới đây?"
+      // ở D51-MC-23, D62-TF-01 — rà 12/12/2026 tối).
+      const labelRe =
+        /(?:(?:Đoạn chương trình|Chương trình|Đoạn mã|Hàm|Dòng|Mã|VIẾT BẰNG NNLT|Viết bằng|Ngôn ngữ)[^:?.]{0,50}?(?:Python|C\+\+|C\/C\+\+|Py thon)|(?:Python|C\+\+)\s*:)\s*:?\s*$/i;
+      intro = intro.replace(labelRe, "").replace(labelRe, "").trim();
     }
 
     let region = text.slice(start).replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
@@ -419,14 +501,20 @@ function extractCrammedCode(text: string): ContentSegment[] | null {
 // CSS/SQL dồn một dòng giữa câu văn: tách thành khối, dàn mỗi khai báo /
 // mệnh đề một dòng (chỉ hiển thị). Rule CSS một khai báo đơn lẻ giữ chip.
 function extractInlineCssSql(text: string): ContentSegment[] | null {
-  if (text.includes("\n")) return null;
-  const ruleRe = /([.#]?[A-Za-z][\w\-.,\s#:\[\]="']*?)\{([^{}]*)\}/g;
+  // Nhiều dòng mà là cả đoạn HTML/CSS thì để bộ theo dòng xử lý cả khối;
+  // CSS/SQL một dòng sau câu dẫn xuống dòng vẫn tách được ở đây
+  // (rà 12/12/2026 tối: ý Đ/S chứa SELECT một dòng không thành khối).
+  if (text.includes("\n") && (text.match(HTML_TAG_RE) || []).length >= 4) return null;
+  const wholeTrimmed = text.trim().replace(/[;.]\s*$/, "");
+  const ruleRe = /([.#*]?[A-Za-z*][\w\-.,\s#:\[\]="']*?)\{([^{}]*)\}/g;
   const rules = [...text.matchAll(ruleRe)].filter(
     (m) =>
       new RegExp(`(?:${CSS_PROPERTIES})\\s*:`, "i").test(m[2]) ||
-      // Phương án CSS sai cú pháp có chủ đích (vd background_color) vẫn là
-      // code: toàn bộ nội dung là một rule thì nhận diện luôn.
-      (text.trim() === m[0].trim() && /[\w-]+\s*:/.test(m[2]))
+      // Phương án CSS sai cú pháp có chủ đích (vd background_color,
+      // background.color, "background – color", thừa ";" cuối) vẫn là
+      // code: toàn bộ nội dung là một rule thì nhận diện luôn, để 4
+      // phương án đồng nhất (B20-D06-MC-17).
+      (wholeTrimmed === m[0].trim() && m[2].includes(":"))
   );
   const declCount = rules.reduce(
     (acc, m) => acc + m[2].split(";").filter((d) => d.includes(":")).length,
@@ -436,8 +524,22 @@ function extractInlineCssSql(text: string): ContentSegment[] | null {
   // dù chỉ một khai báo — để 4 phương án định dạng đồng nhất, không phương
   // án nào nổi bật hơn phương án khác (thầy chụp 12/12/2026).
   const wholeTextIsRule =
-    rules.length === 1 && text.trim() === rules[0][0].trim();
-  if (rules.length >= 1 && (declCount >= 2 || wholeTextIsRule)) {
+    rules.length === 1 && wholeTrimmed === rules[0][0].trim();
+  // Giữa các rule còn chữ/rule không nhận diện được (vd "* {color:
+  // green;}" bộ chọn toàn cục, hoặc HTML/CSS hai cột dồn dòng) thì
+  // không tách, tránh làm mất nội dung khi hiển thị.
+  const hasGapBetweenRules = rules.some((m, idx) => {
+    if (idx === 0) return false;
+    const prevEnd = (rules[idx - 1].index ?? 0) + rules[idx - 1][0].length;
+    return text.slice(prevEnd, m.index ?? 0).trim().length > 0;
+  });
+  const firstRuleStart = rules[0]?.index ?? 0;
+  const inStyleContext = /<style|CSS/i.test(text.slice(0, firstRuleStart));
+  if (
+    !hasGapBetweenRules &&
+    rules.length >= 1 &&
+    (declCount >= 2 || wholeTextIsRule || (declCount >= 1 && inStyleContext))
+  ) {
     const first = rules[0];
     const lastRule = rules[rules.length - 1];
     const start = first.index ?? 0;
@@ -458,29 +560,71 @@ function extractInlineCssSql(text: string): ContentSegment[] | null {
     const trailing = text.slice(end).trim();
     if (intro) segments.push({ type: "text", text: intro });
     segments.push({ type: "code", language: "css", code });
-    if (trailing) segments.push({ type: "text", text: trailing });
+    if (trailing && !/^[;.]$/.test(trailing)) segments.push({ type: "text", text: trailing });
     return segments;
   }
+  // Toàn bộ nội dung là một câu lệnh SQL (kể cả sai cú pháp có chủ
+  // đích: MODIFY/CHANGE thay UPDATE, COUNT FROM thiếu SELECT, SELECT
+  // ... ON thay FROM) thì thành khối như các phương án SQL khác.
+  const wholeSql = text.trim().replace(/^[‘’"']|[‘’"']$/g, "").trim();
+  if (
+    !wholeSql.includes("\n") &&
+    wholeSql.length >= 12 &&
+    /^(SELECT|UPDATE|INSERT|DELETE|MODIFY|CHANGE|ALTER|COUNT|SUM|AVG|DROP|TRUNCATE|ADD|REMOVE|SET|CREATE|MAKE)\b/.test(wholeSql) &&
+    /\b(FROM|SET|INTO|WHERE|ON|TABLE|COLUMN|DATABASE|VALUES|INDEX)\b|=/.test(wholeSql) &&
+    !VI_DIACRITICS.test(
+      wholeSql.replace(/'[^']*'|‘[^’]*’|&lt;[^&]*&gt;|<[^>]*>/g, "")
+    )
+  ) {
+    const code = wholeSql.replace(
+      /\s+(FROM|WHERE|GROUP BY|ORDER BY|HAVING|INNER JOIN|LEFT JOIN|RIGHT JOIN|JOIN|ON|AND|OR|SET)\b/gi,
+      "\n$1"
+    );
+    return [{ type: "code", language: "sql", code }];
+  }
   const sqlMatch =
-    /\b(SELECT\b.+?\bFROM\b.+?)(?=\s+(?:Phương án|Kết quả|Đáp án|Hãy|Sau đây)\b|$)/i.exec(text);
-  if (sqlMatch && /\b(WHERE|GROUP BY|ORDER BY|JOIN|HAVING)\b/i.test(sqlMatch[1])) {
+    /\b(SELECT\b.+?\bFROM\b.+?)(?=\s+(?:Phương án|Kết quả|Đáp án|Hãy|Sau đây)\b|\n|$)/i.exec(text);
+  if (sqlMatch) {
     const start = sqlMatch.index;
-    const code = sqlMatch[1]
-      .trim()
-      .replace(/\s+(FROM|WHERE|GROUP BY|ORDER BY|HAVING|INNER JOIN|LEFT JOIN|RIGHT JOIN|JOIN|ON|AND|OR)\b/gi, "\n$1");
-    const segments: ContentSegment[] = [];
-    const intro = text.slice(0, start).trim();
-    const trailing = text.slice(start + sqlMatch[1].length).trim();
-    if (intro) segments.push({ type: "text", text: intro });
-    segments.push({ type: "code", language: "sql", code });
-    if (trailing) segments.push({ type: "text", text: trailing });
-    return segments;
+    const before = text.slice(0, start);
+    // Câu SQL là toàn bộ phương án, hoặc đứng sau dấu ":"/xuống dòng của
+    // câu dẫn, thì thành khối kể cả khi sai cú pháp có chủ đích
+    // (SORT BY, ARRANGE BY, thiếu WHERE...) — nếu không, phương án sai
+    // đứng dạng chữ thường nổi bật giữa 3 khối code (11F-MC-46/66/120).
+    const isWholeOrAfterIntro =
+      before.trim().replace(/^[‘’"']$/, "") === "" ||
+      /[:：]\s*$/.test(before) ||
+      /\n\s*$/.test(before);
+    const hasClause = /\b(WHERE|GROUP BY|ORDER BY|JOIN|HAVING)\b/i.test(sqlMatch[1]);
+    if (isWholeOrAfterIntro || hasClause) {
+      const code = sqlMatch[1]
+        .trim()
+        .replace(/\s+(FROM|WHERE|GROUP BY|ORDER BY|HAVING|INNER JOIN|LEFT JOIN|RIGHT JOIN|JOIN|ON|AND|OR)\b/gi, "\n$1");
+      const segments: ContentSegment[] = [];
+      const intro = before.trim();
+      const trailing = text.slice(start + sqlMatch[1].length).trim();
+      if (intro && !/^[‘’"']$/.test(intro)) segments.push({ type: "text", text: intro });
+      segments.push({ type: "code", language: "sql", code });
+      if (trailing && !/^[‘’"';.]$/.test(trailing)) segments.push({ type: "text", text: trailing });
+      return segments;
+    }
   }
   return null;
 }
 
 function splitTextPart(text: string): ContentSegment[] {
-  const lines = text.split("\n");
+  let lines = text.split("\n");
+  // Code đánh số dòng của bảng gốc ("1 <head> <style>", "1. a = [...]"):
+  // bỏ số thứ tự để nhận diện + hiển thị như code thật, khi có từ 3 dòng
+  // đánh số liên tiếp và phần sau số là code (TS26-L2-TF-01,
+  // B20-D06-TF-04 — rà 12/12/2026 tối).
+  const numbered = lines.map((l) => /^\s*\d{1,2}[.)]?\s+(\S.*)$/.exec(l));
+  const numberedCode = numbered.filter(
+    (m) => m && classifyLine(m[1]) !== "text"
+  ).length;
+  if (numberedCode >= 3) {
+    lines = lines.map((l, idx) => (numbered[idx] ? numbered[idx]![1] : l));
+  }
   const kinds = lines.map(classifyLine);
 
   const segments: ContentSegment[] = [];
@@ -521,14 +665,27 @@ function splitTextPart(text: string): ContentSegment[] {
         kind === "cpp" &&
         (k === "css" || k === "python" || k === "text") &&
         /[;{}]\s*$/.test(lines[j].trim());
+      // Trong khối Python, dòng "return ...;" bị xếp sang C++ vì dấu ;
+      // vẫn thuộc khối Python (B20-D04-MC-04).
+      const pyContinuation =
+        kind === "python" &&
+        k === "cpp" &&
+        /^(return|break|continue)\b.*;\s*$/.test(lines[j].trim());
       if (
         !htmlContinuation &&
         !cppContinuation &&
+        !pyContinuation &&
         (k === "text" || !compatible(kind, k))
       )
         break;
       runKinds.push(
-        htmlContinuation ? "html" : cppContinuation ? "cpp" : (k as CodeLanguage)
+        htmlContinuation
+          ? "html"
+          : cppContinuation
+            ? "cpp"
+            : pyContinuation
+              ? "python"
+              : (k as CodeLanguage)
       );
       lastCode = j;
       j++;
@@ -540,7 +697,17 @@ function splitTextPart(text: string): ContentSegment[] {
     const singleCssRule =
       kind === "css" &&
       (codeLines.join(" ").match(/;/g) || []).length >= 2;
-    if (nonBlank >= 2 || singleCssRule) {
+    // Một dòng SQL/HTML nguyên vẹn đứng riêng sau câu dẫn cũng là khối
+    // code (ý Đ/S chứa SELECT một dòng, dòng <tr><td>...</td></tr>),
+    // không để dạng chữ thường lẫn với câu văn.
+    const singleSqlLine =
+      kind === "sql" &&
+      /^\s*(SELECT\b.+\bFROM\b|UPDATE\b.+\bSET\b|INSERT\s+INTO\b|DELETE\s+FROM\b)/i.test(codeLines[0]);
+    const singleHtmlLine =
+      kind === "html" &&
+      (codeLines[0].match(HTML_TAG_RE) || []).length >= 4 &&
+      !/^<[^>]+>(,\s*<[^>]+>)+\.?\s*$/.test(codeLines[0].trim());
+    if (nonBlank >= 2 || singleCssRule || singleSqlLine || singleHtmlLine) {
       flushText();
       segments.push({
         type: "code",
