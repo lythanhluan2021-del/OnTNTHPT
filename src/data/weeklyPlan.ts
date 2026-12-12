@@ -220,6 +220,8 @@ export const WEEKLY_PLAN: WeekPlanItem[] = [
       "TS25-VND-ThaiNguyen2026",
       "TS25-VND-QuangTri2025",
       "TS25-VND-QuangNam2025",
+      "TS25-VND-HaTinh2026",
+      "TS25-VND-LaoCai2026",
     ],
   },
   {

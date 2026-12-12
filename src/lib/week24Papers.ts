@@ -145,6 +145,22 @@ export const WEEK24_PAPERS: Week24PaperDef[] = [
     expectedTf: 4,
     expectedTotal: 28,
   },
+  {
+    id: "TS25-VND-HaTinh2026",
+    title: "Đề thi thử TN THPT 2026 — Chuyên Hà Tĩnh",
+    source: "THPT Chuyên Hà Tĩnh · mã 0501 · nguồn vndethi.com",
+    expectedMc: 24,
+    expectedTf: 4,
+    expectedTotal: 28,
+  },
+  {
+    id: "TS25-VND-LaoCai2026",
+    title: "Đề thi thử TN THPT 2026 — Sở GD&ĐT Lào Cai",
+    source: "Sở GD&ĐT Lào Cai · mã 0501 · nguồn vndethi.com",
+    expectedMc: 24,
+    expectedTf: 4,
+    expectedTotal: 28,
+  },
 ];
 
 export const WEEK24_PAPER_IDS: string[] = WEEK24_PAPERS.map((p) => p.id);

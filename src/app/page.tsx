@@ -863,7 +863,7 @@ export default function AppHome() {
   // Nạp lịch sử và dữ liệu đã đồng bộ từ localStorage với cơ chế kiểm soát phiên bản chuẩn KH GD1
   useEffect(() => {
     try {
-      const STRUCTURE_VERSION = "2026_GD2_VND_20261212";
+      const STRUCTURE_VERSION = "2026_GD2_VND2_20261212";
       const currentVer = localStorage.getItem("thpt_structure_version");
 
       if (currentVer !== STRUCTURE_VERSION) {
@@ -1051,6 +1051,16 @@ export default function AppHome() {
       if (q.isExamQuestion === true) c.exam++;
       else c.practice++;
     });
+    // Tuần 24–25: topic không chứa câu lẻ, câu nằm trong các đề đăng ký —
+    // số hiện ở cây bài học là tổng câu của các đề thi thử.
+    counts[WEEK24_TOPIC_ID] = {
+      total: WEEK24_PAPERS.length * 28,
+      mc: WEEK24_PAPERS.length * 24,
+      tf: WEEK24_PAPERS.length * 4,
+      sa: 0,
+      practice: WEEK24_PAPERS.length * 28,
+      exam: 0,
+    };
     return counts;
   }, [questions]);
 
