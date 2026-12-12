@@ -3414,6 +3414,8 @@ export default function AdminDashboardPage() {
           questions={INITIAL_QUESTIONS}
           allClasses={overview?.classes || ["12A1", "12A2", "12A3", "12A4"]}
           canManageExams={isFullAdmin}
+          isTeacher={isTeacher}
+          actorSchool={user?.school || ""}
         />
       )}
 

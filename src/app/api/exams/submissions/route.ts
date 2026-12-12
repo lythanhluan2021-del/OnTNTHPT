@@ -9,6 +9,7 @@ import {
   gradeStrictSubmissionDetails,
 } from "@/lib/serverGrading";
 import { isWeek24PaperId } from "@/lib/week24Papers";
+import { isPaperRevealedForSchool } from "@/lib/week24Reveal";
 
 export const dynamic = "force-dynamic";
 
@@ -228,15 +229,19 @@ export async function POST(req: NextRequest) {
     }
 
     await StorageAdapter.saveSubmission(finalSubmission);
-    // Tuần 24–25: đáp án chỉ trả về khi thầy đã mở đáp án đề đó. Chưa mở
-    // thì lược correctAnswer khỏi details trả về (điểm + đúng/sai từng câu
-    // vẫn trả để HS xem điểm ngay). Lưu ý: đây là lớp chống lộ ở phía
-    // server; bản review ở client cũng tự khóa hiển thị đáp án (xem
-    // MockExamView) vì đáp án client đã chấm vẫn nằm trong state cục bộ.
+    // Tuần 24–25: đáp án chỉ trả về khi đề đã mở đáp án cho HS này —
+    // mở toàn hệ thống (admin) hoặc mở riêng trường của HS (giáo viên
+    // trường đó/admin, 12/12/2026). Trường lấy từ bản ghi DB của HS.
+    // Chưa mở thì lược correctAnswer khỏi details trả về (điểm + đúng/sai
+    // từng câu vẫn trả để HS xem điểm ngay). Lưu ý: đây là lớp chống lộ
+    // ở phía server; bản review ở client cũng tự khóa hiển thị đáp án
+    // (xem MockExamView) vì đáp án client đã chấm vẫn nằm trong state
+    // cục bộ.
     let responseDetails = finalSubmission.details;
     if (isWeek24 && finalSubmission.paperId) {
       const settings = await StorageAdapter.getWeek24Settings();
-      if (!settings.revealedPaperIds.includes(finalSubmission.paperId)) {
+      const student = await StorageAdapter.getUserById(auth.user.id);
+      if (!isPaperRevealedForSchool(settings, finalSubmission.paperId, student?.school)) {
         responseDetails = finalSubmission.details.map((d) => ({
           ...d,
           correctAnswer: d.type === "true_false" ? {} : null,

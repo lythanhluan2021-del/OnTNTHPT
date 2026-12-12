@@ -29,6 +29,10 @@ import {
 } from "./appsScriptBridge";
 import { getTopicDisplayName, getTopicChapter } from "@/lib/topicMap";
 import { sameSchool } from "@/lib/permissions";
+import {
+  Week24Settings,
+  normalizeWeek24Settings,
+} from "@/lib/week24Reveal";
 
 /**
  * Khóa ghi attempts trong cùng 1 instance (chuỗi promise nối tiếp).
@@ -185,7 +189,7 @@ const globalForStorage = globalThis as unknown as {
   ontnExamsCache?: ExamDefinition[];
   ontnSubmissionsCache?: ExamSubmission[];
   ontnUnlockRequestsCache?: ProctorUnlockRequest[];
-  ontnWeek24SettingsCache?: { revealedPaperIds: string[] };
+  ontnWeek24SettingsCache?: Week24Settings;
   ontnRedisClient?: Redis | null;
 };
 
@@ -1476,21 +1480,25 @@ export class StorageAdapter {
   }
 
   // =================== THI THỬ TUẦN 24–25 (08/12/2026) ===================
-  // Cài đặt nhỏ của kỳ thi thử: đề nào đã được thầy mở đáp án (mặc định khóa).
-  // Kho: Redis `thpt:week24:settings` + cache toàn cục + file tmp (cùng mẫu
-  // submissions — không đồng bộ Drive vì chỉ có vài id đề).
-  static async getWeek24Settings(): Promise<{ revealedPaperIds: string[] }> {
-    const fallback = { revealedPaperIds: [] as string[] };
+  // Cài đặt nhỏ của kỳ thi thử: đề nào đã mở đáp án (mặc định khóa).
+  // Từ 12/12/2026 mở được theo trường: `revealedPaperIds` = mở toàn hệ
+  // thống (admin, trường cũ giữ nguyên để tương thích ngược dữ liệu đã
+  // lưu), `revealedBySchool` = mở riêng từng trường (giáo viên trường đó
+  // hoặc admin). Xem src/lib/week24Reveal.ts.
+  // Kho: Redis `thpt:week24:settings` + cache toàn cục + Apps Script/Drive
+  // + file tmp (cùng mẫu submissions).
+  static async getWeek24Settings(): Promise<Week24Settings> {
     if (globalForStorage.ontnWeek24SettingsCache) {
       return globalForStorage.ontnWeek24SettingsCache;
     }
     const redis = getRedisClient();
     if (redis) {
       try {
-        const remote = await redis.get<{ revealedPaperIds: string[] }>("thpt:week24:settings");
-        if (remote && Array.isArray(remote.revealedPaperIds)) {
-          globalForStorage.ontnWeek24SettingsCache = remote;
-          return remote;
+        const remote = await redis.get<unknown>("thpt:week24:settings");
+        if (remote && typeof remote === "object") {
+          const settings = normalizeWeek24Settings(remote);
+          globalForStorage.ontnWeek24SettingsCache = settings;
+          return settings;
         }
       } catch (e) {
         console.warn("[StorageAdapter] ⚠️ Lỗi đọc week24 settings từ Redis:", (e as Error)?.message || e);
@@ -1500,10 +1508,11 @@ export class StorageAdapter {
     // khi cache + Redis đều không có (cold start). Lỗi thì rơi xuống
     // file /tmp, không ném.
     try {
-      const scriptSettings = await loadKindFromScript<{ revealedPaperIds: string[] }>("week24");
-      if (scriptSettings && Array.isArray(scriptSettings.revealedPaperIds)) {
-        globalForStorage.ontnWeek24SettingsCache = scriptSettings;
-        return scriptSettings;
+      const scriptSettings = await loadKindFromScript<unknown>("week24");
+      if (scriptSettings && typeof scriptSettings === "object") {
+        const settings = normalizeWeek24Settings(scriptSettings);
+        globalForStorage.ontnWeek24SettingsCache = settings;
+        return settings;
       }
     } catch (e) {
       console.warn(
@@ -1511,20 +1520,17 @@ export class StorageAdapter {
         (e as Error)?.message || e
       );
     }
-    const tmp = safeReadJson<{ revealedPaperIds: string[] }>(
-      path.join(TMP_DB_DIR, "week24-settings.json")
-    );
-    if (tmp && Array.isArray(tmp.revealedPaperIds)) {
-      globalForStorage.ontnWeek24SettingsCache = tmp;
-      return tmp;
+    const tmp = safeReadJson<unknown>(path.join(TMP_DB_DIR, "week24-settings.json"));
+    if (tmp && typeof tmp === "object") {
+      const settings = normalizeWeek24Settings(tmp);
+      globalForStorage.ontnWeek24SettingsCache = settings;
+      return settings;
     }
-    return fallback;
+    return { revealedPaperIds: [], revealedBySchool: {} };
   }
 
-  static async saveWeek24Settings(settings: { revealedPaperIds: string[] }): Promise<void> {
-    const clean = {
-      revealedPaperIds: [...new Set((settings.revealedPaperIds || []).filter(Boolean))],
-    };
+  static async saveWeek24Settings(settings: Week24Settings): Promise<void> {
+    const clean = normalizeWeek24Settings(settings);
     globalForStorage.ontnWeek24SettingsCache = clean;
     const redis = getRedisClient();
     if (redis) {

@@ -10,8 +10,8 @@ import { User } from "@/types";
  *   xem tiến trình + bài nộp của HS trường mình.
  * - teacher KHÔNG được: tạo/sửa/xóa admin hay giáo viên khác, đụng HS
  *   trường khác, sửa ngân hàng/cấu hình hệ thống, mở đáp án thi thử
- *   toàn hệ thống, xóa dữ liệu hệ thống (kể cả xóa tài khoản HS —
- *   chỉ khóa/mở bằng isActive).
+ *   toàn hệ thống (chỉ mở riêng cho trường mình, 12/12/2026), xóa dữ
+ *   liệu hệ thống (kể cả xóa tài khoản HS — chỉ khóa/mở bằng isActive).
  * - HS cũ chưa gán trường (school rỗng): chỉ admin quản lý được cho tới
  *   khi admin gán trường; giáo viên không thấy để tránh lộ dữ liệu chéo.
  *
@@ -43,6 +43,20 @@ export function isStaff(user: Pick<User, "role"> | null | undefined): boolean {
 /** Giáo viên đã được admin gán trường chưa — chưa gán thì không quản lý HS nào. */
 export function teacherHasSchool(actor: Pick<User, "role" | "school">): boolean {
   return isTeacher(actor) && normalizeSchool(actor.school).length > 0;
+}
+
+/**
+ * Actor có được mở/khóa đáp án thi thử cho phạm vi này không (12/12/2026).
+ * - school rỗng = mở TOÀN hệ thống: chỉ admin.
+ * - school có tên: admin mọi trường; giáo viên chỉ trường của mình.
+ */
+export function canRevealAnswersForSchool(
+  actor: Pick<User, "role" | "school">,
+  school?: string | null
+): boolean {
+  if (isAdmin(actor)) return true;
+  if (!teacherHasSchool(actor)) return false;
+  return sameSchool(actor.school, school);
 }
 
 /**

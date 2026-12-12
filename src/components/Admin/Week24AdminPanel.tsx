@@ -21,15 +21,25 @@ interface LiveSession {
 /**
  * Panel quản trị Thi thử Tuần 24–25 (trụ cột 4 trong ExamManagementView).
  * - Giám sát trực tiếp: ai đang thi, đề nào, rời màn hình mấy lần (poll 5s).
- * - Mở/khóa đáp án từng đề (mặc định khóa).
+ * - Mở/khóa đáp án từng đề (mặc định khóa): admin mở toàn hệ thống hoặc
+ *   từng trường; giáo viên chỉ mở riêng cho trường mình (12/12/2026).
  * - Mở lại lượt làm cho từng HS (xóa bài nộp cũ của HS ở đề đó).
  * - Báo cáo lớp từng đề: TB, phân bố, câu sai nhiều nhất, chuyên đề yếu nhất, HS nguy cơ.
  */
-export const Week24AdminPanel: React.FC<{ questions: Question[]; canReveal?: boolean }> = ({
-  questions,
-  canReveal = true,
-}) => {
+export const Week24AdminPanel: React.FC<{
+  questions: Question[];
+  /** admin: mở toàn hệ thống + từng trường; teacher: chỉ trường mình. */
+  revealMode?: "admin" | "teacher" | "none";
+  actorSchool?: string;
+  /** @deprecated dùng revealMode */
+  canReveal?: boolean;
+}> = ({ questions, revealMode, actorSchool = "", canReveal }) => {
+  const mode = revealMode || (canReveal === false ? "none" : "admin");
   const [revealed, setRevealed] = useState<string[]>([]);
+  const [globalRevealed, setGlobalRevealed] = useState<string[]>([]);
+  const [schoolRevealed, setSchoolRevealed] = useState<string[]>([]);
+  const [bySchool, setBySchool] = useState<{ school: string; paperIds: string[] }[]>([]);
+  const [schools, setSchools] = useState<string[]>([]);
   const [submissions, setSubmissions] = useState<ExamSubmission[]>([]);
   const [liveSessions, setLiveSessions] = useState<LiveSession[]>([]);
   const [loading, setLoading] = useState(true);
@@ -45,7 +55,15 @@ export const Week24AdminPanel: React.FC<{ questions: Question[]; canReveal?: boo
       ]);
       const st = await stRes.json().catch(() => ({}));
       const sub = await subRes.json().catch(() => ({}));
-      if (st?.success) setRevealed(st.revealedPaperIds || []);
+      if (st?.success) {
+        setRevealed(st.revealedPaperIds || []);
+        if (st.reveal) {
+          setGlobalRevealed(st.reveal.globalRevealedPaperIds || []);
+          setSchoolRevealed(st.reveal.schoolRevealedPaperIds || []);
+          setBySchool(st.reveal.bySchool || []);
+          setSchools(st.reveal.schools || []);
+        }
+      }
       if (sub?.success) setSubmissions(sub.submissions || []);
       setError("");
     } catch {
@@ -99,6 +117,10 @@ export const Week24AdminPanel: React.FC<{ questions: Question[]; canReveal?: boo
       setBusy("");
     }
   };
+
+  const allSchools = [
+    ...new Set([...schools, ...bySchool.map((e) => e.school)]),
+  ].sort((a, b) => a.localeCompare(b, "vi"));
 
   const titleOf = (paperId: string) =>
     WEEK24_PAPERS.find((p) => p.id === paperId)?.title || paperId;
@@ -188,25 +210,109 @@ export const Week24AdminPanel: React.FC<{ questions: Question[]; canReveal?: boo
                   {stats.highestScore !== null && <> · Cao nhất {stats.highestScore.toFixed(2)}</>}
                 </p>
               </div>
-              {canReveal ? (
-              <button
-                type="button"
-                disabled={busy === `reveal-${def.id}`}
-                onClick={() =>
-                  callAction(`reveal-${def.id}`, {
-                    action: isRevealed ? "unreveal" : "reveal",
-                    paperId: def.id,
-                  })
-                }
-                className={`inline-flex items-center gap-1.5 rounded-neu-sm px-3 py-2 text-xs font-bold shadow-neu-flat-xs ${
-                  isRevealed
-                    ? "bg-emerald-600 text-white"
-                    : "bg-amber-500 text-white"
-                }`}
-              >
-                {isRevealed ? <EyeOff className="h-3.5 w-3.5" /> : <Eye className="h-3.5 w-3.5" />}
-                {isRevealed ? "Đã mở đáp án — bấm để khóa lại" : "Mở đáp án cho cả lớp"}
-              </button>
+              {mode === "admin" ? (
+                <div className="flex flex-col items-end gap-1.5">
+                  <button
+                    type="button"
+                    disabled={busy === `reveal-${def.id}`}
+                    onClick={() =>
+                      callAction(`reveal-${def.id}`, {
+                        action: globalRevealed.includes(def.id) ? "unreveal" : "reveal",
+                        paperId: def.id,
+                        scope: "global",
+                      })
+                    }
+                    className={`inline-flex items-center gap-1.5 rounded-neu-sm px-3 py-2 text-xs font-bold shadow-neu-flat-xs ${
+                      globalRevealed.includes(def.id)
+                        ? "bg-emerald-600 text-white"
+                        : "bg-amber-500 text-white"
+                    }`}
+                  >
+                    {globalRevealed.includes(def.id) ? (
+                      <EyeOff className="h-3.5 w-3.5" />
+                    ) : (
+                      <Eye className="h-3.5 w-3.5" />
+                    )}
+                    {globalRevealed.includes(def.id)
+                      ? "Đã mở toàn hệ thống — bấm để khóa"
+                      : "Mở đáp án toàn hệ thống"}
+                  </button>
+                  {allSchools.length > 0 && (
+                    <div className="flex flex-wrap justify-end gap-1">
+                      {allSchools.map((school) => {
+                        const openForSchool = (bySchool.find(
+                          (e) => e.school.toLowerCase() === school.toLowerCase()
+                        )?.paperIds || []).includes(def.id);
+                        return (
+                          <button
+                            key={school}
+                            type="button"
+                            disabled={busy === `reveal-${def.id}-${school}`}
+                            onClick={() =>
+                              callAction(`reveal-${def.id}-${school}`, {
+                                action: openForSchool ? "unreveal" : "reveal",
+                                paperId: def.id,
+                                scope: "school",
+                                school,
+                              })
+                            }
+                            className={`rounded-full px-2 py-1 text-[11px] font-bold ${
+                              openForSchool
+                                ? "bg-emerald-100 text-emerald-700"
+                                : "bg-white/70 text-slate-500"
+                            }`}
+                            title={
+                              openForSchool
+                                ? `Đã mở riêng cho ${school} — bấm để khóa`
+                                : `Mở riêng cho ${school}`
+                            }
+                          >
+                            {openForSchool ? "✓ " : ""}
+                            {school}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  )}
+                </div>
+              ) : mode === "teacher" ? (
+                <div className="flex flex-col items-end gap-1">
+                  {globalRevealed.includes(def.id) ? (
+                    <span className="text-xs font-bold text-emerald-700">
+                      Admin đã mở đáp án toàn hệ thống
+                    </span>
+                  ) : actorSchool ? (
+                    <button
+                      type="button"
+                      disabled={busy === `reveal-${def.id}`}
+                      onClick={() =>
+                        callAction(`reveal-${def.id}`, {
+                          action: schoolRevealed.includes(def.id) ? "unreveal" : "reveal",
+                          paperId: def.id,
+                          scope: "school",
+                        })
+                      }
+                      className={`inline-flex items-center gap-1.5 rounded-neu-sm px-3 py-2 text-xs font-bold shadow-neu-flat-xs ${
+                        schoolRevealed.includes(def.id)
+                          ? "bg-emerald-600 text-white"
+                          : "bg-amber-500 text-white"
+                      }`}
+                    >
+                      {schoolRevealed.includes(def.id) ? (
+                        <EyeOff className="h-3.5 w-3.5" />
+                      ) : (
+                        <Eye className="h-3.5 w-3.5" />
+                      )}
+                      {schoolRevealed.includes(def.id)
+                        ? `Đã mở cho ${actorSchool} — bấm để khóa`
+                        : `Mở đáp án cho ${actorSchool}`}
+                    </button>
+                  ) : (
+                    <span className="text-xs font-bold text-rose-600">
+                      Chưa được gán trường — chưa mở được đáp án
+                    </span>
+                  )}
+                </div>
               ) : (
                 <span className="text-xs font-bold text-slate-500">
                   {isRevealed ? "Đáp án đã mở" : "Đáp án đang khóa"}

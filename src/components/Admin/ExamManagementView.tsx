@@ -93,8 +93,11 @@ interface ExamManagementViewProps {
   questions: Question[];
   allClasses: string[];
   /** false với giáo viên: chỉ xem báo cáo/bài nộp HS trường mình + thi thử
-   * Tuần 24–25, không soạn đề/giám sát toàn hệ thống/mở đáp án. */
+   * Tuần 24–25, không soạn đề/giám sát toàn hệ thống. Giáo viên vẫn mở
+   * được đáp án thi thử riêng cho trường mình (12/12/2026). */
   canManageExams?: boolean;
+  isTeacher?: boolean;
+  actorSchool?: string;
 }
 
 export const ExamManagementView: React.FC<ExamManagementViewProps> = ({
@@ -102,6 +105,8 @@ export const ExamManagementView: React.FC<ExamManagementViewProps> = ({
   questions,
   allClasses: initialClasses,
   canManageExams = true,
+  isTeacher = false,
+  actorSchool = "",
 }) => {
   // 1. Quản lý 3 Trụ Cột Nghiệp Vụ Tinh Gọn + trụ Thi thử Tuần 24–25 (08/12/2026)
   const [activePillar, setActivePillar] = useState<"design" | "proctoring" | "analytics" | "week24">(canManageExams ? "design" : "week24");
@@ -2577,7 +2582,11 @@ export const ExamManagementView: React.FC<ExamManagementViewProps> = ({
       {/* TRỤ CỘT 4: THI THỬ TUẦN 24–25 (6 ĐỀ 2026) — 08/12/2026 */}
       {/* ===================================================================== */}
       {activePillar === "week24" && (
-        <Week24AdminPanel questions={questions} canReveal={canManageExams} />
+        <Week24AdminPanel
+          questions={questions}
+          revealMode={canManageExams ? "admin" : isTeacher ? "teacher" : "none"}
+          actorSchool={actorSchool}
+        />
       )}
 
       {/* 3. Modal rà soát & chỉnh sửa câu hỏi */}

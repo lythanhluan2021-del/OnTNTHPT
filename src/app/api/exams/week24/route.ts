@@ -2,8 +2,21 @@ import { NextRequest, NextResponse } from "next/server";
 import { StorageAdapter } from "@/lib/db/storageAdapter";
 import { requireAuth } from "@/lib/serverAuth";
 import { requireStaff } from "@/lib/staffAuth";
-import { canManageUser, isAdmin, isTeacher } from "@/lib/permissions";
+import {
+  canManageUser,
+  canRevealAnswersForSchool,
+  isAdmin,
+  isTeacher,
+  normalizeSchool,
+} from "@/lib/permissions";
 import { WEEK24_PAPERS, isWeek24PaperId } from "@/lib/week24Papers";
+import {
+  isPaperRevealedForSchoolOnly,
+  listSchoolReveals,
+  revealedPaperIdsForSchool,
+  setGlobalReveal,
+  setSchoolReveal,
+} from "@/lib/week24Reveal";
 import {
   buildWeek24Leaderboard,
   classAverageForPaper,
@@ -12,9 +25,14 @@ import {
 export const dynamic = "force-dynamic";
 
 /**
- * GET /api/exams/week24 — trạng thái thi thử Tuần 24–25 của HS đang đăng nhập.
+ * GET /api/exams/week24 — trạng thái thi thử Tuần 24–25 của người đăng nhập.
  * - ?view=status (mặc định): đề nào em đã làm (điểm cao nhất + giờ nộp),
- *   đề nào thầy đã mở đáp án, điểm trung bình lớp từng đề.
+ *   đề nào được xem đáp án, điểm trung bình lớp từng đề.
+ *   `revealedPaperIds` là danh sách HIỆU LỰC với chính người này:
+ *   mở toàn hệ thống ∪ mở riêng trường của người này (12/12/2026).
+ *   Nhân viên quản trị nhận thêm chi tiết theo phạm vi để hiện panel:
+ *   admin thấy toàn cục + mọi trường + danh sách trường; giáo viên thấy
+ *   toàn cục + trường mình. Học sinh không nhận chi tiết trường khác.
  * - ?view=leaderboard&paperId=...: bảng xếp hạng công khai của 1 đề
  *   (tên + điểm cao nhất mỗi HS + trung bình lớp). HS nào cũng xem được —
  *   chỉ trả tên/điểm, KHÔNG trả đáp án hay chi tiết bài làm.
@@ -48,7 +66,10 @@ export async function GET(req: NextRequest) {
       });
     }
 
-    // view=status: bài đã làm của chính HS này + đáp án đã mở + trung bình lớp.
+    // view=status: bài đã làm của chính người này + đáp án được xem + TB lớp.
+    // Trường lấy từ bản ghi DB hiện tại (không tin JWT/client tự khai).
+    const me = await StorageAdapter.getUserById(auth.user.id);
+    const mySchool = me?.school || "";
     const mine: Record<string, { score: number; submitTime: number; tabSwitchCount: number }> = {};
     for (const s of week24Subs) {
       if (s.studentId !== auth.user.id || !s.paperId) continue;
@@ -65,12 +86,39 @@ export async function GET(req: NextRequest) {
     for (const p of WEEK24_PAPERS) {
       classAverage[p.id] = classAverageForPaper(week24Subs, p.id);
     }
-    return NextResponse.json({
+
+    const payload: Record<string, unknown> = {
       success: true,
       attempted: mine,
-      revealedPaperIds: settings.revealedPaperIds,
+      revealedPaperIds: revealedPaperIdsForSchool(settings, mySchool),
       classAverage,
-    });
+    };
+
+    // Chi tiết phạm vi mở đáp án chỉ cho nhân viên quản trị (panel).
+    if (me && (isAdmin(me) || isTeacher(me))) {
+      payload.reveal = {
+        role: me.role,
+        school: mySchool,
+        globalRevealedPaperIds: settings.revealedPaperIds,
+        schoolRevealedPaperIds: WEEK24_PAPERS.filter((p) =>
+          isPaperRevealedForSchoolOnly(settings, p.id, mySchool)
+        ).map((p) => p.id),
+      };
+      if (isAdmin(me)) {
+        const users = await StorageAdapter.getUsers();
+        const schools = [
+          ...new Set(
+            users
+              .map((u) => (u.school || "").trim())
+              .filter((s) => s.length > 0)
+          ),
+        ].sort((a, b) => a.localeCompare(b, "vi"));
+        (payload.reveal as Record<string, unknown>).schools = schools;
+        (payload.reveal as Record<string, unknown>).bySchool = listSchoolReveals(settings);
+      }
+    }
+
+    return NextResponse.json(payload);
   } catch (error: any) {
     return NextResponse.json(
       { success: false, message: error.message || "Lỗi máy chủ nội bộ." },
@@ -81,9 +129,12 @@ export async function GET(req: NextRequest) {
 
 /**
  * POST /api/exams/week24 — thao tác quản trị.
- * - {action:"reveal", paperId} / {action:"unreveal", paperId}: mở/khóa đáp án
- *   1 đề TOÀN hệ thống — chỉ admin (giáo viên không mở đáp án toàn hệ thống;
- *   muốn mở riêng theo trường cần thầy quyết thêm, xem prosess.md).
+ * - {action:"reveal"|"unreveal", paperId, scope?, school?}: mở/khóa đáp án
+ *   1 đề (12/12/2026 mở được theo trường):
+ *   · scope "global" (mặc định, tương thích cũ): toàn hệ thống — chỉ admin.
+ *   · scope "school": riêng 1 trường — admin mọi trường (bắt buộc gửi
+ *     `school`), giáo viên chỉ trường của mình (server lấy trường từ DB,
+ *     client gửi trường khác sẽ bị chặn 403).
  * - {action:"reopen", paperId, studentId}: mở lại lượt làm cho 1 HS ở 1 đề
  *   (admin mọi HS; giáo viên chỉ HS trường mình)
  *   (xóa bài nộp cũ của HS đó ở đề đó).
@@ -95,28 +146,95 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ success: false, message: auth.message }, { status: auth.status });
     }
     const body = await req.json().catch(() => ({}));
-    const { action, paperId, studentId } = body as {
+    const { action, paperId, studentId, scope, school } = body as {
       action?: string;
       paperId?: string;
       studentId?: string;
+      scope?: string;
+      school?: string;
     };
     if (!paperId || !isWeek24PaperId(paperId)) {
       return NextResponse.json({ success: false, message: "paperId không phải đề Tuần 24–25." }, { status: 400 });
     }
     if (action === "reveal" || action === "unreveal") {
-      if (!isAdmin(auth.actor)) {
+      const open = action === "reveal";
+      const settings = await StorageAdapter.getWeek24Settings();
+
+      if (scope === "school") {
+        // Phạm vi trường: giáo viên bị khóa cứng vào trường của mình.
+        const requestedSchool = typeof school === "string" ? school.trim() : "";
+        if (isTeacher(auth.actor)) {
+          if (
+            requestedSchool &&
+            normalizeSchool(requestedSchool) !== normalizeSchool(auth.actor.school)
+          ) {
+            return NextResponse.json(
+              { success: false, message: "Giáo viên chỉ mở/khóa đáp án cho trường của mình." },
+              { status: 403 }
+            );
+          }
+          if (!canRevealAnswersForSchool(auth.actor, auth.actor.school)) {
+            return NextResponse.json(
+              {
+                success: false,
+                message:
+                  "Tài khoản giáo viên chưa được quản trị viên gán trường nên chưa mở được đáp án.",
+              },
+              { status: 403 }
+            );
+          }
+          const next = setSchoolReveal(settings, auth.actor.school || "", paperId, open);
+          await StorageAdapter.saveWeek24Settings(next);
+          return NextResponse.json({
+            success: true,
+            scope: "school",
+            school: auth.actor.school,
+            revealedPaperIds: revealedPaperIdsForSchool(next, auth.actor.school),
+            globalRevealedPaperIds: next.revealedPaperIds,
+            schoolRevealedPaperIds: WEEK24_PAPERS.filter((p) =>
+              isPaperRevealedForSchoolOnly(next, p.id, auth.actor.school)
+            ).map((p) => p.id),
+          });
+        }
+        // Admin mở riêng theo trường: bắt buộc nêu tên trường.
+        if (!requestedSchool) {
+          return NextResponse.json(
+            { success: false, message: "Mở đáp án theo trường phải chọn trường." },
+            { status: 400 }
+          );
+        }
+        const next = setSchoolReveal(settings, requestedSchool, paperId, open);
+        await StorageAdapter.saveWeek24Settings(next);
+        return NextResponse.json({
+          success: true,
+          scope: "school",
+          school: requestedSchool,
+          revealedPaperIds: revealedPaperIdsForSchool(next, requestedSchool),
+          globalRevealedPaperIds: next.revealedPaperIds,
+          bySchool: listSchoolReveals(next),
+        });
+      }
+
+      // Phạm vi toàn hệ thống (mặc định): chỉ admin.
+      if (!canRevealAnswersForSchool(auth.actor, null)) {
         return NextResponse.json(
-          { success: false, message: "Chỉ quản trị viên toàn quyền mới mở/khóa đáp án thi thử toàn hệ thống." },
+          {
+            success: false,
+            message:
+              "Chỉ quản trị viên toàn quyền mới mở/khóa đáp án toàn hệ thống. Giáo viên mở riêng cho trường mình.",
+          },
           { status: 403 }
         );
       }
-      const settings = await StorageAdapter.getWeek24Settings();
-      const set = new Set(settings.revealedPaperIds);
-      if (action === "reveal") set.add(paperId);
-      else set.delete(paperId);
-      const next = { revealedPaperIds: [...set] };
+      const next = setGlobalReveal(settings, paperId, open);
       await StorageAdapter.saveWeek24Settings(next);
-      return NextResponse.json({ success: true, ...next });
+      return NextResponse.json({
+        success: true,
+        scope: "global",
+        revealedPaperIds: next.revealedPaperIds,
+        globalRevealedPaperIds: next.revealedPaperIds,
+        bySchool: listSchoolReveals(next),
+      });
     }
     if (action === "reopen") {
       if (!studentId || typeof studentId !== "string") {
