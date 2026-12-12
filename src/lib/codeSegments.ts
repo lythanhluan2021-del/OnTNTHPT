@@ -421,14 +421,23 @@ function extractCrammedCode(text: string): ContentSegment[] | null {
 function extractInlineCssSql(text: string): ContentSegment[] | null {
   if (text.includes("\n")) return null;
   const ruleRe = /([.#]?[A-Za-z][\w\-.,\s#:\[\]="']*?)\{([^{}]*)\}/g;
-  const rules = [...text.matchAll(ruleRe)].filter((m) =>
-    new RegExp(`(?:${CSS_PROPERTIES})\\s*:`, "i").test(m[2])
+  const rules = [...text.matchAll(ruleRe)].filter(
+    (m) =>
+      new RegExp(`(?:${CSS_PROPERTIES})\\s*:`, "i").test(m[2]) ||
+      // Phương án CSS sai cú pháp có chủ đích (vd background_color) vẫn là
+      // code: toàn bộ nội dung là một rule thì nhận diện luôn.
+      (text.trim() === m[0].trim() && /[\w-]+\s*:/.test(m[2]))
   );
   const declCount = rules.reduce(
     (acc, m) => acc + m[2].split(";").filter((d) => d.includes(":")).length,
     0
   );
-  if (rules.length >= 1 && declCount >= 2) {
+  // Rule CSS là toàn bộ nội dung (phương án chỉ chứa code) cũng thành khối
+  // dù chỉ một khai báo — để 4 phương án định dạng đồng nhất, không phương
+  // án nào nổi bật hơn phương án khác (thầy chụp 12/12/2026).
+  const wholeTextIsRule =
+    rules.length === 1 && text.trim() === rules[0][0].trim();
+  if (rules.length >= 1 && (declCount >= 2 || wholeTextIsRule)) {
     const first = rules[0];
     const lastRule = rules[rules.length - 1];
     const start = first.index ?? 0;
