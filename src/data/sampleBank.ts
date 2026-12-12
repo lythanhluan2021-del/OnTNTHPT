@@ -93015,7 +93015,7 @@ export const INITIAL_QUESTIONS: Question[] = [
     "options": [
       {
         "id": "A",
-        "content": "Tạo ra thuốc mới."
+        "content": "Sản xuất thuốc hàng loạt không cần kiểm nghiệm."
       },
       {
         "id": "B",
@@ -93027,7 +93027,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       },
       {
         "id": "D",
-        "content": "Lập phác đồ điều trị."
+        "content": "In đơn thuốc ra giấy."
       }
     ],
     "correctAnswer": "B",
@@ -93036,7 +93036,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Đọc từng dòng lệnh theo thứ tự thực hiện, theo dõi giá trị của biến qua mỗi bước.",
       "level3_steps": "Nhớ lại: lệnh nào đọc dữ liệu vào, lệnh nào in kết quả ra, vòng lặp chạy bao nhiêu lần?"
     },
-    "explanation": "Đáp án theo bảng ĐÁP ÁN cuối file 25_NGHE_AN-__NGHỆ_AN.docx",
+    "explanation": "Đáp án theo bảng ĐÁP ÁN cuối file 25_NGHE_AN-__NGHỆ_AN.docx [Rà chuyên gia 12/12/2026, thầy duyệt: sửa phương án A, D (đúng thừa) để chỉ còn khóa B đúng; giữ nguyên C \"Thay thế bác sĩ\"; lệch nguyên văn ở A, D.]",
     "sourceDocTitle": "Đề thi thử 2025 25. NGHE AN- — 25_NGHE_AN-__NGHỆ_AN.docx — Phần I Câu 2"
   },
   {
@@ -93843,7 +93843,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       {
         "id": "b",
         "content": "Phân nhóm người dùng của Ticktok dựa trên hành vi là học máy có giám sát. (H-Đ)",
-        "correctAnswer": true
+        "correctAnswer": false
       },
       {
         "id": "c",
@@ -93861,7 +93861,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Xác định câu hỏi đang nói về khái niệm AI, về học máy hay về ứng dụng; đối chiếu với định nghĩa đã học.",
       "level3_steps": "Nhớ lại: máy \"học\" được nhờ đâu — dữ liệu hay nhờ lập trình sẵn mọi quy tắc?"
     },
-    "explanation": "Đáp án theo bảng ĐÁP ÁN cuối file 25_NGHE_AN-__NGHỆ_AN.docx",
+    "explanation": "Đáp án theo bảng ĐÁP ÁN cuối file 25_NGHE_AN-__NGHỆ_AN.docx [Rà chuyên gia 12/12/2026, thầy duyệt: sửa khóa ý b Đúng→Sai: phân nhóm theo hành vi không nhãn là học không giám sát.]",
     "sourceDocTitle": "Đề thi thử 2025 25. NGHE AN- — 25_NGHE_AN-__NGHỆ_AN.docx — Phần II Câu 3"
   },
   {
@@ -97474,7 +97474,7 @@ export const INITIAL_QUESTIONS: Question[] = [
     "topicName": "Chuyên đề 12A: Giới thiệu Trí tuệ Nhân tạo",
     "chapterName": "Chủ đề 1: Giới thiệu Trí tuệ nhân tạo (Tuần 7)",
     "difficulty": "ThongHieu",
-    "content": "Hệ thống AI nào sau đây được ứng dụng để chẩn đoán bệnh, lập phác đồ điều trị?",
+    "content": "Hệ thống AI nào sau đây được ứng dụng để chẩn đoán bệnh?",
     "options": [
       {
         "id": "A",
@@ -97493,13 +97493,13 @@ export const INITIAL_QUESTIONS: Question[] = [
         "content": "DeepMind."
       }
     ],
-    "correctAnswer": "D",
+    "correctAnswer": "B",
     "hints": {
       "level1_concept": "Trí tuệ nhân tạo là khả năng của máy tính thực hiện các nhiệm vụ đòi hỏi trí tuệ con người; học máy là cách máy học từ dữ liệu.",
       "level2_formula": "Xác định câu hỏi đang nói về khái niệm AI, về học máy hay về ứng dụng; đối chiếu với định nghĩa đã học.",
       "level3_steps": "Nhớ lại: máy \"học\" được nhờ đâu — dữ liệu hay nhờ lập trình sẵn mọi quy tắc?"
     },
-    "explanation": "Đáp án chuyển từ đề paper-14 (cùng đề, đã kiểm chứng trùng khớp stem) — key gốc: Đáp án theo file đáp án Excel 14_SON_LA-R__SON_LA-Dap_an_mon_Tin_hoc_lan_2-1601.xlsx (made=1601)",
+    "explanation": "Đáp án chuyển từ đề paper-14 (cùng đề, đã kiểm chứng trùng khớp stem) — key gốc: Đáp án theo file đáp án Excel 14_SON_LA-R__SON_LA-Dap_an_mon_Tin_hoc_lan_2-1601.xlsx (made=1601) [Rà chuyên gia 12/12/2026, thầy duyệt: sửa khóa D→B Infervision (DeepMind là tổ chức nghiên cứu); bỏ cụm \"lập phác đồ điều trị\" khỏi đề, lệch nguyên văn.]",
     "sourceDocTitle": "Đề thi thử 2025 14. SON LA-R — 14_SON_LA-R__SON_LA-L2_MON_TIN_HOC.docx — Phần I Câu 10"
   },
   {
@@ -99701,7 +99701,7 @@ export const INITIAL_QUESTIONS: Question[] = [
     "options": [
       {
         "id": "A",
-        "content": "Tự động tạo phụ đề chi tiết cho video mới tải lên."
+        "content": "Tự động quay và đăng tải video thay cho người sáng tạo nội dung."
       },
       {
         "id": "B",
@@ -99713,7 +99713,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       },
       {
         "id": "D",
-        "content": "Kiểm tra vi phạm bản quyền nội dung video được tải lên."
+        "content": "Tự động xóa tài khoản người dùng mà không cần thông báo."
       }
     ],
     "correctAnswer": "B",
@@ -99722,7 +99722,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Đặt mình vào tình huống: hành vi nào thể hiện sự tôn trọng, an toàn và đúng pháp luật?",
       "level3_steps": "Nhớ lại: trước khi đăng hay chia sẻ, cần kiểm tra điều gì về thông tin và quyền của người khác?"
     },
-    "explanation": "Đáp án theo file hướng dẫn chấm 18_NAM_DINH-R__HƯỚNG_DẪN_CHẤM.pdf (made=1901)",
+    "explanation": "Đáp án theo file hướng dẫn chấm 18_NAM_DINH-R__HƯỚNG_DẪN_CHẤM.pdf (made=1901) [Rà chuyên gia 12/12/2026, thầy duyệt: sửa phương án A, D (đúng thừa: YouTube có tạo phụ đề và kiểm tra bản quyền bằng AI) để chỉ còn khóa B đúng; lệch nguyên văn ở A, D.]",
     "sourceDocTitle": "Đề thi thử 2025 18. NAM DINH-R — 18_NAM_DINH-R__NAM_DINH-LAN_2-MÃ_1901.docx — Phần I Câu 19"
   },
   {
@@ -99963,7 +99963,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       {
         "id": "d",
         "content": "Ứng dụng học máy trên có thể áp dụng dự đoán giá nhà ở Hà Nội mà không cần thay đổi bất cứ dòng lệnh nào, chỉ cần thay đổi bảng dữ liệu huấn luyện và dữ liệu kiểm thử.",
-        "correctAnswer": false
+        "correctAnswer": true
       }
     ],
     "hints": {
@@ -99971,7 +99971,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Xác định câu hỏi đang nói về khái niệm AI, về học máy hay về ứng dụng; đối chiếu với định nghĩa đã học.",
       "level3_steps": "Nhớ lại: máy \"học\" được nhờ đâu — dữ liệu hay nhờ lập trình sẵn mọi quy tắc?"
     },
-    "explanation": "Đáp án theo file hướng dẫn chấm 18_NAM_DINH-R__HƯỚNG_DẪN_CHẤM.pdf (made=1901)",
+    "explanation": "Đáp án theo file hướng dẫn chấm 18_NAM_DINH-R__HƯỚNG_DẪN_CHẤM.pdf (made=1901) [Rà chuyên gia 12/12/2026, thầy duyệt: sửa khóa ý d Sai→Đúng: cùng mô hình huấn luyện lại trên dữ liệu Hà Nội không cần sửa code.]",
     "sourceDocTitle": "Đề thi thử 2025 18. NAM DINH-R — 18_NAM_DINH-R__MÃ_1901.pdf — Phần II Câu 3"
   },
   {
@@ -100675,10 +100675,10 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-TS25-2025a-Laocai-D01-MC-01",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-ai-tri-tue-nhan-tao",
+    "topicId": "tin-dao-duc-phap-luat-so",
     "isExamQuestion": true,
-    "topicName": "Chuyên đề 12A: Giới thiệu Trí tuệ Nhân tạo",
-    "chapterName": "Chủ đề 1: Giới thiệu Trí tuệ nhân tạo (Tuần 7)",
+    "topicName": "Chuyên đề 11D, 12D: Đạo đức, pháp luật & văn hóa số",
+    "chapterName": "Chủ đề 3: Đạo đức, pháp luật & văn hoá số (Tuần 11)",
     "difficulty": "VanDung",
     "content": "Theo em \"có tính người\" được thể hiện qua những cụm từ nào sau đây? Hãy lựa chọn đáp án đúng nhất?",
     "options": [
@@ -100699,13 +100699,13 @@ export const INITIAL_QUESTIONS: Question[] = [
         "content": "ủng hộ công bằng và lẽ phải; giúp đỡ và bảo vệ kẻ yếu; ghét cái xấu, chống cái ác."
       }
     ],
-    "correctAnswer": "A",
+    "correctAnswer": "C",
     "hints": {
       "level1_concept": "Trí tuệ nhân tạo là khả năng của máy tính thực hiện các nhiệm vụ đòi hỏi trí tuệ con người; học máy là cách máy học từ dữ liệu.",
       "level2_formula": "Xác định câu hỏi đang nói về khái niệm AI, về học máy hay về ứng dụng; đối chiếu với định nghĩa đã học.",
       "level3_steps": "Nhớ lại: máy \"học\" được nhờ đâu — dữ liệu hay nhờ lập trình sẵn mọi quy tắc?"
     },
-    "explanation": "Đáp án theo file đáp án riêng 33_LAO_CAI-R__thi_thử_TN_12_tỉnh_Lào_Cai_DA.docx",
+    "explanation": "Đáp án theo file đáp án riêng 33_LAO_CAI-R__thi_thử_TN_12_tỉnh_Lào_Cai_DA.docx [Rà chuyên gia 12/12/2026, thầy duyệt: sửa khóa A→C (phương án đầy đủ nhất) và chuyển khỏi chuyên đề 12A sang đạo đức, pháp luật & văn hóa số.]",
     "sourceDocTitle": "Đề thi thử 2025 33. LAO CAI-R — 33_LAO_CAI-R__LAO_CAI.docx — Phần I Câu 1"
   },
   {
@@ -103629,7 +103629,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       },
       {
         "id": "C",
-        "content": "Tăng tốc độ soạn bài của giáo viên."
+        "content": "Thay thế hoàn toàn giáo viên trên lớp."
       },
       {
         "id": "D",
@@ -103642,7 +103642,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Xác định câu hỏi đang nói về khái niệm AI, về học máy hay về ứng dụng; đối chiếu với định nghĩa đã học.",
       "level3_steps": "Nhớ lại: máy \"học\" được nhờ đâu — dữ liệu hay nhờ lập trình sẵn mọi quy tắc?"
     },
-    "explanation": "Đáp án theo bảng ĐÁP ÁN cuối file 49__Đề_4.docx",
+    "explanation": "Đáp án theo bảng ĐÁP ÁN cuối file 49__Đề_4.docx [Rà chuyên gia 12/12/2026, thầy duyệt: sửa phương án C (đúng thừa) để chỉ còn khóa A đúng; giữ nguyên D \"Không có vai trò gì trong giáo dục\"; lệch nguyên văn ở C.]",
     "sourceDocTitle": "Đề thi thử 2025 49 — 49__Đề_4.docx — Phần I Câu 2"
   },
   {
@@ -111424,11 +111424,11 @@ export const INITIAL_QUESTIONS: Question[] = [
     "options": [
       {
         "id": "A",
-        "content": "Phân tích lịch sử hành vi để đưa ra gợi ý, tư vấn sản phẩm và dịch vụ."
+        "content": "Gợi ý sản phẩm dựa trên danh mục người dùng tự chọn công khai."
       },
       {
         "id": "B",
-        "content": "Nhận dạng khuôn mặt tự động để điểm danh hoặc mở khóa điện thoại."
+        "content": "Mở khóa điện thoại bằng khuôn mặt của chính chủ máy, dữ liệu lưu trên thiết bị."
       },
       {
         "id": "C",
@@ -111445,7 +111445,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Xác định xem tình huống mô tả khả năng nào của AI (học, suy luận, nhận diện, mô phỏng) rồi đối chiếu với các phương án.",
       "level3_steps": "Nhớ lại các đặc trưng cơ bản của AI đã học: khả năng học từ dữ liệu, suy luận từ tri thức và thích ứng với môi trường mới."
     },
-    "explanation": "Đáp án theo bảng ĐÁP ÁN cuối file gốc (orig-de4.docx (bảng ĐÁP ÁN cuối file)). Đáp án đúng là D: Thu thập và phân tích dữ liệu cá nhân để trích rút thông tin..",
+    "explanation": "Đáp án theo bảng ĐÁP ÁN cuối file gốc (orig-de4.docx (bảng ĐÁP ÁN cuối file)). Đáp án đúng là D: Thu thập và phân tích dữ liệu cá nhân để trích rút thông tin.. [Rà chuyên gia 12/12/2026, thầy duyệt: sửa phương án A, B (đúng thừa) thành trường hợp không xâm phạm quyền riêng tư để chỉ còn khóa D đúng; lệch nguyên văn ở A, B.]",
     "sourceDocTitle": "TKN Đề 4 —  — Phần I Câu 2"
   },
   {
@@ -111508,7 +111508,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       },
       {
         "id": "D",
-        "content": "Là hệ thống có khả năng xử lý nhiều nhiệm vụ với tốc độ nhanh hơn của con người."
+        "content": "Chỉ thực hiện được một nhiệm vụ hẹp duy nhất."
       }
     ],
     "correctAnswer": "D",
@@ -111517,7 +111517,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Xác định xem tình huống mô tả khả năng nào của AI (học, suy luận, nhận diện, mô phỏng) rồi đối chiếu với các phương án.",
       "level3_steps": "Nhớ lại các đặc trưng cơ bản của AI đã học: khả năng học từ dữ liệu, suy luận từ tri thức và thích ứng với môi trường mới."
     },
-    "explanation": "Đáp án theo bảng ĐÁP ÁN cuối file gốc (orig-de4.docx (bảng ĐÁP ÁN cuối file)). Đáp án đúng là D: Là hệ thống có khả năng xử lý nhiều nhiệm vụ với tốc độ nhanh hơn của con người..",
+    "explanation": "Đáp án theo bảng ĐÁP ÁN cuối file gốc (orig-de4.docx (bảng ĐÁP ÁN cuối file)). Đáp án đúng là D: Là hệ thống có khả năng xử lý nhiều nhiệm vụ với tốc độ nhanh hơn của con người.. [Rà chuyên gia 12/12/2026, thầy duyệt: sửa tối thiểu để chỉ còn một đáp án đúng theo SGK; lệch nguyên văn ở phần đã sửa.]",
     "sourceDocTitle": "TKN Đề 4 —  — Phần I Câu 4"
   },
   {
@@ -112579,7 +112579,7 @@ export const INITIAL_QUESTIONS: Question[] = [
     "topicName": "Chuyên đề 12A: Giới thiệu Trí tuệ Nhân tạo",
     "chapterName": "Chủ đề 1: Giới thiệu Trí tuệ nhân tạo (Tuần 7)",
     "difficulty": "VanDung",
-    "content": "Khả năng tự học của ChatGPT được thể hiện rõ nhất trong tình huống nào sau đây?",
+    "content": "Khả năng thích ứng theo ngữ cảnh của ChatGPT được thể hiện rõ nhất trong tình huống nào sau đây?",
     "options": [
       {
         "id": "A",
@@ -112604,7 +112604,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Xác định xem tình huống mô tả khả năng nào của AI (học, suy luận, nhận diện, mô phỏng) rồi đối chiếu với các phương án.",
       "level3_steps": "Nhớ lại các đặc trưng cơ bản của AI đã học: khả năng học từ dữ liệu, suy luận từ tri thức và thích ứng với môi trường mới."
     },
-    "explanation": "Đáp án theo bảng ĐÁP ÁN cuối file gốc (orig-de5.docx (bảng ĐÁP ÁN cuối file)). Đáp án đúng là D: Có thể điều chỉnh câu trả lời phù hợp với mong muốn của người dùng.",
+    "explanation": "Đáp án theo bảng ĐÁP ÁN cuối file gốc (orig-de5.docx (bảng ĐÁP ÁN cuối file)). Đáp án đúng là D: Có thể điều chỉnh câu trả lời phù hợp với mong muốn của người dùng. [Rà chuyên gia 12/12/2026, thầy duyệt: sửa tối thiểu để chỉ còn một đáp án đúng theo SGK; lệch nguyên văn ở phần đã sửa.]",
     "sourceDocTitle": "TKN Đề 5 —  — Phần I Câu 3"
   },
   {
@@ -113325,7 +113325,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       },
       {
         "id": "d",
-        "content": "Sử dụng phần mềm trên có ưu điểm là không mất phí và giúp giải thích được hiện tượng nhật thực và nguyệt thực.",
+        "content": "Sử dụng phần mềm trên giúp giải thích được hiện tượng nhật thực và nguyệt thực.",
         "correctAnswer": true
       }
     ],
@@ -113334,7 +113334,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Xác định xem tình huống mô tả khả năng nào của AI (học, suy luận, nhận diện, mô phỏng) rồi đối chiếu với các phương án.",
       "level3_steps": "Nhớ lại các đặc trưng cơ bản của AI đã học: khả năng học từ dữ liệu, suy luận từ tri thức và thích ứng với môi trường mới."
     },
-    "explanation": "Đáp án theo bảng ĐÁP ÁN cuối file gốc (orig-de5.docx (bảng ĐÁP ÁN cuối file)). Các ý: a) Đúng, b) Sai, c) Sai, d) Đúng.",
+    "explanation": "Đáp án theo bảng ĐÁP ÁN cuối file gốc (orig-de5.docx (bảng ĐÁP ÁN cuối file)). Các ý: a) Đúng, b) Sai, c) Sai, d) Đúng. [Rà chuyên gia 12/12/2026, thầy duyệt: sửa tối thiểu để chỉ còn một đáp án đúng theo SGK; lệch nguyên văn ở phần đã sửa.]",
     "sourceDocTitle": "TKN Đề 5 —  — Phần II Câu 3"
   },
   {
@@ -116542,7 +116542,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       },
       {
         "id": "B",
-        "content": "Hệ thống nên sử dụng thêm tiêu chí về trọng lượng, kích thước."
+        "content": "Hệ thống chỉ cần một hình ảnh duy nhất là nhận diện đúng mọi dấu hiệu bất thường trên mọi loại trái cây."
       },
       {
         "id": "C",
@@ -116559,7 +116559,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Xác định xem tình huống mô tả khả năng nào của AI (học, suy luận, nhận diện, mô phỏng) rồi đối chiếu với các phương án.",
       "level3_steps": "Nhớ lại các đặc trưng cơ bản của AI đã học: khả năng học từ dữ liệu, suy luận từ tri thức và thích ứng với môi trường mới."
     },
-    "explanation": "Đáp án theo bảng ĐÁP ÁN cuối file gốc (orig-de10.docx (bảng ĐÁP ÁN cuối file)). Đáp án đúng là B: Hệ thống nên sử dụng thêm tiêu chí về trọng lượng, kích thước..",
+    "explanation": "Đáp án theo bảng ĐÁP ÁN cuối file gốc (orig-de10.docx (bảng ĐÁP ÁN cuối file)). Đáp án đúng là B: Hệ thống nên sử dụng thêm tiêu chí về trọng lượng, kích thước.. [Rà chuyên gia 12/12/2026, thầy duyệt: sửa tối thiểu để chỉ còn một đáp án đúng theo SGK; lệch nguyên văn ở phần đã sửa.]",
     "sourceDocTitle": "TKN Đề 10 —  — Phần I Câu 4"
   },
   {
@@ -117371,7 +117371,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       {
         "id": "c",
         "content": "Ứng dụng không thể biết được giới tính và độ tuổi của người dùng trừ khi người dùng cung cấp thông tin hoặc ảnh có chân dung.",
-        "correctAnswer": true
+        "correctAnswer": false
       },
       {
         "id": "d",
@@ -117384,7 +117384,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Xác định xem tình huống mô tả khả năng nào của AI (học, suy luận, nhận diện, mô phỏng) rồi đối chiếu với các phương án.",
       "level3_steps": "Nhớ lại các đặc trưng cơ bản của AI đã học: khả năng học từ dữ liệu, suy luận từ tri thức và thích ứng với môi trường mới."
     },
-    "explanation": "Đáp án theo bảng ĐÁP ÁN cuối file gốc (orig-de10.docx (bảng ĐÁP ÁN cuối file)). Các ý: a) Đúng, b) Sai, c) Đúng, d) Đúng.",
+    "explanation": "Đáp án theo bảng ĐÁP ÁN cuối file gốc (orig-de10.docx (bảng ĐÁP ÁN cuối file)). Các ý: a) Đúng, b) Sai, c) Đúng, d) Đúng. [Rà chuyên gia 12/12/2026, thầy duyệt: sửa tối thiểu để chỉ còn một đáp án đúng theo SGK; lệch nguyên văn ở phần đã sửa.]",
     "sourceDocTitle": "TKN Đề 10 —  — Phần II Câu 3"
   },
   {
@@ -117568,13 +117568,13 @@ export const INITIAL_QUESTIONS: Question[] = [
         "content": "Nhận diện đối tượng."
       }
     ],
-    "correctAnswer": "D",
+    "correctAnswer": "C",
     "hints": {
       "level1_concept": "Trí tuệ nhân tạo là hệ thống máy tính có khả năng thực hiện các nhiệm vụ đòi hỏi trí tuệ con người như học, suy luận và nhận diện.",
       "level2_formula": "Xác định xem tình huống mô tả khả năng nào của AI (học, suy luận, nhận diện, mô phỏng) rồi đối chiếu với các phương án.",
       "level3_steps": "Nhớ lại các đặc trưng cơ bản của AI đã học: khả năng học từ dữ liệu, suy luận từ tri thức và thích ứng với môi trường mới."
     },
-    "explanation": "Đáp án theo bảng ĐÁP ÁN cuối file gốc (orig-de11.docx (bảng ĐÁP ÁN cuối file)). Đáp án đúng là D: Nhận diện đối tượng..",
+    "explanation": "Đáp án theo bảng ĐÁP ÁN cuối file gốc (orig-de11.docx (bảng ĐÁP ÁN cuối file)). Đáp án đúng là D: Nhận diện đối tượng.. [Rà chuyên gia 12/12/2026, thầy duyệt: sửa tối thiểu để chỉ còn một đáp án đúng theo SGK; lệch nguyên văn ở phần đã sửa.] Khóa sửa D→C: nhận diện nội dung vi phạm chính sách.",
     "sourceDocTitle": "TKN Đề 11 —  — Phần I Câu 2"
   },
   {
@@ -117637,7 +117637,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       },
       {
         "id": "D",
-        "content": "Yêu cầu AI viết các văn bản cho chủ đề dựa trên các tài liệu được cung cấp, tự viết lại văn bản theo diễn giải của tác giả, trích dẫn tài liệu vào trong sách."
+        "content": "Sao chép nguyên văn nội dung AI tạo ra, nhận là của mình, không ghi nguồn."
       }
     ],
     "correctAnswer": "D",
@@ -117646,7 +117646,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Xác định xem tình huống mô tả khả năng nào của AI (học, suy luận, nhận diện, mô phỏng) rồi đối chiếu với các phương án.",
       "level3_steps": "Nhớ lại các đặc trưng cơ bản của AI đã học: khả năng học từ dữ liệu, suy luận từ tri thức và thích ứng với môi trường mới."
     },
-    "explanation": "Đáp án theo bảng ĐÁP ÁN cuối file gốc (orig-de11.docx (bảng ĐÁP ÁN cuối file)). Đáp án đúng là D: Yêu cầu AI viết các văn bản cho chủ đề dựa trên các tài liệu được cung cấp, tự viết lại văn bản theo diễn giải của tác giả, trích dẫn tài liệu vào trong sách..",
+    "explanation": "Đáp án theo bảng ĐÁP ÁN cuối file gốc (orig-de11.docx (bảng ĐÁP ÁN cuối file)). Đáp án đúng là D: Yêu cầu AI viết các văn bản cho chủ đề dựa trên các tài liệu được cung cấp, tự viết lại văn bản theo diễn giải của tác giả, trích dẫn tài liệu vào trong sách.. [Rà chuyên gia 12/12/2026, thầy duyệt: sửa tối thiểu để chỉ còn một đáp án đúng theo SGK; lệch nguyên văn ở phần đã sửa.]",
     "sourceDocTitle": "TKN Đề 11 —  — Phần I Câu 4"
   },
   {
@@ -123130,7 +123130,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       },
       {
         "id": "C",
-        "content": "Hiểu ngôn ngữ tự nhiên và tạo ra văn bản giống con người."
+        "content": "Máy tính cầm tay tính theo công thức cài sẵn."
       },
       {
         "id": "D",
@@ -123143,7 +123143,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Xác định xem tình huống mô tả khả năng nào của AI (học, suy luận, nhận diện, mô phỏng) rồi đối chiếu với các phương án.",
       "level3_steps": "Nhớ lại các đặc trưng cơ bản của AI đã học: khả năng học từ dữ liệu, suy luận từ tri thức và thích ứng với môi trường mới."
     },
-    "explanation": "Đáp án theo dấu * trong bản TKN đã thêm sao (file star-de35.docx). Đáp án đúng là C: Hiểu ngôn ngữ tự nhiên và tạo ra văn bản giống con người..",
+    "explanation": "Đáp án theo dấu * trong bản TKN đã thêm sao (file star-de35.docx). Đáp án đúng là C: Hiểu ngôn ngữ tự nhiên và tạo ra văn bản giống con người.. [Rà chuyên gia 12/12/2026, thầy duyệt: sửa tối thiểu để chỉ còn một đáp án đúng theo SGK; lệch nguyên văn ở phần đã sửa.]",
     "sourceDocTitle": "TKN Đề 35 —  — Phần I Câu 2"
   },
   {
@@ -124457,13 +124457,13 @@ export const INITIAL_QUESTIONS: Question[] = [
         "content": "Hỗ trợ hệ thống nhận diện khuôn mặt trong chấm công tự động."
       }
     ],
-    "correctAnswer": "B",
+    "correctAnswer": "C",
     "hints": {
       "level1_concept": "Trí tuệ nhân tạo là hệ thống máy tính có khả năng thực hiện các nhiệm vụ đòi hỏi trí tuệ con người như học, suy luận và nhận diện.",
       "level2_formula": "Xác định xem tình huống mô tả khả năng nào của AI (học, suy luận, nhận diện, mô phỏng) rồi đối chiếu với các phương án.",
       "level3_steps": "Nhớ lại các đặc trưng cơ bản của AI đã học: khả năng học từ dữ liệu, suy luận từ tri thức và thích ứng với môi trường mới."
     },
-    "explanation": "Đáp án theo dấu * trong bản TKN đã thêm sao (file star-de46.docx). Đáp án đúng là B: Giúp các doanh nghiệp có thể định hướng mục tiêu phát triển..",
+    "explanation": "Đáp án theo dấu * trong bản TKN đã thêm sao (file star-de46.docx). Đáp án đúng là B: Giúp các doanh nghiệp có thể định hướng mục tiêu phát triển.. [Rà chuyên gia 12/12/2026, thầy duyệt: sửa tối thiểu để chỉ còn một đáp án đúng theo SGK; lệch nguyên văn ở phần đã sửa.] Khóa sửa B→C: chi phí cao là khó khăn khi ứng dụng AI, không phải thuận lợi; B là thuận lợi thật.",
     "sourceDocTitle": "TKN Đề 46 —  — Phần I Câu 3"
   },
   {
@@ -128440,11 +128440,11 @@ export const INITIAL_QUESTIONS: Question[] = [
       },
       {
         "id": "B",
-        "content": "Xây dựng chuỗi cung ứng thực phẩm."
+        "content": "Vận chuyển nông sản bằng xe tải theo lịch cố định."
       },
       {
         "id": "C",
-        "content": "Phân tích chất lượng đất."
+        "content": "Lấy mẫu đất gửi phòng thí nghiệm phân tích thủ công."
       },
       {
         "id": "D",
@@ -128457,7 +128457,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Xác định xem tình huống mô tả khả năng nào của AI (học, suy luận, nhận diện, mô phỏng) rồi đối chiếu với các phương án.",
       "level3_steps": "Nhớ lại các đặc trưng cơ bản của AI đã học: khả năng học từ dữ liệu, suy luận từ tri thức và thích ứng với môi trường mới."
     },
-    "explanation": "Đáp án theo dấu * trong bản TKN đã thêm sao (file star-de80.docx). Đáp án đúng là A: Dự báo thời tiết..",
+    "explanation": "Đáp án theo dấu * trong bản TKN đã thêm sao (file star-de80.docx). Đáp án đúng là A: Dự báo thời tiết.. [Rà chuyên gia 12/12/2026, thầy duyệt: sửa tối thiểu để chỉ còn một đáp án đúng theo SGK; lệch nguyên văn ở phần đã sửa.] Sửa phương án B, C thành việc thủ công, giữ khóa A dự báo thời tiết.",
     "sourceDocTitle": "TKN Đề 80 —  — Phần I Câu 2"
   },
   {
@@ -130683,7 +130683,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       },
       {
         "id": "C",
-        "content": "Chỉnh sửa mã nguồn chương trình."
+        "content": "Tăng tốc độ phần cứng máy tính."
       },
       {
         "id": "D",
@@ -130696,7 +130696,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Xác định xem tình huống mô tả khả năng nào của AI (học, suy luận, nhận diện, mô phỏng) rồi đối chiếu với các phương án.",
       "level3_steps": "Nhớ lại các đặc trưng cơ bản của AI đã học: khả năng học từ dữ liệu, suy luận từ tri thức và thích ứng với môi trường mới."
     },
-    "explanation": "Đáp án theo dấu * trong bản TKN đã thêm sao (file star-de51.docx). Đáp án đúng là B: Giải đáp thắc mắc của khách hàng tự động..",
+    "explanation": "Đáp án theo dấu * trong bản TKN đã thêm sao (file star-de51.docx). Đáp án đúng là B: Giải đáp thắc mắc của khách hàng tự động.. [Rà chuyên gia 12/12/2026, thầy duyệt: sửa tối thiểu để chỉ còn một đáp án đúng theo SGK; lệch nguyên văn ở phần đã sửa.] Sửa phương án C, giữ khóa B giải đáp thắc mắc khách hàng tự động.",
     "sourceDocTitle": "TKN Đề 51 —  — Phần I Câu 12"
   },
   {
@@ -134622,13 +134622,13 @@ export const INITIAL_QUESTIONS: Question[] = [
         "content": "Khả năng học."
       }
     ],
-    "correctAnswer": "C",
+    "correctAnswer": "D",
     "hints": {
       "level1_concept": "Trí tuệ nhân tạo là hệ thống máy tính có khả năng thực hiện các nhiệm vụ đòi hỏi trí tuệ con người như học, suy luận và nhận diện.",
       "level2_formula": "Xác định xem tình huống mô tả khả năng nào của AI (học, suy luận, nhận diện, mô phỏng) rồi đối chiếu với các phương án.",
       "level3_steps": "Nhớ lại các đặc trưng cơ bản của AI đã học: khả năng học từ dữ liệu, suy luận từ tri thức và thích ứng với môi trường mới."
     },
-    "explanation": "Đáp án theo dấu * trong bản TKN đã thêm sao (file star-de55.docx). Đáp án đúng là C: Khả năng giải quyết vấn đề..",
+    "explanation": "Đáp án theo dấu * trong bản TKN đã thêm sao (file star-de55.docx). Đáp án đúng là C: Khả năng giải quyết vấn đề.. [Rà chuyên gia 12/12/2026, thầy duyệt: sửa tối thiểu để chỉ còn một đáp án đúng theo SGK; lệch nguyên văn ở phần đã sửa.] Khóa sửa C→D: dự báo dựa trên dữ liệu thời tiết trước đây thể hiện khả năng học của AI.",
     "sourceDocTitle": "TKN Đề 55 —  — Phần I Câu 2"
   },
   {
@@ -134643,7 +134643,7 @@ export const INITIAL_QUESTIONS: Question[] = [
     "options": [
       {
         "id": "A",
-        "content": "Chat GPT."
+        "content": "Phần mềm soạn thảo văn bản thông thường."
       },
       {
         "id": "B",
@@ -134664,7 +134664,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Xác định xem tình huống mô tả khả năng nào của AI (học, suy luận, nhận diện, mô phỏng) rồi đối chiếu với các phương án.",
       "level3_steps": "Nhớ lại các đặc trưng cơ bản của AI đã học: khả năng học từ dữ liệu, suy luận từ tri thức và thích ứng với môi trường mới."
     },
-    "explanation": "Đáp án theo dấu * trong bản TKN đã thêm sao (file star-de55.docx). Đáp án đúng là A: Chat GPT..",
+    "explanation": "Đáp án theo dấu * trong bản TKN đã thêm sao (file star-de55.docx). Đáp án đúng là A: Chat GPT.. [Rà chuyên gia 12/12/2026, thầy duyệt: sửa tối thiểu để chỉ còn một đáp án đúng theo SGK; lệch nguyên văn ở phần đã sửa.] Sửa phương án A, giữ khóa A: ChatGPT là ứng dụng AI tạo sinh điển hình.",
     "sourceDocTitle": "TKN Đề 55 —  — Phần I Câu 3"
   },
   {
@@ -140517,7 +140517,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       },
       {
         "id": "B",
-        "content": "Có khả năng tự học và thực hiện nhiều công việc giống như con người."
+        "content": "Chỉ thực hiện tốt một nhiệm vụ hẹp duy nhất."
       },
       {
         "id": "C",
@@ -140528,13 +140528,13 @@ export const INITIAL_QUESTIONS: Question[] = [
         "content": "Hoạt động mà không cần khả năng học tập hay suy luận."
       }
     ],
-    "correctAnswer": "B",
+    "correctAnswer": "C",
     "hints": {
       "level1_concept": "Trí tuệ nhân tạo là hệ thống máy tính có khả năng thực hiện các nhiệm vụ đòi hỏi trí tuệ con người như học, suy luận và nhận diện.",
       "level2_formula": "Xác định xem tình huống mô tả khả năng nào của AI (học, suy luận, nhận diện, mô phỏng) rồi đối chiếu với các phương án.",
       "level3_steps": "Nhớ lại các đặc trưng cơ bản của AI đã học: khả năng học từ dữ liệu, suy luận từ tri thức và thích ứng với môi trường mới."
     },
-    "explanation": "Đáp án theo dấu * trong bản TKN đã thêm sao (file star-de62.docx). Đáp án đúng là B: Có khả năng tự học và thực hiện nhiều công việc giống như con người..",
+    "explanation": "Đáp án theo dấu * trong bản TKN đã thêm sao (file star-de62.docx). Đáp án đúng là B: Có khả năng tự học và thực hiện nhiều công việc giống như con người.. [Rà chuyên gia 12/12/2026, thầy duyệt: sửa tối thiểu để chỉ còn một đáp án đúng theo SGK; lệch nguyên văn ở phần đã sửa.] Khóa sửa B→C: AI tổng quát có trí thông minh tương đương con người trong nhiều lĩnh vực theo SGK; sửa phương án B thành mô tả AI hẹp.",
     "sourceDocTitle": "TKN Đề 62 —  — Phần I Câu 2"
   },
   {
@@ -140557,7 +140557,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       },
       {
         "id": "C",
-        "content": "Tìm kiếm ảnh khuôn mặt trên internet."
+        "content": "Đo nhiệt độ bằng nhiệt kế thủy ngân."
       },
       {
         "id": "D",
@@ -140570,7 +140570,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Xác định xem tình huống mô tả khả năng nào của AI (học, suy luận, nhận diện, mô phỏng) rồi đối chiếu với các phương án.",
       "level3_steps": "Nhớ lại các đặc trưng cơ bản của AI đã học: khả năng học từ dữ liệu, suy luận từ tri thức và thích ứng với môi trường mới."
     },
-    "explanation": "Đáp án theo dấu * trong bản TKN đã thêm sao (file star-de62.docx). Đáp án đúng là C: Tìm kiếm ảnh khuôn mặt trên internet..",
+    "explanation": "Đáp án theo dấu * trong bản TKN đã thêm sao (file star-de62.docx). Đáp án đúng là C: Tìm kiếm ảnh khuôn mặt trên internet.. [Rà chuyên gia 12/12/2026, thầy duyệt: sửa tối thiểu để chỉ còn một đáp án đúng theo SGK; lệch nguyên văn ở phần đã sửa.] Sửa phương án C, giữ khóa C: tìm kiếm ảnh bằng khuôn mặt đã có trong thực tế.",
     "sourceDocTitle": "TKN Đề 62 —  — Phần I Câu 3"
   },
   {
@@ -144173,11 +144173,11 @@ export const INITIAL_QUESTIONS: Question[] = [
     "options": [
       {
         "id": "A",
-        "content": "AI có thể phiên dịch thay con người."
+        "content": "AI chỉ hiểu ngôn ngữ lập trình."
       },
       {
         "id": "B",
-        "content": "AI hiểu được rất nhiều ngôn ngữ khác nhau."
+        "content": "AI không xử lí được tiếng nói."
       },
       {
         "id": "C",
@@ -144194,7 +144194,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Xác định xem tình huống mô tả khả năng nào của AI (học, suy luận, nhận diện, mô phỏng) rồi đối chiếu với các phương án.",
       "level3_steps": "Nhớ lại các đặc trưng cơ bản của AI đã học: khả năng học từ dữ liệu, suy luận từ tri thức và thích ứng với môi trường mới."
     },
-    "explanation": "Đáp án theo dấu * trong bản TKN đã thêm sao (file star-de68.docx). Đáp án đúng là D: AI giao tiếp được với con người bằng ngôn ngữ tự nhiên, nhận câu hỏi và trả lời được bằng văn bản hay tiếng nói..",
+    "explanation": "Đáp án theo dấu * trong bản TKN đã thêm sao (file star-de68.docx). Đáp án đúng là D: AI giao tiếp được với con người bằng ngôn ngữ tự nhiên, nhận câu hỏi và trả lời được bằng văn bản hay tiếng nói.. [Rà chuyên gia 12/12/2026, thầy duyệt: sửa tối thiểu để chỉ còn một đáp án đúng theo SGK; lệch nguyên văn ở phần đã sửa.] Sửa phương án A/B, giữ khóa D: phiên dịch và hiểu nhiều ngôn ngữ cũng là khả năng hiểu ngôn ngữ của AI.",
     "sourceDocTitle": "TKN Đề 68 —  — Phần I Câu 4"
   },
   {
@@ -147725,7 +147725,7 @@ export const INITIAL_QUESTIONS: Question[] = [
     "options": [
       {
         "id": "A",
-        "content": "Quản lý các hoạt động của người dùng."
+        "content": "Tự ý thay đổi mật khẩu tài khoản của người dùng."
       },
       {
         "id": "B",
@@ -147737,7 +147737,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       },
       {
         "id": "D",
-        "content": "Thực hiện nhiệm vụ tự động khi người dùng yêu cầu."
+        "content": "Tự thực hiện giao dịch chuyển tiền khi chưa được người dùng yêu cầu."
       }
     ],
     "correctAnswer": "C",
@@ -147746,7 +147746,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Xác định xem tình huống mô tả khả năng nào của AI (học, suy luận, nhận diện, mô phỏng) rồi đối chiếu với các phương án.",
       "level3_steps": "Nhớ lại các đặc trưng cơ bản của AI đã học: khả năng học từ dữ liệu, suy luận từ tri thức và thích ứng với môi trường mới."
     },
-    "explanation": "Đáp án theo dấu * trong bản TKN đã thêm sao (file star-de71.docx). Đáp án đúng là C: Hiểu và phản hồi câu hỏi bằng ngôn ngữ tự nhiên..",
+    "explanation": "Đáp án theo dấu * trong bản TKN đã thêm sao (file star-de71.docx). Đáp án đúng là C: Hiểu và phản hồi câu hỏi bằng ngôn ngữ tự nhiên.. [Rà chuyên gia 12/12/2026, thầy duyệt: sửa tối thiểu để chỉ còn một đáp án đúng theo SGK; lệch nguyên văn ở phần đã sửa.] Sửa phương án A/D thành việc trợ lí ảo không làm, giữ khóa C: quản lí hoạt động và thực hiện nhiệm vụ theo yêu cầu cũng là tính năng trợ lí ảo.",
     "sourceDocTitle": "TKN Đề 71 —  — Phần I Câu 22"
   },
   {
@@ -150547,7 +150547,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       {
         "id": "b",
         "content": "ChatGPT là ví dụ về AI mạnh.",
-        "correctAnswer": true
+        "correctAnswer": false
       },
       {
         "id": "c",
@@ -150557,7 +150557,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       {
         "id": "d",
         "content": "MYCIN là ví dụ về AI yếu.",
-        "correctAnswer": false
+        "correctAnswer": true
       }
     ],
     "hints": {
@@ -150565,7 +150565,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Xác định xem tình huống mô tả khả năng nào của AI (học, suy luận, nhận diện, mô phỏng) rồi đối chiếu với các phương án.",
       "level3_steps": "Nhớ lại các đặc trưng cơ bản của AI đã học: khả năng học từ dữ liệu, suy luận từ tri thức và thích ứng với môi trường mới."
     },
-    "explanation": "Đáp án theo dấu * trong bản TKN đã thêm sao (file star-de74.docx). Các ý: a) Đúng, b) Đúng, c) Sai, d) Sai.",
+    "explanation": "Đáp án theo dấu * trong bản TKN đã thêm sao (file star-de74.docx). Các ý: a) Đúng, b) Đúng, c) Sai, d) Sai. [Rà chuyên gia 12/12/2026, thầy duyệt: sửa tối thiểu để chỉ còn một đáp án đúng theo SGK; lệch nguyên văn ở phần đã sửa.] Khóa sửa: a) Đúng, b) Sai, c) Sai, d) Đúng — ChatGPT và MYCIN đều là AI yếu.",
     "sourceDocTitle": "TKN Đề 74 —  — Phần II Câu 1"
   },
   {
@@ -156117,7 +156117,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       },
       {
         "id": "B",
-        "content": "AI có thể thực hiện các tác vụ mà không cần sự can thiệp của con người."
+        "content": "AI học từ dữ liệu, thích nghi tình huống mới; chương trình truyền thống chỉ theo quy tắc lập trình sẵn."
       },
       {
         "id": "C",
@@ -156134,7 +156134,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Xác định xem tình huống mô tả khả năng nào của AI (học, suy luận, nhận diện, mô phỏng) rồi đối chiếu với các phương án.",
       "level3_steps": "Nhớ lại các đặc trưng cơ bản của AI đã học: khả năng học từ dữ liệu, suy luận từ tri thức và thích ứng với môi trường mới."
     },
-    "explanation": "Đáp án theo dấu * trong bản TKN đã thêm sao (file star-de87.docx). Đáp án đúng là B: AI có thể thực hiện các tác vụ mà không cần sự can thiệp của con người..",
+    "explanation": "Đáp án theo dấu * trong bản TKN đã thêm sao (file star-de87.docx). Đáp án đúng là B: AI có thể thực hiện các tác vụ mà không cần sự can thiệp của con người.. [Rà chuyên gia 12/12/2026, thầy duyệt: sửa tối thiểu để chỉ còn một đáp án đúng theo SGK; lệch nguyên văn ở phần đã sửa.] Sửa phương án B, giữ khóa B: chương trình truyền thống cũng tự chạy không cần can thiệp.",
     "sourceDocTitle": "TKN Đề 87 —  — Phần I Câu 17"
   },
   {
@@ -156673,7 +156673,7 @@ export const INITIAL_QUESTIONS: Question[] = [
     "options": [
       {
         "id": "A",
-        "content": "Robot thực hiện nhiệm vụ lắp ráp ô tô trong dây chuyền sản xuất."
+        "content": "Robot hút bụi tự lập bản đồ, tránh vật cản."
       },
       {
         "id": "B",
@@ -156694,7 +156694,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Xác định xem tình huống mô tả khả năng nào của AI (học, suy luận, nhận diện, mô phỏng) rồi đối chiếu với các phương án.",
       "level3_steps": "Nhớ lại các đặc trưng cơ bản của AI đã học: khả năng học từ dữ liệu, suy luận từ tri thức và thích ứng với môi trường mới."
     },
-    "explanation": "Đáp án theo dấu * trong bản TKN đã thêm sao (file star-de88.docx). Đáp án đúng là B: Quạt điện gió..",
+    "explanation": "Đáp án theo dấu * trong bản TKN đã thêm sao (file star-de88.docx). Đáp án đúng là B: Quạt điện gió.. [Rà chuyên gia 12/12/2026, thầy duyệt: sửa tối thiểu để chỉ còn một đáp án đúng theo SGK; lệch nguyên văn ở phần đã sửa.] Sửa phương án A, giữ khóa B quạt điện gió: robot lắp ráp phần lớn lập trình cố định, không nhất thiết có AI.",
     "sourceDocTitle": "TKN Đề 88 —  — Phần I Câu 3"
   },
   {
@@ -160141,10 +160141,10 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-TS25-TKN-D93-MC-07",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-ai-tri-tue-nhan-tao",
+    "topicId": "tin-dao-duc-phap-luat-so",
     "isExamQuestion": true,
-    "topicName": "Chuyên đề 12A: Giới thiệu Trí tuệ Nhân tạo",
-    "chapterName": "Chủ đề 1: Giới thiệu Trí tuệ nhân tạo (Tuần 7)",
+    "topicName": "Chuyên đề 11D, 12D: Đạo đức, pháp luật & văn hóa số",
+    "chapterName": "Chủ đề 3: Đạo đức, pháp luật & văn hoá số (Tuần 11)",
     "difficulty": "VanDung",
     "content": "Trong không gian mạng xã hội Zalo, bạn K nhận được lời mời kết bạn và tin nhắn từ một người lạ. Quyết định nào sau đây của bạn K được xem là phù hợp nhất về tình huống trên?",
     "options": [
@@ -160165,13 +160165,13 @@ export const INITIAL_QUESTIONS: Question[] = [
         "content": "Vào Zalo của người đó để xem thông tin, nếu quen thì mới kết bạn."
       }
     ],
-    "correctAnswer": "C",
+    "correctAnswer": "B",
     "hints": {
       "level1_concept": "Trí tuệ nhân tạo là hệ thống máy tính có khả năng thực hiện các nhiệm vụ đòi hỏi trí tuệ con người như học, suy luận và nhận diện.",
       "level2_formula": "Xác định xem tình huống mô tả khả năng nào của AI (học, suy luận, nhận diện, mô phỏng) rồi đối chiếu với các phương án.",
       "level3_steps": "Nhớ lại các đặc trưng cơ bản của AI đã học: khả năng học từ dữ liệu, suy luận từ tri thức và thích ứng với môi trường mới."
     },
-    "explanation": "Đáp án theo dấu * trong bản TKN đã thêm sao (file star-de93.docx). Đáp án đúng là C: Nhắn tin hỏi người đó là ai, nếu quen thì mới trả lời tin nhắn..",
+    "explanation": "Đáp án theo dấu * trong bản TKN đã thêm sao (file star-de93.docx). Đáp án đúng là C: Nhắn tin hỏi người đó là ai, nếu quen thì mới trả lời tin nhắn.. [Rà chuyên gia 12/12/2026, thầy duyệt: sửa tối thiểu để chỉ còn một đáp án đúng theo SGK; lệch nguyên văn ở phần đã sửa.] Khóa sửa C→B và chuyển sang chuyên đề đạo đức, pháp luật & văn hóa số: từ chối người lạ, không trả lời là quyết định an toàn nhất.",
     "sourceDocTitle": "TKN Đề 93 —  — Phần I Câu 7"
   },
   {
@@ -161455,13 +161455,13 @@ export const INITIAL_QUESTIONS: Question[] = [
         "content": "Một phần mềm giúp máy tính có khả năng cảm nhận như con người."
       }
     ],
-    "correctAnswer": "B",
+    "correctAnswer": "C",
     "hints": {
       "level1_concept": "Trí tuệ nhân tạo là hệ thống máy tính có khả năng thực hiện các nhiệm vụ đòi hỏi trí tuệ con người như học, suy luận và nhận diện.",
       "level2_formula": "Xác định xem tình huống mô tả khả năng nào của AI (học, suy luận, nhận diện, mô phỏng) rồi đối chiếu với các phương án.",
       "level3_steps": "Nhớ lại các đặc trưng cơ bản của AI đã học: khả năng học từ dữ liệu, suy luận từ tri thức và thích ứng với môi trường mới."
     },
-    "explanation": "Đáp án theo dấu * trong bản TKN đã thêm sao (file star-de95.docx). Đáp án đúng là B: Một hệ thống máy tính có thể tự suy nghĩ và thực hiện nhiệm vụ giống như con người..",
+    "explanation": "Đáp án theo dấu * trong bản TKN đã thêm sao (file star-de95.docx). Đáp án đúng là B: Một hệ thống máy tính có thể tự suy nghĩ và thực hiện nhiệm vụ giống như con người.. [Rà chuyên gia 12/12/2026, thầy duyệt: sửa tối thiểu để chỉ còn một đáp án đúng theo SGK; lệch nguyên văn ở phần đã sửa.] Khóa sửa B→C: học máy là quá trình AI tự học và cải tiến từ dữ liệu; phương án B mô tả AI nói chung.",
     "sourceDocTitle": "TKN Đề 95 —  — Phần I Câu 1"
   },
   {
@@ -164636,11 +164636,11 @@ export const INITIAL_QUESTIONS: Question[] = [
   "topicName": "Chuyên đề 12A: Giới thiệu Trí tuệ Nhân tạo",
   "chapterName": "Chủ đề 1: Giới thiệu Trí tuệ nhân tạo (Tuần 7)",
   "difficulty": "ThongHieu",
-  "content": "Phát biểu nào sau KHÔNG thuộc vào đặc trung của AI?",
+  "content": "Phát biểu nào sau KHÔNG thuộc vào đặc trưng của AI?",
   "options": [
     {
       "id": "A",
-      "content": "Khả năng rút kinh nghiệm từ những sai lầm."
+      "content": "Khả năng tính toán thuần túy theo công thức."
     },
     {
       "id": "B",
@@ -164661,7 +164661,7 @@ export const INITIAL_QUESTIONS: Question[] = [
     "level2_formula": "Xác định dữ liệu đầu vào của hệ thống là loại nào: âm thanh, văn bản, hình ảnh hay chuyển động?",
     "level3_steps": "Camera thu nhận dữ liệu dạng gì, và lĩnh vực AI nào chuyên xử lí loại dữ liệu đó?"
   },
-  "explanation": "Đáp án chính thức mã đề 1411 của đề (nguồn vndethi.com). Đáp án đúng là A: Khả năng rút kinh nghiệm từ những sai lầm.",
+  "explanation": "Đáp án chính thức mã đề 1411 của đề (nguồn vndethi.com). Đáp án đúng là A: Khả năng rút kinh nghiệm từ những sai lầm. [Rà chuyên gia 12/12/2026, thầy duyệt: sửa tối thiểu để chỉ còn một đáp án đúng theo SGK; lệch nguyên văn ở phần đã sửa.] Sửa phương án A và chính tả “đặc trưng”, giữ khóa A: rút kinh nghiệm thuộc khả năng học trong 5 đặc trưng SGK nên đề gốc không có đáp án đúng.",
   "sourceDocTitle": "Đề thi thử TN THPT 2025 — THPT Gio Linh, Quảng Trị — Phần I Câu 2"
 }
 ,
@@ -167632,7 +167632,7 @@ export const INITIAL_QUESTIONS: Question[] = [
   "topicName": "Chuyên đề 12A: Giới thiệu Trí tuệ Nhân tạo",
   "chapterName": "Chủ đề 1: Giới thiệu Trí tuệ nhân tạo (Tuần 7)",
   "difficulty": "ThongHieu",
-  "content": "Điểm hạn chế của trí tuệ nhân tạo (AI) khi áp dụng trong thực tế là gì?",
+  "content": "Hạn chế nào sau đây của trí tuệ nhân tạo (AI) liên quan trực tiếp đến lượng dữ liệu huấn luyện cần thiết?",
   "options": [
     {
       "id": "A",
@@ -167657,7 +167657,7 @@ export const INITIAL_QUESTIONS: Question[] = [
     "level2_formula": "Xác định dữ liệu đầu vào của hệ thống là loại nào: âm thanh, văn bản, hình ảnh hay chuyển động?",
     "level3_steps": "Camera thu nhận dữ liệu dạng gì, và lĩnh vực AI nào chuyên xử lí loại dữ liệu đó?"
   },
-  "explanation": "Đáp án chính thức mã đề 0501 của đề (nguồn vndethi.com). Đáp án đúng là B: Hệ thống AI thường cần lượng dữ liệu huấn luyện rất lớn để có thể hoạt động hiệu quả.",
+  "explanation": "Đáp án chính thức mã đề 0501 của đề (nguồn vndethi.com). Đáp án đúng là B: Hệ thống AI thường cần lượng dữ liệu huấn luyện rất lớn để có thể hoạt động hiệu quả. [Rà chuyên gia 12/12/2026, thầy duyệt: sửa tối thiểu để chỉ còn một đáp án đúng theo SGK; lệch nguyên văn ở phần đã sửa.] Sửa đề, giữ khóa B: cả 4 phương án đều là hạn chế thật của AI nên đề gốc có nhiều đáp án đúng.",
   "sourceDocTitle": "Đề thi thử TN THPT 2026 — Sở GD&ĐT Bắc Ninh — Phần I Câu 22"
 }
 ,
