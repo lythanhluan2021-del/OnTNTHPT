@@ -170172,5 +170172,195 @@ export const INITIAL_QUESTIONS: Question[] = [
   },
   "explanation": "Đáp án chính thức mã đề 0501 của đề (nguồn vndethi.com). Các ý: a) Đúng, b) Đúng, c) Sai, d) Sai.",
   "sourceDocTitle": "Đề thi thử TN THPT 2026 — Sở GD&ĐT Lào Cai — Phần II Câu 6"
+},
+{
+  "id": "Q-TIN-TS25-B20-D02-MC-12",
+  "subjectId": "tin-hoc-12",
+  "topicId": "tin-chuyen-de-12f-web",
+  "isExamQuestion": true,
+  "topicName": "Chuyên đề 12F: Tạo trang web với HTML & CSS",
+  "chapterName": "Chủ đề 4: Tạo trang web với HTML & CSS (Tuần 12 – 20)",
+  "difficulty": "NhanBiet",
+  "content": "Thẻ nào sau đây dùng để định dạng chữ in nghiêng cho nội dung văn bản?",
+  "options": [
+    {
+      "id": "A",
+      "content": "<b> và <em>."
+    },
+    {
+      "id": "B",
+      "content": "<em> và <strong>."
+    },
+    {
+      "id": "C",
+      "content": "<em> và <u>."
+    },
+    {
+      "id": "D",
+      "content": "<u> và <b>."
+    }
+  ],
+  "correctAnswer": "C",
+  "hints": {
+    "level1_concept": "Thẻ <em> dùng để nhấn mạnh và hiển thị chữ in nghiêng; <b>/<strong> là in đậm, <u> là gạch chân.",
+    "level2_formula": "Tìm phương án có thẻ <em>.",
+    "level3_steps": "Thẻ nào trong các phương án tạo chữ in nghiêng?"
+  },
+  "explanation": "Đáp án chính thức: C. Lưu ý: phương án gốc chưa thật chuẩn vì <u> là gạch chân, chỉ <em> là in nghiêng — giữ khóa gốc, chờ thầy quyết.",
+  "sourceDocTitle": "Bộ 20 đề thi thử TN THPT 2025 — Đề 2 — Phần I Câu 12"
+},
+{
+  "id": "Q-TIN-TS25-B20-D10-MC-16",
+  "subjectId": "tin-hoc-12",
+  "topicId": "tin-lap-trinh-python",
+  "isExamQuestion": true,
+  "topicName": "Chuyên đề 10F: Luyện tập NNLT Python",
+  "chapterName": "Ôn tập lớp 10/11",
+  "difficulty": "VanDung",
+  "content": "Tên nào hợp lệ trong ngôn ngữ Python?",
+  "options": [
+    {
+      "id": "A",
+      "content": "Import"
+    },
+    {
+      "id": "B",
+      "content": "print"
+    },
+    {
+      "id": "C",
+      "content": "Lop10"
+    },
+    {
+      "id": "D",
+      "content": "True"
+    }
+  ],
+  "correctAnswer": "C",
+  "hints": {
+    "level1_concept": "Tên biến trong Python không được trùng từ khóa (True) và không nên trùng tên hàm có sẵn (print, import viết thường là từ khóa).",
+    "level2_formula": "Loại các tên là từ khóa hoặc hàm có sẵn của Python.",
+    "level3_steps": "Tên nào không phải từ khóa và không trùng hàm có sẵn?"
+  },
+  "explanation": "Đáp án chính thức: C.",
+  "sourceDocTitle": "Bộ 20 đề thi thử TN THPT 2025 — Đề 10 — Phần I Câu 16"
+},
+{
+  "id": "Q-TIN-TS25-B20-D20-TF-01",
+  "subjectId": "tin-hoc-12",
+  "topicId": "tin-lap-trinh-python",
+  "isExamQuestion": true,
+  "topicName": "Chuyên đề 10F: Luyện tập NNLT Python",
+  "chapterName": "Ôn tập lớp 10/11",
+  "difficulty": "ThongHieu",
+  "type": "true_false",
+  "content": "Về thuật toán và độ phức tạp thuật toán\nHãy xác định các nhận định sau là đúng hay sai:",
+  "options": [
+    {
+      "id": "A",
+      "content": "Ý a"
+    },
+    {
+      "id": "B",
+      "content": "Ý b"
+    },
+    {
+      "id": "C",
+      "content": "Ý c"
+    },
+    {
+      "id": "D",
+      "content": "Ý d"
+    }
+  ],
+  "correctAnswer": "A",
+  "tfItems": [
+    {
+      "id": "a",
+      "content": "Độ phức tạp thuật toán được đo lường bằng số lượng phép toán thực hiện khi kích thước đầu vào tăng lên.",
+      "correctAnswer": true
+    },
+    {
+      "id": "b",
+      "content": "Một thuật toán có độ phức tạp O(1) luôn nhanh hơn thuật toán có độ phức tạp O(log n).",
+      "correctAnswer": false
+    },
+    {
+      "id": "c",
+      "content": "Tìm kiếm nhị phân có độ phức tạp O(n).",
+      "correctAnswer": false
+    },
+    {
+      "id": "d",
+      "content": "Thuật toán sắp xếp nhanh (QuickSort) có thể có độ phức tạp O(n²) trong trường hợp xấu nhất.",
+      "correctAnswer": true
+    }
+  ],
+  "hints": {
+    "level1_concept": "Độ phức tạp mô tả tốc độ tăng số phép toán theo kích thước đầu vào; tìm kiếm nhị phân là O(log n), QuickSort xấu nhất O(n²).",
+    "level2_formula": "Xét từng ý theo định nghĩa độ phức tạp và độ phức tạp của tìm kiếm nhị phân, QuickSort.",
+    "level3_steps": "Ý nào nói đúng về O(1), O(log n) và trường hợp xấu nhất của QuickSort?"
+  },
+  "explanation": "Đáp án chính thức: a) Đúng, b) Sai, c) Sai, d) Đúng.",
+  "sourceDocTitle": "Bộ 20 đề thi thử TN THPT 2025 — Đề 20 — Phần II Câu 1"
+},
+{
+  "id": "Q-TIN-TS25-B20-D20-TF-02",
+  "subjectId": "tin-hoc-12",
+  "topicId": "tin-cd3-thiet-bi-mang",
+  "isExamQuestion": true,
+  "topicName": "Bài 3: Một số thiết bị Mạng thông dụng",
+  "chapterName": "Chủ đề 2: Mạng máy tính và Internet (Tuần 8 – 10)",
+  "difficulty": "ThongHieu",
+  "type": "true_false",
+  "content": "Nhận định về hệ điều hành\nHãy xác định các nhận định sau là đúng hay sai:",
+  "options": [
+    {
+      "id": "A",
+      "content": "Ý a"
+    },
+    {
+      "id": "B",
+      "content": "Ý b"
+    },
+    {
+      "id": "C",
+      "content": "Ý c"
+    },
+    {
+      "id": "D",
+      "content": "Ý d"
+    }
+  ],
+  "correctAnswer": "A",
+  "tfItems": [
+    {
+      "id": "a",
+      "content": "Hệ điều hành là phần mềm trung gian giữa phần cứng và người dùng.",
+      "correctAnswer": true
+    },
+    {
+      "id": "b",
+      "content": "Windows, Linux và macOS đều là hệ điều hành mã nguồn mở.",
+      "correctAnswer": false
+    },
+    {
+      "id": "c",
+      "content": "Hệ điều hành đơn nhiệm chỉ có thể chạy một chương trình tại một thời điểm.",
+      "correctAnswer": true
+    },
+    {
+      "id": "d",
+      "content": "Nhân (kernel) của hệ điều hành quản lý tài nguyên phần cứng và thực hiện giao tiếp giữa phần cứng và phần mềm.",
+      "correctAnswer": true
+    }
+  ],
+  "hints": {
+    "level1_concept": "Hệ điều hành là phần mềm trung gian quản lý phần cứng; Windows và macOS không phải mã nguồn mở.",
+    "level2_formula": "Xét từng ý: vai trò hệ điều hành, mã nguồn mở, đơn nhiệm và nhân hệ điều hành.",
+    "level3_steps": "Ý nào nói sai về Windows, Linux và macOS?"
+  },
+  "explanation": "Đáp án chính thức: a) Đúng, b) Sai, c) Đúng, d) Đúng.",
+  "sourceDocTitle": "Bộ 20 đề thi thử TN THPT 2025 — Đề 20 — Phần II Câu 2"
 }
 ];
