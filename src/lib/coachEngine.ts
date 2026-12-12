@@ -520,6 +520,10 @@ function paperKeyFromId(questionId: string): string | null {
   // Q-TIN-TS25-TKN-D51-MC-01 → TS25-TKN-D51
   const m5 = questionId.match(/^Q-TIN-TS25-TKN-(D\d+)-/);
   if (m5) return `TS25-TKN-${m5[1]}`;
+  // Tuần 24–25 (12/12/2026, thầy duyệt): đề vndethi.com bản THUD.
+  // Q-TIN-TS25-VND-DakLak2026-MC-01 → TS25-VND-DakLak2026
+  const m6 = questionId.match(/^Q-TIN-TS25-VND-([A-Za-z]+\d+)-/);
+  if (m6) return `TS25-VND-${m6[1]}`;
   return null;
 }
 

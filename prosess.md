@@ -1,5 +1,12 @@
 # Tiến trình dự án OnTNTHPT
 
+Cập nhật: 2026-12-12 — Thêm 4 đề vndethi.com vào thi thử Tuần 24–25 (CHƯA đẩy GitHub/deploy):
+- Thầy duyệt lấy 7 đề thi thử Tin học có đáp án từ vndethi.com trang 2. Rà trùng nội dung với ngân hàng (Jaccard stem+phương án ≥0,8): **Hà Tĩnh chuyên 2026 và Lào Cai 2026 trùng 17/30 câu** (đề ghép từ kho câu cũ; Hà Tĩnh còn MC23 phương án hình + MC5 khóa sai) → **không lấy**. **Bắc Ninh 2026**: TF Câu 1 ý d đề in thiếu biểu thức điều kiện → không vào thi thử, chỉ vào Thử sức 27 câu (24 MC + TF 2,5,6).
+- **4 đề vào Tuần 24–25** (bản THUD 24 MC + 4 TF chung/THUD, 2 TF KHMT giữ ngoài như TKN): Đắk Lắk chuyên Lương Văn Chánh 2026 mã 0501, Thái Nguyên lần 1 2026 mã 0501, Quảng Trị Gio Linh 2025 mã 1411, Quảng Nam liên trường lần 2 2025 mã 0901. Tổng Tuần 24–25: 14 đề, 392 câu. Câu trùng lẻ trong đề: Đắk Lắk 5, Quảng Nam 6, Quảng Trị 1, Thái Nguyên 0, Bắc Ninh 1 — giữ nguyên đề, đã báo thầy.
+- Mã câu `Q-TIN-TS25-VND-<Đề>-MC/TF-NN`, paperKey `TS25-VND-<Đề>` (thêm mẫu m6 trong coachEngine.paperKeyFromId), khai báo WEEK24_PAPERS + weeklyPlan paperIds, STRUCTURE_VERSION `2026_GD2_VND_20261212`. Ngân hàng 4.105 → 4.244 câu (+139), 0 trùng mã, tsc 0 lỗi. Câu hai ngôn ngữ (6 câu) kiểm chứng splitCodeSegments đủ 2 khối python+cpp, nhãn "Đoạn chương trình viết bằng ngôn ngữ..." để hiện 2 tab.
+- File gốc 5 đề đã lấy lưu Drive thư mục kho đề `vndethi-2026-12-12` ID `1rSq3iURPtYYGLt94_XKyw3hEBvqXDpXG`. File bốc tách JSON: `~/workspace/thu-suc/work/vndethi/extract/` (gồm cả Hà Tĩnh/Lào Cai/Bắc Ninh TF KHMT giữ ngoài).
+- Lưu ý giữ nguyên văn lỗi đề gốc: Quảng Nam MC22 stem/khóa lệch nhau, Quảng Trị MC23 hai phương án cùng đúng, Đắk Lắk MC20 `70 px`. Chưa kiểm chứng trên web sống (chờ đẩy sampleBank.ts qua GitHub web UI + deploy).
+
 Cập nhật: 2026-11-30 — Sửa lỗi hiển thị lời giải sau khi đảo đáp án (CHƯA commit/push):
 - **Nguyên nhân:** `shuffleQuestionOptions` đảo phương án và cập nhật `correctAnswer`, nhưng để nguyên `explanation` ghi cứng chữ cái gốc ("Đáp án đúng là B", "Ý a) : Đúng"). Chấm điểm đúng 32/32 câu thử trên web, nhưng học sinh đọc phân tích thấy chữ cái khác nên tưởng mình sai. Gặp ở 13/18 câu TN có phân tích và 9/10 câu Đ/S đã rà trên web.
 - **Cách sửa:** thêm `remapExplanationAnswerLabels` trong `src/lib/questionShuffler.ts`, đổi nhãn trong lời giải theo bản đồ nhãn mới (TN chỉ đổi chữ cái bằng đáp án đúng gốc; Đ/S đổi từng "Ý a)" theo vị trí mới của chính ý đó). Áp dụng cho cả `shuffleQuestionOptions` (luyện tập + đề mẫu) và `generateExamVariants` trong `src/lib/examVariantShuffler.ts` (mã đề 102–104).

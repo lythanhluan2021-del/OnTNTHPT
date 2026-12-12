@@ -1,5 +1,7 @@
 /**
- * Đăng ký đề thi thử Tuần 24–25 — 2 đề chính thức 2026 + 8 đề TKN 2025 bản THUD.
+ * Đăng ký đề thi thử Tuần 24–25 — 2 đề chính thức 2026 + 8 đề TKN 2025 bản THUD
+ * + 4 đề vndethi.com (thầy duyệt 12/12/2026: Đắk Lắk, Thái Nguyên lần 1,
+ * Quảng Trị Gio Linh, Quảng Nam liên trường; bản THUD 24 MC + 4 TF).
  *
  * Thầy quyết 08/12 (sau khi xem ảnh màn hình): thi thử phải giống thật —
  * chỉ dùng đề đủ câu và đáp án đảm bảo chính xác. 4 đề tỉnh 2026 (Đà Nẵng
@@ -107,6 +109,38 @@ export const WEEK24_PAPERS: Week24PaperDef[] = [
     id: "TS25-TKN-D91",
     title: "Đề chính thức TN THPT 2025 Đợt 1 — Chuyên Lê Quý Đôn, Bình Định",
     source: "THPT Chuyên Lê Quý Đôn · 2025 · bản THUD",
+    expectedMc: 24,
+    expectedTf: 4,
+    expectedTotal: 28,
+  },
+  {
+    id: "TS25-VND-DakLak2026",
+    title: "Đề thi thử TN THPT 2026 — Chuyên Lương Văn Chánh, Đắk Lắk",
+    source: "THPT Chuyên Lương Văn Chánh · mã 0501 · nguồn vndethi.com",
+    expectedMc: 24,
+    expectedTf: 4,
+    expectedTotal: 28,
+  },
+  {
+    id: "TS25-VND-ThaiNguyen2026",
+    title: "Đề thi thử TN THPT 2026 lần 1 — Sở GD&ĐT Thái Nguyên",
+    source: "Sở GD&ĐT Thái Nguyên · mã 0501 · nguồn vndethi.com",
+    expectedMc: 24,
+    expectedTf: 4,
+    expectedTotal: 28,
+  },
+  {
+    id: "TS25-VND-QuangTri2025",
+    title: "Đề thi thử TN THPT 2025 — THPT Gio Linh, Quảng Trị",
+    source: "THPT Gio Linh · mã 1411 · nguồn vndethi.com",
+    expectedMc: 24,
+    expectedTf: 4,
+    expectedTotal: 28,
+  },
+  {
+    id: "TS25-VND-QuangNam2025",
+    title: "Đề thi thử TN THPT 2025 lần 2 — Liên trường THPT Quảng Nam",
+    source: "Liên trường THPT Quảng Nam · mã 0901 · nguồn vndethi.com",
     expectedMc: 24,
     expectedTf: 4,
     expectedTotal: 28,
