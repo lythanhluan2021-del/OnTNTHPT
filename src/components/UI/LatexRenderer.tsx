@@ -57,7 +57,15 @@ type GroupedItem =
   | { kind: "dual"; blocks: { language: "python" | "cpp"; code: string }[] };
 
 const LANG_LABEL_TEXT =
-  /^\s*(đoạn chương trình|chương trình|mã|viết bằng|ngôn ngữ|python|c\+\+|nnlt|nn\b|#|\/\/|:|\s)+$/i;
+  /^\s*(đoạn chương trình|chương trình|mã|viết bằng|ngôn ngữ|lập trình|tương đương|hàm|python|c\+\+|nnlt|nn\b|#|\/\/|:|\s)+$/i;
+
+function isLangLabel(text: string): boolean {
+  const t = text.trim();
+  if (t.length > 90 || t.includes("?")) return false;
+  if (LANG_LABEL_TEXT.test(t)) return true;
+  // Nhãn dài hơn: chứa Python/C++, kết thúc bằng dấu hai chấm, không phải câu hỏi.
+  return /(python|c\+\+)/i.test(t) && /:\s*$/.test(t);
+}
 
 function groupDualCode(segments: Seg[]): GroupedItem[] {
   const items: GroupedItem[] = [];
@@ -84,7 +92,7 @@ function groupDualCode(segments: Seg[]): GroupedItem[] {
         if (
           next.type === "text" &&
           next.text.trim().length <= 80 &&
-          LANG_LABEL_TEXT.test(next.text.trim())
+          isLangLabel(next.text)
         ) {
           j++;
           continue;
@@ -98,7 +106,7 @@ function groupDualCode(segments: Seg[]): GroupedItem[] {
           prev?.kind === "single" &&
           prev.seg.type === "text" &&
           prev.seg.text.trim().length <= 80 &&
-          LANG_LABEL_TEXT.test(prev.seg.text.trim())
+          isLangLabel(prev.seg.text)
         ) {
           items.pop();
         }
