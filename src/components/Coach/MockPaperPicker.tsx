@@ -22,7 +22,9 @@ export const MockPaperPicker: React.FC<{
   onReviewPaper?: (paper: CoachPaper) => void;
   /** Đề nào đã có bài làm để xem lại (theo paperId). */
   reviewablePaperIds?: Set<string>;
-}> = ({ papers, suggestedPaperId, onPick, onBack, statusByPaper, noteByPaper, onReviewPaper, reviewablePaperIds }) => {
+  /** Đề đã làm: thi lại để luyện, không tính điểm chính thức (12/12/2026). */
+  onPracticeRetake?: (paper: CoachPaper) => void;
+}> = ({ papers, suggestedPaperId, onPick, onBack, statusByPaper, noteByPaper, onReviewPaper, reviewablePaperIds, onPracticeRetake }) => {
   return (
     <section className="space-y-3">
       <div className="flex items-center gap-2">
@@ -98,16 +100,34 @@ export const MockPaperPicker: React.FC<{
                 <p className="mt-1 text-[11px] text-amber-700 dark:text-amber-300">{note}</p>
               )}
               {attempted ? (
-                <button
-                  type="button"
-                  disabled={!onReviewPaper || !reviewablePaperIds?.has(paper.id)}
-                  onClick={() => onReviewPaper?.(paper)}
-                  className="mt-3 w-full rounded-xl bg-blue-600 py-2.5 text-xs font-bold text-white shadow-sm transition hover:bg-blue-700 active:scale-[0.99] disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-500 dark:disabled:bg-white/10 dark:disabled:text-slate-400"
-                >
-                  {reviewablePaperIds?.has(paper.id)
-                    ? `Xem lại bài làm${typeof status?.score === "number" ? ` — ${status.score.toFixed(2)}đ` : ""}`
-                    : "Đã làm đề này — đang tải bài làm…"}
-                </button>
+                <>
+                  <div className="mt-3 flex gap-2">
+                    <button
+                      type="button"
+                      disabled={!onReviewPaper || !reviewablePaperIds?.has(paper.id)}
+                      onClick={() => onReviewPaper?.(paper)}
+                      className="flex-1 rounded-xl bg-blue-600 py-2.5 text-xs font-bold text-white shadow-sm transition hover:bg-blue-700 active:scale-[0.99] disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-500 dark:disabled:bg-white/10 dark:disabled:text-slate-400"
+                    >
+                      {reviewablePaperIds?.has(paper.id)
+                        ? `Xem lại bài làm${typeof status?.score === "number" ? ` — ${status.score.toFixed(2)}đ` : ""}`
+                        : "Đang tải bài làm…"}
+                    </button>
+                    {onPracticeRetake && (
+                      <button
+                        type="button"
+                        onClick={() => onPracticeRetake(paper)}
+                        className="flex-1 rounded-xl border-2 border-violet-500 bg-white/70 py-2.5 text-xs font-bold text-violet-700 shadow-sm transition hover:bg-violet-50 active:scale-[0.99] dark:bg-white/5 dark:text-violet-300 dark:hover:bg-violet-950/40"
+                      >
+                        Thi lại để luyện
+                      </button>
+                    )}
+                  </div>
+                  {onPracticeRetake && (
+                    <p className="mt-1.5 text-[11px] text-slate-500 dark:text-slate-400">
+                      Thi lại chỉ để luyện — điểm chính thức giữ nguyên lần đầu.
+                    </p>
+                  )}
+                </>
               ) : (
                 <button
                   type="button"

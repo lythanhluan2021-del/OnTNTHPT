@@ -30,6 +30,8 @@ export const Week24TopicView: React.FC<{
   history: ExamResult[];
   onPickPaper: (paper: CoachPaper) => void;
   onReviewResult: (result: ExamResult) => void;
+  /** Thi lại để luyện đề đã làm — không tính điểm chính thức. */
+  onPracticeRetakePaper: (paper: CoachPaper) => void;
 }> = ({
   papers,
   statusByPaper,
@@ -38,6 +40,7 @@ export const Week24TopicView: React.FC<{
   history,
   onPickPaper,
   onReviewResult,
+  onPracticeRetakePaper,
 }) => {
   const [showHow, setShowHow] = useState(false);
   const [showBoard, setShowBoard] = useState(false);
@@ -49,6 +52,7 @@ export const Week24TopicView: React.FC<{
     }
   }
   const doneCount = papers.filter((p) => statusByPaper[p.id]?.attempted).length;
+  const officialHistory = history.filter((r) => r.isPracticeRetake !== true);
 
   return (
     <div className="space-y-3 pb-40">
@@ -57,7 +61,7 @@ export const Week24TopicView: React.FC<{
           Thi thử Tuần 24–25 · {WEEK24_PAPERS.length} đề
         </h3>
         <p className="mt-1 text-xs text-slate-600 dark:text-slate-300">
-          Mỗi đề 50 phút, làm 1 lần duy nhất. Đã xong {doneCount}/{WEEK24_PAPERS.length} đề.
+          Mỗi đề 50 phút, điểm chính thức tính lần đầu. Đã xong {doneCount}/{WEEK24_PAPERS.length} đề.
         </p>
         <button
           type="button"
@@ -72,6 +76,7 @@ export const Week24TopicView: React.FC<{
             <li>Câu trắc nghiệm và Đúng/Sai đều trộn thứ tự — mỗi bạn một đề khác nhau.</li>
             <li>Nộp xong xem điểm ngay. Đáp án mở sau khi cả lớp thi xong.</li>
             <li>Rời màn hình quá 3 lần sẽ tự nộp bài. Hết 50 phút tự nộp bài.</li>
+            <li>Đề đã làm được thi lại để luyện — điểm chính thức giữ nguyên lần đầu.</li>
           </ul>
         )}
       </div>
@@ -83,11 +88,12 @@ export const Week24TopicView: React.FC<{
         onBack={() => {}}
         statusByPaper={statusByPaper}
         noteByPaper={noteByPaper}
-        reviewablePaperIds={new Set(history.map((r) => r.paperId).filter(Boolean) as string[])}
+        reviewablePaperIds={new Set(officialHistory.map((r) => r.paperId).filter(Boolean) as string[])}
+        onPracticeRetake={onPracticeRetakePaper}
         onReviewPaper={(paper) => {
-          const mine = history
+          const mine = officialHistory
             .filter((r) => r.paperId === paper.id)
-            .sort((a, b) => b.totalScore - a.totalScore || b.endTime - a.endTime);
+            .sort((a, b) => a.endTime - b.endTime);
           if (mine[0]) onReviewResult(mine[0]);
         }}
       />
@@ -97,13 +103,13 @@ export const Week24TopicView: React.FC<{
           <h4 className="text-sm font-extrabold text-slate-800 dark:text-slate-100">
             Bài làm của em — xem lại kết quả
           </h4>
-          {history.length === 0 ? (
+          {officialHistory.length === 0 ? (
             <p className="mt-2 text-xs text-slate-500">
               Em chưa nộp đề nào. Nộp xong, bài làm hiện ở đây để xem lại điểm và từng câu.
             </p>
           ) : (
           <ul className="mt-2 space-y-2">
-            {history.map((r) => {
+            {officialHistory.map((r) => {
               const def = WEEK24_PAPERS.find((p) => p.id === r.paperId);
               const revealed = r.paperId ? revealedByPaper[r.paperId] === true : true;
               return (

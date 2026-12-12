@@ -122,6 +122,9 @@ export interface ExamSubmission {
    * thử (MC 0.25/câu...), "strict" = thi nghiêm ngặt (MC tỉ lệ ×6.0/×4.5,
    * SA tỉ lệ ×1.5). Thiếu thì mặc định "mock" (tương thích client cũ). */
   examKind?: "mock" | "strict";
+  /** Client khai thi lại để luyện (Tuần 24–25). Máy chủ tự quyết định lại
+   * theo kho bài nộp và KHÔNG lưu bài luyện lại vào kho chính thức. */
+  isPracticeRetake?: boolean;
   variantCode?: string; // Mã đề thí sinh làm (101, 102...)
   candidateNumber?: string; // Số báo danh (SBD)
   studentId: string;

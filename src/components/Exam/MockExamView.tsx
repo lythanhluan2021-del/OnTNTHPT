@@ -326,7 +326,11 @@ export const MockExamView: React.FC<MockExamViewProps> = ({
     );
     clearExamStorage();
     soundManager.playSuccess();
-    onFinishExam({ ...result, autoSubmittedReason: autoSubmitReasonRef.current });
+    onFinishExam({
+      ...result,
+      isPracticeRetake: exam.isPracticeRetake === true ? true : undefined,
+      autoSubmittedReason: autoSubmitReasonRef.current,
+    });
   };
 
   const handleAutoSubmit = () => {
@@ -647,6 +651,13 @@ export const MockExamView: React.FC<MockExamViewProps> = ({
 
       {/* 5. Khung nội dung chính */}
       <main className="flex-1 max-w-3xl w-full mx-auto p-3 sm:p-4 space-y-4">
+        {/* Thi lại để luyện: nhãn rõ trong phòng thi + khi xem lại kết quả luyện. */}
+        {(exam.isPracticeRetake === true ||
+          initialReviewResult?.isPracticeRetake === true) && (
+          <div className="p-3 rounded-neu-sm bg-violet-50 dark:bg-violet-950/40 border border-violet-300 dark:border-violet-800 text-xs font-bold text-violet-800 dark:text-violet-200 leading-relaxed">
+            Luyện lại — không tính điểm chính thức. Điểm chính thức giữ nguyên lần đầu.
+          </div>
+        )}
         {/* Chưa mở đáp án: chỉ xem đúng/sai từng câu + điểm, đáp án mở sau khi cả lớp thi xong. */}
         {isReviewMode && !answersRevealed && (
           <div className="p-3 rounded-neu-sm bg-amber-50 dark:bg-amber-950/40 border border-amber-300 dark:border-amber-800 text-xs text-amber-800 dark:text-amber-200 leading-relaxed">

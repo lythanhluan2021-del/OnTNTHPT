@@ -1198,7 +1198,7 @@ export function buildWeek24Exam(
   questions: Question[],
   paper: CoachPaper,
   subjectName: string,
-  opts?: { shuffle?: boolean }
+  opts?: { shuffle?: boolean; practiceRetake?: boolean }
 ): MockExam | null {
   const shuffle = opts?.shuffle !== false;
   const excluded = new Set(week24PaperDef(paper.id)?.excludeQuestionIds || []);
@@ -1235,6 +1235,7 @@ export function buildWeek24Exam(
   return {
     id: `coach-paper-${paper.id}-${Date.now()}`,
     paperId: paper.id,
+    isPracticeRetake: opts?.practiceRetake === true ? true : undefined,
     title: `${paper.title} — Thi thử Tuần 24–25`,
     subjectId: list[0]?.subjectId || "tin-hoc-12",
     durationMinutes: paper.durationMinutes,

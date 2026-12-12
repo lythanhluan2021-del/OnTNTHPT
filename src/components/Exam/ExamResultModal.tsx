@@ -2,6 +2,7 @@
 
 import React from "react";
 import { ExamResult } from "@/types";
+import { isWeek24PaperId } from "@/lib/week24Papers";
 import { soundManager } from "@/lib/audioEffects";
 import {
   Trophy,
@@ -92,12 +93,19 @@ export const ExamResultModal: React.FC<ExamResultModalProps> = ({
           <p className="text-xs text-slate-500 dark:text-slate-400 font-medium">
             {result.examTitle}
           </p>
+          {result.isPracticeRetake === true && (
+            <p className="inline-block px-3 py-1 rounded-full text-xs font-black border text-violet-700 bg-violet-50 dark:bg-violet-950/40 border-violet-300 dark:border-violet-800">
+              Luyện lại — không tính điểm chính thức
+            </p>
+          )}
         </div>
 
         {/* Điểm tổng kết to nổi bật */}
         <div className="p-4 rounded-neu bg-[#e6ecf5] dark:bg-[#212730] shadow-neu-inset text-center space-y-2">
           <span className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-            Điểm Xét Tốt Nghiệp THPT
+            {result.isPracticeRetake === true
+              ? "Điểm luyện lại (không tính chính thức)"
+              : "Điểm Xét Tốt Nghiệp THPT"}
           </span>
           <div className="flex items-baseline justify-center gap-1.5">
             <span className="text-4xl sm:text-5xl font-black text-blue-600 dark:text-blue-400">
@@ -236,7 +244,11 @@ export const ExamResultModal: React.FC<ExamResultModalProps> = ({
                 className="flex-1 py-2 px-3 rounded-neu-sm bg-[#e6ecf5] dark:bg-[#212730] hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold text-xs shadow-neu-flat-xs active:shadow-neu-inset transition flex items-center justify-center gap-1.5"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
-                <span>Làm Đề Khác</span>
+                <span>
+                  {result.paperId && isWeek24PaperId(result.paperId)
+                    ? "Thi Lại Để Luyện"
+                    : "Làm Đề Khác"}
+                </span>
               </button>
             )}
 

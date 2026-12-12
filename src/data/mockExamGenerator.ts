@@ -225,6 +225,7 @@ export function gradeMockExam(
     examTitle: exam.title,
     // Mã đề gốc để tra 1 lần làm/đề + trạng thái mở đáp án (Tuần 24–25).
     paperId: exam.paperId,
+    isPracticeRetake: exam.isPracticeRetake === true ? true : undefined,
     studentName,
     className,
     startTime,

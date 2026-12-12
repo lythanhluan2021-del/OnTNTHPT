@@ -2326,6 +2326,26 @@ export class StorageAdapter {
     // 2 HS nộp cùng lúc có thể đọc cùng mảng cũ rồi ghi đè mất bài nhau).
     return withSubmissionsWriteLock(async () => {
       const all = await this.getSubmissions();
+      // Chặn ghi đè điểm chính thức Tuần 24–25 (12/12/2026): đã có bài
+      // chính thức cùng đề + cùng HS (khác examId) thì không lưu thêm/ghi
+      // đè — bài thi lại để luyện do route chấm trả kết quả, không vào kho.
+      // Giáo viên mở lại lượt sẽ xóa bài cũ trước nên không bị chặn nhầm.
+      if (submission.paperId && (submission.examKind ?? "mock") === "mock") {
+        const official = all.find(
+          (s) =>
+            s.paperId === submission.paperId &&
+            s.studentId === submission.studentId &&
+            (s.examKind ?? "mock") === "mock" &&
+            s.isPracticeRetake !== true &&
+            s.examId !== submission.examId
+        );
+        if (official) {
+          console.warn(
+            `[StorageAdapter] Bỏ qua lưu bài nộp trùng đề ${submission.paperId} của HS ${submission.studentId} — giữ nguyên bài chính thức.`
+          );
+          return;
+        }
+      }
       const existingIdx = all.findIndex(
         (s) => s.id === submission.id || (s.examId === submission.examId && s.studentId === submission.studentId)
       );

@@ -46,11 +46,14 @@ export function week24SubmissionsForPaper(
   paperId: string
 ): ExamSubmission[] {
   return submissions.filter(
-    (s) => s.paperId === paperId && (s.examKind ?? "mock") === "mock"
+    (s) =>
+      s.paperId === paperId &&
+      (s.examKind ?? "mock") === "mock" &&
+      s.isPracticeRetake !== true
   );
 }
 
-/** Điểm cao nhất mỗi học sinh ở 1 đề (1 HS chỉ làm 1 lần nên thường chỉ có 1 bài). */
+/** Bài chính thức (lần đầu) mỗi học sinh ở 1 đề — thi lại để luyện không tính. */
 export function buildWeek24Leaderboard(
   submissions: ExamSubmission[],
   paperId: string
@@ -58,7 +61,7 @@ export function buildWeek24Leaderboard(
   const best = new Map<string, Week24LeaderboardRow>();
   for (const s of week24SubmissionsForPaper(submissions, paperId)) {
     const prev = best.get(s.studentId);
-    if (!prev || s.totalScore > prev.score) {
+    if (!prev || s.submitTime < prev.submitTime) {
       best.set(s.studentId, {
         studentId: s.studentId,
         studentName: s.studentName,

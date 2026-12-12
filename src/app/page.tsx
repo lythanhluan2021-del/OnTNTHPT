@@ -249,7 +249,9 @@ export default function AppHome() {
       const raw = localStorage.getItem("thpt_mock_exam_results");
       const list: ExamResult[] = raw ? JSON.parse(raw) : [];
       setWeek24History(
-        list.filter((r) => r.paperId && isWeek24PaperId(r.paperId))
+        list.filter(
+          (r) => r.paperId && isWeek24PaperId(r.paperId) && r.isPracticeRetake !== true
+        )
       );
     } catch {
       setWeek24History([]);
@@ -533,14 +535,17 @@ export default function AppHome() {
   const handleFinishMockExam = (result: ExamResult) => {
     setExamResult(result);
     setIsExamResultModalOpen(true);
+    // Thi lại để luyện (Tuần 24–25): chỉ hiện kết quả luyện, KHÔNG cập nhật
+    // việc hôm nay / thang điểm lộ trình / lịch sử chính thức ở dưới.
+    const isPracticeRetake = result.isPracticeRetake === true;
     // "Hôm nay" việc 3: nộp bài thi thử đúng chuẩn (đề thật) thì đánh dấu
     // xong việc thi thử trong ngày.
-    if (result.examId.startsWith("coach-paper-") && coachState) {
+    if (!isPracticeRetake && result.examId.startsWith("coach-paper-") && coachState) {
       persistCoachState(markTaskDone(coachState, "mock", todayDateString()));
       setCoachNotice("Đã xong bài thi thử hôm nay — điểm đã chấm phía máy chủ.");
     }
     // Điểm thi thử cập nhật thang điểm lộ trình (mọi đề thi thử có điểm).
-    if (coachState && typeof result.totalScore === "number") {
+    if (!isPracticeRetake && coachState && typeof result.totalScore === "number") {
       const rm = roadmapOf(coachState);
       persistCoachState({
         ...coachState,
@@ -554,8 +559,8 @@ export default function AppHome() {
       });
       loadWeek24History();
     }
-    // Lưu lịch sử thi thử
-    try {
+    // Lưu lịch sử thi thử (bài luyện lại không lưu vào lịch sử chính thức)
+    if (!isPracticeRetake) try {
       const savedExams = localStorage.getItem("thpt_mock_exam_results");
       const list = savedExams ? JSON.parse(savedExams) : [];
       list.unshift(result);
@@ -580,6 +585,7 @@ export default function AppHome() {
       // Tuần 24–25: gắn mã đề để server kiểm tra 1 lần làm/đề + thống kê theo đề.
       paperId: result.paperId,
       examKind: "mock",
+      isPracticeRetake: isPracticeRetake ? true : undefined,
       candidateNumber: user?.id || user?.username || "hs-01",
       studentId: user?.id || user?.username || "hs-01",
       studentName: result.studentName,
@@ -601,7 +607,7 @@ export default function AppHome() {
       totalCorrectSa: result.totalCorrectSa,
       details: result.details,
     };
-    try {
+    if (!isPracticeRetake) try {
       const raw =
         localStorage.getItem("thpt_exam_submissions") ||
         localStorage.getItem("thpt_admin_exam_submissions");
@@ -622,6 +628,15 @@ export default function AppHome() {
         // client đã hiện, đổi sang điểm server (kèm log warn để theo dõi).
         try {
           const data = await res.json();
+          // Máy chủ quyết định chính thức/luyện lại: nếu máy chủ xếp bài này
+          // là luyện lại (đã có điểm chính thức) thì nhãn kết quả phải theo.
+          if (data?.success && data.isPracticeRetake === true && !isPracticeRetake) {
+            setExamResult((prev) =>
+              prev && prev.examId === result.examId
+                ? { ...prev, isPracticeRetake: true }
+                : prev
+            );
+          }
           if (
             data?.success &&
             typeof data.totalScore === "number" &&
@@ -655,8 +670,9 @@ export default function AppHome() {
         }
       })
       .catch((err) => console.error("Lỗi gửi bài thi thử lên máy chủ:", err));
-    // Tuần 24–25: nộp xong thì làm mới trạng thái đề đã làm + bảng xếp hạng.
-    if (result.paperId && isWeek24PaperId(result.paperId)) {
+    // Tuần 24–25: nộp chính thức xong thì làm mới trạng thái + xếp hạng.
+    // Bài luyện lại không đổi trạng thái chính thức nên không cần làm mới.
+    if (!isPracticeRetake && result.paperId && isWeek24PaperId(result.paperId)) {
       refreshWeek24Status();
       loadWeek24History();
     }
@@ -669,13 +685,36 @@ export default function AppHome() {
 
   const handleRetakeExam = () => {
     setIsExamResultModalOpen(false);
-    // Đề Tuần 24–25 chỉ làm 1 lần (nút làm lại đã ẩn trong modal; đây là
-    // chặn dự phòng nếu HS gọi thẳng handler).
+    // Đề Tuần 24–25: thi lại cùng đề để luyện, điểm chính thức giữ lần đầu.
     if (examResult?.paperId && isWeek24PaperId(examResult.paperId)) {
-      alert("Đề này mỗi em chỉ làm 1 lần. Thầy mở lại lượt làm thì mới làm tiếp được.");
+      const paper = week24Papers.find((p) => p.id === examResult.paperId);
+      if (paper) handleStartPracticeRetake(paper);
       return;
     }
     handleStartMockExam();
+  };
+
+  // Thi lại để luyện đề Tuần 24–25 đã làm chính thức (12/12/2026): trộn lại
+  // thứ tự câu/phương án như lần đầu, nhãn luyện lại trong phòng thi, máy
+  // chủ chỉ chấm trả kết quả — không lưu, không ghi đè điểm chính thức.
+  const handleStartPracticeRetake = (paper: CoachPaper) => {
+    if (!isWeek24PaperId(paper.id)) return;
+    if (!week24Status?.attempted[paper.id]) {
+      alert("Em chưa làm chính thức đề này. Hãy làm chính thức trước, sau đó mới thi lại để luyện.");
+      return;
+    }
+    const exam24 = buildWeek24Exam(questions, paper, currentSubject?.name || "Tin học", {
+      practiceRetake: true,
+    });
+    if (!exam24) {
+      alert("Chưa dựng được đề thi này. Vui lòng thử đề khác.");
+      return;
+    }
+    soundManager.playClick();
+    setActiveMockExam(exam24);
+    setReviewModeResult(null);
+    setExamResult(null);
+    setIsExamResultModalOpen(false);
   };
 
   // Xem lại bài Tuần 24–25 từ lịch sử: dựng lại đúng đề như lúc thi
@@ -887,7 +926,7 @@ export default function AppHome() {
     // trộn phương án (mỗi HS một thứ tự khác nhau).
     if (isWeek24PaperId(paper.id)) {
       if (week24Status?.attempted[paper.id]) {
-        alert("Đề này em đã làm rồi. Thầy mở lại lượt làm thì mới làm tiếp được.");
+        alert("Đề này em đã làm chính thức rồi. Bấm \"Thi lại để luyện\" nếu muốn làm lại — điểm chính thức giữ nguyên lần đầu.");
         return;
       }
       const exam24 = buildWeek24Exam(questions, paper, currentSubject?.name || "Tin học");
@@ -1914,10 +1953,8 @@ export default function AppHome() {
           onReviewExam={handleReviewExam}
           onRetakeExam={handleRetakeExam}
           onClose={handleExitExam}
-          // Đề Tuần 24–25 chỉ làm 1 lần nên ẩn nút làm lại.
-          allowRetake={
-            !examResult?.paperId || !isWeek24PaperId(examResult.paperId)
-          }
+          // Đề Tuần 24–25: nút làm lại là thi lại để luyện cùng đề.
+          allowRetake
           answersRevealed={week24ActiveAnswersRevealed}
           classAverage={week24ActiveClassAverage}
         />
@@ -2342,6 +2379,7 @@ export default function AppHome() {
                   history={week24History}
                   onPickPaper={handleStartCoachMock}
                   onReviewResult={handleReviewWeek24History}
+                  onPracticeRetakePaper={handleStartPracticeRetake}
                 />
               </div>
             ) : (

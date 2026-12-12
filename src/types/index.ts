@@ -331,6 +331,9 @@ export interface MockExam {
   createdAt: number;
   /** Mã đề gốc (CoachPaper id) khi dựng từ 1 đề thi thật; không có với đề trộn ngẫu nhiên. Dùng để kiểm tra 1 lần làm/đề và tra trạng thái mở đáp án (Tuần 24–25). */
   paperId?: string;
+  /** Thi lại để luyện (Tuần 24–25, 12/12/2026): không tính điểm chính thức,
+   * điểm chính thức giữ nguyên lần đầu. Máy chủ không lưu bài luyện lại. */
+  isPracticeRetake?: boolean;
 }
 
 export interface ExamAnswerState {
@@ -346,6 +349,9 @@ export interface ExamResult {
   examTitle: string;
   /** Mã đề gốc (CoachPaper id) khi thi 1 đề thi thật; không có với đề trộn ngẫu nhiên. */
   paperId?: string;
+  /** Kết quả thi lại để luyện: không tính điểm chính thức/báo cáo/xếp hạng/
+   * điểm ước lượng; không lưu vào lịch sử chính thức. */
+  isPracticeRetake?: boolean;
   /** Nộp tự động: "timeout" = hết giờ, "leaves" = rời màn hình quá giới hạn. Không có = nộp tay. */
   autoSubmittedReason?: "timeout" | "leaves";
   studentName: string;

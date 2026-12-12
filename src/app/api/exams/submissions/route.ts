@@ -10,6 +10,7 @@ import {
 } from "@/lib/serverGrading";
 import { isWeek24PaperId } from "@/lib/week24Papers";
 import { isPaperRevealedForSchool } from "@/lib/week24Reveal";
+import { decideWeek24Submission } from "@/lib/week24Retake";
 
 export const dynamic = "force-dynamic";
 
@@ -121,30 +122,41 @@ export async function POST(req: NextRequest) {
       (raw as { examKind?: string }).examKind === "strict" ? "strict" : "mock";
     finalSubmission.examKind = examKind;
 
-    // Tuần 24–25 (08/12/2026): mỗi đề mỗi HS chỉ làm 1 lần. Server chặn bài
-    // nộp thứ 2 cùng đề (client cũng chặn trước khi vào phòng, nhưng chặn
-    // server mới chắc — xóa localStorage không qua được). Thầy mở lại bằng
-    // DELETE ?paperId=...&studentId=... (xóa bài cũ) thì làm tiếp được.
+    // Tuần 24–25: bài nộp đầu tiên là điểm chính thức. Từ 12/12/2026 HS
+    // được tự thi lại để luyện — máy chủ tự quyết định theo kho bài nộp
+    // (không tin cờ client): đã có bài chính thức thì bài nộp tiếp theo
+    // chỉ chấm trả kết quả luyện lại, KHÔNG lưu vào kho nên không ghi đè
+    // điểm chính thức / báo cáo / xếp hạng, kể cả gửi lén. Chưa có bài
+    // chính thức mà khai luyện lại thì từ chối (không luyện xem trước đề).
+    // Thầy/giáo viên mở lại lượt (xóa bài cũ) thì bài kế tiếp lại chính thức.
     const isWeek24 = examKind === "mock" && isWeek24PaperId(finalSubmission.paperId);
+    let isPracticeRetake = false;
+    let officialScore: number | null = null;
     if (isWeek24 && finalSubmission.paperId) {
       const existing = await StorageAdapter.getSubmissions();
-      const done = existing.some(
-        (s) =>
-          s.paperId === finalSubmission.paperId &&
-          s.studentId === auth.user.id &&
-          (s.examKind ?? "mock") === "mock"
+      const decision = decideWeek24Submission(
+        existing,
+        finalSubmission.paperId,
+        auth.user.id,
+        (raw as { isPracticeRetake?: unknown }).isPracticeRetake === true
       );
-      if (done) {
+      if (decision.kind === "reject-practice-before-official") {
         return NextResponse.json(
           {
             success: false,
-            message: "Đề này em đã làm rồi. Thầy mở lại lượt làm thì mới làm tiếp được.",
-            code: "ALREADY_ATTEMPTED",
+            message:
+              "Em chưa làm chính thức đề này nên chưa thi lại để luyện được. Hãy làm chính thức trước.",
+            code: "PRACTICE_BEFORE_OFFICIAL",
           },
           { status: 409 }
         );
       }
+      if (decision.kind === "practice") {
+        isPracticeRetake = true;
+        officialScore = decision.officialScore;
+      }
     }
+    finalSubmission.isPracticeRetake = isPracticeRetake ? true : undefined;
     let gradedBy: "server" | "client" = "client";
     let scoreMismatch = false;
 
@@ -228,7 +240,11 @@ export async function POST(req: NextRequest) {
       finalSubmission.totalCorrectSa = 0;
     }
 
-    await StorageAdapter.saveSubmission(finalSubmission);
+    // Bài luyện lại không lưu vào kho bài nộp chính thức (chỉ chấm trả
+    // kết quả ở dưới) — báo cáo lớp/xếp hạng/điểm ước lượng không đổi.
+    if (!isPracticeRetake) {
+      await StorageAdapter.saveSubmission(finalSubmission);
+    }
     // Tuần 24–25: đáp án chỉ trả về khi đề đã mở đáp án cho HS này —
     // mở toàn hệ thống (admin) hoặc mở riêng trường của HS (giáo viên
     // trường đó/admin, 12/12/2026). Trường lấy từ bản ghi DB của HS.
@@ -250,7 +266,11 @@ export async function POST(req: NextRequest) {
     }
     return NextResponse.json({
       success: true,
-      message: "Đã lưu bài thi của thí sinh lên máy chủ thành công!",
+      isPracticeRetake,
+      officialScore,
+      message: isPracticeRetake
+        ? "Đã chấm bài luyện lại. Điểm chính thức giữ nguyên lần đầu."
+        : "Đã lưu bài thi của thí sinh lên máy chủ thành công!",
       submissionId: finalSubmission.id,
       totalScore: finalSubmission.totalScore,
       mcScore: finalSubmission.mcScore,

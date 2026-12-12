@@ -48,8 +48,13 @@ export async function GET(req: NextRequest) {
     const view = searchParams.get("view") || "status";
     const settings = await StorageAdapter.getWeek24Settings();
     const all = await StorageAdapter.getSubmissions();
+    // Chỉ bài chính thức: bài luyện lại không vào trạng thái/xếp hạng/TB lớp
+    // (máy chủ vốn không lưu bài luyện lại; lọc thêm phòng dữ liệu cũ).
     const week24Subs = all.filter(
-      (s) => isWeek24PaperId(s.paperId) && (s.examKind ?? "mock") === "mock"
+      (s) =>
+        isWeek24PaperId(s.paperId) &&
+        (s.examKind ?? "mock") === "mock" &&
+        s.isPracticeRetake !== true
     );
 
     if (view === "leaderboard") {
@@ -75,7 +80,8 @@ export async function GET(req: NextRequest) {
     for (const s of week24Subs) {
       if (s.studentId !== auth.user.id || !s.paperId) continue;
       const prev = mine[s.paperId];
-      if (!prev || s.totalScore > prev.score) {
+      // Điểm chính thức là lần đầu (12/12/2026), không lấy điểm cao nhất.
+      if (!prev || s.submitTime < prev.submitTime) {
         mine[s.paperId] = {
           score: s.totalScore,
           submitTime: s.submitTime,
