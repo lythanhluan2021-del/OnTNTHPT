@@ -92176,7 +92176,7 @@ export const INITIAL_QUESTIONS: Question[] = [
     "topicName": "Chuyên đề 10F: Luyện tập NNLT Python",
     "chapterName": "Ôn tập lớp 10/11",
     "difficulty": "VanDung",
-    "content": "Chọn một trong hai ngôn ngữ Python hoặc C++ để tìm hiểu một đoạn chương trình dưới đây: Phương án nào sau đây là giá trị của biến n sau khi thực hiện đoạn chương trình trên?",
+    "content": "Chọn một trong hai ngôn ngữ Python hoặc C++ để tìm hiểu một đoạn chương trình dưới đây:\nĐoạn chương trình viết bằng ngôn ngữ Python:\nn = 10\nwhile n > 0:\n    n = n - 3\nĐoạn chương trình viết bằng ngôn ngữ C++:\nint n=10;\nwhile (n>0)\n    n=n-3;\nPhương án nào sau đây là giá trị của biến n sau khi thực hiện đoạn chương trình trên?",
     "options": [
       {
         "id": "A",
@@ -95072,10 +95072,10 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-TS25-2025a-Haugiang-D01-MC-04",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-lap-trinh-python",
+    "topicId": "tin-dao-duc-phap-luat-so",
     "isExamQuestion": true,
-    "topicName": "Chuyên đề 10F: Luyện tập NNLT Python",
-    "chapterName": "Ôn tập lớp 10/11",
+    "topicName": "Chuyên đề 11D, 12D: Đạo đức, pháp luật & văn hóa số",
+    "chapterName": "Chủ đề 3: Đạo đức, pháp luật & văn hoá số (Tuần 11)",
     "difficulty": "NhanBiet",
     "content": "Quyền tác giả là gì?",
     "options": [
@@ -98106,7 +98106,7 @@ export const INITIAL_QUESTIONS: Question[] = [
     "topicName": "Chuyên đề 10F: Luyện tập NNLT Python",
     "chapterName": "Ôn tập lớp 10/11",
     "difficulty": "VanDung",
-    "content": "Chọn một trong hai ngôn ngữ Python hoặc C++ để xem xét đoạn chương trình sau Kết quả in ra màn hình sau khi chạy chương trình trên là?",
+    "content": "Chọn một trong hai ngôn ngữ Python hoặc C++ để xem xét đoạn chương trình sau\nĐoạn chương trình viết bằng ngôn ngữ Python:\nd = 0\nfor i in range(1,12):\n    if i%2==0: d+=1\nprint(d)\nĐoạn chương trình viết bằng ngôn ngữ C++:\nint d = 0;\nfor (int i = 1; i < 12; i++) { if(i%2 == 0) { d+=1; } printf(\"%d\\n\", d);\nreturn 0; }\nKết quả in ra màn hình sau khi chạy chương trình trên là?",
     "options": [
       {
         "id": "A",
@@ -99733,7 +99733,7 @@ export const INITIAL_QUESTIONS: Question[] = [
     "topicName": "Chuyên đề 10F: Luyện tập NNLT Python",
     "chapterName": "Ôn tập lớp 10/11",
     "difficulty": "VanDung",
-    "content": "Chọn một trong hai ngôn ngữ Python hoặc C++ để xem xét đoạn chương trình sau: Python C++ Giá trị nào dưới đây thể hiện đúng kết quả khi thực hiện đoạn chương trình trên:",
+    "content": "Chọn một trong hai ngôn ngữ Python hoặc C++ để xem xét đoạn chương trình sau:\nĐoạn chương trình viết bằng ngôn ngữ Python:\ns=0\nfor i in range(1,6):\n    if i !=3:\n        s=s+i*i\nprint (s)\nĐoạn chương trình viết bằng ngôn ngữ C++:\nint s=0;\nfor (int i=1; i<=5; i++)\n    if (i != 3)\n        s = s + i*i;\ncout << s << endl;\nGiá trị nào dưới đây thể hiện đúng kết quả khi thực hiện đoạn chương trình trên:",
     "options": [
       {
         "id": "A",
@@ -143583,7 +143583,7 @@ export const INITIAL_QUESTIONS: Question[] = [
     "topicName": "Chuyên đề 10F: Luyện tập NNLT Python",
     "chapterName": "Ôn tập lớp 10/11",
     "difficulty": "VanDung",
-    "content": "Chọn một trong hai ngôn ngữ Python hoặc C++ để xem xét đoạn chương trình sau: Phương án nào dưới đây nêu đúng giá trị của biến tong sau khi thực hiện đoạn lệnh trên?",
+    "content": "Chọn một trong hai ngôn ngữ Python hoặc C++ để xem xét đoạn chương trình sau:\nĐoạn chương trình viết bằng ngôn ngữ Python:\ntong = 0\nfor i in range (1, 11):\n    tong = tong+i\nprint (tong)\nĐoạn chương trình viết bằng ngôn ngữ C++:\nint tong = 0;\nfor (int i = 1; i <= 10; i++)\n    tong =tong+ i;\ncout << tong;\nPhương án nào dưới đây nêu đúng giá trị của biến tong sau khi thực hiện đoạn lệnh trên?",
     "options": [
       {
         "id": "A",
@@ -143619,7 +143619,7 @@ export const INITIAL_QUESTIONS: Question[] = [
     "topicName": "Chuyên đề 10F: Luyện tập NNLT Python",
     "chapterName": "Ôn tập lớp 10/11",
     "difficulty": "VanDung",
-    "content": "Chọn một trong hai ngôn ngữ Python hoặc C++ để xem xét chương trình sau: Phương án nào dưới đây nêu đúng giá trị của S sau khi thực hiện đoạn chương trình trên?",
+    "content": "Chọn một trong hai ngôn ngữ Python hoặc C++ để xem xét chương trình sau:\nĐoạn chương trình viết bằng ngôn ngữ Python:\ns=0\nfor i in range(1,5):\n    if i%2 != 0:\n        s +=i*i\nprint(s)\nĐoạn chương trình viết bằng ngôn ngữ C++:\nint s=0;\nfor(int i=1; i<5; i++)\n    if (i%2 != 0)\n        s +=i*i;\ncout<<s;\nPhương án nào dưới đây nêu đúng giá trị của S sau khi thực hiện đoạn chương trình trên?",
     "options": [
       {
         "id": "A",
@@ -148060,10 +148060,10 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-TS25-TKN-D72-MC-02",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-lap-trinh-python",
+    "topicId": "tin-chuyen-de-12f-web",
     "isExamQuestion": true,
-    "topicName": "Chuyên đề 10F: Luyện tập NNLT Python",
-    "chapterName": "Ôn tập lớp 10/11",
+    "topicName": "Chuyên đề 12F: Tạo trang web với HTML & CSS",
+    "chapterName": "Chủ đề 4: Tạo trang web với HTML & CSS (Tuần 12 – 20)",
     "difficulty": "ThongHieu",
     "content": "Có một tệp ảnh “icon.jpeg\" có kích thước 600x800. Cho đoạn mã: Khi thực hiện đoạn mã lệnh trên thì ảnh “icon.jpeg” sẽ hiển thị với kích thước nào sau đây?",
     "options": [
