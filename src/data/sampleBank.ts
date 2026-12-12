@@ -135003,7 +135003,7 @@ export const INITIAL_QUESTIONS: Question[] = [
     "options": [
       {
         "id": "A",
-        "content": "Phần tử của HTML."
+        "content": "Chú thích trong HTML."
       },
       {
         "id": "B",
