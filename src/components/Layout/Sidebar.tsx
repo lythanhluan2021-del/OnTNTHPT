@@ -132,6 +132,12 @@ interface SidebarProps {
   onSelectTopic: (topicId: string, source?: "practice" | "exam") => void;
   // Số câu "Thử sức" (đề thi thật) theo từng topic — để vẽ dòng con "Thử sức (N câu)"
   examCountByTopic?: Record<string, number>;
+  // Số câu thật đếm từ ngân hàng (tổng / TN / Đ-S / luyện tập / thử sức) —
+  // cây bài học hiện đúng số bấm vào thấy, không dùng số tĩnh metadata.
+  topicCountsById?: Record<
+    string,
+    { total: number; mc: number; tf: number; sa: number; practice: number; exam: number }
+  >;
   // Tab nguồn đang mở của topic đang chọn — để tô sáng dòng con Thử sức khi đang mở nó
   activePracticeSource?: "practice" | "exam";
   isCollapsed?: boolean;
@@ -150,6 +156,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
   selectedTopicId,
   onSelectTopic,
   examCountByTopic = {},
+  topicCountsById = {},
   activePracticeSource = "practice",
   isCollapsed = false,
   onToggleCollapsed,
@@ -615,7 +622,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                   const isExpanded = expandedChapters[chapterTitle] ?? true;
                   const hasActiveTopic = topicList.some((t) => t.id === selectedTopicId);
                   const totalChapterQuestions = topicList.reduce(
-                    (acc, t) => acc + (t.totalQuestions || 0),
+                    (acc, t) => acc + (topicCountsById[t.id]?.total ?? t.totalQuestions ?? 0),
                     0
                   );
                   const { week: chapterWeek, cleanChapter } = parseChapterInfo(chapterTitle);
@@ -722,16 +729,33 @@ export const Sidebar: React.FC<SidebarProps> = ({
                                           </span>
                                         )}
                                         <span className="text-[10px] font-medium text-slate-500 dark:text-slate-400">
-                                          {topic.mcCount && topic.tfCount ? (
-                                            <span>
-                                              {topic.totalQuestions} câu{" "}
-                                              <span className="font-normal text-slate-400 dark:text-slate-500">
-                                                ({topic.mcCount} TN • {topic.tfCount} Đ/S)
-                                              </span>
-                                            </span>
-                                          ) : (
-                                            <span>{topic.totalQuestions} câu hỏi</span>
-                                          )}
+                                          {(() => {
+                                            const c = topicCountsById[topic.id];
+                                            const total = c?.total ?? topic.totalQuestions ?? 0;
+                                            if (c && c.exam > 0 && c.practice > 0) {
+                                              // Tổng = Luyện tập + Thử sức, ghi rõ để
+                                              // không hiểu nhầm cộng dồn (12/12/2026).
+                                              return (
+                                                <span>
+                                                  {total} câu{" "}
+                                                  <span className="font-normal text-slate-400 dark:text-slate-500">
+                                                    (Luyện {c.practice} • Thử sức {c.exam})
+                                                  </span>
+                                                </span>
+                                              );
+                                            }
+                                            if (c && c.mc > 0 && c.tf > 0) {
+                                              return (
+                                                <span>
+                                                  {total} câu{" "}
+                                                  <span className="font-normal text-slate-400 dark:text-slate-500">
+                                                    ({c.mc} TN • {c.tf} Đ/S)
+                                                  </span>
+                                                </span>
+                                              );
+                                            }
+                                            return <span>{total} câu hỏi</span>;
+                                          })()}
                                         </span>
                                       </div>
                                     </div>

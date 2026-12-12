@@ -1023,16 +1023,45 @@ export default function AppHome() {
     return allTopicQuestions.filter((q) => q.isExamQuestion === true).length;
   }, [allTopicQuestions]);
 
-  // Số câu "Thử sức" (đề thi thật) theo từng topic — sidebar vẽ dòng con "Thử sức (N câu)"
-  const examCountByTopic = useMemo(() => {
-    const counts: Record<string, number> = {};
+  // Số câu thật theo từng topic, đếm trực tiếp từ ngân hàng đang nạp
+  // (gộp alias cũ như allTopicQuestions) — nguồn số duy nhất cho cây bài
+  // học, tránh số tĩnh trong metadata lệch với số câu bấm vào thấy
+  // (thầy phản hồi báo ảo 12/12/2026: 12F hiện 1.113 + Thử sức 985 nhưng
+  // vào Luyện tập chỉ 128, vào Thử sức Phần 1 chỉ 904).
+  const topicCountsById = useMemo(() => {
+    const aliasToCanonical: Record<string, string> = {
+      "tin-ai-dung-sai": "tin-ai-tri-tue-nhan-tao",
+      "tin-python-dung-sai": "tin-lap-trinh-python",
+      "tin-thiet-bi-giao-thuc-mang": "tin-cd3-thiet-bi-mang",
+      "tin-mang-dung-sai": "tin-cd3-thiet-bi-mang",
+    };
+    const counts: Record<
+      string,
+      { total: number; mc: number; tf: number; sa: number; practice: number; exam: number }
+    > = {};
     questions.forEach((q) => {
-      if (q.isExamQuestion === true) {
-        counts[q.topicId] = (counts[q.topicId] || 0) + 1;
-      }
+      const id = aliasToCanonical[q.topicId] || q.topicId;
+      const c =
+        counts[id] ||
+        (counts[id] = { total: 0, mc: 0, tf: 0, sa: 0, practice: 0, exam: 0 });
+      c.total++;
+      if (q.type === "true_false") c.tf++;
+      else if (q.type === "short_answer") c.sa++;
+      else c.mc++;
+      if (q.isExamQuestion === true) c.exam++;
+      else c.practice++;
     });
     return counts;
   }, [questions]);
+
+  // Số câu "Thử sức" (đề thi thật) theo từng topic — sidebar vẽ dòng con "Thử sức (N câu)"
+  const examCountByTopic = useMemo(() => {
+    const counts: Record<string, number> = {};
+    Object.entries(topicCountsById).forEach(([id, c]) => {
+      if (c.exam > 0) counts[id] = c.exam;
+    });
+    return counts;
+  }, [topicCountsById]);
 
   const practiceQuestionsCount = useMemo(() => {
     return allTopicQuestions.length - examQuestionsCount;
@@ -1810,6 +1839,7 @@ export default function AppHome() {
         selectedTopicId={selectedTopicId}
         onSelectTopic={handleSelectTopic}
         examCountByTopic={examCountByTopic}
+        topicCountsById={topicCountsById}
         activePracticeSource={activePracticeSource}
         isCollapsed={isSidebarCollapsed}
         onToggleCollapsed={toggleSidebarCollapsed}
