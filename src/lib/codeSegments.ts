@@ -72,6 +72,15 @@ function classifyLine(raw: string): LineKind {
     if (!(indent > 0 && /;\s*$/.test(t) && PY_ASSIGN.test(t))) return "cpp";
   }
 
+  // Khai báo kiểu / cout / return; kiểu C++ (kể cả thụt lề trong hàm).
+  if (/^(int|double|float|char|bool|long|string|vector)\b.*[;{]\s*$/.test(t)) return "cpp";
+  if (/^(cout|cin)\b/.test(t)) return "cpp";
+  if (/^(return|break|continue)\b.*;\s*$/.test(t)) return "cpp";
+  // Dòng điều khiển kiểu C++: for/while/if có ngoặc và dấu ; hoặc { —
+  // phải nhận diện trước từ khóa Python cùng tên.
+  if (/^(for|while|if)\s*\(/.test(t) && (/[;{]/.test(t) || /\)\s*$/.test(t)) && !/:\s*$/.test(t)) {
+    return "cpp";
+  }
   if (PY_KEYWORD_START.test(t)) return "python";
   if (PY_ASSIGN.test(t) || PY_AUG_ASSIGN.test(t)) {
     // Phép gán chứa nhiều chữ tiếng Việt có dấu + khoảng trắng dài thường
@@ -494,8 +503,21 @@ function splitTextPart(text: string): ContentSegment[] {
       // 'Họ tên: <input type="text"> <br>') vẫn thuộc khối mã.
       const htmlContinuation =
         kind === "html" && k === "text" && HTML_LINE.test(lines[j].trim());
-      if (!htmlContinuation && (k === "text" || !compatible(kind, k))) break;
-      runKinds.push(htmlContinuation ? "html" : (k as CodeLanguage));
+      // Trong khối C++, dòng đóng ngoặc / lệnh kết thúc ; vẫn thuộc khối
+      // dù bộ nhận diện từng dòng xếp nhầm sang CSS/Python.
+      const cppContinuation =
+        kind === "cpp" &&
+        (k === "css" || k === "python" || k === "text") &&
+        /[;{}]\s*$/.test(lines[j].trim());
+      if (
+        !htmlContinuation &&
+        !cppContinuation &&
+        (k === "text" || !compatible(kind, k))
+      )
+        break;
+      runKinds.push(
+        htmlContinuation ? "html" : cppContinuation ? "cpp" : (k as CodeLanguage)
+      );
       lastCode = j;
       j++;
     }

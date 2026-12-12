@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo } from "react";
+import React, { useMemo, useState } from "react";
 import katex from "katex";
 import { splitCodeSegments } from "@/lib/codeSegments";
 import { CodeBlock } from "@/components/UI/CodeBlock";
@@ -26,20 +26,122 @@ export const LatexRenderer: React.FC<LatexRendererProps> = ({
     );
   }
 
+  // Câu code hai ngôn ngữ Python/C++: hiện 2 tab để học sinh chọn một
+  // ngôn ngữ xem, thay vì xếp cả hai đoạn code dài phải kéo lên xuống
+  // (thầy yêu cầu 12/12/2026).
+  const grouped = useMemo(() => groupDualCode(segments), [segments]);
+
   return (
     <span className={`leading-relaxed inline-block w-full ${className}`}>
-      {segments.map((seg, i) =>
-        seg.type === "code" ? (
-          <CodeBlock key={i} code={seg.code} language={seg.language} />
+      {grouped.map((item, i) =>
+        item.kind === "dual" ? (
+          <DualCodeTabs key={i} blocks={item.blocks} />
+        ) : item.seg.type === "code" ? (
+          <CodeBlock key={i} code={item.seg.code} language={item.seg.language} />
         ) : (
           <span
             key={i}
             dangerouslySetInnerHTML={{
-              __html: renderTextHtml(seg.text.replace(/^\n+|\n+$/g, "")),
+              __html: renderTextHtml(item.seg.text.replace(/^\n+|\n+$/g, "")),
             }}
           />
         )
       )}
+    </span>
+  );
+};
+
+type Seg = ReturnType<typeof splitCodeSegments>[number];
+type GroupedItem =
+  | { kind: "single"; seg: Seg }
+  | { kind: "dual"; blocks: { language: "python" | "cpp"; code: string }[] };
+
+const LANG_LABEL_TEXT =
+  /^\s*(đoạn chương trình|chương trình|mã|viết bằng|ngôn ngữ|python|c\+\+|nnlt|nn\b|#|\/\/|:|\s)+$/i;
+
+function groupDualCode(segments: Seg[]): GroupedItem[] {
+  const items: GroupedItem[] = [];
+  let i = 0;
+  while (i < segments.length) {
+    const seg = segments[i];
+    if (seg.type === "code" && (seg.language === "python" || seg.language === "cpp")) {
+      // Gom các khối Python/C++ kề nhau, chỉ cách nhau bởi nhãn ngôn ngữ ngắn.
+      const blocks: { language: "python" | "cpp"; code: string }[] = [
+        { language: seg.language, code: seg.code },
+      ];
+      let j = i + 1;
+      while (j < segments.length) {
+        const next = segments[j];
+        if (
+          next.type === "code" &&
+          (next.language === "python" || next.language === "cpp") &&
+          !blocks.some((b) => b.language === next.language)
+        ) {
+          blocks.push({ language: next.language, code: next.code });
+          j++;
+          continue;
+        }
+        if (
+          next.type === "text" &&
+          next.text.trim().length <= 80 &&
+          LANG_LABEL_TEXT.test(next.text.trim())
+        ) {
+          j++;
+          continue;
+        }
+        break;
+      }
+      if (blocks.length >= 2) {
+        // Nhãn ngôn ngữ đứng ngay trước khối đầu cũng bỏ (tab đã ghi rõ).
+        const prev = items[items.length - 1];
+        if (
+          prev?.kind === "single" &&
+          prev.seg.type === "text" &&
+          prev.seg.text.trim().length <= 80 &&
+          LANG_LABEL_TEXT.test(prev.seg.text.trim())
+        ) {
+          items.pop();
+        }
+        items.push({ kind: "dual", blocks });
+        i = j;
+        continue;
+      }
+    }
+    items.push({ kind: "single", seg });
+    i++;
+  }
+  return items;
+}
+
+const DualCodeTabs: React.FC<{
+  blocks: { language: "python" | "cpp"; code: string }[];
+}> = ({ blocks }) => {
+  const [active, setActive] = useState(0);
+  const current = blocks[Math.min(active, blocks.length - 1)];
+  return (
+    <span className="block my-2">
+      <span className="flex gap-1.5 mb-1.5" role="tablist" aria-label="Chọn ngôn ngữ lập trình">
+        {blocks.map((b, idx) => (
+          <button
+            key={b.language}
+            type="button"
+            role="tab"
+            aria-selected={idx === active}
+            onClick={(e) => {
+              e.stopPropagation();
+              setActive(idx);
+            }}
+            className={`px-3.5 py-1.5 rounded-full text-xs font-extrabold border transition-all ${
+              idx === active
+                ? "bg-blue-600 text-white border-blue-600 shadow"
+                : "bg-white dark:bg-white/10 text-slate-600 dark:text-slate-300 border-slate-300 dark:border-white/20 hover:border-blue-400"
+            }`}
+          >
+            {b.language === "python" ? "Python" : "C++"}
+          </button>
+        ))}
+      </span>
+      <CodeBlock code={current.code} language={current.language} />
     </span>
   );
 };
