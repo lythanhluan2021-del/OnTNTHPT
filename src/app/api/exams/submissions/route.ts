@@ -205,6 +205,21 @@ export async function POST(req: NextRequest) {
       }
     }
 
+    // Bài nộp không có details (hoặc rỗng) mà không bị đình chỉ: không tin
+    // totalScore client — điểm 0.
+    if (
+      !finalSubmission.isDisqualified &&
+      (!Array.isArray(finalSubmission.details) || finalSubmission.details.length === 0)
+    ) {
+      finalSubmission.mcScore = 0;
+      finalSubmission.tfScore = 0;
+      finalSubmission.saScore = 0;
+      finalSubmission.totalScore = 0;
+      finalSubmission.totalCorrectMc = 0;
+      finalSubmission.totalCorrectTfStatements = 0;
+      finalSubmission.totalCorrectSa = 0;
+    }
+
     await StorageAdapter.saveSubmission(finalSubmission);
     // Tuần 24–25: đáp án chỉ trả về khi thầy đã mở đáp án đề đó. Chưa mở
     // thì lược correctAnswer khỏi details trả về (điểm + đúng/sai từng câu

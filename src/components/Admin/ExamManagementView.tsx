@@ -150,7 +150,7 @@ export const ExamManagementView: React.FC<ExamManagementViewProps> = ({
         academicYear: "2025 - 2026",
         durationMinutes: 50,
         targetClasses: ["all"],
-        status: "published",
+        status: "draft",
         sourceType: "matrix_bank",
         antiCheatConfig: {
           enableFullscreen: true,
@@ -187,93 +187,8 @@ export const ExamManagementView: React.FC<ExamManagementViewProps> = ({
         // Ignored
       }
     }
-    return [
-      {
-        id: "sub-12a1-01",
-        examId: "exam-sample-50p-01",
-        examTitle: "Kiểm tra định kỳ Giữa Học kỳ I - Môn Tin học 12 (50 phút)",
-        variantCode: "101",
-        candidateNumber: "12A1_01",
-        studentId: "12a101",
-        studentName: "Nguyễn Văn An",
-        className: "12A1",
-        startTime: Date.now() - 3600000 * 3,
-        submitTime: Date.now() - 3600000 * 2.2,
-        timeSpentSeconds: 2880,
-        tabSwitchCount: 0,
-        violations: [],
-        isDisqualified: false,
-        isAutoSubmitted: false,
-        mcScore: 5.5,
-        tfScore: 3.5,
-        saScore: 0,
-        totalScore: 9.0,
-        totalCorrectMc: 22,
-        totalCorrectTfStatements: 14,
-        totalCorrectSa: 0,
-        details: [],
-      },
-      {
-        id: "sub-12a1-02",
-        examId: "exam-sample-50p-01",
-        variantCode: "102",
-        candidateNumber: "12A1_02",
-        studentId: "12a102",
-        studentName: "Trần Thị Bình",
-        className: "12A1",
-        startTime: Date.now() - 3600000 * 3,
-        submitTime: Date.now() - 3600000 * 2.1,
-        timeSpentSeconds: 3000,
-        tabSwitchCount: 1,
-        violations: [
-          {
-            timestamp: Date.now() - 3600000 * 2.5,
-            type: "tab_switch",
-            description: "Chuyển sang tab khác lúc 09:15",
-          },
-        ],
-        isDisqualified: false,
-        isAutoSubmitted: false,
-        mcScore: 4.5,
-        tfScore: 2.5,
-        saScore: 0,
-        totalScore: 7.0,
-        totalCorrectMc: 18,
-        totalCorrectTfStatements: 10,
-        totalCorrectSa: 0,
-        details: [],
-      },
-      {
-        id: "sub-12a2-01",
-        examId: "exam-sample-50p-01",
-        variantCode: "103",
-        candidateNumber: "12A2_05",
-        studentId: "12a205",
-        studentName: "Lê Hoàng Cường",
-        className: "12A2",
-        startTime: Date.now() - 3600000 * 3,
-        submitTime: Date.now() - 3600000 * 2.8,
-        timeSpentSeconds: 720,
-        tabSwitchCount: 4,
-        violations: [
-          { timestamp: Date.now() - 3600000 * 2.9, type: "tab_switch", description: "Rời màn hình lần 1" },
-          { timestamp: Date.now() - 3600000 * 2.85, type: "window_blur", description: "Alt+Tab mở ứng dụng khác" },
-          { timestamp: Date.now() - 3600000 * 2.82, type: "tab_switch", description: "Mở tab ChatGPT" },
-          { timestamp: Date.now() - 3600000 * 2.8, type: "fullscreen_exit", description: "Thoát toàn màn hình lần 4" },
-        ],
-        isDisqualified: true,
-        disqualifiedReason: "Vi phạm quy chế thi trực tuyến 4 lần (vượt quá giới hạn 3 lần)",
-        isAutoSubmitted: true,
-        mcScore: 0.0,
-        tfScore: 0.0,
-        saScore: 0,
-        totalScore: 0.0,
-        totalCorrectMc: 2,
-        totalCorrectTfStatements: 1,
-        totalCorrectSa: 0,
-        details: [],
-      },
-    ];
+    // Không bịa bài nộp mẫu: chưa có dữ liệu thì danh sách trống.
+    return [];
   });
 
   // Tự động lưu kỳ thi vào localStorage và đồng bộ lên Server
@@ -285,10 +200,13 @@ export const ExamManagementView: React.FC<ExamManagementViewProps> = ({
       // Ignored
     }
     // Gửi ngay lên máy chủ để các thiết bị khác (điện thoại của học sinh) nhận được ngay lập tức
+    // Đề mẫu demo không bao giờ đồng bộ lên server thành đề thật.
+    const realExams = newExams.filter((e) => e.id !== "exam-sample-50p-01");
+    if (realExams.length === 0) return;
     fetch("/api/exams", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ exams: newExams }),
+      body: JSON.stringify({ exams: realExams }),
     }).catch((err) => console.warn("Lỗi đồng bộ exams lên server:", err));
   };
 
@@ -311,12 +229,14 @@ export const ExamManagementView: React.FC<ExamManagementViewProps> = ({
         console.warn("Lỗi tải exams từ máy chủ:", err);
       }
 
-      // Nếu máy chủ chưa có mà local có, đồng bộ local lên máy chủ
-      if (exams.length > 0) {
+      // Nếu máy chủ chưa có mà local có đề thật, đồng bộ lên máy chủ
+      // (trừ đề mẫu demo — không để đề mẫu thành đề thật cho học sinh).
+      const realLocalExams = exams.filter((e) => e.id !== "exam-sample-50p-01");
+      if (realLocalExams.length > 0) {
         fetch("/api/exams", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ exams }),
+          body: JSON.stringify({ exams: realLocalExams }),
         }).catch(() => {});
       }
     };

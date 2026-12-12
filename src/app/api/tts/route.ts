@@ -41,10 +41,12 @@ function synthesizeQueued(
     const cached = serverAudioCache.get(cacheKey);
     if (cached) return cached;
 
-    // Thử tối đa 3 lần, nghỉ ngắn giữa các lần: IP máy chủ dùng chung
-    // thỉnh thoảng bị Microsoft ngắt kết nối, lần thử lại thường qua được.
+    // Thử tối đa 4 lần, nghỉ giãn dần + ngẫu nhiên giữa các lần: IP máy chủ
+    // dùng chung thỉnh thoảng bị Microsoft ngắt kết nối, nhất là khi nhiều
+    // instance Vercel tổng hợp song song; nhịp ngẫu nhiên giúp các instance
+    // không thử lại cùng một lúc rồi va nhau tiếp (banner lỗi đỏ 11/12/2026).
     let lastError: unknown = null;
-    for (let attempt = 0; attempt < 3; attempt++) {
+    for (let attempt = 0; attempt < 4; attempt++) {
       try {
         const audioBuffer = await synthesizeEdgeTTS(text, { voice, rate });
         if (serverAudioCache.size > 1000) {
@@ -59,12 +61,13 @@ function synthesizeQueued(
           `[TTS] Microsoft Edge lỗi (lần ${attempt + 1}):`,
           err instanceof Error ? err.message : err
         );
-        if (attempt < 2) {
-          await new Promise((r) => setTimeout(r, attempt === 0 ? 500 : 1200));
+        if (attempt < 3) {
+          const backoff = [500, 1200, 2500][attempt] + Math.random() * 400;
+          await new Promise((r) => setTimeout(r, backoff));
         }
       }
     }
-    console.error("[TTS] Microsoft Edge thất bại cả 3 lần:", lastError);
+    console.error("[TTS] Microsoft Edge thất bại cả 4 lần:", lastError);
     throw lastError instanceof Error ? lastError : new Error("Edge TTS failed");
   });
 

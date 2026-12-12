@@ -1,7 +1,7 @@
 import { User, StudentAttempt } from "@/types";
 import { GoogleDriveStorage } from "./googleDriveStorage";
 import { getDefaultServiceAccount, getGoogleAccessToken, ServiceAccountCredentials } from "../googleAuth";
-import { getUserAccountType } from "./storageAdapter";
+import { getUserAccountType, StorageAdapter } from "./storageAdapter";
 import { getTopicDisplayName } from "@/lib/topicMap";
 
 export interface StudentProgressItem {
@@ -88,7 +88,9 @@ export class GoogleSheetsSync {
       const correctCount = uniqueAttempts.filter((a) => a.isCorrect).length;
       const incorrectCount = totalQuestions - correctCount;
       const accuracyPercent = totalQuestions > 0 ? Math.round((correctCount / totalQuestions) * 100) : 0;
-      const averageScore = totalQuestions > 0 ? Math.round((correctCount / totalQuestions) * 100) / 10 : 0;
+      // Điểm ước lượng theo trọng số Bộ (cùng công thức dashboard) thay vì
+      // tỉ lệ đúng x10 — hai tab không còn lệch điểm cùng một HS.
+      const averageScore = StorageAdapter.computeWeightedThptScore(uniqueAttempts);
 
       // Các chuyên đề đã làm (hiển thị TÊN chuyên đề, không hiện topicId thô)
       const topicCounts = new Map<string, number>();

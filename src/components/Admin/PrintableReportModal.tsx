@@ -86,7 +86,7 @@ export const PrintableReportModal: React.FC<PrintableReportModalProps> = ({
         {/* Printable Content Body */}
         <div
           ref={printAreaRef}
-          className="flex-1 overflow-y-auto p-6 sm:p-8 space-y-6 text-slate-800 dark:text-slate-200 print:text-black print:p-0 print:overflow-visible font-serif"
+          className="sino-print-area flex-1 overflow-y-auto p-6 sm:p-8 space-y-6 text-slate-800 dark:text-slate-200 print:text-black print:p-0 print:overflow-visible font-serif"
         >
           {/* Header Quốc hiệu & Đơn vị */}
           <div className="grid grid-cols-2 gap-4 text-center pb-4 border-b border-slate-300 print:border-black">

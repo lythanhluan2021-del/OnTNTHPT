@@ -698,35 +698,51 @@ class TTSManager {
     controller: AbortController,
     opts?: { silent?: boolean }
   ): Promise<ServerAudioResult | null> {
-    try {
-      const res = await fetch("/api/tts", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        signal: controller.signal,
-        body: JSON.stringify(body),
-      });
-      if (!res.ok) {
-        const errData = await res.json().catch(() => ({}));
-        // Tải trước (chạy nền) không hiện banner để khỏi làm phiền lúc học.
-        if (opts?.silent) return null;
-        if (res.status === 401) {
-          this.errorMessageState = "Phiên đăng nhập đã hết hạn, em đăng nhập lại nhé.";
-        } else if (res.status === 429) {
-          this.errorMessageState = "Máy chủ đang đông, em thử lại sau ít phút nhé.";
-        } else if (typeof errData.message === "string" && errData.message.trim()) {
-          this.errorMessageState = errData.message.trim();
-        } else {
-          this.errorMessageState = "Máy chủ đọc đề tạm lỗi, em bấm Đọc lại sau ít giây nhé.";
+    // Microsoft thỉnh thoảng ngắt kết nối phía máy chủ (502) khi nhiều lượt
+    // tổng hợp va nhau — tự thử lại vài lần trước khi hiện banner lỗi đỏ
+    // (thầy báo lỗi lại tối 11/12/2026). 401/429 không thử lại.
+    const maxAttempts = opts?.silent ? 2 : 4;
+    for (let attempt = 0; attempt < maxAttempts; attempt++) {
+      if (controller.signal.aborted) return null;
+      if (attempt > 0) {
+        const backoff = [700, 1500, 2500][attempt - 1] + Math.random() * 400;
+        await new Promise((r) => setTimeout(r, backoff));
+        if (controller.signal.aborted) return null;
+      }
+      try {
+        const res = await fetch("/api/tts", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          signal: controller.signal,
+          body: JSON.stringify(body),
+        });
+        if (!res.ok) {
+          const retryable = res.status === 500 || res.status === 502 || res.status === 503;
+          if (retryable && attempt < maxAttempts - 1) continue;
+          const errData = await res.json().catch(() => ({}));
+          // Tải trước (chạy nền) không hiện banner để khỏi làm phiền lúc học.
+          if (opts?.silent) return null;
+          if (res.status === 401) {
+            this.errorMessageState = "Phiên đăng nhập đã hết hạn, em đăng nhập lại nhé.";
+          } else if (res.status === 429) {
+            this.errorMessageState = "Máy chủ đang đông, em thử lại sau ít phút nhé.";
+          } else if (typeof errData.message === "string" && errData.message.trim()) {
+            this.errorMessageState = errData.message.trim();
+          } else {
+            this.errorMessageState = "Máy chủ đọc đề tạm lỗi, em bấm Đọc lại sau ít giây nhé.";
+          }
+          this.notify();
+          return null;
         }
-        this.notify();
+        const blob = await res.blob();
+        return { url: URL.createObjectURL(blob), blob };
+      } catch (err: any) {
+        if (err.name === "AbortError" || controller.signal.aborted) return null;
+        if (attempt < maxAttempts - 1) continue;
         return null;
       }
-      const blob = await res.blob();
-      return { url: URL.createObjectURL(blob), blob };
-    } catch (err: any) {
-      if (err.name === "AbortError" || controller.signal.aborted) return null;
-      return null;
     }
+    return null;
   }
 
   /**
@@ -806,7 +822,13 @@ class TTSManager {
     }
     if (generation !== this.speechGeneration) return;
 
-    // 3. Tải âm thanh từ máy chủ rồi phát.
+    // 3. Tải âm thanh từ máy chủ rồi phát. Hủy lượt tải trước đang chạy để
+    // câu hiện tại không tổng hợp song song với câu tiếp theo — Microsoft
+    // ngắt kết nối khi 2 lượt va nhau (banner lỗi đỏ tối 11/12/2026).
+    if (this.prefetchAbortController) {
+      this.prefetchAbortController.abort();
+      this.prefetchAbortController = null;
+    }
     this.currentSpeechCacheKey = cacheKey;
     this.isLoadingState = true;
     this.notify();
@@ -904,6 +926,19 @@ class TTSManager {
       return;
     }
     if (this.audioCache.has(cacheKey) || this.inFlightCacheKeys.has(cacheKey)) return;
+
+    // Câu hiện tại đang tải giọng thì chờ nó xong mới tải trước, tránh 2
+    // lượt tổng hợp song song làm Microsoft ngắt kết nối cả hai.
+    if (this.isLoadingState) {
+      await new Promise((r) => setTimeout(r, 1500));
+      if (
+        this.isLoadingState ||
+        this.audioCache.has(cacheKey) ||
+        this.inFlightCacheKeys.has(cacheKey)
+      ) {
+        return;
+      }
+    }
 
     if (this.prefetchAbortController) {
       this.prefetchAbortController.abort();

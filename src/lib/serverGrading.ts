@@ -258,24 +258,59 @@ export function gradeMockSubmissionDetails(
   let totalCorrectSa = 0;
   let ungradableCount = 0;
 
+  const seenQuestionIds = new Set<string>();
   const details = clientDetails.map((d) => {
+    // Chống nộp trùng 1 câu nhiều lần để nhân điểm: bản sao tính 0.
+    if (seenQuestionIds.has(d.questionId)) {
+      return { ...d, isCorrect: false, earnedScore: 0 };
+    }
+    seenQuestionIds.add(d.questionId);
     const entry = getBankEntry(d.questionId);
-    if (!entry) {
+    const bankType = entry?.type ?? "multiple_choice";
+    if (!entry || bankType !== d.type) {
       ungradableCount++;
-      return d;
+      return { ...d, isCorrect: false, earnedScore: 0 };
+    }
+    // shuffleMap phải là hoán vị đầy đủ, không phải map tự chế ánh xạ nhãn
+    // chọn thẳng tới nhãn đúng.
+    if (d.type === "multiple_choice" && d.shuffleMap?.mc) {
+      const vals = Object.values(d.shuffleMap.mc);
+      const keys = Object.keys(d.shuffleMap.mc);
+      const isPermutation =
+        keys.length === 4 &&
+        vals.length === 4 &&
+        new Set(vals).size === 4 &&
+        vals.every((v) => ["A", "B", "C", "D"].includes(v)) &&
+        keys.every((k) => ["A", "B", "C", "D"].includes(k));
+      if (!isPermutation) {
+        ungradableCount++;
+        return { ...d, isCorrect: false, earnedScore: 0 };
+      }
+    }
+    if (d.type === "true_false" && d.shuffleMap?.tf && entry.tfItems) {
+      const vals = Object.values(d.shuffleMap.tf);
+      const itemIds = new Set(entry.tfItems.map((i) => i.id));
+      const isPermutation =
+        vals.length === entry.tfItems.length &&
+        new Set(vals).size === vals.length &&
+        vals.every((v) => itemIds.has(v));
+      if (!isPermutation) {
+        ungradableCount++;
+        return { ...d, isCorrect: false, earnedScore: 0 };
+      }
     }
     // MC: gỡ đảo nhãn rồi so với correctAnswer gốc. Chưa chọn (null) = sai
     // (vẫn chấm được khi có map); thiếu map thì giữ điểm client.
     if (d.type === "multiple_choice") {
       if (!entry.correctAnswer || !d.shuffleMap?.mc || (d.studentAnswer !== null && typeof d.studentAnswer !== "string")) {
         ungradableCount++;
-        return d;
+        return { ...d, isCorrect: false, earnedScore: 0 };
       }
       const originalLabel =
         d.studentAnswer === null ? null : d.shuffleMap.mc[d.studentAnswer];
       if (d.studentAnswer !== null && originalLabel === undefined) {
         ungradableCount++;
-        return d;
+        return { ...d, isCorrect: false, earnedScore: 0 };
       }
       const isCorrect = originalLabel === entry.correctAnswer;
       if (isCorrect) {
@@ -293,7 +328,7 @@ export function gradeMockSubmissionDetails(
     if (d.type === "true_false") {
       if (!entry.tfItems || entry.tfItems.length === 0 || !d.shuffleMap?.tf || (d.studentAnswer !== null && typeof d.studentAnswer !== "object")) {
         ungradableCount++;
-        return d;
+        return { ...d, isCorrect: false, earnedScore: 0 };
       }
       const original = unshuffleSelectedTF(d.shuffleMap, (d.studentAnswer ?? {}) as Record<string, boolean>);
       let correctCount = 0;
@@ -316,7 +351,7 @@ export function gradeMockSubmissionDetails(
     if (d.type === "short_answer") {
       if (entry.shortAnswer == null || typeof d.studentAnswer !== "string") {
         ungradableCount++;
-        return d;
+        return { ...d, isCorrect: false, earnedScore: 0 };
       }
       const isCorrect = checkShortAnswer(entry.shortAnswer, d.studentAnswer);
       if (isCorrect) {
@@ -326,7 +361,7 @@ export function gradeMockSubmissionDetails(
       return { ...d, isCorrect, earnedScore: isCorrect ? 0.25 : 0, maxScore: 0.25, correctAnswer: entry.shortAnswer };
     }
     ungradableCount++;
-    return d;
+    return { ...d, isCorrect: false, earnedScore: 0 };
   });
 
   const totalScore = Math.min(10, round2(mcScore + tfScore + saScore));
@@ -359,8 +394,18 @@ export function gradeStrictSubmissionDetails(
   if (!Array.isArray(clientDetails) || clientDetails.length === 0 || !answerKeyMap) {
     return emptyScores(clientDetails ?? []);
   }
-  const hasSa = clientDetails.some((d) => d.type === "short_answer");
-  const mcTotal = clientDetails.filter((d) => d.type === "multiple_choice").length;
+  // Mẫu số lấy từ answerKeyMap của mã đề (không tin details client gửi:
+  // nộp 1 câu đúng duy nhất không được 6/6 phần MC).
+  const keyEntries = Object.entries(answerKeyMap);
+  const hasSa = keyEntries.some(
+    ([qid, v]) =>
+      typeof v === "string" &&
+      clientDetails.some((d) => d.questionId === qid && d.type === "short_answer")
+  );
+  const mcTotal = Math.max(
+    clientDetails.filter((d) => d.type === "multiple_choice").length,
+    0
+  );
   const saTotal = clientDetails.filter((d) => d.type === "short_answer").length;
 
   let totalCorrectMc = 0;
@@ -369,16 +414,21 @@ export function gradeStrictSubmissionDetails(
   let tfScore = 0;
   let ungradableCount = 0;
 
+  const seenStrictIds = new Set<string>();
   const details = clientDetails.map((d) => {
+    if (seenStrictIds.has(d.questionId)) {
+      return { ...d, isCorrect: false, earnedScore: 0 };
+    }
+    seenStrictIds.add(d.questionId);
     const key = answerKeyMap[d.questionId];
     if (key === undefined) {
       ungradableCount++;
-      return d;
+      return { ...d, isCorrect: false, earnedScore: 0 };
     }
     if (d.type === "multiple_choice") {
       if (typeof key !== "string") {
         ungradableCount++;
-        return d;
+        return { ...d, isCorrect: false, earnedScore: 0 };
       }
       const isCorrect = d.studentAnswer === key;
       if (isCorrect) totalCorrectMc++;
@@ -387,7 +437,7 @@ export function gradeStrictSubmissionDetails(
     if (d.type === "true_false") {
       if (typeof key !== "object" || key === null || typeof d.studentAnswer !== "object" || d.studentAnswer === null) {
         ungradableCount++;
-        return d;
+        return { ...d, isCorrect: false, earnedScore: 0 };
       }
       const keyMap = key as Record<string, boolean>;
       const studentTf = d.studentAnswer as Record<string, boolean>;
@@ -410,14 +460,14 @@ export function gradeStrictSubmissionDetails(
     if (d.type === "short_answer") {
       if (typeof key !== "string" || typeof d.studentAnswer !== "string") {
         ungradableCount++;
-        return d;
+        return { ...d, isCorrect: false, earnedScore: 0 };
       }
       const isCorrect = checkShortAnswer(key, d.studentAnswer);
       if (isCorrect) totalCorrectSa++;
       return { ...d, isCorrect, earnedScore: isCorrect ? 0.25 : 0, maxScore: 0.25, correctAnswer: key };
     }
     ungradableCount++;
-    return d;
+    return { ...d, isCorrect: false, earnedScore: 0 };
   });
 
   const mcScore = round2((totalCorrectMc / (mcTotal || 1)) * (hasSa ? 4.5 : 6.0));

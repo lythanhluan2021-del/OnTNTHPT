@@ -229,3 +229,20 @@ html.dark .border-slate-200\/90 {
   animation: scaleUp 0.25s ease-out forwards;
 }
 
+
+/* In báo cáo: chỉ in vùng .sino-print-area, ẩn toàn bộ giao diện phía sau */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  .sino-print-area,
+  .sino-print-area * {
+    visibility: visible;
+  }
+  .sino-print-area {
+    position: absolute;
+    inset: 0;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+}
