@@ -118,7 +118,7 @@ interface AccountRequestItem {
 }
 
 export default function AdminDashboardPage() {
-  const { user, isLoggedIn, isAdmin, login, logout, changePassword } = useAuth();
+  const { user, isLoggedIn, isAdmin, isFullAdmin, isTeacher, login, logout, changePassword } = useAuth();
 
   // 1. Data States
   const [overview, setOverview] = useState<AdminDashboardOverview | null>(null);
@@ -155,6 +155,7 @@ export default function AdminDashboardPage() {
     id: "",
     username: "",
     fullName: "",
+    school: "",
     className: "12A1",
     accountType: "official" as "official" | "free",
     newPassword: "",
@@ -178,6 +179,7 @@ export default function AdminDashboardPage() {
   const [newStudentForm, setNewStudentForm] = useState({
     username: "",
     fullName: "",
+    school: "",
     className: "12A1",
     password: "",
   });
@@ -333,6 +335,7 @@ export default function AdminDashboardPage() {
         setNewStudentForm({
           username: "",
           fullName: req.fullName,
+          school: "",
           className: req.className,
           password: "",
         });
@@ -489,7 +492,7 @@ export default function AdminDashboardPage() {
         fetchMatrixData(selectedClass);
       } else if (activeTab === "users") {
         void fetchUsers(true);
-        void fetchAccountRequests();
+        if (isFullAdmin) void fetchAccountRequests();
       }
     } else {
       setIsLoading(false);
@@ -752,7 +755,7 @@ export default function AdminDashboardPage() {
 
       soundManager.playSuccess();
       setFormNotification({ type: "success", message: data.message });
-      setNewStudentForm({ username: "", fullName: "", className: newStudentForm.className, password: "" });
+      setNewStudentForm({ username: "", fullName: "", school: newStudentForm.school, className: newStudentForm.className, password: "" });
       fetchData(selectedClass);
     } catch (err: any) {
       soundManager.playError();
@@ -979,7 +982,7 @@ export default function AdminDashboardPage() {
       const res = await fetch("/api/admin/students", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ students: studentsToImport }),
+        body: JSON.stringify({ students: studentsToImport.map((st: any) => ({ ...st, school: st.school || newStudentForm.school.trim() || undefined })) }),
       });
 
       const data = await res.json();
@@ -1013,6 +1016,7 @@ export default function AdminDashboardPage() {
       id: userAcc?.id || st.studentId,
       username: st.username,
       fullName: st.fullName,
+      school: st.school || userAcc?.school || "",
       className: st.className || "12A1",
       accountType: resolvedAccountType,
       newPassword: "",
@@ -1036,6 +1040,7 @@ export default function AdminDashboardPage() {
       const payload: any = {
         fullName: editingStudentForm.fullName.trim(),
         username: editingStudentForm.username.trim().toLowerCase(),
+        school: editingStudentForm.school.trim(),
         className: editingStudentForm.className.trim(),
         accountType: editingStudentForm.accountType,
       };
@@ -1703,11 +1708,13 @@ export default function AdminDashboardPage() {
                 SINO – Dashboard Quản Lý Ôn Thi Thông Minh
               </h1>
               <span className="text-[10px] uppercase tracking-wider font-extrabold bg-indigo-100 dark:bg-indigo-900 text-indigo-800 dark:text-indigo-200 px-2 py-0.5 rounded-full shadow-neu-flat-xs flex-shrink-0">
-                Admin
+                {isTeacher ? `Giáo viên${user?.school ? ` • ${user.school}` : ""}` : "Admin"}
               </span>
             </div>
             <p className="text-xs text-slate-500 dark:text-slate-400 font-medium">
-              SINO • Bản quyền thuộc về Ban quản lý dự án Khoa học kỹ thuật
+              {isTeacher
+                ? "Bạn chỉ quản lý học sinh trường mình: cấp tài khoản, xem tiến trình và bài nộp."
+                : "SINO • Bản quyền thuộc về Ban quản lý dự án Khoa học kỹ thuật"}
             </p>
             {/* Huy hiệu trạng thái Lưu trữ Đám mây Google Drive */}
             <div className="flex items-center gap-2 pt-1 flex-wrap">
@@ -1766,7 +1773,8 @@ export default function AdminDashboardPage() {
             </span>
           </div>
 
-          {/* Nút Đồng bộ Google Sheet & Drive */}
+          {/* Nút Đồng bộ Google Sheet & Drive: chỉ admin */}
+          {isFullAdmin && (
           <button
             type="button"
             onClick={handleSyncGoogleSheet}
@@ -1777,8 +1785,10 @@ export default function AdminDashboardPage() {
             <FileSpreadsheet className={`w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 ${isSyncingGoogleSheet ? "animate-spin" : ""}`} />
             <span>{isSyncingGoogleSheet ? "Đang đồng bộ..." : "Đồng Bộ Sheet & Drive"}</span>
           </button>
+          )}
 
-          {/* Nút Mở Thư Mục Google Drive */}
+          {/* Nút Mở Thư Mục Google Drive: chỉ admin */}
+          {isFullAdmin && (
           <a
             href={googleSheetUrl || "https://drive.google.com/drive/folders/19toY6VB5iERD2D9-tirycSjEz_YQbowL"}
             target="_blank"
@@ -1789,6 +1799,7 @@ export default function AdminDashboardPage() {
             <ExternalLink className="w-3.5 h-3.5" />
             <span>Mở Drive</span>
           </a>
+          )}
 
           {/* Nút Làm mới */}
           <button
@@ -1833,6 +1844,11 @@ export default function AdminDashboardPage() {
       </div>
 
       <div className="max-w-7xl mx-auto space-y-6">
+        {isTeacher && !user?.school && (
+          <div className="p-4 rounded-neu bg-amber-50 border border-amber-200 text-amber-800 text-xs font-bold">
+            Tài khoản giáo viên của bạn chưa được quản trị viên gán trường nên chưa quản lý được học sinh nào. Vui lòng liên hệ quản trị viên.
+          </div>
+        )}
         {/* Navigation Tabs Bar */}
         <div className="flex items-center gap-2 p-1.5 bg-[#e6ecf5] dark:bg-[#181f2a] rounded-neu shadow-neu-inset-sm max-w-full overflow-x-auto whitespace-nowrap flex-nowrap sm:flex-wrap">
           <button
@@ -1955,6 +1971,7 @@ export default function AdminDashboardPage() {
             <span>Khảo Thí &amp; Chống Gian Lận</span>
           </button>
 
+          {isFullAdmin && (
           <button
             onClick={() => {
               soundManager.playClick();
@@ -1969,6 +1986,7 @@ export default function AdminDashboardPage() {
             <Flag className="w-3.5 h-3.5" />
             <span>Góp Ý / Cờ Đỏ</span>
           </button>
+          )}
         </div>
 
         {/* ======================================================== */}
@@ -2159,6 +2177,7 @@ export default function AdminDashboardPage() {
               <span>Cấp Tài Khoản</span>
             </button>
 
+            {isFullAdmin && (
             <button
               onClick={() => {
                 soundManager.playClick();
@@ -2170,6 +2189,7 @@ export default function AdminDashboardPage() {
               <Cloud className="w-3.5 h-3.5 text-emerald-600" />
               <span className="hidden sm:inline">Đồng Bộ Drive</span>
             </button>
+            )}
 
             <button
               onClick={exportToCSV}
@@ -2192,6 +2212,7 @@ export default function AdminDashboardPage() {
               <span className="hidden sm:inline">In Báo Cáo (PDF)</span>
             </button>
 
+            {isFullAdmin && (
             <button
               onClick={handleResetData}
               disabled={isResetting}
@@ -2202,6 +2223,7 @@ export default function AdminDashboardPage() {
               <span className="hidden sm:inline">{isResetting ? "Đang dọn..." : "Dọn Dữ Liệu Mẫu"}</span>
               <span className="sm:hidden">Dọn Mẫu</span>
             </button>
+            )}
           </div>
         </div>
 
@@ -2695,7 +2717,8 @@ export default function AdminDashboardPage() {
                               )}
                             </button>
 
-                            {/* Xóa */}
+                            {/* Xóa: chỉ admin */}
+                            {isFullAdmin && (
                             <button
                               onClick={() => handleDeleteStudent(st)}
                               className="p-1.5 rounded-neu-sm bg-[#e6ecf5] shadow-neu-flat-xs active:shadow-neu-inset text-rose-500 hover:text-rose-700 transition"
@@ -2703,6 +2726,7 @@ export default function AdminDashboardPage() {
                             >
                               <Trash2 className="w-3.5 h-3.5" />
                             </button>
+                            )}
                           </div>
                         </td>
                       </tr>
@@ -2721,7 +2745,9 @@ export default function AdminDashboardPage() {
       {/* ======================================================== */}
       {activeTab === "users" && (
         <>
-          {/* Yêu cầu cấp tài khoản (học sinh gửi từ trang đăng nhập) */}
+          {/* Yêu cầu cấp tài khoản: chỉ admin duyệt */}
+          {isFullAdmin && (
+          <>
           <div className="bg-[#e6ecf5] p-4 rounded-neu shadow-neu-flat border border-white/60 space-y-3 mb-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <div>
@@ -2819,10 +2845,15 @@ export default function AdminDashboardPage() {
             )}
           </div>
 
+          </>
+          )}
+
           <UserManagementView
             users={allUserAccounts}
             students={students}
             currentUserId={user?.id}
+            actorRole={user?.role}
+            actorSchool={user?.school || ""}
             onRefresh={() => fetchData(selectedClass)}
             onViewStudentDetail={(studentId) => {
               const found = students.find((s) => s.studentId === studentId);
@@ -3382,13 +3413,14 @@ export default function AdminDashboardPage() {
           subjects={INITIAL_SUBJECTS}
           questions={INITIAL_QUESTIONS}
           allClasses={overview?.classes || ["12A1", "12A2", "12A3", "12A4"]}
+          canManageExams={isFullAdmin}
         />
       )}
 
       {/* ======================================================== */}
       {/* TAB 6: GÓP Ý / CỜ ĐỎ BÁO LỖI CÂU HỎI */}
       {/* ======================================================== */}
-      {activeTab === "feedback" && <FeedbackAdminView />}
+      {isFullAdmin && activeTab === "feedback" && <FeedbackAdminView />}
       </div>
 
       {/* ======================================================== */}
@@ -3517,6 +3549,23 @@ export default function AdminDashboardPage() {
                   </div>
                 </div>
 
+                {isTeacher ? (
+                  <p className="text-xs font-bold text-indigo-800 bg-indigo-50 border border-indigo-200/60 rounded-neu-sm px-3 py-2">
+                    Học sinh trường: {user?.school || "(chưa được gán trường)"}
+                  </p>
+                ) : (
+                <div className="space-y-1">
+                  <label className="text-xs font-bold text-slate-700 px-1">Trường:</label>
+                  <input
+                    type="text"
+                    value={newStudentForm.school}
+                    onChange={(e) => setNewStudentForm({ ...newStudentForm, school: e.target.value })}
+                    placeholder="Ví dụ: THPT Nguyễn Sinh Sắc"
+                    className="w-full px-3.5 py-2.5 rounded-neu-sm bg-[#e6ecf5] shadow-neu-inset text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500/40"
+                  />
+                </div>
+                )}
+
                 <div className="space-y-1">
                   <label className="text-xs font-bold text-slate-700 px-1">
                     Mật khẩu ban đầu:
@@ -3545,6 +3594,22 @@ export default function AdminDashboardPage() {
             ) : (
               /* TAB 2: BULK IMPORT */
               <div className="space-y-4">
+                {isTeacher ? (
+                  <p className="text-xs font-bold text-indigo-800 bg-indigo-50 border border-indigo-200/60 rounded-neu-sm px-3 py-2">
+                    Nhập học sinh trường: {user?.school || "(chưa được gán trường)"}
+                  </p>
+                ) : (
+                  <div className="space-y-1">
+                    <label className="text-xs font-bold text-slate-700 px-1">Trường của danh sách này:</label>
+                    <input
+                      type="text"
+                      value={newStudentForm.school}
+                      onChange={(e) => setNewStudentForm({ ...newStudentForm, school: e.target.value })}
+                      placeholder="Ví dụ: THPT Nguyễn Sinh Sắc"
+                      className="w-full px-3.5 py-2.5 rounded-neu-sm bg-[#e6ecf5] shadow-neu-inset text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500/40"
+                    />
+                  </div>
+                )}
                 {/* Thanh chọn phương thức: Tải lên Excel vs Dán văn bản */}
                 <div className="flex items-center gap-1.5 p-1 rounded-neu-sm bg-[#e6ecf5] shadow-neu-inset-sm">
                   <button
@@ -4145,6 +4210,19 @@ export default function AdminDashboardPage() {
                   </select>
                 </div>
               </div>
+
+              {!isTeacher && (
+              <div>
+                <label className="block text-xs font-bold text-slate-600 mb-1">Trường</label>
+                <input
+                  type="text"
+                  value={editingStudentForm.school}
+                  onChange={(e) => setEditingStudentForm({ ...editingStudentForm, school: e.target.value })}
+                  placeholder="Ví dụ: THPT Nguyễn Sinh Sắc"
+                  className="w-full px-3.5 py-2 rounded-neu-sm bg-[#e6ecf5] shadow-neu-inset text-xs font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500/40"
+                />
+              </div>
+              )}
 
               {/* Phân Loại Nguồn Tài Khoản */}
               <div>

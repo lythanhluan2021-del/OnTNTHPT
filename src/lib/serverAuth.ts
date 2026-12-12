@@ -117,3 +117,17 @@ export async function requireAdmin(req: NextRequest): Promise<AuthResult> {
   }
   return result;
 }
+
+/**
+ * Yêu cầu phiên admin HOẶC giáo viên theo JWT (cho middleware Edge).
+ * Handler phía server vẫn phải đối chiếu lại bản ghi DB (staffAuth) —
+ * JWT chỉ là lớp chặn sớm, không phải nguồn quyền cuối cùng.
+ */
+export async function requireStaffJwt(req: NextRequest): Promise<AuthResult> {
+  const result = await verifySessionToken(req);
+  if (!result.ok) return result;
+  if (result.user.role !== "admin" && result.user.role !== "teacher") {
+    return { ok: false, status: 403, message: "Tài khoản này không có quyền quản trị." };
+  }
+  return result;
+}

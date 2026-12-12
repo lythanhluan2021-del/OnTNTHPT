@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import { StorageAdapter } from "@/lib/db/storageAdapter";
-import { requireAuth, requireAdmin } from "@/lib/serverAuth";
+import { requireAuth } from "@/lib/serverAuth";
+import { requireStaff } from "@/lib/staffAuth";
+import { canManageUser, isAdmin, isTeacher } from "@/lib/permissions";
 import { WEEK24_PAPERS, isWeek24PaperId } from "@/lib/week24Papers";
 import {
   buildWeek24Leaderboard,
@@ -78,14 +80,17 @@ export async function GET(req: NextRequest) {
 }
 
 /**
- * POST /api/exams/week24 — thao tác của thầy (chỉ admin).
- * - {action:"reveal", paperId} / {action:"unreveal", paperId}: mở/khóa đáp án 1 đề.
+ * POST /api/exams/week24 — thao tác quản trị.
+ * - {action:"reveal", paperId} / {action:"unreveal", paperId}: mở/khóa đáp án
+ *   1 đề TOÀN hệ thống — chỉ admin (giáo viên không mở đáp án toàn hệ thống;
+ *   muốn mở riêng theo trường cần thầy quyết thêm, xem prosess.md).
  * - {action:"reopen", paperId, studentId}: mở lại lượt làm cho 1 HS ở 1 đề
+ *   (admin mọi HS; giáo viên chỉ HS trường mình)
  *   (xóa bài nộp cũ của HS đó ở đề đó).
  */
 export async function POST(req: NextRequest) {
   try {
-    const auth = await requireAdmin(req);
+    const auth = await requireStaff(req);
     if (!auth.ok) {
       return NextResponse.json({ success: false, message: auth.message }, { status: auth.status });
     }
@@ -99,6 +104,12 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ success: false, message: "paperId không phải đề Tuần 24–25." }, { status: 400 });
     }
     if (action === "reveal" || action === "unreveal") {
+      if (!isAdmin(auth.actor)) {
+        return NextResponse.json(
+          { success: false, message: "Chỉ quản trị viên toàn quyền mới mở/khóa đáp án thi thử toàn hệ thống." },
+          { status: 403 }
+        );
+      }
       const settings = await StorageAdapter.getWeek24Settings();
       const set = new Set(settings.revealedPaperIds);
       if (action === "reveal") set.add(paperId);
@@ -110,6 +121,15 @@ export async function POST(req: NextRequest) {
     if (action === "reopen") {
       if (!studentId || typeof studentId !== "string") {
         return NextResponse.json({ success: false, message: "Thiếu studentId." }, { status: 400 });
+      }
+      if (isTeacher(auth.actor)) {
+        const target = await StorageAdapter.getUserById(studentId);
+        if (!target || !canManageUser(auth.actor, target)) {
+          return NextResponse.json(
+            { success: false, message: "Học sinh này không thuộc trường của bạn." },
+            { status: 403 }
+          );
+        }
       }
       await StorageAdapter.resetStudentPaperSubmission(paperId, studentId);
       return NextResponse.json({ success: true, message: "Đã mở lại lượt làm cho học sinh." });

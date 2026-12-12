@@ -1,7 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
 import { StorageAdapter } from "@/lib/db/storageAdapter";
 import { ExamSubmission, ExamVariant } from "@/types/examManagement";
-import { requireAuth, requireAdmin } from "@/lib/serverAuth";
+import { requireAuth } from "@/lib/serverAuth";
+import { requireStaff } from "@/lib/staffAuth";
+import { canManageUser, isTeacher, visibleStudentIds } from "@/lib/permissions";
 import {
   gradeMockSubmissionDetails,
   gradeStrictSubmissionDetails,
@@ -12,8 +14,8 @@ export const dynamic = "force-dynamic";
 
 export async function GET(req: NextRequest) {
   try {
-    // M15: chỉ admin xem được bài nộp (admin poll 3 giây/lần).
-    const auth = await requireAdmin(req);
+    // Admin xem mọi bài nộp; giáo viên chỉ xem bài nộp HS trường mình.
+    const auth = await requireStaff(req);
     if (!auth.ok) {
       return NextResponse.json({ success: false, message: auth.message }, { status: auth.status });
     }
@@ -21,7 +23,12 @@ export async function GET(req: NextRequest) {
     const { searchParams } = new URL(req.url);
     const examId = searchParams.get("examId") || undefined;
 
-    const submissions = await StorageAdapter.getSubmissions(examId);
+    let submissions = await StorageAdapter.getSubmissions(examId);
+    if (isTeacher(auth.actor)) {
+      const users = await StorageAdapter.getUsers();
+      const allowed = visibleStudentIds(auth.actor, users) || new Set<string>();
+      submissions = submissions.filter((sub) => allowed.has(sub.studentId));
+    }
     return NextResponse.json({ success: true, submissions });
   } catch (error: any) {
     return NextResponse.json({ success: false, message: error.message }, { status: 500 });
@@ -264,8 +271,8 @@ export async function POST(req: NextRequest) {
 
 export async function DELETE(req: NextRequest) {
   try {
-    // M15: chỉ admin được thu hồi bài nộp (cho HS làm lại).
-    const auth = await requireAdmin(req);
+    // Admin thu hồi mọi bài nộp; giáo viên chỉ mở lại lượt cho HS trường mình.
+    const auth = await requireStaff(req);
     if (!auth.ok) {
       return NextResponse.json({ success: false, message: auth.message }, { status: auth.status });
     }
@@ -282,6 +289,15 @@ export async function DELETE(req: NextRequest) {
         { success: false, message: "Thiếu thông tin studentId." },
         { status: 400 }
       );
+    }
+    if (isTeacher(auth.actor)) {
+      const target = await StorageAdapter.getUserById(studentId);
+      if (!target || !canManageUser(auth.actor, target)) {
+        return NextResponse.json(
+          { success: false, message: "Học sinh này không thuộc trường của bạn." },
+          { status: 403 }
+        );
+      }
     }
     if (paperId) {
       await StorageAdapter.resetStudentPaperSubmission(paperId, studentId);

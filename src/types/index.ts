@@ -166,6 +166,10 @@ export interface User {
   username: string;
   fullName: string;
   role: UserRole;
+  // Trường của người dùng (phân quyền giáo viên theo trường, 12/12/2026):
+  // giáo viên chỉ quản lý HS có cùng school; HS cũ chưa gán thì để trống,
+  // chỉ admin quản lý cho tới khi admin gán trường.
+  school?: string;
   className?: string;
   schoolYear?: string;
   isActive: boolean;
@@ -190,6 +194,7 @@ export interface StudentProgressSummary {
   studentId: string;
   username: string;
   fullName: string;
+  school?: string;
   className: string;
   accountType?: AccountType;
   authProvider?: "credentials" | "google";

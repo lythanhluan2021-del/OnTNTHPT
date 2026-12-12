@@ -28,6 +28,7 @@ import {
   buildSubmissionLogRow,
 } from "./appsScriptBridge";
 import { getTopicDisplayName, getTopicChapter } from "@/lib/topicMap";
+import { sameSchool } from "@/lib/permissions";
 
 /**
  * Khóa ghi attempts trong cùng 1 instance (chuỗi promise nối tiếp).
@@ -784,6 +785,7 @@ export class StorageAdapter {
             ...oldUser,
             fullName: item.fullName.trim(),
             className: item.className ? item.className.trim() : oldUser.className,
+            school: item.school ? item.school.trim() : oldUser.school,
             role: item.role || oldUser.role,
             password: incomingPassword
               ? isHashedPassword(incomingPassword)
@@ -1758,6 +1760,7 @@ export class StorageAdapter {
         studentId: student.id,
         username: student.username,
         fullName: student.fullName,
+        school: student.school,
         className: student.className || "12A1",
         accountType: getUserAccountType(student),
         authProvider: student.authProvider || "credentials",
@@ -1936,10 +1939,21 @@ export class StorageAdapter {
    */
   static async getAdminDashboardData(
     className?: string,
-    accountTypeFilter?: "all" | "official" | "free"
+    accountTypeFilter?: "all" | "official" | "free",
+    // Phân quyền giáo viên: khi có schoolScope, chỉ tính HS trường đó
+    // (kể cả hoạt động gần đây/đăng nhập gần đây trong overview).
+    schoolScope?: string
   ): Promise<{ overview: AdminDashboardOverview; students: StudentProgressSummary[] }> {
-    const allUsers = await this.getUsers();
-    const allAttempts = await this.getAttempts();
+    let allUsers = await this.getUsers();
+    let allAttempts = await this.getAttempts();
+    if (schoolScope !== undefined) {
+      allUsers = allUsers.filter(
+        (u) => u.role === "student" && sameSchool(u.school, schoolScope)
+      );
+      allAttempts = allAttempts.filter((a) =>
+        allUsers.some((u) => matchStudentAttempt(a, u))
+      );
+    }
     // Đọc presence 1 lần gộp trước vòng tính từng HS (việc 21) — poll admin
     // 25s chỉ tốn thêm đúng 1 lệnh MGET, không GET từng HS trong vòng lặp.
     const presence = await this.getPresenceMap(allUsers.map((u) => u.id));
@@ -1950,12 +1964,14 @@ export class StorageAdapter {
 
   // =================== TIẾN ĐỘ THEO KẾ HOẠCH TUẦN (GD1) ===================
 
-  static async getWeeklyProgress(weekId?: string, className?: string): Promise<WeeklyProgressOverview> {
+  static async getWeeklyProgress(weekId?: string, className?: string, schoolScope?: string): Promise<WeeklyProgressOverview> {
     const allWeeks = getAllWeeklyPlans();
     const currentWeek = (weekId ? getWeeklyPlanById(weekId) : null) || allWeeks[0];
 
     const allUsers = await this.getUsers();
-    const studentUsers = allUsers.filter((u) => u.role === "student");
+    const studentUsers = allUsers.filter(
+      (u) => u.role === "student" && (schoolScope === undefined || sameSchool(u.school, schoolScope))
+    );
     const filteredUsers =
       className && className !== "all"
         ? studentUsers.filter((u) => u.className === className)
@@ -2049,10 +2065,12 @@ export class StorageAdapter {
     };
   }
 
-  static async getWeeklyMatrix(className?: string): Promise<{ weeks: WeekPlanItem[]; rows: WeeklyMatrixRow[] }> {
+  static async getWeeklyMatrix(className?: string, schoolScope?: string): Promise<{ weeks: WeekPlanItem[]; rows: WeeklyMatrixRow[] }> {
     const weeks = getAllWeeklyPlans();
     const allUsers = await this.getUsers();
-    const studentUsers = allUsers.filter((u) => u.role === "student");
+    const studentUsers = allUsers.filter(
+      (u) => u.role === "student" && (schoolScope === undefined || sameSchool(u.school, schoolScope))
+    );
     const filteredUsers =
       className && className !== "all"
         ? studentUsers.filter((u) => u.className === className)

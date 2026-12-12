@@ -25,7 +25,10 @@ interface LiveSession {
  * - Mở lại lượt làm cho từng HS (xóa bài nộp cũ của HS ở đề đó).
  * - Báo cáo lớp từng đề: TB, phân bố, câu sai nhiều nhất, chuyên đề yếu nhất, HS nguy cơ.
  */
-export const Week24AdminPanel: React.FC<{ questions: Question[] }> = ({ questions }) => {
+export const Week24AdminPanel: React.FC<{ questions: Question[]; canReveal?: boolean }> = ({
+  questions,
+  canReveal = true,
+}) => {
   const [revealed, setRevealed] = useState<string[]>([]);
   const [submissions, setSubmissions] = useState<ExamSubmission[]>([]);
   const [liveSessions, setLiveSessions] = useState<LiveSession[]>([]);
@@ -185,6 +188,7 @@ export const Week24AdminPanel: React.FC<{ questions: Question[] }> = ({ question
                   {stats.highestScore !== null && <> · Cao nhất {stats.highestScore.toFixed(2)}</>}
                 </p>
               </div>
+              {canReveal ? (
               <button
                 type="button"
                 disabled={busy === `reveal-${def.id}`}
@@ -203,6 +207,11 @@ export const Week24AdminPanel: React.FC<{ questions: Question[] }> = ({ question
                 {isRevealed ? <EyeOff className="h-3.5 w-3.5" /> : <Eye className="h-3.5 w-3.5" />}
                 {isRevealed ? "Đã mở đáp án — bấm để khóa lại" : "Mở đáp án cho cả lớp"}
               </button>
+              ) : (
+                <span className="text-xs font-bold text-slate-500">
+                  {isRevealed ? "Đáp án đã mở" : "Đáp án đang khóa"}
+                </span>
+              )}
             </div>
 
             {/* Phân bố điểm */}

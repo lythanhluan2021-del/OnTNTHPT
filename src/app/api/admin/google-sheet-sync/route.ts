@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
-import { requireAdmin } from "@/lib/serverAuth";
+import { requireAdminActor, requireStaff } from "@/lib/staffAuth";
+import { isTeacher, visibleUsers } from "@/lib/permissions";
 import { StorageAdapter } from "@/lib/db/storageAdapter";
 import { GoogleSheetsSync } from "@/lib/db/googleSheetsSync";
 import { GoogleDriveStorage } from "@/lib/db/googleDriveStorage";
@@ -7,13 +8,15 @@ import { GoogleDriveStorage } from "@/lib/db/googleDriveStorage";
 export const dynamic = "force-dynamic";
 
 export async function GET(req: NextRequest) {
-  const auth = await requireAdmin(req);
+  // Giáo viên xem/xuất báo cáo tiến trình HS trường mình; admin toàn hệ thống.
+  const auth = await requireStaff(req);
   if (!auth.ok) return NextResponse.json({ success: false, message: auth.message }, { status: auth.status });
   try {
     const { searchParams } = new URL(req.url);
     const action = searchParams.get("action");
 
-    const users = await StorageAdapter.getUsers();
+    const allUsers = await StorageAdapter.getUsers();
+    const users = visibleUsers(auth.actor, allUsers);
     const attempts = await StorageAdapter.getAttempts();
 
     // 1. Xuất file CSV tiến độ học sinh để mở Google Sheets / Excel
@@ -62,7 +65,7 @@ export async function GET(req: NextRequest) {
           averageCount: progressList.filter((p) => p.rating === "Trung Bình").length,
           needsHelpCount: progressList.filter((p) => p.rating === "Cần Cố Gắng").length,
           notStartedCount: progressList.filter((p) => p.rating === "Chưa Tham Gia").length,
-          totalQuestionsDone: attempts.length,
+          totalQuestionsDone: progressList.reduce((acc, p) => acc + p.totalQuestions, 0),
           averageScoreOverall:
             progressList.length > 0
               ? Math.round(
@@ -72,13 +75,16 @@ export async function GET(req: NextRequest) {
                 ) / 10
               : 0,
         },
-        googleDrive: {
-          folderId,
-          folderUrl: `https://drive.google.com/drive/folders/${folderId}`,
-          spreadsheetUrl: spreadsheetInfo?.url || null,
-          spreadsheetName: spreadsheetInfo?.name || null,
-          isConfigured: GoogleDriveStorage.isConfigured(),
-        },
+        // Giáo viên không xem cấu hình/lưu trữ Drive của hệ thống.
+        googleDrive: isTeacher(auth.actor)
+          ? { folderId: "", folderUrl: "", spreadsheetUrl: null, spreadsheetName: null, isConfigured: false }
+          : {
+              folderId,
+              folderUrl: `https://drive.google.com/drive/folders/${folderId}`,
+              spreadsheetUrl: spreadsheetInfo?.url || null,
+              spreadsheetName: spreadsheetInfo?.name || null,
+              isConfigured: GoogleDriveStorage.isConfigured(),
+            },
       },
     });
   } catch (error: any) {
@@ -91,7 +97,8 @@ export async function GET(req: NextRequest) {
 }
 
 export async function POST(req: NextRequest) {
-  const auth = await requireAdmin(req);
+  // Đồng bộ toàn hệ thống sang Drive/Sheet: chỉ admin.
+  const auth = await requireAdminActor(req);
   if (!auth.ok) return NextResponse.json({ success: false, message: auth.message }, { status: auth.status });
   try {
     const users = await StorageAdapter.getUsers();

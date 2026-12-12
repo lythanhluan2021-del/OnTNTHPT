@@ -92,15 +92,19 @@ interface ExamManagementViewProps {
   subjects: Subject[];
   questions: Question[];
   allClasses: string[];
+  /** false với giáo viên: chỉ xem báo cáo/bài nộp HS trường mình + thi thử
+   * Tuần 24–25, không soạn đề/giám sát toàn hệ thống/mở đáp án. */
+  canManageExams?: boolean;
 }
 
 export const ExamManagementView: React.FC<ExamManagementViewProps> = ({
   subjects,
   questions,
   allClasses: initialClasses,
+  canManageExams = true,
 }) => {
   // 1. Quản lý 3 Trụ Cột Nghiệp Vụ Tinh Gọn + trụ Thi thử Tuần 24–25 (08/12/2026)
-  const [activePillar, setActivePillar] = useState<"design" | "proctoring" | "analytics" | "week24">("design");
+  const [activePillar, setActivePillar] = useState<"design" | "proctoring" | "analytics" | "week24">(canManageExams ? "design" : "week24");
 
   // Danh sách các lớp học
   const [classList, setClassList] = useState<string[]>(() => {
@@ -939,6 +943,7 @@ export const ExamManagementView: React.FC<ExamManagementViewProps> = ({
             </select>
           </div>
 
+          {canManageExams && (
           <button
             onClick={handleCreateNewExam}
             className="px-3 py-2 rounded-neu-sm bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs shadow-neu-blue active:shadow-neu-inset transition flex items-center gap-1.5 cursor-pointer flex-shrink-0"
@@ -947,6 +952,7 @@ export const ExamManagementView: React.FC<ExamManagementViewProps> = ({
             <Plus className="w-3.5 h-3.5" />
             <span className="hidden sm:inline">Tạo Kỳ Thi Mới</span>
           </button>
+          )}
         </div>
       </div>
 
@@ -954,6 +960,7 @@ export const ExamManagementView: React.FC<ExamManagementViewProps> = ({
       {/* THANH ĐIỀU HƯỚNG 3 TRỤ CỘT NGHIỆP VỤ (3 PILLARS TABS) */}
       {/* ===================================================================== */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 p-1.5 bg-[#e6ecf5] rounded-neu shadow-neu-inset-sm">
+        {canManageExams && (
         <button
           onClick={() => {
             soundManager.playClick();
@@ -968,7 +975,9 @@ export const ExamManagementView: React.FC<ExamManagementViewProps> = ({
           <Edit3 className="w-4 h-4" />
           <span>1. THIẾT KẾ &amp; SOẠN ĐỀ (TRƯỚC THI)</span>
         </button>
+        )}
 
+        {canManageExams && (
         <button
           onClick={() => {
             soundManager.playClick();
@@ -983,6 +992,7 @@ export const ExamManagementView: React.FC<ExamManagementViewProps> = ({
           <ShieldAlert className="w-4 h-4" />
           <span>2. PHÒNG THI &amp; GIÁM SÁT (TRONG KHI THI)</span>
         </button>
+        )}
 
         <button
           onClick={() => {
@@ -1018,7 +1028,7 @@ export const ExamManagementView: React.FC<ExamManagementViewProps> = ({
       {/* ===================================================================== */}
       {/* TRỤ CỘT 1: THIẾT KẾ & SOẠN ĐỀ (TRƯỚC KHI THI) */}
       {/* ===================================================================== */}
-      {activePillar === "design" && (
+      {canManageExams && activePillar === "design" && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
           {/* CỘT TRÁI (4 CỘT): TỔ CHỨC KỲ THI, LỚP HỌC & THÍ SINH */}
           <div className="lg:col-span-4 space-y-4">
@@ -1904,7 +1914,7 @@ export const ExamManagementView: React.FC<ExamManagementViewProps> = ({
       {/* ===================================================================== */}
       {/* TRỤ CỘT 2: PHÒNG THI & GIÁM SÁT AN TOÀN (TRONG KHI THI) */}
       {/* ===================================================================== */}
-      {activePillar === "proctoring" && (
+      {canManageExams && activePillar === "proctoring" && (
         <div className="space-y-6">
           {/* Cấu hình an toàn phòng thi */}
           <div className="bg-[#e6ecf5] p-5 rounded-neu shadow-neu-flat border border-white/60 space-y-4">
@@ -2567,7 +2577,7 @@ export const ExamManagementView: React.FC<ExamManagementViewProps> = ({
       {/* TRỤ CỘT 4: THI THỬ TUẦN 24–25 (6 ĐỀ 2026) — 08/12/2026 */}
       {/* ===================================================================== */}
       {activePillar === "week24" && (
-        <Week24AdminPanel questions={questions} />
+        <Week24AdminPanel questions={questions} canReveal={canManageExams} />
       )}
 
       {/* 3. Modal rà soát & chỉnh sửa câu hỏi */}

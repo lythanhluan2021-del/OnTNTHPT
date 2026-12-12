@@ -35,6 +35,9 @@ interface UserManagementViewProps {
   users: User[];
   students: StudentProgressSummary[];
   currentUserId?: string;
+  /** Vai trò người đang đăng nhập: giáo viên chỉ quản lý HS trường mình. */
+  actorRole?: UserRole;
+  actorSchool?: string;
   onRefresh: () => Promise<void> | void;
   onViewStudentDetail?: (studentId: string) => void;
   classesList?: string[];
@@ -69,6 +72,8 @@ export function UserManagementView({
   users,
   students,
   currentUserId,
+  actorRole = "admin",
+  actorSchool = "",
   onRefresh,
   onViewStudentDetail,
   classesList = [],
@@ -96,10 +101,12 @@ export function UserManagementView({
 
   // Add Mode: Single or Bulk
   const [addMode, setAddMode] = useState<"single" | "bulk">("single");
+  const isTeacherActor = actorRole === "teacher";
   const [newUserData, setNewUserData] = useState({
     username: "",
     fullName: "",
     role: "student" as UserRole,
+    school: "",
     className: "12A1",
     password: "",
   });
@@ -113,6 +120,7 @@ export function UserManagementView({
     username: "",
     fullName: "",
     role: "student" as UserRole,
+    school: "",
     className: "12A1",
     accountType: "official" as "official" | "free",
     isActive: true,
@@ -205,6 +213,7 @@ export function UserManagementView({
       username: user.username,
       fullName: user.fullName,
       role: user.role,
+      school: user.school || "",
       className: user.className || "12A1",
       accountType: resolvedAccountType,
       isActive: user.isActive,
@@ -227,6 +236,7 @@ export function UserManagementView({
         fullName: editUserData.fullName.trim(),
         username: editUserData.username.trim(),
         role: editUserData.role,
+        school: editUserData.school.trim(),
         className: editUserData.className.trim(),
         accountType: editUserData.accountType,
         isActive: editUserData.isActive,
@@ -406,6 +416,7 @@ export function UserManagementView({
         username: "",
         fullName: "",
         role: "student",
+        school: newUserData.school,
         className: newUserData.className,
         password: "",
       });
@@ -474,7 +485,7 @@ export function UserManagementView({
         const password = parts[3] ? parts[3].trim() : undefined;
 
         if (username && fullName) {
-          valid.push({ username, fullName, className, password, role: "student" });
+          valid.push({ username, fullName, className, password, role: "student", school: newUserData.school.trim() || undefined } as any);
         } else {
           invalid.push(`Dòng ${i + 1}: Thiếu username hoặc họ tên.`);
         }
@@ -484,7 +495,7 @@ export function UserManagementView({
     }
 
     return { valid, invalid };
-  }, [bulkInputText]);
+  }, [bulkInputText, newUserData.school]);
 
   // Thực hiện Bulk Import
   const handleBulkImport = async () => {
@@ -1044,7 +1055,8 @@ export function UserManagementView({
                             )}
                           </button>
 
-                          {/* Xóa tài khoản */}
+                          {/* Xóa tài khoản: chỉ admin */}
+                          {!isTeacherActor && (
                           <button
                             onClick={() => handleDeleteUser(u)}
                             disabled={isCurrent || u.username.toLowerCase() === "admin"}
@@ -1053,6 +1065,7 @@ export function UserManagementView({
                           >
                             <Trash2 className="w-3.5 h-3.5" />
                           </button>
+                          )}
                         </div>
                       </td>
                     </tr>
@@ -1117,6 +1130,11 @@ export function UserManagementView({
             {/* TAB 1: FORM CẤP ĐƠN LẺ */}
             {addMode === "single" ? (
               <form onSubmit={handleCreateSingle} className="space-y-3.5">
+                {isTeacherActor ? (
+                  <p className="text-xs font-bold text-indigo-800 bg-indigo-50 border border-indigo-200/60 rounded-neu-sm px-3 py-2">
+                    Cấp tài khoản học sinh trường: {actorSchool || "(chưa được gán trường)"}
+                  </p>
+                ) : (
                 <div className="space-y-1">
                   <label className="text-xs font-bold text-slate-700 px-1">
                     Vai trò người dùng:
@@ -1133,6 +1151,26 @@ export function UserManagementView({
                     <option value="admin">Quản trị viên (Toàn quyền hệ thống)</option>
                   </select>
                 </div>
+                )}
+
+                {!isTeacherActor && (
+                <div className="space-y-1">
+                  <label className="text-xs font-bold text-slate-700 px-1">
+                    Trường{newUserData.role === "teacher" ? " (bắt buộc với giáo viên)" : ""}:
+                  </label>
+                  <input
+                    type="text"
+                    value={newUserData.school}
+                    onChange={(e) => setNewUserData({ ...newUserData, school: e.target.value })}
+                    placeholder="Ví dụ: THPT Nguyễn Sinh Sắc"
+                    className="w-full px-3.5 py-2.5 rounded-neu-sm bg-[#e6ecf5] shadow-neu-inset text-xs text-slate-800 focus:outline-none"
+                    required={newUserData.role === "teacher"}
+                  />
+                  <p className="text-[10px] text-slate-500 px-1">
+                    Giáo viên chỉ quản lý học sinh cùng trường này. Học sinh chưa gán trường chỉ admin quản lý được.
+                  </p>
+                </div>
+                )}
 
                 <div className="space-y-1">
                   <label className="text-xs font-bold text-slate-700 px-1">
@@ -1226,6 +1264,22 @@ export function UserManagementView({
             ) : (
               /* TAB 2: BULK IMPORT TỪ EXCEL */
               <div className="space-y-3">
+                {isTeacherActor ? (
+                  <p className="text-xs font-bold text-indigo-800 bg-indigo-50 border border-indigo-200/60 rounded-neu-sm px-3 py-2">
+                    Nhập học sinh trường: {actorSchool || "(chưa được gán trường)"}
+                  </p>
+                ) : (
+                  <div className="space-y-1">
+                    <label className="text-xs font-bold text-slate-700 px-1">Trường của danh sách này:</label>
+                    <input
+                      type="text"
+                      value={newUserData.school}
+                      onChange={(e) => setNewUserData({ ...newUserData, school: e.target.value })}
+                      placeholder="Ví dụ: THPT Nguyễn Sinh Sắc"
+                      className="w-full px-3.5 py-2.5 rounded-neu-sm bg-[#e6ecf5] shadow-neu-inset text-xs text-slate-800 focus:outline-none"
+                    />
+                  </div>
+                )}
                 <div className="space-y-1">
                   <label className="text-xs font-bold text-slate-700 px-1 flex items-center justify-between">
                     <span>Dán danh sách từ Excel / Google Sheets:</span>
@@ -1327,7 +1381,8 @@ export function UserManagementView({
                     onChange={(e) =>
                       setEditUserData({ ...editUserData, username: e.target.value })
                     }
-                    className="w-full px-3.5 py-2.5 rounded-neu-sm bg-[#e6ecf5] shadow-neu-inset font-mono text-xs text-slate-800 focus:outline-none font-bold"
+                    className="w-full px-3.5 py-2.5 rounded-neu-sm bg-[#e6ecf5] shadow-neu-inset font-mono text-xs text-slate-800 focus:outline-none font-bold disabled:opacity-50"
+                    disabled={isTeacherActor}
                     required
                   />
                 </div>
@@ -1357,7 +1412,7 @@ export function UserManagementView({
                     onChange={(e) =>
                       setEditUserData({ ...editUserData, role: e.target.value as UserRole })
                     }
-                    disabled={selectedUser.username.toLowerCase() === "admin"}
+                    disabled={isTeacherActor || selectedUser.username.toLowerCase() === "admin"}
                     className="w-full px-3 py-2.5 rounded-neu-sm bg-[#e6ecf5] shadow-neu-inset text-xs font-bold text-slate-800 focus:outline-none cursor-pointer disabled:opacity-50"
                   >
                     <option value="student">Học sinh</option>
@@ -1387,8 +1442,24 @@ export function UserManagementView({
                 </div>
               </div>
 
+              {!isTeacherActor && (
+                <div className="space-y-1">
+                  <label className="text-xs font-bold text-slate-700 px-1">
+                    Trường{editUserData.role === "teacher" ? " (bắt buộc với giáo viên)" : ""}:
+                  </label>
+                  <input
+                    type="text"
+                    value={editUserData.school}
+                    onChange={(e) => setEditUserData({ ...editUserData, school: e.target.value })}
+                    placeholder="Ví dụ: THPT Nguyễn Sinh Sắc"
+                    className="w-full px-3.5 py-2.5 rounded-neu-sm bg-[#e6ecf5] shadow-neu-inset text-xs text-slate-800 focus:outline-none font-bold"
+                    required={editUserData.role === "teacher"}
+                  />
+                </div>
+              )}
+
               {/* Phân Loại Tài Khoản (nếu là Học Sinh) */}
-              {editUserData.role === "student" && (
+              {!isTeacherActor && editUserData.role === "student" && (
                 <div className="space-y-1">
                   <label className="text-xs font-bold text-slate-700 px-1">
                     Phân Loại Nguồn Học Sinh:
@@ -1543,7 +1614,7 @@ export function UserManagementView({
       )}
 
       {/* N14: Chính sách lưu trữ + dọn bài làm cũ (admin bấm xác nhận mới xóa) */}
-      <RetentionCleanupCard />
+      {!isTeacherActor && <RetentionCleanupCard />}
 
       {/* ========================================================================= */}
       {/* MODAL 4: IN PHIẾU TÀI KHOẢN (PRINT ACCOUNT CARDS) */}

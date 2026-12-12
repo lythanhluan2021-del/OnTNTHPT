@@ -14,7 +14,12 @@ interface LoginResult {
 interface AuthContextType {
   user: User | null;
   isLoggedIn: boolean;
+  /** Nhân viên quản trị (admin hoặc giáo viên) — giữ tên cũ cho các màn hiện có. */
   isAdmin: boolean;
+  /** Admin toàn quyền (thầy). */
+  isFullAdmin: boolean;
+  /** Giáo viên: chỉ quản lý HS trường mình (phân quyền theo trường). */
+  isTeacher: boolean;
   isAuthLoading: boolean;
   isLoginModalOpen: boolean;
   openLoginModal: () => void;
@@ -270,6 +275,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   const isLoggedIn = !!user;
   const isAdmin = user?.role === "admin" || user?.role === "teacher";
+  const isFullAdmin = user?.role === "admin";
+  const isTeacher = user?.role === "teacher";
 
   return (
     <AuthContext.Provider
@@ -277,6 +284,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         user,
         isLoggedIn,
         isAdmin,
+        isFullAdmin,
+        isTeacher,
         isAuthLoading,
         isLoginModalOpen,
         openLoginModal,

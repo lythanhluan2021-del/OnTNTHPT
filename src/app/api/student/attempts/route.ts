@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { StorageAdapter, matchStudentAttempt } from "@/lib/db/storageAdapter";
 import { StudentAttempt, ShuffleMap } from "@/types";
 import { requireAuth } from "@/lib/serverAuth";
+import { canManageUser, visibleStudentIds } from "@/lib/permissions";
 import { gradeAttempt } from "@/lib/serverGrading";
 
 export const dynamic = "force-dynamic";
@@ -193,6 +194,40 @@ export async function GET(req: NextRequest) {
     const auth = await requireAuth(req);
     if (!auth.ok) {
       return NextResponse.json({ success: false, message: auth.message }, { status: auth.status });
+    }
+
+    // Giáo viên: chỉ xem bài làm HS trường mình (đối chiếu DB, không tin JWT).
+    if (auth.user.role === "teacher") {
+      const actor = await StorageAdapter.getUserById(auth.user.id);
+      if (!actor || actor.role !== "teacher" || actor.isActive === false) {
+        return NextResponse.json(
+          { success: false, message: "Tài khoản không còn quyền giáo viên." },
+          { status: 403 }
+        );
+      }
+      const { searchParams } = new URL(req.url);
+      const studentId = searchParams.get("studentId");
+      const users = await StorageAdapter.getUsers();
+      const allAttempts = await StorageAdapter.getAttempts();
+      if (studentId) {
+        const student = users.find(
+          (u) => u.id === studentId || u.username.toLowerCase() === studentId.toLowerCase()
+        );
+        if (!student || !canManageUser(actor, student)) {
+          return NextResponse.json(
+            { success: false, message: "Học sinh này không thuộc trường của bạn." },
+            { status: 403 }
+          );
+        }
+        const attempts = allAttempts.filter((a) => matchStudentAttempt(a, student));
+        return NextResponse.json({ success: true, attempts });
+      }
+      const allowed = visibleStudentIds(actor, users) || new Set<string>();
+      const scopedStudents = users.filter((u) => allowed.has(u.id));
+      const attempts = allAttempts.filter((a) =>
+        scopedStudents.some((u) => matchStudentAttempt(a, u))
+      );
+      return NextResponse.json({ success: true, attempts });
     }
 
     if (auth.user.role === "admin") {
