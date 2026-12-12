@@ -215,6 +215,9 @@ function reflowHtml(run: string): string {
 }
 
 function extractInlineHtmlRuns(text: string): ContentSegment[] {
+  // HTML đã xuống dòng sẵn thì để bộ nhận diện theo dòng xử lý cả khối,
+  // tránh tách nửa chip nửa khối (câu form CLB, thầy chụp 12/12/2026).
+  if (text.includes("\n")) return [{ type: "text", text }];
   const tags = [...text.matchAll(HTML_TAG_RE)];
   if (tags.length < 4) return [{ type: "text", text }];
 
