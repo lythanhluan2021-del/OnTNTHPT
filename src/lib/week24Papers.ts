@@ -1,6 +1,8 @@
 /**
  * Đăng ký đề thi thử Tuần 24–25 — 2 đề chính thức 2026 + 8 đề TKN 2025 bản THUD
- * + 4 đề vndethi.com (thầy duyệt 12/12/2026: Đắk Lắk, Thái Nguyên lần 1,
+ * + 6 đề vndethi.com + Bộ 20 đề phát triển từ đề minh họa 2025 (thầy gửi
+ * 12/12/2026, bản THUD: TF chung + THUD, TF KHMT loại qua excludeQuestionIds).
+ * (thầy duyệt 12/12/2026: Đắk Lắk, Thái Nguyên lần 1,
  * Quảng Trị Gio Linh, Quảng Nam liên trường; bản THUD 24 MC + 4 TF).
  *
  * Thầy quyết 08/12 (sau khi xem ảnh màn hình): thi thử phải giống thật —
@@ -30,6 +32,8 @@ export interface Week24PaperDef {
   expectedMc: number;
   expectedTf: number;
   expectedTotal: number;
+  /** Câu trong bank thuộc phần KHMT của đề gốc — giữ ở Thử sức, không vào thi thử THUD. */
+  excludeQuestionIds?: string[];
 }
 
 export const WEEK24_PAPERS: Week24PaperDef[] = [
@@ -160,6 +164,181 @@ export const WEEK24_PAPERS: Week24PaperDef[] = [
     expectedMc: 24,
     expectedTf: 4,
     expectedTotal: 28,
+  },
+  {
+    id: "TS25-B20-D01",
+    title: "Bộ 20 đề thi thử TN THPT 2025 — Đề 1",
+    source: "Phát triển từ đề minh họa · bản THUD",
+    expectedMc: 24,
+    expectedTf: 4,
+    expectedTotal: 28,
+  },
+  {
+    id: "TS25-B20-D02",
+    title: "Bộ 20 đề thi thử TN THPT 2025 — Đề 2",
+    source: "Phát triển từ đề minh họa · bản THUD",
+    expectedMc: 24,
+    expectedTf: 4,
+    expectedTotal: 28,
+    excludeQuestionIds: ["Q-TIN-TS25-B20-D02-TF-04", "Q-TIN-TS25-B20-D02-TF-03"],
+  },
+  {
+    id: "TS25-B20-D03",
+    title: "Bộ 20 đề thi thử TN THPT 2025 — Đề 3",
+    source: "Phát triển từ đề minh họa · bản THUD",
+    expectedMc: 24,
+    expectedTf: 4,
+    expectedTotal: 28,
+    excludeQuestionIds: ["Q-TIN-TS25-B20-D03-TF-03"],
+  },
+  {
+    id: "TS25-B20-D04",
+    title: "Bộ 20 đề thi thử TN THPT 2025 — Đề 4",
+    source: "Phát triển từ đề minh họa · bản THUD",
+    expectedMc: 24,
+    expectedTf: 4,
+    expectedTotal: 28,
+    excludeQuestionIds: ["Q-TIN-TS25-B20-D04-TF-05", "Q-TIN-TS25-B20-D04-TF-06"],
+  },
+  {
+    id: "TS25-B20-D05",
+    title: "Bộ 20 đề thi thử TN THPT 2025 — Đề 5",
+    source: "Phát triển từ đề minh họa · bản THUD",
+    expectedMc: 24,
+    expectedTf: 4,
+    expectedTotal: 28,
+    excludeQuestionIds: ["Q-TIN-TS25-B20-D05-TF-06"],
+  },
+  {
+    id: "TS25-B20-D06",
+    title: "Bộ 20 đề thi thử TN THPT 2025 — Đề 6",
+    source: "Phát triển từ đề minh họa · bản THUD",
+    expectedMc: 24,
+    expectedTf: 4,
+    expectedTotal: 28,
+    excludeQuestionIds: ["Q-TIN-TS25-B20-D06-TF-03", "Q-TIN-TS25-B20-D06-TF-04"],
+  },
+  {
+    id: "TS25-B20-D07",
+    title: "Bộ 20 đề thi thử TN THPT 2025 — Đề 7",
+    source: "Phát triển từ đề minh họa · bản THUD",
+    expectedMc: 24,
+    expectedTf: 4,
+    expectedTotal: 28,
+    excludeQuestionIds: ["Q-TIN-TS25-B20-D07-TF-03", "Q-TIN-TS25-B20-D07-TF-04"],
+  },
+  {
+    id: "TS25-B20-D08",
+    title: "Bộ 20 đề thi thử TN THPT 2025 — Đề 8",
+    source: "Phát triển từ đề minh họa · bản THUD",
+    expectedMc: 24,
+    expectedTf: 4,
+    expectedTotal: 28,
+    excludeQuestionIds: ["Q-TIN-TS25-B20-D08-TF-03", "Q-TIN-TS25-B20-D08-TF-04"],
+  },
+  {
+    id: "TS25-B20-D09",
+    title: "Bộ 20 đề thi thử TN THPT 2025 — Đề 9",
+    source: "Phát triển từ đề minh họa · bản THUD",
+    expectedMc: 24,
+    expectedTf: 4,
+    expectedTotal: 28,
+  },
+  {
+    id: "TS25-B20-D10",
+    title: "Bộ 20 đề thi thử TN THPT 2025 — Đề 10",
+    source: "Phát triển từ đề minh họa · bản THUD",
+    expectedMc: 24,
+    expectedTf: 4,
+    expectedTotal: 28,
+  },
+  {
+    id: "TS25-B20-D11",
+    title: "Bộ 20 đề thi thử TN THPT 2025 — Đề 11",
+    source: "Phát triển từ đề minh họa · bản THUD",
+    expectedMc: 24,
+    expectedTf: 4,
+    expectedTotal: 28,
+  },
+  {
+    id: "TS25-B20-D12",
+    title: "Bộ 20 đề thi thử TN THPT 2025 — Đề 12",
+    source: "Phát triển từ đề minh họa · bản THUD",
+    expectedMc: 24,
+    expectedTf: 4,
+    expectedTotal: 28,
+    excludeQuestionIds: ["Q-TIN-TS25-B20-D12-TF-03", "Q-TIN-TS25-B20-D12-TF-04"],
+  },
+  {
+    id: "TS25-B20-D13",
+    title: "Bộ 20 đề thi thử TN THPT 2025 — Đề 13",
+    source: "Phát triển từ đề minh họa · bản THUD",
+    expectedMc: 24,
+    expectedTf: 4,
+    expectedTotal: 28,
+    excludeQuestionIds: ["Q-TIN-TS25-B20-D13-TF-03", "Q-TIN-TS25-B20-D13-TF-04"],
+  },
+  {
+    id: "TS25-B20-D14",
+    title: "Bộ 20 đề thi thử TN THPT 2025 — Đề 14",
+    source: "Phát triển từ đề minh họa · bản THUD",
+    expectedMc: 24,
+    expectedTf: 4,
+    expectedTotal: 28,
+  },
+  {
+    id: "TS25-B20-D15",
+    title: "Bộ 20 đề thi thử TN THPT 2025 — Đề 15",
+    source: "Phát triển từ đề minh họa · bản THUD",
+    expectedMc: 24,
+    expectedTf: 4,
+    expectedTotal: 28,
+    excludeQuestionIds: ["Q-TIN-TS25-B20-D15-TF-03"],
+  },
+  {
+    id: "TS25-B20-D16",
+    title: "Bộ 20 đề thi thử TN THPT 2025 — Đề 16",
+    source: "Phát triển từ đề minh họa · bản THUD",
+    expectedMc: 24,
+    expectedTf: 4,
+    expectedTotal: 28,
+    excludeQuestionIds: ["Q-TIN-TS25-B20-D16-TF-03"],
+  },
+  {
+    id: "TS25-B20-D17",
+    title: "Bộ 20 đề thi thử TN THPT 2025 — Đề 17",
+    source: "Phát triển từ đề minh họa · bản THUD",
+    expectedMc: 24,
+    expectedTf: 4,
+    expectedTotal: 28,
+    excludeQuestionIds: ["Q-TIN-TS25-B20-D17-TF-03"],
+  },
+  {
+    id: "TS25-B20-D18",
+    title: "Bộ 20 đề thi thử TN THPT 2025 — Đề 18",
+    source: "Phát triển từ đề minh họa · bản THUD",
+    expectedMc: 24,
+    expectedTf: 4,
+    expectedTotal: 28,
+    excludeQuestionIds: ["Q-TIN-TS25-B20-D18-TF-03"],
+  },
+  {
+    id: "TS25-B20-D19",
+    title: "Bộ 20 đề thi thử TN THPT 2025 — Đề 19",
+    source: "Phát triển từ đề minh họa · bản THUD",
+    expectedMc: 24,
+    expectedTf: 4,
+    expectedTotal: 28,
+    excludeQuestionIds: ["Q-TIN-TS25-B20-D19-TF-04"],
+  },
+  {
+    id: "TS25-B20-D20",
+    title: "Bộ 20 đề thi thử TN THPT 2025 — Đề 20",
+    source: "Phát triển từ đề minh họa · bản THUD",
+    expectedMc: 24,
+    expectedTf: 4,
+    expectedTotal: 28,
+    excludeQuestionIds: ["Q-TIN-TS25-B20-D20-TF-04"],
   },
 ];
 

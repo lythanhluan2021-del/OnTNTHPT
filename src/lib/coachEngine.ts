@@ -31,6 +31,7 @@ import { ExamResult, MockExam, MockExamQuestion } from "@/types";
 import {
   WEEK24_PAPERS,
   week24MissingCount,
+  week24PaperDef,
   type Week24PaperDef,
 } from "./week24Papers";
 
@@ -792,8 +793,12 @@ export function buildPaperExam(
  */
 export function listWeek24Papers(questions: Question[]): CoachPaper[] {
   return WEEK24_PAPERS.map((def: Week24PaperDef) => {
+    const excluded = new Set(def.excludeQuestionIds || []);
     const list = questions.filter(
-      (q) => q.isExamQuestion === true && paperKeyFromId(q.id) === def.id
+      (q) =>
+        q.isExamQuestion === true &&
+        paperKeyFromId(q.id) === def.id &&
+        !excluded.has(q.id)
     );
     const mcCount = list.filter((q) => q.type !== "true_false").length;
     const tfCount = list.filter((q) => q.type === "true_false").length;
@@ -828,8 +833,14 @@ export function buildWeek24Exam(
   opts?: { shuffle?: boolean }
 ): MockExam | null {
   const shuffle = opts?.shuffle !== false;
+  const excluded = new Set(week24PaperDef(paper.id)?.excludeQuestionIds || []);
   const list = questions
-    .filter((q) => q.isExamQuestion === true && paperKeyFromId(q.id) === paper.id)
+    .filter(
+      (q) =>
+        q.isExamQuestion === true &&
+        paperKeyFromId(q.id) === paper.id &&
+        !excluded.has(q.id)
+    )
     .sort((a, b) => examOrderIndex(a) - examOrderIndex(b));
   if (list.length === 0) return null;
 
@@ -878,8 +889,14 @@ export function buildWeek24ExamFromResult(
   subjectName: string,
   result: ExamResult
 ): MockExam | null {
+  const excluded = new Set(week24PaperDef(paper.id)?.excludeQuestionIds || []);
   const list = questions
-    .filter((q) => q.isExamQuestion === true && paperKeyFromId(q.id) === paper.id)
+    .filter(
+      (q) =>
+        q.isExamQuestion === true &&
+        paperKeyFromId(q.id) === paper.id &&
+        !excluded.has(q.id)
+    )
     .sort((a, b) => examOrderIndex(a) - examOrderIndex(b));
   if (list.length === 0) return null;
 
