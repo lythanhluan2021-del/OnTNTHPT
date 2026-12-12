@@ -18,7 +18,11 @@ export const MockPaperPicker: React.FC<{
   statusByPaper?: Record<string, { attempted: boolean; score?: number }>;
   /** Ghi chú ngắn từng đề (vd "Thiếu 1 câu so với đề gốc"). */
   noteByPaper?: Record<string, string>;
-}> = ({ papers, suggestedPaperId, onPick, onBack, statusByPaper, noteByPaper }) => {
+  /** Đề đã làm: bấm xem lại bài làm của chính mình (12/12/2026). */
+  onReviewPaper?: (paper: CoachPaper) => void;
+  /** Đề nào đã có bài làm để xem lại (theo paperId). */
+  reviewablePaperIds?: Set<string>;
+}> = ({ papers, suggestedPaperId, onPick, onBack, statusByPaper, noteByPaper, onReviewPaper, reviewablePaperIds }) => {
   return (
     <section className="space-y-3">
       <div className="flex items-center gap-2">
@@ -93,18 +97,26 @@ export const MockPaperPicker: React.FC<{
               {note && (
                 <p className="mt-1 text-[11px] text-amber-700 dark:text-amber-300">{note}</p>
               )}
-              <button
-                type="button"
-                disabled={attempted}
-                onClick={() => onPick(paper)}
-                className={`mt-3 w-full rounded-xl py-2.5 text-xs font-bold shadow-sm transition active:scale-[0.99] ${
-                  attempted
-                    ? "cursor-not-allowed bg-slate-200 text-slate-500 dark:bg-white/10 dark:text-slate-400"
-                    : "bg-violet-600 text-white hover:bg-violet-700"
-                }`}
-              >
-                {attempted ? "Đã làm đề này" : "Vào phòng thi"}
-              </button>
+              {attempted ? (
+                <button
+                  type="button"
+                  disabled={!onReviewPaper || !reviewablePaperIds?.has(paper.id)}
+                  onClick={() => onReviewPaper?.(paper)}
+                  className="mt-3 w-full rounded-xl bg-blue-600 py-2.5 text-xs font-bold text-white shadow-sm transition hover:bg-blue-700 active:scale-[0.99] disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-500 dark:disabled:bg-white/10 dark:disabled:text-slate-400"
+                >
+                  {reviewablePaperIds?.has(paper.id)
+                    ? `Xem lại bài làm${typeof status?.score === "number" ? ` — ${status.score.toFixed(2)}đ` : ""}`
+                    : "Đã làm đề này — đang tải bài làm…"}
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => onPick(paper)}
+                  className="mt-3 w-full rounded-xl bg-violet-600 py-2.5 text-xs font-bold text-white shadow-sm transition hover:bg-violet-700 active:scale-[0.99]"
+                >
+                  Vào phòng thi
+                </button>
+              )}
             </article>
           );
         })

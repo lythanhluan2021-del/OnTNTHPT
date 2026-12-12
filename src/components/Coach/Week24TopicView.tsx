@@ -83,6 +83,13 @@ export const Week24TopicView: React.FC<{
         onBack={() => {}}
         statusByPaper={statusByPaper}
         noteByPaper={noteByPaper}
+        reviewablePaperIds={new Set(history.map((r) => r.paperId).filter(Boolean) as string[])}
+        onReviewPaper={(paper) => {
+          const mine = history
+            .filter((r) => r.paperId === paper.id)
+            .sort((a, b) => b.totalScore - a.totalScore || b.endTime - a.endTime);
+          if (mine[0]) onReviewResult(mine[0]);
+        }}
       />
 
       {(
