@@ -36,7 +36,7 @@ const CSS_PROPERTIES =
   "color|background|background-color|font-size|font-family|font-weight|font-style|text-align|text-decoration|margin|padding|border|width|height|display|position|top|left|right|bottom|float|clear|list-style|line-height|vertical-align|overflow|visibility|opacity|cursor|content|flex|grid|gap|justify-content|align-items";
 const CSS_PROP_LINE = new RegExp(`^\\s*(?:${CSS_PROPERTIES})\\s*:\\s*[^;{}]+;?\\s*$`, "i");
 const CSS_SELECTOR_LINE = /^\s*[.#]?[A-Za-z][\w\-.,\s#:\[\]="']*\{\s*$/;
-const CSS_RULE_ONELINE = /^\s*[.#][\w-]+\s*\{[^}]*\}\s*$/;
+const CSS_RULE_ONELINE = /^\s*[.#]?[A-Za-z][\w\-.,\s#:\[\]="\'*]*\{[^}]*\}\s*$/;
 
 const SQL_START =
   /^\s*(SELECT|INSERT\s+INTO|UPDATE|DELETE\s+FROM|CREATE\s+TABLE|WITH)\b/i;
@@ -139,7 +139,11 @@ export function splitCodeSegments(content: string): ContentSegment[] {
     }
     for (const sub of extractInlineHtmlRuns(part.text)) {
       if (sub.type === "code") segments.push(sub);
-      else segments.push(...splitTextPart(sub.text));
+      else {
+        const crammed = extractCrammedCode(sub.text) || extractInlineCssSql(sub.text);
+        if (crammed) segments.push(...crammed);
+        else segments.push(...splitTextPart(sub.text));
+      }
     }
   }
 
@@ -246,6 +250,214 @@ function extractInlineHtmlRuns(text: string): ContentSegment[] {
   return segments;
 }
 
+// --- Code Python/C++ dồn một dòng -------------------------------------------
+//
+// Đề hai cột Python/C++ bị bóc tách dồn thành một đoạn văn xen kẽ hai ngôn
+// ngữ, hoặc đoạn Python đánh số dòng dồn một dòng (rà toàn ngân hàng
+// 12/12/2026: 50 câu). Tách từng lệnh, phân loại Python/C++, dàn dòng thụt
+// lề CHỈ để hiển thị — không sửa nội dung ngân hàng. Chỉ áp dụng khi chắc
+// chắn: có tiêu đề Python/C++ hoặc >= 3 lệnh Python liền mạch.
+
+const TRAILING_PROSE =
+  /\s+(Phương án|Kết quả|Đáp án|Sau khi|Sau đây|Hãy|Em hãy|Một học sinh|Một số|Các ý|Khi nhập|Giá trị|Đoạn chương trình trên|Đoạn mã trên|Chương trình trên|Giả sử|Với mảng|sum nhận|Biên soạn bởi)/;
+
+interface Stmt { lang: "python" | "cpp"; text: string }
+
+const CPP_FORBID =
+  "#include|\\bprint\\s*\\(|\\bfor\\s+\\w+\\s+in\\b|\\bdef\\s|\\s+(?:int|double|float|char|bool|long|string|vector|cout|cin|using)\\b|\\s+for\\s*\\(|\\s+if\\s*\\(|\\s+return\\b|\\s+\\w+\\s*(?:\\+=|-=|\\+\\+|--|=)(?!=)";
+const CPP_STMT = new RegExp(
+  "^(#include\\s*<[^>]+>|using\\s+namespace\\s+std\\s*;|(?:int|double|float|char|bool|long|string|vector\\s*<[^>]+>)\\s+(?:(?!#include|\\bprint\\s*\\(|\\bfor\\s+\\w+\\s+in\\b|\\bdef\\s)[^;{])*(?:\\{[^}]*\\}\\s*;|[;{])|cout\\b[^;]*;|cin\\b[^;]*;|for\\s*\\((?:[^()]|\\([^()]*\\))*\\)\\s*\\{?|while\\s*\\((?:[^()]|\\([^()]*\\))*\\)\\s*\\{?|if\\s*\\((?:[^()]|\\([^()]*\\))*\\)\\s*\\{?|else\\s*\\{?|return\\b(?:(?!" +
+    CPP_FORBID +
+    ")[^;])*;|break\\s*;|continue\\s*;|\\}|[A-Za-z_]\\w*(?:\\[[^\\]]*\\])?\\s*(?:\\+\\+|--|\\+=|-=|\\*=|\\/=|=)(?:(?!" +
+    CPP_FORBID +
+    ")[^;])*;|[A-Za-z_]\\w*\\.[A-Za-z_]\\w*\\s*\\([^)]*\\)\\s*;|printf\\b[^;]*;)"
+);
+const PY_STMT =
+  /^(import\s+[\w.]+|def\s+\w+\s*\([^)]*\)\s*:|for\s+.+?:|while\s+.+?:|if\s+.+?:|elif\s+.+?:|else\s*:|print\s*\((?:[^()]|\([^()]*\))*\)|return\s+\S+(?:\s*[+\-*/%–]\s*\S+)*|break|continue|[\w,\s]+(?:\+=|-=|\*=|\/=|=)\s*(?:\[[^\]]*\]|\{[^}]*\}|"(?:[^"]*)"|'(?:[^']*)'|[^\s,]*\("[^"]*"\)[^\s,]*|[^\s,]+(?:\s*,\s*[^\s,]+)*(?:\s*(?:\*\*|\/\/|[+\-*/%<>]=?)\s*[^\s,]+)*))/;
+
+function tokenizeCrammed(region: string): Stmt[] {
+  const stmts: Stmt[] = [];
+  let rest = region.trim();
+  let guard = 0;
+  while (rest && guard++ < 200) {
+    rest = rest.replace(/^\s+/, "");
+    if (!rest) break;
+    // Số thứ tự dòng của bảng gốc ("1 a = ... 2 dem = ...") — bỏ qua.
+    const lineNo = /^(\d{1,2})\s+(?=[A-Za-z_#}])/.exec(rest);
+    if (lineNo && stmts.length >= 0 && /^(def|for|while|if|print|return|int|string|cout|#include|[A-Za-z_]\w*\s*(=|\+=))/.test(rest.slice(lineNo[0].length))) {
+      rest = rest.slice(lineNo[0].length);
+      continue;
+    }
+    const cpp = CPP_STMT.exec(rest);
+    const py = PY_STMT.exec(rest);
+    // Ưu tiên C++ khi lệnh có dấu hiệu C++ rõ (; << khai báo kiểu { }).
+    if (cpp && (!py || /[;{]|<<|>>|#include|^(int|double|float|char|bool|long|string|vector|cout|cin|using)\b/.test(cpp[1]) || (/^(for|while|if)\s*\(/.test(cpp[1]) && !/:\s*$/.test(cpp[1])))) {
+      stmts.push({ lang: "cpp", text: cpp[1].trim() });
+      rest = rest.slice(cpp[1].length);
+      continue;
+    }
+    if (py) {
+      let t = py[1].trim();
+      // Cắt phần thừa nếu lệnh Python nuốt cả lệnh C++ kế tiếp.
+      const cut = /\s+(?=(?:(?:int|double|string|char|float|bool|long)\s+\w|cout\b|cin\b|#include|using\b))/.exec(t);
+      if (cut && !/^(for|while|if|def)\b/.test(t)) t = t.slice(0, cut.index).trim();
+      stmts.push({ lang: "python", text: t });
+      rest = rest.slice(t.length);
+      continue;
+    }
+    // Không nhận diện được: bỏ một từ để tránh vòng lặp vô hạn.
+    const word = /^\S+\s*/.exec(rest);
+    if (!word) break;
+    rest = rest.slice(word[0].length);
+  }
+  return stmts;
+}
+
+function indentPython(stmts: string[]): string {
+  const lines: string[] = [];
+  let depth = 0;
+  for (const s of stmts) {
+    if (/^(else|elif)\b/.test(s)) depth = Math.max(0, depth - 1);
+    lines.push("    ".repeat(depth) + s);
+    if (/:\s*$/.test(s)) depth++;
+    else if (/^(return|break|continue)\b/.test(s) && depth > 0) depth--;
+  }
+  return lines.join("\n");
+}
+
+function indentCpp(stmts: string[]): string {
+  const lines: string[] = [];
+  let depth = 0;
+  for (const s of stmts) {
+    if (s === "}") depth = Math.max(0, depth - 1);
+    lines.push("    ".repeat(depth) + s);
+    if (/\{\s*$/.test(s)) depth++;
+  }
+  return lines.join("\n");
+}
+
+function extractCrammedCode(text: string): ContentSegment[] | null {
+  const hasDualHeader =
+    (/python/i.test(text) && /C\+\+/.test(text)) ||
+    ((text.match(/C\+\+/g) || []).length >= 2 && /\bcout\b|\bint\s+\w+\s*=/.test(text));
+  const pyMarkers = (text.match(/\b(def|for|while|if|print|return)\b/g) || []).length;
+  if (!hasDualHeader && pyMarkers < 2) return null;
+  if (text.includes("\n")) return null; // đã có dòng riêng thì để bộ theo dòng xử lý
+
+  // Điểm bắt đầu code: sau lần nhắc tiêu đề ngôn ngữ cuối cùng ở đầu đề,
+  // hoặc lệnh đầu tiên nếu không có tiêu đề kép.
+  const headerRe = /(Python|C\+\+|Pytho|NNLT C\+\+|NN C\+\+)\s*:?\s*/g;
+  let hm: RegExpExecArray | null;
+  let lastHeaderEnd = -1;
+  while ((hm = headerRe.exec(text)) !== null) {
+    if (hm.index > text.length * 0.6) break;
+    lastHeaderEnd = hm.index + hm[0].length;
+  }
+  const codeStartRe =
+    /(?:^|\s)(def\s+\w+\s*\(|for\s+\w+\s+in\s|while\s|if\s|print\s*\(|import\s|#include|[A-Za-z_]\w*(?:\s*,\s*\w+)*\s*(?:\+=|-=|=)\s*\S)/;
+  // Thử lần lượt: sau tiêu đề cuối, rồi từ đầu đề (trường hợp tiêu đề
+  // Python/C++ nằm xen giữa hai đoạn code như "# Hàm viết bằng Python...
+  // // Hàm viết bằng C++...").
+  const candidates =
+    hasDualHeader && lastHeaderEnd > 0 ? [lastHeaderEnd, 0] : [0];
+  for (const searchFrom of candidates) {
+    const cs = codeStartRe.exec(text.slice(searchFrom));
+    if (!cs) continue;
+    const start = searchFrom + cs.index + (cs[0].startsWith(" ") ? 1 : 0);
+    let intro = text.slice(0, start).replace(/\s+\d{1,2}\s*$/, "").trim();
+    if (hasDualHeader) {
+      intro = intro
+        .replace(/(?:Đoạn chương trình|Chương trình|Đoạn mã|Mã|Dòng|VIẾT BẰNG NNLT|Viết bằng ngôn ngữ|Ngôn ngữ|Python|C\+\+|Pytho)[^:]*?(?:Python|C\+\+|Py thon)?\s*:?\s*$/i, "")
+        .trim();
+    }
+
+    let region = text.slice(start).replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
+    let trailing = "";
+    const tp = TRAILING_PROSE.exec(region);
+    if (tp && tp.index > 10) {
+      trailing = region.slice(tp.index).trim();
+      region = region.slice(0, tp.index);
+    }
+    const stmts = tokenizeCrammed(region);
+    const py = hasDualHeader
+      ? stmts.filter((s) => s.lang === "python").map((s) => s.text)
+      : stmts.map((s) => s.text);
+    const cpp = hasDualHeader
+      ? stmts.filter((s) => s.lang === "cpp").map((s) => s.text)
+      : [];
+    if (py.length + cpp.length < 3) continue;
+    if (hasDualHeader && (py.length === 0 || cpp.length === 0)) continue;
+
+    const segments: ContentSegment[] = [];
+    if (intro) segments.push({ type: "text", text: intro });
+    if (py.length > 0) {
+      if (cpp.length > 0) segments.push({ type: "text", text: "\nPython:" });
+      segments.push({ type: "code", language: "python", code: indentPython(py) });
+    }
+    if (cpp.length > 0) {
+      if (py.length > 0) segments.push({ type: "text", text: "\nC++:" });
+      segments.push({ type: "code", language: "cpp", code: indentCpp(cpp) });
+    }
+    if (trailing) segments.push({ type: "text", text: trailing });
+    return segments;
+  }
+  return null;
+}
+
+// CSS/SQL dồn một dòng giữa câu văn: tách thành khối, dàn mỗi khai báo /
+// mệnh đề một dòng (chỉ hiển thị). Rule CSS một khai báo đơn lẻ giữ chip.
+function extractInlineCssSql(text: string): ContentSegment[] | null {
+  if (text.includes("\n")) return null;
+  const ruleRe = /([.#]?[A-Za-z][\w\-.,\s#:\[\]="']*?)\{([^{}]*)\}/g;
+  const rules = [...text.matchAll(ruleRe)].filter((m) =>
+    new RegExp(`(?:${CSS_PROPERTIES})\\s*:`, "i").test(m[2])
+  );
+  const declCount = rules.reduce(
+    (acc, m) => acc + m[2].split(";").filter((d) => d.includes(":")).length,
+    0
+  );
+  if (rules.length >= 1 && declCount >= 2) {
+    const first = rules[0];
+    const lastRule = rules[rules.length - 1];
+    const start = first.index ?? 0;
+    const end = (lastRule.index ?? 0) + lastRule[0].length;
+    const code = rules
+      .map((m) => {
+        const decls = m[2]
+          .split(";")
+          .map((d) => d.trim())
+          .filter(Boolean)
+          .map((d) => `    ${d};`)
+          .join("\n");
+        return `${m[1].trim()} {\n${decls}\n}`;
+      })
+      .join("\n");
+    const segments: ContentSegment[] = [];
+    const intro = text.slice(0, start).trim();
+    const trailing = text.slice(end).trim();
+    if (intro) segments.push({ type: "text", text: intro });
+    segments.push({ type: "code", language: "css", code });
+    if (trailing) segments.push({ type: "text", text: trailing });
+    return segments;
+  }
+  const sqlMatch =
+    /\b(SELECT\b.+?\bFROM\b.+?)(?=\s+(?:Phương án|Kết quả|Đáp án|Hãy|Sau đây)\b|$)/i.exec(text);
+  if (sqlMatch && /\b(WHERE|GROUP BY|ORDER BY|JOIN|HAVING)\b/i.test(sqlMatch[1])) {
+    const start = sqlMatch.index;
+    const code = sqlMatch[1]
+      .trim()
+      .replace(/\s+(FROM|WHERE|GROUP BY|ORDER BY|HAVING|INNER JOIN|LEFT JOIN|RIGHT JOIN|JOIN|ON|AND|OR)\b/gi, "\n$1");
+    const segments: ContentSegment[] = [];
+    const intro = text.slice(0, start).trim();
+    const trailing = text.slice(start + sqlMatch[1].length).trim();
+    if (intro) segments.push({ type: "text", text: intro });
+    segments.push({ type: "code", language: "sql", code });
+    if (trailing) segments.push({ type: "text", text: trailing });
+    return segments;
+  }
+  return null;
+}
+
 function splitTextPart(text: string): ContentSegment[] {
   const lines = text.split("\n");
   const kinds = lines.map(classifyLine);
@@ -291,7 +503,10 @@ function splitTextPart(text: string): ContentSegment[] {
     const nonBlank = codeLines.filter((l) => l.trim()).length;
     // Chỉ khối từ 2 dòng trở lên mới thành khối code kiểu trình soạn thảo;
     // đoạn code một dòng (kể cả trong phương án) giữ dạng chữ/chip như cũ.
-    if (nonBlank >= 2) {
+    const singleCssRule =
+      kind === "css" &&
+      (codeLines.join(" ").match(/;/g) || []).length >= 2;
+    if (nonBlank >= 2 || singleCssRule) {
       flushText();
       segments.push({
         type: "code",
