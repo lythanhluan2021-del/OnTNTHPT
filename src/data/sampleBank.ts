@@ -96024,19 +96024,19 @@ export const INITIAL_QUESTIONS: Question[] = [
     "options": [
       {
         "id": "A",
-        "content": ".Switch"
+        "content": "Switch"
       },
       {
         "id": "B",
-        "content": ".Router"
+        "content": "Router"
       },
       {
         "id": "C",
-        "content": ".Hub"
+        "content": "Hub"
       },
       {
         "id": "D",
-        "content": ".Repeater"
+        "content": "Repeater"
       }
     ],
     "correctAnswer": "D",
@@ -98444,19 +98444,19 @@ export const INITIAL_QUESTIONS: Question[] = [
     "options": [
       {
         "id": "A",
-        "content": ".Nhận dạng chữ viết tay."
+        "content": "Nhận dạng chữ viết tay."
       },
       {
         "id": "B",
-        "content": ".Nhận dạng khuôn mặt"
+        "content": "Nhận dạng khuôn mặt"
       },
       {
         "id": "C",
-        "content": ".Google dịch"
+        "content": "Google dịch"
       },
       {
         "id": "D",
-        "content": ".Trợ lí ảo"
+        "content": "Trợ lí ảo"
       }
     ],
     "correctAnswer": "D",
@@ -98480,19 +98480,19 @@ export const INITIAL_QUESTIONS: Question[] = [
     "options": [
       {
         "id": "A",
-        "content": ".AI mạnh."
+        "content": "AI mạnh."
       },
       {
         "id": "B",
-        "content": ".AI rộng."
+        "content": "AI rộng."
       },
       {
         "id": "C",
-        "content": ".Siêu AI."
+        "content": "Siêu AI."
       },
       {
         "id": "D",
-        "content": ".AI hẹp."
+        "content": "AI hẹp."
       }
     ],
     "correctAnswer": "D",
@@ -98516,19 +98516,19 @@ export const INITIAL_QUESTIONS: Question[] = [
     "options": [
       {
         "id": "A",
-        "content": "."
+        "content": "Các ứng dụng định vị GPS sử dụng AI để đề xuất lựa chọn đường đi tối ưu, cung cấp hướng dẫn lái xe dựa trên tình hình giao thông thời gian thực."
       },
       {
         "id": "B",
-        "content": ".AI có khả năng chẩn đoán các bệnh dựa trên hình ảnh y khoa như chụp X-quang, MRI hay CT scan. C.AI có thể dự đoán thời tiết và tác động của nó đối với cây trồng."
+        "content": "AI có khả năng chẩn đoán các bệnh dựa trên hình ảnh y khoa như chụp X-quang, MRI hay CT scan."
       },
       {
         "id": "C",
-        "content": "ác ứng dụng định vị GPS sử dụng AI để đề xuất lựa chọn đường đi tối ưu, cung cấp hướng dẫn lái xe dựa trên tình hình giao thông thời gian thực."
+        "content": "AI có thể dự đoán thời tiết và tác động của nó đối với cây trồng."
       },
       {
         "id": "D",
-        "content": ".AI có thể phân tích kiểu học tập và sở thích của học sinh để đề xuất các nội dung giảng dạy phù hợp."
+        "content": "AI có thể phân tích kiểu học tập và sở thích của học sinh để đề xuất các nội dung giảng dạy phù hợp."
       }
     ],
     "correctAnswer": "C",
@@ -98552,19 +98552,19 @@ export const INITIAL_QUESTIONS: Question[] = [
     "options": [
       {
         "id": "A",
-        "content": "."
+        "content": "Chỉ cung cấp giao diện người dùng cho các chương trình ứng dụng."
       },
       {
         "id": "B",
-        "content": ".Quản lý các thiết bị mạng, cung cấp giao diện cho các chương trình ứng dụng sử dụng tài nguyên mạng. C.Không có ảnh hưởng gì đến việc kết nối mạng, tất cả do phần cứng tự động xử lý."
+        "content": "Quản lý các thiết bị mạng, cung cấp giao diện cho các chương trình ứng dụng sử dụng tài nguyên mạng."
       },
       {
         "id": "C",
-        "content": "hỉ cung cấp giao diện người dùng cho các chương trình ứng dụng."
+        "content": "Không có ảnh hưởng gì đến việc kết nối mạng, tất cả do phần cứng tự động xử lý."
       },
       {
         "id": "D",
-        "content": ".Quản lý toàn bộ Internet, bao gồm tất cả các kết nối mạng trên toàn cầu."
+        "content": "Quản lý toàn bộ Internet, bao gồm tất cả các kết nối mạng trên toàn cầu."
       }
     ],
     "correctAnswer": "B",
@@ -98588,19 +98588,19 @@ export const INITIAL_QUESTIONS: Question[] = [
     "options": [
       {
         "id": "A",
-        "content": ".Full"
+        "content": "Full Control"
       },
       {
         "id": "B",
-        "content": ".Read C.Không cần cài đặt chế độ"
+        "content": "Read"
       },
       {
         "id": "C",
-        "content": "ontrol"
+        "content": "Không cần cài đặt chế độ"
       },
       {
         "id": "D",
-        "content": ".Change"
+        "content": "Change"
       }
     ],
     "correctAnswer": "B",
@@ -98660,19 +98660,19 @@ export const INITIAL_QUESTIONS: Question[] = [
     "options": [
       {
         "id": "A",
-        "content": "&lt;video&gt;"
+        "content": "<video>"
       },
       {
         "id": "B",
-        "content": "&lt;audio&gt;"
+        "content": "<audio>"
       },
       {
         "id": "C",
-        "content": "&lt;img&gt;"
+        "content": "<img>"
       },
       {
         "id": "D",
-        "content": "&lt;mp3&gt;"
+        "content": "<mp3>"
       }
     ],
     "correctAnswer": "B",
@@ -98696,19 +98696,19 @@ export const INITIAL_QUESTIONS: Question[] = [
     "options": [
       {
         "id": "A",
-        "content": "&lt;iframe src= “plank.mp4”&gt;&lt;/iframe&gt;"
+        "content": "<iframe src= “plank.mp4”></iframe>"
       },
       {
         "id": "B",
-        "content": "&lt;video src=“plank.mp4” controls&gt;&lt;/video&gt;"
+        "content": "<video src=“plank.mp4” controls></video>"
       },
       {
         "id": "C",
-        "content": "&lt;img src=“plank.mp4” alt=\"Video bài tập plank\"&gt;"
+        "content": "<img src=“plank.mp4” alt=\"Video bài tập plank\">"
       },
       {
         "id": "D",
-        "content": "&lt;iframe url=“plank.mp4”&gt;&lt;/iframe&gt;"
+        "content": "<iframe url=“plank.mp4”></iframe>"
       }
     ],
     "correctAnswer": "B",
@@ -98768,19 +98768,19 @@ export const INITIAL_QUESTIONS: Question[] = [
     "options": [
       {
         "id": "A",
-        "content": ".Kỹ thuật viên công nghệ thông tin"
+        "content": "Kỹ thuật viên công nghệ thông tin"
       },
       {
         "id": "B",
-        "content": ".Kỹ sư an toàn thông tin"
+        "content": "Kỹ sư an toàn thông tin"
       },
       {
         "id": "C",
-        "content": ".Kỹ sư phần mềm"
+        "content": "Kỹ sư phần mềm"
       },
       {
         "id": "D",
-        "content": ".Kỹ sư quản trị mạng"
+        "content": "Kỹ sư quản trị mạng"
       }
     ],
     "correctAnswer": "C",
@@ -98804,19 +98804,19 @@ export const INITIAL_QUESTIONS: Question[] = [
     "options": [
       {
         "id": "A",
-        "content": "."
+        "content": "Dịch vụ quản lý ứng dụng"
       },
       {
         "id": "B",
-        "content": ".Tích hợp hệ thống"
+        "content": "Tích hợp hệ thống"
       },
       {
         "id": "C",
-        "content": ".Bảo hành bảo trì D.Thiết kế trang thông tin điện tử"
+        "content": "Bảo hành bảo trì"
       },
       {
         "id": "D",
-        "content": "ịch vụ quản lý ứng dụng"
+        "content": "Thiết kế trang thông tin điện tử"
       }
     ],
     "correctAnswer": "C",
@@ -98840,19 +98840,19 @@ export const INITIAL_QUESTIONS: Question[] = [
     "options": [
       {
         "id": "A",
-        "content": ".Khắc phục lỗi máy tính"
+        "content": "Khắc phục lỗi máy tính"
       },
       {
         "id": "B",
-        "content": ".Tối ưu hóa hiệu suất mạng"
+        "content": "Tối ưu hóa hiệu suất mạng"
       },
       {
         "id": "C",
-        "content": ".Cài đặt và nâng cấp phần mềm"
+        "content": "Cài đặt và nâng cấp phần mềm"
       },
       {
         "id": "D",
-        "content": ".Hướng dẫn sử dụng thiết bị và phần mềm mới"
+        "content": "Hướng dẫn sử dụng thiết bị và phần mềm mới"
       }
     ],
     "correctAnswer": "D",
@@ -98876,19 +98876,19 @@ export const INITIAL_QUESTIONS: Question[] = [
     "options": [
       {
         "id": "A",
-        "content": ".Phần mềm hệ thống và các phần mềm tiện ích"
+        "content": "Phần mềm hệ thống và các phần mềm tiện ích"
       },
       {
         "id": "B",
-        "content": "."
+        "content": "Các giao thức mạng và hệ thống mạng"
       },
       {
         "id": "C",
-        "content": "ác giao thức mạng và hệ thống mạng C.Các nền tảng ứng dụng và an toàn thông tin"
+        "content": "Các nền tảng ứng dụng và an toàn thông tin"
       },
       {
         "id": "D",
-        "content": ".Các kỹ năng giao tiếp và làm việc nhóm"
+        "content": "Các kỹ năng giao tiếp và làm việc nhóm"
       }
     ],
     "correctAnswer": "C",
@@ -98912,19 +98912,19 @@ export const INITIAL_QUESTIONS: Question[] = [
     "options": [
       {
         "id": "A",
-        "content": ".CSDL tập trung có kiến trúc khách-chủ(kiến trúc 1 tầng)"
+        "content": "CSDL tập trung có kiến trúc khách-chủ(kiến trúc 1 tầng)"
       },
       {
         "id": "B",
-        "content": ".CSDL tập trung có kiến trúc khách-chủ(kiến trúc 2 tầng)"
+        "content": "CSDL tập trung có kiến trúc khách-chủ(kiến trúc 2 tầng)"
       },
       {
         "id": "C",
-        "content": ".CSDL tập trung có kiến trúc khách-chủ(kiến trúc 3 tầng)"
+        "content": "CSDL tập trung có kiến trúc khách-chủ(kiến trúc 3 tầng)"
       },
       {
         "id": "D",
-        "content": ".CSDL tập trung có kiến trúc khách-chủ(kiến trúc 4 tầng)"
+        "content": "CSDL tập trung có kiến trúc khách-chủ(kiến trúc 4 tầng)"
       }
     ],
     "correctAnswer": "B",
@@ -98985,41 +98985,41 @@ export const INITIAL_QUESTIONS: Question[] = [
     "options": [
       {
         "id": "A",
-        "content": ".Thẻ &lt;link&gt; trong phần &lt;head&gt; của trang HTML được dùng để liên kết file CSS bên ngoài."
+        "content": "Thẻ &lt;link&gt; trong phần &lt;head&gt; của trang HTML được dùng để liên kết file CSS bên ngoài."
       },
       {
         "id": "B",
-        "content": ".Thuộc tính margin trong CSS có thể được sử dụng để thêm khoảng cách bên trong phần tử HTML."
+        "content": "Thuộc tính margin trong CSS có thể được sử dụng để thêm khoảng cách bên trong phần tử HTML."
       },
       {
         "id": "C",
-        "content": ".Khi sử dụng CSS, thẻ &lt;h1&gt; có thể được định dạng với bất kỳ thuộc tính nào trong CSS như font-family, text-align, và background-color."
+        "content": "Khi sử dụng CSS, thẻ &lt;h1&gt; có thể được định dạng với bất kỳ thuộc tính nào trong CSS như font-family, text-align, và background-color."
       },
       {
         "id": "D",
-        "content": ".Thuộc tính border trong CSS có thể được sử dụng để tạo độ dày của đường viền, hiện thị kiểu của đường viền, màu của đường viền. ) Đúng b) Sai c) Đúng d) Sai"
+        "content": "Thuộc tính border trong CSS có thể được sử dụng để tạo độ dày của đường viền, hiện thị kiểu của đường viền, màu của đường viền. ) Đúng b) Sai c) Đúng d) Sai"
       }
     ],
     "correctAnswer": "A",
     "tfItems": [
       {
         "id": "a",
-        "content": ".Thẻ &lt;link&gt; trong phần &lt;head&gt; của trang HTML được dùng để liên kết file CSS bên ngoài.",
+        "content": "Thẻ &lt;link&gt; trong phần &lt;head&gt; của trang HTML được dùng để liên kết file CSS bên ngoài.",
         "correctAnswer": true
       },
       {
         "id": "b",
-        "content": ".Thuộc tính margin trong CSS có thể được sử dụng để thêm khoảng cách bên trong phần tử HTML.",
+        "content": "Thuộc tính margin trong CSS có thể được sử dụng để thêm khoảng cách bên trong phần tử HTML.",
         "correctAnswer": false
       },
       {
         "id": "c",
-        "content": ".Khi sử dụng CSS, thẻ &lt;h1&gt; có thể được định dạng với bất kỳ thuộc tính nào trong CSS như font-family, text-align, và background-color.",
+        "content": "Khi sử dụng CSS, thẻ &lt;h1&gt; có thể được định dạng với bất kỳ thuộc tính nào trong CSS như font-family, text-align, và background-color.",
         "correctAnswer": true
       },
       {
         "id": "d",
-        "content": ".Thuộc tính border trong CSS có thể được sử dụng để tạo độ dày của đường viền, hiện thị kiểu của đường viền, màu của đường viền. ) Đúng b) Sai c) Đúng d) Sai",
+        "content": "Thuộc tính border trong CSS có thể được sử dụng để tạo độ dày của đường viền, hiện thị kiểu của đường viền, màu của đường viền. ) Đúng b) Sai c) Đúng d) Sai",
         "correctAnswer": false
       }
     ],
@@ -99044,41 +99044,41 @@ export const INITIAL_QUESTIONS: Question[] = [
     "options": [
       {
         "id": "A",
-        "content": ".Trường SoBD là khóa chính của 2 bảng DSHS và DIEM."
+        "content": "Trường SoBD là khóa chính của 2 bảng DSHS và DIEM."
       },
       {
         "id": "B",
-        "content": ".Bảng LOP và bảng DIEM có quan hệ với nhau."
+        "content": "Bảng LOP và bảng DIEM có quan hệ với nhau."
       },
       {
         "id": "C",
-        "content": ".Để lấy danh sách học sinh có mã lớp 10A1 ta làm như sau: SELECT Hoten, NS FROM DSHS WHERE Malop = '10A1' ."
+        "content": "Để lấy danh sách học sinh có mã lớp 10A1 ta làm như sau: SELECT Hoten, NS FROM DSHS WHERE Malop = '10A1' ."
       },
       {
         "id": "D",
-        "content": ".Để thống kê điểm trung bình theo giáo viên chủ nhiệm Nam xây dựng câu lệnh SQL sau: SELECT LOP.GVCN, AVG((DIEM.Toan + DIEM.Van + DIEM.Anh + DIEM.Tin) / 4) AS DiemTrungBinh FROM DSHS INNER JOIN DIEM ON DSHS.SoBD = DIEM.SoBD INNER JOIN LOP ON DSHS.Malop = LOP.Malop GROUP BY LOP.GVCN; ) Đúng b) Sai c) Đúng d) Đúng"
+        "content": "Để thống kê điểm trung bình theo giáo viên chủ nhiệm Nam xây dựng câu lệnh SQL sau: SELECT LOP.GVCN, AVG((DIEM.Toan + DIEM.Van + DIEM.Anh + DIEM.Tin) / 4) AS DiemTrungBinh FROM DSHS INNER JOIN DIEM ON DSHS.SoBD = DIEM.SoBD INNER JOIN LOP ON DSHS.Malop = LOP.Malop GROUP BY LOP.GVCN; ) Đúng b) Sai c) Đúng d) Đúng"
       }
     ],
     "correctAnswer": "A",
     "tfItems": [
       {
         "id": "a",
-        "content": ".Trường SoBD là khóa chính của 2 bảng DSHS và DIEM.",
+        "content": "Trường SoBD là khóa chính của 2 bảng DSHS và DIEM.",
         "correctAnswer": true
       },
       {
         "id": "b",
-        "content": ".Bảng LOP và bảng DIEM có quan hệ với nhau.",
+        "content": "Bảng LOP và bảng DIEM có quan hệ với nhau.",
         "correctAnswer": false
       },
       {
         "id": "c",
-        "content": ".Để lấy danh sách học sinh có mã lớp 10A1 ta làm như sau: SELECT Hoten, NS FROM DSHS WHERE Malop = '10A1' .",
+        "content": "Để lấy danh sách học sinh có mã lớp 10A1 ta làm như sau: SELECT Hoten, NS FROM DSHS WHERE Malop = '10A1' .",
         "correctAnswer": true
       },
       {
         "id": "d",
-        "content": ".Để thống kê điểm trung bình theo giáo viên chủ nhiệm Nam xây dựng câu lệnh SQL sau: SELECT LOP.GVCN, AVG((DIEM.Toan + DIEM.Van + DIEM.Anh + DIEM.Tin) / 4) AS DiemTrungBinh FROM DSHS INNER JOIN DIEM ON DSHS.SoBD = DIEM.SoBD INNER JOIN LOP ON DSHS.Malop = LOP.Malop GROUP BY LOP.GVCN; ) Đúng b) Sai c) Đúng d) Đúng",
+        "content": "Để thống kê điểm trung bình theo giáo viên chủ nhiệm Nam xây dựng câu lệnh SQL sau: SELECT LOP.GVCN, AVG((DIEM.Toan + DIEM.Van + DIEM.Anh + DIEM.Tin) / 4) AS DiemTrungBinh FROM DSHS INNER JOIN DIEM ON DSHS.SoBD = DIEM.SoBD INNER JOIN LOP ON DSHS.Malop = LOP.Malop GROUP BY LOP.GVCN; ) Đúng b) Sai c) Đúng d) Đúng",
         "correctAnswer": true
       }
     ],
@@ -99103,41 +99103,41 @@ export const INITIAL_QUESTIONS: Question[] = [
     "options": [
       {
         "id": "A",
-        "content": ".Thuật toán học máy (machine learning) có thể tự động tìm ra các mẫu (patterns) từ dữ liệu mà không cần lập trình cụ thể từng quy tắc"
+        "content": "Thuật toán học máy (machine learning) có thể tự động tìm ra các mẫu (patterns) từ dữ liệu mà không cần lập trình cụ thể từng quy tắc"
       },
       {
         "id": "B",
-        "content": ".Tất cả các mô hình học máy đều có độ chính xác 100% nếu được huấn luyện đủ lâu với dữ liệu lớn."
+        "content": "Tất cả các mô hình học máy đều có độ chính xác 100% nếu được huấn luyện đủ lâu với dữ liệu lớn."
       },
       {
         "id": "C",
-        "content": ".Nếu mô hình học máy dự đoán sai trên một tập dữ liệu kiểm thử, việc tăng thêm dữ liệu huấn luyện sẽ luôn cải thiện độ chính xác của mô hình."
+        "content": "Nếu mô hình học máy dự đoán sai trên một tập dữ liệu kiểm thử, việc tăng thêm dữ liệu huấn luyện sẽ luôn cải thiện độ chính xác của mô hình."
       },
       {
         "id": "D",
-        "content": ".Việc sử dụng các mô hình phức tạp hơn (như mô hình sâu - deep learning) luôn tốt hơn cho mọi bài toán học máy, đặc biệt khi công ty cần dự đoán chính xác hơn. ) Đúng b) Sai c) Sai d) Sai"
+        "content": "Việc sử dụng các mô hình phức tạp hơn (như mô hình sâu - deep learning) luôn tốt hơn cho mọi bài toán học máy, đặc biệt khi công ty cần dự đoán chính xác hơn. ) Đúng b) Sai c) Sai d) Sai"
       }
     ],
     "correctAnswer": "A",
     "tfItems": [
       {
         "id": "a",
-        "content": ".Thuật toán học máy (machine learning) có thể tự động tìm ra các mẫu (patterns) từ dữ liệu mà không cần lập trình cụ thể từng quy tắc",
+        "content": "Thuật toán học máy (machine learning) có thể tự động tìm ra các mẫu (patterns) từ dữ liệu mà không cần lập trình cụ thể từng quy tắc",
         "correctAnswer": true
       },
       {
         "id": "b",
-        "content": ".Tất cả các mô hình học máy đều có độ chính xác 100% nếu được huấn luyện đủ lâu với dữ liệu lớn.",
+        "content": "Tất cả các mô hình học máy đều có độ chính xác 100% nếu được huấn luyện đủ lâu với dữ liệu lớn.",
         "correctAnswer": false
       },
       {
         "id": "c",
-        "content": ".Nếu mô hình học máy dự đoán sai trên một tập dữ liệu kiểm thử, việc tăng thêm dữ liệu huấn luyện sẽ luôn cải thiện độ chính xác của mô hình.",
+        "content": "Nếu mô hình học máy dự đoán sai trên một tập dữ liệu kiểm thử, việc tăng thêm dữ liệu huấn luyện sẽ luôn cải thiện độ chính xác của mô hình.",
         "correctAnswer": false
       },
       {
         "id": "d",
-        "content": ".Việc sử dụng các mô hình phức tạp hơn (như mô hình sâu - deep learning) luôn tốt hơn cho mọi bài toán học máy, đặc biệt khi công ty cần dự đoán chính xác hơn. ) Đúng b) Sai c) Sai d) Sai",
+        "content": "Việc sử dụng các mô hình phức tạp hơn (như mô hình sâu - deep learning) luôn tốt hơn cho mọi bài toán học máy, đặc biệt khi công ty cần dự đoán chính xác hơn. ) Đúng b) Sai c) Sai d) Sai",
         "correctAnswer": false
       }
     ],
@@ -149285,7 +149285,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       },
       {
         "id": "C",
-        "content": ".Nền màu xanh lá cây, chữ màu trắng và chữ sẽ đổi thành màu đỏ khi di chuột qua."
+        "content": "Nền màu xanh lá cây, chữ màu trắng và chữ sẽ đổi thành màu đỏ khi di chuột qua."
       },
       {
         "id": "D",
