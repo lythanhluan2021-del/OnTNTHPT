@@ -93006,10 +93006,10 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-TS25-2025a-Nghean-D01-MC-02",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-lap-trinh-python",
+    "topicId": "tin-ai-tri-tue-nhan-tao",
     "isExamQuestion": true,
-    "topicName": "Chuyên đề 10F: Luyện tập NNLT Python",
-    "chapterName": "Ôn tập lớp 10/11",
+    "topicName": "Chuyên đề 12A: Giới thiệu Trí tuệ Nhân tạo",
+    "chapterName": "Chủ đề 1: Giới thiệu Trí tuệ nhân tạo (Tuần 7)",
     "difficulty": "ThongHieu",
     "content": "Ứng dụng nào sau đây nói về ứng dụng của AI trong chăm sóc sức khỏe?",
     "options": [
@@ -94597,10 +94597,10 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-TS25-2025a-Kiengiang-D01-MC-21",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-lap-trinh-python",
+    "topicId": "tin-chuyen-de-12f-web",
     "isExamQuestion": true,
-    "topicName": "Chuyên đề 10F: Luyện tập NNLT Python",
-    "chapterName": "Ôn tập lớp 10/11",
+    "topicName": "Chuyên đề 12F: Tạo trang web với HTML & CSS",
+    "chapterName": "Chủ đề 4: Tạo trang web với HTML & CSS (Tuần 12 – 20)",
     "difficulty": "ThongHieu",
     "content": "Cần chọn thẻ nào sau đây để tạo một danh sách trong đó các mục được đánh số thứ tự bắt đầu bằng chữ cái A?",
     "options": [
@@ -99692,10 +99692,10 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-TS25-2025a-Namdinh-D02-MC-19",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-dao-duc-phap-luat-so",
+    "topicId": "tin-ai-tri-tue-nhan-tao",
     "isExamQuestion": true,
-    "topicName": "Chuyên đề 11D, 12D: Đạo đức, pháp luật & văn hóa số",
-    "chapterName": "Chủ đề 3: Đạo đức, pháp luật & văn hoá số (Tuần 11)",
+    "topicName": "Chuyên đề 12A: Giới thiệu Trí tuệ Nhân tạo",
+    "chapterName": "Chủ đề 1: Giới thiệu Trí tuệ nhân tạo (Tuần 7)",
     "difficulty": "ThongHieu",
     "content": "Câu 19. Phương án nào dưới đây thể hiện đúng chức năng mà hệ thống trí tuệ nhân tạo (AI) của YouTube đang sử dụng để hỗ trợ người xem video trực tuyến?",
     "options": [
@@ -100824,7 +100824,7 @@ export const INITIAL_QUESTIONS: Question[] = [
     "topicName": "Chuyên đề 10F: Luyện tập NNLT Python",
     "chapterName": "Ôn tập lớp 10/11",
     "difficulty": "VanDung",
-    "content": "Trong ngôn ngữ lập trình Python cho đoạn chương trình sau: a=int(input('a=')) b=int(input('b=')) print (a**2+b) Khi em nhập a=1 và b=2 thì kết quả in ra màn hình là gì?",
+    "content": "Trong ngôn ngữ lập trình Python cho đoạn chương trình sau:\na=int(input('a='))\nb=int(input('b='))\nprint(a**2+b)\nKhi em nhập a=1 và b=2 thì kết quả in ra màn hình là gì?",
     "options": [
       {
         "id": "A",
@@ -101893,10 +101893,10 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-TS25-2025a-Thamkhao3-D01-MC-01",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-lap-trinh-python",
+    "topicId": "tin-ai-tri-tue-nhan-tao",
     "isExamQuestion": true,
-    "topicName": "Chuyên đề 10F: Luyện tập NNLT Python",
-    "chapterName": "Ôn tập lớp 10/11",
+    "topicName": "Chuyên đề 12A: Giới thiệu Trí tuệ Nhân tạo",
+    "chapterName": "Chủ đề 1: Giới thiệu Trí tuệ nhân tạo (Tuần 7)",
     "difficulty": "NhanBiet",
     "content": "Câu 1. (B, A.1) Ứng dụng nào sau đây KHÔNG là ví dụ của AI hẹp?",
     "options": [
@@ -102001,10 +102001,10 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-TS25-2025a-Thamkhao3-D01-MC-04",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-lop-10-bai-1-thong-tin",
+    "topicId": "tin-ai-tri-tue-nhan-tao",
     "isExamQuestion": true,
-    "topicName": "Bài 1: Thông tin và xử lí thông tin (lớp 10)",
-    "chapterName": "Ôn tập lớp 10/11",
+    "topicName": "Chuyên đề 12A: Giới thiệu Trí tuệ Nhân tạo",
+    "chapterName": "Chủ đề 1: Giới thiệu Trí tuệ nhân tạo (Tuần 7)",
     "difficulty": "ThongHieu",
     "content": "Câu 4. (H, A.1) AI hẹp và AI rộng được phân loại dựa trên điều gì?",
     "options": [
@@ -102371,10 +102371,10 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-TS25-2025a-De47-D01-MC-02",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-dao-duc-phap-luat-so",
+    "topicId": "tin-ai-tri-tue-nhan-tao",
     "isExamQuestion": true,
-    "topicName": "Chuyên đề 11D, 12D: Đạo đức, pháp luật & văn hóa số",
-    "chapterName": "Chủ đề 3: Đạo đức, pháp luật & văn hoá số (Tuần 11)",
+    "topicName": "Chuyên đề 12A: Giới thiệu Trí tuệ Nhân tạo",
+    "chapterName": "Chủ đề 1: Giới thiệu Trí tuệ nhân tạo (Tuần 7)",
     "difficulty": "ThongHieu",
     "content": "Phương án nào sau đây thể hiện ứng dụng của trí tuệ nhân tạo (AI) trong lĩnh vực y học?",
     "options": [
@@ -113890,10 +113890,10 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-TS25-TKN-D06-MC-13",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-12b-bai-4-giao-thuc-mang",
+    "topicId": "tin-chuyen-de-12f-web",
     "isExamQuestion": true,
-    "topicName": "Bài 4: Giao thức mạng",
-    "chapterName": "Chủ đề 2: Mạng máy tính và Internet (Tuần 8 – 10)",
+    "topicName": "Chuyên đề 12F: Tạo trang web với HTML & CSS",
+    "chapterName": "Chủ đề 4: Tạo trang web với HTML & CSS (Tuần 12 – 20)",
     "difficulty": "VanDung",
     "content": "Đoạn văn bản (mã) HTML sau đây có lỗi khi tạo một siêu liên kết. Phương án nào cho bên dưới chỉ ra đúng lỗi đó? <a href=\"www.example.com\">Trang chủ</a>",
     "options": [
@@ -140828,10 +140828,10 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-TS25-TKN-D62-MC-15",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-ai-tri-tue-nhan-tao",
+    "topicId": "tin-chuyen-de-12f-web",
     "isExamQuestion": true,
-    "topicName": "Chuyên đề 12A: Giới thiệu Trí tuệ Nhân tạo",
-    "chapterName": "Chủ đề 1: Giới thiệu Trí tuệ nhân tạo (Tuần 7)",
+    "topicName": "Chuyên đề 12F: Tạo trang web với HTML & CSS",
+    "chapterName": "Chủ đề 4: Tạo trang web với HTML & CSS (Tuần 12 – 20)",
     "difficulty": "VanDung",
     "content": "Cho đoạn mã HTML sau đây: <p> <!-- Viết tắt của AI --><strong>AI</strong> là viết tắt của <em>Artificial Intelligence</em>, tức là <strong><em>Trí tuệ nhân tạo</em></strong> trong tiếng Việt.</p> Kết quả hiển thị nội dung của trang web trên trình duyệt là:",
     "options": [
@@ -155636,10 +155636,10 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-TS25-TKN-D87-MC-03",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-lap-trinh-python",
+    "topicId": "tin-dao-duc-phap-luat-so",
     "isExamQuestion": true,
-    "topicName": "Chuyên đề 10F: Luyện tập NNLT Python",
-    "chapterName": "Ôn tập lớp 10/11",
+    "topicName": "Chuyên đề 11D, 12D: Đạo đức, pháp luật & văn hóa số",
+    "chapterName": "Chủ đề 3: Đạo đức, pháp luật & văn hoá số (Tuần 11)",
     "difficulty": "VanDung",
     "content": "Tình huống nào sau đây không nên áp dụng hình thức hội nghị trực tuyến?",
     "options": [
