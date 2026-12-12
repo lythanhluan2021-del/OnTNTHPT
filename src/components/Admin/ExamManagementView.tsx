@@ -109,7 +109,7 @@ export const ExamManagementView: React.FC<ExamManagementViewProps> = ({
   actorSchool = "",
 }) => {
   // 1. Quản lý 3 Trụ Cột Nghiệp Vụ Tinh Gọn + trụ Thi thử Tuần 24–25 (08/12/2026)
-  const [activePillar, setActivePillar] = useState<"design" | "proctoring" | "analytics" | "week24">(canManageExams ? "design" : "week24");
+  const [activePillar, setActivePillar] = useState<"design" | "proctoring" | "analytics" | "week24">("week24");
 
   // Danh sách các lớp học
   const [classList, setClassList] = useState<string[]>(() => {
@@ -978,7 +978,7 @@ export const ExamManagementView: React.FC<ExamManagementViewProps> = ({
           }`}
         >
           <Edit3 className="w-4 h-4" />
-          <span>1. THIẾT KẾ &amp; SOẠN ĐỀ (TRƯỚC THI)</span>
+          <span>Thiết kế &amp; soạn đề</span>
         </button>
         )}
 
@@ -995,7 +995,7 @@ export const ExamManagementView: React.FC<ExamManagementViewProps> = ({
           }`}
         >
           <ShieldAlert className="w-4 h-4" />
-          <span>2. PHÒNG THI &amp; GIÁM SÁT (TRONG KHI THI)</span>
+          <span>Phòng thi &amp; giám sát</span>
         </button>
         )}
 
@@ -1011,7 +1011,7 @@ export const ExamManagementView: React.FC<ExamManagementViewProps> = ({
           }`}
         >
           <BarChart3 className="w-4 h-4" />
-          <span>3. BÁO CÁO, CẢNH BÁO &amp; IN ẤN (SAU THI)</span>
+          <span>Báo cáo &amp; in ấn</span>
         </button>
 
         <button
@@ -1019,14 +1019,14 @@ export const ExamManagementView: React.FC<ExamManagementViewProps> = ({
             soundManager.playClick();
             setActivePillar("week24");
           }}
-          className={`py-3 px-4 rounded-neu-sm text-xs font-black transition flex items-center justify-center gap-2 cursor-pointer ${
+          className={`order-first py-3 px-4 rounded-neu-sm text-xs font-black transition flex items-center justify-center gap-2 cursor-pointer ${
             activePillar === "week24"
               ? "bg-violet-600 text-white shadow-neu-flat"
               : "text-slate-600 hover:text-slate-900 hover:bg-white/40"
           }`}
         >
           <GraduationCap className="w-4 h-4" />
-          <span>4. THI THỬ TUẦN 24–25 (6 ĐỀ 2026)</span>
+          <span>THI THỬ TUẦN 24–25 · MỞ ĐÁP ÁN</span>
         </button>
       </div>
 

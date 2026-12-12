@@ -202,8 +202,7 @@ export const Week24AdminPanel: React.FC<{
                   {def.title}
                 </h4>
                 <p className="text-xs text-slate-500">
-                  {def.expectedTotal} câu ({def.expectedMc} MC + {def.expectedTf} Đ/S) · {stats.participants} bạn
-                  đã thi
+                  {stats.participants} HS đã nộp · {def.expectedTotal} câu ({def.expectedMc} MC + {def.expectedTf} Đ/S)
                   {stats.averageScore !== null && (
                     <> · TB lớp {stats.averageScore.toFixed(2)}</>
                   )}
@@ -222,7 +221,7 @@ export const Week24AdminPanel: React.FC<{
                         scope: "global",
                       })
                     }
-                    className={`inline-flex items-center gap-1.5 rounded-neu-sm px-3 py-2 text-xs font-bold shadow-neu-flat-xs ${
+                    className={`inline-flex items-center gap-1.5 rounded-neu-sm px-4 py-2.5 text-sm font-black shadow-neu-flat-xs ${
                       globalRevealed.includes(def.id)
                         ? "bg-emerald-600 text-white"
                         : "bg-amber-500 text-white"
@@ -292,7 +291,7 @@ export const Week24AdminPanel: React.FC<{
                           scope: "school",
                         })
                       }
-                      className={`inline-flex items-center gap-1.5 rounded-neu-sm px-3 py-2 text-xs font-bold shadow-neu-flat-xs ${
+                      className={`inline-flex items-center gap-1.5 rounded-neu-sm px-4 py-2.5 text-sm font-black shadow-neu-flat-xs ${
                         schoolRevealed.includes(def.id)
                           ? "bg-emerald-600 text-white"
                           : "bg-amber-500 text-white"
@@ -320,6 +319,9 @@ export const Week24AdminPanel: React.FC<{
               )}
             </div>
 
+            <details>
+              <summary className="cursor-pointer text-xs font-bold text-blue-700">Chi tiết báo cáo &amp; bài nộp</summary>
+              <div className="mt-3 space-y-3">
             {/* Phân bố điểm */}
             <div className="grid grid-cols-4 gap-2 text-center text-xs">
               <div className="rounded-lg bg-white/60 p-2">
@@ -411,6 +413,8 @@ export const Week24AdminPanel: React.FC<{
                 </ul>
               </div>
             )}
+              </div>
+            </details>
           </section>
         );
       })}

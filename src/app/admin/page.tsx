@@ -194,7 +194,7 @@ export default function AdminDashboardPage() {
   const [isResetting, setIsResetting] = useState(false);
 
   // 6. Weekly Plan & Matrix States
-  const [activeTab, setActiveTab] = useState<"overview" | "users" | "progress" | "weekly" | "matrix" | "exams" | "feedback">("overview");
+  const [activeTab, setActiveTab] = useState<"overview" | "users" | "progress" | "weekly" | "matrix" | "exams" | "feedback">("exams");
   const [progressStudents, setProgressStudents] = useState<StudentProgressItem[]>([]);
   const [isProgressLoading, setIsProgressLoading] = useState(false);
   const [isSyncingGoogleSheet, setIsSyncingGoogleSheet] = useState(false);
@@ -1856,14 +1856,14 @@ export default function AdminDashboardPage() {
               soundManager.playClick();
               setActiveTab("overview");
             }}
-            className={`px-4 py-2 rounded-neu-sm text-xs font-bold transition flex items-center gap-2 cursor-pointer whitespace-nowrap ${
+            className={`order-3 px-4 py-2 rounded-neu-sm text-xs font-bold transition flex items-center gap-2 cursor-pointer whitespace-nowrap ${
               activeTab === "overview"
                 ? "bg-blue-600 text-white shadow-neu-blue"
                 : "text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white shadow-none hover:bg-white/40"
             }`}
           >
             <BarChart3 className="w-3.5 h-3.5" />
-            <span>Tổng Quan Toàn Trường</span>
+            <span>Tổng quan</span>
           </button>
 
           <button
@@ -1871,14 +1871,14 @@ export default function AdminDashboardPage() {
               soundManager.playClick();
               setActiveTab("users");
             }}
-            className={`px-4 py-2 rounded-neu-sm text-xs font-bold transition flex items-center gap-2 cursor-pointer whitespace-nowrap ${
+            className={`order-2 px-4 py-2 rounded-neu-sm text-xs font-bold transition flex items-center gap-2 cursor-pointer whitespace-nowrap ${
               activeTab === "users"
                 ? "bg-blue-600 text-white shadow-neu-blue"
                 : "text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white shadow-none hover:bg-white/40"
             }`}
           >
             <Users className="w-3.5 h-3.5" />
-            <span>Quản Lý Người Dùng &amp; Phân Quyền</span>
+            <span>Học sinh &amp; Giáo viên</span>
             <span
               className={`text-[10px] px-1.5 py-0.2 rounded-full font-extrabold ${
                 activeTab === "users"
@@ -1899,14 +1899,14 @@ export default function AdminDashboardPage() {
                 fetchProgressReport();
               }
             }}
-            className={`px-4 py-2 rounded-neu-sm text-xs font-bold transition flex items-center gap-2 cursor-pointer whitespace-nowrap ${
+            className={`order-4 px-4 py-2 rounded-neu-sm text-xs font-bold transition flex items-center gap-2 cursor-pointer whitespace-nowrap ${
               activeTab === "progress"
                 ? "bg-blue-600 text-white shadow-neu-blue"
                 : "text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white shadow-none hover:bg-white/40"
             }`}
           >
             <FileSpreadsheet className="w-3.5 h-3.5" />
-            <span>Báo Cáo Tiến Trình Học Sinh</span>
+            <span>Báo cáo tiến trình</span>
             {progressStudents.length > 0 && (
               <span
                 className={`text-[10px] px-1.5 py-0.2 rounded-full font-extrabold ${
@@ -1928,14 +1928,14 @@ export default function AdminDashboardPage() {
                 fetchWeeklyData(selectedWeekId, selectedClass);
               }
             }}
-            className={`px-4 py-2 rounded-neu-sm text-xs font-bold transition flex items-center gap-2 cursor-pointer whitespace-nowrap ${
+            className={`order-5 px-4 py-2 rounded-neu-sm text-xs font-bold transition flex items-center gap-2 cursor-pointer whitespace-nowrap ${
               activeTab === "weekly"
                 ? "bg-blue-600 text-white shadow-neu-blue"
                 : "text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white shadow-none hover:bg-white/40"
             }`}
           >
             <Calendar className="w-3.5 h-3.5" />
-            <span>Tiến Độ Theo Kế Hoạch Tuần</span>
+            <span>Tiến độ tuần</span>
           </button>
 
           <button
@@ -1946,14 +1946,14 @@ export default function AdminDashboardPage() {
                 fetchMatrixData(selectedClass);
               }
             }}
-            className={`px-4 py-2 rounded-neu-sm text-xs font-bold transition flex items-center gap-2 cursor-pointer whitespace-nowrap ${
+            className={`order-6 px-4 py-2 rounded-neu-sm text-xs font-bold transition flex items-center gap-2 cursor-pointer whitespace-nowrap ${
               activeTab === "matrix"
                 ? "bg-blue-600 text-white shadow-neu-blue"
                 : "text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white shadow-none hover:bg-white/40"
             }`}
           >
             <Grid className="w-3.5 h-3.5" />
-            <span>Ma Trận 35 Tuần Toàn Khóa</span>
+            <span>Ma trận 35 tuần</span>
           </button>
 
           <button
@@ -1961,14 +1961,14 @@ export default function AdminDashboardPage() {
               soundManager.playClick();
               setActiveTab("exams");
             }}
-            className={`px-4 py-2 rounded-neu-sm text-xs font-bold transition flex items-center gap-2 cursor-pointer whitespace-nowrap ${
+            className={`order-1 px-4 py-2 rounded-neu-sm text-xs font-bold transition flex items-center gap-2 cursor-pointer whitespace-nowrap ${
               activeTab === "exams"
                 ? "bg-blue-600 text-white shadow-neu-blue"
                 : "text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white shadow-none hover:bg-white/40"
             }`}
           >
             <ShieldAlert className="w-3.5 h-3.5" />
-            <span>Khảo Thí &amp; Chống Gian Lận</span>
+            <span>Thi thử 24–25 · Mở đáp án</span>
           </button>
 
           {isFullAdmin && (
@@ -1977,14 +1977,14 @@ export default function AdminDashboardPage() {
               soundManager.playClick();
               setActiveTab("feedback");
             }}
-            className={`px-4 py-2 rounded-neu-sm text-xs font-bold transition flex items-center gap-2 cursor-pointer whitespace-nowrap ${
+            className={`order-7 px-4 py-2 rounded-neu-sm text-xs font-bold transition flex items-center gap-2 cursor-pointer whitespace-nowrap ${
               activeTab === "feedback"
                 ? "bg-blue-600 text-white shadow-neu-blue"
                 : "text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white shadow-none hover:bg-white/40"
             }`}
           >
             <Flag className="w-3.5 h-3.5" />
-            <span>Góp Ý / Cờ Đỏ</span>
+            <span>Góp ý / Cờ đỏ</span>
           </button>
           )}
         </div>
