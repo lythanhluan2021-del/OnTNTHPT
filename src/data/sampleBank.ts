@@ -73338,7 +73338,7 @@ export const INITIAL_QUESTIONS: Question[] = [
     "topicName": "Chuyên đề 12F: Tạo trang web với HTML & CSS",
     "chapterName": "Chủ đề 4: Tạo trang web với HTML & CSS (Tuần 12 – 20)",
     "difficulty": "VanDung",
-    "content": "Phương án nào dưới đây nêu đúng kết quả hiển thị trên trình duyệt của đoạn lệnh sau?\n<form>\n<p>Chọn câu lạc bộ bạn đang tham gia:</p>\n<input type=\"checkbox\" id=\"clbbongda\" name=\"caulacbo\">\n<label for=\"clbbongda\">CLB Bóng đá</label>\n<input type=\"checkbox\" id=\"clbvovinam\" name=\"caulacbo\">\n<label for=\"clbvovinam\">CLB Vovinam</label>\n<form>",
+    "content": "Phương án nào dưới đây nêu đúng kết quả hiển thị trên trình duyệt của đoạn lệnh sau?\n<form>\n<p>Chọn câu lạc bộ bạn đang tham gia:</p>\n<input type=\"checkbox\" id=\"clbbongda\" name=\"caulacbo\">\n<label for=\"clbbongda\">CLB Bóng đá</label>\n<input type=\"checkbox\" id=\"clbvovinam\" name=\"caulacbo\">\n<label for=\"clbvovinam\">CLB Vovinam</label>\n</form>",
     "options": [
       {
         "id": "A",
@@ -107695,10 +107695,10 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-TS25-2025a-De59-D01-MC-23",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-lap-trinh-python",
+    "topicId": "tin-chuyen-de-12f-web",
     "isExamQuestion": true,
-    "topicName": "Chuyên đề 10F: Luyện tập NNLT Python",
-    "chapterName": "Ôn tập lớp 10/11",
+    "topicName": "Chuyên đề 12F: Tạo trang web với HTML & CSS",
+    "chapterName": "Chủ đề 4: Tạo trang web với HTML & CSS (Tuần 12 – 20)",
     "difficulty": "VanDung",
     "content": "Cho đoạn mã HTML sau: <table border=\"1\"> <tr> <th>STT</th> <th>Môn học</th> <th>Điểm</th> </tr> <tr> <td>1</td> <td>Toán</td> <td>8.5 </td> </tr> </table> Phương án nào sau đây đúng về ý nghĩa của đoạn mã trên?",
     "options": [
@@ -112063,10 +112063,10 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-TS25-TKN-D04-MC-21",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-lap-trinh-python",
+    "topicId": "tin-chuyen-de-12f-web",
     "isExamQuestion": true,
-    "topicName": "Chuyên đề 10F: Luyện tập NNLT Python",
-    "chapterName": "Ôn tập lớp 10/11",
+    "topicName": "Chuyên đề 12F: Tạo trang web với HTML & CSS",
+    "chapterName": "Chủ đề 4: Tạo trang web với HTML & CSS (Tuần 12 – 20)",
     "difficulty": "VanDung",
     "content": "Để tạo ra một hộp nhập liệu như sau đây, đoạn mã lệnh HTML nào là đúng?",
     "options": [
@@ -120127,10 +120127,10 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-TS25-TKN-D13-MC-13",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-lap-trinh-python",
+    "topicId": "tin-chuyen-de-12f-web",
     "isExamQuestion": true,
-    "topicName": "Chuyên đề 10F: Luyện tập NNLT Python",
-    "chapterName": "Ôn tập lớp 10/11",
+    "topicName": "Chuyên đề 12F: Tạo trang web với HTML & CSS",
+    "chapterName": "Chủ đề 4: Tạo trang web với HTML & CSS (Tuần 12 – 20)",
     "difficulty": "VanDung",
     "content": "Đoạn mã HTML sau tạo danh sách một số điểm du lịch phổ biến của Việt Nam. <h2> Điểm đến phổ biến </h2> <ol> <li>Hà Nội</li> <li>Phú Quốc</li> <li>Ha Long</li> <li>Ninh Bình</li> </ol> Biểu tượng hoặc chữ số nào sau đây gắn với mục có dòng chữ “Hạ Long”?",
     "options": [
@@ -122150,12 +122150,12 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-TS25-TKN-D25-MC-19",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-lap-trinh-python",
+    "topicId": "tin-chuyen-de-12f-web",
     "isExamQuestion": true,
-    "topicName": "Chuyên đề 10F: Luyện tập NNLT Python",
-    "chapterName": "Ôn tập lớp 10/11",
+    "topicName": "Chuyên đề 12F: Tạo trang web với HTML & CSS",
+    "chapterName": "Chủ đề 4: Tạo trang web với HTML & CSS (Tuần 12 – 20)",
     "difficulty": "VanDung",
-    "content": "Phương án nào dưới đây nêu đúng kết quả hiển thị trên trình duyệt của đoạn lệnh sau? <form> <p>Chọn câu lạc bộ bạn đang tham gia:</p> <input type=\"checkbox\" id=\"clbbongda\" name=\"caulacbo\"> <label for=\"clbbongda\">CLB Bóng đá</label> <input type=\"checkbox\" id=\"clbvovinam\" name=\"caulacbo\"> <label for=\"clbvovinam\">CLB Vovinam</label> <form>",
+    "content": "Phương án nào dưới đây nêu đúng kết quả hiển thị trên trình duyệt của đoạn lệnh sau? <form> <p>Chọn câu lạc bộ bạn đang tham gia:</p> <input type=\"checkbox\" id=\"clbbongda\" name=\"caulacbo\"> <label for=\"clbbongda\">CLB Bóng đá</label> <input type=\"checkbox\" id=\"clbvovinam\" name=\"caulacbo\"> <label for=\"clbvovinam\">CLB Vovinam</label> </form>",
     "options": [
       {
         "id": "A",
@@ -131910,10 +131910,10 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-TS25-TKN-D52-MC-16",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-lap-trinh-python",
+    "topicId": "tin-chuyen-de-12f-web",
     "isExamQuestion": true,
-    "topicName": "Chuyên đề 10F: Luyện tập NNLT Python",
-    "chapterName": "Ôn tập lớp 10/11",
+    "topicName": "Chuyên đề 12F: Tạo trang web với HTML & CSS",
+    "chapterName": "Chủ đề 4: Tạo trang web với HTML & CSS (Tuần 12 – 20)",
     "difficulty": "VanDung",
     "content": "Bạn muốn tạo đường viền đứt nét màu cam cho tất cả các khung ảnh (<img>). Câu lệnh CSS nào là chính xác?",
     "options": [
@@ -140864,10 +140864,10 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-TS25-TKN-D62-MC-16",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-lap-trinh-python",
+    "topicId": "tin-chuyen-de-12f-web",
     "isExamQuestion": true,
-    "topicName": "Chuyên đề 10F: Luyện tập NNLT Python",
-    "chapterName": "Ôn tập lớp 10/11",
+    "topicName": "Chuyên đề 12F: Tạo trang web với HTML & CSS",
+    "chapterName": "Chủ đề 4: Tạo trang web với HTML & CSS (Tuần 12 – 20)",
     "difficulty": "VanDung",
     "content": "Để liệt kê danh sách không có thứ tự các môn học, đoạn mã lệnh HTML nào sau đây là đúng?",
     "options": [
@@ -149448,10 +149448,10 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-TS25-TKN-D73-MC-13",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-lap-trinh-python",
+    "topicId": "tin-chuyen-de-12f-web",
     "isExamQuestion": true,
-    "topicName": "Chuyên đề 10F: Luyện tập NNLT Python",
-    "chapterName": "Ôn tập lớp 10/11",
+    "topicName": "Chuyên đề 12F: Tạo trang web với HTML & CSS",
+    "chapterName": "Chủ đề 4: Tạo trang web với HTML & CSS (Tuần 12 – 20)",
     "difficulty": "VanDung",
     "content": "Phương án nào cho bên dưới mô tả đúng kết quả hiển thị trên biểu mẫu khi thực hiện đoạn mã HTML sau? <form action=\" \" method=\"POST\"> <input type=\"submit\" name=\"subdongy\" value=\"Đồng ý\"> </form>",
     "options": [
@@ -152316,10 +152316,10 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-TS25-TKN-D76-MC-23",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-lap-trinh-python",
+    "topicId": "tin-chuyen-de-12f-web",
     "isExamQuestion": true,
-    "topicName": "Chuyên đề 10F: Luyện tập NNLT Python",
-    "chapterName": "Ôn tập lớp 10/11",
+    "topicName": "Chuyên đề 12F: Tạo trang web với HTML & CSS",
+    "chapterName": "Chủ đề 4: Tạo trang web với HTML & CSS (Tuần 12 – 20)",
     "difficulty": "VanDung",
     "content": "Trong HTML, phương án nào dưới đây mô tả đúng kết quả của câu lệnh <ol type=\"a\">...</ol>?",
     "options": [
