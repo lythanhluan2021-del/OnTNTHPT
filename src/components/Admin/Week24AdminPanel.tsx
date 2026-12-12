@@ -1,7 +1,7 @@
 "use client";
 
-import React, { useCallback, useEffect, useState } from "react";
-import { Eye, EyeOff, RefreshCw, ShieldAlert, Users } from "lucide-react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
+import { Eye, EyeOff, RefreshCw, ShieldAlert, Users, X } from "lucide-react";
 import type { Question } from "@/types";
 import type { ExamSubmission } from "@/types/examManagement";
 import { WEEK24_PAPERS, WEEK24_TOPIC_ID } from "@/lib/week24Papers";
@@ -45,9 +45,21 @@ export const Week24AdminPanel: React.FC<{
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState<string>("");
+  const [actionError, setActionError] = useState("");
+  const [selectedSub, setSelectedSub] = useState<ExamSubmission | null>(null);
   const [now, setNow] = useState(() => Date.now());
+  // Mốc thao tác mở/khóa đáp án gần nhất: vòng poll 15s không được ghi đè
+  // trạng thái vừa bấm bằng dữ liệu cũ từ instance khác (nguyên nhân nút
+  // "bấm không nhạy, bấm nhiều lần mới mở" thầy báo 12/12/2026).
+  const lastActionAtRef = useRef(0);
+  const busyRef = useRef("");
+  const setBusyBoth = (v: string) => { busyRef.current = v; setBusy(v); };
 
-  const loadSettingsAndSubmissions = useCallback(async () => {
+  const loadSettingsAndSubmissions = useCallback(async (force = false) => {
+    // Đang thao tác hoặc vừa thao tác xong <20s: bỏ qua poll để trạng thái
+    // cũ từ máy chủ (cache từng instance, cầu nối ghi bất đồng bộ) không
+    // lật nút mở đáp án về trạng thái trước khi bấm.
+    if (!force && (busyRef.current || Date.now() - lastActionAtRef.current < 20_000)) return;
     try {
       const [stRes, subRes] = await Promise.all([
         fetch("/api/exams/week24?view=status", { credentials: "same-origin" }),
@@ -84,9 +96,9 @@ export const Week24AdminPanel: React.FC<{
   }, []);
 
   useEffect(() => {
-    loadSettingsAndSubmissions();
+    loadSettingsAndSubmissions(true);
     loadLive();
-    const t1 = setInterval(loadSettingsAndSubmissions, 15_000);
+    const t1 = setInterval(() => loadSettingsAndSubmissions(), 15_000);
     const t2 = setInterval(loadLive, 5_000);
     const t3 = setInterval(() => setNow(Date.now()), 10_000);
     return () => {
@@ -96,8 +108,28 @@ export const Week24AdminPanel: React.FC<{
     };
   }, [loadSettingsAndSubmissions, loadLive]);
 
-  const callAction = async (key: string, body: Record<string, string>) => {
-    setBusy(key);
+  const toggleId = (list: string[], id: string, open: boolean) =>
+    open ? [...new Set([...list, id])] : list.filter((x) => x !== id);
+
+  /**
+   * Thao tác mở/khóa đáp án + mở lại lượt làm.
+   * Sửa lỗi "bấm không nhạy" (12/12/2026): trước đây bấm xong phải chờ
+   * POST + tải lại toàn bộ trạng thái và mọi bài nộp mới thấy nút đổi,
+   * nút không có chữ "đang xử lý", vòng poll 15s còn ghi đè trạng thái
+   * cũ lên. Nay: đổi giao diện ngay khi bấm (optimistic), hiện
+   * "Đang xử lý…", thành công thì áp trạng thái máy chủ trả về (không
+   * tải lại bài nộp), thất bại thì hoàn lại + báo lỗi rõ ngay trên panel.
+   */
+  const callAction = async (
+    key: string,
+    body: Record<string, string>,
+    opts?: { optimistic?: () => void; revert?: () => void; onSuccess?: (data: any) => void }
+  ) => {
+    if (busyRef.current) return;
+    setBusyBoth(key);
+    setActionError("");
+    lastActionAtRef.current = Date.now();
+    opts?.optimistic?.();
     try {
       const res = await fetch("/api/exams/week24", {
         method: "POST",
@@ -106,16 +138,52 @@ export const Week24AdminPanel: React.FC<{
         body: JSON.stringify(body),
       });
       const data = await res.json().catch(() => ({}));
-      if (!data?.success) {
-        alert(data?.message || "Thao tác thất bại.");
+      if (!res.ok || !data?.success) {
+        opts?.revert?.();
+        setActionError(data?.message || "Thao tác thất bại. Thầy bấm lại giúp em.");
         return;
       }
-      await loadSettingsAndSubmissions();
+      lastActionAtRef.current = Date.now();
+      if (Array.isArray(data.globalRevealedPaperIds)) setGlobalRevealed(data.globalRevealedPaperIds);
+      if (Array.isArray(data.schoolRevealedPaperIds)) setSchoolRevealed(data.schoolRevealedPaperIds);
+      if (Array.isArray(data.bySchool)) setBySchool(data.bySchool);
+      if (Array.isArray(data.revealedPaperIds) && mode !== "admin") setRevealed(data.revealedPaperIds);
+      opts?.onSuccess?.(data);
     } catch {
-      alert("Thao tác thất bại — kiểm tra mạng rồi thử lại.");
+      opts?.revert?.();
+      setActionError("Thao tác thất bại — kiểm tra mạng rồi bấm lại giúp em.");
     } finally {
-      setBusy("");
+      setBusyBoth("");
     }
+  };
+
+  const revealOpts = (paperId: string, open: boolean, scope: "global" | "school", school?: string) => {
+    const snapshot = { revealed, globalRevealed, schoolRevealed, bySchool };
+    return {
+      optimistic: () => {
+        if (scope === "global") {
+          setGlobalRevealed((prev) => toggleId(prev, paperId, open));
+          setRevealed((prev) => toggleId(prev, paperId, open));
+        } else if (mode === "teacher") {
+          setSchoolRevealed((prev) => toggleId(prev, paperId, open));
+          setRevealed((prev) => toggleId(prev, paperId, open));
+        } else if (school) {
+          setBySchool((prev) => {
+            const found = prev.find((e) => e.school.toLowerCase() === school.toLowerCase());
+            if (!found) return open ? [...prev, { school, paperIds: [paperId] }] : prev;
+            return prev.map((e) =>
+              e === found ? { ...e, paperIds: toggleId(e.paperIds, paperId, open) } : e
+            );
+          });
+        }
+      },
+      revert: () => {
+        setRevealed(snapshot.revealed);
+        setGlobalRevealed(snapshot.globalRevealed);
+        setSchoolRevealed(snapshot.schoolRevealed);
+        setBySchool(snapshot.bySchool);
+      },
+    };
   };
 
   const allSchools = [
@@ -134,7 +202,7 @@ export const Week24AdminPanel: React.FC<{
         <button
           type="button"
           onClick={() => {
-            loadSettingsAndSubmissions();
+            loadSettingsAndSubmissions(true);
             loadLive();
           }}
           className="inline-flex items-center gap-1 rounded-neu-sm bg-[#e6ecf5] px-3 py-1.5 text-xs font-bold text-slate-700 shadow-neu-flat-xs"
@@ -149,6 +217,9 @@ export const Week24AdminPanel: React.FC<{
       </p>
       {loading && <p className="text-xs text-slate-500">Đang tải dữ liệu…</p>}
       {error && <p className="text-xs font-bold text-rose-600">{error}</p>}
+      {actionError && (
+        <p className="rounded-lg bg-rose-100 px-3 py-2 text-xs font-bold text-rose-700">{actionError}</p>
+      )}
 
       {/* Giám sát trực tiếp */}
       <section className="rounded-neu bg-[#e6ecf5] p-4 shadow-neu-flat space-y-2">
@@ -215,13 +286,17 @@ export const Week24AdminPanel: React.FC<{
                     type="button"
                     disabled={busy === `reveal-${def.id}`}
                     onClick={() =>
-                      callAction(`reveal-${def.id}`, {
-                        action: globalRevealed.includes(def.id) ? "unreveal" : "reveal",
-                        paperId: def.id,
-                        scope: "global",
-                      })
+                      callAction(
+                        `reveal-${def.id}`,
+                        {
+                          action: globalRevealed.includes(def.id) ? "unreveal" : "reveal",
+                          paperId: def.id,
+                          scope: "global",
+                        },
+                        revealOpts(def.id, !globalRevealed.includes(def.id), "global")
+                      )
                     }
-                    className={`inline-flex items-center gap-1.5 rounded-neu-sm px-4 py-2.5 text-sm font-black shadow-neu-flat-xs ${
+                    className={`inline-flex items-center gap-1.5 rounded-neu-sm px-4 py-2.5 text-sm font-black shadow-neu-flat-xs disabled:opacity-60 ${
                       globalRevealed.includes(def.id)
                         ? "bg-emerald-600 text-white"
                         : "bg-amber-500 text-white"
@@ -232,9 +307,11 @@ export const Week24AdminPanel: React.FC<{
                     ) : (
                       <Eye className="h-3.5 w-3.5" />
                     )}
-                    {globalRevealed.includes(def.id)
-                      ? "Đã mở toàn hệ thống — bấm để khóa"
-                      : "Mở đáp án toàn hệ thống"}
+                    {busy === `reveal-${def.id}`
+                      ? "Đang xử lý…"
+                      : globalRevealed.includes(def.id)
+                        ? "Đã mở toàn hệ thống — bấm để khóa"
+                        : "Mở đáp án toàn hệ thống"}
                   </button>
                   {allSchools.length > 0 && (
                     <div className="flex flex-wrap justify-end gap-1">
@@ -248,12 +325,16 @@ export const Week24AdminPanel: React.FC<{
                             type="button"
                             disabled={busy === `reveal-${def.id}-${school}`}
                             onClick={() =>
-                              callAction(`reveal-${def.id}-${school}`, {
-                                action: openForSchool ? "unreveal" : "reveal",
-                                paperId: def.id,
-                                scope: "school",
-                                school,
-                              })
+                              callAction(
+                                `reveal-${def.id}-${school}`,
+                                {
+                                  action: openForSchool ? "unreveal" : "reveal",
+                                  paperId: def.id,
+                                  scope: "school",
+                                  school,
+                                },
+                                revealOpts(def.id, !openForSchool, "school", school)
+                              )
                             }
                             className={`rounded-full px-2 py-1 text-[11px] font-bold ${
                               openForSchool
@@ -266,7 +347,7 @@ export const Week24AdminPanel: React.FC<{
                                 : `Mở riêng cho ${school}`
                             }
                           >
-                            {openForSchool ? "✓ " : ""}
+                            {busy === `reveal-${def.id}-${school}` ? "Đang xử lý… " : openForSchool ? "✓ " : ""}
                             {school}
                           </button>
                         );
@@ -285,13 +366,17 @@ export const Week24AdminPanel: React.FC<{
                       type="button"
                       disabled={busy === `reveal-${def.id}`}
                       onClick={() =>
-                        callAction(`reveal-${def.id}`, {
-                          action: schoolRevealed.includes(def.id) ? "unreveal" : "reveal",
-                          paperId: def.id,
-                          scope: "school",
-                        })
+                        callAction(
+                          `reveal-${def.id}`,
+                          {
+                            action: schoolRevealed.includes(def.id) ? "unreveal" : "reveal",
+                            paperId: def.id,
+                            scope: "school",
+                          },
+                          revealOpts(def.id, !schoolRevealed.includes(def.id), "school")
+                        )
                       }
-                      className={`inline-flex items-center gap-1.5 rounded-neu-sm px-4 py-2.5 text-sm font-black shadow-neu-flat-xs ${
+                      className={`inline-flex items-center gap-1.5 rounded-neu-sm px-4 py-2.5 text-sm font-black shadow-neu-flat-xs disabled:opacity-60 ${
                         schoolRevealed.includes(def.id)
                           ? "bg-emerald-600 text-white"
                           : "bg-amber-500 text-white"
@@ -302,9 +387,11 @@ export const Week24AdminPanel: React.FC<{
                       ) : (
                         <Eye className="h-3.5 w-3.5" />
                       )}
-                      {schoolRevealed.includes(def.id)
-                        ? `Đã mở cho ${actorSchool} — bấm để khóa`
-                        : `Mở đáp án cho ${actorSchool}`}
+                      {busy === `reveal-${def.id}`
+                        ? "Đang xử lý…"
+                        : schoolRevealed.includes(def.id)
+                          ? `Đã mở cho ${actorSchool} — bấm để khóa`
+                          : `Mở đáp án cho ${actorSchool}`}
                     </button>
                   ) : (
                     <span className="text-xs font-bold text-rose-600">
@@ -390,6 +477,13 @@ export const Week24AdminPanel: React.FC<{
                       </span>
                       <button
                         type="button"
+                        onClick={() => setSelectedSub(s)}
+                        className="rounded-lg bg-emerald-600 px-2.5 py-1 text-[11px] font-bold text-white"
+                      >
+                        Xem chi tiết bài làm
+                      </button>
+                      <button
+                        type="button"
                         disabled={busy === `reopen-${s.id}`}
                         onClick={() => {
                           if (
@@ -397,16 +491,19 @@ export const Week24AdminPanel: React.FC<{
                               `Mở lại lượt làm đề "${def.title}" cho ${s.studentName}? Bài nộp cũ sẽ bị xóa.`
                             )
                           ) {
-                            callAction(`reopen-${s.id}`, {
-                              action: "reopen",
-                              paperId: def.id,
-                              studentId: s.studentId,
-                            });
+                            callAction(
+                              `reopen-${s.id}`,
+                              { action: "reopen", paperId: def.id, studentId: s.studentId },
+                              {
+                                onSuccess: () =>
+                                  setSubmissions((prev) => prev.filter((x) => x.id !== s.id)),
+                              }
+                            );
                           }
                         }}
                         className="rounded-lg bg-blue-600 px-2.5 py-1 text-[11px] font-bold text-white disabled:opacity-50"
                       >
-                        Mở lại lượt làm
+                        {busy === `reopen-${s.id}` ? "Đang xử lý…" : "Mở lại lượt làm"}
                       </button>
                     </li>
                   ))}
@@ -418,6 +515,109 @@ export const Week24AdminPanel: React.FC<{
           </section>
         );
       })}
+
+      {/* Chi tiết bài làm đã nộp (12/12/2026): thầy báo trang quản trị
+          không xem được chi tiết — hiện từng câu HS chọn gì, đúng/sai,
+          đáp án đúng + lời giải. Dữ liệu details đã có sẵn trong bài nộp;
+          giáo viên chỉ nhận bài nộp HS trường mình từ API nên không lộ
+          trường khác. */}
+      {selectedSub && (
+        <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/50 p-0 sm:items-center sm:p-4">
+          <div className="max-h-[92vh] w-full max-w-3xl overflow-y-auto rounded-t-2xl bg-white p-4 shadow-xl dark:bg-slate-900 sm:rounded-2xl">
+            <div className="flex items-start justify-between gap-2">
+              <div>
+                <h4 className="text-sm font-black text-slate-800 dark:text-slate-100">
+                  {selectedSub.studentName}
+                  {selectedSub.className ? ` (${selectedSub.className})` : ""} —{" "}
+                  {selectedSub.totalScore.toFixed(2)}đ
+                </h4>
+                <p className="text-xs text-slate-500">
+                  {titleOf(selectedSub.paperId || "")} · Nộp{" "}
+                  {new Date(selectedSub.submitTime).toLocaleString("vi-VN")} · Làm{" "}
+                  {Math.round((selectedSub.timeSpentSeconds || 0) / 60)} phút · Rời màn hình{" "}
+                  {selectedSub.tabSwitchCount} lần
+                  {selectedSub.isAutoSubmitted ? " · tự nộp" : ""}
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setSelectedSub(null)}
+                className="rounded-lg bg-slate-100 p-1.5 text-slate-600 dark:bg-white/10 dark:text-slate-200"
+                aria-label="Đóng chi tiết bài làm"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+            <ol className="mt-3 space-y-3">
+              {(selectedSub.details || []).map((d, idx) => {
+                const q = questions.find((x) => x.id === d.questionId);
+                const optContent = (label: unknown) => {
+                  if (typeof label !== "string" || !q?.options) return "";
+                  const original = d.shuffleMap?.mc?.[label] || label;
+                  return q.options.find((o) => o.id === original)?.content || "";
+                };
+                return (
+                  <li key={`${d.questionId}-${idx}`} className="rounded-xl bg-slate-50 p-3 text-xs dark:bg-white/5">
+                    <p className="font-bold text-slate-700 dark:text-slate-200">
+                      Câu {idx + 1}. {q?.content || d.questionId}{" "}
+                      <span className={d.isCorrect ? "text-emerald-600" : "text-rose-600"}>
+                        {d.isCorrect ? "Đúng" : "Sai"} ({d.earnedScore}/{d.maxScore}đ)
+                      </span>
+                    </p>
+                    {d.type === "multiple_choice" && (
+                      <p className="mt-1 text-slate-600 dark:text-slate-300">
+                        HS chọn:{" "}
+                        <strong>
+                          {typeof d.studentAnswer === "string"
+                            ? `${d.studentAnswer}. ${optContent(d.studentAnswer)}`
+                            : "(chưa chọn)"}
+                        </strong>
+                        {" · "}Đáp án đúng:{" "}
+                        <strong className="text-emerald-700">
+                          {typeof d.correctAnswer === "string"
+                            ? `${d.correctAnswer}. ${optContent(d.correctAnswer)}`
+                            : "—"}
+                        </strong>
+                      </p>
+                    )}
+                    {d.type === "true_false" && q?.tfItems && (
+                      <ul className="mt-1 space-y-0.5 text-slate-600 dark:text-slate-300">
+                        {Object.keys((d.correctAnswer as Record<string, boolean>) || {}).sort().map((label) => {
+                          const originalId = d.shuffleMap?.tf?.[label] || label;
+                          const item = q.tfItems?.find((i) => i.id === originalId);
+                          const picked = (d.studentAnswer as Record<string, boolean> | null)?.[label];
+                          const key = (d.correctAnswer as Record<string, boolean>)[label];
+                          return (
+                            <li key={label}>
+                              {label}) {item?.content || originalId} — HS:{" "}
+                              <strong>{picked === undefined ? "(chưa chọn)" : picked ? "Đúng" : "Sai"}</strong>
+                              {" · "}Đáp án: <strong className="text-emerald-700">{key ? "Đúng" : "Sai"}</strong>
+                              {picked === key ? " ✓" : " ✗"}
+                            </li>
+                          );
+                        })}
+                      </ul>
+                    )}
+                    {d.type === "short_answer" && (
+                      <p className="mt-1 text-slate-600 dark:text-slate-300">
+                        HS nhập: <strong>{String(d.studentAnswer ?? "(chưa nhập)")}</strong>
+                        {" · "}Đáp án đúng:{" "}
+                        <strong className="text-emerald-700">{String(d.correctAnswer ?? "—")}</strong>
+                      </p>
+                    )}
+                    {q?.explanation && (
+                      <p className="mt-1 whitespace-pre-line text-slate-500">Lời giải: {q.explanation}</p>
+                    )}
+                  </li>
+                );
+              })}
+            </ol>
+            {(selectedSub.details || []).length === 0 && (
+              <p className="mt-3 text-xs text-slate-500">Bài nộp này không có chi tiết từng câu.</p>
+            )}
+          </div>
+        </div>
+      )}
     </div>
   );
 };

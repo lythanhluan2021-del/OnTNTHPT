@@ -203,6 +203,16 @@ export default function AppHome() {
           revealedPaperIds: data.revealedPaperIds || [],
           classAverage: data.classAverage || {},
         });
+        // Lịch sử bài làm từ máy chủ là chuẩn (đổi máy vẫn xem lại được);
+        // gộp với bản local, bản server thắng khi trùng đề.
+        if (Array.isArray(data.myHistory)) {
+          setWeek24History((prev) => {
+            const server = data.myHistory as ExamResult[];
+            const serverPapers = new Set(server.map((r) => r.paperId));
+            const localOnly = prev.filter((r) => !serverPapers.has(r.paperId));
+            return [...server, ...localOnly].sort((a, b) => b.endTime - a.endTime);
+          });
+        }
       }
       const boards: Record<string, Week24PaperBoard> = {};
       await Promise.all(

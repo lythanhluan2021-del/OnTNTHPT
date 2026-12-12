@@ -85,11 +85,16 @@ export const Week24TopicView: React.FC<{
         noteByPaper={noteByPaper}
       />
 
-      {history.length > 0 && (
+      {(
         <section className="rounded-2xl border border-slate-200/80 bg-white/80 p-4 dark:border-white/10 dark:bg-white/5">
           <h4 className="text-sm font-extrabold text-slate-800 dark:text-slate-100">
-            Lịch sử làm bài của em
+            Bài làm của em — xem lại kết quả
           </h4>
+          {history.length === 0 ? (
+            <p className="mt-2 text-xs text-slate-500">
+              Em chưa nộp đề nào. Nộp xong, bài làm hiện ở đây để xem lại điểm và từng câu.
+            </p>
+          ) : (
           <ul className="mt-2 space-y-2">
             {history.map((r) => {
               const def = WEEK24_PAPERS.find((p) => p.id === r.paperId);
@@ -114,12 +119,13 @@ export const Week24TopicView: React.FC<{
                     onClick={() => onReviewResult(r)}
                     className="flex-shrink-0 rounded-lg bg-blue-600 px-2.5 py-1.5 text-[11px] font-bold text-white"
                   >
-                    Xem lại
+                    Xem lại bài làm
                   </button>
                 </li>
               );
             })}
           </ul>
+          )}
         </section>
       )}
 

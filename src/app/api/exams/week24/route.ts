@@ -11,6 +11,7 @@ import {
 } from "@/lib/permissions";
 import { WEEK24_PAPERS, isWeek24PaperId } from "@/lib/week24Papers";
 import {
+  isPaperRevealedForSchool,
   isPaperRevealedForSchoolOnly,
   listSchoolReveals,
   revealedPaperIdsForSchool,
@@ -87,11 +88,49 @@ export async function GET(req: NextRequest) {
       classAverage[p.id] = classAverageForPaper(week24Subs, p.id);
     }
 
+    // Lịch sử bài làm của chính HS lấy từ máy chủ (12/12/2026): trước đây
+    // màn "Xem lại" chỉ đọc localStorage nên đổi máy/xóa dữ liệu trình
+    // duyệt là mất bài đã nộp dù server còn. Chưa mở đáp án thì lược
+    // correctAnswer như đường nộp bài.
+    const myHistory = week24Subs
+      .filter((s) => s.studentId === auth.user.id)
+      .sort((a, b) => b.submitTime - a.submitTime)
+      .map((s) => {
+        const revealed = s.paperId
+          ? isPaperRevealedForSchool(settings, s.paperId, mySchool)
+          : true;
+        return {
+          examId: s.examId,
+          examTitle: s.examTitle,
+          paperId: s.paperId,
+          studentName: s.studentName,
+          className: s.className,
+          startTime: s.startTime,
+          endTime: s.submitTime,
+          timeSpentSeconds: s.timeSpentSeconds,
+          tabSwitchCount: s.tabSwitchCount,
+          mcScore: s.mcScore,
+          tfScore: s.tfScore,
+          saScore: s.saScore ?? 0,
+          totalScore: s.totalScore,
+          totalCorrectMc: s.totalCorrectMc,
+          totalCorrectTfStatements: s.totalCorrectTfStatements,
+          totalCorrectSa: s.totalCorrectSa ?? 0,
+          details: revealed
+            ? s.details
+            : (s.details || []).map((d) => ({
+                ...d,
+                correctAnswer: d.type === "true_false" ? {} : null,
+              })),
+        };
+      });
+
     const payload: Record<string, unknown> = {
       success: true,
       attempted: mine,
       revealedPaperIds: revealedPaperIdsForSchool(settings, mySchool),
       classAverage,
+      myHistory,
     };
 
     // Chi tiết phạm vi mở đáp án chỉ cho nhân viên quản trị (panel).
