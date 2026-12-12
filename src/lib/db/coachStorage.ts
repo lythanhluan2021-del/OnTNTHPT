@@ -164,6 +164,10 @@ function sanitizeState(raw: unknown, studentId: string): CoachState {
     masteredTopicIds: Array.isArray(s.masteredTopicIds) ? s.masteredTopicIds : [],
     completedTasks: Array.isArray(s.completedTasks) ? s.completedTasks : [],
     completedTaskDate: typeof s.completedTaskDate === "string" ? s.completedTaskDate : "",
+    targetLevel:
+      s.targetLevel === "5-6" || s.targetLevel === "7-8" || s.targetLevel === "9-10"
+        ? s.targetLevel
+        : null,
   };
 }
 

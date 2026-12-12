@@ -106,7 +106,7 @@ import { checkShortAnswer } from "@/data/mockExamGenerator";
 import { shuffleTopicQuestions } from "@/lib/questionShuffler";
 import { filterSubjectsForStudent } from "@/lib/studentVisibleSubjects";
 import { TodayView } from "@/components/Coach/TodayView";
-import { CoachPaper, CoachState, CoachTaskId, emptyCoachState } from "@/types/coach";
+import { CoachPaper, CoachState, CoachTargetLevel, CoachTaskId, emptyCoachState } from "@/types/coach";
 import {
   applyCoachAnswer,
   buildDailyPlan,
@@ -731,19 +731,37 @@ export default function AppHome() {
     setActiveTab("practice");
   };
 
-  // Việc 1: luyện yếu điểm — 10 câu máy soạn từ bản đồ yếu điểm.
+  // Chọn/đổi mức điểm mục tiêu (5–6 / 7–8 / 9–10) — lưu bền theo tài khoản
+  // qua coach state, kế hoạch ngày đổi theo mức ngay.
+  const handleSelectTargetLevel = (level: CoachTargetLevel) => {
+    const state = coachState || emptyCoachState(user?.id || "");
+    if (state.targetLevel === level) return;
+    persistCoachState({ ...state, targetLevel: level, updatedAt: Date.now() });
+  };
+
+  // Việc hôm nay theo lộ trình điểm mục tiêu: câu ôn đến hạn trước, rồi câu
+  // mới phân tầng theo mức — tổng 15/25/40 câu tùy mức đã chọn.
   const handleStartWeakPractice = () => {
     const state = coachState || emptyCoachState(user?.id || "");
     const plan = buildDailyPlan(questions, attempts, state, selectedSubjectId, todayDateString());
     const byId = new Map(questions.map((q) => [q.id, q]));
-    const sessionQuestions = plan.weakItems
+    const reviewQuestions = plan.dueReviewItems
+      .map((item) => byId.get(item.questionId))
+      .filter((q): q is Question => !!q);
+    const newQuestions = plan.weakItems
       .map((item) => byId.get(item.questionId))
       .filter((q): q is Question => !!q);
     const reasons: Record<string, { reason: string; sourceLabel: string }> = {};
+    plan.dueReviewItems.forEach((item) => {
+      reasons[item.questionId] = {
+        reason: "Câu này đến hạn ôn hôm nay (lịch ôn 1–3–7 ngày).",
+        sourceLabel: "Ôn lại theo lịch 1–3–7 ngày",
+      };
+    });
     plan.weakItems.forEach((item) => {
       reasons[item.questionId] = { reason: item.reason, sourceLabel: item.sourceLabel };
     });
-    startCoachSession("weak", sessionQuestions, reasons);
+    startCoachSession("weak", [...reviewQuestions, ...newQuestions], reasons);
   };
 
   // Việc 2: ôn lại câu đến hạn (hoặc chỉ 1 câu khi bấm "Ôn ngay" từng thẻ).
@@ -1278,6 +1296,10 @@ export default function AppHome() {
       } else {
         const task: CoachTaskId = coachSession.kind === "weak" ? "weak" : "review";
         finalState = markTaskDone(finalState, task, dateStr);
+        // Phiên "Việc hôm nay" gồm cả câu ôn đến hạn nên tính xong cả hai.
+        if (coachSession.kind === "weak") {
+          finalState = markTaskDone(finalState, "review", dateStr);
+        }
         persistCoachState(finalState);
         setCoachNotice(
           coachSession.kind === "weak"
@@ -2236,6 +2258,7 @@ export default function AppHome() {
                 onStartDiagnostic={handleStartDiagnostic}
                 onPracticeTopic={handlePracticeTopicFromMap}
                 onStartMock={handleStartCoachMock}
+                onSelectTargetLevel={handleSelectTargetLevel}
               />
             </div>
           ) : activeTab === "practice" ? (

@@ -5,23 +5,23 @@ import {
   CalendarDays,
   CheckCircle2,
   ChevronRight,
-  Clock,
   Crosshair,
   ListChecks,
   Map as MapIcon,
   RotateCcw,
-  Sparkles,
   Target,
   Timer,
 } from "lucide-react";
 import { Question, StudentAttempt, User } from "@/types";
-import { CoachPaper, CoachState } from "@/types/coach";
+import { CoachPaper, CoachState, CoachTargetLevel } from "@/types/coach";
 import {
+  TARGET_LEVELS,
   buildDailyPlan,
   buildWeaknessMap,
   estimateScore,
   listPapers,
-  masteryLabel,
+  nextTargetLevel,
+  targetConfig,
   todayDateString,
 } from "@/lib/coachEngine";
 import { WeaknessMap } from "./WeaknessMap";
@@ -29,16 +29,6 @@ import { MockPaperPicker } from "./MockPaperPicker";
 import { ClassHeatmapView } from "./ClassHeatmapView";
 
 type TodaySubView = "home" | "papers" | "map" | "review";
-
-function vietnameseDate(now = new Date()): string {
-  return new Intl.DateTimeFormat("vi-VN", {
-    timeZone: "Asia/Ho_Chi_Minh",
-    weekday: "long",
-    day: "numeric",
-    month: "numeric",
-    year: "numeric",
-  }).format(now);
-}
 
 function daysAgoLabel(ts: number, now = Date.now()): string {
   const days = Math.floor((now - ts) / (24 * 60 * 60 * 1000));
@@ -68,6 +58,7 @@ export interface TodayViewProps {
   onStartDiagnostic: () => void;
   onPracticeTopic: (topicId: string) => void;
   onStartMock: (paper: CoachPaper) => void;
+  onSelectTargetLevel: (level: CoachTargetLevel) => void;
 }
 
 /**
@@ -90,6 +81,7 @@ export const TodayView: React.FC<TodayViewProps> = ({
   onStartDiagnostic,
   onPracticeTopic,
   onStartMock,
+  onSelectTargetLevel,
 }) => {
   const [subView, setSubView] = useState<TodaySubView>("home");
   const [showHowReviewWorks, setShowHowReviewWorks] = useState(false);
@@ -104,6 +96,7 @@ export const TodayView: React.FC<TodayViewProps> = ({
       masteredTopicIds: [],
       completedTasks: [],
       completedTaskDate: "",
+      targetLevel: null,
     } as CoachState);
 
   const rows = useMemo(
@@ -120,8 +113,6 @@ export const TodayView: React.FC<TodayViewProps> = ({
     () => listPapers(questions, subjectId),
     [questions, subjectId]
   );
-  // Dòng yếu nhất (để ghi lý do ngắn "sai X/Y câu phần này").
-  const weakestRow = rows.find((r) => r.topicName === plan.weakestTopicName);
   const score = estimateScore(rows);
   const doneToday =
     state.completedTaskDate === todayStr ? state.completedTasks : [];
@@ -313,7 +304,18 @@ export const TodayView: React.FC<TodayViewProps> = ({
     );
   }
 
-  // ---------- Màn hình chính "Hôm nay" ----------
+  // ---------- Màn hình chính "Hôm nay" — lộ trình điểm mục tiêu ----------
+  // Ít chữ theo quy tắc thầy (12/12/2026): mức mục tiêu, điểm ước lượng,
+  // khoảng cách, việc hôm nay, nút bắt đầu. Chi tiết nằm ở màn con.
+  const cfg = targetConfig(state.targetLevel);
+  const hasTarget = !!state.targetLevel;
+  const gap = score === null ? null : Math.round((cfg.minScore - score) * 10) / 10;
+  const reached = gap !== null && gap <= 0;
+  const upgradeTo = reached && state.targetLevel ? nextTargetLevel(state.targetLevel) : null;
+  const totalToday = plan.weakItems.length + dueItems.length;
+  const shortTopic = (name: string) =>
+    name.replace(/^Chuyên đề [^:]+:\s*/, "").replace(/\s*\(Tuần[^)]*\)\s*$/, "");
+
   return (
     <div className="mx-auto w-full max-w-md space-y-3 px-3 pb-24 pt-3 sm:max-w-2xl">
       {notice && (
@@ -322,141 +324,133 @@ export const TodayView: React.FC<TodayViewProps> = ({
         </div>
       )}
 
-      {/* Hero */}
+      {/* Mục tiêu + điểm ước lượng */}
       <section className="rounded-2xl border border-violet-200/70 bg-gradient-to-br from-violet-600 to-violet-500 p-4 text-white shadow-sm">
         <p className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-violet-100">
           <CalendarDays className="h-3.5 w-3.5" />
-          Hôm nay của {firstName} · {vietnameseDate()}
+          Hôm nay của {firstName}
         </p>
-        <h2 className="mt-1 text-base font-extrabold leading-snug">
-          Máy đã soạn sẵn buổi học hôm nay. Em chỉ việc bắt đầu.
-        </h2>
+        <p className="mt-2 text-[11px] font-bold text-violet-100">
+          {hasTarget ? "Mục tiêu của em" : "Em muốn đạt mức nào?"}
+        </p>
+        <div className="mt-1.5 flex gap-2">
+          {TARGET_LEVELS.map((t) => (
+            <button
+              key={t.level}
+              type="button"
+              onClick={() => onSelectTargetLevel(t.level)}
+              className={`flex-1 rounded-xl py-2 text-sm font-extrabold transition ${
+                state.targetLevel === t.level
+                  ? "bg-white text-violet-700 shadow-sm"
+                  : "bg-white/20 text-white hover:bg-white/30"
+              }`}
+            >
+              {t.label}
+              <span className="block text-[10px] font-bold opacity-80">
+                {t.dailyCount} câu/ngày
+              </span>
+            </button>
+          ))}
+        </div>
         <div className="mt-3 flex items-end justify-between gap-3">
           <div>
             <p className="text-3xl font-black leading-none">
-              {score === null ? "—" : score.toFixed(1)}
+              {score === null ? "—" : score.toFixed(1).replace(".", ",")}
             </p>
             <p className="mt-1 text-[11px] font-semibold text-violet-100">
-              Điểm ước lượng · mục tiêu 8,0
+              Điểm ước lượng
+              {hasTarget && score !== null
+                ? reached
+                  ? ` · đã chạm mức ${cfg.label}`
+                  : ` · còn thiếu ${gap?.toFixed(1).replace(".", ",")} điểm`
+                : ""}
             </p>
           </div>
-          <div className="text-right">
-            <p className="text-xs font-bold">
-              Đã xong {doneCount}/3 việc hôm nay
-              {doneCount === 3 ? " — hoàn thành kế hoạch ngày!" : ""}
-            </p>
-            <div className="mt-1.5 h-2 w-36 overflow-hidden rounded-full bg-white/30">
-              <div
-                className="h-full rounded-full bg-white transition-all"
-                style={{ width: `${(doneCount / 3) * 100}%` }}
-              />
-            </div>
-          </div>
+          <p className="text-right text-xs font-bold">
+            Đã xong {doneCount}/3 việc
+          </p>
         </div>
+        {upgradeTo && (
+          <button
+            type="button"
+            onClick={() => onSelectTargetLevel(upgradeTo)}
+            className="mt-3 w-full rounded-xl bg-white py-2 text-xs font-extrabold text-violet-700 shadow-sm transition hover:bg-violet-50"
+          >
+            Em đã chạm mục tiêu — nâng lên mức {targetConfig(upgradeTo).label}?
+          </button>
+        )}
       </section>
 
-      {/* Kế hoạch hôm nay — 3 việc */}
-      <section>
-        <h3 className="mb-2 flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wide text-slate-500 dark:text-slate-400">
-          <Sparkles className="h-3.5 w-3.5 text-violet-600" />
-          Kế hoạch hôm nay — máy tự soạn
-        </h3>
-        <div className="space-y-2">
-          {/* Việc 1: Luyện yếu điểm */}
-          <article className="rounded-2xl border border-slate-200/80 bg-white/80 p-4 shadow-sm dark:border-white/10 dark:bg-white/5">
-            <div className="flex items-start justify-between gap-2">
-              <h4 className="flex items-center gap-1.5 text-sm font-extrabold text-slate-800 dark:text-slate-100">
-                <Target className="h-4 w-4 text-violet-600" />
-                Luyện yếu điểm
-              </h4>
-              {doneToday.includes("weak") && (
-                <span className="inline-flex flex-shrink-0 items-center gap-1 rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-bold text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">
-                  <CheckCircle2 className="h-3 w-3" /> Đã xong
-                </span>
-              )}
-            </div>
-            <p className="mt-1 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
-              {plan.weakItems.length > 0 ? (
-                <>
-                  {plan.weakestTopicName ? `${plan.weakestTopicName} · ` : ""}
-                  {plan.weakItems.length} câu · khoảng{" "}
-                  {Math.max(3, Math.round(plan.weakItems.length * 0.8))} phút
-                </>
-              ) : (
-                "Em đã vững hết các phần có dữ liệu."
-              )}
-            </p>
-            {plan.weakItems.length > 0 &&
-              weakestRow &&
-              weakestRow.answered > weakestRow.correct && (
-                <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
-                  Vì em sai {weakestRow.answered - weakestRow.correct}/
-                  {weakestRow.answered} câu phần này.
-                </p>
-              )}
-            <button
-              type="button"
-              disabled={plan.weakItems.length === 0}
-              onClick={onStartWeakPractice}
-              className="mt-3 w-full rounded-xl bg-violet-600 py-2.5 text-xs font-bold text-white shadow-sm transition hover:bg-violet-700 disabled:opacity-40"
-            >
-              Bắt đầu
-            </button>
-          </article>
+      {/* Chưa chẩn đoán: mời chẩn đoán trước */}
+      {!state.diagnostic && score === null && (
+        <section className="rounded-2xl border border-violet-200/70 bg-violet-50/70 p-4 dark:border-violet-400/20 dark:bg-violet-950/30">
+          <h3 className="flex items-center gap-1.5 text-sm font-extrabold text-slate-800 dark:text-slate-100">
+            <Crosshair className="h-4 w-4 text-violet-600" />
+            Chẩn đoán 15 câu
+          </h3>
+          <p className="mt-1 text-xs text-slate-600 dark:text-slate-300">
+            Để máy biết em đang ở đâu so với mục tiêu.
+          </p>
+          <button
+            type="button"
+            onClick={onStartDiagnostic}
+            className="mt-3 inline-flex items-center gap-1.5 rounded-xl bg-violet-600 px-4 py-2 text-xs font-bold text-white shadow-sm transition hover:bg-violet-700"
+          >
+            <ListChecks className="h-4 w-4" />
+            Bắt đầu chẩn đoán
+          </button>
+        </section>
+      )}
 
-          {/* Việc 2: Ôn lại */}
-          <article className="rounded-2xl border border-slate-200/80 bg-white/80 p-4 shadow-sm dark:border-white/10 dark:bg-white/5">
-            <div className="flex items-start justify-between gap-2">
-              <h4 className="flex items-center gap-1.5 text-sm font-extrabold text-slate-800 dark:text-slate-100">
-                <RotateCcw className="h-4 w-4 text-violet-600" />
-                Ôn lại {dueItems.length} câu sắp quên
-              </h4>
-              {doneToday.includes("review") && (
-                <span className="inline-flex flex-shrink-0 items-center gap-1 rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-bold text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">
-                  <CheckCircle2 className="h-3 w-3" /> Đã xong
-                </span>
-              )}
-            </div>
-            <p className="mt-1 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
-              {dueItems.length > 0
-                ? `${dueItems.length} câu · khoảng ${Math.max(2, dueItems.length)} phút · đến hạn hôm nay.`
-                : "Hôm nay không có câu nào đến hạn ôn."}
-            </p>
+      {/* Việc hôm nay */}
+      <section className="rounded-2xl border border-slate-200/80 bg-white/80 p-4 shadow-sm dark:border-white/10 dark:bg-white/5">
+        <div className="flex items-start justify-between gap-2">
+          <h3 className="flex items-center gap-1.5 text-sm font-extrabold text-slate-800 dark:text-slate-100">
+            <Target className="h-4 w-4 text-violet-600" />
+            Việc hôm nay · {totalToday} câu
+          </h3>
+          {doneToday.includes("weak") && (
+            <span className="inline-flex flex-shrink-0 items-center gap-1 rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-bold text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">
+              <CheckCircle2 className="h-3 w-3" /> Đã xong
+            </span>
+          )}
+        </div>
+        <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+          {dueItems.length > 0 && <>Ôn {dueItems.length} câu sắp quên · </>}
+          {plan.focusTopicNames.length > 0
+            ? plan.focusTopicNames.map(shortTopic).join(" · ")
+            : "Ôn đều các chuyên đề"}
+        </p>
+        <button
+          type="button"
+          disabled={totalToday === 0}
+          onClick={onStartWeakPractice}
+          className="mt-3 w-full rounded-xl bg-violet-600 py-2.5 text-xs font-bold text-white shadow-sm transition hover:bg-violet-700 disabled:opacity-40"
+        >
+          Bắt đầu
+        </button>
+        <div className="mt-2 flex gap-2">
+          {dueItems.length > 0 && (
             <button
               type="button"
               onClick={() => setSubView("review")}
-              className="mt-3 w-full rounded-xl border border-violet-300 bg-white py-2.5 text-xs font-bold text-violet-700 transition hover:bg-violet-50 dark:border-violet-400/40 dark:bg-white/5 dark:text-violet-300 dark:hover:bg-violet-950/40"
+              className="flex-1 rounded-xl border border-violet-300 bg-white py-2 text-xs font-bold text-violet-700 transition hover:bg-violet-50 dark:border-violet-400/40 dark:bg-white/5 dark:text-violet-300"
             >
-              Xem câu ôn
+              <RotateCcw className="mr-1 inline h-3.5 w-3.5" />
+              Câu ôn ({dueItems.length})
             </button>
-          </article>
-
-          {/* Việc 3: Thi thử */}
-          <article className="rounded-2xl border border-slate-200/80 bg-white/80 p-4 shadow-sm dark:border-white/10 dark:bg-white/5">
-            <div className="flex items-start justify-between gap-2">
-              <h4 className="flex items-center gap-1.5 text-sm font-extrabold text-slate-800 dark:text-slate-100">
-                <Timer className="h-4 w-4 text-violet-600" />
-                Thi thử 50 phút
-              </h4>
-              {doneToday.includes("mock") && (
-                <span className="inline-flex flex-shrink-0 items-center gap-1 rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-bold text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">
-                  <CheckCircle2 className="h-3 w-3" /> Đã xong
-                </span>
-              )}
-            </div>
-            <p className="mt-1 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
-              {plan.suggestedPaper
-                ? `${plan.suggestedPaper.title} · ${plan.suggestedPaper.total} câu`
-                : "Đề thi thật · chấm theo thang Bộ."}
-            </p>
+          )}
+          {plan.suggestedPaper && (
             <button
               type="button"
               onClick={() => setSubView("papers")}
-              className="mt-3 w-full rounded-xl border border-violet-300 bg-white py-2.5 text-xs font-bold text-violet-700 transition hover:bg-violet-50 dark:border-violet-400/40 dark:bg-white/5 dark:text-violet-300 dark:hover:bg-violet-950/40"
+              className="flex-1 rounded-xl border border-violet-300 bg-white py-2 text-xs font-bold text-violet-700 transition hover:bg-violet-50 dark:border-violet-400/40 dark:bg-white/5 dark:text-violet-300"
             >
-              Chọn đề thi
+              <Timer className="mr-1 inline h-3.5 w-3.5" />
+              Thi thử 50 phút
+              {doneToday.includes("mock") ? " · đã xong" : ""}
             </button>
-          </article>
+          )}
         </div>
       </section>
 
@@ -472,77 +466,24 @@ export const TodayView: React.FC<TodayViewProps> = ({
             onClick={() => setSubView("map")}
             className="inline-flex items-center gap-0.5 text-xs font-bold text-violet-600 hover:text-violet-800 dark:text-violet-300"
           >
-            Xem đủ bản đồ
+            Xem đủ
             <ChevronRight className="h-3.5 w-3.5" />
           </button>
         </div>
-        <p className="mb-3 text-[11px] text-slate-500 dark:text-slate-400">
-          Chạm vào một chủ đề để luyện ngay phần đó.
-        </p>
         <WeaknessMap rows={rows} onPracticeTopic={onPracticeTopic} />
-        {rows.length > 5 && (
-          <p className="mt-2 text-center text-[11px] text-slate-400">
-            Còn {rows.length - 5} chủ đề khác trong bản đồ đầy đủ.
-          </p>
-        )}
       </section>
 
-      {/* Chẩn đoán */}
-      <section className="rounded-2xl border border-violet-200/70 bg-violet-50/70 p-4 dark:border-violet-400/20 dark:bg-violet-950/30">
-        <h3 className="flex items-center gap-1.5 text-sm font-extrabold text-slate-800 dark:text-slate-100">
-          <Crosshair className="h-4 w-4 text-violet-600" />
-          Chẩn đoán
-        </h3>
-        <p className="mt-1 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
-          {state.diagnostic
-            ? `Từ bài chẩn đoán ngày ${new Date(state.diagnostic.completedAt).toLocaleDateString("vi-VN")} và lịch sử làm bài của em.`
-            : "Làm bài chẩn đoán (15 câu, ~10 phút) để máy biết em yếu phần nào."}
-        </p>
+      {state.diagnostic && (
         <button
           type="button"
           onClick={onStartDiagnostic}
-          className="mt-3 inline-flex items-center gap-1.5 rounded-xl bg-violet-600 px-4 py-2 text-xs font-bold text-white shadow-sm transition hover:bg-violet-700"
+          className="w-full py-1 text-center text-xs font-bold text-violet-600 hover:text-violet-800 dark:text-violet-300"
         >
-          <ListChecks className="h-4 w-4" />
-          {state.diagnostic ? "Làm lại bài chẩn đoán" : "Làm bài chẩn đoán (15 câu)"}
+          Làm lại bài chẩn đoán (15 câu)
         </button>
-      </section>
-
-      {/* Ôn lại nhanh — câu đến hạn */}
-      {dueItems.length > 0 && (
-        <section className="rounded-2xl border border-slate-200/80 bg-white/80 p-4 shadow-sm dark:border-white/10 dark:bg-white/5">
-          <h3 className="flex items-center gap-1.5 text-sm font-extrabold text-slate-800 dark:text-slate-100">
-            <Clock className="h-4 w-4 text-violet-600" />
-            Câu đến hạn ôn hôm nay ({dueItems.length})
-          </h3>
-          <div className="mt-2 space-y-1.5">
-            {dueItems.slice(0, 3).map((item) => {
-              const q = questionById.get(item.questionId);
-              return (
-                <p
-                  key={item.questionId}
-                  className="truncate text-xs text-slate-600 dark:text-slate-300"
-                >
-                  · {q ? q.content.replace(/\n/g, " ").slice(0, 90) : item.topicName}
-                  {q && q.content.length > 90 ? "…" : ""}
-                </p>
-              );
-            })}
-          </div>
-          <button
-            type="button"
-            onClick={() => setSubView("review")}
-            className="mt-3 text-xs font-bold text-violet-600 hover:text-violet-800 dark:text-violet-300"
-          >
-            Xem tất cả câu ôn →
-          </button>
-        </section>
       )}
 
-      {/* Giáo viên: bản đồ cả lớp */}
-      {isAdmin && (
-        <ClassHeatmapView />
-      )}
+      {isAdmin && <ClassHeatmapView />}
     </div>
   );
 };

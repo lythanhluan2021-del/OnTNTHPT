@@ -50,6 +50,9 @@ export interface CoachDiagnosticResult {
 
 export type CoachTaskId = "weak" | "review" | "mock";
 
+/** Mức điểm mục tiêu HS tự chọn (thầy chốt 12/12/2026): 5–6 / 7–8 / 9–10. */
+export type CoachTargetLevel = "5-6" | "7-8" | "9-10";
+
 export interface CoachState {
   studentId: string;
   updatedAt: number;
@@ -59,6 +62,8 @@ export interface CoachState {
   /** Việc đã xong trong ngày (kèm ngày, để tự reset sang ngày mới). */
   completedTasks: CoachTaskId[];
   completedTaskDate: string; // "yyyy-mm-dd" (Asia/Ho_Chi_Minh)
+  /** Mức điểm mục tiêu HS đã chọn; null/chưa có = chưa chọn. */
+  targetLevel?: CoachTargetLevel | null;
 }
 
 export function emptyCoachState(studentId: string): CoachState {
@@ -70,6 +75,7 @@ export function emptyCoachState(studentId: string): CoachState {
     masteredTopicIds: [],
     completedTasks: [],
     completedTaskDate: "",
+    targetLevel: null,
   };
 }
 
