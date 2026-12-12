@@ -63,8 +63,13 @@ function isLangLabel(text: string): boolean {
   const t = text.trim();
   if (t.length > 90 || t.includes("?")) return false;
   if (LANG_LABEL_TEXT.test(t)) return true;
-  // Nhãn dài hơn: chứa Python/C++, kết thúc bằng dấu hai chấm, không phải câu hỏi.
-  return /(python|c\+\+)/i.test(t) && /:\s*$/.test(t);
+  // Nhãn dài hơn: chứa Python/C++, không phải câu hỏi, và hoặc kết thúc
+  // bằng dấu hai chấm hoặc bắt đầu bằng "Đoạn chương trình"/"Hàm"
+  // (nhãn thiếu dấu hai chấm và lỗi OCR vẫn nhận diện được).
+  return (
+    /(python|c\+\+)/i.test(t) &&
+    (/:\s*$/.test(t) || /^(đoạn chương|hàm)\b/i.test(t))
+  );
 }
 
 function groupDualCode(segments: Seg[]): GroupedItem[] {
