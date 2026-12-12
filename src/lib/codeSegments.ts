@@ -129,14 +129,18 @@ export function splitCodeSegments(content: string): ContentSegment[] {
   if (last < content.length) fenceParts.push({ type: "text", text: content.slice(last) });
   if (fenceParts.length === 0) fenceParts.push({ type: "text", text: content });
 
-  // 2. Trong từng đoạn chữ, tìm các dãy dòng code liền mạch.
+  // 2. Trong từng đoạn chữ, tách HTML dồn một dòng trước, rồi tìm các dãy
+  // dòng code liền mạch trong phần chữ còn lại.
   const segments: ContentSegment[] = [];
   for (const part of fenceParts) {
     if (part.type === "code") {
       segments.push(part);
       continue;
     }
-    segments.push(...splitTextPart(part.text));
+    for (const sub of extractInlineHtmlRuns(part.text)) {
+      if (sub.type === "code") segments.push(sub);
+      else segments.push(...splitTextPart(sub.text));
+    }
   }
 
   // Gộp các đoạn chữ kề nhau, bỏ đoạn chữ rỗng ở hai đầu khối code.
@@ -152,6 +156,94 @@ export function splitCodeSegments(content: string): ContentSegment[] {
   return merged.filter(
     (seg) => seg.type === "code" || seg.text.trim().length > 0 || merged.length === 1
   );
+}
+
+// --- HTML dồn một dòng -------------------------------------------------------
+//
+// Đề gốc thường viết cả đoạn HTML trên một dòng giữa câu văn (vd
+// "...đoạn mã này? <html> <body> <h1>Heading 1</h1> ... </html>") nên bộ
+// nhận diện theo dòng bỏ sót, học sinh thấy một dãy chip thẻ khó đọc (thầy
+// phản hồi 12/12/2026). Tách dãy từ 4 thẻ trở lên thành khối code và dàn
+// lại dòng/thụt lề CHỈ để hiển thị — không sửa nội dung câu hỏi trong ngân
+// hàng. Thẻ đơn lẻ giữa câu văn (vd phương án "thẻ <h2> không có nội
+// dung") giữ dạng chip như cũ.
+
+const HTML_TAG_RE = new RegExp(`</?(?:${HTML_TAGS})\\b[^>]*>`, "gi");
+const VOID_TAGS = new Set(["br", "hr", "img", "meta", "link", "input", "source"]);
+
+function reflowHtml(run: string): string {
+  const tokens = run.match(/<[^>]+>|[^<]+/g) || [];
+  const lines: string[] = [];
+  let depth = 0;
+  for (const raw of tokens) {
+    const tok = raw.trim();
+    if (!tok) continue;
+    if (!tok.startsWith("<")) {
+      // Nội dung CSS trong <style>: dàn từng rule một dòng.
+      if (tok.includes("{") && tok.includes("}")) {
+        for (const rule of tok.split("}")) {
+          const r = rule.trim();
+          if (r) lines.push("  ".repeat(depth) + r + " }");
+        }
+      } else {
+        lines.push("  ".repeat(depth) + tok);
+      }
+      continue;
+    }
+    const nameMatch = /^<\/?\s*([a-zA-Z][\w-]*)/.exec(tok);
+    const name = (nameMatch?.[1] || "").toLowerCase();
+    const isClose = /^<\//.test(tok);
+    const isVoid = VOID_TAGS.has(name) || /\/>$/.test(tok);
+    if (isClose) depth = Math.max(0, depth - 1);
+    lines.push("  ".repeat(depth) + tok);
+    if (!isClose && !isVoid) depth++;
+  }
+  return lines.join("\n");
+}
+
+function extractInlineHtmlRuns(text: string): ContentSegment[] {
+  const tags = [...text.matchAll(HTML_TAG_RE)];
+  if (tags.length < 4) return [{ type: "text", text }];
+
+  // Gom các thẻ gần nhau thành dãy: khoảng chữ giữa hai thẻ phải ngắn và
+  // không phải câu văn tiếng Việt (không dấu, không dấu câu kết thúc).
+  interface Run { start: number; end: number; count: number }
+  const runs: Run[] = [];
+  let cur: Run | null = null;
+  for (const t of tags) {
+    const start = t.index ?? 0;
+    const end = start + t[0].length;
+    if (!cur) {
+      cur = { start, end, count: 1 };
+      continue;
+    }
+    const gap = text.slice(cur.end, start);
+    if (gap.length <= 60 && !VI_DIACRITICS.test(gap) && !/[.!?]\s/.test(gap)) {
+      cur.end = end;
+      cur.count++;
+    } else {
+      runs.push(cur);
+      cur = { start, end, count: 1 };
+    }
+  }
+  if (cur) runs.push(cur);
+
+  const bigRuns = runs.filter((r) => r.count >= 4);
+  if (bigRuns.length === 0) return [{ type: "text", text }];
+
+  const segments: ContentSegment[] = [];
+  let pos = 0;
+  for (const run of bigRuns) {
+    if (run.start > pos) segments.push({ type: "text", text: text.slice(pos, run.start) });
+    segments.push({
+      type: "code",
+      language: "html",
+      code: reflowHtml(text.slice(run.start, run.end)),
+    });
+    pos = run.end;
+  }
+  if (pos < text.length) segments.push({ type: "text", text: text.slice(pos) });
+  return segments;
 }
 
 function splitTextPart(text: string): ContentSegment[] {
