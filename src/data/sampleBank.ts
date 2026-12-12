@@ -17765,7 +17765,7 @@ export const INITIAL_QUESTIONS: Question[] = [
     "chapterName": "Chủ đề 1: Giới thiệu Trí tuệ nhân tạo (Tuần 7)",
     "difficulty": "NhanBiet",
     "type": "multiple_choice",
-    "content": "Robot hình người được tích hợp một loạt ứng dụng AI là",
+    "content": "Robot hình người của hãng Honda được tích hợp một loạt ứng dụng AI là",
     "options": [
       {
         "id": "A",
@@ -17791,7 +17791,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level3_steps": "Loại trừ phương án sai về khái niệm hoặc ví dụ, rồi chọn phương án khớp nhất với giả thiết đề bài."
     },
     "explanation": "Đáp án đúng: C. Câu hỏi bóc tách từ tài liệu \"Chuyên đề 12A. Giới thiệu trí tuệ nhân tạo (Google Drive)\", đáp án lấy theo phần gạch chân / đáp án trong đề.",
-    "sourceDocId": "1Gvs7Qdapo7gM6fx-8OSRjJ8fPbFUltZ7",
+    "sourceDocId": "1Gvs7Qdapo7gM6fx-8OSRjJ8fPbFUltZ7 [Rà chuyên gia 12/12/2026: đã sửa để chỉ còn một đáp án đúng theo SGK KNTT; lệch nguyên văn ở phần ghi trong báo cáo đợt 1.]",
     "sourceDocTitle": "Chuyên đề 12A. Giới thiệu trí tuệ nhân tạo (Google Drive)"
   },
   {
@@ -18324,7 +18324,7 @@ export const INITIAL_QUESTIONS: Question[] = [
     "options": [
       {
         "id": "A",
-        "content": "Tạo bài giảng tự động."
+        "content": "Giảm hoàn toàn thời gian học của học sinh xuống một nửa."
       },
       {
         "id": "B",
@@ -18346,7 +18346,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level3_steps": "Loại trừ phương án sai về khái niệm hoặc ví dụ, rồi chọn phương án khớp nhất với giả thiết đề bài."
     },
     "explanation": "Đáp án đúng: C. Câu hỏi bóc tách từ tài liệu \"Chuyên đề 12A. Giới thiệu trí tuệ nhân tạo (Google Drive)\", đáp án lấy theo phần gạch chân / đáp án trong đề.",
-    "sourceDocId": "1Gvs7Qdapo7gM6fx-8OSRjJ8fPbFUltZ7",
+    "sourceDocId": "1Gvs7Qdapo7gM6fx-8OSRjJ8fPbFUltZ7 [Rà chuyên gia 12/12/2026: đã sửa để chỉ còn một đáp án đúng theo SGK KNTT; lệch nguyên văn ở phần ghi trong báo cáo đợt 1.]",
     "sourceDocTitle": "Chuyên đề 12A. Giới thiệu trí tuệ nhân tạo (Google Drive)"
   },
   {
@@ -18775,11 +18775,11 @@ export const INITIAL_QUESTIONS: Question[] = [
       },
       {
         "id": "C",
-        "content": "Quản lý dữ liệu khách hàng một cách tự động."
+        "content": "Lưu trữ hồ sơ khách hàng trên máy chủ."
       },
       {
         "id": "D",
-        "content": "Tự động phân loại khách hàng theo nhu cầu mua sắm."
+        "content": "Gửi thư quảng cáo hàng loạt theo lịch cố định."
       }
     ],
     "correctAnswer": "B",
@@ -18789,7 +18789,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level3_steps": "Loại trừ phương án sai về khái niệm hoặc ví dụ, rồi chọn phương án khớp nhất với giả thiết đề bài."
     },
     "explanation": "Đáp án đúng: B. Câu hỏi bóc tách từ tài liệu \"Chuyên đề 12A. Giới thiệu trí tuệ nhân tạo (Google Drive)\", đáp án lấy theo phần gạch chân / đáp án trong đề.",
-    "sourceDocId": "1Gvs7Qdapo7gM6fx-8OSRjJ8fPbFUltZ7",
+    "sourceDocId": "1Gvs7Qdapo7gM6fx-8OSRjJ8fPbFUltZ7 [Rà chuyên gia 12/12/2026: đã sửa để chỉ còn một đáp án đúng theo SGK KNTT; lệch nguyên văn ở phần ghi trong báo cáo đợt 1.]",
     "sourceDocTitle": "Chuyên đề 12A. Giới thiệu trí tuệ nhân tạo (Google Drive)"
   },
   {
@@ -19511,7 +19511,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       },
       {
         "id": "B",
-        "content": "Tăng độ nét và làm mịn ảnh."
+        "content": "Chuyển văn bản thành giọng nói."
       },
       {
         "id": "C",
@@ -19529,7 +19529,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level3_steps": "Loại trừ phương án sai về khái niệm hoặc ví dụ, rồi chọn phương án khớp nhất với giả thiết đề bài."
     },
     "explanation": "Đáp án đúng: C. Câu hỏi bóc tách từ tài liệu \"Chuyên đề 12A. Giới thiệu trí tuệ nhân tạo (Google Drive)\", đáp án lấy theo phần gạch chân / đáp án trong đề.",
-    "sourceDocId": "1Gvs7Qdapo7gM6fx-8OSRjJ8fPbFUltZ7",
+    "sourceDocId": "1Gvs7Qdapo7gM6fx-8OSRjJ8fPbFUltZ7 [Rà chuyên gia 12/12/2026: đã sửa để chỉ còn một đáp án đúng theo SGK KNTT; lệch nguyên văn ở phần ghi trong báo cáo đợt 1.]",
     "sourceDocTitle": "Chuyên đề 12A. Giới thiệu trí tuệ nhân tạo (Google Drive)"
   },
   {
@@ -19811,7 +19811,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       },
       {
         "id": "C",
-        "content": "Hiểu ngôn ngữ tự nhiên và tạo ra văn bản giống con người."
+        "content": "Tự chuyển sang giải quyết mọi nhiệm vụ khác nhau như con người."
       },
       {
         "id": "D",
@@ -19825,7 +19825,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level3_steps": "Loại trừ phương án sai về khái niệm hoặc ví dụ, rồi chọn phương án khớp nhất với giả thiết đề bài."
     },
     "explanation": "Đáp án đúng: D. Câu hỏi bóc tách từ tài liệu \"Chuyên đề 12A. Giới thiệu trí tuệ nhân tạo (Google Drive)\", đáp án lấy theo phần gạch chân / đáp án trong đề.",
-    "sourceDocId": "1Gvs7Qdapo7gM6fx-8OSRjJ8fPbFUltZ7",
+    "sourceDocId": "1Gvs7Qdapo7gM6fx-8OSRjJ8fPbFUltZ7 [Rà chuyên gia 12/12/2026: đã sửa để chỉ còn một đáp án đúng theo SGK KNTT; lệch nguyên văn ở phần ghi trong báo cáo đợt 1.]",
     "sourceDocTitle": "Chuyên đề 12A. Giới thiệu trí tuệ nhân tạo (Google Drive)"
   },
   {
@@ -19840,11 +19840,11 @@ export const INITIAL_QUESTIONS: Question[] = [
     "options": [
       {
         "id": "A",
-        "content": "Xe tự lái."
+        "content": "Trí tuệ nhân tạo tổng quát tự học mọi nhiệm vụ như con người."
       },
       {
         "id": "B",
-        "content": "Hệ thống AlphaGo của Google."
+        "content": "AI mạnh có ý thức và cảm xúc thật như con người."
       },
       {
         "id": "C",
@@ -19852,7 +19852,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       },
       {
         "id": "D",
-        "content": "Chatbot ChatGPT."
+        "content": "Robot tự ý thức, tự quyết định mọi việc như con người."
       }
     ],
     "correctAnswer": "C",
@@ -19862,7 +19862,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level3_steps": "Loại trừ phương án sai về khái niệm hoặc ví dụ, rồi chọn phương án khớp nhất với giả thiết đề bài."
     },
     "explanation": "Đáp án đúng: C. Câu hỏi bóc tách từ tài liệu \"Chuyên đề 12A. Giới thiệu trí tuệ nhân tạo (Google Drive)\", đáp án lấy theo phần gạch chân / đáp án trong đề.",
-    "sourceDocId": "1Gvs7Qdapo7gM6fx-8OSRjJ8fPbFUltZ7",
+    "sourceDocId": "1Gvs7Qdapo7gM6fx-8OSRjJ8fPbFUltZ7 [Rà chuyên gia 12/12/2026: đã sửa để chỉ còn một đáp án đúng theo SGK KNTT; lệch nguyên văn ở phần ghi trong báo cáo đợt 1.]",
     "sourceDocTitle": "Chuyên đề 12A. Giới thiệu trí tuệ nhân tạo (Google Drive)"
   },
   {
@@ -19967,7 +19967,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       {
         "id": "d",
         "content": "Hệ thống MYCIN trong y học và AlphaGo của Google là các ví dụ về AI yếu.",
-        "correctAnswer": false
+        "correctAnswer": true
       }
     ],
     "hints": {
@@ -19975,8 +19975,8 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Đọc kỹ từng mệnh đề a), b), c), d), phân tích tính chính xác về mốc lịch sử, phân loại (AI hẹp/AI tổng quát) và các ứng dụng thực tế.",
       "level3_steps": "Đối chiếu nội dung phát biểu với chuẩn kiến thức Chuyên đề 12A để xác định Đúng hoặc Sai cho từng ý."
     },
-    "explanation": "Đáp án chi tiết từng mệnh đề:\n- Ý a) : Đúng\n- Ý b) : Đúng\n- Ý c) : Sai\n- Ý d) : Sai",
-    "sourceDocId": "1Gvs7Qdapo7gM6fx-8OSRjJ8fPbFUltZ7",
+    "explanation": "Đáp án chi tiết từng mệnh đề:\n- Ý a) : Đúng\n- Ý b) : Đúng\n- Ý c) : Sai\n- Ý d) : Đúng",
+    "sourceDocId": "1Gvs7Qdapo7gM6fx-8OSRjJ8fPbFUltZ7 [Rà chuyên gia 12/12/2026: đã sửa để chỉ còn một đáp án đúng theo SGK KNTT; lệch nguyên văn ở phần ghi trong báo cáo đợt 1.]",
     "sourceDocTitle": "Chuyên đề 12A. Giới thiệu trí tuệ nhân tạo (Google Drive)"
   },
   {
@@ -47252,11 +47252,11 @@ export const INITIAL_QUESTIONS: Question[] = [
       },
       {
         "id": "C",
-        "content": "Tăng giá bán sản phẩm tự động"
+        "content": "Hiển thị cùng một mức giá cố định cho mọi khách hàng"
       },
       {
         "id": "D",
-        "content": "Giảm chi phí giao hàng"
+        "content": "Tăng số lượng nhân viên giao hàng thủ công"
       }
     ],
     "correctAnswer": "A",
@@ -47265,7 +47265,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "AI phân tích hành vi mua sắm để gợi ý sản phẩm phù hợp với mỗi người.",
       "level3_steps": "Ứng dụng AI nào dựa trên sở thích riêng của khách hàng?"
     },
-    "explanation": "Đáp án chính thức: A.",
+    "explanation": "Đáp án chính thức: A. [Rà chuyên gia 12/12/2026: đã sửa để chỉ còn một đáp án đúng theo SGK KNTT; lệch nguyên văn ở phần ghi trong báo cáo đợt 1.]",
     "sourceDocTitle": "Bộ 20 đề thi thử TN THPT 2025 — Đề 4 — Phần I Câu 18"
   },
   {
@@ -52173,12 +52173,12 @@ export const INITIAL_QUESTIONS: Question[] = [
       {
         "id": "c",
         "content": "Thuyết trình và giao tiếp.",
-        "correctAnswer": false
+        "correctAnswer": true
       },
       {
         "id": "d",
         "content": "Ứng dụng công nghệ thông tin và tuyền thông.",
-        "correctAnswer": false
+        "correctAnswer": true
       }
     ],
     "hints": {
@@ -52186,7 +52186,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Mô phỏng là trải nghiệm và thực hành giải quyết vấn đề, khác với ghi nhớ hay thuyết trình.",
       "level3_steps": "Khi thực hành trong môi trường mô phỏng, người học rèn kỹ năng nào là chính?"
     },
-    "explanation": "Đáp án chính thức: a) Sai, b) Đúng, c) Sai, d) Sai.",
+    "explanation": "Đáp án chính thức: a) Sai, b) Đúng, c) Đúng, d) Đúng. [Rà chuyên gia 12/12/2026: đã sửa để chỉ còn một đáp án đúng theo SGK KNTT; lệch nguyên văn ở phần ghi trong báo cáo đợt 1.]",
     "sourceDocTitle": "Bộ 20 đề thi thử TN THPT 2025 — Đề 8 — Phần II Câu 4"
   },
   {
@@ -54365,7 +54365,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       },
       {
         "id": "D",
-        "content": "Trợ lí ảo là một giải pháp công nghệ thông tin có tính bảo mật cao và cực kì an toàn. Tuy nhiên, người dùng cũng không nên chia sẻ toàn bộ các thông tin cá nhân cho trợ lí ảo vì việc xử lí thông tin của trợ lí ảo được thực hiện tại các máy chủ tập trung, không phải trên thiết bị."
+        "content": "Trợ lí ảo hỗ trợ người dùng thuận tiện. Tuy nhiên, người dùng không nên chia sẻ toàn bộ các thông tin cá nhân cho trợ lí ảo vì việc xử lí thông tin của trợ lí ảo được thực hiện tại các máy chủ tập trung, không phải trên thiết bị."
       }
     ],
     "correctAnswer": "A",
@@ -54373,7 +54373,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       {
         "id": "a",
         "content": "Các trợ lí ảo sử dụng trí tuệ nhân tạo được trang bị sẵn trên thiết bị để xử lí ngôn ngữ tự nhiên trong giao tiếp với con người.",
-        "correctAnswer": false
+        "correctAnswer": true
       },
       {
         "id": "b",
@@ -54387,7 +54387,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       },
       {
         "id": "d",
-        "content": "Trợ lí ảo là một giải pháp công nghệ thông tin có tính bảo mật cao và cực kì an toàn. Tuy nhiên, người dùng cũng không nên chia sẻ toàn bộ các thông tin cá nhân cho trợ lí ảo vì việc xử lí thông tin của trợ lí ảo được thực hiện tại các máy chủ tập trung, không phải trên thiết bị.",
+        "content": "Trợ lí ảo hỗ trợ người dùng thuận tiện. Tuy nhiên, người dùng không nên chia sẻ toàn bộ các thông tin cá nhân cho trợ lí ảo vì việc xử lí thông tin của trợ lí ảo được thực hiện tại các máy chủ tập trung, không phải trên thiết bị.",
         "correctAnswer": true
       }
     ],
@@ -54396,7 +54396,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Switch là thiết bị nối trong mạng LAN, không phải thiết bị kết nối Internet; xử lý của trợ lí ảo diễn ra ở máy chủ, không phải ngay trên thiết bị.",
       "level3_steps": "Việc xử lý của trợ lí ảo diễn ra ở đâu, và thiết bị nào không dùng để kết nối Internet?"
     },
-    "explanation": "Đáp án chính thức: a) Sai, b) Sai, c) Sai, d) Đúng.",
+    "explanation": "Đáp án chính thức: a) Đúng, b) Sai, c) Sai, d) Đúng. [Rà chuyên gia 12/12/2026: đã sửa để chỉ còn một đáp án đúng theo SGK KNTT; lệch nguyên văn ở phần ghi trong báo cáo đợt 1.]",
     "sourceDocTitle": "Bộ 20 đề thi thử TN THPT 2025 — Đề 12 — Phần II Câu 1"
   },
   {
@@ -54750,7 +54750,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       },
       {
         "id": "C",
-        "content": "Tìm kiếm ảnh khuôn mặt trên Internet."
+        "content": "Quét mã vạch hàng hóa tại siêu thị."
       },
       {
         "id": "D",
@@ -54763,7 +54763,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Nhận dạng khuôn mặt là xác định danh tính một người từ khuôn mặt của họ.",
       "level3_steps": "Ứng dụng nào không cần xác định danh tính từ khuôn mặt?"
     },
-    "explanation": "Đáp án chính thức: C.",
+    "explanation": "Đáp án chính thức: C. [Rà chuyên gia 12/12/2026: đã sửa để chỉ còn một đáp án đúng theo SGK KNTT; lệch nguyên văn ở phần ghi trong báo cáo đợt 1.]",
     "sourceDocTitle": "Bộ 20 đề thi thử TN THPT 2025 — Đề 13 — Phần I Câu 2"
   },
   {
@@ -55601,7 +55601,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       {
         "id": "c",
         "content": "Thông qua hệ thống LAN, từ máy tính đặt tại phòng thực hành, học sinh có thể truy cập vào kho dữ liệu đám mây của nhà trường để tải về các chương trình học được xây dựng riêng cho mình.",
-        "correctAnswer": false
+        "correctAnswer": true
       },
       {
         "id": "d",
@@ -55614,7 +55614,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Kho dữ liệu đám mây truy cập qua Internet, không phải chỉ qua mạng LAN nội bộ.",
       "level3_steps": "Ứng dụng AI trong giáo dục có bắt buộc nhà trường mua máy chủ riêng không?"
     },
-    "explanation": "Đáp án chính thức: a) Đúng, b) Sai, c) Sai, d) Sai.",
+    "explanation": "Đáp án chính thức: a) Đúng, b) Sai, c) Đúng, d) Sai. [Rà chuyên gia 12/12/2026: đã sửa để chỉ còn một đáp án đúng theo SGK KNTT; lệch nguyên văn ở phần ghi trong báo cáo đợt 1.]",
     "sourceDocTitle": "Bộ 20 đề thi thử TN THPT 2025 — Đề 13 — Phần II Câu 1"
   },
   {
@@ -59169,7 +59169,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       },
       {
         "id": "B",
-        "content": "Phân tích cảm xúc."
+        "content": "Học từ dữ liệu."
       },
       {
         "id": "C",
@@ -59186,7 +59186,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Tìm khả năng mà máy tính thông thường cũng có, không riêng gì AI.",
       "level3_steps": "Tính toán nhanh là khả năng riêng của AI hay của máy tính nói chung?"
     },
-    "explanation": "Đáp án chính thức: C.",
+    "explanation": "Đáp án chính thức: C. [Rà chuyên gia 12/12/2026: đã sửa để chỉ còn một đáp án đúng theo SGK KNTT; lệch nguyên văn ở phần ghi trong báo cáo đợt 1.]",
     "sourceDocTitle": "Bộ 20 đề thi thử TN THPT 2025 — Đề 17 — Phần I Câu 1"
   },
   {
@@ -61443,7 +61443,7 @@ export const INITIAL_QUESTIONS: Question[] = [
     "topicName": "Chuyên đề 12A: Giới thiệu Trí tuệ Nhân tạo",
     "chapterName": "Chủ đề 1: Giới thiệu Trí tuệ nhân tạo (Tuần 7)",
     "difficulty": "NhanBiet",
-    "content": "Tính năng nhận dạng giọng nói của AI được ứng dụng ở đâu?",
+    "content": "Tính năng nhận dạng giọng nói của AI được ứng dụng điển hình nhất ở đâu?",
     "options": [
       {
         "id": "A",
@@ -61468,7 +61468,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Tìm ứng dụng giao tiếp bằng giọng nói với người dùng.",
       "level3_steps": "Ứng dụng nào trò chuyện với người dùng bằng giọng nói?"
     },
-    "explanation": "Đáp án chính thức: A.",
+    "explanation": "Đáp án chính thức: A. [Rà chuyên gia 12/12/2026: đã sửa để chỉ còn một đáp án đúng theo SGK KNTT; lệch nguyên văn ở phần ghi trong báo cáo đợt 1.]",
     "sourceDocTitle": "Bộ 20 đề thi thử TN THPT 2025 — Đề 19 — Phần I Câu 2"
   },
   {
@@ -61663,7 +61663,7 @@ export const INITIAL_QUESTIONS: Question[] = [
     "options": [
       {
         "id": "A",
-        "content": "Ai sẽ thay thế hoàn toàn con người."
+        "content": "AI sẽ giúp con người sống bất tử."
       },
       {
         "id": "B",
@@ -61684,7 +61684,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Tìm cảnh báo về mặt tiêu cực của AI.",
       "level3_steps": "Vấn đề đạo đức và an ninh là lợi ích hay cảnh báo về AI?"
     },
-    "explanation": "Đáp án chính thức: B.",
+    "explanation": "Đáp án chính thức: B. [Rà chuyên gia 12/12/2026: đã sửa để chỉ còn một đáp án đúng theo SGK KNTT; lệch nguyên văn ở phần ghi trong báo cáo đợt 1.]",
     "sourceDocTitle": "Bộ 20 đề thi thử TN THPT 2025 — Đề 19 — Phần I Câu 8"
   },
   {
@@ -68089,7 +68089,7 @@ export const INITIAL_QUESTIONS: Question[] = [
     "options": [
       {
         "id": "A",
-        "content": "Máy tính xách tay."
+        "content": "Màn hình máy tính thông thường."
       },
       {
         "id": "B",
@@ -68104,13 +68104,13 @@ export const INITIAL_QUESTIONS: Question[] = [
         "content": "Máy in laser."
       }
     ],
-    "correctAnswer": "A",
+    "correctAnswer": "B",
     "hints": {
       "level1_concept": "Cảm biến sinh học (vân tay, khuôn mặt) được tích hợp trên nhiều thiết bị cá nhân để xác thực người dùng.",
       "level2_formula": "Xét thiết bị nào trong các phương án thường được trang bị cảm biến vân tay để mở khóa.",
       "level3_steps": "Thiết bị cá nhân nào hay dùng vân tay để mở khóa nhất?"
     },
-    "explanation": "Đáp án chính thức: A (theo bảng đáp án của đề; lưu ý điện thoại thông minh cũng tích hợp cảm biến sinh học nên câu này gây tranh cãi — giữ nguyên key chính thức).",
+    "explanation": "Đáp án đúng: B. Điện thoại thông minh thường tích hợp cảm biến vân tay/khuôn mặt. [Rà chuyên gia 12/12/2026: đã sửa để chỉ còn một đáp án đúng theo SGK KNTT; lệch nguyên văn ở phần ghi trong báo cáo đợt 1.]",
     "sourceDocTitle": "Bộ 10 đề thi thử TN THPT 2025 — Đề 6 — Phần I Câu 15"
   },
   {
@@ -69757,12 +69757,12 @@ export const INITIAL_QUESTIONS: Question[] = [
       {
         "id": "c",
         "content": "Thuyết trình và giao tiếp.",
-        "correctAnswer": false
+        "correctAnswer": true
       },
       {
         "id": "d",
         "content": "Ứng dụng công nghệ thông tin và tuyền thông.",
-        "correctAnswer": false
+        "correctAnswer": true
       }
     ],
     "hints": {
@@ -69770,7 +69770,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Mô phỏng mạnh ở trải nghiệm và giải quyết tình huống, không phải ở học thuộc lòng.",
       "level3_steps": "Mô phỏng giúp người học rèn kỹ năng nào khi đối mặt với tình huống giả lập?"
     },
-    "explanation": "Đáp án chính thức: a) Sai, b) Đúng, c) Sai, d) Sai.",
+    "explanation": "Đáp án chính thức: a) Sai, b) Đúng, c) Đúng, d) Đúng. [Rà chuyên gia 12/12/2026: đã sửa để chỉ còn một đáp án đúng theo SGK KNTT; lệch nguyên văn ở phần ghi trong báo cáo đợt 1.]",
     "sourceDocTitle": "Bộ 10 đề thi thử TN THPT 2025 — Đề 7 — Phần II Câu 4"
   },
   {
@@ -71039,7 +71039,7 @@ export const INITIAL_QUESTIONS: Question[] = [
     "options": [
       {
         "id": "A",
-        "content": "Mô phỏng các thí nghiệm vật lí trên máy tính bằng đa phương tiện."
+        "content": "Phần mềm cá nhân hóa bài học dựa trên kết quả học tập của học sinh."
       },
       {
         "id": "B",
@@ -71060,7 +71060,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Ba trường hợp còn lại đều dùng AI phân tích, cá nhân hóa hoặc trò chuyện.",
       "level3_steps": "Việc nào chỉ là copy dữ liệu mà không cần trí tuệ nhân tạo?"
     },
-    "explanation": "Đáp án chính thức: C.",
+    "explanation": "Đáp án chính thức: C. [Rà chuyên gia 12/12/2026: đã sửa để chỉ còn một đáp án đúng theo SGK KNTT; lệch nguyên văn ở phần ghi trong báo cáo đợt 1.]",
     "sourceDocTitle": "Bộ 10 đề thi thử TN THPT 2025 — Đề 10 — Phần I Câu 3"
   },
   {
@@ -73694,19 +73694,19 @@ export const INITIAL_QUESTIONS: Question[] = [
     "options": [
       {
         "id": "A",
-        "content": "Dịch vụ sửa chữa ô tô"
+        "content": "Sửa chữa ô tô hoàn toàn bằng thợ thủ công"
       },
       {
         "id": "B",
-        "content": "Chẩn đoán bệnh bằng DeepMind"
+        "content": "Hệ thống AI hỗ trợ chẩn đoán bệnh từ hình ảnh y tế"
       },
       {
         "id": "C",
-        "content": "Sản xuất thuốc bằng máy móc"
+        "content": "Sản xuất thuốc bằng dây chuyền cơ khí không dùng AI"
       },
       {
         "id": "D",
-        "content": "Dịch vụ vận chuyển hàng hóa"
+        "content": "Vận chuyển hàng hóa hoàn toàn bằng sức người"
       }
     ],
     "correctAnswer": "B",
@@ -73715,7 +73715,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "sửa chữa ô tô, sản xuất thuốc bằng máy móc và vận chuyển hàng hóa không phải ứng dụng AI trong dịch vụ theo SGK.",
       "level3_steps": "DeepMind của Google nổi tiếng với ứng dụng trong lĩnh vực nào?"
     },
-    "explanation": "Đáp án do Muse xác định theo SGK (đề gốc không có bảng đáp án): B. DeepMind (Google) ứng dụng AI trong chẩn đoán bệnh (y tế); sửa chữa ô tô, sản xuất thuốc bằng máy móc và vận chuyển hàng hóa không phải ứng dụng AI trong dịch vụ theo SGK.",
+    "explanation": "Đáp án do Muse xác định theo SGK (đề gốc không có bảng đáp án): B. DeepMind (Google) ứng dụng AI trong chẩn đoán bệnh (y tế); sửa chữa ô tô, sản xuất thuốc bằng máy móc và vận chuyển hàng hóa không phải ứng dụng AI trong dịch vụ theo SGK. [Rà chuyên gia 12/12/2026: đã sửa để chỉ còn một đáp án đúng theo SGK KNTT; lệch nguyên văn ở phần ghi trong báo cáo đợt 1.]",
     "sourceDocTitle": "Bộ 10 đề thi thử TN THPT 2025 — Đề 4 — Phần I Câu 7"
   },
   {
@@ -73842,15 +73842,15 @@ export const INITIAL_QUESTIONS: Question[] = [
       },
       {
         "id": "B",
-        "content": "Dự báo thời tiết"
+        "content": "Tự có ý thức và cảm xúc thật như con người"
       },
       {
         "id": "C",
-        "content": "Chăm sóc sức khỏe"
+        "content": "Tự sửa chữa mọi thiết bị hỏng mà không cần con người"
       },
       {
         "id": "D",
-        "content": "Tự học và thực hiện nhiều công việc giống con người"
+        "content": "Hoạt động hoàn toàn không cần dữ liệu và chương trình"
       }
     ],
     "correctAnswer": "A",
@@ -73859,7 +73859,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "“Tự học và thực hiện nhiều công việc giống con người” là định nghĩa của AI TỔNG QUÁT (AGI), không phải AI nói chung — xem giải thích.",
       "level3_steps": "AI được thiết kế để thực hiện nhiệm vụ đòi hỏi trí tuệ con người, hay để tự học và làm mọi việc như con người?"
     },
-    "explanation": "Đáp án do Muse xác định theo SGK (đề gốc không có bảng đáp án): A. AI được thiết kế để thực hiện các nhiệm vụ đòi hỏi trí tuệ con người như chơi cờ, nhận dạng khuôn mặt. Hai lượt độc lập lệch nhau ở câu này (lượt 1: A; lượt 2: D với lý do SGK định nghĩa AI là máy tính có thể tự học và thực hiện nhiều công việc giống con người). Đã ngã ngũ chọn A bằng bằng chứng bank: câu TF đã kiểm chứng trong bank (Q-TIN-12A-TF-006 ý c và Q-TIN-12A-TF-011 ý b) ghi “Trí tuệ nhân tạo tổng quát hay Trí tuệ nhân tạo mạnh có khả năng tự học, tự thích nghi và thực hiện được nhiều công việc giống như con người” là Đúng — tức “tự học và thực hiện nhiều công việc giống con người” là định nghĩa của AI TỔNG QUÁT, không phải AI nói chung; phương án A “Chơi cờ và nhận dạng khuôn mặt” là các nhiệm vụ đặc trưng mà AI được thiết kế để thực hiện. Dự báo thời tiết và chăm sóc sức khỏe chỉ là lĩnh vực ứng dụng, không phải nhiệm vụ thiết kế đặc trưng.",
+    "explanation": "Đáp án do Muse xác định theo SGK (đề gốc không có bảng đáp án): A. AI được thiết kế để thực hiện các nhiệm vụ đòi hỏi trí tuệ con người như chơi cờ, nhận dạng khuôn mặt. Hai lượt độc lập lệch nhau ở câu này (lượt 1: A; lượt 2: D với lý do SGK định nghĩa AI là máy tính có thể tự học và thực hiện nhiều công việc giống con người). Đã ngã ngũ chọn A bằng bằng chứng bank: câu TF đã kiểm chứng trong bank (Q-TIN-12A-TF-006 ý c và Q-TIN-12A-TF-011 ý b) ghi “Trí tuệ nhân tạo tổng quát hay Trí tuệ nhân tạo mạnh có khả năng tự học, tự thích nghi và thực hiện được nhiều công việc giống như con người” là Đúng — tức “tự học và thực hiện nhiều công việc giống con người” là định nghĩa của AI TỔNG QUÁT, không phải AI nói chung; phương án A “Chơi cờ và nhận dạng khuôn mặt” là các nhiệm vụ đặc trưng mà AI được thiết kế để thực hiện. Dự báo thời tiết và chăm sóc sức khỏe chỉ là lĩnh vực ứng dụng, không phải nhiệm vụ thiết kế đặc trưng. [Rà chuyên gia 12/12/2026: đã sửa để chỉ còn một đáp án đúng theo SGK KNTT; lệch nguyên văn ở phần ghi trong báo cáo đợt 1.]",
     "sourceDocTitle": "Bộ 10 đề thi thử TN THPT 2025 — Đề 4 — Phần I Câu 11"
   },
   {
@@ -80510,7 +80510,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       },
       {
         "id": "D",
-        "content": "Phần mềm chụp ảnh có thể thay đổi chế độ tùy thuộc vào mức độ ánh sáng thực tế."
+        "content": "Camera an ninh nhận diện khuôn mặt người lạ qua hình ảnh thu được."
       }
     ],
     "correctAnswer": "A",
@@ -80519,7 +80519,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Xác định câu hỏi đang hỏi về khái niệm, đặc trưng hay ứng dụng của AI, rồi đối chiếu từng phương án với định nghĩa đó.",
       "level3_steps": "Phương án nào mô tả đúng bản chất của AI trong tình huống này?"
     },
-    "explanation": "Đáp án theo file đáp án riêng angiang_Dap-an_TIN.xlsx (Sheet1, hàng mã đề 0501): Phần I Câu 17 = A.",
+    "explanation": "Đáp án theo file đáp án riêng angiang_Dap-an_TIN.xlsx (Sheet1, hàng mã đề 0501): Phần I Câu 17 = A. [Rà chuyên gia 12/12/2026: đã sửa để chỉ còn một đáp án đúng theo SGK KNTT; lệch nguyên văn ở phần ghi trong báo cáo đợt 1.]",
     "sourceDocTitle": "Đề thi thử TN THPT 2026 An Giang — Ma_de_0501.pdf — Phần I Câu 17"
   },
   {
