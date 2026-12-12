@@ -94417,10 +94417,10 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-TS25-2025a-Kiengiang-D01-MC-16",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-co-so-du-lieu-sql",
+    "topicId": "tin-huong-nghiep-dich-vu",
     "isExamQuestion": true,
-    "topicName": "Chuyên đề 11F: Giới thiệu các hệ CSDL (Tuần 26 – 29)",
-    "chapterName": "Chủ đề 6: Cơ sở dữ liệu quan hệ (Tuần 26 – 29)",
+    "topicName": "Chuyên đề 12G: Giới thiệu nhóm nghề dịch vụ và quản trị",
+    "chapterName": "Chủ đề 5: Hướng nghiệp với tin học (Tuần 21 – 23)",
     "difficulty": "NhanBiet",
     "content": "Khi tìm kiếm thông tin về các ngành nghề trong lĩnh vực phát triển phần mềm, yếu tố nào sau đây là quan trọng nhất để xác định cơ hội nghề nghiệp trong tương lai?",
     "options": [
@@ -126276,10 +126276,10 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-TS25-TKN-D48-MC-22",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-co-so-du-lieu-sql",
+    "topicId": "tin-huong-nghiep-dich-vu",
     "isExamQuestion": true,
-    "topicName": "Chuyên đề 11F: Giới thiệu các hệ CSDL (Tuần 26 – 29)",
-    "chapterName": "Chủ đề 6: Cơ sở dữ liệu quan hệ (Tuần 26 – 29)",
+    "topicName": "Chuyên đề 12G: Giới thiệu nhóm nghề dịch vụ và quản trị",
+    "chapterName": "Chủ đề 5: Hướng nghiệp với tin học (Tuần 21 – 23)",
     "difficulty": "ThongHieu",
     "content": "Trong lĩnh vực giáo dục, hoạt động nào sau đây KHÔNG đòi hỏi sự tham gia của nhân lực công nghệ thông tin?",
     "options": [
@@ -147464,10 +147464,10 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-TS25-TKN-D71-MC-14",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-ai-tri-tue-nhan-tao",
+    "topicId": "tin-huong-nghiep-dich-vu",
     "isExamQuestion": true,
-    "topicName": "Chuyên đề 12A: Giới thiệu Trí tuệ Nhân tạo",
-    "chapterName": "Chủ đề 1: Giới thiệu Trí tuệ nhân tạo (Tuần 7)",
+    "topicName": "Chuyên đề 12G: Giới thiệu nhóm nghề dịch vụ và quản trị",
+    "chapterName": "Chủ đề 5: Hướng nghiệp với tin học (Tuần 21 – 23)",
     "difficulty": "ThongHieu",
     "content": "Nhóm nghề quản trị trong ngành Công nghệ thông tin có nhu cầu nhân lực cao do yếu tố nào dưới đây?",
     "options": [
@@ -157908,10 +157908,10 @@ export const INITIAL_QUESTIONS: Question[] = [
   {
     "id": "Q-TIN-TS25-TKN-D89-MC-10",
     "subjectId": "tin-hoc-12",
-    "topicId": "tin-lap-trinh-python",
+    "topicId": "tin-huong-nghiep-dich-vu",
     "isExamQuestion": true,
-    "topicName": "Chuyên đề 10F: Luyện tập NNLT Python",
-    "chapterName": "Ôn tập lớp 10/11",
+    "topicName": "Chuyên đề 12G: Giới thiệu nhóm nghề dịch vụ và quản trị",
+    "chapterName": "Chủ đề 5: Hướng nghiệp với tin học (Tuần 21 – 23)",
     "difficulty": "ThongHieu",
     "content": "Trong vai trò dịch vụ của ngành Công nghệ Thông tin, kỹ năng nào sau đây thường được đánh giá cao nhất để xây dựng mối quan hệ tốt với khách hàng và giải quyết hiệu quả các vấn đề của họ?",
     "options": [
