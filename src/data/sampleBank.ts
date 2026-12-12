@@ -21416,7 +21416,7 @@ export const INITIAL_QUESTIONS: Question[] = [
     "options": [
       {
         "id": "A",
-        "content": "Liên lạc với nhau – dữ liệu – thông tin – thiết bị"
+        "content": "Liên lạc với nhau – thiết bị – thông tin – dữ liệu"
       },
       {
         "id": "B",
@@ -21437,7 +21437,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Đối chiếu từng lựa chọn với vai trò thật của thiết bị: Switch chuyển theo MAC, Router định tuyến theo IP, Modem điều chế/giải điều chế tín hiệu.",
       "level3_steps": "Loại trừ phương án sai về phạm vi mạng, tầng OSI hoặc chức năng thiết bị, rồi chọn phương án khớp nhất với giả thiết đề bài."
     },
-    "explanation": "Đáp án đúng: D. Câu hỏi bóc tách từ tài liệu \"Chuyên đề 12B. Kết nối mạng (Google Drive)\", đáp án lấy theo phần gạch chân / đáp án trong đề.",
+    "explanation": "Đáp án đúng: D. Câu hỏi bóc tách từ tài liệu \"Chuyên đề 12B. Kết nối mạng (Google Drive)\", đáp án lấy theo phần gạch chân / đáp án trong đề. [Rà chuyên gia 12/12/2026, thầy duyệt sửa: phương án A gốc \"Liên lạc với nhau – dữ liệu – thông tin – thiết bị\" cũng đúng nghĩa như D nên đã đổi thành phương án sai rõ; lệch nguyên văn 1 phương án, khóa D giữ nguyên.]",
     "sourceDocId": "1z1po2n3jrSVv-yrsBSr1fJIxubNiM_mr",
     "sourceDocTitle": "Chuyên đề 12B. Kết nối mạng (Google Drive)"
   },
@@ -23408,7 +23408,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       {
         "id": "d",
         "content": "Đặt tên chia sẻ cho ổ cứng.",
-        "correctAnswer": false
+        "correctAnswer": true
       }
     ],
     "hints": {
@@ -23416,7 +23416,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Xét từng mệnh đề a, b, c, d: phát biểu tuyệt đối hoặc nhầm chức năng thiết bị thường là Sai.",
       "level3_steps": "Đối chiếu từng ý với kiến thức Bài 3 / Chuyên đề 12B để đánh dấu Đúng hoặc Sai."
     },
-    "explanation": "Đáp án chi tiết từng mệnh đề:\n- Ý a) : Đúng\n- Ý b) : Đúng\n- Ý c) : Đúng\n- Ý d) : Sai",
+    "explanation": "Đáp án chi tiết từng mệnh đề:\n- Ý a) : Đúng\n- Ý b) : Đúng\n- Ý c) : Đúng\n- Ý d) : Đúng (Trong Advanced Sharing có trường Share name để đặt tên chia sẻ.) [Rà chuyên gia 12/12/2026, thầy duyệt: khóa ý d gốc Sai đã đổi thành Đúng, nội dung câu giữ nguyên văn.]",
     "sourceDocId": "1z1po2n3jrSVv-yrsBSr1fJIxubNiM_mr",
     "sourceDocTitle": "Chuyên đề 12B. Kết nối mạng (Google Drive)"
   },
@@ -24004,7 +24004,7 @@ export const INITIAL_QUESTIONS: Question[] = [
     "chapterName": "Chủ đề 2: Mạng máy tính và Internet (Tuần 8 – 10)",
     "difficulty": "NhanBiet",
     "type": "multiple_choice",
-    "content": "Giao thức quy định cách biểu diễn (mã hoá) các trang web là",
+    "content": "Giao thức truyền tải các trang web là",
     "options": [
       {
         "id": "A",
@@ -24029,7 +24029,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Đối chiếu tầng mạng và nhiệm vụ: IP định vị địa chỉ và định tuyến, TCP kiểm soát truyền tin cậy, UDP tối ưu tốc độ thời gian thực, DNS phân giải tên miền.",
       "level3_steps": "Đọc kĩ câu hỏi, loại trừ các phương án không đúng chức năng hoặc nhầm lẫn giữa các giao thức/thiết bị để chọn đáp án chính xác."
     },
-    "explanation": "Đáp án đúng: C. Bóc tách chuẩn xác từ Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive) dựa trên phần gạch chân.",
+    "explanation": "Đáp án đúng: C. Bóc tách chuẩn xác từ Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive) dựa trên phần gạch chân. [Rà chuyên gia 12/12/2026, thầy duyệt sửa: đề gốc \"Giao thức quy định cách biểu diễn (mã hoá) các trang web là\" không có đáp án đúng vì biểu diễn trang web là HTML; đã sửa đề thành giao thức truyền tải, lệch nguyên văn đề bài, khóa C (HTTP) giữ nguyên.]",
     "sourceDocId": "1Yo6Xv10GDg34dMR4tNP13L_nTCn0Je9Q",
     "sourceDocTitle": "Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive)"
   },
@@ -27186,7 +27186,7 @@ export const INITIAL_QUESTIONS: Question[] = [
     "chapterName": "Chủ đề 2: Mạng máy tính và Internet (Tuần 8 – 10)",
     "difficulty": "VanDung",
     "type": "multiple_choice",
-    "content": "Giao thức nào quy định cách biểu diễn (mã hoá) các trang web?",
+    "content": "Giao thức nào truyền tải các trang web?",
     "options": [
       {
         "id": "A",
@@ -27211,7 +27211,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Đối chiếu tầng mạng và nhiệm vụ: IP định vị địa chỉ và định tuyến, TCP kiểm soát truyền tin cậy, UDP tối ưu tốc độ thời gian thực, DNS phân giải tên miền.",
       "level3_steps": "Đọc kĩ câu hỏi, loại trừ các phương án không đúng chức năng hoặc nhầm lẫn giữa các giao thức/thiết bị để chọn đáp án chính xác."
     },
-    "explanation": "Đáp án đúng: C. Bóc tách chuẩn xác từ Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive) dựa trên phần gạch chân.",
+    "explanation": "Đáp án đúng: C. Bóc tách chuẩn xác từ Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive) dựa trên phần gạch chân. [Rà chuyên gia 12/12/2026, thầy duyệt sửa: đề gốc \"Giao thức nào quy định cách biểu diễn (mã hoá) các trang web?\" không có đáp án đúng vì biểu diễn trang web là HTML; đã sửa đề thành giao thức truyền tải, lệch nguyên văn đề bài, khóa C (HTTP) giữ nguyên.]",
     "sourceDocId": "1Yo6Xv10GDg34dMR4tNP13L_nTCn0Je9Q",
     "sourceDocTitle": "Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive)"
   },
@@ -27591,7 +27591,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       {
         "id": "d",
         "content": "Đặt tên chia sẻ cho ổ cứng.",
-        "correctAnswer": false
+        "correctAnswer": true
       }
     ],
     "hints": {
@@ -27599,7 +27599,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Đánh giá từng mệnh đề độc lập: xét tính chính xác về mặt kĩ thuật và chuẩn SGK Tin học 12.",
       "level3_steps": "Kiểm tra từng ý a, b, c, d: đối chiếu vai trò của switch/router/access point, cơ chế truyền tin TCP/IP và hệ thống DNS."
     },
-    "explanation": "Kết luận: a) Đúng; b) Đúng; c) Đúng; d) Sai. Bóc tách từ Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive) theo phần gạch chân.\nĐáp án chi tiết từng mệnh đề:\n- Ý a) : Đúng (Bước đầu tiên là chọn ổ đĩa chứa dữ liệu rồi mở Properties.)\n- Ý b) : Đúng (Trong cửa sổ Properties, tab Sharing có nút Advanced Sharing để chia sẻ.)\n- Ý c) : Đúng (Tích \"Share this folder\" rồi bấm Permissions để đặt quyền truy cập cho thư mục chia sẻ.)\n- Ý d) : Sai (Quy trình chia sẻ theo bài chỉ gồm chọn ổ đĩa, mở Advanced Sharing, tích Share this folder và đặt quyền; không yêu cầu bước đặt tên chia sẻ riêng cho ổ cứng.)",
+    "explanation": "Kết luận: a) Đúng; b) Đúng; c) Đúng; d) Đúng. Bóc tách từ Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive) theo phần gạch chân.\nĐáp án chi tiết từng mệnh đề:\n- Ý a) : Đúng (Bước đầu tiên là chọn ổ đĩa chứa dữ liệu rồi mở Properties.)\n- Ý b) : Đúng (Trong cửa sổ Properties, tab Sharing có nút Advanced Sharing để chia sẻ.)\n- Ý c) : Đúng (Tích \"Share this folder\" rồi bấm Permissions để đặt quyền truy cập cho thư mục chia sẻ.)\n- Ý d) : Đúng (Trong Advanced Sharing có trường Share name để đặt tên chia sẻ cho ổ cứng/thư mục.) [Rà chuyên gia 12/12/2026, thầy duyệt: khóa ý d gốc Sai đã đổi thành Đúng, nội dung câu giữ nguyên văn.]",
     "sourceDocId": "1Yo6Xv10GDg34dMR4tNP13L_nTCn0Je9Q",
     "sourceDocTitle": "Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive)"
   },
@@ -27626,7 +27626,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       {
         "id": "c",
         "content": "Để máy tính trong LAN có thể kết nối với Internet ta cần kết nối cáp từ máy tính với mạng Internet .",
-        "correctAnswer": true
+        "correctAnswer": false
       },
       {
         "id": "d",
@@ -27639,7 +27639,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Đánh giá từng mệnh đề độc lập: xét tính chính xác về mặt kĩ thuật và chuẩn SGK Tin học 12.",
       "level3_steps": "Kiểm tra từng ý a, b, c, d: đối chiếu vai trò của switch/router/access point, cơ chế truyền tin TCP/IP và hệ thống DNS."
     },
-    "explanation": "Kết luận: a) Đúng; b) Sai; c) Đúng; d) Đúng. Bóc tách từ Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive) theo phần gạch chân.\nĐáp án chi tiết từng mệnh đề:\n- Ý a) : Đúng (Wi-Fi là viết tắt của Wireless Fidelity, tên gọi công nghệ mạng không dây.)\n- Ý b) : Sai (Hầu hết máy tính để bàn không có sẵn bộ thu Wi-Fi mà phải gắn thêm card mạng không dây hoặc USB Wi-Fi, khác với laptop và điện thoại.)\n- Ý c) : Đúng (Máy trong LAN muốn truy cập Internet phải được nối ra ngoài qua modem/router bằng cáp mạng.)\n- Ý d) : Đúng (Trạm thu phát Wi-Fi có bảo mật thì thiết bị muốn kết nối phải nhập đúng mật khẩu của trạm đó.)",
+    "explanation": "Kết luận: a) Đúng; b) Sai; c) Sai; d) Đúng. Bóc tách từ Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive) theo phần gạch chân.\nĐáp án chi tiết từng mệnh đề:\n- Ý a) : Đúng (Wi-Fi là viết tắt của Wireless Fidelity, tên gọi công nghệ mạng không dây.)\n- Ý b) : Sai (Hầu hết máy tính để bàn không có sẵn bộ thu Wi-Fi mà phải gắn thêm card mạng không dây hoặc USB Wi-Fi, khác với laptop và điện thoại.)\n- Ý c) : Sai (Máy trong LAN ra Internet qua Switch/Router/Access Point rồi qua Modem/Router tới nhà cung cấp dịch vụ, không cắm cáp thẳng từ máy tính với mạng Internet.) [Rà chuyên gia 12/12/2026, thầy duyệt: khóa ý c gốc Đúng đã đổi thành Sai, nội dung câu giữ nguyên văn.]\n- Ý d) : Đúng (Trạm thu phát Wi-Fi có bảo mật thì thiết bị muốn kết nối phải nhập đúng mật khẩu của trạm đó.)",
     "sourceDocId": "1Yo6Xv10GDg34dMR4tNP13L_nTCn0Je9Q",
     "sourceDocTitle": "Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive)"
   },
@@ -28840,7 +28840,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       {
         "id": "a",
         "content": "Thiết bị bắt buộc dùng để kết nối các thiết bị với mạng Internet là modem.",
-        "correctAnswer": true
+        "correctAnswer": false
       },
       {
         "id": "b",
@@ -28863,7 +28863,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Đánh giá từng mệnh đề độc lập: xét tính chính xác về mặt kĩ thuật và chuẩn SGK Tin học 12.",
       "level3_steps": "Kiểm tra từng ý a, b, c, d: đối chiếu vai trò của switch/router/access point, cơ chế truyền tin TCP/IP và hệ thống DNS."
     },
-    "explanation": "Kết luận: a) Đúng; b) Đúng; c) Đúng; d) Sai. Bóc tách từ Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive) theo phần gạch chân.\nĐáp án chi tiết từng mệnh đề:\n- Ý a) : Đúng (Modem là thiết bị bắt buộc để chuyển đổi tín hiệu và nối mạng nội bộ ra Internet.)\n- Ý b) : Đúng (Hệ thống cho điện thoại, laptop của giáo viên và học sinh truy cập Internet không dây tức là có thiết bị chia sẻ mạng Wi-Fi (Access Point).)\n- Ý c) : Đúng (Các máy tính trong phòng thực hành nối với nhau qua bộ chuyển mạch (Switch).)\n- Ý d) : Sai (Máy tính phòng thực hành không gửi bài ra bên ngoài được (không có đường ra Internet) nên không thể dùng để tổ chức thi Olympic qua Internet.)",
+    "explanation": "Kết luận: a) Sai; b) Đúng; c) Đúng; d) Sai. Bóc tách từ Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive) theo phần gạch chân.\nĐáp án chi tiết từng mệnh đề:\n- Ý a) : Sai (Modem không phải thiết bị bắt buộc duy nhất; còn ONT cáp quang, Router tích hợp Modem/4G–5G nối mạng nội bộ với nhà cung cấp dịch vụ.) [Rà chuyên gia 12/12/2026, thầy duyệt: khóa ý a gốc Đúng đã đổi thành Sai do chữ \"bắt buộc\", nội dung câu giữ nguyên văn.]\n- Ý b) : Đúng (Hệ thống cho điện thoại, laptop của giáo viên và học sinh truy cập Internet không dây tức là có thiết bị chia sẻ mạng Wi-Fi (Access Point).)\n- Ý c) : Đúng (Các máy tính trong phòng thực hành nối với nhau qua bộ chuyển mạch (Switch).)\n- Ý d) : Sai (Máy tính phòng thực hành không gửi bài ra bên ngoài được (không có đường ra Internet) nên không thể dùng để tổ chức thi Olympic qua Internet.)",
     "sourceDocId": "1Yo6Xv10GDg34dMR4tNP13L_nTCn0Je9Q",
     "sourceDocTitle": "Chuyên đề 12B. Bài 4- Giao Thức Mạng.docx (Google Drive)"
   },
@@ -34803,7 +34803,7 @@ export const INITIAL_QUESTIONS: Question[] = [
     "options": [
       {
         "id": "A",
-        "content": "Liên lạc với nhau – dữ liệu – thông tin – thiết bị"
+        "content": "Liên lạc với nhau – thiết bị – thông tin – dữ liệu"
       },
       {
         "id": "B",
@@ -34824,7 +34824,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Đối chiếu từng lựa chọn với vai trò thật của thiết bị: Switch chuyển theo MAC, Router định tuyến theo IP, Modem điều chế/giải điều chế tín hiệu.",
       "level3_steps": "Loại trừ phương án sai về phạm vi mạng, tầng OSI hoặc chức năng thiết bị, rồi chọn phương án khớp nhất với giả thiết đề bài."
     },
-    "explanation": "Đáp án đúng: D. Câu hỏi bóc tách từ tài liệu \"CD3-Một số thiết bị Mạng thông dụng.docx (Google Drive)\", đáp án lấy theo phần gạch chân trong đề.",
+    "explanation": "Đáp án đúng: D. Câu hỏi bóc tách từ tài liệu \"CD3-Một số thiết bị Mạng thông dụng.docx (Google Drive)\", đáp án lấy theo phần gạch chân trong đề. [Rà chuyên gia 12/12/2026, thầy duyệt sửa: phương án A gốc \"Liên lạc với nhau – dữ liệu – thông tin – thiết bị\" cũng đúng nghĩa như D nên đã đổi thành phương án sai rõ; lệch nguyên văn 1 phương án, khóa D giữ nguyên.]",
     "sourceDocId": "194sTkPkdn29NAle3x3ScPFIcT4JZf2mk",
     "sourceDocTitle": "CD3-Một số thiết bị Mạng thông dụng.docx (Google Drive)"
   },
