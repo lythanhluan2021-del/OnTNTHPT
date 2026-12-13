@@ -113931,11 +113931,11 @@ export const INITIAL_QUESTIONS: Question[] = [
     "topicName": "Bài 4: Giao thức mạng",
     "chapterName": "Chủ đề 2: Mạng máy tính và Internet (Tuần 8 – 10)",
     "difficulty": "VanDung",
-    "content": "Thí sinh tra cứu kết quả trên Cổng thông tin điện tử tại địa chỉ https:// ts2024.abc.edu.vn, sau khi nhấn chuột vào dòng chữ https://ts2024.abc.edu.vn sau ngày 9/5/2024, người dùng sẽ được chuyển đến trang https://ts2024.abc.edu.vn. Phương án nào sau đây thực hiện đúng yêu cầu này?",
+    "content": "Thí sinh tra cứu kết quả trên Cổng thông tin điện tử tại địa chỉ https://ts2024.abc.edu.vn, sau khi nhấn chuột vào dòng chữ https://ts2024.abc.edu.vn sau ngày 9/5/2024, người dùng sẽ được chuyển đến trang https://ts2024.abc.edu.vn. Phương án nào sau đây thực hiện đúng yêu cầu này?",
     "options": [
       {
         "id": "A",
-        "content": "<p> Thí sinh tra cứu kết quả trên Cổng thông tin điện tử tại địa chỉ <a href= \"http://ts2024.abc.edu.vn\">http://ts2024.abc.edu.vn</a> sau ngày 9/5/2024.</p>"
+        "content": "<p> Thí sinh tra cứu kết quả trên Cổng thông tin điện tử tại địa chỉ <a href=\"https://ts2024.abc.edu.vn\">https://ts2024.abc.edu.vn</a> sau ngày 9/5/2024.</p>"
       },
       {
         "id": "B",
@@ -113956,7 +113956,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Xác định giao thức hoặc khái niệm được hỏi rồi nhớ tầng, cổng hoặc chức năng tương ứng của nó.",
       "level3_steps": "Nhớ lại các giao thức quen thuộc (TCP, UDP, HTTP, DNS, FTP) và vai trò của địa chỉ IP trong việc định danh thiết bị."
     },
-    "explanation": "Đáp án theo bảng ĐÁP ÁN cuối file gốc (orig-de6.docx (bảng ĐÁP ÁN cuối file)). Đáp án đúng là A: <p> Thí sinh tra cứu kết quả trên Cổng thông tin điện tử tại địa chỉ <a href= \"http://ts2024.abc.edu.vn\">http://ts2024.abc.edu.vn</a> sau ngày 9/5/2024.</p>.",
+    "explanation": "Đáp án theo bảng ĐÁP ÁN cuối file gốc (orig-de6.docx (bảng ĐÁP ÁN cuối file)). Đáp án đúng là A: liên kết href tới https://ts2024.abc.edu.vn và chữ hiển thị là địa chỉ https đó. [Rà chuyên gia 13/12/2026 đợt 6: sửa phương án A http→https và khoảng trắng thừa trong đề, lệch nguyên văn; khóa A giữ nguyên.]",
     "sourceDocTitle": "TKN Đề 6 —  — Phần I Câu 15"
   },
   {
@@ -117665,7 +117665,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       },
       {
         "id": "B",
-        "content": "SMTP là giao thức truyền tải thư điện tử qua mạng, được sử dụng trong việc gửi và nhận E-mail."
+        "content": "SMTP là giao thức được sử dụng trong việc gửi E-mail."
       },
       {
         "id": "C",
@@ -117682,7 +117682,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Xác định giao thức hoặc khái niệm được hỏi rồi nhớ tầng, cổng hoặc chức năng tương ứng của nó.",
       "level3_steps": "Nhớ lại các giao thức quen thuộc (TCP, UDP, HTTP, DNS, FTP) và vai trò của địa chỉ IP trong việc định danh thiết bị."
     },
-    "explanation": "Đáp án theo bảng ĐÁP ÁN cuối file gốc (orig-de11.docx (bảng ĐÁP ÁN cuối file)). Đáp án đúng là D: IP là giao thức phụ trách việc cấp phát các địa chỉ IP cho các cá nhân và tổ chức..",
+    "explanation": "Đáp án theo bảng ĐÁP ÁN cuối file gốc (orig-de11.docx (bảng ĐÁP ÁN cuối file)). Đáp án đúng là D: IP không phụ trách cấp phát địa chỉ IP cho cá nhân/tổ chức. [Rà chuyên gia 13/12/2026 đợt 6: sửa phương án B SMTP chỉ gửi thư, lệch nguyên văn; khóa D giữ nguyên.]",
     "sourceDocTitle": "TKN Đề 11 —  — Phần I Câu 5"
   },
   {
@@ -118602,11 +118602,11 @@ export const INITIAL_QUESTIONS: Question[] = [
       },
       {
         "id": "C",
-        "content": "Router là một thiết bị mạng thuộc lớp 2 của mô hình OSI (Network Layer)."
+        "content": "Router là một thiết bị mạng thuộc lớp 3 của mô hình OSI (Network Layer)."
       },
       {
         "id": "D",
-        "content": "Modem có chức năng chuyển hoá các gói dữ liệu từ nhà cung cấp dịch vụ mạng (ISP) thành các kết nối Internet cho các router hoặc các thiết bị liên kết mạng khác qua địa chỉ IP."
+        "content": "Modem điều chế/giải điều chế tín hiệu để kết nối mạng nội bộ với nhà cung cấp dịch vụ Internet (ISP)."
       }
     ],
     "correctAnswer": "B",
@@ -118615,7 +118615,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Xác định thiết bị hoặc công nghệ được hỏi (router, switch, modem, cáp, Wi-Fi) và nhớ chức năng đặc trưng của nó.",
       "level3_steps": "Nhớ lại bảng phân biệt các thiết bị mạng: thiết bị nào kết nối, thiết bị nào chuyển mạch, thiết bị nào phát sóng không dây."
     },
-    "explanation": "Đáp án theo dấu * trong bản TKN đã thêm sao (file star-de94.docx). Đáp án đúng là B: Hiện nay có hai loại Hub phổ biến là Active Hub và Smart Hub..",
+    "explanation": "Đáp án theo dấu * trong bản TKN đã thêm sao (file star-de94.docx). Đáp án đúng là B: phát biểu về hai loại Hub phổ biến Active Hub và Smart Hub là sai. [Rà chuyên gia 13/12/2026 đợt 6: sửa C Router lớp 3 và viết lại D đúng chức năng Modem, lệch nguyên văn; khóa B giữ nguyên.]",
     "sourceDocTitle": "TKN Đề 94 —  — Phần I Câu 8"
   },
   {
@@ -125669,7 +125669,7 @@ export const INITIAL_QUESTIONS: Question[] = [
     "topicName": "Bài 3: Một số thiết bị Mạng thông dụng",
     "chapterName": "Chủ đề 2: Mạng máy tính và Internet (Tuần 8 – 10)",
     "difficulty": "ThongHieu",
-    "content": "Trong mạng cục bộ (LAN), khi không có kết nối Internet, thiết bị sử dụng địa chỉ nào để truyền dữ liệu trực tiếp với nhau?",
+    "content": "Trong mạng cục bộ (LAN), khi không có kết nối Internet, thiết bị sử dụng địa chỉ vật lí nào ở tầng liên kết dữ liệu để truyền dữ liệu trực tiếp với nhau?",
     "options": [
       {
         "id": "A",
@@ -125694,7 +125694,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Xác định thiết bị hoặc công nghệ được hỏi (router, switch, modem, cáp, Wi-Fi) và nhớ chức năng đặc trưng của nó.",
       "level3_steps": "Nhớ lại bảng phân biệt các thiết bị mạng: thiết bị nào kết nối, thiết bị nào chuyển mạch, thiết bị nào phát sóng không dây."
     },
-    "explanation": "Đáp án theo dấu * trong bản TKN đã thêm sao (file star-de48.docx). Đáp án đúng là B: Địa chỉ MAC..",
+    "explanation": "Đáp án theo dấu * trong bản TKN đã thêm sao (file star-de48.docx). Đáp án đúng là B: Địa chỉ MAC. [Rà chuyên gia 13/12/2026 đợt 6: bổ sung ngữ cảnh địa chỉ vật lí/tầng liên kết dữ liệu vào đề, lệch nguyên văn; khóa B giữ nguyên.]",
     "sourceDocTitle": "TKN Đề 48 —  — Phần I Câu 5"
   },
   {
@@ -127912,7 +127912,7 @@ export const INITIAL_QUESTIONS: Question[] = [
     "options": [
       {
         "id": "A",
-        "content": "Hub/Switch, cáp mạng."
+        "content": "Access point, cáp mạng."
       },
       {
         "id": "B",
@@ -127927,13 +127927,13 @@ export const INITIAL_QUESTIONS: Question[] = [
         "content": "Switch, cáp mạng."
       }
     ],
-    "correctAnswer": "A",
+    "correctAnswer": "D",
     "hints": {
       "level1_concept": "Mạng máy tính kết nối các thiết bị để chia sẻ tài nguyên; mỗi thiết bị mạng có vai trò riêng (kết nối, chuyển tiếp, phát sóng).",
       "level2_formula": "Xác định thiết bị hoặc công nghệ được hỏi (router, switch, modem, cáp, Wi-Fi) và nhớ chức năng đặc trưng của nó.",
       "level3_steps": "Nhớ lại bảng phân biệt các thiết bị mạng: thiết bị nào kết nối, thiết bị nào chuyển mạch, thiết bị nào phát sóng không dây."
     },
-    "explanation": "Đáp án theo dấu * trong bản TKN đã thêm sao (file star-de78.docx). Đáp án đúng là A: Hub/Switch, cáp mạng..",
+    "explanation": "Đáp án đúng là D: Switch, cáp mạng. [Rà chuyên gia 13/12/2026 đợt 6: khóa gốc A Hub/Switch cũng đúng nên đổi khóa D và sửa A thành Access point, cáp mạng; lệch nguyên văn/khóa gốc.]",
     "sourceDocTitle": "TKN Đề 78 —  — Phần I Câu 20"
   },
   {
@@ -130491,7 +130491,7 @@ export const INITIAL_QUESTIONS: Question[] = [
     "topicName": "Bài 3: Một số thiết bị Mạng thông dụng",
     "chapterName": "Chủ đề 2: Mạng máy tính và Internet (Tuần 8 – 10)",
     "difficulty": "NhanBiet",
-    "content": "Cách làm nào sau đây là đúng khi muốn chia sẻ một thư mục cho người dùng khác trong cùng mạng để chỉnh sửa và xóa dữ liệu?",
+    "content": "Cách làm nào sau đây chọn mức phân quyền tối thiểu khi muốn chia sẻ một thư mục cho người dùng khác trong cùng mạng để chỉnh sửa và xóa dữ liệu?",
     "options": [
       {
         "id": "A",
@@ -130516,7 +130516,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Xác định thiết bị hoặc công nghệ được hỏi (router, switch, modem, cáp, Wi-Fi) và nhớ chức năng đặc trưng của nó.",
       "level3_steps": "Nhớ lại bảng phân biệt các thiết bị mạng: thiết bị nào kết nối, thiết bị nào chuyển mạch, thiết bị nào phát sóng không dây."
     },
-    "explanation": "Đáp án theo dấu * trong bản TKN đã thêm sao (file star-de51.docx). Đáp án đúng là A: Nháy phải chuột thư mục cần chia sẻ/Properties/Advanced Sharing, chọn nhóm hoặc tên người dùng cần chia sẻ, chọn mức phân quyền Change..",
+    "explanation": "Đáp án theo dấu * trong bản TKN đã thêm sao (file star-de51.docx). Đáp án đúng là A: mức phân quyền tối thiểu cho phép chỉnh sửa và xóa là Change. [Rà chuyên gia 13/12/2026 đợt 6: bổ sung mức phân quyền tối thiểu vào đề, lệch nguyên văn; khóa A giữ nguyên.]",
     "sourceDocTitle": "TKN Đề 51 —  — Phần I Câu 8"
   },
   {
@@ -134747,23 +134747,23 @@ export const INITIAL_QUESTIONS: Question[] = [
     "topicName": "Bài 4: Giao thức mạng",
     "chapterName": "Chủ đề 2: Mạng máy tính và Internet (Tuần 8 – 10)",
     "difficulty": "ThongHieu",
-    "content": "Những quy định nào dưới đây có vai trò là giao thức mạng trên Internet? A. Các cá nhân, tổ chức phải đăng kí sử dụng dịch vụ truyền dữ liệu trên Internet. B. Quy định người dùng phải trả phí sử dụng dịch vụ trao đổi dữ liệu theo gói dung lượng. C. Quy định nhận dữ liệu một cách chính xác và hiệu quả. D. Các nhà cung cấp dịch vụ Internet phải đảm bảo về dung lượng cho các thuê bao sử dụng. Câu 7 (12-2, H, AC7). Địa chỉ IP 11000000 10101000 00001101 10110011 là địa chỉ dưới dạng thập phân tương ứng nào dưới đây?",
+    "content": "Những quy định nào dưới đây có vai trò là giao thức mạng trên Internet?",
     "options": [
       {
         "id": "A",
-        "content": "192.168.13.177"
+        "content": "Các cá nhân, tổ chức phải đăng kí sử dụng dịch vụ truyền dữ liệu trên Internet."
       },
       {
         "id": "B",
-        "content": "192.168.13.178"
+        "content": "Quy định người dùng phải trả phí sử dụng dịch vụ trao đổi dữ liệu theo gói dung lượng."
       },
       {
         "id": "C",
-        "content": "192.168.13.179"
+        "content": "Quy định nhận dữ liệu một cách chính xác và hiệu quả."
       },
       {
         "id": "D",
-        "content": "192.168.13.180"
+        "content": "Các nhà cung cấp dịch vụ Internet phải đảm bảo về dung lượng cho các thuê bao sử dụng."
       }
     ],
     "correctAnswer": "C",
@@ -134772,7 +134772,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Xác định giao thức hoặc khái niệm được hỏi rồi nhớ tầng, cổng hoặc chức năng tương ứng của nó.",
       "level3_steps": "Nhớ lại các giao thức quen thuộc (TCP, UDP, HTTP, DNS, FTP) và vai trò của địa chỉ IP trong việc định danh thiết bị."
     },
-    "explanation": "Đáp án theo dấu * trong bản TKN đã thêm sao (file star-de55.docx). Đáp án đúng là C: 192.168.13.179.",
+    "explanation": "Đáp án đúng là C: Quy định nhận dữ liệu một cách chính xác và hiệu quả. [Rà chuyên gia 13/12/2026 đợt 6: tách câu gộp; câu đổi IP nhị phân đã có riêng ở Q-TIN-TS25-TKN-D55-MC-07 khóa C.]",
     "sourceDocTitle": "TKN Đề 55 —  — Phần I Câu 6"
   },
   {
@@ -134783,23 +134783,23 @@ export const INITIAL_QUESTIONS: Question[] = [
     "topicName": "Bài 3: Một số thiết bị Mạng thông dụng",
     "chapterName": "Chủ đề 2: Mạng máy tính và Internet (Tuần 8 – 10)",
     "difficulty": "VanDung",
-    "content": "Một phòng thức hành tin học có 30 máy tính và cần kết nối các máy tính này thành mạng LAN. Vậy, cần phải chọn thiết bị và số lượng nào dưới đây?",
+    "content": "Một phòng thực hành tin học có 30 máy tính và cần kết nối các máy tính này thành mạng LAN. Vậy, cần phải chọn thiết bị và số lượng nào dưới đây?",
     "options": [
       {
         "id": "A",
-        "content": "01 bộ Hub 32 cổng và 30 giắc cắm, số lượng dây cáp đủ dải."
+        "content": "01 bộ Switch 24 cổng và 30 giắc cắm, số lượng dây cáp đủ dài."
       },
       {
         "id": "B",
-        "content": "02 Hub 16 cổng, 62 giắc cắm, số lượng dây cáp đủ dài."
+        "content": "02 Switch 16 cổng, 62 giắc cắm, số lượng dây cáp đủ dài."
       },
       {
         "id": "C",
-        "content": "01 Hub 12 cổng và 01 Hub 18 cổng, 30 giắc cắm, số lượng dây cáp đủ dài."
+        "content": "01 Switch 12 cổng và 01 Switch 18 cổng, 30 giắc cắm, số lượng dây cáp đủ dài."
       },
       {
         "id": "D",
-        "content": "01 Hub 24 cổng, 60 giắc cắm, số lượng dây cáp đủ dài."
+        "content": "01 Switch 16 cổng, 60 giắc cắm, số lượng dây cáp đủ dài."
       }
     ],
     "correctAnswer": "B",
@@ -134808,7 +134808,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Xác định thiết bị hoặc công nghệ được hỏi (router, switch, modem, cáp, Wi-Fi) và nhớ chức năng đặc trưng của nó.",
       "level3_steps": "Nhớ lại bảng phân biệt các thiết bị mạng: thiết bị nào kết nối, thiết bị nào chuyển mạch, thiết bị nào phát sóng không dây."
     },
-    "explanation": "Đáp án theo dấu * trong bản TKN đã thêm sao (file star-de55.docx). Đáp án đúng là B: 02 Hub 16 cổng, 62 giắc cắm, số lượng dây cáp đủ dài..",
+    "explanation": "Đáp án theo dấu * trong bản TKN đã thêm sao (file star-de55.docx). Đáp án đúng là B: 02 Switch 16 cổng nối với nhau còn đủ cổng cho 30 máy. [Rà chuyên gia 13/12/2026 đợt 6: đổi Hub→Switch và sửa phương án nhiễu số cổng không đủ, lệch nguyên văn; khóa B giữ nguyên.]",
     "sourceDocTitle": "TKN Đề 55 —  — Phần I Câu 8"
   },
   {
