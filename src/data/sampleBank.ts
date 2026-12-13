@@ -134366,7 +134366,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       {
         "id": "c",
         "content": "Hùng có thể thiết lập ưu tiên băng thông cho thiết bị học tập trong router bằng cách cấu hình QoS (Quality of Service).",
-        "correctAnswer": false
+        "correctAnswer": true
       },
       {
         "id": "d",
@@ -134379,7 +134379,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Xác định thiết bị hoặc công nghệ được hỏi (router, switch, modem, cáp, Wi-Fi) và nhớ chức năng đặc trưng của nó.",
       "level3_steps": "Nhớ lại bảng phân biệt các thiết bị mạng: thiết bị nào kết nối, thiết bị nào chuyển mạch, thiết bị nào phát sóng không dây."
     },
-    "explanation": "Đáp án theo dấu * trong bản TKN đã thêm sao (file star-de54.docx). Các ý: a) Sai, b) Đúng, c) Sai, d) Đúng.",
+    "explanation": "Đáp án theo dấu * trong bản TKN đã thêm sao (file star-de54.docx). Các ý: a) Sai, b) Đúng, c) Đúng, d) Đúng. Ghi chú rà chuyên gia 13/12/2026: sửa ý c từ Sai thành Đúng theo khóa gốc; cấu hình QoS trên router để ưu tiên băng thông cho thiết bị học tập là đúng.",
     "sourceDocTitle": "TKN Đề 54 —  — Phần II Câu 1"
   },
   {
@@ -142071,7 +142071,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       {
         "id": "b",
         "content": "Các máy tính trong phòng thực hành tin học được kết nối với nhau bằng cáp xoắn đôi vì cáp xoắn đôi có giá thành rẻ, dễ lắp đặt và khả năng chống nhiễu tốt hơn cáp đồng trục.",
-        "correctAnswer": true
+        "correctAnswer": false
       },
       {
         "id": "c",
@@ -142089,7 +142089,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Xác định thiết bị hoặc công nghệ được hỏi (router, switch, modem, cáp, Wi-Fi) và nhớ chức năng đặc trưng của nó.",
       "level3_steps": "Nhớ lại bảng phân biệt các thiết bị mạng: thiết bị nào kết nối, thiết bị nào chuyển mạch, thiết bị nào phát sóng không dây."
     },
-    "explanation": "Đáp án theo dấu * trong bản TKN đã thêm sao (file star-de63.docx). Các ý: a) Đúng, b) Đúng, c) Sai, d) Đúng.",
+    "explanation": "Các ý: a) Đúng, b) Sai, c) Sai, d) Đúng. Ghi chú rà chuyên gia 13/12/2026: sửa ý b từ Đúng (khóa gốc) thành Sai; cáp xoắn đôi rẻ, dễ lắp đặt nhưng khả năng chống nhiễu không tốt hơn cáp đồng trục (đồng trục có lớp lưới kim loại chống nhiễu), nên toàn mệnh đề sai.",
     "sourceDocTitle": "TKN Đề 63 —  — Phần II Câu 1"
   },
   {
@@ -142973,7 +142973,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       {
         "id": "c",
         "content": "Một router có thể kết nối các mạng khác nhau và truyền dữ liệu giữa các mạng đó bằng cách sử dụng giao thức IP.",
-        "correctAnswer": false
+        "correctAnswer": true
       },
       {
         "id": "d",
@@ -142986,7 +142986,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Xác định giao thức hoặc khái niệm được hỏi rồi nhớ tầng, cổng hoặc chức năng tương ứng của nó.",
       "level3_steps": "Nhớ lại các giao thức quen thuộc (TCP, UDP, HTTP, DNS, FTP) và vai trò của địa chỉ IP trong việc định danh thiết bị."
     },
-    "explanation": "Đáp án theo dấu * trong bản TKN đã thêm sao (file star-de64.docx). Các ý: a) Đúng, b) Đúng, c) Sai, d) Sai.",
+    "explanation": "Đáp án theo dấu * trong bản TKN đã thêm sao (file star-de64.docx). Các ý: a) Đúng, b) Đúng, c) Đúng, d) Sai. Ghi chú rà chuyên gia 13/12/2026: sửa ý c từ Sai thành Đúng theo khóa gốc; router kết nối các mạng khác nhau và truyền dữ liệu giữa các mạng bằng giao thức IP là đúng.",
     "sourceDocTitle": "TKN Đề 64 —  — Phần II Câu 1"
   },
   {
@@ -144919,7 +144919,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       {
         "id": "b",
         "content": "Cấu trúc của một địa chỉ IPv4 gồm địa chỉ mạng và địa chỉ máy.",
-        "correctAnswer": false
+        "correctAnswer": true
       },
       {
         "id": "c",
@@ -144937,7 +144937,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Xác định giao thức hoặc khái niệm được hỏi rồi nhớ tầng, cổng hoặc chức năng tương ứng của nó.",
       "level3_steps": "Nhớ lại các giao thức quen thuộc (TCP, UDP, HTTP, DNS, FTP) và vai trò của địa chỉ IP trong việc định danh thiết bị."
     },
-    "explanation": "Đáp án theo dấu * trong bản TKN đã thêm sao (file star-de68.docx). Các ý: a) Đúng, b) Sai, c) Sai, d) Đúng.",
+    "explanation": "Các ý: a) Đúng, b) Đúng, c) Sai, d) Đúng. Ghi chú rà chuyên gia 13/12/2026: sửa ý b từ Sai (khóa gốc) thành Đúng theo SGK Bài 4; địa chỉ IPv4 gồm phần địa chỉ mạng và phần địa chỉ máy, ranh giới do mặt nạ mạng xác định.",
     "sourceDocTitle": "TKN Đề 68 —  — Phần II Câu 1"
   },
   {
@@ -150601,7 +150601,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       {
         "id": "a",
         "content": "Router có khả năng xác định đường đi tốt nhất để gửi tin nhắn từ máy gửi đến máy đích.",
-        "correctAnswer": false
+        "correctAnswer": true
       },
       {
         "id": "b",
@@ -150624,7 +150624,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Xác định thiết bị hoặc công nghệ được hỏi (router, switch, modem, cáp, Wi-Fi) và nhớ chức năng đặc trưng của nó.",
       "level3_steps": "Nhớ lại bảng phân biệt các thiết bị mạng: thiết bị nào kết nối, thiết bị nào chuyển mạch, thiết bị nào phát sóng không dây."
     },
-    "explanation": "Đáp án theo dấu * trong bản TKN đã thêm sao (file star-de74.docx). Các ý: a) Sai, b) Đúng, c) Đúng, d) Sai.",
+    "explanation": "Các ý: a) Đúng, b) Đúng, c) Đúng, d) Sai. Ghi chú rà chuyên gia 13/12/2026: sửa ý a từ Sai (khóa gốc) thành Đúng; Router có khả năng xác định đường đi tốt nhất theo bảng định tuyến để gửi gói tin từ máy gửi đến máy đích (SGK Bài 3/4).",
     "sourceDocTitle": "TKN Đề 74 —  — Phần II Câu 2"
   },
   {
@@ -156814,6 +156814,12 @@ export const INITIAL_QUESTIONS: Question[] = [
     "chapterName": "Chủ đề 2: Mạng máy tính và Internet (Tuần 8 – 10)",
     "difficulty": "ThongHieu",
     "content": "Để tiết kiệm chi phí trong thiết kế mạng LAN. Hãy cho biết các thiết bị kết nối cần sử dụng ở vị trí 1,2,3 trong sơ đồ mạng sau:",
+    "images": [
+      {
+        "src": "/images/bai3/tkn-d88-mc08-so-do-lan.png",
+        "alt": "Sơ đồ mạng LAN: thiết bị (2) ở trung tâm nối với thiết bị (1), thiết bị (3) và một máy tính; (1) nối 4 máy tính, (3) nối 4 máy tính"
+      }
+    ],
     "options": [
       {
         "id": "A",
@@ -156838,7 +156844,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Xác định thiết bị hoặc công nghệ được hỏi (router, switch, modem, cáp, Wi-Fi) và nhớ chức năng đặc trưng của nó.",
       "level3_steps": "Nhớ lại bảng phân biệt các thiết bị mạng: thiết bị nào kết nối, thiết bị nào chuyển mạch, thiết bị nào phát sóng không dây."
     },
-    "explanation": "Đáp án theo dấu * trong bản TKN đã thêm sao (file star-de88.docx). Đáp án đúng là D: (1) Hub, (2) Switch, (3) Hub..",
+    "explanation": "Đáp án theo dấu * trong bản TKN đã thêm sao (file star-de88.docx). Đáp án đúng là D: (1) Hub, (2) Switch, (3) Hub. Ghi chú rà chuyên gia 13/12/2026: bổ sung sơ đồ mạng trích nguyên văn từ đề gốc star-de88.docx (trước đây thiếu hình); vị trí (2) trung tâm dùng Switch, hai nhánh (1) và (3) dùng Hub để tiết kiệm chi phí.",
     "sourceDocTitle": "TKN Đề 88 —  — Phần I Câu 8"
   },
   {
@@ -158865,13 +158871,13 @@ export const INITIAL_QUESTIONS: Question[] = [
         "content": "Chuyển tiếp dữ liệu giữa các thiết bị trong mạng LAN."
       }
     ],
-    "correctAnswer": "D",
+    "correctAnswer": "C",
     "hints": {
       "level1_concept": "Mạng máy tính kết nối các thiết bị để chia sẻ tài nguyên; mỗi thiết bị mạng có vai trò riêng (kết nối, chuyển tiếp, phát sóng).",
       "level2_formula": "Xác định thiết bị hoặc công nghệ được hỏi (router, switch, modem, cáp, Wi-Fi) và nhớ chức năng đặc trưng của nó.",
       "level3_steps": "Nhớ lại bảng phân biệt các thiết bị mạng: thiết bị nào kết nối, thiết bị nào chuyển mạch, thiết bị nào phát sóng không dây."
     },
-    "explanation": "Đáp án theo dấu * trong bản TKN đã thêm sao (file star-de91.docx). Đáp án đúng là D: Chuyển tiếp dữ liệu giữa các thiết bị trong mạng LAN..",
+    "explanation": "Đáp án đúng là C: Tính toán đường đi tối ưu cho các gói tin giữa các mạng. Ghi chú rà chuyên gia 13/12/2026: khóa gốc D sai vì chuyển tiếp dữ liệu giữa các thiết bị trong mạng LAN là chức năng của Switch; chức năng chính của Router là định tuyến gói tin giữa các mạng (SGK Bài 3).",
     "sourceDocTitle": "TKN Đề 91 —  — Phần I Câu 10"
   },
   {
@@ -160878,7 +160884,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       {
         "id": "a",
         "content": "Việc chia sẻ 2 thư mục Dethi và Nopbai sẽ thực hiện được với điều kiện các máy tính trong phòng thực hành phải có kết nối mạng (LAN) với nhau.",
-        "correctAnswer": false
+        "correctAnswer": true
       },
       {
         "id": "b",
@@ -160888,7 +160894,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       {
         "id": "c",
         "content": "Thao tác để thực hiện bước 2 theo thứ tự là: Nháy chuột phải vào thư mục Dethi → Chọn Properties → Chọn thẻ Sharing → Chọn nút Advance Sharing… → Chọn Permissions → Chọn tên người dùng cần chia sẻ là Everyone → Tíc vào ô Read ở cột Allow → Nháy OK → Nháy Apply → Nháy OK → Nháy Close.",
-        "correctAnswer": false
+        "correctAnswer": true
       },
       {
         "id": "d",
@@ -160901,7 +160907,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Xác định thiết bị hoặc công nghệ được hỏi (router, switch, modem, cáp, Wi-Fi) và nhớ chức năng đặc trưng của nó.",
       "level3_steps": "Nhớ lại bảng phân biệt các thiết bị mạng: thiết bị nào kết nối, thiết bị nào chuyển mạch, thiết bị nào phát sóng không dây."
     },
-    "explanation": "Đáp án theo dấu * trong bản TKN đã thêm sao (file star-de93.docx). Các ý: a) Sai, b) Sai, c) Sai, d) Sai.",
+    "explanation": "Đáp án theo dấu * trong bản TKN đã thêm sao (file star-de93.docx). Các ý: a) Đúng, b) Sai, c) Đúng, d) Sai. Ghi chú rà chuyên gia 13/12/2026: sửa ý a và c từ Sai thành Đúng theo khóa gốc; chia sẻ thư mục trong phòng máy cần các máy kết nối mạng LAN, thao tác chia sẻ Dethi quyền Read đúng trình tự. Ý d Sai vì quyền Change cho phép xóa/sửa, không đáp ứng yêu cầu nộp được nhưng không xóa.",
     "sourceDocTitle": "TKN Đề 93 —  — Phần II Câu 2"
   },
   {
