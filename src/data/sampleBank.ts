@@ -33249,7 +33249,7 @@ export const INITIAL_QUESTIONS: Question[] = [
     "options": [
       {
         "id": "A",
-        "content": "Sóng điện từ."
+        "content": "Sóng âm."
       },
       {
         "id": "B",
@@ -33270,7 +33270,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Đối chiếu từng lựa chọn với vai trò thật của thiết bị: Switch chuyển theo MAC, Router định tuyến theo IP, Modem điều chế/giải điều chế tín hiệu.",
       "level3_steps": "Loại trừ phương án sai về phạm vi mạng, tầng OSI hoặc chức năng thiết bị, rồi chọn phương án khớp nhất với giả thiết đề bài."
     },
-    "explanation": "Đáp án đúng: B. Câu hỏi bóc tách từ tài liệu \"CD3-Một số thiết bị Mạng thông dụng.docx (Google Drive)\", đáp án lấy theo phần gạch chân trong đề.",
+    "explanation": "Đáp án đúng: B. Câu hỏi bóc tách từ tài liệu \"CD3-Một số thiết bị Mạng thông dụng.docx (Google Drive)\", đáp án lấy theo phần gạch chân trong đề. (Rà chuyên gia 13/12/2026, thầy duyệt: phương án A gốc \"Sóng điện từ\" cũng đúng vì sóng vô tuyến điện là một dạng sóng điện từ, nên đổi A thành \"Sóng âm\"; giữ khóa B.)",
     "sourceDocId": "194sTkPkdn29NAle3x3ScPFIcT4JZf2mk",
     "sourceDocTitle": "CD3-Một số thiết bị Mạng thông dụng.docx (Google Drive)"
   },
@@ -34223,7 +34223,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       },
       {
         "id": "D",
-        "content": "Không hạn chế số lượng thiết bị kết nối."
+        "content": "Dễ mở rộng phạm vi phủ sóng."
       }
     ],
     "correctAnswer": "B",
@@ -34232,7 +34232,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Đối chiếu từng lựa chọn với vai trò thật của thiết bị: Switch chuyển theo MAC, Router định tuyến theo IP, Modem điều chế/giải điều chế tín hiệu.",
       "level3_steps": "Loại trừ phương án sai về phạm vi mạng, tầng OSI hoặc chức năng thiết bị, rồi chọn phương án khớp nhất với giả thiết đề bài."
     },
-    "explanation": "Đáp án đúng: B. Câu hỏi bóc tách từ tài liệu \"CD3-Một số thiết bị Mạng thông dụng.docx (Google Drive)\", đáp án lấy theo phần gạch chân trong đề.",
+    "explanation": "Đáp án đúng: B. Câu hỏi bóc tách từ tài liệu \"CD3-Một số thiết bị Mạng thông dụng.docx (Google Drive)\", đáp án lấy theo phần gạch chân trong đề. (Rà chuyên gia 13/12/2026, thầy duyệt: phương án D gốc \"Không hạn chế số lượng thiết bị kết nối\" cũng không phải ưu điểm, nên đổi D thành một ưu điểm thật; giữ khóa B.)",
     "sourceDocId": "194sTkPkdn29NAle3x3ScPFIcT4JZf2mk",
     "sourceDocTitle": "CD3-Một số thiết bị Mạng thông dụng.docx (Google Drive)"
   },
@@ -37611,7 +37611,7 @@ export const INITIAL_QUESTIONS: Question[] = [
     "chapterName": "Chủ đề 2: Mạng máy tính và Internet (Tuần 8 – 10)",
     "difficulty": "VanDung",
     "type": "multiple_choice",
-    "content": "Sử dụng loại cáp chuyển đổi nào sau đây để kết nối thiết bị thông minh vào mạng máy tính?",
+    "content": "Thiết bị thông minh chỉ có cổng USB-C. Sử dụng loại cáp chuyển đổi nào sau đây để kết nối thiết bị thông minh vào mạng máy tính?",
     "options": [
       {
         "id": "A",
@@ -37636,7 +37636,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Đối chiếu từng lựa chọn với vai trò thật của thiết bị: Switch chuyển theo MAC, Router định tuyến theo IP, Modem điều chế/giải điều chế tín hiệu.",
       "level3_steps": "Loại trừ phương án sai về phạm vi mạng, tầng OSI hoặc chức năng thiết bị, rồi chọn phương án khớp nhất với giả thiết đề bài."
     },
-    "explanation": "Đáp án đúng: A. Câu hỏi bóc tách từ tài liệu \"CD3-Một số thiết bị Mạng thông dụng.docx (Google Drive)\", đáp án lấy theo phần gạch chân trong đề.",
+    "explanation": "Đáp án đúng: A. Câu hỏi bóc tách từ tài liệu \"CD3-Một số thiết bị Mạng thông dụng.docx (Google Drive)\", đáp án lấy theo phần gạch chân trong đề. (Rà chuyên gia 13/12/2026, thầy duyệt: đề gốc chưa giới hạn cổng nên cáp USB-A sang LAN cũng đúng; bổ sung ngữ cảnh thiết bị chỉ có cổng USB-C, giữ khóa A.)",
     "sourceDocId": "194sTkPkdn29NAle3x3ScPFIcT4JZf2mk",
     "sourceDocTitle": "CD3-Một số thiết bị Mạng thông dụng.docx (Google Drive)"
   },
@@ -37796,7 +37796,7 @@ export const INITIAL_QUESTIONS: Question[] = [
     "chapterName": "Chủ đề 2: Mạng máy tính và Internet (Tuần 8 – 10)",
     "difficulty": "VanDung",
     "type": "multiple_choice",
-    "content": "Khi thực hiện kết nối mạng với thiết bị thông minh, được kết nối thông qua phương thức nào?",
+    "content": "Khi thực hiện kết nối không dây qua trạm thu phát Wi-Fi trong LAN với thiết bị thông minh, được kết nối thông qua phương thức nào?",
     "options": [
       {
         "id": "A",
@@ -37821,7 +37821,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Đối chiếu từng lựa chọn với vai trò thật của thiết bị: Switch chuyển theo MAC, Router định tuyến theo IP, Modem điều chế/giải điều chế tín hiệu.",
       "level3_steps": "Loại trừ phương án sai về phạm vi mạng, tầng OSI hoặc chức năng thiết bị, rồi chọn phương án khớp nhất với giả thiết đề bài."
     },
-    "explanation": "Đáp án đúng: A. Câu hỏi bóc tách từ tài liệu \"CD3-Một số thiết bị Mạng thông dụng.docx (Google Drive)\", đáp án lấy theo phần gạch chân trong đề.",
+    "explanation": "Đáp án đúng: A. Câu hỏi bóc tách từ tài liệu \"CD3-Một số thiết bị Mạng thông dụng.docx (Google Drive)\", đáp án lấy theo phần gạch chân trong đề. (Rà chuyên gia 13/12/2026, thầy duyệt: đề gốc chưa giới hạn không dây nên Ethernet cũng đúng; bổ sung ngữ cảnh kết nối không dây qua trạm thu phát Wi-Fi trong LAN, giữ khóa A.)",
     "sourceDocId": "194sTkPkdn29NAle3x3ScPFIcT4JZf2mk",
     "sourceDocTitle": "CD3-Một số thiết bị Mạng thông dụng.docx (Google Drive)"
   },
@@ -39157,7 +39157,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       {
         "id": "c",
         "content": "Để máy tính trong LAN có thể kết nối với Internet ta cần kết nối cáp từ máy tính với mạng Internet.",
-        "correctAnswer": true
+        "correctAnswer": false
       },
       {
         "id": "d",
@@ -39170,7 +39170,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Xét từng mệnh đề a, b, c, d: phát biểu tuyệt đối hoặc nhầm chức năng thiết bị thường là Sai.",
       "level3_steps": "Đối chiếu từng ý với kiến thức Bài 3 (thiết bị mạng thông dụng) để đánh dấu Đúng hoặc Sai."
     },
-    "explanation": "Đáp án chi tiết từng mệnh đề:\n- Ý a) : Đúng\n- Ý b) : Sai\n- Ý c) : Đúng\n- Ý d) : Đúng",
+    "explanation": "Đáp án chi tiết từng mệnh đề:\n- Ý a) : Đúng\n- Ý b) : Sai\n- Ý c) : Sai (Máy trong LAN ra Internet qua Switch/Router/Access Point và Modem/Router, không cắm cáp thẳng với mạng Internet. Khóa gốc ý c Đúng là sai khóa; rà chuyên gia 13/12/2026, thầy duyệt đổi thành Sai.)\n- Ý d) : Đúng",
     "sourceDocId": "194sTkPkdn29NAle3x3ScPFIcT4JZf2mk",
     "sourceDocTitle": "CD3-Một số thiết bị Mạng thông dụng.docx (Google Drive)",
     "id": "Q-TIN-CD3-TF-163"
@@ -39323,7 +39323,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       {
         "id": "c",
         "content": "Muốn thay đổi địa chỉ IP phải liên hệ với nhà cung cấp dịch vụ mạng.",
-        "correctAnswer": true
+        "correctAnswer": false
       },
       {
         "id": "d",
@@ -39336,7 +39336,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Xét từng mệnh đề a, b, c, d: phát biểu tuyệt đối hoặc nhầm chức năng thiết bị thường là Sai.",
       "level3_steps": "Đối chiếu từng ý với kiến thức Bài 3 (thiết bị mạng thông dụng) để đánh dấu Đúng hoặc Sai."
     },
-    "explanation": "Đáp án chi tiết từng mệnh đề:\n- Ý a) : Đúng\n- Ý b) : Sai\n- Ý c) : Đúng\n- Ý d) : Sai",
+    "explanation": "Đáp án chi tiết từng mệnh đề:\n- Ý a) : Đúng\n- Ý b) : Sai\n- Ý c) : Sai (IP tĩnh trong LAN do người dùng/quản trị tự cấu hình lại được; chỉ IP tĩnh công cộng mới do nhà cung cấp cấp. Khóa gốc ý c Đúng là sai khóa; rà chuyên gia 13/12/2026, thầy duyệt đổi thành Sai.)\n- Ý d) : Sai",
     "sourceDocId": "194sTkPkdn29NAle3x3ScPFIcT4JZf2mk",
     "sourceDocTitle": "CD3-Một số thiết bị Mạng thông dụng.docx (Google Drive)",
     "id": "Q-TIN-CD3-TF-167"
@@ -39393,7 +39393,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       {
         "id": "a",
         "content": "Wi-Fi là thiết bị kết nối không dây trong mạng cục bộ.",
-        "correctAnswer": true
+        "correctAnswer": false
       },
       {
         "id": "b",
@@ -39416,7 +39416,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Xét từng mệnh đề a, b, c, d: phát biểu tuyệt đối hoặc nhầm chức năng thiết bị thường là Sai.",
       "level3_steps": "Đối chiếu từng ý với kiến thức Bài 3 (thiết bị mạng thông dụng) để đánh dấu Đúng hoặc Sai."
     },
-    "explanation": "Đáp án chi tiết từng mệnh đề:\n- Ý a) : Đúng\n- Ý b) : Sai\n- Ý c) : Đúng\n- Ý d) : Sai",
+    "explanation": "Đáp án chi tiết từng mệnh đề:\n- Ý a) : Sai (Wi-Fi là công nghệ/chuẩn kết nối không dây, không phải thiết bị; thiết bị kết nối không dây trong mạng cục bộ là Access Point. Khóa gốc ý a Đúng là sai khóa; rà chuyên gia 13/12/2026, thầy duyệt đổi thành Sai.)\n- Ý b) : Sai\n- Ý c) : Đúng\n- Ý d) : Sai",
     "sourceDocId": "194sTkPkdn29NAle3x3ScPFIcT4JZf2mk",
     "sourceDocTitle": "CD3-Một số thiết bị Mạng thông dụng.docx (Google Drive)",
     "id": "Q-TIN-CD3-TF-169"
@@ -39974,7 +39974,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       {
         "id": "d",
         "content": "Có thể sử dụng một Switch để kết nối giữa các máy tính với nhau và giữa các máy tính với Internet.",
-        "correctAnswer": true
+        "correctAnswer": false
       }
     ],
     "hints": {
@@ -39982,7 +39982,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Xét từng mệnh đề a, b, c, d: phát biểu tuyệt đối hoặc nhầm chức năng thiết bị thường là Sai.",
       "level3_steps": "Đối chiếu từng ý với kiến thức Bài 3 (thiết bị mạng thông dụng) để đánh dấu Đúng hoặc Sai."
     },
-    "explanation": "Đáp án chi tiết từng mệnh đề:\n- Ý a) : Đúng\n- Ý b) : Đúng\n- Ý c) : Sai\n- Ý d) : Đúng",
+    "explanation": "Đáp án chi tiết từng mệnh đề:\n- Ý a) : Đúng\n- Ý b) : Đúng\n- Ý c) : Sai\n- Ý d) : Sai (Switch chỉ kết nối các thiết bị trong LAN; để ra Internet cần thêm Router/Modem. Khóa gốc ý d Đúng là sai khóa; rà chuyên gia 13/12/2026, thầy duyệt đổi thành Sai.)",
     "sourceDocId": "194sTkPkdn29NAle3x3ScPFIcT4JZf2mk",
     "sourceDocTitle": "CD3-Một số thiết bị Mạng thông dụng.docx (Google Drive)",
     "id": "Q-TIN-CD3-TF-184"
