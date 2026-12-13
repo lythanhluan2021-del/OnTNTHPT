@@ -36,7 +36,7 @@ import { useAuth } from "@/contexts/AuthContext";
 import { LoginModal } from "@/components/Auth/LoginModal";
 import { StudentLoginGate } from "@/components/Auth/StudentLoginGate";
 import { ExamResultModal } from "@/components/Exam/ExamResultModal";
-import { stripExamForStudent } from "@/lib/examStrip";
+import { stripExamForStudent, stripQuestionForStudent } from "@/lib/examStrip";
 
 // M21 (06/12/2026): tách bundle — các component nặng chỉ hiện theo điều kiện
 // (IDE, drawer IDE, màn thi) được tải lười bằng next/dynamic, KHÔNG nằm trong
@@ -114,7 +114,6 @@ import {
   buildDailyPlan,
   buildPaperExam,
   buildRoadmap,
-  buildWeek24Exam,
   buildWeek24ExamFromResult,
   listWeek24Papers,
   markTaskDone,
@@ -491,7 +490,18 @@ export default function AppHome() {
           localStorage.getItem(`thpt_mock_exam_deadline_${savedExam.id}`) || "null"
         );
         if (dl && dl.deadline > Date.now()) {
-          setActiveMockExam(savedExam);
+          // Đề Tuần 24–25 lưu từ bản cũ có thể còn đáp án trong localStorage:
+          // lược lại trước khi khôi phục (bản mới vốn đã sạch).
+          setActiveMockExam(
+            savedExam.paperId && isWeek24PaperId(savedExam.paperId)
+              ? {
+                  ...savedExam,
+                  questions: savedExam.questions.map((q) =>
+                    stripQuestionForStudent(q, { keepShuffleMap: true })
+                  ),
+                }
+              : savedExam
+          );
         } else {
           localStorage.removeItem("thpt_mock_exam_active");
           localStorage.removeItem(`thpt_mock_exam_deadline_${savedExam.id}`);
@@ -533,19 +543,23 @@ export default function AppHome() {
   };
 
   const handleFinishMockExam = (result: ExamResult) => {
-    setExamResult(result);
-    setIsExamResultModalOpen(true);
-    // Thi lại để luyện (Tuần 24–25): chỉ hiện kết quả luyện, KHÔNG cập nhật
-    // việc hôm nay / thang điểm lộ trình / lịch sử chính thức ở dưới.
     const isPracticeRetake = result.isPracticeRetake === true;
+    // Thi thử Tuần 24–25: đề đã lược đáp án nên điểm client chỉ là tạm
+    // (0) — chờ máy chủ chấm xong mới hiện kết quả/lưu lịch sử/cập nhật
+    // lộ trình bằng điểm máy chủ.
+    const isWeek24Result = !!result.paperId && isWeek24PaperId(result.paperId);
+    if (!isWeek24Result) {
+      setExamResult(result);
+      setIsExamResultModalOpen(true);
+    }
     // "Hôm nay" việc 3: nộp bài thi thử đúng chuẩn (đề thật) thì đánh dấu
     // xong việc thi thử trong ngày.
-    if (!isPracticeRetake && result.examId.startsWith("coach-paper-") && coachState) {
+    if (!isWeek24Result && !isPracticeRetake && result.examId.startsWith("coach-paper-") && coachState) {
       persistCoachState(markTaskDone(coachState, "mock", todayDateString()));
       setCoachNotice("Đã xong bài thi thử hôm nay — điểm đã chấm phía máy chủ.");
     }
     // Điểm thi thử cập nhật thang điểm lộ trình (mọi đề thi thử có điểm).
-    if (!isPracticeRetake && coachState && typeof result.totalScore === "number") {
+    if (!isWeek24Result && !isPracticeRetake && coachState && typeof result.totalScore === "number") {
       const rm = roadmapOf(coachState);
       persistCoachState({
         ...coachState,
@@ -559,8 +573,9 @@ export default function AppHome() {
       });
       loadWeek24History();
     }
-    // Lưu lịch sử thi thử (bài luyện lại không lưu vào lịch sử chính thức)
-    if (!isPracticeRetake) try {
+    // Lưu lịch sử thi thử (bài luyện lại không lưu vào lịch sử chính thức;
+    // Tuần 24–25 lưu sau khi máy chủ chấm, ở dưới)
+    if (!isWeek24Result && !isPracticeRetake) try {
       const savedExams = localStorage.getItem("thpt_mock_exam_results");
       const list = savedExams ? JSON.parse(savedExams) : [];
       list.unshift(result);
@@ -607,7 +622,7 @@ export default function AppHome() {
       totalCorrectSa: result.totalCorrectSa,
       details: result.details,
     };
-    if (!isPracticeRetake) try {
+    if (!isWeek24Result && !isPracticeRetake) try {
       const raw =
         localStorage.getItem("thpt_exam_submissions") ||
         localStorage.getItem("thpt_admin_exam_submissions");
@@ -628,6 +643,53 @@ export default function AppHome() {
         // client đã hiện, đổi sang điểm server (kèm log warn để theo dõi).
         try {
           const data = await res.json();
+          if (isWeek24Result) {
+            if (!data?.success || typeof data.totalScore !== "number") {
+              alert(data?.message || "Máy chủ chưa chấm được bài. Vui lòng báo giáo viên.");
+              return;
+            }
+            const serverResult: ExamResult = {
+              ...result,
+              isPracticeRetake: data.isPracticeRetake === true ? true : undefined,
+              mcScore: typeof data.mcScore === "number" ? data.mcScore : 0,
+              tfScore: typeof data.tfScore === "number" ? data.tfScore : 0,
+              saScore: typeof data.saScore === "number" ? data.saScore : 0,
+              totalScore: data.totalScore,
+              totalCorrectMc: typeof data.totalCorrectMc === "number" ? data.totalCorrectMc : 0,
+              totalCorrectTfStatements:
+                typeof data.totalCorrectTfStatements === "number" ? data.totalCorrectTfStatements : 0,
+              totalCorrectSa: typeof data.totalCorrectSa === "number" ? data.totalCorrectSa : 0,
+              details: Array.isArray(data.details) ? data.details : result.details,
+            };
+            setExamResult(serverResult);
+            setIsExamResultModalOpen(true);
+            if (serverResult.isPracticeRetake !== true) {
+              if (coachState) {
+                const rm = roadmapOf(coachState);
+                persistCoachState({
+                  ...markTaskDone(coachState, "mock", todayDateString()),
+                  roadmap: {
+                    ...rm,
+                    lastMockAt: serverResult.endTime || Date.now(),
+                    lastMockScore: serverResult.totalScore,
+                    bestScore: Math.max(rm.bestScore ?? 0, serverResult.totalScore),
+                  },
+                  updatedAt: Date.now(),
+                });
+              }
+              try {
+                const savedExams = localStorage.getItem("thpt_mock_exam_results");
+                const list = savedExams ? JSON.parse(savedExams) : [];
+                list.unshift(serverResult);
+                localStorage.setItem("thpt_mock_exam_results", JSON.stringify(list.slice(0, 50)));
+              } catch {
+                // Ignored
+              }
+              refreshWeek24Status();
+              loadWeek24History();
+            }
+            return;
+          }
           // Máy chủ quyết định chính thức/luyện lại: nếu máy chủ xếp bài này
           // là luyện lại (đã có điểm chính thức) thì nhãn kết quả phải theo.
           if (data?.success && data.isPracticeRetake === true && !isPracticeRetake) {
@@ -669,13 +731,12 @@ export default function AppHome() {
           // Bỏ qua: giữ điểm client đã hiện.
         }
       })
-      .catch((err) => console.error("Lỗi gửi bài thi thử lên máy chủ:", err));
-    // Tuần 24–25: nộp chính thức xong thì làm mới trạng thái + xếp hạng.
-    // Bài luyện lại không đổi trạng thái chính thức nên không cần làm mới.
-    if (!isPracticeRetake && result.paperId && isWeek24PaperId(result.paperId)) {
-      refreshWeek24Status();
-      loadWeek24History();
-    }
+      .catch((err) => {
+        console.error("Lỗi gửi bài thi thử lên máy chủ:", err);
+        if (isWeek24Result) {
+          alert("Chưa gửi được bài lên máy chủ chấm điểm. Vui lòng kiểm tra mạng và báo giáo viên.");
+        }
+      });
   };
 
   const handleReviewExam = () => {
@@ -694,22 +755,39 @@ export default function AppHome() {
     handleStartMockExam();
   };
 
+  // Đề thi thử Tuần 24–25 cấp từ máy chủ đã lược đáp án/lời giải/gợi ý
+  // (13/12/2026) — client không tự dựng đề từ ngân hàng nữa.
+  const fetchWeek24Exam = async (
+    paper: CoachPaper,
+    practiceRetake: boolean
+  ): Promise<MockExam | null> => {
+    try {
+      const res = await fetch(
+        `/api/exams/week24?view=paper&paperId=${encodeURIComponent(paper.id)}${practiceRetake ? "&practice=1" : ""}`
+      );
+      const data = await res.json().catch(() => null);
+      if (!res.ok || !data?.success || !data.exam?.questions?.length) {
+        alert(data?.message || "Chưa tải được đề thi từ máy chủ. Vui lòng thử lại.");
+        return null;
+      }
+      return data.exam as MockExam;
+    } catch {
+      alert("Chưa tải được đề thi từ máy chủ. Vui lòng kiểm tra mạng rồi thử lại.");
+      return null;
+    }
+  };
+
   // Thi lại để luyện đề Tuần 24–25 đã làm chính thức (12/12/2026): trộn lại
   // thứ tự câu/phương án như lần đầu, nhãn luyện lại trong phòng thi, máy
   // chủ chỉ chấm trả kết quả — không lưu, không ghi đè điểm chính thức.
-  const handleStartPracticeRetake = (paper: CoachPaper) => {
+  const handleStartPracticeRetake = async (paper: CoachPaper) => {
     if (!isWeek24PaperId(paper.id)) return;
     if (!week24Status?.attempted[paper.id]) {
       alert("Em chưa làm chính thức đề này. Hãy làm chính thức trước, sau đó mới thi lại để luyện.");
       return;
     }
-    const exam24 = buildWeek24Exam(questions, paper, currentSubject?.name || "Tin học", {
-      practiceRetake: true,
-    });
-    if (!exam24) {
-      alert("Chưa dựng được đề thi này. Vui lòng thử đề khác.");
-      return;
-    }
+    const exam24 = await fetchWeek24Exam(paper, true);
+    if (!exam24) return;
     soundManager.playClick();
     setActiveMockExam(exam24);
     setReviewModeResult(null);
@@ -734,7 +812,14 @@ export default function AppHome() {
       return;
     }
     soundManager.playClick();
-    setActiveMockExam(exam);
+    // Xem lại cũng không đưa đáp án/lời giải từ ngân hàng client vào state:
+    // đáp án đúng + lời giải lấy từ details máy chủ trả khi đã mở đáp án.
+    setActiveMockExam({
+      ...exam,
+      questions: exam.questions.map((q) =>
+        stripQuestionForStudent(q, { keepShuffleMap: true })
+      ),
+    });
     setReviewModeResult(result);
     setExamResult(result);
     setIsExamResultModalOpen(false);
@@ -921,7 +1006,7 @@ export default function AppHome() {
   };
 
   // Việc 3: thi thử đúng chuẩn — nguyên 1 đề thi thật (50 phút, chấm server).
-  const handleStartCoachMock = (paper: CoachPaper) => {
+  const handleStartCoachMock = async (paper: CoachPaper) => {
     // Tuần 24–25: mỗi đề chỉ làm 1 lần; trộn thứ tự câu trong từng phần +
     // trộn phương án (mỗi HS một thứ tự khác nhau).
     if (isWeek24PaperId(paper.id)) {
@@ -929,11 +1014,8 @@ export default function AppHome() {
         alert("Đề này em đã làm chính thức rồi. Bấm \"Thi lại để luyện\" nếu muốn làm lại — điểm chính thức giữ nguyên lần đầu.");
         return;
       }
-      const exam24 = buildWeek24Exam(questions, paper, currentSubject?.name || "Tin học");
-      if (!exam24) {
-        alert("Chưa dựng được đề thi này. Vui lòng thử đề khác.");
-        return;
-      }
+      const exam24 = await fetchWeek24Exam(paper, false);
+      if (!exam24) return;
       soundManager.playClick();
       setActiveMockExam(exam24);
       setReviewModeResult(null);

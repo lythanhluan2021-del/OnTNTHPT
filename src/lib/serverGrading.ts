@@ -34,6 +34,7 @@ export interface BankEntry {
   correctAnswer?: "A" | "B" | "C" | "D";
   shortAnswer?: string;
   tfItems?: { id: string; correctAnswer: boolean }[];
+  explanation?: string;
 }
 
 // Bản đồ tra cứu nhanh câu hỏi theo id (bank tĩnh theo bản deploy, dựng lười
@@ -52,6 +53,7 @@ function getBankMap(): Map<string, BankEntry> {
             id: item.id,
             correctAnswer: item.correctAnswer,
           })),
+          explanation: q.explanation,
         },
       ])
     );
@@ -321,7 +323,7 @@ export function gradeMockSubmissionDetails(
       // với đề học sinh đã thấy) — đổi nhãn gốc sang nhãn hiển thị qua map đảo.
       const displayedCorrect =
         invertMcMap(d.shuffleMap.mc)[entry.correctAnswer] ?? d.correctAnswer;
-      return { ...d, isCorrect, earnedScore: isCorrect ? 0.25 : 0, maxScore: 0.25, correctAnswer: displayedCorrect };
+      return { ...d, isCorrect, earnedScore: isCorrect ? 0.25 : 0, maxScore: 0.25, correctAnswer: displayedCorrect, explanation: entry.explanation };
     }
     // TF: gỡ đảo id ý rồi đếm ý đúng, điểm từng phần theo thang Bộ.
     // Chưa trả lời ý nào (null) = 0 ý đúng (vẫn chấm được khi có map).
@@ -345,7 +347,7 @@ export function gradeMockSubmissionDetails(
       for (const item of entry.tfItems) {
         displayedCorrect[invTf[item.id] ?? item.id] = item.correctAnswer;
       }
-      return { ...d, isCorrect, earnedScore: earned, maxScore: 1.0, correctAnswer: displayedCorrect };
+      return { ...d, isCorrect, earnedScore: earned, maxScore: 1.0, correctAnswer: displayedCorrect, explanation: entry.explanation };
     }
     // SA: chấm bằng checkShortAnswer, không cần map.
     if (d.type === "short_answer") {
@@ -358,7 +360,7 @@ export function gradeMockSubmissionDetails(
         totalCorrectSa++;
         saScore += 0.25;
       }
-      return { ...d, isCorrect, earnedScore: isCorrect ? 0.25 : 0, maxScore: 0.25, correctAnswer: entry.shortAnswer };
+      return { ...d, isCorrect, earnedScore: isCorrect ? 0.25 : 0, maxScore: 0.25, correctAnswer: entry.shortAnswer, explanation: entry.explanation };
     }
     ungradableCount++;
     return { ...d, isCorrect: false, earnedScore: 0 };

@@ -252,7 +252,7 @@ export async function POST(req: NextRequest) {
     // từng câu vẫn trả để HS xem điểm ngay). Lưu ý: đây là lớp chống lộ
     // ở phía server; bản review ở client cũng tự khóa hiển thị đáp án
     // (xem MockExamView) vì đáp án client đã chấm vẫn nằm trong state
-    // cục bộ.
+    // cục bộ (đề cấp từ máy chủ đã lược đáp án từ 13/12/2026).
     let responseDetails = finalSubmission.details;
     if (isWeek24 && finalSubmission.paperId) {
       const settings = await StorageAdapter.getWeek24Settings();
@@ -261,6 +261,7 @@ export async function POST(req: NextRequest) {
         responseDetails = finalSubmission.details.map((d) => ({
           ...d,
           correctAnswer: d.type === "true_false" ? {} : null,
+          explanation: undefined,
         }));
       }
     }

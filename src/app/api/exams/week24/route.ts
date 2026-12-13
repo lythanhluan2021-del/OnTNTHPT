@@ -18,6 +18,7 @@ import {
   setGlobalReveal,
   setSchoolReveal,
 } from "@/lib/week24Reveal";
+import { buildWeek24ExamForStudent } from "@/lib/week24ServerExam";
 import {
   buildWeek24Leaderboard,
   classAverageForPaper,
@@ -34,6 +35,9 @@ export const dynamic = "force-dynamic";
  *   Nhân viên quản trị nhận thêm chi tiết theo phạm vi để hiện panel:
  *   admin thấy toàn cục + mọi trường + danh sách trường; giáo viên thấy
  *   toàn cục + trường mình. Học sinh không nhận chi tiết trường khác.
+ * - ?view=paper&paperId=...&practice=1: đề thi đã trộn + lược đáp án/
+ *   lời giải/gợi ý, dựng phía máy chủ (13/12/2026). Đề chính thức chỉ cấp
+ *   khi chưa có bài chính thức; luyện lại chỉ cấp khi đã có bài chính thức.
  * - ?view=leaderboard&paperId=...: bảng xếp hạng công khai của 1 đề
  *   (tên + điểm cao nhất mỗi HS + trung bình lớp). HS nào cũng xem được —
  *   chỉ trả tên/điểm, KHÔNG trả đáp án hay chi tiết bài làm.
@@ -56,6 +60,34 @@ export async function GET(req: NextRequest) {
         (s.examKind ?? "mock") === "mock" &&
         s.isPracticeRetake !== true
     );
+
+    if (view === "paper") {
+      const paperId = searchParams.get("paperId") || "";
+      if (!isWeek24PaperId(paperId)) {
+        return NextResponse.json({ success: false, message: "paperId không phải đề Tuần 24–25." }, { status: 400 });
+      }
+      const practiceRetake = searchParams.get("practice") === "1";
+      const attempted = week24Subs.some(
+        (sub) => sub.studentId === auth.user.id && sub.paperId === paperId
+      );
+      if (!practiceRetake && attempted) {
+        return NextResponse.json(
+          { success: false, message: "Đề này em đã làm chính thức rồi. Hãy chọn thi lại để luyện." },
+          { status: 409 }
+        );
+      }
+      if (practiceRetake && !attempted) {
+        return NextResponse.json(
+          { success: false, message: "Em chưa làm chính thức đề này nên chưa thi lại để luyện được." },
+          { status: 409 }
+        );
+      }
+      const exam = buildWeek24ExamForStudent(paperId, practiceRetake);
+      if (!exam) {
+        return NextResponse.json({ success: false, message: "Chưa dựng được đề thi này." }, { status: 404 });
+      }
+      return NextResponse.json({ success: true, exam });
+    }
 
     if (view === "leaderboard") {
       const paperId = searchParams.get("paperId") || "";
@@ -127,6 +159,7 @@ export async function GET(req: NextRequest) {
             : (s.details || []).map((d) => ({
                 ...d,
                 correctAnswer: d.type === "true_false" ? {} : null,
+                explanation: undefined,
               })),
         };
       });

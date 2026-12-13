@@ -381,6 +381,8 @@ export interface ExamResult {
     // lại bài thi thử; xem ShuffleMap). Không có map thì server giữ điểm
     // client cho câu đó.
     shuffleMap?: ShuffleMap;
+    /** Lời giải máy chủ chỉ trả khi đáp án đã mở (thi thử Tuần 24–25). */
+    explanation?: string;
   }[];
 }
 

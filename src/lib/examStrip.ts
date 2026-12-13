@@ -15,10 +15,11 @@
  * - Đề không có variants thì lược trực tiếp `questions` của đề.
  * - Admin KHÔNG dùng module này (GET admin giữ nguyên đầy đủ).
  *
- * LƯU Ý PHẠM VI: chỉ lược đề nghiêm ngặt lấy qua /api/exams (và unlock).
- * Luyện tập / thi thử vẫn lộ đáp án trong bundle client (INITIAL_QUESTIONS
- * import trực tiếp) — ẩn thật cần chuyển sang API + chấm qua API, cần thầy
- * chốt riêng (xem prosess.md mục việc 19).
+ * Thi thử Tuần 24–25 (13/12/2026) cũng dùng module này: API máy chủ dựng
+ * đề đã trộn rồi lược đáp án/lời giải/gợi ý trước khi gửi học sinh, chấm
+ * phía máy chủ. Luyện tập/Thử sức thường vẫn dùng ngân hàng phía client nên
+ * đáp án của các câu đó vẫn nằm trong bundle — phạm vi chưa sạch, xem
+ * prosess.md.
  */
 import type { MockExamQuestion } from "@/types";
 import type { ExamDefinition, ExamVariant } from "@/types/examManagement";
@@ -42,23 +43,31 @@ export function pickVariantForStudent(
 }
 
 /** Lược mọi trường lộ đáp án/lời giải khỏi 1 câu hỏi (giữ stem/phương án/ý). */
-export function stripQuestionForStudent(q: MockExamQuestion): MockExamQuestion {
+export function stripQuestionForStudent(
+  q: MockExamQuestion,
+  opts?: { keepShuffleMap?: boolean }
+): MockExamQuestion {
   const {
     correctAnswer: _correctAnswer,
     correctOptionId: _correctOptionId,
     shortAnswer: _shortAnswer,
     explanation: _explanation,
-    shuffleMap: _shuffleMap,
+    hints: _hints,
+    shuffleMap,
     ...rest
   } = q as MockExamQuestion & {
     correctAnswer?: unknown;
     correctOptionId?: unknown;
     shortAnswer?: unknown;
     explanation?: unknown;
-    shuffleMap?: unknown;
+    hints?: unknown;
   };
   return {
     ...rest,
+    // shuffleMap chỉ là bản đồ nhãn hiển thị -> nhãn gốc, không chứa đáp án;
+    // thi thử Tuần 24–25 giữ lại để máy chủ gỡ đảo khi chấm. Đề nghiêm ngặt
+    // không cần nên mặc định vẫn lược.
+    ...(opts?.keepShuffleMap && shuffleMap ? { shuffleMap } : {}),
     // Phương án chỉ giữ nội dung hiển thị (id/content/ảnh).
     options: q.options?.map((opt) => ({
       id: opt.id,
@@ -92,6 +101,6 @@ export function stripExamForStudent(
   return {
     ...rest,
     assignedVariantCode: assigned ? assigned.code : "101",
-    questions: (sourceQuestions ?? []).map(stripQuestionForStudent),
+    questions: (sourceQuestions ?? []).map((q) => stripQuestionForStudent(q)),
   };
 }

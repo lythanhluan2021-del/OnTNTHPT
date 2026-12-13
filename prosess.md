@@ -2375,3 +2375,31 @@ Nhóm 5 — lớn, kỹ thuật toàn hệ thống: (18) Chấm điểm phía se
 - Q-TIN-TS25-B10-D05-MC-20: khóa gốc A Máy tính xách tay cũng có cảm biến vân tay như B Điện thoại thông minh (hai đáp án đúng, HS chọn B bị chấm sai). Đổi A thành "Màn hình máy tính thông thường.", khóa B, explanation ghi chú rà chuyên gia lệch nguyên văn. Quét toàn bank: chỉ 2 câu cùng stem, câu còn lại B10-D06-MC-15 đã A màn hình/khóa B từ đợt rà 12A.
 - Dự phòng hết quota AI (thầy yêu cầu): mặc định key máy chủ, không hiện ô nhập. Máy chủ hết quota/lỗi -> response offline kèm needsStudentKey, drawer hiện hướng dẫn 3 bước lấy key miễn phí tại aistudio.google.com/apikey + ô nhập; kiểm tra key qua testConnection rồi lưu localStorage máy HS (sino_gemini_api_key), tự hỏi lại câu vừa rồi. Key HS chỉ gửi kèm sau tín hiệu hết quota, máy chủ thử key máy chủ trước, key HS cuối; không lưu máy chủ, không log. Đã lưu key từ trước thì tự thử lại; key HS sai/hết lượt hiện lỗi + hướng dẫn tạo key mới, có nút xóa key. Huy hiệu "AI thật • key của em" khi dùng key HS.
 - tsc 0 lỗi, kiểm tra tĩnh thứ tự key/tín hiệu/localStorage đạt. Chưa đẩy/deploy, chưa kiểm chứng live/telephone thật.
+
+## Rà chuyên gia mạng đợt 4 (câu 25–32/64) — thầy duyệt 13/12/2026, ĐÃ SỬA LOCAL, chưa đẩy/deploy
+- B10-D06-MC-05 khóa A→B, sửa C thành chức năng sai rõ (mã hoá toàn bộ dữ liệu trên Internet). B10-D06-MC-21 D→Mạng diện rộng, giữ D.
+- B10-D06-TF-02 a→Đúng, c→Sai, xóa dòng rời "Switch → Modem → Router." khỏi đề.
+- B20-D06-MC-06 thay A bằng chuyển dữ liệu theo địa chỉ MAC/giảm xung đột so với Hub, giữ A.
+- DaNang MC-18 khóa B→A (UDP). Travinh MC-04 khóa B→D (Router). De51 MC-05 khóa D→B (Router).
+- Vungtau TF-01 b→Đúng, d→Sai.
+- Explanation ghi chú lệch nguyên văn/khóa gốc. Rà lần hai: 6 MC phương án không trùng, mỗi câu 1 đáp án đúng; 2 TF khóa khớp đề xuất/explanation. tsc 0 lỗi. Còn 32/64 câu mạng chờ duyệt đợt 5–8.
+
+## Rà chuyên gia mạng đợt 5 (câu 33–40/64) — thầy duyệt 13/12/2026, ĐÃ SỬA LOCAL, chưa đẩy/deploy
+- Laocai MC-03 khóa A→B (Switch lớp 2), sửa nhãn B thành "Lớp 2 (lớp liên kết dữ liệu)".
+- Laocai TF-01 b→Đúng, d→Sai; ý c gốc "qua dây cable" thiếu dữ kiện trong đề gốc (đã rà bản trích dotC) nên sửa thành "kết nối với nhau qua bộ chuyển mạch" ở cả options/tfItems, khóa c→Đúng.
+- Laocai TF-03 a→Sai (IPv4 32 bit), c→Đúng (192.168.x.x lớp C).
+- De52 MC-04 sửa C→Mạng diện rộng, D→Mạng toàn cầu, giữ A WLAN. TKN D06-MC-06 sửa C→Mạng toàn cầu, D→Mạng Internet, giữ B cục bộ không dây.
+- TKN D01-MC-09 khóa C→D (thứ tự chia sẻ máy in). TKN D04-MC-05 khóa C→A (IP định danh/định tuyến).
+- TKN D04-MC-08 sửa D thành mệnh đề đúng về cáp quang có thiết bị tương thích, giữ A.
+- Explanation ghi chú lệch nguyên văn/khóa gốc. Rà lần hai: 6 MC phương án không trùng, mỗi câu 1 đáp án đúng; 2 TF khóa khớp đề xuất/explanation. tsc 0 lỗi. Còn 24/64 câu mạng chờ duyệt đợt 6–8.
+
+## Rà chuyên gia mạng đợt 6 (câu 41–48/64) — thầy duyệt 13/12/2026, ĐÃ SỬA LOCAL, chưa đẩy/deploy
+- TKN D06-MC-15 sửa A https giữ khóa A; D11-MC-05 sửa B SMTP chỉ gửi giữ D; D94-MC-08 sửa C Router lớp 3 + viết lại D Modem giữ B; D48-MC-05 bổ sung địa chỉ vật lí/tầng liên kết giữ B MAC; D78-MC-20 khóa D Switch+cáp, sửa A Access point+cáp; D51-MC-08 bổ sung mức phân quyền tối thiểu giữ A Change; D55-MC-06 tách câu gộp thành câu giao thức khóa C (câu đổi IP đã riêng ở D55-MC-07 khóa C); D55-MC-08 đổi Hub→Switch, sửa nhiễu số cổng không đủ giữ B.
+- Explanation ghi chú lệch nguyên văn/khóa gốc. Rà lần hai: 8 MC phương án không trùng, mỗi câu 1 đáp án đúng. tsc 0 lỗi. Còn 16/64 câu mạng chờ duyệt đợt 7–8.
+
+## Nâng cấp bảo mật đáp án thi thử Tuần 24–25 (13/12/2026, thầy duyệt, local, chưa đẩy/deploy)
+- API mới GET /api/exams/week24?view=paper&paperId=...(&practice=1): máy chủ dựng đề đã trộn (src/lib/week24ServerExam.ts, chỉ import từ API route) rồi lược correctAnswer/correctOptionId/shortAnswer/tfItems[].correctAnswer/statements[].isCorrect/explanation/hints trước khi gửi HS; chỉ giữ shuffleMap để máy chủ gỡ đảo khi chấm. Chặn cấp đề chính thức khi đã có bài chính thức (409) và luyện lại khi chưa làm chính thức (409).
+- Client không tự dựng đề Tuần 24–25 từ ngân hàng nữa (chính thức + luyện lại đều fetch API); đề khôi phục từ localStorage bản cũ được lược lại; xem lại lịch sử lược câu hỏi, đáp án đúng/lời giải lấy từ details máy chủ chỉ khi đã mở đáp án theo trường/toàn cục.
+- Nộp bài: chờ máy chủ chấm mới hiện kết quả/lưu lịch sử/cập nhật lộ trình bằng điểm + details máy chủ; chưa mở đáp án thì API nộp bài + lịch sử lược cả correctAnswer lẫn explanation. Chấm máy chủ bổ sung explanation vào details để mở đáp án xem được lời giải.
+- Kiểm chứng: tsc 0 lỗi; test-week24-server-exam.js 12/12 (lược đề, chấm MC/TF gỡ đảo, khóa/mở theo trường/toàn cục), test-week24-reveal.js 24/24. Chưa đẩy/deploy, chưa kiểm chứng live/tài khoản HS thật.
+- Phạm vi chưa sạch thẳng thắn: Luyện tập/Thử sức thường vẫn dùng INITIAL_QUESTIONS phía client nên đáp án toàn ngân hàng (kể cả câu thuộc đề Tuần 24–25 khi luyện ở Thử sức) vẫn nằm trong bundle JS tải về máy; HS rành DevTools vẫn tra được. Sạch tuyệt đối cần chuyển Luyện tập/Thử sức sang API cấp câu + chấm máy chủ và gỡ ngân hàng khỏi bundle client (kể cả chunk admin) — việc lớn riêng, chưa làm đợt này.

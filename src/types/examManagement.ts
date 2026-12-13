@@ -110,6 +110,8 @@ export interface ExamSubmissionDetail {
   // Đề nghiêm ngặt không cần — answerKeyMap của mã đề đã ở không gian nhãn
   // đã đảo. Không có map thì server giữ điểm client cho câu đó.
   shuffleMap?: ShuffleMap;
+  /** Lời giải từ ngân hàng máy chủ; API học sinh lược khi chưa mở đáp án. */
+  explanation?: string;
 }
 
 export interface ExamSubmission {

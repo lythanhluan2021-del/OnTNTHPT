@@ -775,7 +775,7 @@ export const MockExamView: React.FC<MockExamViewProps> = ({
               <div className="space-y-2.5 pt-2">
                 {currentQ.options.map((opt) => {
                   const isSelected = answers.mcAnswers[currentQ.id] === opt.id;
-                  const isCorrect = currentQ.correctAnswer === opt.id;
+                  const isCorrect = (currentDetail?.correctAnswer ?? currentQ.correctAnswer) === opt.id;
                   const optionImageUrl = opt.imageUrl;
                   const isImagePlaceholder = ["<image>", "<picture>", "<jpg>"].includes(
                     opt.content.trim().toLowerCase()
@@ -852,7 +852,8 @@ export const MockExamView: React.FC<MockExamViewProps> = ({
                 </p>
                 {currentQ.tfItems.map((item) => {
                   const studentChoice = answers.tfAnswers[currentQ.id]?.[item.id];
-                  const isStatementCorrect = studentChoice === item.correctAnswer;
+                  const correctTf = currentDetail?.correctAnswer?.[item.id] ?? item.correctAnswer;
+                  const isStatementCorrect = studentChoice === correctTf;
 
                   return (
                     <div
@@ -879,7 +880,7 @@ export const MockExamView: React.FC<MockExamViewProps> = ({
                             studentChoice === true
                               ? isReviewMode
                                 ? answersRevealed
-                                  ? item.correctAnswer === true
+                                  ? correctTf === true
                                     ? "bg-emerald-600 text-white font-black"
                                     : "bg-rose-600 text-white font-black"
                                   : "bg-blue-600 text-white shadow-neu-inset"
@@ -900,7 +901,7 @@ export const MockExamView: React.FC<MockExamViewProps> = ({
                             studentChoice === false
                               ? isReviewMode
                                 ? answersRevealed
-                                  ? item.correctAnswer === false
+                                  ? correctTf === false
                                     ? "bg-emerald-600 text-white font-black"
                                     : "bg-rose-600 text-white font-black"
                                   : "bg-blue-600 text-white shadow-neu-inset"
@@ -917,7 +918,7 @@ export const MockExamView: React.FC<MockExamViewProps> = ({
                       {isReviewMode && answersRevealed && (
                         <div className="mt-1 pt-1 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between text-[11px]">
                           <span className="text-slate-500">
-                            Đáp án chuẩn: <strong>{item.correctAnswer ? "Đúng" : "Sai"}</strong>
+                            Đáp án chuẩn: <strong>{correctTf ? "Đúng" : "Sai"}</strong>
                           </span>
                           <span
                             className={
@@ -973,14 +974,14 @@ export const MockExamView: React.FC<MockExamViewProps> = ({
             )}
 
             {/* Hộp giải thích chi tiết khi ở chế độ Review và thầy đã mở đáp án */}
-            {isReviewMode && answersRevealed && currentQ.explanation && (
+            {isReviewMode && answersRevealed && (currentDetail?.explanation || currentQ.explanation) && (
               <div className="mt-4 p-4 rounded-neu-sm bg-blue-50/80 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-900/60 space-y-1.5 animate-fade-in">
                 <div className="flex items-center gap-1.5 text-xs font-bold text-blue-700 dark:text-blue-300">
                   <BookOpen className="w-4 h-4" />
                   <span>Giải Thích Chi Tiết:</span>
                 </div>
                 <p className="text-xs text-slate-700 dark:text-slate-300 leading-relaxed whitespace-pre-line">
-                  {currentQ.explanation}
+                  {currentDetail?.explanation || currentQ.explanation}
                 </p>
               </div>
             )}
