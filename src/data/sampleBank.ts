@@ -100760,7 +100760,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       },
       {
         "id": "B",
-        "content": "Lớp 2 (lớp dữ liệu)."
+        "content": "Lớp 2 (lớp liên kết dữ liệu)."
       },
       {
         "id": "C",
@@ -100771,13 +100771,13 @@ export const INITIAL_QUESTIONS: Question[] = [
         "content": "Lớp 4 (lớp vận chuyển)."
       }
     ],
-    "correctAnswer": "A",
+    "correctAnswer": "B",
     "hints": {
       "level1_concept": "Giao thức là tập quy tắc chung để các máy tính trao đổi dữ liệu; địa chỉ IP định danh máy trên mạng, tên miền là tên dễ nhớ của địa chỉ IP.",
       "level2_formula": "Xác định đối tượng được hỏi (giao thức, địa chỉ IP, tên miền, thư điện tử) rồi đối chiếu với định nghĩa.",
       "level3_steps": "Nhớ lại: muốn hai máy \"hiểu nhau\" cần chung thứ gì; địa chỉ IP giống như địa chỉ nhà của máy tính."
     },
-    "explanation": "Đáp án theo file đáp án riêng 33_LAO_CAI-R__thi_thử_TN_12_tỉnh_Lào_Cai_DA.docx",
+    "explanation": "Đáp án đúng: B. Switch chuyển mạch theo địa chỉ MAC ở lớp 2 (liên kết dữ liệu); lớp 1 là Hub/Repeater. [Rà chuyên gia 13/12/2026, thầy duyệt đợt 5: khóa gốc A sai kiến thức, đã đổi khóa B và sửa nhãn phương án B lệch nguyên văn.]",
     "sourceDocTitle": "Đề thi thử 2025 33. LAO CAI-R — 33_LAO_CAI-R__LAO_CAI.docx — Phần I Câu 3"
   },
   {
@@ -101449,7 +101449,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       },
       {
         "id": "C",
-        "content": "Các máy tính trong phòng thực hành kết nối với nhau qua dây cable."
+        "content": "Các máy tính trong phòng thực hành kết nối với nhau qua bộ chuyển mạch."
       },
       {
         "id": "D",
@@ -101466,17 +101466,17 @@ export const INITIAL_QUESTIONS: Question[] = [
       {
         "id": "b",
         "content": "Hệ thống mạng nhà trường sử dụng thiết bị có chức năng chia sẻ mạng wifi.",
-        "correctAnswer": false
+        "correctAnswer": true
       },
       {
         "id": "c",
-        "content": "Các máy tính trong phòng thực hành kết nối với nhau qua dây cable.",
-        "correctAnswer": false
+        "content": "Các máy tính trong phòng thực hành kết nối với nhau qua bộ chuyển mạch.",
+        "correctAnswer": true
       },
       {
         "id": "d",
         "content": "Hệ thống máy tính trong phòng thực hành có thể khai thác để tổ chức các cuộc thi qua Internet.",
-        "correctAnswer": true
+        "correctAnswer": false
       }
     ],
     "hints": {
@@ -101484,7 +101484,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Xác định thiết bị được hỏi, rồi nhớ chức năng đặc trưng của nó trong mạng LAN và Internet.",
       "level3_steps": "Nhớ lại: thiết bị nào \"chia sẻ\" kết nối ra Internet, thiết bị nào \"chuyển tiếp\" gói tin trong mạng nội bộ?"
     },
-    "explanation": "Đáp án theo file đáp án riêng 33_LAO_CAI-R__thi_thử_TN_12_tỉnh_Lào_Cai_DA.docx",
+    "explanation": "Đáp án đúng: a=Sai, b=Đúng, c=Đúng, d=Sai. Điện thoại/laptop truy cập Internet được nên hệ thống có thiết bị chia sẻ Wi-Fi; phòng thực hành không gửi bài ra ngoài nên không tổ chức thi qua Internet được. [Rà chuyên gia 13/12/2026, thầy duyệt đợt 5: khóa gốc b=Sai/d=Đúng sai; ý c gốc qua dây cable thiếu dữ kiện trong đề nên sửa thành qua bộ chuyển mạch và khóa Đúng, lệch nguyên văn.]",
     "sourceDocTitle": "Đề thi thử 2025 33. LAO CAI-R — 33_LAO_CAI-R__LAO_CAI.docx — Phần II Câu 1"
   },
   {
@@ -101579,7 +101579,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       {
         "id": "a",
         "content": "Địa chỉ IPv4 được mã hóa bằng chuỗi 48 bít.",
-        "correctAnswer": true
+        "correctAnswer": false
       },
       {
         "id": "b",
@@ -101589,7 +101589,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       {
         "id": "c",
         "content": "Các máy tính được đặt IP ở lớp C.",
-        "correctAnswer": false
+        "correctAnswer": true
       },
       {
         "id": "d",
@@ -101602,7 +101602,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Xác định đối tượng được hỏi (giao thức, địa chỉ IP, tên miền, thư điện tử) rồi đối chiếu với định nghĩa.",
       "level3_steps": "Nhớ lại: muốn hai máy \"hiểu nhau\" cần chung thứ gì; địa chỉ IP giống như địa chỉ nhà của máy tính."
     },
-    "explanation": "Đáp án theo file đáp án riêng 33_LAO_CAI-R__thi_thử_TN_12_tỉnh_Lào_Cai_DA.docx",
+    "explanation": "Đáp án đúng: a=Sai, b=Sai, c=Đúng, d=Đúng. Địa chỉ IPv4 dài 32 bit (48 bit là địa chỉ MAC); dải 192.168.x.x thuộc lớp C. [Rà chuyên gia 13/12/2026, thầy duyệt đợt 5: khóa gốc a=Đúng/c=Sai sai kiến thức SGK Bài 4.]",
     "sourceDocTitle": "Đề thi thử 2025 33. LAO CAI-R — 33_LAO_CAI-R__LAO_CAI.docx — Phần II Câu 5"
   },
   {
@@ -104382,11 +104382,11 @@ export const INITIAL_QUESTIONS: Question[] = [
       },
       {
         "id": "C",
-        "content": "Mạng không dây."
+        "content": "Mạng diện rộng."
       },
       {
         "id": "D",
-        "content": "Mạng cục bộ."
+        "content": "Mạng toàn cầu."
       }
     ],
     "correctAnswer": "A",
@@ -104395,7 +104395,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Xác định thiết bị được hỏi, rồi nhớ chức năng đặc trưng của nó trong mạng LAN và Internet.",
       "level3_steps": "Nhớ lại: thiết bị nào \"chia sẻ\" kết nối ra Internet, thiết bị nào \"chuyển tiếp\" gói tin trong mạng nội bộ?"
     },
-    "explanation": "Đáp án theo chú thích trong đề gốc",
+    "explanation": "Đáp án đúng: A. Wi-Fi thường gọi là mạng WLAN (mạng cục bộ không dây). [Rà chuyên gia 13/12/2026, thầy duyệt đợt 5: phương án gốc C Mạng không dây và D Mạng cục bộ cũng đúng nên sửa thành sai rõ, lệch nguyên văn, giữ khóa A.]",
     "sourceDocTitle": "Đề thi thử 2025 52 — 52__Đề_7.docx — Phần I Câu 4"
   },
   {
@@ -108715,13 +108715,13 @@ export const INITIAL_QUESTIONS: Question[] = [
         "content": "Cài đặt driver máy in trên máy tính A → Cài đặt chế độ chia sẻ máy in trên máy tính A → Cài đặt driver máy in trên máy tính B - Thêm máy in đã chia sẻ trên máy tính B."
       }
     ],
-    "correctAnswer": "C",
+    "correctAnswer": "D",
     "hints": {
       "level1_concept": "Mạng máy tính kết nối các thiết bị để chia sẻ tài nguyên; mỗi thiết bị mạng có vai trò riêng (kết nối, chuyển tiếp, phát sóng).",
       "level2_formula": "Xác định thiết bị hoặc công nghệ được hỏi (router, switch, modem, cáp, Wi-Fi) và nhớ chức năng đặc trưng của nó.",
       "level3_steps": "Nhớ lại bảng phân biệt các thiết bị mạng: thiết bị nào kết nối, thiết bị nào chuyển mạch, thiết bị nào phát sóng không dây."
     },
-    "explanation": "Đáp án theo bảng ĐÁP ÁN cuối file gốc (orig-de1.docx (bảng ĐÁP ÁN cuối file)). Đáp án đúng là C: Cài đặt driver máy in trên máy tính A → Cài đặt driver máy in trên máy tính B → Thêm máy in đã chia sẻ trên máy tính B → Cài đặt chế độ chia sẻ máy in trên máy tính A..",
+    "explanation": "Đáp án đúng: D. Trình tự đúng: cài driver trên máy A, bật chia sẻ máy in trên máy A, cài driver trên máy B, thêm máy in đã chia sẻ trên máy B. [Rà chuyên gia 13/12/2026, thầy duyệt đợt 5: khóa gốc C sai thứ tự vì thêm máy in trên B trước khi bật chia sẻ trên A.]",
     "sourceDocTitle": "TKN Đề 1 —  — Phần I Câu 9"
   },
   {
@@ -111547,13 +111547,13 @@ export const INITIAL_QUESTIONS: Question[] = [
         "content": "Truyền tải và trao đổi thông tin giữa máy chủ web và trình duyệt web."
       }
     ],
-    "correctAnswer": "C",
+    "correctAnswer": "A",
     "hints": {
       "level1_concept": "Giao thức mạng là tập quy tắc chuẩn để các thiết bị trao đổi dữ liệu; mỗi giao thức hoạt động ở một tầng và dùng một cổng riêng.",
       "level2_formula": "Xác định giao thức hoặc khái niệm được hỏi rồi nhớ tầng, cổng hoặc chức năng tương ứng của nó.",
       "level3_steps": "Nhớ lại các giao thức quen thuộc (TCP, UDP, HTTP, DNS, FTP) và vai trò của địa chỉ IP trong việc định danh thiết bị."
     },
-    "explanation": "Đáp án theo bảng ĐÁP ÁN cuối file gốc (orig-de4.docx (bảng ĐÁP ÁN cuối file)). Đáp án đúng là C: Đảm bảo truyền tải dữ liệu đúng thứ tự trong mạng..",
+    "explanation": "Đáp án đúng: A. Giao thức IP định danh và định tuyến các gói dữ liệu; bảo đảm truyền đúng thứ tự/tin cậy là chức năng của TCP. [Rà chuyên gia 13/12/2026, thầy duyệt đợt 5: khóa gốc C sai kiến thức SGK Bài 4.]",
     "sourceDocTitle": "TKN Đề 4 —  — Phần I Câu 5"
   },
   {
@@ -111652,7 +111652,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       },
       {
         "id": "D",
-        "content": "Không thể sử dụng cáp quang để kết nối giữa các máy tính."
+        "content": "Có thể sử dụng cáp quang để kết nối giữa các máy tính nếu có thiết bị tương thích."
       }
     ],
     "correctAnswer": "A",
@@ -111661,7 +111661,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Xác định thiết bị hoặc công nghệ được hỏi (router, switch, modem, cáp, Wi-Fi) và nhớ chức năng đặc trưng của nó.",
       "level3_steps": "Nhớ lại bảng phân biệt các thiết bị mạng: thiết bị nào kết nối, thiết bị nào chuyển mạch, thiết bị nào phát sóng không dây."
     },
-    "explanation": "Đáp án theo bảng ĐÁP ÁN cuối file gốc (orig-de4.docx (bảng ĐÁP ÁN cuối file)). Đáp án đúng là A: Không cần xác định trước vị trí các thiết bị mạng trước khi lắp đặt..",
+    "explanation": "Đáp án đúng: A. Khi lắp đặt mạng phòng máy cần xác định trước vị trí các thiết bị mạng. [Rà chuyên gia 13/12/2026, thầy duyệt đợt 5: phương án gốc D Không thể sử dụng cáp quang cũng là mệnh đề sai nên sửa thành mệnh đề đúng, lệch nguyên văn, giữ khóa A.]",
     "sourceDocTitle": "TKN Đề 4 —  — Phần I Câu 8"
   },
   {
@@ -113655,11 +113655,11 @@ export const INITIAL_QUESTIONS: Question[] = [
       },
       {
         "id": "C",
-        "content": "Mạng cục bộ."
+        "content": "Mạng toàn cầu."
       },
       {
         "id": "D",
-        "content": "Mạng LAN."
+        "content": "Mạng Internet."
       }
     ],
     "correctAnswer": "B",
@@ -113668,7 +113668,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Xác định thiết bị hoặc công nghệ được hỏi (router, switch, modem, cáp, Wi-Fi) và nhớ chức năng đặc trưng của nó.",
       "level3_steps": "Nhớ lại bảng phân biệt các thiết bị mạng: thiết bị nào kết nối, thiết bị nào chuyển mạch, thiết bị nào phát sóng không dây."
     },
-    "explanation": "Đáp án theo bảng ĐÁP ÁN cuối file gốc (orig-de6.docx (bảng ĐÁP ÁN cuối file)). Đáp án đúng là B: Mạng cục bộ không dây..",
+    "explanation": "Đáp án đúng: B. Wi-Fi là mạng cục bộ không dây (WLAN). [Rà chuyên gia 13/12/2026, thầy duyệt đợt 5: phương án gốc C Mạng cục bộ và D Mạng LAN cũng đúng nên sửa thành sai rõ, lệch nguyên văn, giữ khóa B.]",
     "sourceDocTitle": "TKN Đề 6 —  — Phần I Câu 6"
   },
   {
