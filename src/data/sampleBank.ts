@@ -67737,20 +67737,20 @@ export const INITIAL_QUESTIONS: Question[] = [
       },
       {
         "id": "C",
-        "content": "Chuyển tiếp dữ liệu giữa các thiết bị trong mạng LAN."
+        "content": "Mã hoá toàn bộ dữ liệu truyền trên Internet."
       },
       {
         "id": "D",
         "content": "Cấp phát địa chỉ IP cho các thiết bị trong mạng."
       }
     ],
-    "correctAnswer": "A",
+    "correctAnswer": "B",
     "hints": {
-      "level1_concept": "Access Point là thiết bị cho phép các thiết bị không dây kết nối vào mạng, qua đó nối mạng LAN với Internet.",
+      "level1_concept": "Access Point là thiết bị kết nối không dây, mở rộng phạm vi phủ sóng Wi-Fi trong mạng cục bộ.",
       "level2_formula": "Nghĩ đến vai trò cầu nối giữa mạng không dây và mạng có dây/Internet.",
       "level3_steps": "Thiết bị nào giúp laptop, điện thoại kết nối Wi-Fi vào mạng?"
     },
-    "explanation": "Đáp án chính thức: A.",
+    "explanation": "Đáp án đúng: B. Access Point tăng phạm vi phủ sóng không dây; kết nối LAN với Internet là Modem/Router. [Rà chuyên gia 13/12/2026: thầy duyệt sửa đợt 4 mạng; lệch nguyên văn/khóa gốc ghi trong báo cáo.]",
     "sourceDocTitle": "Bộ 10 đề thi thử TN THPT 2025 — Đề 6 — Phần I Câu 5"
   },
   {
@@ -68317,16 +68317,16 @@ export const INITIAL_QUESTIONS: Question[] = [
       },
       {
         "id": "D",
-        "content": "Mạng toàn cầu."
+        "content": "Mạng diện rộng."
       }
     ],
     "correctAnswer": "D",
     "hints": {
-      "level1_concept": "WAN là mạng diện rộng, kết nối trên phạm vi toàn cầu.",
+      "level1_concept": "WAN là mạng diện rộng, kết nối các mạng trên phạm vi địa lí lớn.",
       "level2_formula": "WAN (Wide Area Network) có phạm vi rộng nhất trong các loại mạng.",
-      "level3_steps": "Loại mạng nào có phạm vi bao phủ lớn nhất, tới mức toàn cầu?"
+      "level3_steps": "WAN viết tắt của Wide Area Network, vậy tên tiếng Việt là mạng gì?"
     },
-    "explanation": "Đáp án chính thức: D.",
+    "explanation": "Đáp án đúng: D. WAN là mạng diện rộng; mạng toàn cầu là Internet. [Rà chuyên gia 13/12/2026: thầy duyệt sửa đợt 4 mạng; lệch nguyên văn/khóa gốc ghi trong báo cáo.]",
     "sourceDocTitle": "Bộ 10 đề thi thử TN THPT 2025 — Đề 6 — Phần I Câu 21"
   },
   {
@@ -68505,7 +68505,7 @@ export const INITIAL_QUESTIONS: Question[] = [
     "chapterName": "Chủ đề 2: Mạng máy tính và Internet (Tuần 8 – 10)",
     "difficulty": "VanDung",
     "type": "true_false",
-    "content": "Một công ty có 5 phòng ban cần được kết nối mạng LAN để sử dụng chung máy in và chia sẻ dữ liệu. Công ty đã lắp đặt một Modem tích hợp chức năng của Router và Access Point. Một số nhân viên đưa ra các ý kiến sau:\nSwitch → Modem → Router.",
+    "content": "Một công ty có 5 phòng ban cần được kết nối mạng LAN để sử dụng chung máy in và chia sẻ dữ liệu. Công ty đã lắp đặt một Modem tích hợp chức năng của Router và Access Point. Một số nhân viên đưa ra các ý kiến sau:",
     "options": [
       {
         "id": "A",
@@ -68529,7 +68529,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       {
         "id": "a",
         "content": "Router cần được cấu hình để đảm bảo định tuyến và phân phối tín hiệu đến từng phòng ban.",
-        "correctAnswer": false
+        "correctAnswer": true
       },
       {
         "id": "b",
@@ -68539,7 +68539,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       {
         "id": "c",
         "content": "Nếu Modem không tích hợp chức năng Router, cần bổ sung các thiết bị theo thứ tự: Máy tính → Switch → Modem → Router.",
-        "correctAnswer": true
+        "correctAnswer": false
       },
       {
         "id": "d",
@@ -68552,7 +68552,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Đối chiếu từng ý với chức năng của Switch, Router và cách chia sẻ thư mục.",
       "level3_steps": "Thiết bị nào dùng để nối các máy tính trong cùng một phòng với nhau?"
     },
-    "explanation": "Đáp án chính thức: a) Sai, b) Đúng, c) Đúng, d) Đúng.",
+    "explanation": "Đáp án đúng: a) Đúng, b) Đúng, c) Sai, d) Đúng. Thứ tự đúng là Máy tính → Switch → Router → Modem. [Rà chuyên gia 13/12/2026: thầy duyệt sửa đợt 4 mạng; lệch nguyên văn/khóa gốc ghi trong báo cáo.]",
     "sourceDocTitle": "Bộ 10 đề thi thử TN THPT 2025 — Đề 6 — Phần II Câu 2"
   },
   {
@@ -76755,7 +76755,7 @@ export const INITIAL_QUESTIONS: Question[] = [
     "options": [
       {
         "id": "A",
-        "content": "Mở rộng băng thông của đường truyền (số bit truyền trên giây)."
+        "content": "Chuyển dữ liệu đến đúng thiết bị nhận theo địa chỉ MAC, giảm xung đột so với Hub."
       },
       {
         "id": "B",
@@ -76774,9 +76774,9 @@ export const INITIAL_QUESTIONS: Question[] = [
     "hints": {
       "level1_concept": "Switch kết nối các máy trong mạng LAN và chuyển tiếp khung dữ liệu đúng cổng đích, giúp mỗi kết nối dùng riêng băng thông.",
       "level2_formula": "Biến đổi số – tương tự là chức năng của Modem, không phải Switch.",
-      "level3_steps": "Phương án nào nói về băng thông của đường truyền?"
+      "level3_steps": "Switch dùng địa chỉ nào để chuyển dữ liệu tới đúng cổng của thiết bị nhận?"
     },
-    "explanation": "Đáp án chính thức: A. Switch mở rộng băng thông của đường truyền vì mỗi cổng của Switch có một miền xung đột riêng, các máy truyền đồng thời không tranh chấp băng thông như khi dùng Hub. Lưu ý: đáp án gốc của đề là B là sai — biến đổi dữ liệu số thành tín hiệu tương tự là chức năng của Modem (điều chế), không phải của Switch.",
+    "explanation": "Đáp án đúng: A. Switch chuyển dữ liệu theo địa chỉ MAC tới đúng thiết bị nhận, giảm xung đột so với Hub; biến đổi số – tương tự là Modem. [Rà chuyên gia 13/12/2026: thầy duyệt sửa đợt 4 mạng; lệch nguyên văn/khóa gốc ghi trong báo cáo.]",
     "sourceDocTitle": "Bộ 20 đề thi thử TN THPT 2025 — Đề 6 — Phần I Câu 6"
   },
   {
@@ -79462,13 +79462,13 @@ export const INITIAL_QUESTIONS: Question[] = [
         "content": "Đảm bảo dữ liệu được truyền chính xác và đầy đủ."
       }
     ],
-    "correctAnswer": "B",
+    "correctAnswer": "A",
     "hints": {
       "level1_concept": "IP định danh và định tuyến gói tin; TCP đảm bảo truyền tin cậy, có kết nối trước; UDP truyền nhanh, không cần thiết lập kết nối; DNS phân giải tên miền thành địa chỉ IP; DHCP cấp phát địa chỉ IP tự động.",
       "level2_formula": "Xác định giao thức nào chịu trách nhiệm cho công việc được mô tả trong câu hỏi.",
       "level3_steps": "Công việc này thuộc về giao thức nào trong bộ giao thức TCP/IP?"
     },
-    "explanation": "Đáp án theo file đáp án riêng danang_TIN-HOC-12-DAP-AN-4-DE.xlsx (Sheet1, cột Mã đề 0501): Phần I Câu 18 = B.",
+    "explanation": "Đáp án đúng: A. UDP truyền dữ liệu không cần thiết lập kết nối trước, không xác nhận, không bảo đảm tin cậy. [Rà chuyên gia 13/12/2026: thầy duyệt sửa đợt 4 mạng; lệch nguyên văn/khóa gốc ghi trong báo cáo.]",
     "sourceDocTitle": "Đề thi thử TN THPT 2026 Đà Nẵng — Mã đề 0501.pdf — Phần I Câu 18"
   },
   {
@@ -89517,13 +89517,13 @@ export const INITIAL_QUESTIONS: Question[] = [
         "content": "Router."
       }
     ],
-    "correctAnswer": "B",
+    "correctAnswer": "D",
     "hints": {
       "level1_concept": "Thiết bị mạng (Router, Switch, Modem, Access Point...) kết nối các máy tính thành mạng và chuyển dữ liệu giữa chúng.",
       "level2_formula": "Xác định thiết bị được hỏi và chức năng chính của nó trong mạng LAN/WAN.",
       "level3_steps": "Nhớ lại bảng chức năng: Router nối các mạng, Switch nối các máy trong mạng, Modem nối mạng với nhà cung cấp dịch vụ."
     },
-    "explanation": "Đáp án theo file đáp án riêng TIN HOC - HUONG DAN CHAM - 01-24.pdf (mã đề 0701): Câu 4 — B.",
+    "explanation": "Đáp án đúng: D. Router kết nối các mạng LAN khác nhau; Switch nối thiết bị trong cùng một LAN. [Rà chuyên gia 13/12/2026: thầy duyệt sửa đợt 4 mạng; lệch nguyên văn/khóa gốc ghi trong báo cáo.]",
     "sourceDocTitle": "Đề thi thử Tổng hợp Trà Vinh — 0701_Tra Vinh.pdf — Phần I Câu 4"
   },
   {
@@ -96039,13 +96039,13 @@ export const INITIAL_QUESTIONS: Question[] = [
         "content": "Repeater"
       }
     ],
-    "correctAnswer": "D",
+    "correctAnswer": "B",
     "hints": {
       "level1_concept": "Thiết bị mạng (modem, router, switch, access point) nối các máy tính thành mạng; mỗi thiết bị có chức năng riêng.",
       "level2_formula": "Xác định thiết bị được hỏi, rồi nhớ chức năng đặc trưng của nó trong mạng LAN và Internet.",
       "level3_steps": "Nhớ lại: thiết bị nào \"chia sẻ\" kết nối ra Internet, thiết bị nào \"chuyển tiếp\" gói tin trong mạng nội bộ?"
     },
-    "explanation": "Đáp án theo bảng ĐÁP ÁN cuối file 51__Đề_6.docx",
+    "explanation": "Đáp án đúng: B. Kết nối LAN nội bộ với Internet cần Router, thường kèm Modem; Repeater chỉ mở rộng tín hiệu. [Rà chuyên gia 13/12/2026: thầy duyệt sửa đợt 4 mạng; lệch nguyên văn/khóa gốc ghi trong báo cáo.]",
     "sourceDocTitle": "Đề thi thử 2025 51 — 51__Đề_6.docx — Phần I Câu 5"
   },
   {
@@ -100474,7 +100474,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       {
         "id": "b",
         "content": "Hệ thống mạng máy tính được sừ dụng kết nối máy tính, máy in trong nhà trường là một mạng Lan.",
-        "correctAnswer": false
+        "correctAnswer": true
       },
       {
         "id": "c",
@@ -100484,7 +100484,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       {
         "id": "d",
         "content": "Trong mạng được xây dựng trên tất cả các thiết bị trên máy tính phải có cấu hình phần cứng giống nhau thì mới có thể kết nối và trao đổi dữ liệu.",
-        "correctAnswer": true
+        "correctAnswer": false
       }
     ],
     "hints": {
@@ -100492,7 +100492,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Xác định đối tượng được hỏi (giao thức, địa chỉ IP, tên miền, thư điện tử) rồi đối chiếu với định nghĩa.",
       "level3_steps": "Nhớ lại: muốn hai máy \"hiểu nhau\" cần chung thứ gì; địa chỉ IP giống như địa chỉ nhà của máy tính."
     },
-    "explanation": "Đáp án theo file đáp án riêng 32_VUNG_TAU-THIEU_CAU_56__DAP_AN-VUNG_TAU-LAN_2-Made_4003.docx",
+    "explanation": "Đáp án đúng: a) Đúng, b) Đúng, c) Đúng, d) Sai. Mạng trong nhà trường là LAN; thiết bị trong mạng không cần cấu hình phần cứng giống nhau. [Rà chuyên gia 13/12/2026: thầy duyệt sửa đợt 4 mạng; lệch khóa gốc ghi trong báo cáo.]",
     "sourceDocTitle": "Đề thi thử 2025 32. VUNG TAU-THIEU CAU 56 — 32_VUNG_TAU-THIEU_CAU_56__VUNG_TAU-LAN_2-Made_4003.pdf — Phần II Câu 1"
   },
   {
