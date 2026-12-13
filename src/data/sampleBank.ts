@@ -44629,7 +44629,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       },
       {
         "id": "B",
-        "content": "Kết nối các thiết bị không dây vào mạng. Cho phép kết nối nhiều thiết bị vào mạng."
+        "content": "Kết nối nhiều thiết bị có dây vào cùng một mạng LAN."
       },
       {
         "id": "C",
@@ -44646,7 +44646,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Việc nối với đường truyền của nhà cung cấp dịch vụ là chức năng của modem/router.",
       "level3_steps": "Phương án nào nhắc đến đường truyền của nhà cung cấp dịch vụ?"
     },
-    "explanation": "Đáp án chính thức: C.",
+    "explanation": "Đáp án: C. Ghi chú rà chuyên gia 13/12/2026 (thầy duyệt): phương án B gốc gộp hai ý, nửa đầu cũng là khả năng Switch không có nên có 2 đáp án đúng; đã viết lại B thành khả năng thật của Switch, giữ khóa C.",
     "sourceDocTitle": "Bộ 20 đề thi thử TN THPT 2025 — Đề 2 — Phần I Câu 5"
   },
   {
@@ -49189,7 +49189,7 @@ export const INITIAL_QUESTIONS: Question[] = [
     "options": [
       {
         "id": "A",
-        "content": "Không hỗ trợ đa phương tiện."
+        "content": "TCP bảo đảm tin cậy nên có thể gây độ trễ, không phù hợp với truyền thời gian thực."
       },
       {
         "id": "B",
@@ -49206,11 +49206,11 @@ export const INITIAL_QUESTIONS: Question[] = [
     ],
     "correctAnswer": "A",
     "hints": {
-      "level1_concept": "TCP/IP có nhược điểm là không hỗ trợ đa phương tiện (theo chương trình).",
+      "level1_concept": "TCP bảo đảm tin cậy nên có thể gây độ trễ, không phù hợp với truyền thời gian thực.",
       "level2_formula": "TCP có kiểm soát luồng, có độ tin cậy và khả năng mở rộng, nên ba phương án còn lại không phải nhược điểm.",
       "level3_steps": "Đặc tính nào trong bốn phương án không đúng với khả năng thực tế của TCP/IP?"
     },
-    "explanation": "Đáp án chính thức: A.",
+    "explanation": "Đáp án: A. Ghi chú rà chuyên gia 13/12/2026 (thầy duyệt): 4 phương án gốc đều sai kiến thức, không có đáp án đúng; đã thay A bằng nhược điểm thật của TCP, giữ khóa A.",
     "sourceDocTitle": "Bộ 20 đề thi thử TN THPT 2025 — Đề 6 — Phần I Câu 7"
   },
   {
@@ -57806,7 +57806,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       {
         "id": "d",
         "content": "Nếu Modem không có chức năng Router, thứ tự kết nối cần bổ sung như sau: Máy tính → Switch → Router → Modem.",
-        "correctAnswer": false
+        "correctAnswer": true
       }
     ],
     "hints": {
@@ -57814,7 +57814,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Thứ tự kết nối từ máy tính ra Internet đi qua Switch, rồi Router, rồi Modem.",
       "level3_steps": "Thiết bị nào tạo sóng Wi-Fi khi Modem tích hợp Router không có chức năng Access Point?"
     },
-    "explanation": "Đáp án chính thức: a) Đúng, b) Đúng, c) Đúng, d) Sai.",
+    "explanation": "Đáp án: a) Đúng, b) Đúng, c) Đúng, d) Đúng. Ghi chú rà chuyên gia 13/12/2026 (thầy duyệt): khóa gốc ý d Sai, nhưng thứ tự Máy tính → Switch → Router → Modem đúng SGK Bài 3 nên đổi ý d thành Đúng.",
     "sourceDocTitle": "Bộ 20 đề thi thử TN THPT 2025 — Đề 15 — Phần II Câu 1"
   },
   {
@@ -63852,7 +63852,7 @@ export const INITIAL_QUESTIONS: Question[] = [
     "topicName": "Bài 4: Giao thức mạng",
     "chapterName": "Chủ đề 2: Mạng máy tính và Internet (Tuần 8 – 10)",
     "difficulty": "NhanBiet",
-    "content": "Việc trao đổi dữ liệu giữa các máy tính trong mạng cục bộ tuân thủ theo giao thức nào trong các giao thức dưới đây?",
+    "content": "Việc trao đổi dữ liệu giữa các máy tính trong mạng cục bộ ở tầng liên kết dữ liệu tuân thủ theo giao thức nào trong các giao thức dưới đây?",
     "options": [
       {
         "id": "A",
@@ -63877,7 +63877,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "DNS dùng phân giải tên miền, SMTP dùng gửi thư điện tử, còn Ethernet dùng trong mạng LAN.",
       "level3_steps": "Giao thức nào quy định cách các máy trong mạng LAN truy cập đường truyền chung?"
     },
-    "explanation": "Đáp án chính thức: C.",
+    "explanation": "Đáp án: C. Ghi chú rà chuyên gia 13/12/2026 (thầy duyệt): đề gốc cả Ethernet và TCP/IP đều đúng; đã bổ sung ngữ cảnh tầng liên kết dữ liệu, giữ khóa C.",
     "sourceDocTitle": "Bộ 10 đề thi thử TN THPT 2025 — Đề 1 — Phần I Câu 17"
   },
   {
@@ -66270,7 +66270,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       {
         "id": "a",
         "content": "Thiết bị bắt buộc dùng để kết nối các thiết bị với mạng Internet là modem.",
-        "correctAnswer": true
+        "correctAnswer": false
       },
       {
         "id": "b",
@@ -66293,7 +66293,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Đối chiếu từng ý với tình huống: modem, thiết bị phát Wi-Fi, switch trong phòng thực hành và việc máy không gửi được bài ra ngoài.",
       "level3_steps": "Máy trong phòng thực hành không gửi bài ra ngoài thì có thi trực tuyến qua Internet được không?"
     },
-    "explanation": "Đáp án chính thức: a) Đúng, b) Đúng, c) Đúng, d) Sai.",
+    "explanation": "Đáp án: a) Sai, b) Đúng, c) Đúng, d) Sai. Ghi chú rà chuyên gia 13/12/2026 (thầy duyệt): khóa gốc ý a Đúng, nhưng chữ bắt buộc gây sai vì còn ONT/Router tích hợp; đổi ý a thành Sai, thống nhất câu cùng nội dung đã sửa đợt 1.",
     "sourceDocTitle": "Bộ 10 đề thi thử TN THPT 2025 — Đề 3 — Phần II Câu 1"
   },
   {
@@ -67109,7 +67109,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       },
       {
         "id": "D",
-        "content": "Tăng phạm vi phủ sóng của mạng không dây."
+        "content": "Mã hoá toàn bộ dữ liệu truyền trên Internet."
       }
     ],
     "correctAnswer": "C",
@@ -67118,7 +67118,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Kết nối LAN với Internet là việc của router, cấp phát IP là việc của DHCP.",
       "level3_steps": "Thiết bị nào làm cầu nối để dữ liệu từ thiết bị không dây đi vào mạng LAN?"
     },
-    "explanation": "Đáp án chính thức: C.",
+    "explanation": "Đáp án: C. Ghi chú rà chuyên gia 13/12/2026 (thầy duyệt): phương án D gốc cũng đúng với Access Point nên có 2 đáp án đúng; đã đổi D thành chức năng sai rõ, giữ khóa C.",
     "sourceDocTitle": "Bộ 10 đề thi thử TN THPT 2025 — Đề 5 — Phần I Câu 18"
   },
   {
@@ -67253,7 +67253,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       },
       {
         "id": "D",
-        "content": "Mạng toàn cầu."
+        "content": "Mạng diện rộng."
       }
     ],
     "correctAnswer": "D",
@@ -67262,7 +67262,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Mạng nội bộ là LAN, mạng khu vực là MAN, còn WAN có phạm vi rộng nhất.",
       "level3_steps": "Trong các loại mạng LAN, MAN, WAN thì loại nào bao phủ phạm vi rộng nhất?"
     },
-    "explanation": "Đáp án chính thức: D.",
+    "explanation": "Đáp án: D. Ghi chú rà chuyên gia 13/12/2026 (thầy duyệt): phương án D gốc Mạng toàn cầu sai SGK và không phương án nào đúng; đã thay D bằng Mạng diện rộng, giữ khóa D.",
     "sourceDocTitle": "Bộ 10 đề thi thử TN THPT 2025 — Đề 5 — Phần I Câu 22"
   },
   {
@@ -67346,7 +67346,7 @@ export const INITIAL_QUESTIONS: Question[] = [
     "chapterName": "Chủ đề 2: Mạng máy tính và Internet (Tuần 8 – 10)",
     "difficulty": "ThongHieu",
     "type": "true_false",
-    "content": "Một công ty có 5 phòng ban cần được kết nối mạng LAN để sử dụng chung máy in và chia sẻ dữ liệu. Công ty đã lắp đặt một Modem tích hợp chức năng của Router và Access Point. Một số nhân viên đưa ra các ý kiến sau:\nSwitch → Modem → Router.",
+    "content": "Một công ty có 5 phòng ban cần được kết nối mạng LAN để sử dụng chung máy in và chia sẻ dữ liệu. Công ty đã lắp đặt một Modem tích hợp chức năng của Router và Access Point. Một số nhân viên đưa ra các ý kiến sau:",
     "options": [
       {
         "id": "A",
@@ -67370,12 +67370,12 @@ export const INITIAL_QUESTIONS: Question[] = [
       {
         "id": "a",
         "content": "Nếu Modem không tích hợp chức năng Router, cần bổ sung các thiết bị theo thứ tự: Máy tính → Switch → Modem → Router.",
-        "correctAnswer": true
+        "correctAnswer": false
       },
       {
         "id": "b",
         "content": "Router cần được cấu hình để đảm bảo định tuyến và phân phối tín hiệu đến từng phòng ban.",
-        "correctAnswer": false
+        "correctAnswer": true
       },
       {
         "id": "c",
@@ -67393,7 +67393,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Xét từng ý theo bảng đáp án chính thức: thứ tự bổ sung thiết bị, việc cấu hình router, quyền chia sẻ thư mục và thiết bị nối máy trong phòng.",
       "level3_steps": "Để nối các máy tính trong cùng một phòng vào mạng LAN thì dùng thiết bị nào?"
     },
-    "explanation": "Đáp án chính thức: a) Đúng, b) Sai, c) Đúng, d) Đúng.",
+    "explanation": "Đáp án: a) Sai, b) Đúng, c) Đúng, d) Đúng. Ghi chú rà chuyên gia 13/12/2026 (thầy duyệt): khóa gốc a Đúng/b Sai ngược kiến thức SGK Bài 3 (Modem sau Router; Router định tuyến tới các phòng ban) nên đổi a thành Sai, b thành Đúng; đồng thời xóa dòng rời Switch → Modem → Router. khỏi đề bài.",
     "sourceDocTitle": "Bộ 10 đề thi thử TN THPT 2025 — Đề 5 — Phần II Câu 1"
   },
   {
