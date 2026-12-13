@@ -283,6 +283,9 @@ function streamSocraticResponse(args: {
   isCorrect?: boolean;
   effectiveHistoryCount: number;
   apiKeys: string[];
+  // Key riêng của học sinh (dự phòng khi key máy chủ hết quota): chỉ dùng
+  // trong request này, không lưu máy chủ, không ghi log.
+  studentApiKey?: string;
   model: string;
   systemInstruction: string;
   userMessage: string;
@@ -295,6 +298,7 @@ function streamSocraticResponse(args: {
     isCorrect,
     effectiveHistoryCount,
     apiKeys,
+    studentApiKey,
     model,
     systemInstruction,
     userMessage,
@@ -305,7 +309,14 @@ function streamSocraticResponse(args: {
       const send = (obj: unknown) =>
         controller.enqueue(new TextEncoder().encode(sseEncode(obj)));
       try {
-        if (apiKeys.length === 0) throw new Error("NO_KEYS");
+        // Thứ tự: key máy chủ trước, key học sinh cuối cùng (chỉ khi máy chủ hết quota/lỗi).
+        const keyEntries: Array<{ key: string; source: "server" | "student" }> = [
+          ...apiKeys.map((key) => ({ key, source: "server" as const })),
+          ...(studentApiKey && !apiKeys.includes(studentApiKey)
+            ? [{ key: studentApiKey, source: "student" as const }]
+            : []),
+        ];
+        if (keyEntries.length === 0) throw new Error("NO_KEYS");
         const normalizedPreferred =
           LEGACY_MODEL_ALIASES[model?.trim()] || model?.trim() || DEFAULT_TEXT_MODEL;
         const candidateModels = Array.from(
@@ -313,13 +324,13 @@ function streamSocraticResponse(args: {
         ).filter(Boolean);
         let lastError: any = null;
         let done = false;
-        for (let keyIdx = 0; keyIdx < apiKeys.length && !done; keyIdx++) {
+        for (let keyIdx = 0; keyIdx < keyEntries.length && !done; keyIdx++) {
           for (const m of candidateModels) {
             let emittedAny = false;
             try {
               const result = await streamGeminiOnce(
                 m,
-                apiKeys[keyIdx],
+                keyEntries[keyIdx].key,
                 systemInstruction,
                 userMessage,
                 question,
@@ -333,6 +344,7 @@ function streamSocraticResponse(args: {
                 done: true,
                 modelUsed: result.modelUsed,
                 engine: "gemini",
+                keySource: keyEntries[keyIdx].source,
                 fullText: sanitizeTutorResponse(result.raw, question, { allowRevealAnswer }),
               });
               done = true;
@@ -358,7 +370,7 @@ function streamSocraticResponse(args: {
             }
           }
           if (!done && lastError && isQuotaOrAuthError(lastError)) {
-            const failedKey = apiKeys[keyIdx] || "";
+            const failedKey = keyEntries[keyIdx]?.source === "server" ? keyEntries[keyIdx].key : "";
             if (
               failedKey !== "" &&
               (lastError.status === 429 || (lastError.message || "").includes("429"))
@@ -383,6 +395,9 @@ function streamSocraticResponse(args: {
             engine: "offline_fallback",
             offline: true,
             offlineNote: OFFLINE_NOTE,
+            // Máy chủ hết quota/lỗi: client hiện hướng dẫn nhập API key riêng.
+            needsStudentKey: !studentApiKey,
+            studentKeyFailed: !!studentApiKey,
             fullText: safeFallback,
           });
         }
@@ -517,8 +532,12 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // Chỉ dùng key máy chủ; học sinh không cần (và không được) gửi key riêng.
+    // Mặc định key máy chủ. Key riêng của học sinh chỉ là dự phòng khi máy
+    // chủ hết quota/lỗi (client chỉ gửi sau khi nhận tín hiệu needsStudentKey);
+    // key học sinh không lưu máy chủ, không ghi log.
     const apiKeys = resolveSocraticKeys();
+    const rawStudentKey = typeof body.customApiKey === "string" ? body.customApiKey.trim() : "";
+    const studentApiKey = rawStudentKey.length >= 10 && rawStudentKey.length <= 200 ? rawStudentKey : "";
 
     // Lịch sử trao đổi thật (tối đa 6 lượt gần nhất) để tutor nhớ ngữ cảnh.
     const recentHistory = Array.isArray(history)
@@ -536,7 +555,7 @@ export async function POST(req: NextRequest) {
 
     // Nếu không có API Key (cả máy chủ lẫn học sinh), chạy bộ máy Offline nội bộ.
     // Chế độ stream tự gửi phân tích ngoại tuyến qua SSE nên bỏ qua nhánh JSON này.
-    if (apiKeys.length === 0 && body.stream !== true) {
+    if (apiKeys.length === 0 && !studentApiKey && body.stream !== true) {
       const rawFallback = generateSocraticGuidance(
         question,
         prompt,
@@ -554,6 +573,8 @@ export async function POST(req: NextRequest) {
         engine: "offline",
         offline: true,
         offlineNote: OFFLINE_NOTE,
+        needsStudentKey: true,
+        studentKeyFailed: false,
       });
     }
 
@@ -631,6 +652,7 @@ ${isDirectExplanation ? "Hãy trả lời trực tiếp, tối đa 2–3 dòng: 
         isCorrect,
         effectiveHistoryCount,
         apiKeys,
+        studentApiKey,
         model,
         systemInstruction,
         userMessage,
@@ -641,30 +663,38 @@ ${isDirectExplanation ? "Hãy trả lời trực tiếp, tối đa 2–3 dòng: 
     // Thử từng key theo thứ tự máy chủ -> học sinh; key hết lượt (429) hoặc
     // key lỗi thì thử key tiếp theo (có log để thầy kiểm tra).
     let aiResult: { text: string; modelUsed: string } | null = null;
+    let aiKeySource: "server" | "student" = "server";
     let aiErr: any = null;
-    for (let keyIdx = 0; keyIdx < apiKeys.length; keyIdx++) {
+    const keyEntries: Array<{ key: string; source: "server" | "student" }> = [
+      ...apiKeys.map((key) => ({ key, source: "server" as const })),
+      ...(studentApiKey && !apiKeys.includes(studentApiKey)
+        ? [{ key: studentApiKey, source: "student" as const }]
+        : []),
+    ];
+    for (let keyIdx = 0; keyIdx < keyEntries.length; keyIdx++) {
       try {
         aiResult = await callGeminiWithFallback(
           model,
-          apiKeys[keyIdx],
+          keyEntries[keyIdx].key,
           systemInstruction,
           userMessage
         );
+        aiKeySource = keyEntries[keyIdx].source;
         break;
       } catch (err: any) {
         aiErr = err;
         if (isQuotaOrAuthError(err)) {
-          const failedKey = apiKeys[keyIdx] || "";
-          const isServerKey = getServerGeminiKeys().includes(failedKey);
+          const failedKey = keyEntries[keyIdx].key;
+          const isServerKey = keyEntries[keyIdx].source === "server";
           const isQuota =
             err.status === 429 ||
             (err.message || "").includes("429") ||
             (err.message || "").includes("RESOURCE_EXHAUSTED");
-          if (failedKey !== "" && isQuota) {
+          if (failedKey !== "" && isQuota && isServerKey) {
             noteSocraticServerKeyQuotaExhausted(failedKey);
             console.warn("[Socratic] Key máy chủ hết lượt miễn phí (429) — tạm bỏ qua key này trong 60 giây.");
           }
-          if (keyIdx < apiKeys.length - 1) {
+          if (keyIdx < keyEntries.length - 1) {
             console.warn(
               `[Socratic] ${isServerKey ? "Key máy chủ" : "Key học sinh"} ${
                 isQuota ? "hết lượt miễn phí (429)" : "không hợp lệ"
@@ -689,6 +719,7 @@ ${isDirectExplanation ? "Hãy trả lời trực tiếp, tối đa 2–3 dòng: 
         response: safeAI,
         engine: "gemini",
         modelUsed: aiResult.modelUsed,
+        keySource: aiKeySource,
       });
     } else {
       console.warn(
@@ -712,7 +743,8 @@ ${isDirectExplanation ? "Hãy trả lời trực tiếp, tối đa 2–3 dòng: 
         engine: "offline_fallback",
         offline: true,
         offlineNote: OFFLINE_NOTE,
-        warning: aiErr?.message || "Đã chuyển sang bộ máy Offline do lỗi kết nối Gemini API.",
+        needsStudentKey: !studentApiKey,
+        studentKeyFailed: !!studentApiKey,
       });
     }
   } catch (error: any) {

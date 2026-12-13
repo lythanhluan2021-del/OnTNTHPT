@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { Question, SocraticMessage } from "@/types";
 import {
   generateSocraticGuidance,
@@ -34,6 +34,9 @@ async function consumeSocraticStream(
   offlineNote?: string;
   engine?: string;
   partial?: boolean;
+  needsStudentKey?: boolean;
+  studentKeyFailed?: boolean;
+  keySource?: string;
 }> {
   const reader = res.body?.getReader();
   if (!reader) throw new Error("Không đọc được luồng phản hồi.");
@@ -46,6 +49,9 @@ async function consumeSocraticStream(
     offlineNote?: string;
     engine?: string;
     partial?: boolean;
+    needsStudentKey?: boolean;
+    studentKeyFailed?: boolean;
+    keySource?: string;
   } = {};
   try {
     for (;;) {
@@ -92,6 +98,17 @@ async function consumeSocraticStream(
   return doneData;
 }
 
+// Key Gemini riêng của học sinh (dự phòng khi key máy chủ hết quota):
+// chỉ lưu trên máy học sinh, gửi kèm request sau khi máy chủ báo hết quota.
+const STUDENT_KEY_STORAGE = "sino_gemini_api_key";
+function readStudentKey(): string {
+  try {
+    return localStorage.getItem(STUDENT_KEY_STORAGE) || "";
+  } catch {
+    return "";
+  }
+}
+
 interface SocraticTutorDrawerProps {
   isOpen: boolean;
   onClose: () => void;
@@ -117,12 +134,175 @@ export const SocraticTutorDrawer: React.FC<SocraticTutorDrawerProps> = ({
   const [inputText, setInputText] = useState("");
   const [isTyping, setIsTyping] = useState(false);
   const [engineNote, setEngineNote] = useState<string | null>(null);
+  const [showKeyGuide, setShowKeyGuide] = useState(false);
+  const [keyInput, setKeyInput] = useState("");
+  const [keyError, setKeyError] = useState<string | null>(null);
+  const [keyBusy, setKeyBusy] = useState(false);
+  const [usingStudentKey, setUsingStudentKey] = useState(false);
+  // Đã nhận tín hiệu máy chủ hết quota trong phiên mở drawer này chưa:
+  // chỉ khi đó mới gửi kèm key học sinh (mặc định luôn key máy chủ).
+  const serverExhaustedRef = useRef(false);
+  const lastRequestRef = useRef<{
+    prompt: string;
+    history: Array<{ role: "student" | "tutor"; text: string }>;
+    studentCount: number;
+  } | null>(null);
+
+  // Gọi /api/socratic một lượt. Máy chủ hết quota/lỗi -> hiện hướng dẫn nhập
+  // key riêng; nếu học sinh đã lưu key từ trước thì tự thử lại bằng key đó.
+  const requestTutor = async (args: {
+    prompt: string;
+    history: Array<{ role: "student" | "tutor"; text: string }>;
+    studentCount: number;
+    messageId: string;
+    retriedWithStudentKey?: boolean;
+  }): Promise<void> => {
+    const { prompt, history, studentCount, messageId } = args;
+    lastRequestRef.current = { prompt, history, studentCount };
+    const includeKey = serverExhaustedRef.current ? readStudentKey() : "";
+    try {
+      const res = await fetch("/api/socratic", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          question,
+          prompt,
+          historyCount: studentCount,
+          history,
+          selectedOption,
+          isCorrect,
+          stream: true,
+          ...(includeKey ? { customApiKey: includeKey } : {}),
+        }),
+      });
+      const contentType = res.headers.get("content-type") || "";
+      let outcome: {
+        offline?: boolean;
+        offlineNote?: string;
+        needsStudentKey?: boolean;
+        studentKeyFailed?: boolean;
+        keySource?: string;
+      } = {};
+      if (res.ok && contentType.includes("text/event-stream")) {
+        outcome = await consumeSocraticStream(res, messageId, setMessages);
+      } else {
+        const data = await res.json().catch(() => ({}));
+        const text =
+          data.response ||
+          (messageId.startsWith("welcome-")
+            ? getInitialMessage()
+            : "Thầy chưa nhận được phản hồi. Em hãy thử gửi lại nhé!");
+        setMessages((prev) =>
+          prev.map((m) => (m.id === messageId ? { ...m, text } : m))
+        );
+        outcome = data;
+        if (!res.ok && !data.offlineNote) {
+          outcome = { ...data, offline: true };
+        }
+      }
+      if (outcome.keySource === "student") {
+        setUsingStudentKey(true);
+        setShowKeyGuide(false);
+        setKeyError(null);
+        setEngineNote(null);
+        return;
+      }
+      if (outcome.offline) {
+        serverExhaustedRef.current = true;
+        setEngineNote(
+          outcome.offlineNote ||
+            "Đang dùng gợi ý sẵn trong ngân hàng vì AI tạm thời không phản hồi."
+        );
+        const savedKey = readStudentKey();
+        if (outcome.needsStudentKey && savedKey && !includeKey && !args.retriedWithStudentKey) {
+          // Đã có key lưu sẵn: thử lại ngay bằng key của học sinh.
+          await requestTutor({ ...args, retriedWithStudentKey: true });
+          return;
+        }
+        if (outcome.needsStudentKey || outcome.studentKeyFailed) {
+          setShowKeyGuide(true);
+          if (outcome.studentKeyFailed) {
+            setKeyError("Key của em chưa dùng được (sai hoặc cũng hết lượt). Em kiểm tra lại hoặc tạo key mới nhé.");
+          }
+        }
+        return;
+      }
+      setEngineNote(null);
+    } catch (err) {
+      console.warn("Lỗi kết nối /api/socratic, kích hoạt Offline Engine:", err);
+      const rawAnswer =
+        studentCount === 0 && messageId.startsWith("welcome-")
+          ? getInitialMessage()
+          : generateSocraticGuidance(question, prompt, studentCount, selectedOption, isCorrect);
+      const safeAnswer = sanitizeTutorResponse(rawAnswer, question);
+      setEngineNote("Đang dùng gợi ý sẵn trong ngân hàng vì AI tạm thời không phản hồi.");
+      setMessages((prev) =>
+        prev.map((m) => (m.id === messageId ? { ...m, text: safeAnswer } : m))
+      );
+    } finally {
+      setIsTyping(false);
+    }
+  };
+
+  const handleSaveStudentKey = async () => {
+    const key = keyInput.trim();
+    if (key.length < 10) {
+      setKeyError("Em dán đủ API key đã sao chép từ Google AI Studio nhé.");
+      return;
+    }
+    setKeyBusy(true);
+    setKeyError(null);
+    try {
+      const res = await fetch("/api/socratic", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ testConnection: true, customApiKey: key }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.success) {
+        setKeyError(data.error || "Key chưa dùng được, em kiểm tra lại nhé.");
+        return;
+      }
+      try {
+        localStorage.setItem(STUDENT_KEY_STORAGE, key);
+      } catch {}
+      setKeyInput("");
+      setShowKeyGuide(false);
+      setUsingStudentKey(true);
+      serverExhaustedRef.current = true;
+      const last = lastRequestRef.current;
+      if (last) {
+        const retryId = "t-" + Date.now();
+        setMessages((prev) => [
+          ...prev,
+          { id: retryId, sender: "tutor", text: "", timestamp: Date.now() },
+        ]);
+        setIsTyping(true);
+        await requestTutor({ ...last, messageId: retryId, retriedWithStudentKey: true });
+      }
+    } catch {
+      setKeyError("Chưa kiểm tra được key do lỗi mạng, em thử lại nhé.");
+    } finally {
+      setKeyBusy(false);
+    }
+  };
+
+  const handleRemoveStudentKey = () => {
+    try {
+      localStorage.removeItem(STUDENT_KEY_STORAGE);
+    } catch {}
+    setUsingStudentKey(false);
+    setKeyError(null);
+  };
 
   // Khởi tạo lại hội thoại khi mở drawer hoặc đổi câu hỏi
   useEffect(() => {
     if (!isOpen) return;
 
     setEngineNote(null);
+    setShowKeyGuide(false);
+    setKeyError(null);
+    serverExhaustedRef.current = false;
 
     // Mặc định gọi Gemini bằng key máy chủ; gợi ý ngân hàng chỉ là dự phòng khi Gemini lỗi/hết quota.
     const chosenOpt = question.options?.find((o) => o.id === selectedOption);
@@ -148,62 +328,12 @@ export const SocraticTutorDrawer: React.FC<SocraticTutorDrawerProps> = ({
     ]);
     setIsTyping(true);
 
-    // Stream (SSE): chữ hiện dần từng đoạn để học sinh đọc được ngay vài giây
-    // đầu thay vì đợi cả câu trả lời. Nếu máy chủ trả JSON thường (dự phòng)
-    // thì hiển thị như trước.
-    fetch("/api/socratic", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        question,
-        prompt: initialPrompt,
-        historyCount: 0,
-        history: [],
-        selectedOption,
-        isCorrect,
-        stream: true,
-      }),
-    })
-      .then(async (res) => {
-        const contentType = res.headers.get("content-type") || "";
-        if (res.ok && contentType.includes("text/event-stream")) {
-          const doneData = await consumeSocraticStream(
-            res,
-            "welcome-" + question.id,
-            setMessages
-          );
-          if (doneData.offline && doneData.offlineNote) setEngineNote(doneData.offlineNote);
-          else setEngineNote(null);
-          return;
-        }
-        const data = await res.json();
-        const aiResponse = data.response || getInitialMessage();
-        setMessages([
-          {
-            id: "welcome-" + question.id,
-            sender: "tutor",
-            text: aiResponse,
-            timestamp: Date.now(),
-          },
-        ]);
-        if (data.offlineNote) setEngineNote(data.offlineNote); else if (!res.ok) setEngineNote("Đang dùng gợi ý sẵn trong ngân hàng vì AI tạm thời không phản hồi.");
-        else setEngineNote(null);
-      })
-      .catch((err) => {
-        console.warn("Lỗi gọi Gemini ban đầu, dùng fallback offline:", err);
-        setEngineNote("Đang dùng gợi ý sẵn trong ngân hàng vì AI tạm thời không phản hồi.");
-        setMessages([
-          {
-            id: "welcome-" + question.id,
-            sender: "tutor",
-            text: getInitialMessage(),
-            timestamp: Date.now(),
-          },
-        ]);
-      })
-      .finally(() => {
-        setIsTyping(false);
-      });
+    void requestTutor({
+      prompt: initialPrompt,
+      history: [],
+      studentCount: 0,
+      messageId: "welcome-" + question.id,
+    });
   }, [isOpen, question.id, hasAnswered, isCorrect, selectedOption]);
 
   if (!isOpen) return null;
@@ -240,57 +370,12 @@ export const SocraticTutorDrawer: React.FC<SocraticTutorDrawerProps> = ({
         text: m.text,
       }));
 
-    // Gửi yêu cầu tới Backend API tích hợp Gemini 3 thực thụ (stream SSE:
-    // chữ hiện dần, học sinh đọc được ngay vài giây đầu).
-    fetch("/api/socratic", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        question,
-        prompt: text,
-        historyCount: studentQuestionsCount,
-        history,
-        selectedOption,
-        isCorrect,
-        stream: true,
-      }),
-    })
-      .then(async (res) => {
-        const contentType = res.headers.get("content-type") || "";
-        if (res.ok && contentType.includes("text/event-stream")) {
-          const doneData = await consumeSocraticStream(res, streamId, setMessages);
-          if (doneData.offline && doneData.offlineNote) setEngineNote(doneData.offlineNote);
-          else setEngineNote(null);
-          return;
-        }
-        const data = await res.json();
-        const answerText =
-          data.response || "Thầy chưa nhận được phản hồi. Em hãy thử gửi lại nhé!";
-        setMessages((prev) =>
-          prev.map((m) => (m.id === streamId ? { ...m, text: answerText } : m))
-        );
-        if (data.offlineNote) setEngineNote(data.offlineNote); else if (!res.ok) setEngineNote("Đang dùng gợi ý sẵn trong ngân hàng vì AI tạm thời không phản hồi.");
-        else setEngineNote(null);
-      })
-      .catch((err) => {
-        console.warn("Lỗi kết nối /api/socratic, kích hoạt Offline Engine:", err);
-        // Fallback tức thì sang bộ máy nội bộ nếu mất mạng (điền vào bong bóng đã tạo)
-        const rawAnswer = generateSocraticGuidance(
-          question,
-          text,
-          studentQuestionsCount,
-          selectedOption,
-          isCorrect
-        );
-        const safeAnswer = sanitizeTutorResponse(rawAnswer, question);
-        setEngineNote("Đang dùng gợi ý sẵn trong ngân hàng vì AI tạm thời không phản hồi.");
-        setMessages((prev) =>
-          prev.map((m) => (m.id === streamId ? { ...m, text: safeAnswer } : m))
-        );
-      })
-      .finally(() => {
-        setIsTyping(false);
-      });
+    void requestTutor({
+      prompt: text,
+      history,
+      studentCount: studentQuestionsCount,
+      messageId: streamId,
+    });
   };
 
   // Các gợi ý câu hỏi nhanh tùy biến theo chuyên đề
@@ -365,7 +450,7 @@ export const SocraticTutorDrawer: React.FC<SocraticTutorDrawerProps> = ({
             <div className="flex items-center gap-1.5 sm:gap-2">
               <span className="px-2 py-1 rounded-neu-xs text-[10px] font-bold flex items-center gap-1 bg-emerald-100 dark:bg-emerald-950/80 text-emerald-800 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800" title="AI thật dùng key máy chủ, học sinh không cần nhập key">
                 <Sparkles className="w-3 h-3 text-amber-500" />
-                <span>AI thật</span>
+                <span>{usingStudentKey ? "AI thật • key của em" : "AI thật"}</span>
               </span>
 
               <button
@@ -384,6 +469,40 @@ export const SocraticTutorDrawer: React.FC<SocraticTutorDrawerProps> = ({
               <p className="text-[11px] text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 rounded-neu-sm px-2.5 py-1.5">
                 {engineNote}
               </p>
+            </div>
+          )}
+          {showKeyGuide && (
+            <div className="px-4 pt-2">
+              <div className="text-[11px] leading-relaxed text-slate-700 dark:text-slate-200 bg-blue-50 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-800 rounded-neu-sm px-3 py-2.5 space-y-1.5">
+                <p className="font-bold">AI của trường tạm hết lượt. Em dùng key miễn phí của mình để hỏi tiếp nhé:</p>
+                <p>1. Vào <a className="text-blue-600 dark:text-blue-400 underline font-semibold" href="https://aistudio.google.com/apikey" target="_blank" rel="noreferrer">aistudio.google.com/apikey</a>, đăng nhập Google.</p>
+                <p>2. Bấm <b>Create API key</b> rồi sao chép key.</p>
+                <p>3. Dán key vào ô dưới, bấm <b>Lưu key &amp; dùng tiếp</b>.</p>
+                <div className="flex items-center gap-2 pt-1">
+                  <input
+                    type="password"
+                    value={keyInput}
+                    onChange={(e) => setKeyInput(e.target.value)}
+                    onKeyDown={(e) => e.key === "Enter" && handleSaveStudentKey()}
+                    placeholder="Dán API key của em vào đây"
+                    className="flex-1 min-w-0 py-1.5 px-2.5 rounded-neu-sm bg-white dark:bg-[#181d24] text-xs text-slate-800 dark:text-slate-100 outline-none border border-slate-300 dark:border-slate-700 focus:border-blue-500"
+                  />
+                  <button
+                    onClick={handleSaveStudentKey}
+                    disabled={keyBusy || !keyInput.trim()}
+                    className="py-1.5 px-3 rounded-neu-sm bg-blue-600 text-white text-xs font-bold disabled:opacity-50 cursor-pointer whitespace-nowrap"
+                  >
+                    {keyBusy ? "Đang kiểm tra..." : "Lưu key & dùng tiếp"}
+                  </button>
+                </div>
+                {keyError && <p className="text-rose-600 dark:text-rose-400">{keyError}</p>}
+                <p className="text-slate-500 dark:text-slate-400">
+                  Key chỉ lưu trên máy của em, không lưu trên máy chủ trường.
+                  {usingStudentKey && (
+                    <> <button onClick={handleRemoveStudentKey} className="underline font-semibold cursor-pointer">Xóa key đã lưu</button></>
+                  )}
+                </p>
+              </div>
             </div>
           )}
           <div className="flex-1 overflow-y-auto p-4 space-y-3">

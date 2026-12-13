@@ -1,5 +1,8 @@
 # Tiến trình dự án OnTNTHPT
 
+Cập nhật: 2026-12-13 — Xóa ký hiệu lộ đáp án trong ý Đúng/Sai (CHƯA đẩy GitHub/deploy):
+- Thầy chụp câu Nghệ An TF còn ký hiệu (B-S)/(H-Đ)/(V-Đ) cuối ý và dấu ". " thừa đầu ý. Quét toàn sampleBank.ts: 40 chỗ ký hiệu (B/H/V-Đ/S) thuộc 5 câu TF Nghệ An (options + tfItems trùng nhau), 43 nội dung bắt đầu ". ". Đã xóa toàn bộ ký hiệu + dấu chấm thừa, giữ nguyên khóa. Quét lại 0 ký hiệu, 0 dấu chấm thừa, tsc 0 lỗi.
+
 Cập nhật: 2026-12-12 — Mở đáp án thi thử Tuần 24–25 theo trường (CHƯA đẩy GitHub/deploy):
 - Thầy duyệt làm thêm sau phân quyền giáo viên: giáo viên mở/khóa đáp án chỉ cho HS trường mình, admin mở toàn hệ thống hoặc riêng từng trường.
 - Trạng thái `Week24Settings` (src/lib/week24Reveal.ts, logic thuần): `revealedPaperIds` giữ nguyên nghĩa mở toàn cục để tương thích ngược dữ liệu cũ (Redis/Apps Script/tmp) và rollback; thêm `revealedBySchool` khóa theo tên trường chuẩn hoá. HS thấy đáp án khi toàn cục mở HOẶC trường mình mở; HS chưa gán trường chỉ theo toàn cục. Giáo viên khóa trường mình không gỡ được mở toàn cục.
@@ -2360,3 +2363,8 @@ Nhóm 5 — lớn, kỹ thuật toàn hệ thống: (18) Chấm điểm phía se
 - Dự phòng: Gemini lỗi/hết quota/mất mạng -> gợi ý ngân hàng (3 tầng) kèm banner rõ "Đang dùng gợi ý sẵn trong ngân hàng vì AI tạm thời hết lượt hoặc không phản hồi".
 - Kiểm tra cấu hình qua code: biến key máy chủ đã có đường đọc trong geminiTts.ts; máy local không có .env.local nên không xác nhận được giá trị trên Vercel từ đây (không in key). tsc 0 lỗi. Chưa đẩy/deploy, chưa kiểm chứng live sau sửa.
 - Giới hạn quota: key miễn phí dùng chung cả lớp/tỉnh có thể hết lượt giờ cao điểm; khi đó tự chuyển gợi ý sẵn, không chặn HS. Muốn bền vững cần thêm key khác project hoặc gói trả phí.
+
+## Sửa câu cảm biến sinh học + dự phòng API key học sinh (13/12/2026, local, chưa đẩy/deploy)
+- Q-TIN-TS25-B10-D05-MC-20: khóa gốc A Máy tính xách tay cũng có cảm biến vân tay như B Điện thoại thông minh (hai đáp án đúng, HS chọn B bị chấm sai). Đổi A thành "Màn hình máy tính thông thường.", khóa B, explanation ghi chú rà chuyên gia lệch nguyên văn. Quét toàn bank: chỉ 2 câu cùng stem, câu còn lại B10-D06-MC-15 đã A màn hình/khóa B từ đợt rà 12A.
+- Dự phòng hết quota AI (thầy yêu cầu): mặc định key máy chủ, không hiện ô nhập. Máy chủ hết quota/lỗi -> response offline kèm needsStudentKey, drawer hiện hướng dẫn 3 bước lấy key miễn phí tại aistudio.google.com/apikey + ô nhập; kiểm tra key qua testConnection rồi lưu localStorage máy HS (sino_gemini_api_key), tự hỏi lại câu vừa rồi. Key HS chỉ gửi kèm sau tín hiệu hết quota, máy chủ thử key máy chủ trước, key HS cuối; không lưu máy chủ, không log. Đã lưu key từ trước thì tự thử lại; key HS sai/hết lượt hiện lỗi + hướng dẫn tạo key mới, có nút xóa key. Huy hiệu "AI thật • key của em" khi dùng key HS.
+- tsc 0 lỗi, kiểm tra tĩnh thứ tự key/tín hiệu/localStorage đạt. Chưa đẩy/deploy, chưa kiểm chứng live/telephone thật.
