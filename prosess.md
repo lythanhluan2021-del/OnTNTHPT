@@ -1,5 +1,12 @@
 # Tiến trình dự án OnTNTHPT
 
+Cập nhật: 2026-12-13 — Trợ lý SINO phương án (a) thầy chốt (CHƯA đẩy GitHub/deploy):
+- Bối cảnh: bản tự gọi AI ngay khi mở cửa sổ trợ lý đã lỡ đẩy lên web (build A3Iv-WanQ6uUttGGo5_-y) trước khi thầy quyết lại; thầy chọn phương án (a): giữ cơ chế học sinh gửi yêu cầu mới gọi AI thật bằng key máy chủ, tiết kiệm lượt Gemini.
+- Hoàn tác trong `SocraticTutorDrawer.tsx`: useEffect mở drawer/đổi câu chỉ hiện định hướng/gợi ý sẵn (`getInitialSocraticMessage`), không gọi `/api/socratic`, không hiện trạng thái đang suy luận; học sinh gõ câu hỏi hoặc bấm gợi ý nhanh mới gọi AI. Reset trạng thái key học sinh/engineNote mỗi lần mở.
+- Nhãn huy hiệu đổi thành "AI thật: máy chủ • Key riêng (tùy chọn)", không nhấp nháy (animate chỉ còn ở chỉ báo đang suy luận sau khi học sinh gửi). Khi đang dùng key học sinh vẫn hiện "AI thật • key của em".
+- Giữ nguyên dự phòng hết quota vừa làm: máy chủ hết quota/lỗi mới hiện hướng dẫn 3 bước lấy key miễn phí tại aistudio.google.com/apikey + ô nhập key lưu localStorage máy học sinh, tự hỏi lại; mặc định luôn key máy chủ trước.
+- Kiểm chứng: grep xác nhận requestTutor chỉ còn gọi từ handleSendMessage + thử lại bằng key học sinh; tsc 0 lỗi. Chưa đẩy/deploy, chưa kiểm chứng live/điện thoại thật — bản live hiện tại vẫn là bản tự gọi khi mở cho tới khi đẩy bản này.
+
 Cập nhật: 2026-12-13 — Xóa ký hiệu lộ đáp án trong ý Đúng/Sai (CHƯA đẩy GitHub/deploy):
 - Thầy chụp câu Nghệ An TF còn ký hiệu (B-S)/(H-Đ)/(V-Đ) cuối ý và dấu ". " thừa đầu ý. Quét toàn sampleBank.ts: 40 chỗ ký hiệu (B/H/V-Đ/S) thuộc 5 câu TF Nghệ An (options + tfItems trùng nhau), 43 nội dung bắt đầu ". ". Đã xóa toàn bộ ký hiệu + dấu chấm thừa, giữ nguyên khóa. Quét lại 0 ký hiệu, 0 dấu chấm thừa, tsc 0 lỗi.
 

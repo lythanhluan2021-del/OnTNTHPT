@@ -295,45 +295,31 @@ export const SocraticTutorDrawer: React.FC<SocraticTutorDrawerProps> = ({
     setKeyError(null);
   };
 
-  // Khởi tạo lại hội thoại khi mở drawer hoặc đổi câu hỏi
+  // Khởi tạo lại hội thoại khi mở drawer hoặc đổi câu hỏi.
+  // Phương án (a) thầy chốt 13/12/2026: mở cửa sổ CHỈ hiện định hướng/gợi ý
+  // sẵn trong ngân hàng, KHÔNG tự gọi AI (tiết kiệm lượt Gemini). Học sinh
+  // gửi yêu cầu (gõ câu hỏi hoặc bấm gợi ý nhanh) mới gọi /api/socratic
+  // bằng key máy chủ; key riêng của học sinh chỉ là dự phòng khi hết quota.
   useEffect(() => {
     if (!isOpen) return;
 
     setEngineNote(null);
     setShowKeyGuide(false);
     setKeyError(null);
+    setUsingStudentKey(false);
+    setIsTyping(false);
     serverExhaustedRef.current = false;
+    lastRequestRef.current = null;
 
-    // Mặc định gọi Gemini bằng key máy chủ; gợi ý ngân hàng chỉ là dự phòng khi Gemini lỗi/hết quota.
-    const chosenOpt = question.options?.find((o) => o.id === selectedOption);
-    const chosenContent = chosenOpt ? ` "${chosenOpt.content}"` : "";
-
-    let initialPrompt = "";
-    if (hasAnswered && isCorrect === false && selectedOption) {
-      initialPrompt = `Tại sao em chọn phương án ${selectedOption}${chosenContent} cho câu hỏi này lại sai? Hãy giải thích ngắn gọn bản chất câu hỏi và bẫy tư duy của phương án này để em hiểu nguyên nhân.`;
-    } else if (hasAnswered && isCorrect === true) {
-      initialPrompt = `Em đã trả lời đúng phương án ${selectedOption}. Hãy tóm tắt nhanh 1-2 điểm then chốt cần ghi nhớ của câu này.`;
-    } else {
-      initialPrompt = `Em chưa rõ câu hỏi này. Hãy gợi mở tư duy và các từ khóa cần chú ý để em tự làm bài mà không lộ đáp án.`;
-    }
-
-    // Đặt thông báo tạm thời trong lúc Trợ lý Sino AI đang đọc đề và suy luận
     setMessages([
       {
         id: "welcome-" + question.id,
         sender: "tutor",
-        text: `🤖 *Trợ lý Sino AI đang đọc đề bài và phân tích tư duy cho câu hỏi này...*`,
+        text: getInitialMessage(),
         timestamp: Date.now(),
       },
     ]);
-    setIsTyping(true);
-
-    void requestTutor({
-      prompt: initialPrompt,
-      history: [],
-      studentCount: 0,
-      messageId: "welcome-" + question.id,
-    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isOpen, question.id, hasAnswered, isCorrect, selectedOption]);
 
   if (!isOpen) return null;
@@ -448,9 +434,9 @@ export const SocraticTutorDrawer: React.FC<SocraticTutorDrawerProps> = ({
             </div>
 
             <div className="flex items-center gap-1.5 sm:gap-2">
-              <span className="px-2 py-1 rounded-neu-xs text-[10px] font-bold flex items-center gap-1 bg-emerald-100 dark:bg-emerald-950/80 text-emerald-800 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800" title="AI thật dùng key máy chủ, học sinh không cần nhập key">
+              <span className="px-2 py-1 rounded-neu-xs text-[10px] font-bold flex items-center gap-1 bg-emerald-100 dark:bg-emerald-950/80 text-emerald-800 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800" title="Gửi câu hỏi là AI thật trả lời bằng key máy chủ, học sinh không cần nhập key. Key riêng chỉ dùng dự phòng khi máy chủ hết lượt.">
                 <Sparkles className="w-3 h-3 text-amber-500" />
-                <span>{usingStudentKey ? "AI thật • key của em" : "AI thật"}</span>
+                <span>{usingStudentKey ? "AI thật • key của em" : "AI thật: máy chủ • Key riêng (tùy chọn)"}</span>
               </span>
 
               <button
