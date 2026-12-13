@@ -415,7 +415,7 @@ function streamSocraticResponse(args: {
 
 
 const OFFLINE_NOTE =
-  "Đang dùng phân tích ngoại tuyến (bộ máy nội bộ theo gợi ý 3 tầng của câu hỏi) vì Gemini hết lượt miễn phí hoặc chưa có key — nạp key miễn phí để dùng phân tích AI.";
+  "Đang dùng gợi ý sẵn trong ngân hàng vì AI tạm thời hết lượt hoặc không phản hồi. Em vẫn học tiếp được, thử hỏi lại sau ít phút.";
 
 export async function POST(req: NextRequest) {
   // M18: yêu cầu đăng nhập — người lạ không dùng được quota/key của thầy
@@ -499,7 +499,6 @@ export async function POST(req: NextRequest) {
       history,
       selectedOption,
       isCorrect,
-      customApiKey,
       model = DEFAULT_TEXT_MODEL,
     }: {
       question: Question;
@@ -508,7 +507,6 @@ export async function POST(req: NextRequest) {
       history?: Array<{ role: "student" | "tutor"; text: string }>;
       selectedOption?: "A" | "B" | "C" | "D" | null;
       isCorrect?: boolean;
-      customApiKey?: string;
       model?: string;
     } = body;
 
@@ -519,7 +517,8 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const apiKeys = resolveSocraticKeys(customApiKey);
+    // Chỉ dùng key máy chủ; học sinh không cần (và không được) gửi key riêng.
+    const apiKeys = resolveSocraticKeys();
 
     // Lịch sử trao đổi thật (tối đa 6 lượt gần nhất) để tutor nhớ ngữ cảnh.
     const recentHistory = Array.isArray(history)

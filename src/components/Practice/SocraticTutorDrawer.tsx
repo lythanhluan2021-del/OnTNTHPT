@@ -8,7 +8,6 @@ import {
   sanitizeTutorResponse,
 } from "@/lib/socraticEngine";
 import { LatexRenderer } from "../UI/LatexRenderer";
-import { ApiKeyModal } from "./ApiKeyModal";
 import {
   X,
   Send,
@@ -18,7 +17,6 @@ import {
   Sparkles,
   HelpCircle,
   Lightbulb,
-  Key,
   Zap,
 } from "lucide-react";
 
@@ -118,53 +116,15 @@ export const SocraticTutorDrawer: React.FC<SocraticTutorDrawerProps> = ({
   const [messages, setMessages] = useState<SocraticMessage[]>([]);
   const [inputText, setInputText] = useState("");
   const [isTyping, setIsTyping] = useState(false);
-  const [isApiKeyModalOpen, setIsApiKeyModalOpen] = useState(false);
-  const [hasCustomKey, setHasCustomKey] = useState(false);
-  const [currentModel, setCurrentModel] = useState("gemini-3.5-flash-lite");
   const [engineNote, setEngineNote] = useState<string | null>(null);
-
-  // Đồng bộ trạng thái API Key từ LocalStorage
-  useEffect(() => {
-    if (typeof window !== "undefined") {
-      const savedKey = localStorage.getItem("custom_gemini_api_key") || "";
-      const savedModel =
-        localStorage.getItem("custom_gemini_model") || "gemini-3.5-flash-lite";
-      setHasCustomKey(!!savedKey);
-      setCurrentModel(savedModel);
-    }
-  }, [isOpen]);
 
   // Khởi tạo lại hội thoại khi mở drawer hoặc đổi câu hỏi
   useEffect(() => {
     if (!isOpen) return;
 
-    const savedKey =
-      typeof window !== "undefined"
-        ? localStorage.getItem("custom_gemini_api_key") || ""
-        : "";
-    const savedModel =
-      typeof window !== "undefined"
-        ? localStorage.getItem("custom_gemini_model") || "gemini-3.5-flash-lite"
-        : "gemini-3.5-flash-lite";
-
-    setHasCustomKey(!!savedKey);
-    setCurrentModel(savedModel);
     setEngineNote(null);
 
-    // Trường hợp 1: Chưa có API Key -> Dùng tin nhắn Offline nội bộ
-    if (!savedKey) {
-      setMessages([
-        {
-          id: "welcome-" + question.id,
-          sender: "tutor",
-          text: getInitialMessage(),
-          timestamp: Date.now(),
-        },
-      ]);
-      return;
-    }
-
-    // Trường hợp 2: Đã có API Key -> Kích hoạt ngay Gemini AI để phân tích ngữ cảnh thật
+    // Mặc định gọi Gemini bằng key máy chủ; gợi ý ngân hàng chỉ là dự phòng khi Gemini lỗi/hết quota.
     const chosenOpt = question.options?.find((o) => o.id === selectedOption);
     const chosenContent = chosenOpt ? ` "${chosenOpt.content}"` : "";
 
@@ -201,8 +161,6 @@ export const SocraticTutorDrawer: React.FC<SocraticTutorDrawerProps> = ({
         history: [],
         selectedOption,
         isCorrect,
-        customApiKey: savedKey,
-        model: savedModel,
         stream: true,
       }),
     })
@@ -216,9 +174,6 @@ export const SocraticTutorDrawer: React.FC<SocraticTutorDrawerProps> = ({
           );
           if (doneData.offline && doneData.offlineNote) setEngineNote(doneData.offlineNote);
           else setEngineNote(null);
-          if (doneData.modelUsed) {
-            setCurrentModel(doneData.modelUsed);
-          }
           return;
         }
         const data = await res.json();
@@ -231,14 +186,12 @@ export const SocraticTutorDrawer: React.FC<SocraticTutorDrawerProps> = ({
             timestamp: Date.now(),
           },
         ]);
-        if (data.offline && data.offlineNote) setEngineNote(data.offlineNote);
+        if (data.offlineNote) setEngineNote(data.offlineNote); else if (!res.ok) setEngineNote("Đang dùng gợi ý sẵn trong ngân hàng vì AI tạm thời không phản hồi.");
         else setEngineNote(null);
-        if (data.modelUsed) {
-          setCurrentModel(data.modelUsed);
-        }
       })
       .catch((err) => {
         console.warn("Lỗi gọi Gemini ban đầu, dùng fallback offline:", err);
+        setEngineNote("Đang dùng gợi ý sẵn trong ngân hàng vì AI tạm thời không phản hồi.");
         setMessages([
           {
             id: "welcome-" + question.id,
@@ -278,15 +231,6 @@ export const SocraticTutorDrawer: React.FC<SocraticTutorDrawerProps> = ({
     ]);
 
     const studentQuestionsCount = messages.filter((m) => m.sender === "student").length;
-    const customApiKey =
-      typeof window !== "undefined"
-        ? localStorage.getItem("custom_gemini_api_key") || ""
-        : "";
-    const model =
-      typeof window !== "undefined"
-        ? localStorage.getItem("custom_gemini_model") || "gemini-3.5-flash-lite"
-        : "gemini-3.5-flash-lite";
-
     // Lịch sử trao đổi thật (tối đa 6 lượt gần nhất) để tutor nhớ ngữ cảnh.
     // messages trong closure chưa gồm tin nhắn vừa gửi nên cộng thêm userMsg.
     const history = [...messages, userMsg]
@@ -308,8 +252,6 @@ export const SocraticTutorDrawer: React.FC<SocraticTutorDrawerProps> = ({
         history,
         selectedOption,
         isCorrect,
-        customApiKey,
-        model,
         stream: true,
       }),
     })
@@ -319,9 +261,6 @@ export const SocraticTutorDrawer: React.FC<SocraticTutorDrawerProps> = ({
           const doneData = await consumeSocraticStream(res, streamId, setMessages);
           if (doneData.offline && doneData.offlineNote) setEngineNote(doneData.offlineNote);
           else setEngineNote(null);
-          if (doneData.modelUsed) {
-            setCurrentModel(doneData.modelUsed);
-          }
           return;
         }
         const data = await res.json();
@@ -330,7 +269,7 @@ export const SocraticTutorDrawer: React.FC<SocraticTutorDrawerProps> = ({
         setMessages((prev) =>
           prev.map((m) => (m.id === streamId ? { ...m, text: answerText } : m))
         );
-        if (data.offline && data.offlineNote) setEngineNote(data.offlineNote);
+        if (data.offlineNote) setEngineNote(data.offlineNote); else if (!res.ok) setEngineNote("Đang dùng gợi ý sẵn trong ngân hàng vì AI tạm thời không phản hồi.");
         else setEngineNote(null);
       })
       .catch((err) => {
@@ -344,6 +283,7 @@ export const SocraticTutorDrawer: React.FC<SocraticTutorDrawerProps> = ({
           isCorrect
         );
         const safeAnswer = sanitizeTutorResponse(rawAnswer, question);
+        setEngineNote("Đang dùng gợi ý sẵn trong ngân hàng vì AI tạm thời không phản hồi.");
         setMessages((prev) =>
           prev.map((m) => (m.id === streamId ? { ...m, text: safeAnswer } : m))
         );
@@ -423,22 +363,10 @@ export const SocraticTutorDrawer: React.FC<SocraticTutorDrawerProps> = ({
             </div>
 
             <div className="flex items-center gap-1.5 sm:gap-2">
-              <button
-                type="button"
-                onClick={() => setIsApiKeyModalOpen(true)}
-                className={`px-2 py-1 rounded-neu-xs text-[10px] font-bold flex items-center gap-1 transition shadow-neu-flat-xs dark:shadow-none active:shadow-neu-inset cursor-pointer ${
-                  hasCustomKey
-                    ? "bg-emerald-100 dark:bg-emerald-950/80 text-emerald-800 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800"
-                    : "bg-amber-100 dark:bg-amber-950/80 text-amber-800 dark:text-amber-300 border border-amber-300 dark:border-amber-800 animate-pulse"
-                }`}
-                title="Cấu hình Google Gemini AI Key miễn phí"
-              >
-                <Key className="w-3 h-3 text-blue-600 dark:text-blue-400" />
-                <span>
-                  {hasCustomKey ? "Gemini 3 (AI Thực)" : "Bật AI Thực (Miễn phí)"}
-                </span>
-                <Sparkles className="w-2.5 h-2.5 text-amber-500" />
-              </button>
+              <span className="px-2 py-1 rounded-neu-xs text-[10px] font-bold flex items-center gap-1 bg-emerald-100 dark:bg-emerald-950/80 text-emerald-800 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800" title="AI thật dùng key máy chủ, học sinh không cần nhập key">
+                <Sparkles className="w-3 h-3 text-amber-500" />
+                <span>AI thật</span>
+              </span>
 
               <button
                 onClick={onClose}
@@ -492,9 +420,7 @@ export const SocraticTutorDrawer: React.FC<SocraticTutorDrawerProps> = ({
               <div className="flex items-center gap-2 text-slate-500 dark:text-slate-400 text-xs pl-8">
                 <span className="w-2 h-2 rounded-full bg-blue-500 animate-ping" />
                 <span className="animate-pulse">
-                  {hasCustomKey
-                    ? `Trợ lý Sino AI đang suy luận...`
-                    : "Trợ lý Sino AI đang phân tích dữ liệu..."}
+                  Trợ lý Sino AI đang suy luận...
                 </span>
               </div>
             )}
@@ -539,15 +465,6 @@ export const SocraticTutorDrawer: React.FC<SocraticTutorDrawerProps> = ({
         </div>
       </div>
 
-      {/* Modal Cấu hình & Hướng dẫn lấy Key Gemini miễn phí */}
-      <ApiKeyModal
-        isOpen={isApiKeyModalOpen}
-        onClose={() => setIsApiKeyModalOpen(false)}
-        onKeySaved={(newKey, newModel) => {
-          setHasCustomKey(!!newKey);
-          setCurrentModel(newModel);
-        }}
-      />
     </>
   );
 };

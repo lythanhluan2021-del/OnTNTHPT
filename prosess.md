@@ -2332,3 +2332,31 @@ Nhóm 5 — lớn, kỹ thuật toàn hệ thống: (18) Chấm điểm phía se
 - Nhãn "Luyện lại — không tính điểm chính thức" trong phòng thi, khi xem lại kết quả luyện và modal kết quả ("Điểm luyện lại"). Quy tắc mở đáp án áp dụng như lần đầu (chưa mở thì server lược correctAnswer + giao diện khóa đáp án). Bài luyện lại không vào lịch sử local chính thức, không cập nhật lộ trình "Hôm nay"/điểm ước lượng/việc thi thử trong ngày. Trạng thái đề + xếp hạng + báo cáo đổi sang điểm lần đầu (trước lấy cao nhất) và lọc isPracticeRetake phòng dữ liệu cũ.
 - Kiểm chứng: tsc 0 lỗi; script ~/workspace/thu-suc/work/scripts/test-week24-retake.js 13/13 (gửi lén, luyện trước chính thức, mở lại lượt, xếp hạng/TB giữ điểm lần đầu). Chưa đẩy GitHub/deploy, chưa kiểm chứng điện thoại/tài khoản thật.
 - Giới hạn: giáo viên không xem được các lần luyện lại (không lưu); kết quả luyện lại chỉ xem ngay sau khi nộp, thoát ra là mất (xem lại trên thẻ đề vẫn là bài chính thức); nút thi lại chỉ ở màn Tuần 24–25 + modal kết quả, mục gợi ý thi thử trong "Hôm nay" vẫn báo đã làm chính thức.
+
+## Rà chuyên gia mạng đợt 1 (câu 1–8/64) — thầy duyệt 22:15 ngày 12/12/2026, ĐÃ SỬA LOCAL, chưa đẩy/deploy
+- Q-TIN-12B-MC-022 + Q-TIN-CD3-MC-046: phương án A đổi thành "Liên lạc với nhau – thiết bị – thông tin – dữ liệu" (A gốc cũng đúng nghĩa như D), giữ khóa D.
+- Q-TIN-12B-TF-006 + Q-TIN-12B-B4-TF-006: khóa ý d (đặt tên chia sẻ) Sai→Đúng (Advanced Sharing có Share name), a/b/c/d đều Đúng.
+- Q-TIN-12B-B4-MC-009 + Q-TIN-12B-B4-MC-098: đề sửa thành giao thức truyền tải trang web (đề gốc biểu diễn/mã hoá là HTML, không đáp án đúng), giữ khóa C (HTTP).
+- Q-TIN-12B-B4-TF-007: khóa ý c (cắm cáp thẳng vào Internet) Đúng→Sai.
+- Q-TIN-12B-B4-TF-037: khóa ý a (modem bắt buộc) Đúng→Sai.
+- Explanation từng câu ghi chú phần lệch nguyên văn/khóa gốc. Rà lại lần hai: 4 MC mỗi câu 1 đáp án đúng, phương án không trùng; 4 TF khóa khớp explanation. tsc 0 lỗi. Còn 56/64 câu mạng chờ duyệt đợt 2–8.
+
+## Rà chuyên gia mạng đợt 2 (câu 9–16/64) — thầy duyệt 13/12/2026, ĐÃ SỬA LOCAL, chưa đẩy/deploy
+- Q-TIN-CD3-MC-004: phương án A "Sóng điện từ"→"Sóng âm" (A gốc cũng đúng), giữ khóa B.
+- Q-TIN-CD3-MC-030: phương án D→"Dễ mở rộng phạm vi phủ sóng" (D gốc cũng không phải ưu điểm), giữ khóa B.
+- Q-TIN-CD3-MC-123: bổ sung ngữ cảnh thiết bị chỉ có cổng USB-C, giữ khóa A. Q-TIN-CD3-MC-128: bổ sung ngữ cảnh kết nối không dây qua trạm thu phát Wi-Fi trong LAN, giữ khóa A.
+- Q-TIN-CD3-TF-163 ý c→Sai; Q-TIN-CD3-TF-167 ý c→Sai; Q-TIN-CD3-TF-169 ý a→Sai; Q-TIN-CD3-TF-184 ý d→Sai.
+- Explanation từng câu ghi chú lệch nguyên văn/khóa gốc. Rà lần hai: 4 MC phương án không trùng, mỗi câu 1 đáp án đúng; 4 TF khóa khớp đề xuất. tsc 0 lỗi. Còn 48/64 câu mạng chờ duyệt đợt 3–8.
+## Rà chuyên gia mạng đợt 3 (câu 17–24/64) — thầy duyệt 13/12/2026, ĐÃ SỬA LOCAL, chưa đẩy/deploy
+- B20-D02-MC-05 viết lại B thành khả năng thật của Switch, giữ C. B20-D06-MC-07 thay A bằng nhược điểm thật của TCP (độ trễ), giữ A, sửa hint tương ứng.
+- B20-D15-TF-01 ý d→Đúng. B10-D01-MC-17 bổ sung ngữ cảnh tầng liên kết dữ liệu, giữ C. B10-D03-TF-01 ý a→Sai.
+- B10-D05-MC-18 đổi D thành chức năng sai rõ (mã hoá toàn bộ dữ liệu trên Internet), giữ C. B10-D05-MC-22 D→Mạng diện rộng, giữ D.
+- B10-D05-TF-01 a→Sai, b→Đúng, xóa dòng rời "Switch → Modem → Router." khỏi đề.
+- Explanation ghi chú lệch nguyên văn/khóa gốc. Rà lần hai: 5 MC phương án không trùng, mỗi câu 1 đáp án đúng; 3 TF khóa khớp đề xuất/explanation. tsc 0 lỗi. Còn 40/64 câu mạng chờ duyệt đợt 4–8.
+
+## Bật AI thật mặc định bằng key máy chủ (13/12/2026, thầy duyệt)
+- Kiểm thử live bằng tài khoản HS: trợ lý hoạt động ở Luyện tập + Thử sức nhưng còn nút "Bật AI Thực (Miễn phí)"; HS chưa nhập key riêng thì tin đầu dùng gợi ý tích hợp sẵn. Thầy duyệt bật AI thật mặc định bằng key máy chủ.
+- Sửa local: SocraticTutorDrawer bỏ nút Bật AI Thực/ApiKeyModal/đọc key+model localStorage; mở drawer là gọi /api/socratic ngay (stream), gửi câu hỏi cũng không kèm customApiKey/model. Huy hiệu "AI thật". Route chỉ resolveSocraticKeys() (key máy chủ GEMINI_API_KEYS/GEMINI_API_KEY/GOOGLE_TTS_API_KEY, luân phiên + chặn key 429 60s), bỏ qua key HS gửi kèm. Rate limit 30/phút/user + 120/phút/IP, sanitize/không lộ đáp án giữ nguyên.
+- Dự phòng: Gemini lỗi/hết quota/mất mạng -> gợi ý ngân hàng (3 tầng) kèm banner rõ "Đang dùng gợi ý sẵn trong ngân hàng vì AI tạm thời hết lượt hoặc không phản hồi".
+- Kiểm tra cấu hình qua code: biến key máy chủ đã có đường đọc trong geminiTts.ts; máy local không có .env.local nên không xác nhận được giá trị trên Vercel từ đây (không in key). tsc 0 lỗi. Chưa đẩy/deploy, chưa kiểm chứng live sau sửa.
+- Giới hạn quota: key miễn phí dùng chung cả lớp/tỉnh có thể hết lượt giờ cao điểm; khi đó tự chuyển gợi ý sẵn, không chặn HS. Muốn bền vững cần thêm key khác project hoặc gói trả phí.
