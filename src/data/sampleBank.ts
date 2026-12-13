@@ -135603,7 +135603,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       },
       {
         "id": "B",
-        "content": "Mở rộng băng thông Internet."
+        "content": "Mở rộng vùng phủ sóng Wi-Fi."
       },
       {
         "id": "C",
@@ -135620,7 +135620,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Xác định thiết bị hoặc công nghệ được hỏi (router, switch, modem, cáp, Wi-Fi) và nhớ chức năng đặc trưng của nó.",
       "level3_steps": "Nhớ lại bảng phân biệt các thiết bị mạng: thiết bị nào kết nối, thiết bị nào chuyển mạch, thiết bị nào phát sóng không dây."
     },
-    "explanation": "Đáp án theo dấu * trong bản TKN đã thêm sao (file star-de56.docx). Đáp án đúng là B: Mở rộng băng thông Internet..",
+    "explanation": "Access Point mở rộng vùng phủ sóng Wi-Fi (SGK Bài 3); định tuyến là của Router, điều chế/giải điều chế là của Modem. Đáp án đúng là B: Mở rộng vùng phủ sóng Wi-Fi. (Rà chuyên gia 13/12/2026, thầy duyệt: phương án B gốc \"Mở rộng băng thông Internet\" sai kiến thức, đã sửa lệch nguyên văn, giữ khóa B.)",
     "sourceDocTitle": "TKN Đề 56 —  — Phần I Câu 3"
   },
   {
@@ -138043,13 +138043,13 @@ export const INITIAL_QUESTIONS: Question[] = [
         "content": "Chặn truy cập các website độc hại."
       }
     ],
-    "correctAnswer": "A",
+    "correctAnswer": "B",
     "hints": {
       "level1_concept": "Giao thức mạng là tập quy tắc chuẩn để các thiết bị trao đổi dữ liệu; mỗi giao thức hoạt động ở một tầng và dùng một cổng riêng.",
       "level2_formula": "Xác định giao thức hoặc khái niệm được hỏi rồi nhớ tầng, cổng hoặc chức năng tương ứng của nó.",
       "level3_steps": "Nhớ lại các giao thức quen thuộc (TCP, UDP, HTTP, DNS, FTP) và vai trò của địa chỉ IP trong việc định danh thiết bị."
     },
-    "explanation": "Đáp án theo dấu * trong bản TKN đã thêm sao (file star-de58.docx). Đáp án đúng là A: Dịch địa chỉ IP thành tên miền..",
+    "explanation": "DNS phân giải tên miền thành địa chỉ IP để người dùng truy cập website dễ dàng (SGK Bài 4). Đáp án đúng là B: Dịch tên miền thành địa chỉ IP giúp truy cập dễ dàng. (Rà chuyên gia 13/12/2026, thầy duyệt: khóa gốc A ngược chức năng DNS, đã đổi khóa thành B.)",
     "sourceDocTitle": "TKN Đề 58 —  — Phần I Câu 23"
   },
   {
@@ -142810,7 +142810,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       },
       {
         "id": "D",
-        "content": "Diện rộng."
+        "content": "Cục bộ không dây."
       }
     ],
     "correctAnswer": "A",
@@ -142819,7 +142819,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Xác định thiết bị hoặc công nghệ được hỏi (router, switch, modem, cáp, Wi-Fi) và nhớ chức năng đặc trưng của nó.",
       "level3_steps": "Nhớ lại bảng phân biệt các thiết bị mạng: thiết bị nào kết nối, thiết bị nào chuyển mạch, thiết bị nào phát sóng không dây."
     },
-    "explanation": "Đáp án theo dấu * trong bản TKN đã thêm sao (file star-de64.docx). Đáp án đúng là A: Toàn cầu..",
+    "explanation": "Internet là mạng có phạm vi toàn cầu. Đáp án đúng là A: Toàn cầu. (Rà chuyên gia 13/12/2026, thầy duyệt: phương án D gốc \"Diện rộng\" cũng đúng vì Internet là WAN đặc biệt phạm vi toàn cầu, đã sửa D thành \"Cục bộ không dây\" lệch nguyên văn để chỉ còn một đáp án đúng, giữ khóa A.)",
     "sourceDocTitle": "TKN Đề 64 —  — Phần I Câu 18"
   },
   {
@@ -144313,7 +144313,7 @@ export const INITIAL_QUESTIONS: Question[] = [
     "topicName": "Bài 3: Một số thiết bị Mạng thông dụng",
     "chapterName": "Chủ đề 2: Mạng máy tính và Internet (Tuần 8 – 10)",
     "difficulty": "ThongHieu",
-    "content": "Thiết bị mạng nào sau đây được sử dụng để kết nối mạng LAN với mạng WLAN?",
+    "content": "Thiết bị mạng chuyên dụng nào sau đây được sử dụng để kết nối mạng LAN với mạng WLAN?",
     "options": [
       {
         "id": "A",
@@ -144332,13 +144332,13 @@ export const INITIAL_QUESTIONS: Question[] = [
         "content": "Modem."
       }
     ],
-    "correctAnswer": "C",
+    "correctAnswer": "B",
     "hints": {
       "level1_concept": "Mạng máy tính kết nối các thiết bị để chia sẻ tài nguyên; mỗi thiết bị mạng có vai trò riêng (kết nối, chuyển tiếp, phát sóng).",
       "level2_formula": "Xác định thiết bị hoặc công nghệ được hỏi (router, switch, modem, cáp, Wi-Fi) và nhớ chức năng đặc trưng của nó.",
       "level3_steps": "Nhớ lại bảng phân biệt các thiết bị mạng: thiết bị nào kết nối, thiết bị nào chuyển mạch, thiết bị nào phát sóng không dây."
     },
-    "explanation": "Đáp án theo dấu * trong bản TKN đã thêm sao (file star-de68.docx). Đáp án đúng là C: Router..",
+    "explanation": "Access Point là thiết bị cầu nối mạng không dây WLAN vào mạng LAN có dây (SGK Bài 3); Router nối các mạng và định tuyến ra Internet. Đáp án đúng là B: Access Point. (Rà chuyên gia 13/12/2026, thầy duyệt: khóa gốc C Router không đúng ý đồ SGK, đã đổi khóa thành B và thêm chữ \"chuyên dụng\" vào đề lệch nguyên văn để tránh tranh cãi Router Wi-Fi tích hợp Access Point.)",
     "sourceDocTitle": "TKN Đề 68 —  — Phần I Câu 8"
   },
   {
@@ -144368,13 +144368,13 @@ export const INITIAL_QUESTIONS: Question[] = [
         "content": "Switch xác định đường đi tối ưu trong mạng máy tính để chuyển tiếp dữ liệu."
       }
     ],
-    "correctAnswer": "A",
+    "correctAnswer": "C",
     "hints": {
       "level1_concept": "Mạng máy tính kết nối các thiết bị để chia sẻ tài nguyên; mỗi thiết bị mạng có vai trò riêng (kết nối, chuyển tiếp, phát sóng).",
       "level2_formula": "Xác định thiết bị hoặc công nghệ được hỏi (router, switch, modem, cáp, Wi-Fi) và nhớ chức năng đặc trưng của nó.",
       "level3_steps": "Nhớ lại bảng phân biệt các thiết bị mạng: thiết bị nào kết nối, thiết bị nào chuyển mạch, thiết bị nào phát sóng không dây."
     },
-    "explanation": "Đáp án theo dấu * trong bản TKN đã thêm sao (file star-de68.docx). Đáp án đúng là A: Switch kết nối với ISP để chuyển tiếp dữ liệu..",
+    "explanation": "Switch xây dựng bảng địa chỉ MAC và chuyển tiếp dữ liệu qua cổng kết nối tới thiết bị đích (SGK Bài 3); kết nối với ISP là vai trò phía Modem/Router. Đáp án đúng là C. (Rà chuyên gia 13/12/2026, thầy duyệt: khóa gốc A sai kiến thức, đã đổi khóa thành C.)",
     "sourceDocTitle": "TKN Đề 68 —  — Phần I Câu 9"
   },
   {
@@ -144404,13 +144404,13 @@ export const INITIAL_QUESTIONS: Question[] = [
         "content": "TCP không yêu cầu thiết lập kết nối trước khi truyền dữ liệu."
       }
     ],
-    "correctAnswer": "C",
+    "correctAnswer": "B",
     "hints": {
       "level1_concept": "Giao thức mạng là tập quy tắc chuẩn để các thiết bị trao đổi dữ liệu; mỗi giao thức hoạt động ở một tầng và dùng một cổng riêng.",
       "level2_formula": "Xác định giao thức hoặc khái niệm được hỏi rồi nhớ tầng, cổng hoặc chức năng tương ứng của nó.",
       "level3_steps": "Nhớ lại các giao thức quen thuộc (TCP, UDP, HTTP, DNS, FTP) và vai trò của địa chỉ IP trong việc định danh thiết bị."
     },
-    "explanation": "Đáp án theo dấu * trong bản TKN đã thêm sao (file star-de68.docx). Đáp án đúng là C: TCP xác định địa chỉ IP máy nhận để chuyển tiếp dữ liệu..",
+    "explanation": "TCP yêu cầu máy nhận xác nhận đã nhận được gói tin, bảo đảm truyền dữ liệu tin cậy, đúng thứ tự (SGK Bài 4); xác định địa chỉ IP máy nhận và định tuyến là việc của IP. Đáp án đúng là B. (Rà chuyên gia 13/12/2026, thầy duyệt: khóa gốc C sai kiến thức, đã đổi khóa thành B.)",
     "sourceDocTitle": "TKN Đề 68 —  — Phần I Câu 10"
   },
   {
@@ -145216,13 +145216,13 @@ export const INITIAL_QUESTIONS: Question[] = [
         "content": "Chia dữ liệu thành các gói nhỏ."
       }
     ],
-    "correctAnswer": "D",
+    "correctAnswer": "A",
     "hints": {
       "level1_concept": "Giao thức mạng là tập quy tắc chuẩn để các thiết bị trao đổi dữ liệu; mỗi giao thức hoạt động ở một tầng và dùng một cổng riêng.",
       "level2_formula": "Xác định giao thức hoặc khái niệm được hỏi rồi nhớ tầng, cổng hoặc chức năng tương ứng của nó.",
       "level3_steps": "Nhớ lại các giao thức quen thuộc (TCP, UDP, HTTP, DNS, FTP) và vai trò của địa chỉ IP trong việc định danh thiết bị."
     },
-    "explanation": "Đáp án theo dấu * trong bản TKN đã thêm sao (file star-de69.docx). Đáp án đúng là D: Chia dữ liệu thành các gói nhỏ..",
+    "explanation": "Giao thức IP thiết lập địa chỉ và dẫn đường các gói dữ liệu trong mạng Internet (SGK Bài 4); chia dữ liệu thành các gói nhỏ, đánh số là vai trò của TCP. Đáp án đúng là A. (Rà chuyên gia 13/12/2026, thầy duyệt: khóa gốc D sai kiến thức, đã đổi khóa thành A.)",
     "sourceDocTitle": "TKN Đề 69 —  — Phần I Câu 3"
   },
   {
@@ -152543,13 +152543,13 @@ export const INITIAL_QUESTIONS: Question[] = [
         "content": "Địa chỉ duy nhất được gắn với mỗi thiết bị mạng Ethernet."
       }
     ],
-    "correctAnswer": "B",
+    "correctAnswer": "D",
     "hints": {
       "level1_concept": "Mạng máy tính kết nối các thiết bị để chia sẻ tài nguyên; mỗi thiết bị mạng có vai trò riêng (kết nối, chuyển tiếp, phát sóng).",
       "level2_formula": "Xác định thiết bị hoặc công nghệ được hỏi (router, switch, modem, cáp, Wi-Fi) và nhớ chức năng đặc trưng của nó.",
       "level3_steps": "Nhớ lại bảng phân biệt các thiết bị mạng: thiết bị nào kết nối, thiết bị nào chuyển mạch, thiết bị nào phát sóng không dây."
     },
-    "explanation": "Đáp án theo dấu * trong bản TKN đã thêm sao (file star-de77.docx). Đáp án đúng là B: Địa chỉ địa lý của một thiết bị trên mạng..",
+    "explanation": "Địa chỉ MAC là địa chỉ duy nhất được gắn với mỗi thiết bị/giao diện mạng Ethernet, dùng để Switch chuyển tiếp dữ liệu trong LAN. Đáp án đúng là D. (Rà chuyên gia 13/12/2026, thầy duyệt: khóa gốc B \"Địa chỉ địa lý\" sai kiến thức, đã đổi khóa thành D.)",
     "sourceDocTitle": "TKN Đề 77 —  — Phần I Câu 4"
   },
   {
