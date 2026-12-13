@@ -67169,7 +67169,7 @@ export const INITIAL_QUESTIONS: Question[] = [
     "options": [
       {
         "id": "A",
-        "content": "Máy tính xách tay."
+        "content": "Màn hình máy tính thông thường."
       },
       {
         "id": "B",
@@ -67184,13 +67184,13 @@ export const INITIAL_QUESTIONS: Question[] = [
         "content": "Máy rút tiền tự động ATM."
       }
     ],
-    "correctAnswer": "A",
+    "correctAnswer": "B",
     "hints": {
       "level1_concept": "Cảm biến sinh học như cảm biến vân tay được tích hợp trên nhiều thiết bị để nhận diện người dùng.",
       "level2_formula": "Máy in và ATM không phải thiết bị thường tích hợp cảm biến sinh học cá nhân.",
       "level3_steps": "Thiết bị nào thường có cảm biến vân tay để mở khóa cho người dùng?"
     },
-    "explanation": "Đáp án chính thức: A.",
+    "explanation": "Đáp án đúng: B. Điện thoại thông minh thường tích hợp cảm biến vân tay/khuôn mặt. [Rà chuyên gia 13/12/2026: khóa gốc A (Máy tính xách tay) cũng có cảm biến vân tay nên câu có hai đáp án đúng; đã đổi phương án A thành Màn hình máy tính thông thường và khóa B để chỉ còn một đáp án đúng, lệch nguyên văn.]",
     "sourceDocTitle": "Bộ 10 đề thi thử TN THPT 2025 — Đề 5 — Phần I Câu 20"
   },
   {
@@ -93700,41 +93700,41 @@ export const INITIAL_QUESTIONS: Question[] = [
     "options": [
       {
         "id": "A",
-        "content": ". Trong hệ CSDL quan hệ, các đối tượng như MaSach, TenSach, Lop… được gọi là “thuộc tính”. (B-Đ)"
+        "content": "Trong hệ CSDL quan hệ, các đối tượng như MaSach, TenSach, Lop… được gọi là “thuộc tính”."
       },
       {
         "id": "B",
-        "content": ". Để thực hiện việc cập nhật dữ liệu, người ta thực hiện các thao tác thêm, xoá, sửa, sắp xếp, tìm kiếm trên dữ liệu trong các bảng. (B-S)"
+        "content": "Để thực hiện việc cập nhật dữ liệu, người ta thực hiện các thao tác thêm, xoá, sửa, sắp xếp, tìm kiếm trên dữ liệu trong các bảng."
       },
       {
         "id": "C",
-        "content": ". Trong từng cuốn sách, để mô tả chi tiết thông tin của tác giả như: Họ và tên, tiểu sử, trình độ chuyên môn, …, ta cần tạo thêm bảng Tác giả để hạn chế việc dư thừa dữ liệu. (H-Đ)"
+        "content": "Trong từng cuốn sách, để mô tả chi tiết thông tin của tác giả như: Họ và tên, tiểu sử, trình độ chuyên môn, …, ta cần tạo thêm bảng Tác giả để hạn chế việc dư thừa dữ liệu."
       },
       {
         "id": "D",
-        "content": ". Để thực hiện truy vấn thông tin về sách của tác giả Nguyễn Nhật Ánh, người ta sử dụng câu lệnh sau trong SQL: SELECT [MaSach], [TenSach], [SoTrang] FROM SACH WHERE [TenTacGia]=”Nguyễn Nhật Ánh” (V-Đ)"
+        "content": "Để thực hiện truy vấn thông tin về sách của tác giả Nguyễn Nhật Ánh, người ta sử dụng câu lệnh sau trong SQL: SELECT [MaSach], [TenSach], [SoTrang] FROM SACH WHERE [TenTacGia]=”Nguyễn Nhật Ánh”"
       }
     ],
     "correctAnswer": "A",
     "tfItems": [
       {
         "id": "a",
-        "content": ". Trong hệ CSDL quan hệ, các đối tượng như MaSach, TenSach, Lop… được gọi là “thuộc tính”. (B-Đ)",
+        "content": "Trong hệ CSDL quan hệ, các đối tượng như MaSach, TenSach, Lop… được gọi là “thuộc tính”.",
         "correctAnswer": true
       },
       {
         "id": "b",
-        "content": ". Để thực hiện việc cập nhật dữ liệu, người ta thực hiện các thao tác thêm, xoá, sửa, sắp xếp, tìm kiếm trên dữ liệu trong các bảng. (B-S)",
+        "content": "Để thực hiện việc cập nhật dữ liệu, người ta thực hiện các thao tác thêm, xoá, sửa, sắp xếp, tìm kiếm trên dữ liệu trong các bảng.",
         "correctAnswer": false
       },
       {
         "id": "c",
-        "content": ". Trong từng cuốn sách, để mô tả chi tiết thông tin của tác giả như: Họ và tên, tiểu sử, trình độ chuyên môn, …, ta cần tạo thêm bảng Tác giả để hạn chế việc dư thừa dữ liệu. (H-Đ)",
+        "content": "Trong từng cuốn sách, để mô tả chi tiết thông tin của tác giả như: Họ và tên, tiểu sử, trình độ chuyên môn, …, ta cần tạo thêm bảng Tác giả để hạn chế việc dư thừa dữ liệu.",
         "correctAnswer": true
       },
       {
         "id": "d",
-        "content": ". Để thực hiện truy vấn thông tin về sách của tác giả Nguyễn Nhật Ánh, người ta sử dụng câu lệnh sau trong SQL: SELECT [MaSach], [TenSach], [SoTrang] FROM SACH WHERE [TenTacGia]=”Nguyễn Nhật Ánh” (V-Đ)",
+        "content": "Để thực hiện truy vấn thông tin về sách của tác giả Nguyễn Nhật Ánh, người ta sử dụng câu lệnh sau trong SQL: SELECT [MaSach], [TenSach], [SoTrang] FROM SACH WHERE [TenTacGia]=”Nguyễn Nhật Ánh”",
         "correctAnswer": true
       }
     ],
@@ -93759,41 +93759,41 @@ export const INITIAL_QUESTIONS: Question[] = [
     "options": [
       {
         "id": "A",
-        "content": ". Nhờ có không gian mạng mà mọi người có thể biết được những người tốt quanh ta, giúp lan tỏa được những việc tốt trong cuộc sống. (B-Đ)"
+        "content": "Nhờ có không gian mạng mà mọi người có thể biết được những người tốt quanh ta, giúp lan tỏa được những việc tốt trong cuộc sống."
       },
       {
         "id": "B",
-        "content": ". Các máy tính trong phòng thực hành không cần kết nối mạng vẫn có thể truy cập được trang web này. (H-S)"
+        "content": "Các máy tính trong phòng thực hành không cần kết nối mạng vẫn có thể truy cập được trang web này."
       },
       {
         "id": "C",
-        "content": ". Không nên đưa đầy đủ thông tin cá nhân của các bạn lên trang web. (B-Đ)"
+        "content": "Không nên đưa đầy đủ thông tin cá nhân của các bạn lên trang web."
       },
       {
         "id": "D",
-        "content": ". Để xây dựng trang web ta cần dựa vào cấu trúc văn bản HTML sau: &lt;html&gt;&lt;head&gt;&lt;title&gt;&lt;/title&gt;&lt;/head&gt;&lt;body&gt;&lt;/body&gt;&lt;/html&gt; Trong phần tử title ta sẽ khai báo tiêu đề (ví dụ: Những tấm gương sáng của lớp 12/1) và phần tử body khai báo phần nội dung trên. (V-Đ)"
+        "content": "Để xây dựng trang web ta cần dựa vào cấu trúc văn bản HTML sau: &lt;html&gt;&lt;head&gt;&lt;title&gt;&lt;/title&gt;&lt;/head&gt;&lt;body&gt;&lt;/body&gt;&lt;/html&gt; Trong phần tử title ta sẽ khai báo tiêu đề (ví dụ: Những tấm gương sáng của lớp 12/1) và phần tử body khai báo phần nội dung trên."
       }
     ],
     "correctAnswer": "A",
     "tfItems": [
       {
         "id": "a",
-        "content": ". Nhờ có không gian mạng mà mọi người có thể biết được những người tốt quanh ta, giúp lan tỏa được những việc tốt trong cuộc sống. (B-Đ)",
+        "content": "Nhờ có không gian mạng mà mọi người có thể biết được những người tốt quanh ta, giúp lan tỏa được những việc tốt trong cuộc sống.",
         "correctAnswer": true
       },
       {
         "id": "b",
-        "content": ". Các máy tính trong phòng thực hành không cần kết nối mạng vẫn có thể truy cập được trang web này. (H-S)",
+        "content": "Các máy tính trong phòng thực hành không cần kết nối mạng vẫn có thể truy cập được trang web này.",
         "correctAnswer": false
       },
       {
         "id": "c",
-        "content": ". Không nên đưa đầy đủ thông tin cá nhân của các bạn lên trang web. (B-Đ)",
+        "content": "Không nên đưa đầy đủ thông tin cá nhân của các bạn lên trang web.",
         "correctAnswer": true
       },
       {
         "id": "d",
-        "content": ". Để xây dựng trang web ta cần dựa vào cấu trúc văn bản HTML sau: &lt;html&gt;&lt;head&gt;&lt;title&gt;&lt;/title&gt;&lt;/head&gt;&lt;body&gt;&lt;/body&gt;&lt;/html&gt; Trong phần tử title ta sẽ khai báo tiêu đề (ví dụ: Những tấm gương sáng của lớp 12/1) và phần tử body khai báo phần nội dung trên. (V-Đ)",
+        "content": "Để xây dựng trang web ta cần dựa vào cấu trúc văn bản HTML sau: &lt;html&gt;&lt;head&gt;&lt;title&gt;&lt;/title&gt;&lt;/head&gt;&lt;body&gt;&lt;/body&gt;&lt;/html&gt; Trong phần tử title ta sẽ khai báo tiêu đề (ví dụ: Những tấm gương sáng của lớp 12/1) và phần tử body khai báo phần nội dung trên.",
         "correctAnswer": true
       }
     ],
@@ -93818,41 +93818,41 @@ export const INITIAL_QUESTIONS: Question[] = [
     "options": [
       {
         "id": "A",
-        "content": "Tiktok có thể gợi ý các video cho người dùng mới. (B-Đ)"
+        "content": "Tiktok có thể gợi ý các video cho người dùng mới."
       },
       {
         "id": "B",
-        "content": "Phân nhóm người dùng của Ticktok dựa trên hành vi là học máy có giám sát. (H-Đ)"
+        "content": "Phân nhóm người dùng của Ticktok dựa trên hành vi là học máy có giám sát."
       },
       {
         "id": "C",
-        "content": "Danh sách các video khi người dùng lướt để xem sẽ giống nhau đối với tất cả người dùng. (H-S)"
+        "content": "Danh sách các video khi người dùng lướt để xem sẽ giống nhau đối với tất cả người dùng."
       },
       {
         "id": "D",
-        "content": "Sau một thời gian người dùng sử dụng, Tiktok sẽ phân các nhóm người dùng và mỗi nhóm sẽ được Tiktok đưa danh sách các video hoàn toàn giống nhau. (V-S)"
+        "content": "Sau một thời gian người dùng sử dụng, Tiktok sẽ phân các nhóm người dùng và mỗi nhóm sẽ được Tiktok đưa danh sách các video hoàn toàn giống nhau."
       }
     ],
     "correctAnswer": "A",
     "tfItems": [
       {
         "id": "a",
-        "content": "Tiktok có thể gợi ý các video cho người dùng mới. (B-Đ)",
+        "content": "Tiktok có thể gợi ý các video cho người dùng mới.",
         "correctAnswer": true
       },
       {
         "id": "b",
-        "content": "Phân nhóm người dùng của Ticktok dựa trên hành vi là học máy có giám sát. (H-Đ)",
+        "content": "Phân nhóm người dùng của Ticktok dựa trên hành vi là học máy có giám sát.",
         "correctAnswer": false
       },
       {
         "id": "c",
-        "content": "Danh sách các video khi người dùng lướt để xem sẽ giống nhau đối với tất cả người dùng. (H-S)",
+        "content": "Danh sách các video khi người dùng lướt để xem sẽ giống nhau đối với tất cả người dùng.",
         "correctAnswer": false
       },
       {
         "id": "d",
-        "content": "Sau một thời gian người dùng sử dụng, Tiktok sẽ phân các nhóm người dùng và mỗi nhóm sẽ được Tiktok đưa danh sách các video hoàn toàn giống nhau. (V-S)",
+        "content": "Sau một thời gian người dùng sử dụng, Tiktok sẽ phân các nhóm người dùng và mỗi nhóm sẽ được Tiktok đưa danh sách các video hoàn toàn giống nhau.",
         "correctAnswer": false
       }
     ],
@@ -93877,41 +93877,41 @@ export const INITIAL_QUESTIONS: Question[] = [
     "options": [
       {
         "id": "A",
-        "content": ". Trường DONGIA thường có kiểu dữ liệu là Short Text. (B-S)"
+        "content": "Trường DONGIA thường có kiểu dữ liệu là Short Text."
       },
       {
         "id": "B",
-        "content": ". Nên chọn trường MAKH là khoá chính của bảng KHACHHANG. (B-Đ)"
+        "content": "Nên chọn trường MAKH là khoá chính của bảng KHACHHANG."
       },
       {
         "id": "C",
-        "content": ". Nên sử dụng hệ cơ sở dữ liệu phân tán để xây dựng cơ sở dữ liệu trên. (H-S)"
+        "content": "Nên sử dụng hệ cơ sở dữ liệu phân tán để xây dựng cơ sở dữ liệu trên."
       },
       {
         "id": "D",
-        "content": ". Để thực hiện truy vấn thông tin những khách mua hàng vào ngày 01/01/2024, người ta sử dụng câu lệnh sau trong SQL. SELECT [KHACH HANG].MaKH, [KHACH HANG].Hoten, [KHACH HANG].Diachi, [KHACH HANG].SDT, [HOA DON].NgayGH FROM [KHACH HANG] ON [HOA DON] INNER JOIN [KHACH HANG].MaKH = [HOA DON].MaKH WHERE ((([HOA DON].NgayGH)=#1/1/2024#)); (V-S)"
+        "content": "Để thực hiện truy vấn thông tin những khách mua hàng vào ngày 01/01/2024, người ta sử dụng câu lệnh sau trong SQL. SELECT [KHACH HANG].MaKH, [KHACH HANG].Hoten, [KHACH HANG].Diachi, [KHACH HANG].SDT, [HOA DON].NgayGH FROM [KHACH HANG] ON [HOA DON] INNER JOIN [KHACH HANG].MaKH = [HOA DON].MaKH WHERE ((([HOA DON].NgayGH)=#1/1/2024#));"
       }
     ],
     "correctAnswer": "A",
     "tfItems": [
       {
         "id": "a",
-        "content": ". Trường DONGIA thường có kiểu dữ liệu là Short Text. (B-S)",
+        "content": "Trường DONGIA thường có kiểu dữ liệu là Short Text.",
         "correctAnswer": false
       },
       {
         "id": "b",
-        "content": ". Nên chọn trường MAKH là khoá chính của bảng KHACHHANG. (B-Đ)",
+        "content": "Nên chọn trường MAKH là khoá chính của bảng KHACHHANG.",
         "correctAnswer": true
       },
       {
         "id": "c",
-        "content": ". Nên sử dụng hệ cơ sở dữ liệu phân tán để xây dựng cơ sở dữ liệu trên. (H-S)",
+        "content": "Nên sử dụng hệ cơ sở dữ liệu phân tán để xây dựng cơ sở dữ liệu trên.",
         "correctAnswer": false
       },
       {
         "id": "d",
-        "content": ". Để thực hiện truy vấn thông tin những khách mua hàng vào ngày 01/01/2024, người ta sử dụng câu lệnh sau trong SQL. SELECT [KHACH HANG].MaKH, [KHACH HANG].Hoten, [KHACH HANG].Diachi, [KHACH HANG].SDT, [HOA DON].NgayGH FROM [KHACH HANG] ON [HOA DON] INNER JOIN [KHACH HANG].MaKH = [HOA DON].MaKH WHERE ((([HOA DON].NgayGH)=#1/1/2024#)); (V-S)",
+        "content": "Để thực hiện truy vấn thông tin những khách mua hàng vào ngày 01/01/2024, người ta sử dụng câu lệnh sau trong SQL. SELECT [KHACH HANG].MaKH, [KHACH HANG].Hoten, [KHACH HANG].Diachi, [KHACH HANG].SDT, [HOA DON].NgayGH FROM [KHACH HANG] ON [HOA DON] INNER JOIN [KHACH HANG].MaKH = [HOA DON].MaKH WHERE ((([HOA DON].NgayGH)=#1/1/2024#));",
         "correctAnswer": false
       }
     ],
@@ -93936,41 +93936,41 @@ export const INITIAL_QUESTIONS: Question[] = [
     "options": [
       {
         "id": "A",
-        "content": ". Thanh điều hướng chỉ chứa trong trang chủ, các trang khác không có thanh điều hướng. (B-S)"
+        "content": "Thanh điều hướng chỉ chứa trong trang chủ, các trang khác không có thanh điều hướng."
       },
       {
         "id": "B",
-        "content": ". Chỉ có thể sử dụng các hình ảnh được lưu sẵn trong máy tính để đưa vào trang web. (B-S)"
+        "content": "Chỉ có thể sử dụng các hình ảnh được lưu sẵn trong máy tính để đưa vào trang web."
       },
       {
         "id": "C",
-        "content": ". Nội dung trang web thường giới thiệu về sản phẩm, dịch vụ, hay tin tức, …. (H-Đ)"
+        "content": "Nội dung trang web thường giới thiệu về sản phẩm, dịch vụ, hay tin tức, …."
       },
       {
         "id": "D",
-        "content": ". Sau khi thiết kế xong website bằng một phần mềm tạo web, nếu muốn khách hàng vào tra cứu và nắm bắt thông tin trong website này thì Dung phải xuất bản website này ra một địa chỉ trên internet. (V-Đ)"
+        "content": "Sau khi thiết kế xong website bằng một phần mềm tạo web, nếu muốn khách hàng vào tra cứu và nắm bắt thông tin trong website này thì Dung phải xuất bản website này ra một địa chỉ trên internet."
       }
     ],
     "correctAnswer": "A",
     "tfItems": [
       {
         "id": "a",
-        "content": ". Thanh điều hướng chỉ chứa trong trang chủ, các trang khác không có thanh điều hướng. (B-S)",
+        "content": "Thanh điều hướng chỉ chứa trong trang chủ, các trang khác không có thanh điều hướng.",
         "correctAnswer": false
       },
       {
         "id": "b",
-        "content": ". Chỉ có thể sử dụng các hình ảnh được lưu sẵn trong máy tính để đưa vào trang web. (B-S)",
+        "content": "Chỉ có thể sử dụng các hình ảnh được lưu sẵn trong máy tính để đưa vào trang web.",
         "correctAnswer": false
       },
       {
         "id": "c",
-        "content": ". Nội dung trang web thường giới thiệu về sản phẩm, dịch vụ, hay tin tức, …. (H-Đ)",
+        "content": "Nội dung trang web thường giới thiệu về sản phẩm, dịch vụ, hay tin tức, ….",
         "correctAnswer": true
       },
       {
         "id": "d",
-        "content": ". Sau khi thiết kế xong website bằng một phần mềm tạo web, nếu muốn khách hàng vào tra cứu và nắm bắt thông tin trong website này thì Dung phải xuất bản website này ra một địa chỉ trên internet. (V-Đ)",
+        "content": "Sau khi thiết kế xong website bằng một phần mềm tạo web, nếu muốn khách hàng vào tra cứu và nắm bắt thông tin trong website này thì Dung phải xuất bản website này ra một địa chỉ trên internet.",
         "correctAnswer": true
       }
     ],
@@ -104162,41 +104162,41 @@ export const INITIAL_QUESTIONS: Question[] = [
     "options": [
       {
         "id": "A",
-        "content": ". TENMH là một trường tương ứng với một cột của bảng MATHANG."
+        "content": "TENMH là một trường tương ứng với một cột của bảng MATHANG."
       },
       {
         "id": "B",
-        "content": ". Thuộc tính MMH là khoá chính của bảng MATHANG và cũng là khoá chính của bảng BANHANG."
+        "content": "Thuộc tính MMH là khoá chính của bảng MATHANG và cũng là khoá chính của bảng BANHANG."
       },
       {
         "id": "C",
-        "content": ". Cửa hàng dùng một máy chủ để lưu trữ dữ liệu, vì vậy cơ sở dữ liệu để quản lí việc bán hàng trên là cơ sở dữ liệu tập trung."
+        "content": "Cửa hàng dùng một máy chủ để lưu trữ dữ liệu, vì vậy cơ sở dữ liệu để quản lí việc bán hàng trên là cơ sở dữ liệu tập trung."
       },
       {
         "id": "D",
-        "content": ". Câu lệnh SQL sau đây để hiển thị Tên và Ngày bán của các mặt hàng bán trước ngày 15/10/2024. SELECT MATHANG.TENMH, BANHANG.NB FROM MATHANG INNER JOIN BANHANG ON MATHANG.MMH=BANHANG.MMH WHERE BANHANG.NB&gt;#10/15/2024#;"
+        "content": "Câu lệnh SQL sau đây để hiển thị Tên và Ngày bán của các mặt hàng bán trước ngày 15/10/2024. SELECT MATHANG.TENMH, BANHANG.NB FROM MATHANG INNER JOIN BANHANG ON MATHANG.MMH=BANHANG.MMH WHERE BANHANG.NB&gt;#10/15/2024#;"
       }
     ],
     "correctAnswer": "A",
     "tfItems": [
       {
         "id": "a",
-        "content": ". TENMH là một trường tương ứng với một cột của bảng MATHANG.",
+        "content": "TENMH là một trường tương ứng với một cột của bảng MATHANG.",
         "correctAnswer": true
       },
       {
         "id": "b",
-        "content": ". Thuộc tính MMH là khoá chính của bảng MATHANG và cũng là khoá chính của bảng BANHANG.",
+        "content": "Thuộc tính MMH là khoá chính của bảng MATHANG và cũng là khoá chính của bảng BANHANG.",
         "correctAnswer": false
       },
       {
         "id": "c",
-        "content": ". Cửa hàng dùng một máy chủ để lưu trữ dữ liệu, vì vậy cơ sở dữ liệu để quản lí việc bán hàng trên là cơ sở dữ liệu tập trung.",
+        "content": "Cửa hàng dùng một máy chủ để lưu trữ dữ liệu, vì vậy cơ sở dữ liệu để quản lí việc bán hàng trên là cơ sở dữ liệu tập trung.",
         "correctAnswer": true
       },
       {
         "id": "d",
-        "content": ". Câu lệnh SQL sau đây để hiển thị Tên và Ngày bán của các mặt hàng bán trước ngày 15/10/2024. SELECT MATHANG.TENMH, BANHANG.NB FROM MATHANG INNER JOIN BANHANG ON MATHANG.MMH=BANHANG.MMH WHERE BANHANG.NB&gt;#10/15/2024#;",
+        "content": "Câu lệnh SQL sau đây để hiển thị Tên và Ngày bán của các mặt hàng bán trước ngày 15/10/2024. SELECT MATHANG.TENMH, BANHANG.NB FROM MATHANG INNER JOIN BANHANG ON MATHANG.MMH=BANHANG.MMH WHERE BANHANG.NB&gt;#10/15/2024#;",
         "correctAnswer": false
       }
     ],
@@ -104233,7 +104233,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       },
       {
         "id": "D",
-        "content": ". Để viết dòng Đăng kí, ta có thể viết &lt;input type=\"submit\" name=\"subdangki\" value=\"Đăng kí\"&gt; hoặc &lt;input type= \"checkbox\" name=\" subdangki\"&gt; Đăng kí"
+        "content": "Để viết dòng Đăng kí, ta có thể viết &lt;input type=\"submit\" name=\"subdangki\" value=\"Đăng kí\"&gt; hoặc &lt;input type= \"checkbox\" name=\" subdangki\"&gt; Đăng kí"
       }
     ],
     "correctAnswer": "A",
@@ -104255,7 +104255,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       },
       {
         "id": "d",
-        "content": ". Để viết dòng Đăng kí, ta có thể viết &lt;input type=\"submit\" name=\"subdangki\" value=\"Đăng kí\"&gt; hoặc &lt;input type= \"checkbox\" name=\" subdangki\"&gt; Đăng kí",
+        "content": "Để viết dòng Đăng kí, ta có thể viết &lt;input type=\"submit\" name=\"subdangki\" value=\"Đăng kí\"&gt; hoặc &lt;input type= \"checkbox\" name=\" subdangki\"&gt; Đăng kí",
         "correctAnswer": false
       }
     ],
@@ -157101,7 +157101,7 @@ export const INITIAL_QUESTIONS: Question[] = [
     "topicName": "Chuyên đề 12F: Tạo trang web với HTML & CSS",
     "chapterName": "Chủ đề 4: Tạo trang web với HTML & CSS (Tuần 12 – 20)",
     "difficulty": "VanDung",
-    "content": ". p {line-align: justify} nghĩa là gì?",
+    "content": "p {line-align: justify} nghĩa là gì?",
     "options": [
       {
         "id": "A",
