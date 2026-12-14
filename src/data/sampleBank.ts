@@ -3088,7 +3088,7 @@ export const INITIAL_QUESTIONS: Question[] = [
     "chapterName": "Chủ đề 4: Tạo trang web với HTML & CSS (Tuần 12 – 20)",
     "difficulty": "NhanBiet",
     "type": "multiple_choice",
-    "content": "Thuộc tính nào sau đây được sử dụng để khai báo việc chèn hình ảnh vào trang web??",
+    "content": "Thẻ nào sau đây được sử dụng để khai báo việc chèn hình ảnh vào trang web?",
     "options": [
       {
         "id": "A",
@@ -3096,7 +3096,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       },
       {
         "id": "B",
-        "content": "<picture>"
+        "content": "<photo>"
       },
       {
         "id": "C",
@@ -3113,7 +3113,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Xác định mục đích câu hỏi (cấu trúc HTML, thẻ định dạng văn bản, bảng, liên kết, đa phương tiện, biểu mẫu hoặc bộ chọn CSS) để loại trừ phương án sai.",
       "level3_steps": "Đối chiếu cú pháp chuẩn của HTML5 và CSS3 với 4 phương án A, B, C, D để chọn đáp án chính xác nhất."
     },
-    "explanation": "Đáp án đúng là A. Nội dung được biên soạn chuẩn theo chương trình Chuyên đề 12F: Tạo trang web với HTML & CSS.",
+    "explanation": "Đáp án đúng là A. Nội dung được biên soạn chuẩn theo chương trình Chuyên đề 12F: Tạo trang web với HTML & CSS. (Rà chuyên gia 14/12/2026, thầy duyệt sửa lệch nguyên văn/khóa gốc: đổi \"thuộc tính\" thành \"thẻ\", thay <picture> bằng <photo> vì <picture> cũng chèn được hình ảnh; giữ khóa A.)",
     "sourceDocTitle": "Chuyên đề 12F. Tạo trang Web (Google Drive)"
   },
   {
@@ -3596,7 +3596,7 @@ export const INITIAL_QUESTIONS: Question[] = [
     "options": [
       {
         "id": "A",
-        "content": "<strong>"
+        "content": "<i>"
       },
       {
         "id": "B",
@@ -3617,7 +3617,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Xác định mục đích câu hỏi (cấu trúc HTML, thẻ định dạng văn bản, bảng, liên kết, đa phương tiện, biểu mẫu hoặc bộ chọn CSS) để loại trừ phương án sai.",
       "level3_steps": "Đối chiếu cú pháp chuẩn của HTML5 và CSS3 với 4 phương án A, B, C, D để chọn đáp án chính xác nhất."
     },
-    "explanation": "Đáp án đúng là D. Nội dung được biên soạn chuẩn theo chương trình Chuyên đề 12F: Tạo trang web với HTML & CSS.",
+    "explanation": "Đáp án đúng là D. Nội dung được biên soạn chuẩn theo chương trình Chuyên đề 12F: Tạo trang web với HTML & CSS. (Rà chuyên gia 14/12/2026, thầy duyệt sửa lệch nguyên văn/khóa gốc: thay <strong> bằng <i> vì <strong> cũng hiển thị in đậm; giữ khóa D <b>.)",
     "sourceDocTitle": "Chuyên đề 12F. Tạo trang Web (Google Drive)"
   },
   {
@@ -3636,7 +3636,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       },
       {
         "id": "B",
-        "content": "<picture>"
+        "content": "<pic>"
       },
       {
         "id": "C",
@@ -3653,7 +3653,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Xác định mục đích câu hỏi (cấu trúc HTML, thẻ định dạng văn bản, bảng, liên kết, đa phương tiện, biểu mẫu hoặc bộ chọn CSS) để loại trừ phương án sai.",
       "level3_steps": "Đối chiếu cú pháp chuẩn của HTML5 và CSS3 với 4 phương án A, B, C, D để chọn đáp án chính xác nhất."
     },
-    "explanation": "Đáp án đúng là A. Nội dung được biên soạn chuẩn theo chương trình Chuyên đề 12F: Tạo trang web với HTML & CSS.",
+    "explanation": "Đáp án đúng là A. Nội dung được biên soạn chuẩn theo chương trình Chuyên đề 12F: Tạo trang web với HTML & CSS. (Rà chuyên gia 14/12/2026, thầy duyệt sửa lệch nguyên văn/khóa gốc: thay <picture> bằng <pic> vì <picture> cũng chèn được hình ảnh; giữ khóa A.)",
     "sourceDocTitle": "Chuyên đề 12F. Tạo trang Web (Google Drive)"
   },
   {
@@ -5072,7 +5072,7 @@ export const INITIAL_QUESTIONS: Question[] = [
     "options": [
       {
         "id": "A",
-        "content": "Hiển thị các văn bán HTML khác trong cùng một trang web."
+        "content": "Chia trang thành các cột cố định không tải tài liệu khác."
       },
       {
         "id": "B",
@@ -5093,7 +5093,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Xác định mục đích câu hỏi (cấu trúc HTML, thẻ định dạng văn bản, bảng, liên kết, đa phương tiện, biểu mẫu hoặc bộ chọn CSS) để loại trừ phương án sai.",
       "level3_steps": "Đối chiếu cú pháp chuẩn của HTML5 và CSS3 với 4 phương án A, B, C, D để chọn đáp án chính xác nhất."
     },
-    "explanation": "Đáp án đúng là C. Nội dung được biên soạn chuẩn theo chương trình Chuyên đề 12F: Tạo trang web với HTML & CSS.",
+    "explanation": "Đáp án đúng là C. Nội dung được biên soạn chuẩn theo chương trình Chuyên đề 12F: Tạo trang web với HTML & CSS. (Rà chuyên gia 14/12/2026, thầy duyệt sửa lệch nguyên văn/khóa gốc: viết lại phương án A sai rõ vì A gốc cũng đúng với iframe; giữ khóa C.)",
     "sourceDocTitle": "Chuyên đề 12F. Tạo trang Web (Google Drive)"
   },
   {
@@ -5123,13 +5123,13 @@ export const INITIAL_QUESTIONS: Question[] = [
         "content": "<textbox>"
       }
     ],
-    "correctAnswer": "A",
+    "correctAnswer": "B",
     "hints": {
       "level1_concept": "Nhớ lại cú pháp thẻ, thuộc tính HTML hoặc quy tắc định kiểu CSS trong Chuyên đề 12F.",
       "level2_formula": "Xác định mục đích câu hỏi (cấu trúc HTML, thẻ định dạng văn bản, bảng, liên kết, đa phương tiện, biểu mẫu hoặc bộ chọn CSS) để loại trừ phương án sai.",
       "level3_steps": "Đối chiếu cú pháp chuẩn của HTML5 và CSS3 với 4 phương án A, B, C, D để chọn đáp án chính xác nhất."
     },
-    "explanation": "Đáp án đúng là A. Nội dung được biên soạn chuẩn theo chương trình Chuyên đề 12F: Tạo trang web với HTML & CSS.",
+    "explanation": "Đáp án đúng là A. Nội dung được biên soạn chuẩn theo chương trình Chuyên đề 12F: Tạo trang web với HTML & CSS. (Rà chuyên gia 14/12/2026, thầy duyệt sửa lệch nguyên văn/khóa gốc: khóa A sai, textarea không phải giá trị type hợp lệ của input; đáp án đúng B <textarea>.)",
     "sourceDocTitle": "Chuyên đề 12F. Tạo trang Web (Google Drive)"
   },
   {
@@ -5843,13 +5843,13 @@ export const INITIAL_QUESTIONS: Question[] = [
         "content": "Hình dạng hiển thị của hai thành phần này là khác nhau."
       }
     ],
-    "correctAnswer": "A",
+    "correctAnswer": "C",
     "hints": {
       "level1_concept": "Nhớ lại cú pháp thẻ, thuộc tính HTML hoặc quy tắc định kiểu CSS trong Chuyên đề 12F.",
       "level2_formula": "Xác định mục đích câu hỏi (cấu trúc HTML, thẻ định dạng văn bản, bảng, liên kết, đa phương tiện, biểu mẫu hoặc bộ chọn CSS) để loại trừ phương án sai.",
       "level3_steps": "Đối chiếu cú pháp chuẩn của HTML5 và CSS3 với 4 phương án A, B, C, D để chọn đáp án chính xác nhất."
     },
-    "explanation": "Đáp án đúng là A. Nội dung được biên soạn chuẩn theo chương trình Chuyên đề 12F: Tạo trang web với HTML & CSS.",
+    "explanation": "Đáp án đúng là A. Nội dung được biên soạn chuẩn theo chương trình Chuyên đề 12F: Tạo trang web với HTML & CSS. (Rà chuyên gia 14/12/2026, thầy duyệt sửa lệch nguyên văn/khóa gốc: khóa A sai; ô mật khẩu che kí tự nên nội dung hiển thị khác nhau, đáp án đúng C.)",
     "sourceDocTitle": "Chuyên đề 12F. Tạo trang Web (Google Drive)"
   },
   {
@@ -6520,7 +6520,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       },
       {
         "id": "C",
-        "content": "p {color: red; font-weight: bold; size: 20px}"
+        "content": "p {color: red; font-weight: bold; font-size: 20px}"
       },
       {
         "id": "D",
@@ -6533,7 +6533,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Xác định mục đích câu hỏi (cấu trúc HTML, thẻ định dạng văn bản, bảng, liên kết, đa phương tiện, biểu mẫu hoặc bộ chọn CSS) để loại trừ phương án sai.",
       "level3_steps": "Đối chiếu cú pháp chuẩn của HTML5 và CSS3 với 4 phương án A, B, C, D để chọn đáp án chính xác nhất."
     },
-    "explanation": "Đáp án đúng là C. Nội dung được biên soạn chuẩn theo chương trình Chuyên đề 12F: Tạo trang web với HTML & CSS.",
+    "explanation": "Đáp án đúng là C. Nội dung được biên soạn chuẩn theo chương trình Chuyên đề 12F: Tạo trang web với HTML & CSS. (Rà chuyên gia 14/12/2026, thầy duyệt sửa lệch nguyên văn/khóa gốc: CSS không có thuộc tính size đặt cỡ chữ, sửa phương án C thành font-size; giữ khóa C.)",
     "sourceDocTitle": "Chuyên đề 12F. Tạo trang Web (Google Drive)"
   },
   {
@@ -6980,7 +6980,7 @@ export const INITIAL_QUESTIONS: Question[] = [
     "options": [
       {
         "id": "A",
-        "content": "<a href=” Facebook.com”> Facebook</a>"
+        "content": "<a href=\"https://www.facebook.com\">Facebook</a>"
       },
       {
         "id": "B",
@@ -6992,7 +6992,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       },
       {
         "id": "D",
-        "content": "<a href=Facebook.com> Facebook</a>"
+        "content": "<a href=\"Facebook.com> Facebook</a>"
       }
     ],
     "correctAnswer": "A",
@@ -7001,7 +7001,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Xác định mục đích câu hỏi (cấu trúc HTML, thẻ định dạng văn bản, bảng, liên kết, đa phương tiện, biểu mẫu hoặc bộ chọn CSS) để loại trừ phương án sai.",
       "level3_steps": "Đối chiếu cú pháp chuẩn của HTML5 và CSS3 với 4 phương án A, B, C, D để chọn đáp án chính xác nhất."
     },
-    "explanation": "Đáp án đúng là A. Nội dung được biên soạn chuẩn theo chương trình Chuyên đề 12F: Tạo trang web với HTML & CSS.",
+    "explanation": "Đáp án đúng là A. Nội dung được biên soạn chuẩn theo chương trình Chuyên đề 12F: Tạo trang web với HTML & CSS. (Rà chuyên gia 14/12/2026, thầy duyệt sửa lệch nguyên văn/khóa gốc: href Facebook.com là đường dẫn tương đối, sửa A thành https://www.facebook.com và làm D sai cú pháp; giữ khóa A.)",
     "sourceDocTitle": "Chuyên đề 12F. Tạo trang Web (Google Drive)"
   },
   {
