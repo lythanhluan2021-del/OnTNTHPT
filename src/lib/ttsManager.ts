@@ -771,12 +771,15 @@ class TTSManager {
         .join("")
         .slice(0, 16);
       if (!VOICE4_HASHES.has(hash)) return null;
-      const base = process.env.NEXT_PUBLIC_VOICE4_BASE_URL || "/voice4";
-      const res = await fetch(`${base}/${hash}.mp3`, {
-        signal: controller.signal,
-      });
-      if (!res.ok) return null;
-      const blob = await res.blob();
+      // Dữ liệu mp3 base64 đóng gói trong code (nạp lười, chỉ tải khi câu
+      // có giọng 4): giải mã thành blob phát ngay, không cần file tĩnh.
+      const { VOICE4_AUDIO_BASE64 } = await import("@/lib/voice4AudioData");
+      const base64 = VOICE4_AUDIO_BASE64[hash];
+      if (!base64 || controller.signal.aborted) return null;
+      const binary = atob(base64);
+      const bytes = new Uint8Array(binary.length);
+      for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+      const blob = new Blob([bytes], { type: "audio/mpeg" });
       return { url: URL.createObjectURL(blob), blob };
     } catch {
       return null;
