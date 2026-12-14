@@ -7052,7 +7052,7 @@ export const INITIAL_QUESTIONS: Question[] = [
     "options": [
       {
         "id": "A",
-        "content": "<a href=#contact>Liên hệ</a>"
+        "content": "<a href=\"contact#\">Liên hệ</a>"
       },
       {
         "id": "B",
@@ -7073,7 +7073,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Xác định mục đích câu hỏi (cấu trúc HTML, thẻ định dạng văn bản, bảng, liên kết, đa phương tiện, biểu mẫu hoặc bộ chọn CSS) để loại trừ phương án sai.",
       "level3_steps": "Đối chiếu cú pháp chuẩn của HTML5 và CSS3 với 4 phương án A, B, C, D để chọn đáp án chính xác nhất."
     },
-    "explanation": "Đáp án đúng là C. Nội dung được biên soạn chuẩn theo chương trình Chuyên đề 12F: Tạo trang web với HTML & CSS.",
+    "explanation": "Đáp án đúng là C. Nội dung được biên soạn chuẩn theo chương trình Chuyên đề 12F: Tạo trang web với HTML & CSS. (Rà chuyên gia 14/12/2026, thầy duyệt sửa đợt 2 web: phương án A gốc <a href=#contact> cũng đúng chuẩn HTML nên đổi thành href=\"contact#\" sai rõ, giữ khóa C.)",
     "sourceDocTitle": "Chuyên đề 12F. Tạo trang Web (Google Drive)"
   },
   {
@@ -7203,7 +7203,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       {
         "id": "a",
         "content": "Tải hình ảnh lên một trang web chia sẻ ảnh và lấy link để chèn vào trang web cá nhân.",
-        "correctAnswer": false
+        "correctAnswer": true
       },
       {
         "id": "b",
@@ -7226,7 +7226,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Kiểm tra từng phát biểu a, b, c, d xem cú pháp thẻ, thuộc tính hoặc quy tắc định kiểu có thỏa mãn yêu cầu hay không.",
       "level3_steps": "Đánh giá tính đúng/sai của từng phương án: đối chiếu các thẻ <p>, <i>, <em>, <span>, <strong>, <a>, <img>, <ol>, <ul>, CSS ID/Class selector."
     },
-    "explanation": "Đáp án chi tiết từng mệnh đề:\n- Ý a) : Sai (Tải hình ảnh lên một trang web chia sẻ ảnh và lấy link để ch...)\n- Ý b) : Đúng (Sử dụng thẻ <img> trong HTML để chèn hình ảnh trực tiếp từ m...)\n- Ý c) : Sai (Chèn hình ảnh bằng cách sử dụng phần mềm xử lý văn bản và sa...)\n- Ý d) : Sai (Gửi email cho bạn bè và nhờ họ chèn hình ảnh vào trang web g...)",
+    "explanation": "Đáp án chi tiết từng mệnh đề:\n- Ý a) : Đúng (Tải hình ảnh lên một trang web chia sẻ ảnh và lấy link để ch...)\n- Ý b) : Đúng (Sử dụng thẻ <img> trong HTML để chèn hình ảnh trực tiếp từ m...)\n- Ý c) : Sai (Chèn hình ảnh bằng cách sử dụng phần mềm xử lý văn bản và sa...)\n- Ý d) : Sai (Gửi email cho bạn bè và nhờ họ chèn hình ảnh vào trang web g...) (Rà chuyên gia 14/12/2026, thầy duyệt sửa đợt 2 web: ý a khóa gốc Sai đổi thành Đúng vì tải ảnh lên trang chia sẻ lấy link chèn là cách đúng.)",
     "sourceDocTitle": "Chuyên đề 12F. Tạo trang Web (Google Drive)"
   },
   {
@@ -7364,7 +7364,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       {
         "id": "b",
         "content": "Nội dung của phần tử strong không thể chứa phần tử h1.",
-        "correctAnswer": false
+        "correctAnswer": true
       },
       {
         "id": "c",
@@ -7382,7 +7382,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Kiểm tra từng phát biểu a, b, c, d xem cú pháp thẻ, thuộc tính hoặc quy tắc định kiểu có thỏa mãn yêu cầu hay không.",
       "level3_steps": "Đánh giá tính đúng/sai của từng phương án: đối chiếu các thẻ <p>, <i>, <em>, <span>, <strong>, <a>, <img>, <ol>, <ul>, CSS ID/Class selector."
     },
-    "explanation": "Đáp án chi tiết từng mệnh đề:\n- Ý a) : Đúng (Nội dung các tiêu đề mục tạo bởi các phần tử h1, h2, h3, h4,...)\n- Ý b) : Sai (Nội dung của phần tử strong không thể chứa phần tử h1....)\n- Ý c) : Sai (Nội dung của phần tử mark khi hiển thị trên màn hình trình d...)\n- Ý d) : Đúng (Đoạn văn bản tạo phần tử p được hiển thị trên một đoạn mới k...)",
+    "explanation": "Đáp án chi tiết từng mệnh đề:\n- Ý a) : Đúng (Nội dung các tiêu đề mục tạo bởi các phần tử h1, h2, h3, h4,...)\n- Ý b) : Đúng (Nội dung của phần tử strong không thể chứa phần tử h1....)\n- Ý c) : Sai (Nội dung của phần tử mark khi hiển thị trên màn hình trình d...)\n- Ý d) : Đúng (Đoạn văn bản tạo phần tử p được hiển thị trên một đoạn mới k...) (Rà chuyên gia 14/12/2026, thầy duyệt sửa đợt 2 web: ý b khóa gốc Sai đổi thành Đúng theo chuẩn HTML, strong chỉ chứa nội dung cụm từ, không chứa h1.)",
     "sourceDocTitle": "Chuyên đề 12F. Tạo trang Web (Google Drive)"
   },
   {
@@ -44025,7 +44025,7 @@ export const INITIAL_QUESTIONS: Question[] = [
     "topicName": "Chuyên đề 12F: Tạo trang web với HTML & CSS",
     "chapterName": "Chủ đề 4: Tạo trang web với HTML & CSS (Tuần 12 – 20)",
     "difficulty": "NhanBiet",
-    "content": "Đâu là thẻ dùng để tạo trường nhập liệu trong biểu mẫu?",
+    "content": "Đâu là thẻ dùng để tạo trường nhập liệu một dòng trong biểu mẫu?",
     "options": [
       {
         "id": "A",
@@ -44050,7 +44050,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Thẻ <form> chỉ bao bọc biểu mẫu, còn trường nhập liệu là <input>.",
       "level3_steps": "Thẻ nào tạo ra ô để người dùng gõ dữ liệu vào?"
     },
-    "explanation": "Đáp án chính thức: A.",
+    "explanation": "Đáp án chính thức: A. (Rà chuyên gia 14/12/2026, thầy duyệt sửa đợt 2 web: đề gốc hỏi trường nhập liệu, textarea cũng đúng nên thêm \"một dòng\" để chỉ input đúng, giữ khóa A.)",
     "sourceDocTitle": "Bộ 20 đề thi thử TN THPT 2025 — Đề 1 — Phần I Câu 19"
   },
   {
@@ -44961,7 +44961,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       },
       {
         "id": "D",
-        "content": "<input typte =”checkbox”."
+        "content": "<input type =\"checkbox\">."
       }
     ],
     "correctAnswer": "D",
@@ -44970,7 +44970,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Không có thẻ <check> hay <checkbox> trong HTML; checkbox là một kiểu của thẻ <input>.",
       "level3_steps": "Thẻ <input> với giá trị type nào tạo ra hộp kiểm?"
     },
-    "explanation": "Đáp án chính thức: D.",
+    "explanation": "Đáp án chính thức: D. (Rà chuyên gia 14/12/2026, thầy duyệt sửa đợt 2 web: phương án D gốc viết typte sai chính tả, không phương án đúng, sửa thành type=\"checkbox\", giữ khóa D.)",
     "sourceDocTitle": "Bộ 20 đề thi thử TN THPT 2025 — Đề 2 — Phần I Câu 16"
   },
   {
@@ -45033,7 +45033,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       },
       {
         "id": "D",
-        "content": "p { background: gray;}."
+        "content": "p { bgcolor: gray;}."
       }
     ],
     "correctAnswer": "A",
@@ -45042,7 +45042,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Thuộc tính color chỉ đổi màu chữ, còn màu nền là background-color.",
       "level3_steps": "Thuộc tính nào có tên đầy đủ là background-color?"
     },
-    "explanation": "Đáp án chính thức: A.",
+    "explanation": "Đáp án chính thức: A. (Rà chuyên gia 14/12/2026, thầy duyệt sửa đợt 2 web: phương án D gốc background: gray cũng đặt màu nền xám nên đổi thành bgcolor không tồn tại, giữ khóa A.)",
     "sourceDocTitle": "Bộ 20 đề thi thử TN THPT 2025 — Đề 2 — Phần I Câu 19"
   },
   {
@@ -49513,7 +49513,7 @@ export const INITIAL_QUESTIONS: Question[] = [
     "options": [
       {
         "id": "A",
-        "content": "input{background – color:yellow;}"
+        "content": "input{background-color:yellow;}"
       },
       {
         "id": "B",
@@ -49534,7 +49534,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Bộ chọn phải đúng phần tử input và tên thuộc tính phải dùng dấu gạch nối, không dùng dấu chấm hay gạch dưới.",
       "level3_steps": "Phương án nào vừa chọn đúng phần tử input vừa viết đúng tên thuộc tính màu nền?"
     },
-    "explanation": "Đáp án chính thức: A.",
+    "explanation": "Đáp án chính thức: A. (Rà chuyên gia 14/12/2026, thầy duyệt sửa đợt 2 web: phương án A gốc background – color dấu gạch dài sai cú pháp, không phương án đúng, sửa thành background-color:yellow, giữ khóa A.)",
     "sourceDocTitle": "Bộ 20 đề thi thử TN THPT 2025 — Đề 6 — Phần I Câu 17"
   },
   {
@@ -49549,7 +49549,7 @@ export const INITIAL_QUESTIONS: Question[] = [
     "options": [
       {
         "id": "A",
-        "content": "input[type=\"text\"]:focus { border: 2px solid #007bff;}"
+        "content": "input[type=\"text\"]:focus { border: 2px dashed #007bff;}"
       },
       {
         "id": "B",
@@ -49570,7 +49570,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Phân biệt :focus (đang được chọn) với :hover (di chuột qua) và outline với border.",
       "level3_steps": "Bộ chọn nào mô tả đúng trạng thái hộp văn bản đang được chọn?"
     },
-    "explanation": "Đáp án chính thức: B.",
+    "explanation": "Đáp án chính thức: B. (Rà chuyên gia 14/12/2026, thầy duyệt sửa đợt 2 web: phương án A gốc border nét liền khi focus cũng làm nổi bật hộp đang chọn nên đổi thành nét đứt dashed sai yêu cầu nét liên tục, giữ khóa B outline.)",
     "sourceDocTitle": "Bộ 20 đề thi thử TN THPT 2025 — Đề 6 — Phần I Câu 19"
   },
   {
