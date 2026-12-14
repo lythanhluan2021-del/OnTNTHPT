@@ -1,5 +1,11 @@
 # Tiến trình dự án OnTNTHPT
 
+Cập nhật: 2026-12-14 — Khắc phục khẩn mất bài nộp + khôi phục 3 bài (code CHƯA đẩy/deploy, JSON Drive ĐÃ khôi phục):
+- Nguyên nhân: getSubmissions trả nguồn đầu tiên đọc được (Redis/cache che Drive), persistSubmissions ghi đè toàn mảng + Apps Script fire-and-forget -> instance ghi sau đè mất bài instance trước. JSON còn 9 bài, Sheet BaiNop có 12 dòng.
+- Sửa: src/lib/submissionMerge.ts gộp Redis+cache+Apps Script/Drive+file theo id, bản mới nhất thắng (deletedAt/updatedAt/submitTime, hòa thì đủ details thắng tóm tắt); persistSubmissions đọc-gộp ép tươi trước ghi, CHỜ ghi Redis+Apps Script, đọc lại Drive kiểm chứng thiếu id thì gộp-ghi lại; log BaiNop cũng chờ ghi. Xóa/mở lại lượt/xóa user bằng tombstone deletedAt để gộp không hồi sinh bài. Type thêm updatedAt/deletedAt/recoveredFromSheet/detailsMissing/recoveryNote.
+- Khôi phục từ Sheet BaiNop (sao lưu JSON trước sửa ở hidden_files/khoi-phuc-bai-nop-2026-12-14/): Nguyễn Hoàng Huy 12A4 4,75; Giang Phạm 4,75; Nguyễn Tấn Đạt 12A1 5,25 (TS26-L1 14/12/2026) thành bản tóm tắt details rỗng + ghi chú thiếu chi tiết từng câu/giờ bắt đầu/thời gian làm. Đọc lại Drive ngay trước ghi (9 bài, không tụt), ghi xong đọc lại kiểm chứng đủ 12 bài.
+- Kiểm chứng: test-submission-merge.js 10/10, tsc 0 lỗi. CHƯA đẩy/deploy theo nhiệm vụ — bản live cũ vẫn có thể ghi đè mất bài khôi phục nếu HS nộp tiếp trước khi deploy, và admin có thể chưa thấy 3 bài do cache instance cũ. Cần đẩy/deploy khẩn các file: src/lib/submissionMerge.ts (mới), src/lib/db/storageAdapter.ts, src/types/examManagement.ts.
+
 Cập nhật: 2026-12-14 — Giám thị thi thử Tuần 24–25 mức 1 (CHƯA đẩy GitHub/deploy):
 - Bối cảnh: thầy cấp tài khoản cho HS thi Tuần 24–25 nhưng bảng giám thị trống (bảng trong ảnh là kỳ thi khác/phòng đóng; exam-live cũ chỉ sống trong Redis đang tạm ngưng).
 - Nhịp tim HS đang thi 12s (server cho qua từ 8s), kèm answeredCount/tổng câu, deadline còn mấy phút, rời màn hình, tab ẩn/hiện (gửi cả khi tab ẩn). Ngoài thi giữ nhịp 60s.

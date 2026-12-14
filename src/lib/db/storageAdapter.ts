@@ -40,6 +40,7 @@ import {
   recordExamLiveMemory,
   listExamLiveMemory,
 } from "@/lib/examLive";
+import { mergeSubmissions, visibleSubmissions } from "@/lib/submissionMerge";
 
 /**
  * Khóa ghi attempts trong cùng 1 instance (chuỗi promise nối tiếp).
@@ -195,6 +196,9 @@ const globalForStorage = globalThis as unknown as {
   ontnAttemptsCache?: StudentAttempt[];
   ontnExamsCache?: ExamDefinition[];
   ontnSubmissionsCache?: ExamSubmission[];
+  ontnSubmissionsScriptCache?: ExamSubmission[];
+  ontnSubmissionsScriptCacheAt?: number;
+  ontnSubmissionsScriptInFlight?: Promise<ExamSubmission[] | null>;
   ontnUnlockRequestsCache?: ProctorUnlockRequest[];
   ontnWeek24SettingsCache?: Week24Settings;
   ontnRedisClient?: Redis | null;
@@ -1117,22 +1121,25 @@ export class StorageAdapter {
       // đồng bộ lên Drive nên chỉ cần dọn Redis + file local/temp như
       // resetStudentSubmission.
       try {
-        const allSubmissions = await this.getSubmissions();
-        const cleanedSubmissions = allSubmissions.filter(
-          (s) =>
-            s.studentId !== targetUser.id &&
-            s.studentId.toLowerCase() !== targetUser.username.toLowerCase()
-        );
-        if (cleanedSubmissions.length !== allSubmissions.length) {
-          globalForStorage.ontnSubmissionsCache = cleanedSubmissions;
-          if (redis) {
-            await redis.set("thpt:submissions", cleanedSubmissions);
+        // 14/12/2026: dọn qua khóa + persistSubmissions (đọc-gộp, chờ
+        // ghi, tombstone) thay vì ghi đè trực tiếp Redis/file như trước
+        // — ghi đè trực tiếp là mẫu lỗi làm mất bài nộp chéo instance.
+        await withSubmissionsWriteLock(async () => {
+          const allSubmissions = await this.getSubmissions();
+          const now = Date.now();
+          let changed = false;
+          const cleanedSubmissions = allSubmissions.map((s) => {
+            const mine =
+              s.studentId === targetUser.id ||
+              s.studentId.toLowerCase() === targetUser.username.toLowerCase();
+            if (!mine) return s;
+            changed = true;
+            return { ...s, details: [], deletedAt: now, updatedAt: now };
+          });
+          if (changed) {
+            await this.persistSubmissions(cleanedSubmissions);
           }
-          safeWriteJson(TMP_DB_DIR, path.join(TMP_DB_DIR, "submissions.json"), cleanedSubmissions);
-          if (!IS_SERVERLESS) {
-            safeWriteJson(LOCAL_DB_DIR, path.join(LOCAL_DB_DIR, "submissions.json"), cleanedSubmissions);
-          }
-        }
+        });
       } catch (err) {
         console.warn("[StorageAdapter] Lỗi dọn submissions khi xóa user:", err);
       }
@@ -1730,12 +1737,17 @@ export class StorageAdapter {
     return { sessions, health };
   }
 
-  /** Thầy mở lại lượt làm: xóa mọi bài nộp thi thử của HS ở 1 đề Tuần 24–25. */
+  /** Thầy mở lại lượt làm: xóa mọi bài nộp thi thử của HS ở 1 đề Tuần 24–25.
+   * Xóa bằng tombstone (deletedAt) để đọc-gộp nhiều nguồn không làm
+   * hồi sinh bài từ cache/Drive cũ (14/12/2026). */
   static async resetStudentPaperSubmission(paperId: string, studentId: string): Promise<void> {
     return withSubmissionsWriteLock(async () => {
       const all = await this.getSubmissions();
-      const updated = all.filter(
-        (s) => !(s.paperId === paperId && s.studentId === studentId)
+      const now = Date.now();
+      const updated = all.map((s) =>
+        s.paperId === paperId && s.studentId === studentId
+          ? { ...s, details: [], deletedAt: now, updatedAt: now }
+          : s
       );
       await this.persistSubmissions(updated);
     });
@@ -2359,84 +2371,168 @@ export class StorageAdapter {
     });
   }
 
-  static async getSubmissions(examId?: string): Promise<ExamSubmission[]> {
-    const redis = getRedisClient();
-    if (redis) {
+  /**
+   * Đọc submissions từ Apps Script/Drive, đệm 10 giây + gộp request trùng
+   * (admin poll 15s, HS nộp bài...). force=true bỏ qua đệm — đường ghi
+   * dùng để thấy bài instance khác vừa ghi trước khi gộp-ghi.
+   * Lỗi/chưa cấu hình: trả bản đệm gần nhất nếu có, không ném.
+   */
+  private static async loadSubmissionsFromScript(
+    force = false
+  ): Promise<ExamSubmission[] | null> {
+    const now = Date.now();
+    if (
+      !force &&
+      globalForStorage.ontnSubmissionsScriptCache &&
+      now - (globalForStorage.ontnSubmissionsScriptCacheAt || 0) < 10_000
+    ) {
+      return globalForStorage.ontnSubmissionsScriptCache;
+    }
+    if (!force && globalForStorage.ontnSubmissionsScriptInFlight) {
+      return globalForStorage.ontnSubmissionsScriptInFlight;
+    }
+    const run = (async (): Promise<ExamSubmission[] | null> => {
       try {
-        const remote = await redis.get<ExamSubmission[]>("thpt:submissions");
-        if (remote && Array.isArray(remote)) {
-          globalForStorage.ontnSubmissionsCache = remote;
-          return examId ? remote.filter((s) => s.examId === examId) : remote;
+        const scriptSubs =
+          await loadKindFromScript<ExamSubmission[]>("submissions");
+        if (scriptSubs && Array.isArray(scriptSubs)) {
+          globalForStorage.ontnSubmissionsScriptCache = scriptSubs;
+          globalForStorage.ontnSubmissionsScriptCacheAt = Date.now();
+          return scriptSubs;
         }
-      } catch (err) {
-        console.warn("[StorageAdapter] ⚠️ Lỗi đọc submissions từ Redis:", err);
+      } catch (e) {
+        console.warn(
+          "[StorageAdapter] ⚠️ Lỗi đọc submissions từ Apps Script (bỏ qua):",
+          (e as Error)?.message || e
+        );
       }
+      return globalForStorage.ontnSubmissionsScriptCache || null;
+    })();
+    if (!force) {
+      globalForStorage.ontnSubmissionsScriptInFlight = run;
+      void run.finally(() => {
+        if (globalForStorage.ontnSubmissionsScriptInFlight === run) {
+          globalForStorage.ontnSubmissionsScriptInFlight = undefined;
+        }
+      });
     }
-
-    if (globalForStorage.ontnSubmissionsCache && globalForStorage.ontnSubmissionsCache.length > 0) {
-      const list = globalForStorage.ontnSubmissionsCache;
-      return examId ? list.filter((s) => s.examId === examId) : list;
-    }
-
-    // Cầu nối Apps Script (08/12/2026): nạp lại từ file JSON trên Drive
-    // khi cache trống (cold start) — chỉ gọi khi Redis + cache đều không
-    // có. Lỗi thì rơi xuống file /tmp, không ném.
-    try {
-      const scriptSubs = await loadKindFromScript<ExamSubmission[]>("submissions");
-      if (scriptSubs && Array.isArray(scriptSubs)) {
-        globalForStorage.ontnSubmissionsCache = scriptSubs;
-        safeWriteJson(TMP_DB_DIR, path.join(TMP_DB_DIR, "submissions.json"), scriptSubs);
-        return examId ? scriptSubs.filter((s) => s.examId === examId) : scriptSubs;
-      }
-    } catch (e) {
-      console.warn(
-        "[StorageAdapter] ⚠️ Lỗi đọc submissions từ Apps Script (bỏ qua):",
-        (e as Error)?.message || e
-      );
-    }
-
-    const tmpSubs = safeReadJson<ExamSubmission[]>(path.join(TMP_DB_DIR, "submissions.json"));
-    if (tmpSubs && Array.isArray(tmpSubs)) {
-      globalForStorage.ontnSubmissionsCache = tmpSubs;
-      return examId ? tmpSubs.filter((s) => s.examId === examId) : tmpSubs;
-    }
-
-    const localSubs = safeReadJson<ExamSubmission[]>(path.join(LOCAL_DB_DIR, "submissions.json"));
-    if (localSubs && Array.isArray(localSubs)) {
-      globalForStorage.ontnSubmissionsCache = localSubs;
-      safeWriteJson(TMP_DB_DIR, path.join(TMP_DB_DIR, "submissions.json"), localSubs);
-      return examId ? localSubs.filter((s) => s.examId === examId) : localSubs;
-    }
-
-    return [];
+    return run;
   }
 
   /**
-   * Ghi lá submissions: cache + Redis + file. KHÔNG tự bọc khóa — caller
-   * bọc withSubmissionsWriteLock 1 lần rồi gọi hàm này (bọc lồng cùng
-   * chuỗi sẽ treo, xem ghi chú ở withExamsWriteLock).
+   * Đọc-gộp submissions từ MỌI nguồn theo id, bản mới nhất thắng
+   * (14/12/2026): Redis + cache instance + Apps Script/Drive + file
+   * /tmp + file local. Trước đây trả nguồn đầu tiên đọc được nên bài
+   * instance khác ghi lên Drive bị cache/Redis cũ che mất — admin
+   * không thấy HS đã nộp. Trả cả tombstone; getSubmissions lọc bỏ.
    */
-  private static async persistSubmissions(updated: ExamSubmission[]): Promise<void> {
-    globalForStorage.ontnSubmissionsCache = updated;
-
+  private static async readMergedSubmissions(
+    forceScript = false
+  ): Promise<ExamSubmission[]> {
     const redis = getRedisClient();
-    if (redis) {
-      try {
-        await redis.set("thpt:submissions", updated);
-      } catch (err) {
-        console.warn("[StorageAdapter] ⚠️ Lỗi lưu submissions lên Redis:", err);
+    const [redisSubs, scriptSubs] = await Promise.all([
+      (async (): Promise<ExamSubmission[] | null> => {
+        if (!redis) return null;
+        try {
+          const remote = await redis.get<ExamSubmission[]>("thpt:submissions");
+          return Array.isArray(remote) ? remote : null;
+        } catch (err) {
+          console.warn("[StorageAdapter] ⚠️ Lỗi đọc submissions từ Redis:", err);
+          return null;
+        }
+      })(),
+      this.loadSubmissionsFromScript(forceScript),
+    ]);
+    const tmpSubs = safeReadJson<ExamSubmission[]>(
+      path.join(TMP_DB_DIR, "submissions.json")
+    );
+    const localSubs = safeReadJson<ExamSubmission[]>(
+      path.join(LOCAL_DB_DIR, "submissions.json")
+    );
+    const merged = mergeSubmissions([
+      Array.isArray(tmpSubs) ? tmpSubs : null,
+      Array.isArray(localSubs) ? localSubs : null,
+      scriptSubs,
+      redisSubs,
+      globalForStorage.ontnSubmissionsCache,
+    ]);
+    globalForStorage.ontnSubmissionsCache = merged;
+    return merged;
+  }
+
+  static async getSubmissions(examId?: string): Promise<ExamSubmission[]> {
+    const merged = visibleSubmissions(await this.readMergedSubmissions());
+    return examId ? merged.filter((s) => s.examId === examId) : merged;
+  }
+
+  /**
+   * Ghi lá submissions — CHỜ ghi xong, đọc-gộp trước khi ghi
+   * (14/12/2026, khắc phục ghi đè chéo mất bài):
+   *  1. Đọc lại mọi nguồn (Apps Script ép tươi) rồi gộp với `updated`
+   *     theo id, bản mới nhất thắng — bài instance khác vừa nộp không
+   *     bị mảng cũ của instance này đè mất. Xóa bài đi qua tombstone
+   *     (deletedAt) nên gộp không làm hồi sinh bài đã mở lại lượt.
+   *  2. Chờ ghi Redis + Apps Script/Drive (trước đây fire-and-forget:
+   *     instance bị đóng băng trước khi ghi xong là mất bài).
+   *  3. Đọc lại Drive kiểm chứng: thiếu id nào (instance khác ghi đè
+   *     giữa chừng) thì gộp lại và ghi lại 1 lần nữa.
+   * KHÔNG tự bọc khóa — caller bọc withSubmissionsWriteLock 1 lần.
+   */
+  private static async persistSubmissions(
+    updated: ExamSubmission[]
+  ): Promise<ExamSubmission[]> {
+    let merged = mergeSubmissions([
+      await this.readMergedSubmissions(true),
+      updated,
+    ]);
+
+    for (let attempt = 0; attempt < 2; attempt++) {
+      globalForStorage.ontnSubmissionsCache = merged;
+
+      const redis = getRedisClient();
+      if (redis) {
+        try {
+          await redis.set("thpt:submissions", merged);
+        } catch (err) {
+          console.warn("[StorageAdapter] ⚠️ Lỗi lưu submissions lên Redis:", err);
+        }
       }
+
+      const scriptOk = await saveKindToScript("submissions", merged);
+      if (!scriptOk) {
+        console.warn(
+          "[StorageAdapter] ⚠️ Ghi submissions lên Apps Script/Drive chưa thành công (bài vẫn ở cache/Redis/file, lần ghi sau sẽ gộp-ghi lại)."
+        );
+      } else {
+        globalForStorage.ontnSubmissionsScriptCache = merged;
+        globalForStorage.ontnSubmissionsScriptCacheAt = Date.now();
+      }
+
+      safeWriteJson(TMP_DB_DIR, path.join(TMP_DB_DIR, "submissions.json"), merged);
+      if (!IS_SERVERLESS) {
+        safeWriteJson(
+          LOCAL_DB_DIR,
+          path.join(LOCAL_DB_DIR, "submissions.json"),
+          merged
+        );
+      }
+
+      if (!scriptOk || attempt === 1) break;
+      // Kiểm chứng sau ghi: Drive phải chứa đủ id của bản đã gộp.
+      const verify = await this.loadSubmissionsFromScript(true);
+      if (!verify) break;
+      const verifyIds = new Set(verify.map((s) => s.id));
+      const missing = merged.filter((s) => s.id && !verifyIds.has(s.id));
+      const regrown = mergeSubmissions([verify, merged]);
+      if (missing.length === 0 && regrown.length === merged.length) break;
+      console.warn(
+        `[StorageAdapter] Drive submissions thiếu ${missing.length} bài sau ghi (ghi đè chéo) — gộp lại và ghi lại.`
+      );
+      merged = regrown;
     }
 
-    // Cầu nối Apps Script: ghi toàn bộ mảng lên Drive (fire-and-forget —
-    // không chờ, không chặn luồng ghi chính). Tab BaiNop (append-only) là
-    // nguồn đối chiếu khi file JSON ghi đè khác instance.
-    void saveKindToScript("submissions", updated);
-
-    safeWriteJson(TMP_DB_DIR, path.join(TMP_DB_DIR, "submissions.json"), updated);
-    if (!IS_SERVERLESS) {
-      safeWriteJson(LOCAL_DB_DIR, path.join(LOCAL_DB_DIR, "submissions.json"), updated);
-    }
+    globalForStorage.ontnSubmissionsCache = merged;
+    return merged;
   }
 
   static async saveSubmission(submission: ExamSubmission): Promise<void> {
@@ -2464,28 +2560,50 @@ export class StorageAdapter {
           return;
         }
       }
+      const stamped: ExamSubmission = {
+        ...submission,
+        updatedAt: Date.now(),
+        deletedAt: undefined,
+      };
       const existingIdx = all.findIndex(
         (s) => s.id === submission.id || (s.examId === submission.examId && s.studentId === submission.studentId)
       );
       let updated: ExamSubmission[];
       if (existingIdx >= 0) {
-        updated = all.map((s, i) => (i === existingIdx ? submission : s));
+        const replaced = all[existingIdx];
+        updated = all.map((s, i) => (i === existingIdx ? stamped : s));
+        // Thay bản ghi khác id (cùng examId + HS): tombstone id cũ để
+        // đọc-gộp không hồi sinh bản cũ thành bài trùng.
+        if (replaced.id && replaced.id !== stamped.id) {
+          const now = Date.now();
+          updated = [
+            ...updated,
+            { ...replaced, details: [], deletedAt: now, updatedAt: now },
+          ];
+        }
       } else {
-        updated = [submission, ...all];
+        updated = [stamped, ...all];
       }
       await this.persistSubmissions(updated);
       // Cầu nối Apps Script: ghi 1 dòng log vào tab BaiNop để thầy xem
-      // trực tiếp trên Sheet (fire-and-forget — không chờ, không chặn
-      // học sinh nộp bài).
-      void logSubmissionRow(buildSubmissionLogRow(submission));
+      // trực tiếp trên Sheet. 14/12/2026: CHỜ ghi xong (trước đây
+      // fire-and-forget) vì Sheet là nguồn khôi phục khi JSON mất bài;
+      // hàm tự nuốt lỗi nên không làm hỏng lượt nộp.
+      await logSubmissionRow(buildSubmissionLogRow(submission));
     });
   }
 
   static async resetStudentSubmission(examId: string, studentId: string): Promise<void> {
     // Việc (20): như saveSubmission — đọc-sửa-ghi trong khóa, ghi qua hàm lá.
+    // Xóa bằng tombstone (deletedAt) như resetStudentPaperSubmission.
     return withSubmissionsWriteLock(async () => {
       const all = await this.getSubmissions();
-      const updated = all.filter((s) => !(s.examId === examId && s.studentId === studentId));
+      const now = Date.now();
+      const updated = all.map((s) =>
+        s.examId === examId && s.studentId === studentId
+          ? { ...s, details: [], deletedAt: now, updatedAt: now }
+          : s
+      );
       await this.persistSubmissions(updated);
     });
   }

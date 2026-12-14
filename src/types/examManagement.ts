@@ -150,6 +150,16 @@ export interface ExamSubmission {
   totalCorrectTfStatements: number;
   totalCorrectSa?: number;
   details: ExamSubmissionDetail[];
+  /** Mốc sửa bản ghi gần nhất — gộp nhiều nguồn lấy bản mới nhất thắng. */
+  updatedAt?: number;
+  /** Tombstone: bài đã mở lại lượt/đã xóa. Giữ bản ghi (details rỗng) để
+   * nguồn cũ không làm hồi sinh bài khi gộp; danh sách hiển thị lọc bỏ. */
+  deletedAt?: number;
+  /** Bản tóm tắt khôi phục từ Sheet BaiNop vì JSON mất bài (14/12/2026):
+   * có điểm + số câu đúng, KHÔNG có chi tiết từng câu (details rỗng). */
+  recoveredFromSheet?: boolean;
+  detailsMissing?: boolean;
+  recoveryNote?: string;
 }
 
 export interface ItemDifficultyStat {
