@@ -13,6 +13,7 @@ import {
   getAudio as getIdbAudio,
   putAudio as putIdbAudio,
 } from "@/lib/ttsAudioIdb";
+import { VOICE4_HASHES } from "@/lib/voice4Manifest";
 
 export type VoiceGender = "female" | "male";
 
@@ -750,6 +751,38 @@ class TTSManager {
    * quay lại): trả { url } khi âm thanh đã vào cache, null khi lần đọc này
    * đã bị hủy/chuyển câu hoặc lượt tải kia thất bại.
    */
+
+  // Giọng Muse 4 tạo sẵn (thầy chốt 14/12/2026): file mp3 theo hash của
+  // văn bản đề đã chuẩn hoá, phát ngay không chờ tổng hợp. Câu chưa có
+  // file trả null để đi tiếp đường giọng Microsoft dự phòng.
+  private async fetchVoice4Audio(
+    fullText: string,
+    lang: TtsLang,
+    controller: AbortController
+  ): Promise<ServerAudioResult | null> {
+    if (lang !== "vi" || !window.crypto?.subtle) return null;
+    try {
+      const digest = await window.crypto.subtle.digest(
+        "SHA-1",
+        new TextEncoder().encode(fullText.replace(/\s+/g, " ").trim())
+      );
+      const hash = Array.from(new Uint8Array(digest))
+        .map((b) => b.toString(16).padStart(2, "0"))
+        .join("")
+        .slice(0, 16);
+      if (!VOICE4_HASHES.has(hash)) return null;
+      const base = process.env.NEXT_PUBLIC_VOICE4_BASE_URL || "/voice4";
+      const res = await fetch(`${base}/${hash}.mp3`, {
+        signal: controller.signal,
+      });
+      if (!res.ok) return null;
+      const blob = await res.blob();
+      return { url: URL.createObjectURL(blob), blob };
+    } catch {
+      return null;
+    }
+  }
+
   private async waitForInFlightAudio(
     cacheKey: string,
     generation: number
@@ -845,10 +878,12 @@ class TTSManager {
       if (result === null && generation === this.speechGeneration && !controller.signal.aborted) {
         this.inFlightCacheKeys.add(cacheKey);
         addedByMe = true;
-        result = await this.fetchServerAudio(
-          { text: fullText, voice: edgeVoice, speed: this.speed, lang },
-          controller
-        );
+        result =
+          (await this.fetchVoice4Audio(fullText, lang, controller)) ??
+          (await this.fetchServerAudio(
+            { text: fullText, voice: edgeVoice, speed: this.speed, lang },
+            controller
+          ));
       }
       if (addedByMe) this.inFlightCacheKeys.delete(cacheKey);
       if (this.currentAbortController === controller) {
@@ -948,11 +983,13 @@ class TTSManager {
     this.inFlightCacheKeys.add(cacheKey);
     try {
       const edgeVoice = resolveEdgeVoice(activeVoice.apiVoiceKey, activeVoice.gender, lang);
-      const result = await this.fetchServerAudio(
-        { text: fullText, voice: edgeVoice, speed: this.speed, lang },
-        controller,
-        { silent: true }
-      );
+      const result =
+        (await this.fetchVoice4Audio(fullText, lang, controller)) ??
+        (await this.fetchServerAudio(
+          { text: fullText, voice: edgeVoice, speed: this.speed, lang },
+          controller,
+          { silent: true }
+        ));
       if (result) {
         this.audioCache.set(cacheKey, result.url);
         if (result.blob) {
