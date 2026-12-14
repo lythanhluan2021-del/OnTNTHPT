@@ -102,7 +102,11 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       paperId: string;
       examId: string;
       startedAt: number;
+      deadline: number;
       tabSwitchCount: number;
+      answeredCount: number;
+      totalQuestions: number;
+      visible: boolean;
     } | null => {
       try {
         const raw = localStorage.getItem("thpt_mock_exam_active");
@@ -116,11 +120,36 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
           localStorage.getItem(`thpt_mock_exam_tabswitches_${exam.id}`) || "0",
           10
         );
+        // Tiến độ câu cho bảng giám thị mức 1: đếm câu đã trả lời từ
+        // đáp án lưu local (MC có chọn, Đ/S có chọn ít nhất 1 ý, SA có nhập).
+        let answeredCount = 0;
+        try {
+          const ans = JSON.parse(
+            localStorage.getItem(`thpt_mock_exam_answers_${exam.id}`) || "{}"
+          );
+          answeredCount += Object.keys(ans.mcAnswers || {}).length;
+          answeredCount += Object.values(ans.tfAnswers || {}).filter(
+            (v: any) => v && Object.keys(v).length > 0
+          ).length;
+          answeredCount += Object.values(ans.saAnswers || {}).filter(
+            (v: any) => typeof v === "string" && v.trim().length > 0
+          ).length;
+        } catch {
+          // Bỏ qua: tiến độ là best-effort
+        }
         return {
           paperId: exam.paperId,
           examId: exam.id,
           startedAt: typeof dl.startTime === "number" ? dl.startTime : Date.now(),
+          deadline: dl.deadline,
           tabSwitchCount: Number.isFinite(switches) && switches > 0 ? switches : 0,
+          answeredCount,
+          totalQuestions:
+            Array.isArray(exam.questions) && exam.questions.length > 0
+              ? exam.questions.length
+              : 28,
+          visible:
+            typeof document === "undefined" || document.visibilityState === "visible",
         };
       } catch {
         return null;
@@ -128,8 +157,11 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     };
     const beat = () => {
       if (cancelled) return;
-      if (typeof document !== "undefined" && document.visibilityState !== "visible") return;
       const activeExam = readActiveExam();
+      // Đang thi thì vẫn gửi nhịp khi tab ẩn (kèm visible=false) để giám
+      // thị thấy HS rời màn hình; nhịp thường ngoài thi giữ nguyên chỉ
+      // gửi khi tab hiển thị.
+      if (!activeExam && typeof document !== "undefined" && document.visibilityState !== "visible") return;
       fetch("/api/auth/heartbeat", {
         method: "POST",
         credentials: "same-origin",
@@ -142,7 +174,15 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       }).catch(() => {});
     };
     beat(); // nhịp đầu ngay khi đăng nhập/khôi phục phiên — admin thấy online trong vài giây
-    const timer = setInterval(beat, 60_000);
+    // Đang thi: nhịp 12s cho bảng giám thị mức 1; ngoài thi: 60s như cũ.
+    // Kiểm tra mỗi 12s, nhịp thường tự bỏ qua nếu chưa đủ 60s từ nhịp trước.
+    let lastBeatAt = Date.now();
+    const timer = setInterval(() => {
+      const inExam = Boolean(readActiveExam());
+      if (!inExam && Date.now() - lastBeatAt < 60_000) return;
+      lastBeatAt = Date.now();
+      beat();
+    }, 12_000);
     const onPageHide = () => {
       try {
         if (typeof navigator !== "undefined" && navigator.sendBeacon) {

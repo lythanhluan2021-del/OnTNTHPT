@@ -33,6 +33,13 @@ import {
   Week24Settings,
   normalizeWeek24Settings,
 } from "@/lib/week24Reveal";
+import {
+  ExamLiveSession,
+  ExamLiveHealth,
+  mergeExamLiveSessions,
+  recordExamLiveMemory,
+  listExamLiveMemory,
+} from "@/lib/examLive";
 
 /**
  * Khóa ghi attempts trong cùng 1 instance (chuỗi promise nối tiếp).
@@ -383,6 +390,95 @@ const QUESTION_SCORE_MAP: Map<
     },
   ])
 );
+
+
+// --- Ảnh chụp giám sát trực tiếp trên Drive (mức 1, 14/12/2026) ---
+// File ontn_exam_live.json phải tạo sẵn bằng tài khoản thầy trong thư mục
+// SINO (Service Account không tạo được file mới, bài học 12/12/2026).
+// Ghi thưa tối đa 1 lần/20s/instance; TRƯỚC KHI GHI luôn đọc lại file và
+// gộp với bộ nhớ instance này (quy tắc sau sự cố ghi đè file góp ý
+// 13/12/2026) — đọc lỗi thì KHÔNG ghi, tránh xóa phiên của instance khác.
+const EXAM_LIVE_DRIVE_FILE = "ontn_exam_live.json";
+const examLiveHealthState: {
+  redis: ExamLiveHealth["redis"];
+  driveSnapshot: ExamLiveHealth["driveSnapshot"];
+  driveSnapshotAt: number;
+} = { redis: "chua-cau-hinh", driveSnapshot: "chua-cau-hinh", driveSnapshotAt: 0 };
+let examLiveSnapshotCache: { at: number; sessions: ExamLiveSession[] } = { at: 0, sessions: [] };
+let examLiveLastSnapshotWriteAt = 0;
+let examLiveSnapshotWriting = false;
+
+async function loadExamLiveDriveSnapshot(): Promise<ExamLiveSession[]> {
+  const now = Date.now();
+  if (now - examLiveSnapshotCache.at < 10_000) return examLiveSnapshotCache.sessions;
+  try {
+    const token = await GoogleDriveStorage.getAccessToken();
+    if (!token) {
+      examLiveHealthState.driveSnapshot = "chua-cau-hinh";
+      examLiveSnapshotCache = { at: now, sessions: [] };
+      return [];
+    }
+    const data = await GoogleDriveStorage.readJsonFileStrict<{
+      sessions?: ExamLiveSession[];
+      savedAt?: number;
+    }>(token, EXAM_LIVE_DRIVE_FILE);
+    if (!data) {
+      examLiveHealthState.driveSnapshot = "chua-co-file";
+      examLiveSnapshotCache = { at: now, sessions: [] };
+      return [];
+    }
+    const sessions = Array.isArray(data.sessions) ? data.sessions : [];
+    examLiveHealthState.driveSnapshot = "song";
+    examLiveHealthState.driveSnapshotAt = typeof data.savedAt === "number" ? data.savedAt : now;
+    examLiveSnapshotCache = { at: now, sessions };
+    return sessions;
+  } catch (e) {
+    examLiveHealthState.driveSnapshot = "loi";
+    console.warn("[StorageAdapter] ⚠️ Đọc ảnh chụp exam-live Drive thất bại (bỏ qua):", (e as Error)?.message || e);
+    examLiveSnapshotCache = { at: now, sessions: examLiveSnapshotCache.sessions };
+    return examLiveSnapshotCache.sessions;
+  }
+}
+
+async function maybeSnapshotExamLiveToDrive(): Promise<void> {
+  const now = Date.now();
+  if (examLiveSnapshotWriting || now - examLiveLastSnapshotWriteAt < 20_000) return;
+  examLiveSnapshotWriting = true;
+  examLiveLastSnapshotWriteAt = now;
+  try {
+    const token = await GoogleDriveStorage.getAccessToken();
+    if (!token) {
+      examLiveHealthState.driveSnapshot = "chua-cau-hinh";
+      return;
+    }
+    // Đọc lại ngay trước khi ghi; file chưa có thì không tạo (quota SA),
+    // đọc lỗi thì không ghi đè.
+    const current = await GoogleDriveStorage.readJsonFileStrict<{
+      sessions?: ExamLiveSession[];
+    }>(token, EXAM_LIVE_DRIVE_FILE);
+    if (!current) {
+      examLiveHealthState.driveSnapshot = "chua-co-file";
+      return;
+    }
+    const merged = mergeExamLiveSessions(
+      [Array.isArray(current.sessions) ? current.sessions : [], listExamLiveMemory(now)],
+      now
+    );
+    const savedAt = Date.now();
+    await GoogleDriveStorage.writeJsonFile(token, EXAM_LIVE_DRIVE_FILE, {
+      savedAt,
+      sessions: merged,
+    });
+    examLiveHealthState.driveSnapshot = "song";
+    examLiveHealthState.driveSnapshotAt = savedAt;
+    examLiveSnapshotCache = { at: savedAt, sessions: merged };
+  } catch (e) {
+    examLiveHealthState.driveSnapshot = "loi";
+    console.warn("[StorageAdapter] ⚠️ Ghi ảnh chụp exam-live Drive thất bại (bỏ qua):", (e as Error)?.message || e);
+  } finally {
+    examLiveSnapshotWriting = false;
+  }
+}
 
 export class StorageAdapter {
   static getDeletedUserIdentifiers(): Set<string> {
@@ -1549,12 +1645,10 @@ export class StorageAdapter {
   }
 
   /**
-   * Phiên thi đang diễn ra (giám sát trực tiếp, việc 4): heartbeat của HS
-   * đang làm đề Tuần 24–25 ghi thêm 1 key riêng
-   * `thpt:exam-live:<userId>` = {paperId, examId, startedAt, tabSwitchCount,
-   * fullName, className, updatedAt} EX 180s. Key tự hết hạn khi HS rời phòng
-   * thi >3 phút. Không có Redis -> trả false, màn giám sát hiện "chưa có dữ
-   * liệu trực tiếp" (không vỡ).
+   * Phiên thi đang diễn ra (giám sát trực tiếp mức 1, 14/12/2026).
+   * Nhịp tim HS ghi đồng thời bộ nhớ máy chủ + Redis (nếu sống) + ảnh
+   * chụp Drive ghi thưa — Redis chết không còn làm bảng giám thị trống.
+   * Xem src/lib/examLive.ts cho giới hạn thật của từng nguồn.
    */
   static async recordExamPresence(
     userId: string,
@@ -1562,54 +1656,78 @@ export class StorageAdapter {
       paperId: string;
       examId: string;
       startedAt: number;
+      deadline?: number;
       tabSwitchCount: number;
+      answeredCount?: number;
+      totalQuestions?: number;
       fullName: string;
       className: string;
+      school?: string;
+      visible?: boolean;
     }
   ): Promise<boolean> {
+    const session: ExamLiveSession = { ...info, userId, updatedAt: Date.now() };
+    recordExamLiveMemory(session);
+    let redisOk = false;
     const redis = getRedisClient();
-    if (!redis) return false;
-    try {
-      await redis.set(
-        `thpt:exam-live:${userId}`,
-        { ...info, userId, updatedAt: Date.now() },
-        { ex: PRESENCE_TTL_SECONDS }
-      );
-      return true;
-    } catch (e) {
-      console.warn("[StorageAdapter] ⚠️ Ghi exam-live thất bại (bỏ qua):", (e as Error)?.message || e);
-      return false;
+    if (redis) {
+      try {
+        await redis.set(`thpt:exam-live:${userId}`, session, { ex: 600 });
+        redisOk = true;
+        examLiveHealthState.redis = "song";
+      } catch (e) {
+        examLiveHealthState.redis = "loi";
+        console.warn("[StorageAdapter] ⚠️ Ghi exam-live Redis thất bại (đã có bộ nhớ/Drive):", (e as Error)?.message || e);
+      }
+    } else {
+      examLiveHealthState.redis = "chua-cau-hinh";
     }
+    void maybeSnapshotExamLiveToDrive();
+    return true;
   }
 
-  /** Liệt kê mọi phiên thi đang diễn ra (admin poll màn giám sát). */
-  static async getExamLiveSessions(): Promise<
-    {
-      userId: string;
-      paperId: string;
-      examId: string;
-      startedAt: number;
-      tabSwitchCount: number;
-      fullName: string;
-      className: string;
-      updatedAt: number;
-    }[]
-  > {
+  /** Liệt kê phiên thi đang diễn ra + sức khỏe giám sát (admin/giáo viên poll). */
+  static async getExamLiveSessions(): Promise<{
+    sessions: ExamLiveSession[];
+    health: ExamLiveHealth;
+  }> {
+    const now = Date.now();
+    const memory = listExamLiveMemory(now);
+    let redisSessions: ExamLiveSession[] = [];
     const redis = getRedisClient();
-    if (!redis) return [];
-    try {
-      const keys = await redis.keys("thpt:exam-live:*");
-      if (!keys || keys.length === 0) return [];
-      const values = await redis.mget<any[]>(...keys);
-      const out = [];
-      for (const v of values) {
-        if (v && typeof v === "object" && v.userId && v.paperId) out.push(v);
+    if (redis) {
+      try {
+        const keys = await redis.keys("thpt:exam-live:*");
+        if (keys && keys.length > 0) {
+          const values = await redis.mget<any[]>(...keys);
+          redisSessions = values.filter(
+            (v) => v && typeof v === "object" && v.userId && v.paperId
+          );
+        }
+        examLiveHealthState.redis = "song";
+      } catch (e) {
+        examLiveHealthState.redis = "loi";
+        console.warn("[StorageAdapter] ⚠️ Đọc exam-live Redis thất bại (dùng bộ nhớ/Drive):", (e as Error)?.message || e);
       }
-      return out;
-    } catch (e) {
-      console.warn("[StorageAdapter] ⚠️ Đọc exam-live thất bại (bỏ qua):", (e as Error)?.message || e);
-      return [];
+    } else {
+      examLiveHealthState.redis = "chua-cau-hinh";
     }
+    const driveSessions = await loadExamLiveDriveSnapshot();
+    const sessions = mergeExamLiveSessions([memory, redisSessions, driveSessions], now);
+    const health: ExamLiveHealth = {
+      ok: true,
+      memory: true,
+      redis: examLiveHealthState.redis,
+      driveSnapshot: examLiveHealthState.driveSnapshot,
+      driveSnapshotAt: examLiveHealthState.driveSnapshotAt,
+      note:
+        examLiveHealthState.redis === "song"
+          ? "Giám sát trực tiếp đang hoạt động (Redis + bộ nhớ máy chủ)."
+          : examLiveHealthState.driveSnapshot === "song"
+            ? "Redis không dùng được — giám sát chạy bằng bộ nhớ máy chủ + ảnh chụp Drive, nhịp từ máy chủ khác có thể trễ 20–30 giây."
+            : "Redis không dùng được và chưa có file ảnh chụp Drive ontn_exam_live.json — giám sát chạy bằng bộ nhớ máy chủ, học sinh ở máy chủ khác có thể chưa hiện.",
+    };
+    return { sessions, health };
   }
 
   /** Thầy mở lại lượt làm: xóa mọi bài nộp thi thử của HS ở 1 đề Tuần 24–25. */

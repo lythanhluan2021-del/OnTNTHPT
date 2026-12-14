@@ -12,10 +12,33 @@ interface LiveSession {
   paperId: string;
   examId: string;
   startedAt: number;
+  deadline?: number;
   tabSwitchCount: number;
+  answeredCount?: number;
+  totalQuestions?: number;
   fullName: string;
   className: string;
+  school?: string;
+  visible?: boolean;
   updatedAt: number;
+  status?: "dang-thi" | "mat-ket-noi";
+}
+
+interface RosterEntry {
+  userId: string;
+  fullName: string;
+  className: string;
+  school: string;
+  state: "dang-thi" | "mat-ket-noi" | "da-nop" | "chua-vao";
+  submittedPapers: { paperId: string; submitTime: number }[];
+}
+
+interface LiveHealth {
+  ok: boolean;
+  redis: string;
+  driveSnapshot: string;
+  driveSnapshotAt: number;
+  note: string;
 }
 
 /**
@@ -42,6 +65,11 @@ export const Week24AdminPanel: React.FC<{
   const [schools, setSchools] = useState<string[]>([]);
   const [submissions, setSubmissions] = useState<ExamSubmission[]>([]);
   const [liveSessions, setLiveSessions] = useState<LiveSession[]>([]);
+  const [roster, setRoster] = useState<RosterEntry[]>([]);
+  const [liveHealth, setLiveHealth] = useState<LiveHealth | null>(null);
+  const [liveError, setLiveError] = useState("");
+  const [filterClass, setFilterClass] = useState("all");
+  const [filterPaper, setFilterPaper] = useState("all");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState<string>("");
@@ -89,9 +117,16 @@ export const Week24AdminPanel: React.FC<{
     try {
       const res = await fetch("/api/exams/live", { credentials: "same-origin" });
       const data = await res.json().catch(() => ({}));
-      if (data?.success) setLiveSessions(data.sessions || []);
+      if (data?.success) {
+        setLiveSessions(data.sessions || []);
+        setRoster(data.roster || []);
+        setLiveHealth(data.health || null);
+        setLiveError("");
+      } else {
+        setLiveError(data?.message || "Chưa tải được bảng giám thị.");
+      }
     } catch {
-      // Bỏ qua: màn giám sát là best-effort (Redis có thể chưa cấu hình).
+      setLiveError("Mất kết nối tới bảng giám thị — đang thử lại mỗi 5 giây.");
     }
   }, []);
 
@@ -221,42 +256,167 @@ export const Week24AdminPanel: React.FC<{
         <p className="rounded-lg bg-rose-100 px-3 py-2 text-xs font-bold text-rose-700">{actionError}</p>
       )}
 
-      {/* Giám sát trực tiếp */}
-      <section className="rounded-neu bg-[#e6ecf5] p-4 shadow-neu-flat space-y-2">
-        <div className="flex items-center gap-2">
-          <Users className="h-4 w-4 text-indigo-600" />
-          <h4 className="text-xs font-black uppercase tracking-wider text-slate-800">
-            Đang thi trực tiếp ({liveSessions.length})
-          </h4>
+      {/* Bảng giám thị mức 1 (14/12/2026): HS thi Tuần 24–25 hiện tại đây,
+          lọc lớp/đề, cảnh báo đỏ rời màn hình/mất nhịp >30s, sức khỏe rõ. */}
+      <section className="rounded-neu bg-[#e6ecf5] p-4 shadow-neu-flat space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2">
+            <Users className="h-4 w-4 text-indigo-600" />
+            <h4 className="text-xs font-black uppercase tracking-wider text-slate-800">
+              Bảng giám thị Tuần 24–25
+            </h4>
+          </div>
+          <span
+            className={`rounded-full px-2.5 py-1 text-[11px] font-black ${
+              liveError
+                ? "bg-rose-600 text-white"
+                : liveHealth?.redis === "song"
+                  ? "bg-emerald-600 text-white"
+                  : "bg-amber-500 text-white"
+            }`}
+          >
+            {liveError
+              ? "⚠ Mất kết nối giám sát"
+              : liveHealth
+                ? liveHealth.redis === "song"
+                  ? "● Giám sát trực tiếp đang hoạt động"
+                  : "● Giám sát đang hoạt động (không cần Redis)"
+                : "Đang kiểm tra giám sát…"}
+          </span>
         </div>
-        {liveSessions.length === 0 ? (
-          <p className="text-xs text-slate-500">
-            Chưa có bạn nào đang thi (hoặc chưa có dữ liệu trực tiếp — Redis chưa cấu hình trên
-            Vercel thì màn này trống).
-          </p>
-        ) : (
-          <ul className="space-y-1.5">
-            {liveSessions.map((s) => (
-              <li
-                key={s.userId}
-                className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-white/60 px-3 py-2 text-xs"
-              >
-                <span className="font-bold text-slate-700">
-                  {s.fullName}
-                  {s.className ? ` (${s.className})` : ""}
-                </span>
-                <span className="text-slate-500">{titleOf(s.paperId)}</span>
-                <span className="text-slate-500">
-                  {Math.max(0, Math.floor((now - s.startedAt) / 60_000))} phút
-                </span>
-                <span
-                  className={`font-bold ${s.tabSwitchCount >= 3 ? "text-rose-600" : "text-slate-600"}`}
-                >
-                  Rời màn hình: {s.tabSwitchCount} lần
-                </span>
-              </li>
-            ))}
-          </ul>
+        {liveError && <p className="text-xs font-bold text-rose-700">{liveError}</p>}
+        {liveHealth && <p className="text-xs text-slate-600">{liveHealth.note}</p>}
+
+        <div className="grid grid-cols-4 gap-2 text-center text-xs">
+          <div className="rounded-lg bg-white/60 p-2">
+            <p className="font-black text-slate-500">{roster.filter((r) => r.state === "chua-vao").length}</p>
+            <p className="text-slate-500">Chưa vào</p>
+          </div>
+          <div className="rounded-lg bg-white/60 p-2">
+            <p className="font-black text-emerald-600">{liveSessions.filter((x) => x.status !== "mat-ket-noi").length}</p>
+            <p className="text-slate-500">Đang thi</p>
+          </div>
+          <div className="rounded-lg bg-white/60 p-2">
+            <p className="font-black text-rose-600">{liveSessions.filter((x) => x.status === "mat-ket-noi").length}</p>
+            <p className="text-slate-500">Mất kết nối</p>
+          </div>
+          <div className="rounded-lg bg-white/60 p-2">
+            <p className="font-black text-sky-600">{roster.filter((r) => r.state === "da-nop").length}</p>
+            <p className="text-slate-500">Đã nộp</p>
+          </div>
+        </div>
+
+        <div className="flex flex-wrap gap-2 text-xs">
+          <label className="font-bold text-slate-600">
+            Lớp{" "}
+            <select
+              value={filterClass}
+              onChange={(e) => setFilterClass(e.target.value)}
+              className="rounded-lg bg-white/80 px-2 py-1 font-bold"
+            >
+              <option value="all">Tất cả</option>
+              {[...new Set(roster.map((r) => r.className).filter(Boolean))].sort().map((c) => (
+                <option key={c} value={c}>{c}</option>
+              ))}
+            </select>
+          </label>
+          <label className="font-bold text-slate-600">
+            Đề{" "}
+            <select
+              value={filterPaper}
+              onChange={(e) => setFilterPaper(e.target.value)}
+              className="max-w-[220px] rounded-lg bg-white/80 px-2 py-1 font-bold"
+            >
+              <option value="all">Tất cả đề</option>
+              {WEEK24_PAPERS.map((d) => (
+                <option key={d.id} value={d.id}>{d.title}</option>
+              ))}
+            </select>
+          </label>
+        </div>
+
+        {(() => {
+          const shown = liveSessions.filter(
+            (x) =>
+              (filterClass === "all" || x.className === filterClass) &&
+              (filterPaper === "all" || x.paperId === filterPaper)
+          );
+          if (shown.length === 0)
+            return (
+              <p className="text-xs text-slate-500">
+                Chưa có học sinh nào đang thi Tuần 24–25 trong phạm vi lọc. Học sinh bắt đầu
+                làm đề sẽ hiện tại đây trong khoảng 12 giây.
+              </p>
+            );
+          return (
+            <ul className="space-y-1.5">
+              {shown.map((x) => {
+                const lost = x.status === "mat-ket-noi";
+                const away = x.visible === false;
+                const alert = lost || away || x.tabSwitchCount > 0;
+                const remainMin = x.deadline
+                  ? Math.max(0, Math.ceil((x.deadline - now) / 60_000))
+                  : null;
+                const seenSec = Math.max(0, Math.round((now - x.updatedAt) / 1000));
+                return (
+                  <li
+                    key={x.userId}
+                    className={`flex flex-wrap items-center justify-between gap-2 rounded-lg px-3 py-2 text-xs ${
+                      alert ? "bg-rose-100 ring-1 ring-rose-400" : "bg-white/60"
+                    }`}
+                  >
+                    <span className="font-bold text-slate-700">
+                      {alert ? "🚨 " : ""}
+                      {x.fullName}
+                      {x.className ? ` (${x.className})` : ""}
+                      {x.school ? ` · ${x.school}` : ""}
+                    </span>
+                    <span className="text-slate-500">{titleOf(x.paperId)}</span>
+                    <span className="font-bold text-slate-700">
+                      {x.answeredCount ?? "?"}/{x.totalQuestions ?? 28} câu
+                    </span>
+                    <span className="text-slate-500">
+                      {remainMin !== null ? `còn ${remainMin} phút` : `${Math.max(0, Math.floor((now - x.startedAt) / 60_000))} phút`}
+                    </span>
+                    <span className={`font-bold ${x.tabSwitchCount > 0 ? "text-rose-600" : "text-slate-600"}`}>
+                      Rời màn hình: {x.tabSwitchCount} lần{away ? " · đang ở ngoài" : ""}
+                    </span>
+                    <span className={`font-bold ${lost ? "text-rose-600" : "text-emerald-600"}`}>
+                      {lost ? `Mất nhịp ${seenSec}s` : `Thấy ${seenSec}s trước`}
+                    </span>
+                  </li>
+                );
+              })}
+            </ul>
+          );
+        })()}
+
+        {roster.length > 0 && (
+          <details>
+            <summary className="cursor-pointer text-xs font-bold text-blue-700">
+              Danh sách thí sinh ({roster.length}): chưa vào / đã nộp
+            </summary>
+            <ul className="mt-2 space-y-1">
+              {roster
+                .filter((r) => filterClass === "all" || r.className === filterClass)
+                .map((r) => (
+                  <li key={r.userId} className="flex flex-wrap justify-between gap-2 rounded-lg bg-white/60 px-3 py-1.5 text-xs">
+                    <span className="font-bold text-slate-700">
+                      {r.fullName}{r.className ? ` (${r.className})` : ""}
+                    </span>
+                    <span className={r.state === "da-nop" ? "font-bold text-sky-700" : r.state === "chua-vao" ? "text-slate-500" : "font-bold text-emerald-700"}>
+                      {r.state === "da-nop"
+                        ? `Đã nộp ${r.submittedPapers.length} đề`
+                        : r.state === "chua-vao"
+                          ? "Chưa vào thi"
+                          : r.state === "mat-ket-noi"
+                            ? "Mất kết nối"
+                            : "Đang thi"}
+                    </span>
+                  </li>
+                ))}
+            </ul>
+          </details>
         )}
       </section>
 

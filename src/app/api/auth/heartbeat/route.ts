@@ -25,6 +25,9 @@ export const dynamic = "force-dynamic";
  * - Tài khoản không tồn tại hoặc bị khóa → 401.
  */
 const HEARTBEAT_MIN_INTERVAL_MS = 45_000;
+// Đang thi Tuần 24–25: nhịp giám sát 12s phía client, server cho qua từ 8s
+// (mức 1, 14/12/2026) để bảng giám thị thấy tiến độ/rời màn hình gần thật.
+const EXAM_HEARTBEAT_MIN_INTERVAL_MS = 8_000;
 const lastHeartbeatAtByUser = new Map<string, number>();
 
 export async function POST(req: NextRequest) {
@@ -46,43 +49,60 @@ export async function POST(req: NextRequest) {
     }
 
     const now = Date.now();
+    // Đọc body trước để biết có đang thi không (quyết định nhịp cho qua).
+    // Body có thể rỗng (nhịp thường / sendBeacon lúc đóng trang).
+    const body = await req.json().catch(() => null);
+    const activeExam = body?.activeExam as
+      | {
+          paperId?: string;
+          examId?: string;
+          startedAt?: number;
+          deadline?: number;
+          tabSwitchCount?: number;
+          answeredCount?: number;
+          totalQuestions?: number;
+          visible?: boolean;
+        }
+      | undefined;
+    const inExam =
+      activeExam &&
+      typeof activeExam.paperId === "string" &&
+      typeof activeExam.examId === "string";
     const last = lastHeartbeatAtByUser.get(user.id) || 0;
-    if (now - last < HEARTBEAT_MIN_INTERVAL_MS) {
+    const minInterval = inExam ? EXAM_HEARTBEAT_MIN_INTERVAL_MS : HEARTBEAT_MIN_INTERVAL_MS;
+    if (now - last < minInterval) {
       return NextResponse.json({ success: true, presence: false, throttled: true });
     }
     lastHeartbeatAtByUser.set(user.id, now);
-    // Chống map phình vô hạn trên instance sống lâu (mỗi user 1 mục).
 
     const stored = await StorageAdapter.recordPresenceHeartbeat(user.id);
 
-    // Tuần 24–25 (08/12/2026): HS đang làm đề thì nhịp tim kèm theo đề đang
-    // làm để thầy giám sát trực tiếp (ai đang thi, đề nào, rời màn hình mấy
-    // lần). Body có thể rỗng (nhịp thường / sendBeacon lúc đóng trang) — đọc
-    // lỗi thì bỏ qua, không chặn nhịp hiện diện chính.
-    try {
-      const body = await req.json().catch(() => null);
-      const activeExam = body?.activeExam as
-        | { paperId?: string; examId?: string; startedAt?: number; tabSwitchCount?: number }
-        | undefined;
-      if (
-        activeExam &&
-        typeof activeExam.paperId === "string" &&
-        typeof activeExam.examId === "string"
-      ) {
+    // Tuần 24–25: nhịp kèm tiến độ câu, còn mấy phút (deadline), rời màn
+    // hình, tab đang ẩn/hiện — bảng giám thị mức 1 (14/12/2026). Tên/lớp/
+    // trường lấy từ DB, không tin client tự khai.
+    if (inExam) {
+      try {
         await StorageAdapter.recordExamPresence(user.id, {
-          paperId: activeExam.paperId,
-          examId: activeExam.examId,
+          paperId: activeExam.paperId as string,
+          examId: activeExam.examId as string,
           startedAt: typeof activeExam.startedAt === "number" ? activeExam.startedAt : now,
+          deadline: typeof activeExam.deadline === "number" ? activeExam.deadline : undefined,
           tabSwitchCount:
             typeof activeExam.tabSwitchCount === "number" ? activeExam.tabSwitchCount : 0,
+          answeredCount:
+            typeof activeExam.answeredCount === "number" ? activeExam.answeredCount : undefined,
+          totalQuestions:
+            typeof activeExam.totalQuestions === "number" ? activeExam.totalQuestions : undefined,
+          visible: typeof activeExam.visible === "boolean" ? activeExam.visible : undefined,
           fullName: user.fullName || user.username,
           className: user.className || "",
+          school: user.school || "",
         });
+      } catch {
+        // Bỏ qua: nhịp hiện diện chính vẫn ghi ở trên.
       }
-    } catch {
-      // Bỏ qua: nhịp hiện diện chính vẫn ghi ở trên.
     }
-    return NextResponse.json({ success: true, presence: stored });
+    return NextResponse.json({ success: true, presence: stored, examLive: Boolean(inExam) });
   } catch (error: any) {
     return NextResponse.json(
       { success: false, message: error.message || "Lỗi máy chủ nội bộ." },

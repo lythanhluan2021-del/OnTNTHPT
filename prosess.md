@@ -1,5 +1,22 @@
 # Tiến trình dự án OnTNTHPT
 
+Cập nhật: 2026-12-14 — Giám thị thi thử Tuần 24–25 mức 1 (CHƯA đẩy GitHub/deploy):
+- Bối cảnh: thầy cấp tài khoản cho HS thi Tuần 24–25 nhưng bảng giám thị trống (bảng trong ảnh là kỳ thi khác/phòng đóng; exam-live cũ chỉ sống trong Redis đang tạm ngưng).
+- Nhịp tim HS đang thi 12s (server cho qua từ 8s), kèm answeredCount/tổng câu, deadline còn mấy phút, rời màn hình, tab ẩn/hiện (gửi cả khi tab ẩn). Ngoài thi giữ nhịp 60s.
+- Kho giám sát không phụ thuộc Redis: bộ nhớ máy chủ + Redis nếu sống + ảnh chụp Drive `ontn_exam_live.json` ghi thưa 20s/instance, đọc-gộp trước khi ghi, đọc lỗi không ghi đè. File Drive phải tạo sẵn bằng tài khoản thầy (SA không tạo được file mới) — chưa có file thì chạy bộ nhớ+Redis và báo rõ. Giới hạn: nhịp từ instance khác trễ 20–30s qua ảnh chụp Drive.
+- Bảng giám thị một màn hình trong Week24AdminPanel: sức khỏe giám sát rõ ràng, đếm chưa vào/đang thi/mất kết nối/đã nộp, lọc lớp/đề, cảnh báo đỏ rời màn hình/đang ở ngoài/mất nhịp >30s, danh sách thí sinh. API /api/exams/live: admin mọi trường, giáo viên chỉ HS trường mình (requireStaff đối chiếu DB).
+- Kiểm chứng: tsc 0 lỗi; test-exam-live.js 9/9. Chưa đẩy/deploy, chưa kiểm chứng lớp thi thật/điện thoại. Việc cần thầy/phụ huynh hệ thống: tạo sẵn file trống `ontn_exam_live.json` (nội dung {"sessions":[]}) trong thư mục Drive SINO để ảnh chụp bền hoạt động.
+- File đợt này: src/lib/examLive.ts (mới), src/lib/db/storageAdapter.ts, src/app/api/auth/heartbeat/route.ts, src/app/api/exams/live/route.ts, src/contexts/AuthContext.tsx, src/components/Admin/Week24AdminPanel.tsx, prosess.md.
+
+Cập nhật: 2026-12-13 — Rà dự án hằng tuần (20:56, đợt đầu):
+- Đã rà: trạng thái prosess.md/MEMORY/AGENTS; tsc --noEmit 0 lỗi; ngân hàng 4.585 mã câu duy nhất, 0 trùng mã, 0 phương án rỗng, đáp án MC chỉ A–D, 0 ký hiệu lộ đáp án (B/H/V-Đ/S) còn sót, ảnh tham chiếu đủ file (anh.jpg chỉ là ví dụ trong đề). Web live on-tnthpt.vercel.app HTTP 200, buildId qhk0hfa_bEckXljZgqCR7 ổn định 2 lần kiểm, /admin 200.
+- Không phát hiện lỗi rõ mới nên không sửa/không deploy đợt này. Máy local còn nhiều thay đổi chưa commit và behind origin/main 15 commit (đẩy qua GitHub web UI theo quy trình cũ) — cần đồng bộ khi đẩy đợt web.
+- Chờ thầy: duyệt rà chuyên gia web đợt 1 (160 câu), phần còn lại 68 câu, nhóm tranh cãi/trình bày 12A; sao lưu .env chưa hoàn tất (zip 13/12 chưa lên Drive).
+
+Cập nhật: 2026-12-13 — Rà chuyên gia mạng đợt 8, xong 64/64 (CHƯA đẩy GitHub/deploy):
+- Thầy duyệt đợt 8 (câu 57–64): D88-MC-08 tìm thấy sơ đồ trong đề gốc star-de88.docx, trích nguyên văn vào public/images/bai3/tkn-d88-mc08-so-do-lan.png + trường images, giữ khóa D; D91-MC-10 khóa C; D54-TF-01 c Đúng; D64-TF-01 c Đúng; D93-TF-02 a,c Đúng; D63-TF-01 b Sai; D68-TF-01 b Đúng; D74-TF-02 a Đúng. Explanation ghi chú lệch khóa gốc, rà lần hai đạt, tsc 0 lỗi.
+- Chuyên đề mạng xong 64/64 câu cần duyệt. Ảnh nhị phân + sampleBank.ts chờ tải GitHub web UI rồi deploy. Tiếp theo web 160 + phần còn lại 68 + nhóm tranh cãi.
+
 Cập nhật: 2026-12-13 — Trợ lý SINO phương án (a) thầy chốt (CHƯA đẩy GitHub/deploy):
 - Bối cảnh: bản tự gọi AI ngay khi mở cửa sổ trợ lý đã lỡ đẩy lên web (build A3Iv-WanQ6uUttGGo5_-y) trước khi thầy quyết lại; thầy chọn phương án (a): giữ cơ chế học sinh gửi yêu cầu mới gọi AI thật bằng key máy chủ, tiết kiệm lượt Gemini.
 - Hoàn tác trong `SocraticTutorDrawer.tsx`: useEffect mở drawer/đổi câu chỉ hiện định hướng/gợi ý sẵn (`getInitialSocraticMessage`), không gọi `/api/socratic`, không hiện trạng thái đang suy luận; học sinh gõ câu hỏi hoặc bấm gợi ý nhanh mới gọi AI. Reset trạng thái key học sinh/engineNote mỗi lần mở.
@@ -2403,3 +2420,14 @@ Nhóm 5 — lớn, kỹ thuật toàn hệ thống: (18) Chấm điểm phía se
 - Nộp bài: chờ máy chủ chấm mới hiện kết quả/lưu lịch sử/cập nhật lộ trình bằng điểm + details máy chủ; chưa mở đáp án thì API nộp bài + lịch sử lược cả correctAnswer lẫn explanation. Chấm máy chủ bổ sung explanation vào details để mở đáp án xem được lời giải.
 - Kiểm chứng: tsc 0 lỗi; test-week24-server-exam.js 12/12 (lược đề, chấm MC/TF gỡ đảo, khóa/mở theo trường/toàn cục), test-week24-reveal.js 24/24. Chưa đẩy/deploy, chưa kiểm chứng live/tài khoản HS thật.
 - Phạm vi chưa sạch thẳng thắn: Luyện tập/Thử sức thường vẫn dùng INITIAL_QUESTIONS phía client nên đáp án toàn ngân hàng (kể cả câu thuộc đề Tuần 24–25 khi luyện ở Thử sức) vẫn nằm trong bundle JS tải về máy; HS rành DevTools vẫn tra được. Sạch tuyệt đối cần chuyển Luyện tập/Thử sức sang API cấp câu + chấm máy chủ và gỡ ngân hàng khỏi bundle client (kể cả chunk admin) — việc lớn riêng, chưa làm đợt này.
+
+## Rà chuyên gia mạng đợt 7 (câu 49–56/64) — thầy duyệt 13/12/2026, ĐÃ SỬA LOCAL, chưa đẩy/deploy
+- TKN D56-MC-03 sửa B thành mở rộng vùng phủ sóng Wi-Fi, giữ khóa B. D58-MC-23 khóa A→B (DNS tên miền→IP). D64-MC-18 sửa D thành Cục bộ không dây, giữ khóa A toàn cầu.
+- D68-MC-08 khóa C→B Access Point + thêm "chuyên dụng" vào đề. D68-MC-09 khóa A→C bảng MAC Switch. D68-MC-10 khóa C→B TCP xác nhận gói tin.
+- D69-MC-03 khóa D→A IP thiết lập địa chỉ/dẫn đường. D77-MC-04 khóa B→D MAC địa chỉ duy nhất Ethernet.
+- Explanation ghi chú lệch nguyên văn/khóa gốc. Rà lần hai: 8 MC phương án không trùng, mỗi câu 1 đáp án đúng. tsc 0 lỗi. Còn 8/64 câu mạng chờ duyệt đợt 8.
+
+- 14/12/2026 rà chuyên gia web đợt 1 (8/160) thầy duyệt: sửa 12F-MC-06/20/21/65/66/87/113/128 trên nền origin/main (bank local trùng origin trước sửa), explanation ghi lệch, tsc 0 lỗi, chưa đẩy/deploy. Còn 152 câu web + 68 câu còn lại.
+
+## Giọng Muse 4 (14/12/2026)
+- Thầy chốt giọng mẫu 4, tạo toàn bộ ngân hàng Tin. Đợt đầu 100/4.276 câu, 90 giây, 2,87 MB sau nén 40kbps, ước lượng toàn bộ ~123 MB/~64 phút. File public/voice4/<hash>.mp3 + src/lib/voice4Manifest.ts; ttsManager phát file sẵn trước, Microsoft dự phòng. Chưa đẩy/deploy đợt này. Toàn bộ audio không đưa vào public mỗi deploy; dùng repo/nhánh GitHub riêng + NEXT_PUBLIC_VOICE4_BASE_URL. Script/manifest/log: ~/workspace/voice4-sino/. Tiến trình nền đang tạo tiếp offset 100..4276.
