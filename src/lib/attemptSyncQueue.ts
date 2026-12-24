@@ -9,6 +9,9 @@
 import type { StudentAttempt } from "@/types";
 
 const QUEUE_KEY = "thpt_attempts_sync_queue";
+const SYNCED_KEY = "thpt_attempts_synced_ids";
+const BATCH_SIZE = 100;
+const MAX_SYNCED_IDS = 5000;
 const MAX_RETRIES = 3;
 const RETRY_DELAYS_MS = [1000, 3000, 8000];
 
@@ -32,6 +35,7 @@ let queue: QueuedItem[] = [];
 let flushTimer: ReturnType<typeof setTimeout> | null = null;
 let flushing = false;
 let failedOnce = false;
+let syncedIds = new Set<string>();
 
 function isBrowser(): boolean {
   return typeof window !== "undefined" && typeof localStorage !== "undefined";
@@ -44,11 +48,22 @@ function loadQueue(): void {
     if (raw) {
       const parsed = JSON.parse(raw);
       if (Array.isArray(parsed)) {
-        queue = parsed.filter(
-          (it) => it && it.attempt && typeof it.attempt.id === "string"
-        );
+        const seen = new Set<string>();
+        queue = parsed.filter((it) => {
+          if (!it?.attempt || typeof it.attempt.id !== "string" || seen.has(it.attempt.id)) return false;
+          seen.add(it.attempt.id);
+          return true;
+        });
       }
     }
+    const syncedRaw = localStorage.getItem(SYNCED_KEY);
+    if (syncedRaw) {
+      const parsedSynced = JSON.parse(syncedRaw);
+      if (Array.isArray(parsedSynced)) {
+        syncedIds = new Set(parsedSynced.filter((id) => typeof id === "string").slice(-MAX_SYNCED_IDS));
+      }
+    }
+    queue = queue.filter((it) => !syncedIds.has(it.attempt.id));
   } catch {
     queue = [];
   }
@@ -61,6 +76,17 @@ function persistQueue(): void {
     else localStorage.setItem(QUEUE_KEY, JSON.stringify(queue));
   } catch {
     // Bộ nhớ trình duyệt đầy: vẫn giữ hàng đợi trong RAM để retry
+  }
+}
+
+function persistSyncedIds(): void {
+  if (!isBrowser()) return;
+  try {
+    const ids = [...syncedIds].slice(-MAX_SYNCED_IDS);
+    syncedIds = new Set(ids);
+    localStorage.setItem(SYNCED_KEY, JSON.stringify(ids));
+  } catch {
+    // Không ghi được dấu đã đồng bộ thì lần sau gửi lại, server chống trùng theo id.
   }
 }
 
@@ -92,60 +118,51 @@ function scheduleFlush(delayMs: number): void {
 
 export async function flushQueue(): Promise<void> {
   if (!isBrowser() || flushing || queue.length === 0) return;
-  const now = Date.now();
-  const due = queue.filter((it) => it.nextRetryAt <= now);
-  if (due.length === 0) {
-    const nextIn = Math.min(...queue.map((it) => it.nextRetryAt)) - now;
-    scheduleFlush(Math.max(0, nextIn));
-    return;
-  }
-
   flushing = true;
   emit();
   try {
-    const res = await fetch("/api/student/attempts", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ attempts: due.map((it) => it.attempt) }),
-    });
-    const data = await res.json().catch(() => null);
-    if (!res.ok || !data?.success) {
-      throw new Error(data?.message || `Máy chủ trả mã ${res.status}`);
-    }
-    // Gửi thành công: bỏ các mục đã gửi khỏi hàng đợi
-    const sentIds = new Set(due.map((it) => it.attempt.id));
-    queue = queue.filter((it) => !sentIds.has(it.attempt.id));
-    failedOnce = false;
-    persistQueue();
-    emit();
-  } catch {
-    // Thất bại: tăng số lần thử, hẹn gửi lại; quá 3 lần thì giữ lại chờ mạng
-    // (không vứt bài làm của học sinh) và báo trạng thái "failed" cho UI.
-    const now2 = Date.now();
-    queue = queue.map((it) => {
-      if (it.nextRetryAt > now) return it;
-      const retries = it.retries + 1;
-      if (retries >= MAX_RETRIES) {
-        failedOnce = true;
-        return { ...it, retries, nextRetryAt: now2 + 60_000 };
+    // Gửi từng đợt nhỏ: server giới hạn 500/lượt, hàng đợi cũ có thể >1000.
+    // Đợt nào thành công mới gỡ đợt đó; lỗi thì giữ nguyên để gửi lại.
+    while (true) {
+      const now = Date.now();
+      const due = queue.filter((it) => it.nextRetryAt <= now).slice(0, BATCH_SIZE);
+      if (due.length === 0) break;
+      const dueIds = new Set(due.map((it) => it.attempt.id));
+      try {
+        const res = await fetch("/api/student/attempts", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ attempts: due.map((it) => it.attempt) }),
+        });
+        const data = await res.json().catch(() => null);
+        if (!res.ok || !data?.success) throw new Error(data?.message || `Máy chủ trả mã ${res.status}`);
+        dueIds.forEach((id) => syncedIds.add(id));
+        queue = queue.filter((it) => !dueIds.has(it.attempt.id));
+        failedOnce = false;
+        persistSyncedIds();
+        persistQueue();
+        emit();
+      } catch {
+        const retryAtBase = Date.now();
+        queue = queue.map((it) => {
+          if (!dueIds.has(it.attempt.id)) return it;
+          const retries = it.retries + 1;
+          if (retries >= MAX_RETRIES) failedOnce = true;
+          const delay = retries >= MAX_RETRIES ? 60_000 : RETRY_DELAYS_MS[Math.min(retries - 1, RETRY_DELAYS_MS.length - 1)];
+          return { ...it, retries, nextRetryAt: retryAtBase + delay };
+        });
+        persistQueue();
+        emit();
+        break;
       }
-      return {
-        ...it,
-        retries,
-        nextRetryAt: now2 + RETRY_DELAYS_MS[Math.min(retries - 1, RETRY_DELAYS_MS.length - 1)],
-      };
-    });
-    persistQueue();
-    emit();
-    scheduleFlush(1000);
+    }
   } finally {
     flushing = false;
     if (queue.length > 0) {
       const nextIn = Math.min(...queue.map((it) => it.nextRetryAt)) - Date.now();
       scheduleFlush(Math.max(0, nextIn));
-    } else {
       emit();
-    }
+    } else emit();
   }
 }
 
@@ -155,7 +172,7 @@ export function enqueueAttempts(attempts: StudentAttempt[]): void {
   const now = Date.now();
   let added = false;
   for (const attempt of attempts) {
-    if (!attempt || !attempt.id || existingIds.has(attempt.id)) continue;
+    if (!attempt || !attempt.id || existingIds.has(attempt.id) || syncedIds.has(attempt.id)) continue;
     existingIds.add(attempt.id);
     queue.push({ attempt, retries: 0, nextRetryAt: now });
     added = true;

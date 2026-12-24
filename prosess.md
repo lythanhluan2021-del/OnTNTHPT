@@ -1,5 +1,9 @@
 # Tiến trình dự án OnTNTHPT
 
+Cập nhật: 2026-12-24 — Sửa hàng đợi đồng bộ 1016 mục kẹt:
+- Nguyên nhân: client gửi toàn bộ hàng đợi một lượt, server giới hạn 500/lượt nên 1016 mục bị 400 mãi; mỗi lần đăng nhập lại enqueue toàn bộ lịch sử local.
+- Sửa attemptSyncQueue: gửi tuần tự từng đợt 100, đợt thành công mới gỡ + ghi dấu id đã đồng bộ (tối đa 5000) để không enqueue lại; lỗi giữ nguyên đợt đó retry, không xóa bài. Kiểm thử giả lập 1016 mục: 11 đợt (10×100+16), pending về 0, enqueue lại id cũ không vào hàng đợi.
+
 Cập nhật: 2026-12-24 — Trang trí Giáng sinh (thầy yêu cầu hôm nay):
 - `src/components/UI/ChristmasDecor.tsx`: tuyết canvas nhẹ (≤55 bông, tắt khi prefers-reduced-motion/tab ẩn, pointer-events none), dây đèn màu mép trên, lời chúc 1 dòng góc dưới, mũ Noel trên logo Header + Sidebar. Chỉ hiện 20–26/12/2026 theo ngày máy học sinh, từ 27/12 tự tắt không cần deploy; gỡ hẳn bằng xóa <ChristmasDecor /> trong layout + <SantaHat /> trong Header/Sidebar. Không sửa ngân hàng câu hỏi.
 
