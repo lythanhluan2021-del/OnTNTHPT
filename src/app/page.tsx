@@ -2847,7 +2847,7 @@ export default function AppHome() {
       {/* Trạng thái đồng bộ bài làm: hiện khi còn bài chưa gửi được lên máy chủ.
           Đặt ở đầu màn hình (toast chuẩn) để không che đáp án — bản cũ để
           bottom-28 nên che mất phương án D khi làm bài (thầy báo 11/12). */}
-      {user && syncQueue.pending > 0 && (
+      {user && syncQueue.pending > 0 && syncQueue.status === "failed" && (
         <div
           className={`fixed left-1/2 -translate-x-1/2 top-3 z-50 px-3 py-1.5 rounded-full text-[11px] font-bold shadow-lg flex items-center gap-1.5 whitespace-nowrap max-w-[calc(100vw-1.5rem)] overflow-hidden ${
             syncQueue.status === "failed"
@@ -2860,9 +2860,7 @@ export default function AppHome() {
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75" />
             <span className="relative inline-flex rounded-full h-2 w-2 bg-amber-500" />
           </span>
-          {syncQueue.status === "syncing"
-            ? "Đang đồng bộ bài làm…"
-            : `Chưa đồng bộ (${syncQueue.pending}) — sẽ tự gửi lại`}
+          {`Chưa đồng bộ (${syncQueue.pending}) — sẽ tự gửi lại`}
         </div>
       )}
 

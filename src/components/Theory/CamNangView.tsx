@@ -23,14 +23,14 @@ export function CamNangView({ topicId, topicName, onPractice15, onClose }: {
           {openId === part.id && (
             <div className="space-y-3 border-t p-4 dark:border-slate-800">
               {part.blocks.map((b, i) => b.type === "text" ? (
-                <p key={i} className={b.text?.startsWith("★") ? "rounded-xl bg-amber-50 p-3 font-bold text-amber-800 dark:bg-amber-950 dark:text-amber-200" : "text-sm leading-relaxed"}>{b.text}</p>
+                <p key={i} className={b.text?.startsWith("★") ? "rounded-xl bg-amber-50 p-3 font-bold text-amber-800 dark:bg-amber-950 dark:text-amber-200" : "text-sm leading-relaxed"}>{b.text?.startsWith("★") ? "★ Điểm hay ra thi — ôn các điểm này trước:" : b.text}</p>
               ) : (
                 <div key={i} className="overflow-x-auto rounded-xl border dark:border-slate-700">
                   <table className="w-full min-w-[520px] text-left text-sm">
-                    <tbody>{b.rows?.map((row, ri) => (
+                    <tbody>{b.rows?.map((row, ri) => { const hideCol = b.rows?.[0]?.findIndex((h) => h.includes("Bằng chứng")) ?? -1; const cells = hideCol >= 0 ? row.filter((_, ci) => ci !== hideCol) : row; return (
                       <tr key={ri} className={ri === 0 ? "bg-indigo-50 font-bold dark:bg-indigo-950" : "border-t dark:border-slate-800"}>
-                        {row.map((cell, ci) => <td key={ci} className="p-2.5 align-top">{cell}</td>)}
-                      </tr>))}
+                        {cells.map((cell, ci) => <td key={ci} className="p-2.5 align-top">{cell}</td>)}
+                      </tr>); })}
                     </tbody>
                   </table>
                 </div>
