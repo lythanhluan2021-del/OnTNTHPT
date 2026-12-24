@@ -27,7 +27,7 @@ const data: CamNangPartData = {
    "Thuộc chắc vai trò tr/th/td"
   ],
   [
-   "strong/em/b/i/u/mark",
+   "strong/em/b/i/mark; gạch chân/chữ lớn bằng CSS",
    "Bẫy: strong/em là nhấn mạnh ngữ nghĩa"
   ],
   [
@@ -276,10 +276,10 @@ const data: CamNangPartData = {
      "Hiển thị giống em nhưng không mang ý nhấn giọng"
     ],
     [
-     "<u>...</u>",
-     "Gạch chân văn bản",
-     "<u>điểm cần nhớ</u>",
-     "Chữ gạch chân dễ bị nhầm là liên kết; liên kết thật phải dùng thẻ a"
+     "Gạch chân / chữ lớn bằng CSS (không dùng thẻ trình bày)",
+     "HTML5 không hỗ trợ thẻ trình bày big (chữ lớn) và không dùng u để gạch chân trang trí: gạch chân bằng CSS text-decoration: underline; chữ lớn bằng CSS font-size",
+     "<span style=\"text-decoration: underline\">điểm cần nhớ</span>; <span style=\"font-size: 24px\">tiêu đề lớn</span>",
+     "⚠ Bẫy: phương án dùng <big> hoặc <u> để trình bày là sai chuẩn HTML5; chữ gạch chân dễ nhầm liên kết, liên kết thật phải dùng thẻ a"
     ],
     [
      "<mark>...</mark>",
@@ -303,7 +303,7 @@ const data: CamNangPartData = {
      "<sub>...</sub> (ngoài SGK, học để nhận biết)",
      "Chỉ số dưới, dùng cho công thức hoá học",
      "H<sub>2</sub>O hiển thị H₂O",
-     "Đừng nhầm sub với thẻ gạch chân u"
+     "Đừng nhầm sub với gạch chân CSS text-decoration"
     ],
     [
      "<del>...</del> và <ins>...</ins> (ngoài SGK, học để nhận biết)",
@@ -321,7 +321,7 @@ const data: CamNangPartData = {
   },
   {
    "type": "text",
-   "text": "⚠ Bẫy: strong/em và b/i cho hình thức giống hệt nhau (đậm/nghiêng) nhưng khác ý nghĩa. Câu hỏi hỏi “nhấn mạnh nội dung quan trọng” thì đáp án là strong, hỏi “nhấn giọng” là em; b và i chỉ là trình bày. Tương tự, u gạch chân không tạo liên kết, mark tô sáng không phải đổi màu chữ."
+   "text": "⚠ Bẫy: strong/em và b/i cho hình thức giống hệt nhau (đậm/nghiêng) nhưng khác ý nghĩa. Câu hỏi hỏi “nhấn mạnh nội dung quan trọng” thì đáp án là strong, hỏi “nhấn giọng” là em; b và i chỉ là trình bày. ⚠ HTML5 không hỗ trợ thẻ trình bày big/u: muốn chữ lớn dùng CSS font-size, gạch chân dùng CSS text-decoration: underline; gạch chân không tạo liên kết, mark tô sáng không phải đổi màu chữ."
   },
   {
    "type": "text",
@@ -823,7 +823,7 @@ const data: CamNangPartData = {
   },
   {
    "type": "text",
-   "text": "☐ Phân biệt strong/em (ngữ nghĩa) với b/i (trình bày), biết u gạch chân không phải liên kết, mark là tô sáng"
+   "text": "☐ Phân biệt strong/em (ngữ nghĩa) với b/i (trình bày), biết gạch chân bằng CSS text-decoration, chữ lớn bằng font-size (không dùng big/u trình bày), mark là tô sáng"
   },
   {
    "type": "text",
