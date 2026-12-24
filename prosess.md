@@ -1,5 +1,8 @@
 # Tiến trình dự án OnTNTHPT
 
+Cập nhật: 2026-12-24 — Trang trí Giáng sinh (thầy yêu cầu hôm nay):
+- `src/components/UI/ChristmasDecor.tsx`: tuyết canvas nhẹ (≤55 bông, tắt khi prefers-reduced-motion/tab ẩn, pointer-events none), dây đèn màu mép trên, lời chúc 1 dòng góc dưới, mũ Noel trên logo Header + Sidebar. Chỉ hiện 20–26/12/2026 theo ngày máy học sinh, từ 27/12 tự tắt không cần deploy; gỡ hẳn bằng xóa <ChristmasDecor /> trong layout + <SantaHat /> trong Header/Sidebar. Không sửa ngân hàng câu hỏi.
+
 Cập nhật: 2026-12-14 — Khắc phục khẩn mất bài nộp + khôi phục 3 bài (code CHƯA đẩy/deploy, JSON Drive ĐÃ khôi phục):
 - Nguyên nhân: getSubmissions trả nguồn đầu tiên đọc được (Redis/cache che Drive), persistSubmissions ghi đè toàn mảng + Apps Script fire-and-forget -> instance ghi sau đè mất bài instance trước. JSON còn 9 bài, Sheet BaiNop có 12 dòng.
 - Sửa: src/lib/submissionMerge.ts gộp Redis+cache+Apps Script/Drive+file theo id, bản mới nhất thắng (deletedAt/updatedAt/submitTime, hòa thì đủ details thắng tóm tắt); persistSubmissions đọc-gộp ép tươi trước ghi, CHỜ ghi Redis+Apps Script, đọc lại Drive kiểm chứng thiếu id thì gộp-ghi lại; log BaiNop cũng chờ ghi. Xóa/mở lại lượt/xóa user bằng tombstone deletedAt để gộp không hồi sinh bài. Type thêm updatedAt/deletedAt/recoveredFromSheet/detailsMissing/recoveryNote.
@@ -2437,3 +2440,10 @@ Nhóm 5 — lớn, kỹ thuật toàn hệ thống: (18) Chấm điểm phía se
 
 ## Giọng Muse 4 (14/12/2026)
 - Thầy chốt giọng mẫu 4, tạo toàn bộ ngân hàng Tin. Đợt đầu 100/4.276 câu, 90 giây, 2,87 MB sau nén 40kbps, ước lượng toàn bộ ~123 MB/~64 phút. File public/voice4/<hash>.mp3 + src/lib/voice4Manifest.ts; ttsManager phát file sẵn trước, Microsoft dự phòng. Chưa đẩy/deploy đợt này. Toàn bộ audio không đưa vào public mỗi deploy; dùng repo/nhánh GitHub riêng + NEXT_PUBLIC_VOICE4_BASE_URL. Script/manifest/log: ~/workspace/voice4-sino/. Tiến trình nền đang tạo tiếp offset 100..4276.
+
+- 14/12/2026 rà chuyên gia web đợt 2 (9–16/160) thầy duyệt: sửa 12F-MC-130/TF-03/TF-07, B20-D01-MC-19, B20-D02-MC-16/19, B20-D06-MC-17/19 trên nền origin/main (bank local trùng origin trước sửa, diff đúng 8 câu), explanation ghi lệch, rà lần hai mỗi câu 1 đáp án đúng, tsc 0 lỗi, chưa đẩy/deploy. Còn 144 câu web + 68 câu còn lại.
+
+## Rà dự án hằng tuần — 20/12/2026 tối
+- Đã rà: trạng thái cây local/GitHub (vẫn 44 file sửa + 18 mục chưa theo dõi, sau origin/main 42 commit, origin mới nhất b722556 ngày 14/12), bản live https://on-tnthpt.vercel.app HTTP 200 (buildId nyTRCLEVblaA6a4t1UJ4D), ngân hàng local 4.304 mã câu Q- không trùng mã (cộng 419 câu Tiếng Anh = 4.723 như các đợt quét trước), tham chiếu ảnh không thiếu file thật (1 kết quả `/images/anh.jpg\` là chữ trong ví dụ code).
+- Không phát hiện lỗi mới trong phạm vi kiểm tra này; không sửa/đẩy/deploy vì cây local bẩn và sau origin — đẩy chồng có thể ghi đè sửa đã live. Không chạy lại script quét định dạng code cũ trong đợt này.
+- Còn chờ thầy quyết/xác nhận: đồng bộ cây local SINO (đã hỏi lại sáng 19/12, chưa có trả lời) — đây là nút thắt cho cờ Sơn La Q-TIN-TS25-2025a-Sonla-D01-MC-24 và các tồn đọng định dạng cũ; duyệt đợt 3 web (câu 17–24/160, còn 144 câu web + 68 câu còn lại); đẩy tiếp giọng 4 từ part-16/64; file .env trong thư mục sao lưu Drive (sao lưu chưa hoàn tất khi chưa có .env).

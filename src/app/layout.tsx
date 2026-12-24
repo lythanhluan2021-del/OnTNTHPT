@@ -61,6 +61,7 @@ export const viewport: Viewport = {
 
 import { AuthProvider } from "@/contexts/AuthContext";
 import { ThemeProvider } from "@/contexts/ThemeContext";
+import { ChristmasDecor } from "@/components/UI/ChristmasDecor";
 
 export default function RootLayout({
   children,
@@ -95,6 +96,7 @@ export default function RootLayout({
           }}
         />
         <ThemeProvider>
+          <ChristmasDecor />
           <AuthProvider>{children}</AuthProvider>
         </ThemeProvider>
       </body>

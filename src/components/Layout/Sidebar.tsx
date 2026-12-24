@@ -4,6 +4,7 @@ import React, { useState, useEffect, useMemo, useRef } from "react";
 import Image from "next/image";
 import { Subject, Topic } from "@/types";
 import { soundManager } from "@/lib/audioEffects";
+import { SantaHat } from "@/components/UI/ChristmasDecor";
 import { useTheme } from "@/contexts/ThemeContext";
 import { motion } from "framer-motion";
 import {
@@ -374,7 +375,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
         ) : (
           <div className="relative flex items-center justify-between border-b border-slate-200/70 p-3.5 pr-10 dark:border-white/10 sm:p-4 sm:pr-10">
             <div className="flex items-center gap-2.5">
-              <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-violet-300/30 bg-gradient-to-br from-violet-500/40 to-fuchsia-500/30 p-1 shadow-[0_0_15px_rgba(167,139,250,0.35)]">
+              <div className="relative flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-2xl border border-violet-300/30 bg-gradient-to-br from-violet-500/40 to-fuchsia-500/30 p-1 shadow-[0_0_15px_rgba(167,139,250,0.35)]">
+                <SantaHat />
                 <Image
                   src="/sino_logo.png"
                   alt="SINO"

@@ -246,3 +246,18 @@ html.dark .border-slate-200\/90 {
     overflow: visible !important;
   }
 }
+
+/* Trang trí Giáng sinh 2026 (tự tắt sau 26/12 — xem ChristmasDecor.tsx) */
+@keyframes sinoXmasTwinkle {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.82); }
+}
+.sino-xmas-bulb {
+  animation: sinoXmasTwinkle 1.6s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sino-xmas-bulb { animation: none; }
+}
+@media print {
+  .sino-xmas-bulb { display: none; }
+}

@@ -29,6 +29,7 @@ import { useAuth } from "@/contexts/AuthContext";
 import { useTheme } from "@/contexts/ThemeContext";
 import { FontSizeControl } from "@/components/Layout/FontSizeControl";
 import { DeleteAccountModal } from "@/components/Auth/DeleteAccountModal";
+import { SantaHat } from "@/components/UI/ChristmasDecor";
 
 interface HeaderProps {
   activeTab: "practice" | "analytics" | "theory" | "ide" | "web-ide" | "sql-ide" | "today";
@@ -95,7 +96,8 @@ export const Header: React.FC<HeaderProps> = ({
             aria-label="Mở cây bài học"
             title="Mở cây bài học"
           >
-            <div className="w-7 h-7 rounded-neu-xs bg-[#e6ecf5] dark:bg-[#202734] shadow-neu-flat-xs p-0.5 border border-white/60 dark:border-slate-700/60 flex items-center justify-center overflow-hidden">
+            <div className="relative w-7 h-7 rounded-neu-xs bg-[#e6ecf5] dark:bg-[#202734] shadow-neu-flat-xs p-0.5 border border-white/60 dark:border-slate-700/60 flex items-center justify-center">
+              <SantaHat />
               <Image
                 src="/sino_logo.png"
                 alt="SINO"
