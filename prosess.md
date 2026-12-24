@@ -2447,3 +2447,6 @@ Nhóm 5 — lớn, kỹ thuật toàn hệ thống: (18) Chấm điểm phía se
 - Đã rà: trạng thái cây local/GitHub (vẫn 44 file sửa + 18 mục chưa theo dõi, sau origin/main 42 commit, origin mới nhất b722556 ngày 14/12), bản live https://on-tnthpt.vercel.app HTTP 200 (buildId nyTRCLEVblaA6a4t1UJ4D), ngân hàng local 4.304 mã câu Q- không trùng mã (cộng 419 câu Tiếng Anh = 4.723 như các đợt quét trước), tham chiếu ảnh không thiếu file thật (1 kết quả `/images/anh.jpg\` là chữ trong ví dụ code).
 - Không phát hiện lỗi mới trong phạm vi kiểm tra này; không sửa/đẩy/deploy vì cây local bẩn và sau origin — đẩy chồng có thể ghi đè sửa đã live. Không chạy lại script quét định dạng code cũ trong đợt này.
 - Còn chờ thầy quyết/xác nhận: đồng bộ cây local SINO (đã hỏi lại sáng 19/12, chưa có trả lời) — đây là nút thắt cho cờ Sơn La Q-TIN-TS25-2025a-Sonla-D01-MC-24 và các tồn đọng định dạng cũ; duyệt đợt 3 web (câu 17–24/160, còn 144 câu web + 68 câu còn lại); đẩy tiếp giọng 4 từ part-16/64; file .env trong thư mục sao lưu Drive (sao lưu chưa hoàn tất khi chưa có .env).
+
+## Infographic cẩm nang (24/12/2026)
+- Gắn 31 infographic bản không số liệu vào đầu chương cẩm nang theo chuyên đề; ảnh WebP 1080×1350, tổng ~2,7 MB, tải lười, chạm xem lớn. Kèm ẩn toast đồng bộ thường lệ và bỏ cột bằng chứng đề thật khỏi cẩm nang học sinh.
