@@ -2458,7 +2458,7 @@ export default function AppHome() {
               />
             </div>
           ) : camNangTopicId ? (
-            <CamNangView topicId={camNangTopicId} topicName={currentTopic?.name} onPractice15={handleCamNangPractice15} onClose={() => setCamNangTopicId(null)} />
+            <CamNangView key={camNangTopicId} topicId={camNangTopicId} topicName={currentTopic?.name} onPractice15={handleCamNangPractice15} onClose={() => setCamNangTopicId(null)} />
           ) : activeTab === "practice" ? (
             selectedTopicId === WEEK24_TOPIC_ID ? (
               /* Tuần 24–25: màn thi thử 2 đề 2026 thay cho luyện câu lẻ

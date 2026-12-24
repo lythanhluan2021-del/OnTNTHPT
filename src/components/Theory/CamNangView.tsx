@@ -43,24 +43,6 @@ export function CamNangView({ topicId, topicName, onPractice15, onClose }: {
         <p className="mt-1 text-sm text-slate-500">Xem hình trước, đọc bảng ★, rồi làm ngay 15 câu. Trường THPT Nguyễn Sinh Sắc – Tổ Tin học.</p>
         <button onClick={onClose} className="mt-3 rounded-xl bg-slate-100 px-4 py-2 text-sm font-bold dark:bg-slate-800">← Quay lại luyện tập</button>
       </div>
-      {images.length > 0 && (
-        <div className="rounded-2xl bg-white p-3 shadow dark:bg-slate-900">
-          <p className="px-1 pb-2 text-sm font-black">🖼️ Infographic ghi nhớ <span className="font-medium text-slate-500">— chạm ảnh để xem lớn</span></p>
-          <div className="flex snap-x gap-3 overflow-x-auto pb-1">
-            {images.map(([file, title]) => (
-              <a key={file} href={urls[file] || undefined} target="_blank" rel="noreferrer" className="w-[72%] max-w-[340px] shrink-0 snap-center">
-                {urls[file] ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img src={urls[file]} alt={`Infographic: ${title}`} width={1080} height={1350} loading="lazy" decoding="async" className="aspect-[4/5] w-full rounded-xl border object-cover dark:border-slate-700" />
-                ) : (
-                  <span className="flex aspect-[4/5] w-full items-center justify-center rounded-xl border bg-slate-50 text-xs font-bold text-slate-400 dark:border-slate-700 dark:bg-slate-800">Đang tải hình…</span>
-                )}
-                <span className="block px-1 pt-1.5 text-center text-xs font-bold">{title}</span>
-              </a>
-            ))}
-          </div>
-        </div>
-      )}
       {parts.map((part) => (
         <section key={part.id} className="overflow-hidden rounded-2xl bg-white shadow dark:bg-slate-900">
           <button onClick={() => setOpenId(openId === part.id ? null : part.id)} className="flex w-full items-center justify-between gap-3 p-4 text-left">
@@ -68,6 +50,19 @@ export function CamNangView({ topicId, topicName, onPractice15, onClose }: {
           </button>
           {openId === part.id && (
             <div className="space-y-3 border-t p-4 dark:border-slate-800">
+              {(INFOGRAPHICS[part.id] || []).length > 0 && (
+                <div>
+                  <p className="pb-2 text-sm font-black">🖼️ Infographic ghi nhớ <span className="font-medium text-slate-500">— vuốt ngang, chạm ảnh để xem lớn</span></p>
+                  <div className="flex snap-x gap-3 overflow-x-auto pb-1">
+                    {(INFOGRAPHICS[part.id] || []).map(([file, title]) => (
+                      <a key={file} href={urls[file] || undefined} target="_blank" rel="noreferrer" className="w-[78%] max-w-[340px] shrink-0 snap-center">
+                        {urls[file] ? <img src={urls[file]} alt={`Infographic: ${title}`} width={1080} height={1350} loading="lazy" decoding="async" className="aspect-[4/5] w-full rounded-xl border object-cover dark:border-slate-700" /> : <span className="flex aspect-[4/5] w-full items-center justify-center rounded-xl border bg-slate-50 text-xs font-bold text-slate-400 dark:border-slate-700 dark:bg-slate-800">Đang tải hình…</span>}
+                        <span className="block px-1 pt-1.5 text-center text-xs font-bold">{title}</span>
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              )}
               {part.blocks.map((b, i) => b.type === "text" ? (
                 <p key={i} className={b.text?.startsWith("★") ? "rounded-xl bg-amber-50 p-3 font-bold text-amber-800 dark:bg-amber-950 dark:text-amber-200" : "text-sm leading-relaxed"}>{b.text?.startsWith("★") ? "★ Điểm hay ra thi — ôn các điểm này trước:" : b.text}</p>
               ) : (
