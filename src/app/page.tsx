@@ -5,6 +5,7 @@ import dynamic from "next/dynamic";
 import { Question, StudentAttempt, Subject, Topic, MockExam, ExamResult } from "@/types";
 import { INITIAL_QUESTIONS, INITIAL_SUBJECTS } from "@/data/sampleBank";
 import { Sidebar } from "@/components/Layout/Sidebar";
+import { CamNangView } from "@/components/Theory/CamNangView";
 import { BottomNav } from "@/components/Layout/BottomNav";
 import { Header } from "@/components/Layout/Header";
 import { FixedBottomBar } from "@/components/Layout/FixedBottomBar";
@@ -285,6 +286,7 @@ export default function AppHome() {
   );
   const [activeTab, setActiveTab] = useState<"practice" | "analytics" | "theory" | "ide" | "web-ide" | "sql-ide" | "today">("practice");
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+  const [camNangTopicId, setCamNangTopicId] = useState<string | null>(null);
   // Màn luyện tối giản (phương án D mốc 1): bảng điều hướng câu + nhiệm vụ
   // tuần thu gọn sau thanh mỏng, bấm vào tiến độ mới mở.
   const [isPracticePanelExpanded, setIsPracticePanelExpanded] = useState(false);
@@ -393,7 +395,7 @@ export default function AppHome() {
   // 6. Gamification & Bite-Sized Stage States
   const [comboStreak, setComboStreak] = useState<number>(0);
   const [maxComboInSession, setMaxComboInSession] = useState<number>(0);
-  const [practiceFilterMode, setPracticeFilterMode] = useState<"all" | "quick10" | "mistakes" | "coach">("all");
+  const [practiceFilterMode, setPracticeFilterMode] = useState<"all" | "quick10" | "cam15" | "mistakes" | "coach">("all");
 
   // ===== "HÔM NAY" — HUẤN LUYỆN VIÊN CÁ NHÂN (07/12/2026) =====
   // Phiên luyện của huấn luyện viên chạy trên đúng luồng luyện tập hiện có
@@ -1355,6 +1357,9 @@ export default function AppHome() {
     if (practiceFilterMode === "quick10") {
       return topicQuestions.slice(0, 10);
     }
+    if (practiceFilterMode === "cam15") {
+      return topicQuestions.slice(0, 15);
+    }
     if (practiceFilterMode === "mistakes") {
       const mistakeList = topicQuestions.filter((q) => wrongQuestionIds.has(q.id));
       return mistakeList.length > 0 ? mistakeList : topicQuestions;
@@ -1870,6 +1875,8 @@ export default function AppHome() {
     }
   };
 
+  const handleOpenCamNang = (topicId: string) => { setSelectedTopicId(topicId); setCamNangTopicId(topicId); setActiveTab("practice"); };
+  const handleCamNangPractice15 = () => { setCamNangTopicId(null); setActiveTab("practice"); setCurrentQuestionIndex(0); setPracticeFilterMode("cam15"); };
   // Chọn chủ đề để ôn luyện; source "exam" = mở thẳng tab Thử sức (bấm dòng con trong sidebar)
   const handleSelectTopic = (topicId: string, source?: "practice" | "exam") => {
     if (source) {
@@ -1881,6 +1888,7 @@ export default function AppHome() {
       }
     }
     setSelectedTopicId(topicId);
+    setCamNangTopicId(null);
     setCurrentQuestionIndex(0);
     setActiveTab("practice");
   };
@@ -2058,6 +2066,7 @@ export default function AppHome() {
         examCountByTopic={examCountByTopic}
         topicCountsById={topicCountsById}
         activePracticeSource={activePracticeSource}
+        onOpenCamNang={handleOpenCamNang}
         isCollapsed={isSidebarCollapsed}
         onToggleCollapsed={toggleSidebarCollapsed}
       />
@@ -2448,6 +2457,8 @@ export default function AppHome() {
                 onStartCheckpoint={handleStartCheckpoint}
               />
             </div>
+          ) : camNangTopicId ? (
+            <CamNangView topicId={camNangTopicId} topicName={currentTopic?.name} onPractice15={handleCamNangPractice15} onClose={() => setCamNangTopicId(null)} />
           ) : activeTab === "practice" ? (
             selectedTopicId === WEEK24_TOPIC_ID ? (
               /* Tuần 24–25: màn thi thử 2 đề 2026 thay cho luyện câu lẻ

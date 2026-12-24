@@ -33,6 +33,7 @@ import {
   Award,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
+import { camNangForTopic } from "@/data/camNang";
 
 // Biểu tượng riêng cho từng môn ở ô chọn môn + thanh icon thu gọn.
 // Thêm môn mới chỉ cần thêm 1 dòng vào bảng này (khớp theo id môn, vd "lich-su-12",
@@ -140,6 +141,7 @@ interface SidebarProps {
   >;
   // Tab nguồn đang mở của topic đang chọn — để tô sáng dòng con Thử sức khi đang mở nó
   activePracticeSource?: "practice" | "exam";
+  onOpenCamNang?: (topicId: string) => void;
   isCollapsed?: boolean;
   onToggleCollapsed?: () => void;
   // (Prop onOpenToday đã gỡ 08/12/2026: thẻ "Hôm nay của em" bỏ khỏi sidebar
@@ -158,6 +160,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
   examCountByTopic = {},
   topicCountsById = {},
   activePracticeSource = "practice",
+  onOpenCamNang,
   isCollapsed = false,
   onToggleCollapsed,
 }) => {
@@ -767,6 +770,12 @@ export const Sidebar: React.FC<SidebarProps> = ({
                                       />
                                     </div>
                                   </button>
+                                  {camNangForTopic(topic.id).length > 0 && onOpenCamNang && (
+                                    <button onClick={() => { soundManager.playClick(); onOpenCamNang(topic.id); if (window.innerWidth < 768) onClose(); }}
+                                      className="mt-1.5 ml-4 flex w-[calc(100%-1rem)] items-center gap-1.5 rounded-lg bg-indigo-50 px-2.5 py-1.5 text-left text-[11px] font-bold text-indigo-700 hover:bg-indigo-100 dark:bg-indigo-950/50 dark:text-indigo-200">
+                                      <span>📖 Cẩm nang: {camNangForTopic(topic.id).map(x => `Phần ${x.id}`).join(", ")}</span>
+                                    </button>
+                                  )}
                                   {/* Dòng con "Thử sức": chỉ hiện khi topic có câu đề thi thật — bấm vào mở thẳng tab Thử sức */}
                                   {examCount > 0 && (
                                     <button
