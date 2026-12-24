@@ -1,5 +1,5 @@
 "use client";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { camNangForTopic } from "@/data/camNang";
 import { CAM_NANG_IMAGE_LOADERS } from "@/data/camNangImages";
 
@@ -27,6 +27,20 @@ export function CamNangView({ topicId, topicName, onPractice15, onClose }: {
   const [openId, setOpenId] = useState<number | null>(parts[0]?.id ?? null);
   const images = Array.from(new Map(parts.flatMap((p) => INFOGRAPHICS[p.id] || []).map((x) => [x[0], x])).values());
   const [urls, setUrls] = useState<Record<string, string>>({});
+  const [lightbox, setLightbox] = useState<{ partId: number; index: number } | null>(null);
+  const [scale, setScale] = useState(1);
+  const touch = useRef<{ x: number; dist: number } | null>(null);
+  const currentImages = lightbox ? (INFOGRAPHICS[lightbox.partId] || []) : [];
+  const current = lightbox ? currentImages[lightbox.index] : null;
+  const move = (d: number) => { if (!lightbox) return; setScale(1); setLightbox({ ...lightbox, index: (lightbox.index + d + currentImages.length) % currentImages.length }); };
+  useEffect(() => {
+    if (!lightbox) return;
+    const old = document.body.style.overflow; document.body.style.overflow = "hidden";
+    const key = (e: KeyboardEvent) => { if (e.key === "Escape") setLightbox(null); if (e.key === "ArrowRight") move(1); if (e.key === "ArrowLeft") move(-1); };
+    window.addEventListener("keydown", key);
+    return () => { document.body.style.overflow = old; window.removeEventListener("keydown", key); };
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [lightbox]);
   useEffect(() => {
     let alive = true;
     images.forEach(([file]) => {
@@ -54,11 +68,11 @@ export function CamNangView({ topicId, topicName, onPractice15, onClose }: {
                 <div>
                   <p className="pb-2 text-sm font-black">🖼️ Infographic ghi nhớ <span className="font-medium text-slate-500">— vuốt ngang, chạm ảnh để xem lớn</span></p>
                   <div className="flex snap-x gap-3 overflow-x-auto pb-1">
-                    {(INFOGRAPHICS[part.id] || []).map(([file, title]) => (
-                      <a key={file} href={urls[file] || undefined} target="_blank" rel="noreferrer" className="w-[78%] max-w-[340px] shrink-0 snap-center">
+                    {(INFOGRAPHICS[part.id] || []).map(([file, title], idx) => (
+                      <button type="button" key={file} disabled={!urls[file]} onClick={(e) => { e.preventDefault(); e.stopPropagation(); setScale(1); setLightbox({ partId: part.id, index: idx }); }} className="w-[78%] max-w-[340px] shrink-0 snap-center text-left">
                         {urls[file] ? <img src={urls[file]} alt={`Infographic: ${title}`} width={1080} height={1350} loading="lazy" decoding="async" className="aspect-[4/5] w-full rounded-xl border object-cover dark:border-slate-700" /> : <span className="flex aspect-[4/5] w-full items-center justify-center rounded-xl border bg-slate-50 text-xs font-bold text-slate-400 dark:border-slate-700 dark:bg-slate-800">Đang tải hình…</span>}
                         <span className="block px-1 pt-1.5 text-center text-xs font-bold">{title}</span>
-                      </a>
+                      </button>
                     ))}
                   </div>
                 </div>
@@ -81,6 +95,19 @@ export function CamNangView({ topicId, topicName, onPractice15, onClose }: {
           )}
         </section>
       ))}
+      {lightbox && current && urls[current[0]] && (
+        <div role="dialog" aria-modal="true" aria-label={`Xem lớn: ${current[1]}`} className="fixed inset-0 z-[100] flex flex-col bg-black/95 p-3 text-white"
+          onTouchStart={(e) => { touch.current = { x: e.touches[0].clientX, dist: e.touches.length === 2 ? Math.hypot(e.touches[0].clientX-e.touches[1].clientX, e.touches[0].clientY-e.touches[1].clientY) : 0 }; }}
+          onTouchMove={(e) => { if (e.touches.length === 2 && touch.current?.dist) { const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY); setScale(Math.min(3,Math.max(1,scale*d/touch.current.dist))); touch.current.dist=d; } }}
+          onTouchEnd={(e) => { if (scale === 1 && touch.current && e.changedTouches[0]) { const dx=e.changedTouches[0].clientX-touch.current.x; if (Math.abs(dx)>50) move(dx<0?1:-1); } touch.current=null; }}>
+          <div className="flex items-center justify-between gap-3 py-2"><p className="font-bold">{current[1]} ({lightbox.index+1}/{currentImages.length})</p><button type="button" aria-label="Đóng ảnh" onClick={() => setLightbox(null)} className="rounded-full bg-white px-4 py-2 font-black text-black">✕ Đóng</button></div>
+          <div className="flex min-h-0 flex-1 items-center justify-center overflow-auto">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={urls[current[0]]} alt={`Infographic: ${current[1]}`} onDoubleClick={() => setScale(scale===1?2:1)} style={{ transform: `scale(${scale})` }} className="max-h-full max-w-full touch-pan-x touch-pan-y object-contain transition-transform" />
+          </div>
+          <div className="flex justify-between py-3"><button type="button" onClick={() => move(-1)} className="rounded-xl bg-white/15 px-5 py-3 font-black">← Trước</button><span className="self-center text-xs">Vuốt chuyển ảnh · chụm/mở hai ngón để phóng</span><button type="button" onClick={() => move(1)} className="rounded-xl bg-white/15 px-5 py-3 font-black">Sau →</button></div>
+        </div>
+      )}
     </div>
   );
 }
