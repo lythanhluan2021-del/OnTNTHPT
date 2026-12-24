@@ -55048,7 +55048,7 @@ export const INITIAL_QUESTIONS: Question[] = [
     "correctAnswer": "D",
     "hints": {
       "level1_concept": "Thẻ <strong> nhấn mạnh văn bản quan trọng bằng cách hiển thị in đậm.",
-      "level2_formula": "Thẻ <em> là in nghiêng, thẻ <u> là gạch chân.",
+      "level2_formula": "Thẻ <em> là in nghiêng; gạch chân dùng CSS text-decoration: underline.",
       "level3_steps": "Thẻ nào dùng để nhấn mạnh văn bản bằng cách bôi đậm?"
     },
     "explanation": "Đáp án chính thức: D.",
@@ -56269,7 +56269,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       },
       {
         "id": "C",
-        "content": "<u>Tin học 12</u>"
+        "content": "<span style=\"text-decoration: underline;\">Tin học 12</span>"
       },
       {
         "id": "D",
@@ -56278,11 +56278,11 @@ export const INITIAL_QUESTIONS: Question[] = [
     ],
     "correctAnswer": "D",
     "hints": {
-      "level1_concept": "Thẻ <i> hiển thị văn bản in nghiêng; <mark> tô sáng, <b> in đậm, <u> gạch chân.",
+      "level1_concept": "Thẻ <i> hiển thị văn bản in nghiêng; <mark> tô sáng, <b> in đậm, phương án C gạch chân bằng CSS.",
       "level2_formula": "In nghiêng khác in đậm, gạch chân và tô sáng.",
       "level3_steps": "Thẻ nào tạo chữ in nghiêng?"
     },
-    "explanation": "Đáp án chính thức: D.",
+    "explanation": "Đáp án chính thức: D. Phương án nhiễu C gốc dùng <u>; đã đổi sang gạch chân bằng CSS text-decoration: underline theo thầy duyệt 24/12/2026.",
     "sourceDocTitle": "Bộ 20 đề thi thử TN THPT 2025 — Đề 14 — Phần I Câu 12"
   },
   {
@@ -76086,16 +76086,16 @@ export const INITIAL_QUESTIONS: Question[] = [
       },
       {
         "id": "D",
-        "content": "<u>"
+        "content": "<span>"
       }
     ],
     "correctAnswer": "A",
     "hints": {
       "level1_concept": "Thuộc tính href tạo siêu liên kết chỉ dùng trong thẻ <a>.",
-      "level2_formula": "<b> in đậm, <i> in nghiêng, <u> gạch chân đều không có thuộc tính href tạo liên kết. (Đề gốc in nhầm nhãn phương án <i> thành 'B.', đã đánh lại thành C.).",
+      "level2_formula": "<b> in đậm, <i> in nghiêng, <span> là phần tử nội tuyến đều không có thuộc tính href tạo liên kết. (Đề gốc in nhầm nhãn phương án <i> thành 'B.', đã đánh lại thành C.).",
       "level3_steps": "Thuộc tính href tạo liên kết nằm trong thẻ nào?"
     },
-    "explanation": "Đáp án do Muse xác định theo SGK (đề gốc không có bảng đáp án): A. Thuộc tính href tạo siêu liên kết chỉ dùng trong thẻ <a>; <b> in đậm, <i> in nghiêng, <u> gạch chân đều không có thuộc tính href tạo liên kết. Lưu ý: đề gốc in nhầm nhãn phương án thứ ba thành “B.” thay vì “C.” (PDF trang 55, đã đối chiếu bo20.txt); đã đánh lại nhãn A–D tuần tự (<a>, <b>, <i>, <u>), nội dung giữ nguyên.",
+    "explanation": "Đáp án do Muse xác định theo SGK (đề gốc không có bảng đáp án): A. Thuộc tính href tạo siêu liên kết chỉ dùng trong thẻ <a>; <b> in đậm, <i> in nghiêng, <span> là phần tử nội tuyến đều không có thuộc tính href tạo liên kết. Lưu ý: đề gốc in nhầm nhãn phương án thứ ba thành “B.” thay vì “C.” (PDF trang 55, đã đối chiếu bo20.txt); đã đánh lại nhãn A–D tuần tự (<a>, <b>, <i>, <span>), nội dung giữ nguyên, riêng phương án D <u> đã đổi thành <span> theo chuẩn HTML5 thầy duyệt 24/12/2026.",
     "sourceDocTitle": "Bộ 20 đề thi thử TN THPT 2025 — Đề 11 — Phần I Câu 12"
   },
   {
@@ -104013,7 +104013,7 @@ export const INITIAL_QUESTIONS: Question[] = [
     "topicName": "Chuyên đề 12F: Tạo trang web với HTML & CSS",
     "chapterName": "Chủ đề 4: Tạo trang web với HTML & CSS (Tuần 12 – 20)",
     "difficulty": "VanDung",
-    "content": "Đoạn mã HTML của câu “Chiến dịch Điện Biên Phủ (13-3/7-5-1954): Kết thúc cuộc kháng chiến chống thực dân Pháp và can thiệp Mỹ.” là:",
+    "content": "Đoạn mã HTML của câu “Chiến dịch <b>Điện Biên Phủ</b> <i>(13-3/7-5-1954):</i> Kết thúc cuộc kháng chiến chống thực dân Pháp và can thiệp Mỹ.” là:",
     "options": [
       {
         "id": "A",
@@ -104021,11 +104021,11 @@ export const INITIAL_QUESTIONS: Question[] = [
       },
       {
         "id": "B",
-        "content": "&lt;p&gt;Chiến dịch &lt;u&gt; Điện Biên Phủ &lt;/u&gt; &lt;b&gt;(13-3/7-5-1954):&lt;/b&gt; Kết thúc cuộc kháng chiến chống thực dân Pháp và can thiệp Mỹ.&lt;/p&gt;"
+        "content": "&lt;p&gt;Chiến dịch &lt;span style=&quot;text-decoration: underline;&quot;&gt; Điện Biên Phủ &lt;/span&gt; &lt;b&gt;(13-3/7-5-1954):&lt;/b&gt; Kết thúc cuộc kháng chiến chống thực dân Pháp và can thiệp Mỹ.&lt;/p&gt;"
       },
       {
         "id": "C",
-        "content": "&lt;p&gt;Chiến dịch &lt;i&gt; Điện Biên Phủ &lt;/i&gt; &lt;u&gt;(13-3/7-5-1954):&lt;/u&gt; Kết thúc cuộc kháng chiến chống thực dân Pháp và can thiệp Mỹ.&lt;/p&gt;"
+        "content": "&lt;p&gt;Chiến dịch &lt;i&gt; Điện Biên Phủ &lt;/i&gt; &lt;span style=&quot;text-decoration: underline;&quot;&gt;(13-3/7-5-1954):&lt;/span&gt; Kết thúc cuộc kháng chiến chống thực dân Pháp và can thiệp Mỹ.&lt;/p&gt;"
       },
       {
         "id": "D",
@@ -104038,7 +104038,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Đọc kĩ đoạn mã hoặc thẻ được hỏi, xác định thẻ nào tạo ra thành phần đó trên trang.",
       "level3_steps": "Nhớ lại: thẻ nào dùng để tạo liên kết, chèn hình ảnh, tạo bảng hay tạo biểu mẫu?"
     },
-    "explanation": "Đáp án theo bảng ĐÁP ÁN cuối file 49__Đề_4.docx",
+    "explanation": "Đáp án theo bảng ĐÁP ÁN cuối file 49__Đề_4.docx. Đã khôi phục định dạng câu mẫu (Điện Biên Phủ in đậm, ngày tháng in nghiêng) và đổi <u> ở phương án nhiễu B, C sang gạch chân CSS theo thầy duyệt 24/12/2026.",
     "sourceDocTitle": "Đề thi thử 2025 49 — 49__Đề_4.docx — Phần I Câu 19"
   },
   {
@@ -110088,7 +110088,7 @@ export const INITIAL_QUESTIONS: Question[] = [
     "options": [
       {
         "id": "A",
-        "content": "Ngôi nhà <u>thân yêu</u> của em năm (<strike>xâu</strike>) sâu trong con ngõ <u>nhỏ, vắng lặng</u>"
+        "content": "Ngôi nhà <span style=\"text-decoration: underline;\">thân yêu</span> của em năm (<strike>xâu</strike>) sâu trong con ngõ <span style=\"text-decoration: underline;\">nhỏ, vắng lặng</span>"
       },
       {
         "id": "B",
@@ -110096,7 +110096,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       },
       {
         "id": "C",
-        "content": "Ngôi nhà <u>thân yêu</u> của em nằm (<del>xâu</del>) sâu trong con ngõ <u>nhỏ</u>, <u>vắng lặng</u>"
+        "content": "Ngôi nhà <span style=\"text-decoration: underline;\">thân yêu</span> của em nằm (<del>xâu</del>) sâu trong con ngõ <span style=\"text-decoration: underline;\">nhỏ</span>, <span style=\"text-decoration: underline;\">vắng lặng</span>"
       },
       {
         "id": "D",
@@ -110109,7 +110109,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Đọc kĩ đoạn mã, xác định thẻ hoặc thuộc tính được hỏi rồi nhớ công dụng của nó.",
       "level3_steps": "Nhớ lại các thẻ cơ bản (p, a, img, table, form) và cách CSS chọn phần tử để định dạng."
     },
-    "explanation": "Đáp án theo bảng ĐÁP ÁN cuối file gốc (orig-de2.docx (bảng ĐÁP ÁN cuối file)). Đáp án đúng là C: Ngôi nhà <u>thân yêu</u> của em nằm (<del>xâu</del>) sâu trong con ngõ <u>nhỏ</u>, <u>vắng lặng</u>.",
+    "explanation": "Đáp án theo bảng ĐÁP ÁN cuối file gốc (orig-de2.docx (bảng ĐÁP ÁN cuối file)). Đáp án đúng là C: Ngôi nhà <span style=\"text-decoration: underline;\">thân yêu</span> của em nằm (<del>xâu</del>) sâu trong con ngõ <span style=\"text-decoration: underline;\">nhỏ</span>, <span style=\"text-decoration: underline;\">vắng lặng</span>. Lưu ý: đề gốc dùng thẻ <u> gạch chân; đã thay bằng CSS text-decoration: underline theo chuẩn HTML5 thầy duyệt 24/12/2026, giữ khóa C.",
     "sourceDocTitle": "TKN Đề 2 —  — Phần I Câu 23"
   },
   {
@@ -117985,19 +117985,19 @@ export const INITIAL_QUESTIONS: Question[] = [
     "options": [
       {
         "id": "A",
-        "content": "Sử dụng cặp thẻ <u><u>."
+        "content": "Sử dụng cặp thẻ <ul>...</ul>."
       },
       {
         "id": "B",
-        "content": "Sử dụng cặp thẻ <ol>...<ol>."
+        "content": "Sử dụng cặp thẻ <ol>...</ol>."
       },
       {
         "id": "C",
-        "content": "Sử dụng cặp thẻ <ol start = \"A\"> ...<lob."
+        "content": "Sử dụng cặp thẻ <ol start = \"A\"> ...</ol>."
       },
       {
         "id": "D",
-        "content": "Sử dụng cặp thẻ <ul start = \"1\"> ...."
+        "content": "Sử dụng cặp thẻ <ul start = \"1\"> ...</ul>."
       }
     ],
     "correctAnswer": "B",
@@ -118006,7 +118006,7 @@ export const INITIAL_QUESTIONS: Question[] = [
       "level2_formula": "Đọc kĩ đoạn mã, xác định thẻ hoặc thuộc tính được hỏi rồi nhớ công dụng của nó.",
       "level3_steps": "Nhớ lại các thẻ cơ bản (p, a, img, table, form) và cách CSS chọn phần tử để định dạng."
     },
-    "explanation": "Đáp án theo bảng ĐÁP ÁN cuối file gốc (orig-de11.docx (bảng ĐÁP ÁN cuối file)). Đáp án đúng là B: Sử dụng cặp thẻ <ol>...<ol>..",
+    "explanation": "Đáp án theo bảng ĐÁP ÁN cuối file gốc (orig-de11.docx (bảng ĐÁP ÁN cuối file)). Đáp án đúng là B: Sử dụng cặp thẻ <ol>...</ol>. Đề gốc in vỡ thẻ đóng/mất chữ l ở <ul>; đã khôi phục cặp thẻ theo thầy duyệt 24/12/2026.",
     "sourceDocTitle": "TKN Đề 11 —  — Phần I Câu 15"
   },
   {
@@ -120791,42 +120791,6 @@ export const INITIAL_QUESTIONS: Question[] = [
     },
     "explanation": "Đáp án theo dấu * trong bản TKN đã thêm sao (file star-de15.docx). Đáp án đúng là C: Kết nối trực tiếp các máy tính với đường truyền của nhà cung cấp dịch vụ..",
     "sourceDocTitle": "TKN Đề 15 —  — Phần I Câu 5"
-  },
-  {
-    "id": "Q-TIN-TS25-TKN-D15-MC-12",
-    "subjectId": "tin-hoc-12",
-    "topicId": "tin-chuyen-de-12f-web",
-    "isExamQuestion": true,
-    "topicName": "Chuyên đề 12F: Tạo trang web với HTML & CSS",
-    "chapterName": "Chủ đề 4: Tạo trang web với HTML & CSS (Tuần 12 – 20)",
-    "difficulty": "VanDung",
-    "content": "Thẻ nào sau đây dùng để định dạng chữ in nghiêng cho nội dung vǎn bản",
-    "options": [
-      {
-        "id": "A",
-        "content": "<b> và <em>"
-      },
-      {
-        "id": "B",
-        "content": "<em> và <strong>"
-      },
-      {
-        "id": "C",
-        "content": "<em> và <u>"
-      },
-      {
-        "id": "D",
-        "content": "<u> và <b>"
-      }
-    ],
-    "correctAnswer": "C",
-    "hints": {
-      "level1_concept": "HTML dùng thẻ để cấu trúc nội dung trang web, CSS dùng để định dạng hiển thị; mỗi thẻ và thuộc tính có một công dụng riêng.",
-      "level2_formula": "Đọc kĩ đoạn mã, xác định thẻ hoặc thuộc tính được hỏi rồi nhớ công dụng của nó.",
-      "level3_steps": "Nhớ lại các thẻ cơ bản (p, a, img, table, form) và cách CSS chọn phần tử để định dạng."
-    },
-    "explanation": "Đáp án theo dấu * trong bản TKN đã thêm sao (file star-de15.docx). Đáp án đúng là C: <em> và <u>.",
-    "sourceDocTitle": "TKN Đề 15 —  — Phần I Câu 12"
   },
   {
     "id": "Q-TIN-TS25-TKN-D15-MC-13",
@@ -170191,28 +170155,28 @@ export const INITIAL_QUESTIONS: Question[] = [
   "options": [
     {
       "id": "A",
-      "content": "<b> và <em>."
+      "content": "<b>"
     },
     {
       "id": "B",
-      "content": "<em> và <strong>."
+      "content": "<strong>"
     },
     {
       "id": "C",
-      "content": "<em> và <u>."
+      "content": "<em>"
     },
     {
       "id": "D",
-      "content": "<u> và <b>."
+      "content": "<mark>"
     }
   ],
   "correctAnswer": "C",
   "hints": {
-    "level1_concept": "Thẻ <em> dùng để nhấn mạnh và hiển thị chữ in nghiêng; <b>/<strong> là in đậm, <u> là gạch chân.",
+    "level1_concept": "Thẻ <em> dùng để nhấn mạnh và hiển thị chữ in nghiêng; <b>/<strong> là in đậm, <mark> là tô sáng.",
     "level2_formula": "Tìm phương án có thẻ <em>.",
     "level3_steps": "Thẻ nào trong các phương án tạo chữ in nghiêng?"
   },
-  "explanation": "Đáp án chính thức: C. Lưu ý: phương án gốc chưa thật chuẩn vì <u> là gạch chân, chỉ <em> là in nghiêng — giữ khóa gốc, chờ thầy quyết.",
+  "explanation": "Đáp án chính thức: C. Phương án gốc ghép cặp thẻ khiến nhiều phương án cùng chứa <em> và dạy <u> gạch chân; đã viết lại thành thẻ đơn theo thầy duyệt 24/12/2026, giữ khóa C.",
   "sourceDocTitle": "Bộ 20 đề thi thử TN THPT 2025 — Đề 2 — Phần I Câu 12"
 },
 {
