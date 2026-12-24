@@ -1,6 +1,6 @@
 "use client";
 import React, { useEffect, useRef, useState } from "react";
-import { camNangForTopic } from "@/data/camNang";
+import { camNangForTopic, CAM_NANG_LOADERS, type CamNangBlock, type CamNangPartData } from "@/data/camNang";
 import { CAM_NANG_IMAGE_LOADERS } from "@/data/camNangImages";
 
 // 31 infographic theo cụm kiến thức (bản không số liệu tần suất, thầy chốt 24/12/2026).
@@ -20,11 +20,50 @@ const INFOGRAPHICS: Record<number, [string, string][]> = {
   12: [["30-chien-thuat-lam-de-24-4", "Chiến thuật làm đề 24 + 4"], ["31-ban-do-tong-quan", "Bản đồ tổng quan"]],
 };
 
+
+// Gom khối nội dung theo mục đánh số / Câu mẫu / Checklist để gấp-mở trên điện thoại.
+function groupBlocks(blocks: CamNangBlock[]): { title: string; blocks: CamNangBlock[] }[] {
+  const groups: { title: string; blocks: CamNangBlock[] }[] = [{ title: "Giới thiệu phần", blocks: [] }];
+  for (const b of blocks) {
+    const t = b.type === "text" ? (b.text || "") : "";
+    const head = t.match(/^(\d+\. [^\n]{3,90}|Câu mẫu \d+[^:\n]*|Checklist tự kiểm[^\n]*)/);
+    if (head && groups[groups.length - 1].blocks.length > 0) {
+      groups.push({ title: head[1].replace(/\s*\(tự đánh dấu.*$/, ""), blocks: [] });
+      const rest = t.slice(head[1].length).replace(/^[:\n\s]+/, "");
+      if (rest) groups[groups.length - 1].blocks.push({ type: "text", text: rest });
+    } else groups[groups.length - 1].blocks.push(b);
+  }
+  return groups.filter((g) => g.blocks.length > 0);
+}
+function BlockView({ b }: { b: CamNangBlock }) {
+  if (b.type === "table") return (
+    <div className="overflow-x-auto rounded-xl border dark:border-slate-700">
+      <table className="w-full min-w-[520px] text-left text-sm"><tbody>
+        {b.rows?.map((row, ri) => (
+          <tr key={ri} className={ri === 0 ? "bg-indigo-50 font-bold dark:bg-indigo-950" : "border-t dark:border-slate-800"}>
+            {row.map((cell, ci) => <td key={ci} className="whitespace-pre-wrap p-2.5 align-top">{cell}</td>)}
+          </tr>))}
+      </tbody></table>
+    </div>);
+  const t = b.text || "";
+  if (t.startsWith("⚠")) return <p className="whitespace-pre-wrap rounded-xl bg-rose-50 p-3 text-sm leading-relaxed text-rose-900 dark:bg-rose-950 dark:text-rose-100">{t}</p>;
+  if (t.startsWith("☐")) return <div className="space-y-1.5">{t.split("\n").filter(Boolean).map((line, i) => <p key={i} className="rounded-lg bg-emerald-50 px-3 py-2 text-sm leading-relaxed dark:bg-emerald-950">{line}</p>)}</div>;
+  return <p className="whitespace-pre-wrap text-sm leading-relaxed">{t}</p>;
+}
+
 export function CamNangView({ topicId, topicName, onPractice15, onClose }: {
   topicId: string; topicName?: string; onPractice15: () => void; onClose: () => void;
 }) {
   const parts = camNangForTopic(topicId);
   const [openId, setOpenId] = useState<number | null>(parts[0]?.id ?? null);
+  const [partData, setPartData] = useState<Record<number, CamNangPartData>>({});
+  const [openSection, setOpenSection] = useState<string | null>(null);
+  useEffect(() => {
+    if (openId == null || partData[openId]) return;
+    let alive = true;
+    CAM_NANG_LOADERS[openId]?.().then((d) => { if (alive) setPartData((m) => ({ ...m, [openId]: d })); }).catch(() => {});
+    return () => { alive = false; };
+  }, [openId, partData]);
   const images = Array.from(new Map(parts.flatMap((p) => INFOGRAPHICS[p.id] || []).map((x) => [x[0], x])).values());
   const [urls, setUrls] = useState<Record<string, string>>({});
   const [lightbox, setLightbox] = useState<{ partId: number; index: number } | null>(null);
@@ -77,19 +116,20 @@ export function CamNangView({ topicId, topicName, onPractice15, onClose }: {
                   </div>
                 </div>
               )}
-              {part.blocks.map((b, i) => b.type === "text" ? (
-                <p key={i} className={b.text?.startsWith("★") ? "rounded-xl bg-amber-50 p-3 font-bold text-amber-800 dark:bg-amber-950 dark:text-amber-200" : "text-sm leading-relaxed"}>{b.text?.startsWith("★") ? "★ Điểm hay ra thi — ôn các điểm này trước:" : b.text}</p>
-              ) : (
-                <div key={i} className="overflow-x-auto rounded-xl border dark:border-slate-700">
-                  <table className="w-full min-w-[520px] text-left text-sm">
-                    <tbody>{b.rows?.map((row, ri) => { const hideCol = b.rows?.[0]?.findIndex((h) => h.includes("Bằng chứng")) ?? -1; const cells = hideCol >= 0 ? row.filter((_, ci) => ci !== hideCol) : row; return (
-                      <tr key={ri} className={ri === 0 ? "bg-indigo-50 font-bold dark:bg-indigo-950" : "border-t dark:border-slate-800"}>
-                        {cells.map((cell, ci) => <td key={ci} className="p-2.5 align-top">{cell}</td>)}
-                      </tr>); })}
-                    </tbody>
-                  </table>
-                </div>
-              ))}
+              {!partData[part.id] ? <p className="py-6 text-center text-sm font-bold text-slate-400">Đang tải cẩm nang chi tiết…</p> : (<>
+                <p className="rounded-xl bg-amber-50 p-3 font-bold text-amber-800 dark:bg-amber-950 dark:text-amber-200">★ Điểm hay ra thi — ôn các điểm này trước:</p>
+                <BlockView b={{ type: "table", rows: partData[part.id].starRows }} />
+                {groupBlocks(partData[part.id].blocks).map((g, gi) => {
+                  const key = `${part.id}-${gi}`; const open = openSection === key || (openSection === null && gi === 0);
+                  return (
+                    <div key={key} className="overflow-hidden rounded-xl border dark:border-slate-700">
+                      <button type="button" onClick={() => setOpenSection(open ? "" : key)} className="flex w-full items-center justify-between gap-3 bg-slate-50 p-3 text-left text-sm font-black dark:bg-slate-800">
+                        <span>{g.title}</span><span>{open ? "▾" : "▸"}</span>
+                      </button>
+                      {open && <div className="space-y-3 p-3">{g.blocks.map((b, i) => <BlockView key={i} b={b} />)}</div>}
+                    </div>);
+                })}
+              </>)}
               <button onClick={onPractice15} className="w-full rounded-2xl bg-indigo-600 py-4 font-black text-white shadow">Làm ngay 15 câu chuyên đề này →</button>
             </div>
           )}
